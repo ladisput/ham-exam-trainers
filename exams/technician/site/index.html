@@ -273,6 +273,10 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .circ .twins{fill:#f2e6b8;opacity:.6}.circ .twbe{fill:var(--blue)}.circ .twbm{fill:var(--red)}.circ .twdi{fill:var(--ink)}
 .circ .twchip{fill:light-dark(#2b2f2d,#3a3f3c);stroke:var(--line)}.circ .twic{fill:none;stroke:#c99a2e;stroke-width:1.2}
 .circ .twbody{fill:light-dark(#2b2f2d,#4a4f4c)}.circ .twstripe{fill:light-dark(#e8ebe5,#c8cdc3)}.circ .twsig{fill:var(--blue);opacity:.75}
+.circ .twrock{fill:light-dark(#b9b29a,#4a4636)}.circ .twferr{fill:light-dark(#4a4f4c,#6a706c)}.circ .twneedle{stroke:var(--red);stroke-width:2.5;stroke-linecap:round}
+.circ .twloose{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:3 3}.circ .twcoax{fill:light-dark(#2b2f2d,#4a4f4c)}.circ .twheat{fill:#ff7a2c}
+.circ .twcrack{fill:none;stroke:#f2e6b8;stroke-width:1.5}.circ .twdrop{fill:#4f9fe0;opacity:.8}
+.tw5 button{min-width:30%}
 /*TWC-END*/
 </style>
 </head>
@@ -4193,6 +4197,289 @@ WIDGETS['radio-chain']=(el,c)=>{
     wsay(res,eq,say);
   }
   kit(el,c,D,draw,el.querySelector('.seg'));
+};
+
+/* fm-mic (you sound bad): FM handheld (loudness and mic distance against the deviation limit; peaks drop out), SSB mic gain
+   (flat-topped, distorted envelope), tuning an FM signal off frequency, a repeater report with three causes, and RF feeding back
+   into the mic cable (ferrite choke). config {presets:[{q, tab fm|ssb|off|rpt|rf, loud, dist, gain, off kHz, f1, f2, f3, choke, focus}]} */
+WIDGETS['fm-mic']=(el,c)=>{
+  const D=()=>({tab:'fm',loud:50,dist:4,gain:40,off:0,f1:false,f2:false,f3:false,choke:false,focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Audio check</h3><p class="small mute lead">Talk into the radio and watch what goes out. Each report has a cause you can set.</p>
+  ${tabRow('tab',{fm:'FM',ssb:'SSB',off:'Off freq',rpt:'Repeater',rf:'Feedback'}).replace('seg tabs','seg tabs segw tw5')}
+  <svg class="circ fmg" viewBox="0 0 300 150" role="img"></svg>
+  <div data-show="tab=fm"><label for="fm-l">How loud you talk: <b class="fml"></b></label><input id="fm-l" type="range" min="0" max="100" step="5" data-k="loud">
+    <label for="fm-d">Mouth to mic: <b class="fmd"></b></label><input id="fm-d" type="range" min="1" max="12" step="1" data-k="dist"></div>
+  <div data-show="tab=ssb"><label for="fm-g">Mic gain: <b class="fmgn"></b></label><input id="fm-g" type="range" min="0" max="100" step="5" data-k="gain"></div>
+  <div data-show="tab=off"><label for="fm-o">Receiver tuned off by: <b class="fmo"></b></label><input id="fm-o" type="range" min="0" max="6" step="0.5" data-k="off"></div>
+  <div data-show="tab=rpt"><div class="seg segw" role="group" aria-label="Causes"><button data-k="f1" data-v="!">Off frequency</button><button data-k="f2" data-v="!">Too loud, too close</button><button data-k="f3" data-v="!">Bad location</button></div></div>
+  <div data-show="tab=rf"><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="choke" data-v="!">Clip a ferrite choke on the mic cable</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.fmg');
+  const voice=(t)=>(.55+.45*Math.sin(2*Math.PI*2.2*t+1))*Math.sin(2*Math.PI*1.1*t)**2;
+  function trace(y0,amp,clip,noisy,dist){const p=[];const r=seeded(4);for(let i=0;i<=500;i++){const t=i/500;let v=amp*voice(t)*Math.sin(2*Math.PI*36*t);if(clip!=null)v=Math.max(-clip,Math.min(clip,v));if(noisy)v+=noisy*(r()-.5);if(dist)v=Math.sign(v)*Math.min(Math.abs(v),dist);p.push([20+t*260,y0-v*28])}return pth(p)}
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='',v='';
+    if(st.tab==='fm'){
+      el.querySelector('.fml').textContent=st.loud+'%';el.querySelector('.fmd').textContent=st.dist+(st.dist>1?' inches':' inch');
+      const dev=Math.min(9,st.loud/100*20/st.dist*1.2),over=dev>5;
+      g+=`<rect x="20" y="14" width="170" height="14" rx="6" class="plbg"/><rect x="20" y="14" width="${170*dev/9}" height="14" rx="6" class="${over?'plover':'plok'}"/><line x1="${20+170*5/9}" x2="${20+170*5/9}" y1="8" y2="34" class="pllim"/>`+twTxt(20,44,'deviation '+fmt(dev,2)+' kHz','start',10,'fcax')+twTxt(20+170*5/9,44,'5 kHz','middle',10,'fcax');
+      g+=twTxt(198,25,over?'over the limit':'OK','start',11,over?'lbl':'fcax');
+      const cut=over?.55:null,pts=[];for(let i=0;i<=500;i++){const t=i/500,a=Math.min(dev/5,1.6)*voice(t);let y=a*Math.sin(2*Math.PI*36*t);if(over&&a>1)y*=.08;pts.push([20+t*260,100-y*30])}
+      g+=`<line x1="20" x2="280" y1="100" y2="100" class="fcgr"/><path d="${pth(pts)}" class="fccur"/>`+twTxt(20,142,over?'what they hear: the loud peaks drop out':'what they hear: clean audio','start',10,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Deviation ${fmt(dev,2)} kHz, ${over?'over':'within'} the limit`);
+      eq=over?`<em>${fmt(dev,2)} kHz</em>: over-deviating`:`<em>${fmt(dev,2)} kHz</em>: within limits`;
+      if(over)v='<div class="verdict no">Your audio drops out on voice peaks.</div>';
+      say.push(`<span${H('loud')}>FM audio that drops out on voice peaks? <b>You are talking too loudly</b>: the loud peaks swing the signal past the receiver's channel and vanish. Not low deviation, not too much power.</span>`);
+      say.push(`<span${H('far')}>Told you're over-deviating? <b>Talk farther away from the microphone</b> (or more softly). Each inch farther lowers the swing.</span> Talking louder or more power makes it worse; cooling the radio does nothing.`);
+    }
+    if(st.tab==='ssb'){
+      el.querySelector('.fmgn').textContent=st.gain+'%';const a=st.gain/45,clip=1;
+      g+=`<line x1="20" x2="280" y1="75" y2="75" class="fcgr"/><line x1="20" x2="280" y1="${75-clip*28}" y2="${75-clip*28}" class="pllim" style="stroke-dasharray:4 4"/><line x1="20" x2="280" y1="${75+clip*28}" y2="${75+clip*28}" class="pllim" style="stroke-dasharray:4 4"/>`;
+      g+=`<path d="${trace(75,a,clip)}" class="fccur"/>`+twTxt(284,75-clip*28-4,'most the transmitter can give','end',9,'fcax');
+      const flat=a>1.05;g+=twTxt(150,140,flat?'peaks flattened: distorted audio':'clean voice envelope','middle',11,flat?'lbl':'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',flat?'Flat-topped, distorted SSB envelope':'Clean SSB envelope');
+      eq=flat?'Too much gain: <em>distorted</em>':'Mic gain <em>OK</em>';
+      say.push(`<span${H('gain')}>The effect of excessive microphone gain on SSB transmissions is <b>distorted transmitted audio</b>: the peaks hit the ceiling and flatten.</span> It doesn't change the frequency, the SWR or the sideband.`);
+    }
+    if(st.tab==='off'){
+      el.querySelector('.fmo').textContent=fmt(st.off,2)+' kHz';const d=st.off;
+      const X=f=>150+f*16;g+=`<rect x="${X(-7.5+d)}" y="20" width="${15*16}" height="50" rx="4" class="fchl"/>`+twTxt(X(d),16,'your receiver','middle',10,'fcax');
+      g+=`<path d="M${X(-6)} 70 C${X(-5)} 26, ${X(5)} 26, ${X(6)} 70" class="twsig" style="opacity:.6"/>`+twTxt(X(0),86,'their FM signal','middle',10,'fcax');
+      g+=`<path d="${trace(118,1,null,d*.15,Math.max(.25,1-d*.13))}" class="fccur"/>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Receiver ${d} kHz off`);
+      eq=d<.5?'On frequency: <em>clean</em>':`${fmt(d,2)} kHz off: <em>distorted</em>`;
+      say.push(`<span${H('off')}>An FM signal received slightly off frequency: <b>the audio becomes distorted</b>. The signal's swings run off the edge of your receiver.</span> The pitch doesn't change on FM (that happens on SSB).`);
+    }
+    if(st.tab==='rpt'){
+      const n=[st.f1,st.f2,st.f3].filter(Boolean).length;
+      g+=`<rect x="14" y="50" width="30" height="46" rx="6" class="iqblk"/><path d="M29 50 V28" class="rcw"/>`+twTxt(29,108,'you','middle',10,'fcax');
+      if(st.f3)g+=`<path d="M90 96 L130 36 L170 96 Z" class="twrock"/>`+twTxt(130,108,'hill in the way','middle',9,'fcax');
+      g+=`<path d="M250 96 V20 M240 96 L250 20 L260 96" class="rcw"/>`+twTxt(250,108,'repeater','middle',10,'fcax')+`<path d="M50 40 H236" class="twm" style="opacity:${st.f3?.25:.7}"/>`;
+      g+=`<path d="${trace(132,.55,null,(st.f3?.6:0)+(st.f1?.2:0),st.f2?.3:st.f1?.4:null)}" class="fccur"/>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${n} causes switched on`);
+      eq=n?`${n} cause${n>1?'s':''}: <em>distorted</em>`:'All clear: <em>clean</em>';
+      say.push(`<span${H('all')}>A report that your audio through an FM repeater is distorted or unintelligible could be: you're slightly off frequency, you're <b>speaking too loudly or too close</b>, or you're in a <b>bad location</b>. <b>All these choices are correct</b>: switch each one on.</span>`);
+    }
+    if(st.tab==='rf'){
+      g+=`<rect x="20" y="70" width="70" height="40" rx="6" class="iqblk"/>`+twTxt(55,94,'radio','middle',11)+`<path d="M90 90 C120 90, 120 130, 160 128" class="rcw" style="stroke-width:3"/><rect x="160" y="116" width="26" height="22" rx="8" class="iqblk"/>`+twTxt(173,148,'mic','middle',9,'fcax');
+      g+=`<path d="M55 70 V30" class="rcw"/>`+twTxt(55,24,'antenna','middle',9,'fcax');
+      if(st.choke)g+=`<rect x="112" y="102" width="20" height="16" rx="4" class="twferr" transform="rotate(35 122 110)"/>`+twTxt(150,100,'ferrite choke','start',9,'fcax');
+      else g+=`<path d="M70 34 C120 30, 180 60, 165 112" class="twm" style="stroke-width:2"/>`+twTxt(178,60,'RF from the antenna','start',9,'fcax')+twTxt(178,72,'rides the mic cable','start',9,'fcax');
+      g+=`<path d="${trace(46,.7,null,st.choke?0:.5,st.choke?null:.4)}" class="fccur" transform="translate(150 0) scale(.5 .9)"/>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',st.choke?'Choke fitted, clean audio':'RF feedback into the mic cable');
+      eq=st.choke?'Choke on: <em>clean audio</em>':'RF in the mic cable: <em>distorted</em>';
+      say.push(`<span${H('choke')}>To eliminate distorted voice transmissions caused by RF getting back in: <b>adding a clip-on ferrite choke to the microphone cable to prevent the transmitted signal from feeding back into the transmitter</b>.</span> More feed line, resetting the radio or opening the squelch won't fix it.`);
+    }
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* swr-meter: solid-state radio, 50-ohm coax and an antenna whose impedance you slide; analog SWR meter, directional wattmeter,
+   power foldback, a loose connection (needle jumps) and an antenna tuner. config {presets:[{q, z ohms, loose, tuner, focus}]} */
+WIDGETS['swr-meter']=(el,c)=>{
+  const D=()=>({z:50,loose:false,tuner:false,focus:null});let K=null,jit=0;
+  el.classList.add('wg');
+  el.innerHTML=`<h3>SWR meter</h3><p class="small mute lead">Change the antenna's impedance and watch the meter, the reflected power and the radio's output.</p>
+  <svg class="circ swg" viewBox="0 0 300 170" role="img"></svg>
+  <label for="sw-z">Antenna impedance: <b class="swz"></b></label><input id="sw-z" type="range" data-k="z" data-log="10,250">
+  <div class="row" style="gap:8px;margin-top:10px"><button class="smb" style="flex:1" data-k="loose" data-v="!">Loosen a connector</button><button class="smb" style="flex:1" data-k="tuner" data-v="!">Antenna tuner</button></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.swg'),S=z=>z>=50?z/50:50/z;
+  function svg(st){
+    const s=Math.max(1,S(st.z)*(st.loose?1+jit:1)),seen=st.tuner?1:s,G=(s-1)/(s+1),fold=seen>2?Math.max(.15,2/seen):1,P=100*fold,ref=P*G*G;
+    const ang=-60+120*(1-1/seen),cx=150,cy=92,r=58,ax=cx+r*Math.sin(ang*Math.PI/180),ay=cy-r*Math.cos(ang*Math.PI/180);
+    let g=`<path d="M${cx-r*Math.sin(Math.PI/3)} ${cy-r*Math.cos(Math.PI/3)} A${r} ${r} 0 0 1 ${cx+r*Math.sin(Math.PI/3)} ${cy-r*Math.cos(Math.PI/3)}" class="rcw" style="stroke-width:3"/>`;
+    [[1,'1'],[1.5,'1.5'],[2,'2'],[3,'3'],[1e9,'∞']].forEach(([v,t])=>{const a=(-60+120*(1-1/v))*Math.PI/180;g+=`<path d="M${cx+(r-6)*Math.sin(a)} ${cy-(r-6)*Math.cos(a)} L${cx+r*Math.sin(a)} ${cy-r*Math.cos(a)}" class="rcw"/>`+twTxt(cx+(r+10)*Math.sin(a),cy-(r+10)*Math.cos(a)+4,t,'middle',11,'fcax')});
+    g+=`<path d="M${cx} ${cy} L${ax} ${ay}" class="twneedle"/><circle cx="${cx}" cy="${cy}" r="4" class="fcpt"/>`+twTxt(cx,cy+18,'SWR '+fmt(seen,3)+':1','middle',14,'lbl');
+    g+=`<rect x="8" y="128" width="58" height="30" rx="5" class="iqblk"/>`+twTxt(37,147,'radio','middle',11);
+    if(st.tuner)g+=`<rect x="74" y="132" width="34" height="22" rx="4" class="iqblk sw"/>`+twTxt(91,147,'tuner','middle',9);
+    g+=`<path d="M${st.tuner?108:66} 143 H250" class="rcw" style="stroke:#c47a2c;stroke-width:4"/>`+(st.loose?`<circle cx="200" cy="143" r="7" class="twloose"/>`:'')+`<path d="M250 143 V112 M238 112 h24" class="rcw" style="stroke-width:3"/>`+twTxt(268,140,Math.round(st.z)+' Ω','start',10,'fcax');
+    g+=twTxt(8,18,'forward '+fmt(P,3)+' W','start',11,'fcax')+twTxt(8,32,'reflected '+fmt(ref,2)+' W','start',11,'fcax')+twTxt(292,18,'radio output','end',10,'fcax')+`<rect x="232" y="24" width="60" height="10" rx="4" class="plbg"/><rect x="232" y="24" width="${60*fold}" height="10" rx="4" class="${fold<1?'plover':'plok'}"/>`;
+    sv.innerHTML=g;sv.setAttribute('aria-label',`SWR ${fmt(seen,3)} to 1, ${fmt(P,3)} watts forward`);return{s,seen,fold,P,ref}
+  }
+  function draw(st){
+    const H=hlf(st),o=svg(st);el.querySelector('.swz').textContent=Math.round(st.z)+' Ω';let say=[],v='';
+    let eq=st.tuner?`Tuner: radio sees <em>1:1</em>`:o.s<1.05?'<em>1:1</em>: perfect match':`<em>${fmt(o.s,3)}:1</em>: impedance mismatch`;
+    say.push(`<span${H('what')}>Standing wave ratio is <b>a measure of how well a load is matched to a transmission line</b>.</span> <span${H('one')}>A reading of <b>1:1</b> means a perfect impedance match between antenna and feed line (slide to 50 Ω).</span> <span${H('mis')}>A reading like 4:1 means an <b>impedance mismatch</b>, not a gain or loss in dB.</span>`);
+    say.push(`<span${H('fold')}>Past about 2:1 the radio turns itself down: low RF power output from a solid-state transceiver points to <b>high SWR</b>. It does that <b>to protect the RF output amplifier transistors</b> from the reflected power.</span>`);
+    say.push(`<span${H('watt')}>The instrument here is a <b>directional wattmeter</b>: forward ${fmt(o.P,3)} W, reflected ${fmt(o.ref,2)} W gives the SWR. A voltmeter or ohmmeter can't.</span>`);
+    if(st.loose)say.unshift(`<span${H('loose')}>The needle won't sit still: erratic changes in SWR come from a <b>loose connection in the antenna or feed line</b>.</span>`);
+    if(st.tuner)say.unshift(`<span${H('tuner')}>What does an antenna tuner (coupler) do? <b>It matches the antenna system impedance to the transceiver's output impedance</b>, so the radio sees 1:1 and gives full power. It doesn't pick antennas or tune in stations.</span>`);
+    if(o.fold<1)v='<div class="verdict no">High SWR: the radio has cut its own power.</div>';
+    eq=twFoc(eq,{fold:'High SWR: <em>output cut back</em>',watt:'Measure it: <em>directional wattmeter</em>',loose:'Jumping needle: <em>loose connection</em>',what:'SWR: <em>how well matched</em>'},st);
+    wsay(res,eq,say,v);
+  }
+  K=kit(el,c,D,draw,sv);
+  const tick=()=>{if(!el.isConnected)return;if(K.st.loose&&!reduceMotion()&&!document.hidden){jit=Math.random()*2.5;svg(K.st)}setTimeout(tick,180)};tick();
+};
+
+/* coax-lab: 100 ft of coax carrying 100 W; cable (RG-58, RG-213, hardline), solid or foam, frequency slider, loss turned to heat;
+   sun and water on the jacket; PL-259 vs Type N against frequency. config {presets:[{q, tab loss|wet|plug, cab rg58|rg213|hard, foam, f MHz, yrs, uv, plug pl|n, focus}]} */
+WIDGETS['coax-lab']=(el,c)=>{
+  const D=()=>({tab:'loss',cab:'rg58',foam:false,f:146,yrs:2,uv:true,plug:'pl',focus:null});
+  const CAB={rg58:['RG-58',.42],rg213:['RG-213',.19],hard:['Hardline (air)',.05]};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Coax lab</h3><p class="small mute lead">Send 100 watts down 100 feet of cable. Change the cable, the frequency and the weather.</p>
+  ${tabRow('tab',{loss:'Loss',wet:'Sun and water',plug:'Connectors'})}
+  <div data-show="tab=loss"><div class="seg" role="group" aria-label="Cable">${Object.entries(CAB).map(([k,v])=>`<button data-k="cab" data-v="${k}">${v[0]}</button>`).join('')}</div></div>
+  <svg class="circ cxg" viewBox="0 0 300 150" role="img"></svg>
+  <div data-show="tab=loss|plug"><label for="cx-f">Frequency: <b class="cxf"></b></label><input id="cx-f" type="range" data-k="f" data-log="1,3000"></div>
+  <div data-show="tab=loss"><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="foam" data-v="!">Foam dielectric</button></div></div>
+  <div data-show="tab=wet"><label for="cx-y">Years outdoors: <b class="cxy"></b></label><input id="cx-y" type="range" min="0" max="10" step="1" data-k="yrs">
+    <div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="uv" data-v="!">UV-resistant jacket</button></div></div>
+  <div data-show="tab=plug"><div class="seg" role="group" aria-label="Connector"><button data-k="plug" data-v="pl">PL-259</button><button data-k="plug" data-v="n">Type N</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.cxg');
+  const loss=(st)=>{let a=CAB[st.cab][1]*Math.sqrt(st.f)*(st.foam&&st.cab!=='hard'?.72:1);return a};
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='',v='';el.querySelector('.cxf').textContent=st.f>=1000?fmt(st.f/1000,3)+' GHz':fmt(st.f,3)+' MHz';
+    if(st.tab==='loss'){
+      const L=loss(st),out=100*10**(-L/10),heat=100-out;
+      g+=`<rect x="10" y="40" width="44" height="34" rx="5" class="iqblk"/>`+twTxt(32,61,'100 W','middle',11);
+      g+=`<rect x="54" y="50" width="196" height="14" rx="7" class="twcoax" style="${st.cab==='hard'?'fill:#a9a28c;':''}"/><rect x="54" y="50" width="196" height="14" rx="7" class="twheat" style="opacity:${Math.min(.9,heat/80)}"/>`;
+      g+=`<rect x="250" y="40" width="40" height="34" rx="5" class="iqblk"/>`+twTxt(270,61,fmt(out,3)+' W','middle',11);
+      g+=twTxt(152,40,'50 Ω '+CAB[st.cab][0]+(st.foam&&st.cab!=='hard'?', foam':st.cab==='hard'?'':', solid'),'middle',10,'fcax')+twTxt(152,84,fmt(heat,3)+' W warms the cable','middle',11,'lbl');
+      const X=f=>20+Math.log10(f)/Math.log10(3000)*260,Y=l=>140-l*1.8;let ax=`<line x1="20" x2="280" y1="140" y2="140" class="fcgr"/>`;
+      Object.keys(CAB).forEach(k=>{const p=[];for(let i=0;i<=60;i++){const f=10**(i/60*Math.log10(3000));p.push([X(f),Math.max(98,Y(CAB[k][1]*Math.sqrt(f)*(st.foam&&k!=='hard'?.72:1)))])}ax+=`<path d="${pth(p)}" class="${k===st.cab?'fccur':'iqpath'}"/>`});
+      ax+=`<circle cx="${X(st.f)}" cy="${Math.max(98,Y(L))}" r="4" class="fcpt"/>`+twTxt(22,104,'loss rises with frequency','start',9,'fcax');
+      [1,10,100,1000].forEach(f=>ax+=twTxt(X(f),150,f>=1000?'1 GHz':f+' MHz','middle',9,'fcax'));
+      g+=ax;sv.innerHTML=g;sv.setAttribute('aria-label',`${CAB[st.cab][0]} at ${fmt(st.f,3)} MHz: ${fmt(L,2)} dB loss`);
+      eq=`${fmt(L,2)} dB lost: <em>${fmt(heat,3)} W of heat</em>`;
+      say.push(`<span${H('heat')}>What happens to power lost in a feed line? <b>It is converted into heat</b>. It doesn't raise the SWR or radiate.</span> <span${H('freq')}>Raise the frequency: <b>the loss increases</b>. The impedance stays 50 ohms.</span> <span${H('z')}>The most common impedance of coax in amateur radio is <b>50 ohms</b>.</span>`);
+      say.push(`<span${H('213')}>RG-58 vs RG-213: <b>RG-213 cable has less loss at a given frequency</b> (it's fatter).</span> <span${H('foam')}>Foam vs solid dielectric: <b>it has less loss per foot</b>.</span> <span${H('hard')}>Lowest loss of all: <b>air-insulated hardline</b>.</span>`);
+    }
+    if(st.tab==='wet'){
+      el.querySelector('.cxy').textContent=st.yrs+(st.yrs===1?' year':' years');const dmg=st.uv?0:Math.min(1,st.yrs/6),wet=Math.max(0,dmg-.3)/.7;
+      g+=`<circle cx="40" cy="30" r="14" class="spsun"/>`+(st.uv?'':Array.from({length:4},(_,i)=>`<path d="M${60+i*50} 38 l12 20" class="twm"/>`).join(''));
+      g+=`<rect x="20" y="70" width="260" height="26" rx="13" class="twcoax"/>`;
+      for(let i=0;i<Math.round(dmg*10);i++)g+=`<path d="M${34+i*24} 70 l6 8 l-4 6" class="twcrack"/>`;
+      if(wet>0)for(let i=0;i<Math.round(wet*8);i++)g+=`<circle cx="${60+i*26}" cy="${83+Math.sin(i)*4}" r="${3+wet*2}" class="twdrop"/>`;
+      g+=twTxt(150,118,st.uv?'jacket intact: dry inside':dmg<.3?'jacket fading':'cracked jacket: water inside','middle',11,'lbl')+twTxt(150,136,'loss '+(wet>0?'climbing, cable failing':'normal'),'middle',10,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',st.uv?'UV-resistant jacket, dry cable':`Jacket ${Math.round(dmg*100)}% damaged`);
+      eq=wet>0?'<em>Moisture</em>: cable failing':st.uv?'UV-resistant: <em>dry</em>':'<em>Sun</em> working on the jacket';
+      say.push(`<span${H('uv')}>Why a UV-resistant jacket? <b>Ultraviolet light can damage the jacket and allow water to enter the cable</b>. Turn the resistant jacket off and let the years go by.</span>`);
+      say.push(`<span${H('wet')}>What makes coax fail? <b>Moisture contamination</b>. Water in the braid and dielectric raises the loss until the cable is useless.</span>`);
+    }
+    if(st.tab==='plug'){
+      const X=f=>20+Math.log10(f)/Math.log10(3000)*260,lim=st.plug==='pl'?400:3000;
+      g+=`<rect x="${X(1)}" y="40" width="${X(400)-X(1)}" height="16" rx="5" class="plok"/><rect x="${X(400)}" y="40" width="${X(3000)-X(400)}" height="16" rx="5" class="${st.plug==='pl'?'plover':'plok'}" style="opacity:${st.plug==='pl'?.5:1}"/>`;
+      g+=`<line x1="${X(400)}" x2="${X(400)}" y1="30" y2="66" class="pllim"/>`+twTxt(X(400),78,'400 MHz','middle',10,'fcax')+twTxt(X(10),34,'HF','middle',10,'fcax')+twTxt(X(146),34,'VHF','middle',10,'fcax')+twTxt(X(1200),34,'UHF and up','middle',10,'fcax');
+      g+=`<circle cx="${X(st.f)}" cy="48" r="6" class="fcpt"/>`;
+      g+=st.plug==='pl'?`<rect x="110" y="96" width="60" height="30" rx="4" class="iqblk"/><path d="M170 102 h30 v18 h-30" class="rcw"/>`+twTxt(140,116,'PL-259','middle',11)+twTxt(240,116,'threaded, not sealed','start',9,'fcax'):`<rect x="110" y="96" width="70" height="30" rx="4" class="iqblk sw"/><path d="M180 104 h20 v14 h-20" class="rcw"/>`+twTxt(145,116,'Type N','middle',11)+twTxt(240,116,'to microwaves','start',9,'fcax');
+      const ok=st.f<=lim;sv.innerHTML=g;sv.setAttribute('aria-label',`${st.plug==='pl'?'PL-259':'Type N'} at ${fmt(st.f,3)} MHz: ${ok?'fine':'poor'}`);
+      eq=ok?`${st.plug==='pl'?'PL-259':'Type N'}: <em>fine here</em>`:'PL-259 above 400 MHz: <em>poor</em>';
+      if(!ok)v='<div class="verdict no">Use a Type N above 400 MHz.</div>';
+      say.push(`<span${H('pl')}>PL-259 connectors? <b>They are commonly used at HF and VHF frequencies</b>. They are not watertight, not for microwaves, and not bayonet type.</span> <span${H('n')}>The connector most suitable above 400 MHz is the <b>Type N</b>.</span>`);
+    }
+    eq=twFoc(eq,{heat:'Lost power: <em>heat</em>',freq:'Higher frequency: <em>more loss</em>',z:'Coax: <em>50 ohms</em>',213:'RG-213: <em>less loss</em> than RG-58',foam:'Foam: <em>less loss per foot</em>',hard:'Lowest loss: <em>hardline</em>',pl:'PL-259: <em>HF and VHF</em>',n:'Above 400 MHz: <em>Type N</em>'},st);
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* antenna-tune (antenna length rules): dipole length against resonant frequency, a loading coil on a mobile whip, a handheld's antenna
+   length against efficiency (19 inches = quarter wave on 2 m), and 1/4 vs 5/8 wave mobile whips. config {presets:[{q, tab dip|coil|hand|whip, len ft, coil, inch, kind q|f, focus}]} */
+WIDGETS['antenna-tune']=(el,c)=>{
+  const D=()=>({tab:'dip',len:16.5,coil:false,inch:6,kind:'q',focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Antenna length</h3><p class="small mute lead">Trim the wire, add a coil, change the whip. Watch where it resonates and how well it radiates.</p>
+  ${tabRow('tab',{dip:'Dipole',coil:'Loading coil',hand:'Handheld',whip:'Mobile whip'})}
+  <svg class="circ atg" viewBox="0 0 300 150" role="img"></svg>
+  <div data-show="tab=dip"><label for="at-l">Dipole length: <b class="atl"></b></label><input id="at-l" type="range" min="14" max="19" step="0.1" data-k="len"></div>
+  <div data-show="tab=coil"><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="coil" data-v="!">Insert a loading coil</button></div></div>
+  <div data-show="tab=hand"><label for="at-i">Antenna on the handheld: <b class="ati"></b></label><input id="at-i" type="range" min="2" max="20" step="1" data-k="inch"></div>
+  <div data-show="tab=whip"><div class="seg" role="group" aria-label="Whip"><button data-k="kind" data-v="q">1/4 wave</button><button data-k="kind" data-v="f">5/8 wave</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.atg');
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='',v='';
+    if(st.tab==='dip'){
+      const f=468/st.len,w=st.len/19*240;el.querySelector('.atl').textContent=fmt(st.len,3)+' ft';
+      g+=`<path d="M${150-w/2} 40 H${150+w/2}" class="rcw" style="stroke-width:4"/><path d="M150 40 V70" class="rcw"/><circle cx="150" cy="40" r="4" class="fcpt"/>`+twTxt(150,30,fmt(st.len,3)+' feet','middle',11,'fcax');
+      const X=x=>20+(x-24)/10*260;g+=`<line x1="20" x2="280" y1="120" y2="120" class="fcgr"/><rect x="${X(28)}" y="96" width="${X(29.7)-X(28)}" height="24" class="fchl"/>`+twTxt((X(28)+X(29.7))/2,92,'10 m band','middle',9,'fcax');
+      g+=`<circle cx="${X(f)}" cy="120" r="6" class="fcpt"/>`+twTxt(150,76,'resonates at '+fmt(f,3)+' MHz','middle',12,'lbl')+`<path d="M${X(f)} 112 V100" class="rcw"/>`;
+      [24,26,28,30,32,34].forEach(m=>g+=`<path d="M${X(m)} 120 v4" class="rcw"/>`+twTxt(X(m),134,m,'middle',8,'fcax'));
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Dipole ${st.len} feet, resonant at ${fmt(f,3)} MHz`);
+      eq=`${fmt(st.len,3)} ft: <em>${fmt(f,3)} MHz</em>`;
+      say.push(`<span${H('short')}>What increases the resonant frequency of a dipole? <b>Shortening it</b>. Slide it shorter and the dot moves up. Lengthening it, coils in the wires or capacitive loading at the ends all lower it.</span>`);
+    }
+    if(st.tab==='coil'){
+      const f=st.coil?7.2:29;
+      g+=`<rect x="150" y="122" width="130" height="14" rx="5" class="cabody"/>`+twTxt(215,148,'car roof','middle',9,'fcax')+`<path d="M215 122 V${st.coil?82:20}" class="rcw" style="stroke-width:3"/>`;
+      if(st.coil){let d='M215 82';for(let i=0;i<6;i++)d+=` a8 3 0 1 1 0 -6`;g+=`<path d="${d}" class="rcw" style="stroke-width:2.5"/><path d="M215 46 V20" class="rcw" style="stroke-width:3"/>`+twTxt(231,66,'coil','start',10,'lbl')}
+      g+=twTxt(30,30,'same 8 ft whip','start',10,'fcax')+twTxt(30,48,st.coil?'acts electrically longer':'resonates high','start',11,'lbl')+twTxt(30,66,'resonant at '+f+' MHz','start',11,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',st.coil?'Whip with loading coil, resonant on 40 meters':'Plain whip, resonant near 29 MHz');
+      eq=st.coil?'Coil in: <em>electrically longer</em>':'No coil: <em>29 MHz</em>';
+      say.push(`<span${H('coil')}>Antenna loading means <b>electrically lengthening by inserting inductors in radiating elements</b>. The coil lets a short whip resonate on a low band (here 40 meters).</span> A resistor, a spring or stronger elements aren't loading.`);
+    }
+    if(st.tab==='hand'){
+      const q=2808/146,eff=Math.min(1,(st.inch/q)**1.6),res1=Math.abs(st.inch-q)<.9;el.querySelector('.ati').textContent=st.inch+' inches';
+      g+=`<rect x="120" y="96" width="34" height="50" rx="6" class="iqblk"/><path d="M${144} 96 V${96-st.inch*4}" class="rcw" style="stroke-width:${st.inch<8?5:3}"/>`;
+      if(st.inch<8)g+=twTxt(116,80,'short flexible','end',10,'fcax');
+      g+=`<path d="M250 96 V${96-q*4}" class="rcw" style="stroke-dasharray:4 4;opacity:.5"/>`+twTxt(250,12,'19 in = 1/4 wave','middle',9,'fcax');
+      g+=`<rect x="20" y="20" width="70" height="12" rx="5" class="plbg"/><rect x="20" y="20" width="${70*eff}" height="12" rx="5" class="${eff<.5?'plover':'plok'}"/>`+twTxt(20,46,'efficiency '+Math.round(eff*100)+'%','start',10,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${st.inch} inch antenna on 2 meters, ${Math.round(eff*100)} percent`);
+      eq=res1?'19 inches: <em>resonant quarter-wave</em>':st.inch<8?'Short flexible antenna: <em>low efficiency</em>':`${st.inch} in: <em>${Math.round(eff*100)}%</em>`;
+      say.push(`<span${H('eff')}>A handheld's short flexible antenna, compared to a full-sized quarter-wave: <b>it has low efficiency</b>.</span> It still works on digital and analog, and it isn't circularly polarized.`);
+      say.push(`<span${H('q')}>Why is a 19-inch vertical so common on 2 meters? <b>It is a resonant quarter-wave</b>: 2808 / 146 MHz = ${fmt(q,3)} inches.</span> Not a half-wave, and not high gain.`);
+    }
+    if(st.tab==='whip'){
+      const f=st.kind==='f',lobe=[];for(let i=0;i<=90;i++){const a=i*Math.PI/180;let r=f?Math.cos(a)**3:Math.cos(a)*.72;r*=135;lobe.push([150+r*Math.cos(a),110-r*Math.sin(a)])}
+      const mir=lobe.map(([x,y])=>[300-x,y]).reverse();
+      g+=`<rect x="80" y="110" width="140" height="10" rx="4" class="cabody"/><path d="${pth(lobe)} ${pth(mir).replace('M','L')}" class="pvpat"/><path d="M150 110 V${f?40:70}" class="rcw" style="stroke-width:3"/>`+twTxt(150,140,f?'5/8 wave: more power toward the horizon':'1/4 wave','middle',11,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label',f?'Five eighths wave pattern, lower and longer':'Quarter wave pattern');
+      eq=f?'5/8 wave: <em>more gain</em>':'1/4 wave: <em>baseline</em>';
+      say.push(`<span${H('gain')}>The advantage of a 5/8-wavelength whip for VHF or UHF mobile over a 1/4-wave: <b>it has more gain</b>. The pattern squashes toward the horizon, where the other stations are.</span> It doesn't radiate higher or fix the SWR.`);
+    }
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* sig-width (bandwidth ladder): CW, SSB, FM and fast-scan TV as bars on a log width scale with a close-up of the chosen one beside
+   the next narrower; and an SSB receive filter against noise (best at 2400 Hz). config {presets:[{q, tab lad|filt, m cw|ssb|fm|tv, fw Hz, focus}]} */
+WIDGETS['sig-width']=(el,c)=>{
+  const D=()=>({tab:'lad',m:'ssb',fw:2400,focus:null});
+  const M={cw:['CW',150,'150 Hz','CW'],ssb:['SSB voice',3000,'3 kHz','SSB'],fm:['FM voice',12500,'10 to 15 kHz','FM'],tv:['Fast-scan TV',6e6,'about 6 MHz','TV']};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>How wide is each signal?</h3><p class="small mute lead">Pick a signal. Each step up the ladder is a big jump.</p>
+  ${tabRow('tab',{lad:'Widths',filt:'SSB receive filter'})}
+  <div data-show="tab=lad"><div class="seg" role="group" aria-label="Signal">${Object.entries(M).map(([k,v])=>`<button data-k="m" data-v="${k}">${v[3]}</button>`).join('')}</div></div>
+  <svg class="circ sig" viewBox="0 0 300 160" role="img"></svg>
+  <div data-show="tab=filt"><label for="sg-f">Receiver filter: <b class="sgf"></b></label><input id="sg-f" type="range" min="500" max="5000" step="100" data-k="fw"></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.sig');
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='';
+    if(st.tab==='lad'){
+      const X=w=>40+Math.log10(w/100)/5*240,ks=Object.keys(M);
+      ks.forEach((k,i)=>{const y=14+i*20,on=k===st.m,xe=X(M[k][1]);g+=`<rect x="40" y="${y}" width="${Math.max(3,xe-40)}" height="14" rx="4" class="${on?'twbe':'plbg'}"/>`+twTxt(36,y+11,M[k][3],'end',10,on?'lbl':'fcax')+(xe>220?(on?`<text class="ccin" x="${xe-4}" y="${y+11}">${M[k][2]}</text>`:twTxt(xe-4,y+11,M[k][2],'end',9,'fcax')):twTxt(xe+4,y+11,M[k][2],'start',9,'fcax'))});
+      [100,1e3,1e4,1e5,1e6,1e7].forEach(w=>g+=`<line x1="${X(w)}" x2="${X(w)}" y1="94" y2="98" class="rcw"/>`+twTxt(X(w),106,w>=1e6?w/1e6+' MHz':w>=1e3?w/1e3+' kHz':w+' Hz','middle',8,'fcax'));
+      g+=`<line x1="30" x2="280" y1="94" y2="94" class="fcgr"/>`;
+      const i=ks.indexOf(st.m),W=M[st.m][1],span=W*1.6,Xl=f=>150+f/span*260;
+      g+=twTxt(20,124,'close-up','start',9,'fcax')+`<line x1="20" x2="280" y1="150" y2="150" class="fcgr"/><path d="M${Xl(-W/2)} 150 C${Xl(-W/2)} 118, ${Xl(W/2)} 118, ${Xl(W/2)} 150" class="twsig" style="opacity:.55"/>`;
+      if(i>0){const w=M[ks[i-1]][1];g+=`<path d="M${Xl(-w/2)} 150 C${Xl(-w/2)} 124, ${Xl(w/2)} 124, ${Xl(w/2)} 150" class="twsig" style="fill:var(--red);opacity:.7"/>`+twTxt(150,116,`${M[ks[i-1]][0]} fits inside, ${fmt(W/w,2)} times over`,'middle',9,'fcax')}
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${M[st.m][0]} is ${M[st.m][2]} wide`);
+      eq=`${M[st.m][0]}: <em>${M[st.m][2]}</em>`;
+      say.push(`<span${H('cw')}>Narrowest of all: <b>CW</b>, about <b>150 Hz</b>.</span> <span${H('ssb')}>A typical SSB voice signal is about <b>3 kHz</b> wide.</span> <span${H('fm')}>FM voice on VHF repeaters: <b>between 10 and 15 kHz</b>.</span> <span${H('tv')}>AM fast-scan TV: <b>about 6 MHz</b>.</span>`);
+      say.push(`<span${H('vs')}>SSB compared to FM: <b>SSB signals have narrower bandwidth</b>. Not easier to tune, and no better against interference or SWR.</span>`);
+    }
+    if(st.tab==='filt'){
+      el.querySelector('.sgf').textContent=st.fw+' Hz';const pass=Math.min(st.fw,2400)/2400,noise=st.fw/2400,q=pass/Math.sqrt(noise),best=Math.abs(st.fw-2400)<100;
+      const X=f=>20+f/5000*260;const r=seeded(2),nz=[];for(let i=0;i<=130;i++)nz.push([20+i*2,140-6-r()*8]);
+      g+=`<path d="${pth(nz)}" class="iqpath"/><path d="M${X(300)} 140 C${X(500)} 40, ${X(2400)} 40, ${X(2700)} 140" class="twsig" style="opacity:.55"/>`+twTxt(X(1500),36,'voice','middle',10,'fcax');
+      g+=`<rect x="${X(300)}" y="20" width="${X(300+st.fw)-X(300)}" height="120" class="fchl"/><line x1="20" x2="280" y1="140" y2="140" class="fcgr"/>`;
+      [0,1000,2000,3000,4000,5000].forEach(f=>g+=twTxt(X(f),154,f?f/1000+' kHz':'0','middle',8,'fcax'));
+      g+=`<rect x="200" y="8" width="80" height="10" rx="4" class="plbg"/><rect x="200" y="8" width="${80*q}" height="10" rx="4" class="${best?'plok':'twbe'}"/>`+twTxt(196,17,'signal-to-noise','end',9,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${st.fw} hertz filter, signal to noise ${Math.round(q*100)} percent of best`);
+      eq=best?'<em>2400 Hz</em>: best for SSB':st.fw<2400?`${st.fw} Hz: <em>cuts the voice</em>`:`${st.fw} Hz: <em>lets in noise</em>`;
+      say.push(`<span${H('filt')}>The receive filter with the best signal-to-noise ratio for SSB is <b>2400 Hz</b>: just wide enough for the voice. Narrower (500 or 1000 Hz) chops the voice; wider (5000 Hz) adds noise.</span>`);
+    }
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
 };
 /*TW-END*/
 function coreHtml(c){

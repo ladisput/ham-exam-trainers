@@ -33,61 +33,48 @@
   ]
  },
  "widget": {
-  "type": "match",
+  "type": "fm-mic",
   "config": {
-   "left": "Report",
-   "right": "Answer",
-   "pairs": [
-    [
-     "FM audio drops out on voice peaks",
-     "You're talking too loudly"
-    ],
-    [
-     "You're over-deviating on FM",
-     "Talk farther from the mic"
-    ],
-    [
-     "SSB audio sounds distorted",
-     "Too much mic gain"
-    ],
-    [
-     "An FM station is slightly off frequency",
-     "The audio becomes distorted"
-    ],
-    [
-     "Your signal feeds back into the mic cable",
-     "A clip-on ferrite choke"
-    ],
-    [
-     "Distorted through the repeater",
-     "Off frequency, too loud, or a bad spot"
-    ]
-   ],
    "presets": [
     {
      "q": "T2B05",
-     "i": 0
+     "tab": "fm",
+     "loud": 90,
+     "dist": 2,
+     "focus": "loud"
     },
     {
      "q": "T4B01",
-     "i": 2,
-     "from": "r"
+     "tab": "ssb",
+     "gain": 85,
+     "focus": "gain"
     },
     {
      "q": "T4B04",
-     "i": 3
+     "tab": "off",
+     "off": 3,
+     "focus": "off"
     },
     {
      "q": "T7B01",
-     "i": 1
+     "tab": "fm",
+     "loud": 70,
+     "dist": 2,
+     "focus": "far"
     },
     {
      "q": "T7B10",
-     "i": 5
+     "tab": "rpt",
+     "f1": true,
+     "f2": true,
+     "f3": true,
+     "focus": "all"
     },
     {
      "q": "T7B11",
-     "i": 4
+     "tab": "rf",
+     "choke": true,
+     "focus": "choke"
     }
    ]
   }

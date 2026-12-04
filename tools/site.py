@@ -263,6 +263,11 @@ TW_VIEWS = {
     "part-jobs": {"tab": ("sup", "dio", "sw", "ic"), "blk": ("wall", "xf", "rect", "reg"), "dev": ("tr", "relay")},
     "lead-bench": {"tab": ("dio", "bjt", "fet"), "lead": ("a", "k", "e", "b", "c", "g", "d", "s")},
     "radio-chain": {"blk": ("sens", "sel", "osc", "vfo", "mix", "xvt", "mod")},
+    "fm-mic": {"tab": ("fm", "ssb", "off", "rpt", "rf")},
+    "swr-meter": {},
+    "coax-lab": {"tab": ("loss", "wet", "plug"), "cab": ("rg58", "rg213", "hard"), "plug": ("pl", "n")},
+    "antenna-tune": {"tab": ("dip", "coil", "hand", "whip"), "kind": ("q", "f")},
+    "sig-width": {"tab": ("lad", "filt"), "m": ("cw", "ssb", "fm", "tv")},
 }
 
 # band edges in kHz for band-tuner presets (the full plan is USPLAN in app/template.html)

@@ -29,57 +29,38 @@
   ]
  },
  "widget": {
-  "type": "scenario",
+  "type": "antenna-tune",
   "config": {
-   "heading": "Change the antenna",
-   "lead": "Pick a change to see what it does.",
-   "situations": [
-    {
-     "label": "Shorten a dipole",
-     "title": "Resonant frequency goes up",
-     "text": "Shortening a dipole increases its resonant frequency. Lengthening it, coils in series with the wires, or capacitive loading at the ends don't."
-    },
-    {
-     "label": "Insert a coil in the radiating element",
-     "title": "Loading: electrically longer",
-     "text": "Antenna loading means electrically lengthening the antenna by inserting inductors in its radiating elements. Not a resistor and not a spring."
-    },
-    {
-     "label": "Use the short flexible antenna on a handheld",
-     "title": "Low efficiency",
-     "text": "Compared to a full-sized quarter-wave antenna, a handheld's short flexible antenna has low efficiency."
-    },
-    {
-     "label": "Put a 19-inch vertical on 2 meters",
-     "title": "A resonant quarter wave",
-     "text": "On 2 meters, 19 inches is a resonant quarter wave. That's why it's so common, not for high gain."
-    },
-    {
-     "label": "Swap a 1/4-wave mobile whip for a 5/8-wave",
-     "title": "More gain",
-     "text": "For VHF or UHF mobile, a 5/8-wavelength whip has more gain than a 1/4-wave antenna."
-    }
-   ],
    "presets": [
     {
-     "q": "T9A05",
-     "s": 0
-    },
-    {
      "q": "T9A02",
-     "s": 1
+     "tab": "coil",
+     "coil": true,
+     "focus": "coil"
     },
     {
      "q": "T9A04",
-     "s": 2
+     "tab": "hand",
+     "inch": 4,
+     "focus": "eff"
+    },
+    {
+     "q": "T9A05",
+     "tab": "dip",
+     "len": 15,
+     "focus": "short"
     },
     {
      "q": "T9A08",
-     "s": 3
+     "tab": "hand",
+     "inch": 19,
+     "focus": "q"
     },
     {
      "q": "T9A09",
-     "s": 4
+     "tab": "whip",
+     "kind": "f",
+     "focus": "gain"
     }
    ]
   }
