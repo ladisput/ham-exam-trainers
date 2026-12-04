@@ -1,0 +1,159 @@
+{
+ "id": "semiconductors",
+ "exam": "general",
+ "title": "Diodes, transistors and tubes",
+ "idea": "Diodes turn on at their threshold: germanium 0.3 V, silicon 0.7 V; an LED lights forward biased. A transistor switch lives at cutoff or saturation. A MOSFET's gate is insulated; a tube's control grid sets the electron flow and its screen grid cuts capacitance.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Device",
+    "Remember"
+   ],
+   [
+    "Germanium diode",
+    "About 0.3 V"
+   ],
+   [
+    "Silicon diode",
+    "About 0.7 V"
+   ],
+   [
+    "LED",
+    "Forward biased to emit light"
+   ],
+   [
+    "Transistor switch",
+    "Saturation and cutoff"
+   ],
+   [
+    "MOSFET",
+    "Thin insulating layer between gate and channel"
+   ],
+   [
+    "Control grid",
+    "Regulates electron flow"
+   ],
+   [
+    "Screen grid",
+    "Reduces grid-to-plate capacitance"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "bias-lab",
+  "config": {
+   "presets": [
+    {
+     "q": "G6A03",
+     "tab": "diode",
+     "part": "ge",
+     "v": 0.3,
+     "focus": "ge"
+    },
+    {
+     "q": "G6A05",
+     "tab": "diode",
+     "part": "si",
+     "v": 0.7,
+     "focus": "si"
+    },
+    {
+     "q": "G6B08",
+     "tab": "diode",
+     "part": "led",
+     "v": 2,
+     "focus": "led"
+    },
+    {
+     "q": "G6A07",
+     "tab": "bjt",
+     "drive": 90,
+     "focus": "sw"
+    },
+    {
+     "q": "G6A09",
+     "tab": "mos",
+     "g": 6,
+     "focus": "ox"
+    },
+    {
+     "q": "G6A10",
+     "tab": "tube",
+     "grid": -3,
+     "focus": "grid"
+    },
+    {
+     "q": "G6A12",
+     "tab": "tube",
+     "scr": true,
+     "focus": "scr"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Germanium",
+   "how": "0.3 V to turn on."
+  },
+  {
+   "term": "Silicon",
+   "how": "0.7 V to turn on."
+  },
+  {
+   "term": "Control grid",
+   "how": "Controls the electron flow."
+  },
+  {
+   "term": "Screen grid",
+   "how": "Shields grid from plate: less capacitance."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G6A03",
+   "wrong": "0.7 volts",
+   "why": "0.7 V is silicon."
+  },
+  {
+   "q": "G6A05",
+   "wrong": "0.3 volts",
+   "why": "0.3 V is germanium."
+  },
+  {
+   "q": "G6B08",
+   "wrong": "Reverse biased",
+   "why": "Reverse biased, an LED stays dark."
+  },
+  {
+   "q": "G6A07",
+   "wrong": "The active region (between cutoff and saturation)",
+   "why": "The active region is for amplifiers; a switch is fully on or off."
+  },
+  {
+   "q": "G6A09",
+   "wrong": "The gate is formed by a back-biased junction",
+   "why": "That is a JFET. A MOSFET's gate is insulated."
+  },
+  {
+   "q": "G6A10",
+   "wrong": "Screen grid",
+   "why": "The screen grid reduces capacitance; the control grid controls the flow."
+  },
+  {
+   "q": "G6A12",
+   "wrong": "To increase efficiency",
+   "why": "Its job is to cut grid-to-plate capacitance."
+  }
+ ],
+ "questions": [
+  "G6A03",
+  "G6A05",
+  "G6A07",
+  "G6A09",
+  "G6A10",
+  "G6A12",
+  "G6B08"
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "id": "sdr-iq",
+ "exam": "general",
+ "title": "SDR, I/Q and DDS",
+ "idea": "A software-defined radio splits the signal into I and Q, 90 degrees apart, and does filtering, detection and modulation in software. A DDS makes any frequency with crystal stability.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Question",
+    "Answer"
+   ],
+   [
+    "I to Q phase difference",
+    "90 degrees"
+   ],
+   [
+    "Advantage of I-Q modulation",
+    "All types of modulation can be created"
+   ],
+   [
+    "Done by SDR software",
+    "Filtering, detection, modulation: all these"
+   ],
+   [
+    "DDS",
+    "Variable frequency with crystal stability"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "iq-sdr",
+  "config": {
+   "presets": [
+    {
+     "q": "G7C09",
+     "tab": "iq",
+     "ph": 90,
+     "focus": "90"
+    },
+    {
+     "q": "G7C10",
+     "tab": "mod",
+     "m": "fm",
+     "focus": "any"
+    },
+    {
+     "q": "G7C11",
+     "tab": "sdr",
+     "blk": "det",
+     "focus": "sw"
+    },
+    {
+     "q": "G7C05",
+     "tab": "dds",
+     "f": 14,
+     "focus": "dds"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "I",
+   "how": "In phase: the reference copy."
+  },
+  {
+   "term": "Q",
+   "how": "Quadrature: the copy 90 degrees later."
+  },
+  {
+   "term": "DDS",
+   "how": "Frequency from numbers and one crystal clock."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G7C09",
+   "wrong": "180 degrees",
+   "why": "180 degrees is just an upside-down copy; I and Q are 90 apart."
+  },
+  {
+   "q": "G7C09",
+   "wrong": "Zero",
+   "why": "At zero degrees Q is the same as I and adds nothing."
+  },
+  {
+   "q": "G7C10",
+   "wrong": "The need for high resolution analog-to-digital converters is eliminated",
+   "why": "SDRs still need good converters; the advantage is any modulation."
+  },
+  {
+   "q": "G7C05",
+   "wrong": "Pure sine wave output",
+   "why": "A DDS output is stepped and needs filtering."
+  },
+  {
+   "q": "G7C05",
+   "wrong": "Extremely narrow tuning range",
+   "why": "A DDS tunes over a wide range."
+  }
+ ],
+ "questions": [
+  "G7C05",
+  "G7C09",
+  "G7C10",
+  "G7C11"
+ ]
+}
