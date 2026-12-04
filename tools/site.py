@@ -268,6 +268,9 @@ TW_VIEWS = {
     "coax-lab": {"tab": ("loss", "wet", "plug"), "cab": ("rg58", "rg213", "hard"), "plug": ("pl", "n")},
     "antenna-tune": {"tab": ("dip", "coil", "hand", "whip"), "kind": ("q", "f")},
     "sig-width": {"tab": ("lad", "filt"), "m": ("cw", "ssb", "fm", "tv")},
+    "prop-path": {"m": ("es", "duct", "aur", "knife", "met", "f2"), "band": ("10", "6", "2", "70"), "sun": ("hi", "lo"), "tod": ("day", "night")},
+    "wave-pol": {"tab": ("wave", "los", "iono", "dx"), "use": ("fm", "ssb")},
+    "weather-path": {"wx": ("clear", "fog", "rain")},
 }
 
 # band edges in kHz for band-tuner presets (the full plan is USPLAN in app/template.html)

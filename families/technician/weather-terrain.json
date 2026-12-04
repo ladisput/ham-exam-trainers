@@ -25,46 +25,27 @@
   ]
  },
  "widget": {
-  "type": "sort-bins",
+  "type": "weather-path",
   "config": {
-   "bins": [
-    "Absorbs it",
-    "Little effect"
-   ],
-   "cards": [
-    {
-     "t": "Rain on a microwave signal",
-     "bin": "Absorbs it",
-     "why": "Precipitation can decrease range at microwave frequencies."
-    },
-    {
-     "t": "Trees and leaves on a UHF signal",
-     "bin": "Absorbs it",
-     "why": "Vegetation absorbs UHF and microwave signals."
-    },
-    {
-     "t": "Fog on a 10 meter signal",
-     "bin": "Little effect",
-     "why": "Fog and rain have little effect on 10 and 6 meters."
-    },
-    {
-     "t": "Rain on a 6 meter signal",
-     "bin": "Little effect",
-     "why": "Fog and rain have little effect on 10 and 6 meters."
-    }
-   ],
    "presets": [
     {
      "q": "T3A02",
-     "t": 1
+     "f": 1296,
+     "wx": "clear",
+     "trees": true,
+     "focus": "veg"
     },
     {
      "q": "T3A07",
-     "t": 0
+     "f": 10000,
+     "wx": "rain",
+     "focus": "rain"
     },
     {
      "q": "T3A12",
-     "t": 2
+     "f": 50,
+     "wx": "rain",
+     "focus": "low"
     }
    ]
   }
