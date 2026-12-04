@@ -52,6 +52,20 @@ Status: `todo`, `doing`, `done`. Update this file at the end of every session, t
 | 33 | Grounding and lightning (`grounding-lightning`) | Safety | 8 | done |
 | 34 | RF exposure (`rf-exposure`) | Safety | 13 | done |
 
+## Technician upgrade: hands-on pages (Dec 2026)
+
+Brooke asked (2026-12-04) for the Technician family pages to match the General pages: a hands-on widget (sliders, live
+graphs, simulators) in place of each match, sort or text-scenario page, every widget still working the family's pool questions.
+Families already built on a calculator, ladder, triangle, circuit or band chart keep theirs.
+
+| Batch | Families | Widgets | Status |
+|---|---|---|---|
+| T-up 1 | units, capacitor-vs-inductor, resistance-vs-impedance, component-jobs, lead-names, radio-building-blocks | `meter-bench`, `store-lab`, `opposition`, `part-jobs`, `lead-bench`, `radio-chain` | done |
+| T-up 2 | you-sound-bad, swr, coax-connectors, antenna-length, bandwidth-ladder | | todo |
+| T-up 3 | which-propagation, polarization, weather-terrain | | todo |
+| T-up 4 | the-numbers, whos-responsible, control-types, only-when-exceptions, races-vs-ares | | todo |
+| T-up 5 | repeater-alphabet-soup, internet-linking, interference-whose-fix, grounding-lightning, rf-exposure | | todo |
+
 ## Reference pages
 
 | # | Exam | Page | Status |

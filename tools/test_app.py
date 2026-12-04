@@ -181,6 +181,11 @@ async def main():
                         for i in range(len(pairs)):
                             await pg.click(f'#widget .l[data-i="{i}"]'); await pg.click(f'#widget .r[data-i="{i}"]')
                         assert await pg.locator("#widget .r.ok").count() == len(pairs) and await pg.is_visible("#mtagain")
+                else:  # the hands-on widgets: the card renders and every chip shows its question and a result
+                    assert await pg.locator("#widget").count() == 1, f"{f['id']}: widget card missing"
+                    for i in range(await pg.locator("#widget .chip").count()):
+                        await pg.locator("#widget .chip").nth(i).click(); assert await pg.is_visible("#widget .wq"), f"{f['id']}: chip {i} shows no question"
+                        if exam == "technician": assert await pg.is_visible("#widget .wres .eq"), f"{f['id']}: chip {i} gives no result"
                 assert await pg.locator(".fq").count() == len(f["questions"])
                 await pg.screenshot(path=f"{out}/{exam}-family-{f['id']}.png", full_page=True)
             print("page errors:", errs or "none"); await b.close()

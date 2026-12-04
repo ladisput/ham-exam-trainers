@@ -25,72 +25,36 @@
   ]
  },
  "widget": {
-  "type": "sort-bins",
+  "type": "lead-bench",
   "config": {
-   "bins": [
-    "Diode",
-    "Bipolar",
-    "FET"
-   ],
-   "cards": [
-    {
-     "t": "Anode",
-     "bin": "Diode",
-     "why": "A diode's electrodes are the anode and cathode."
-    },
-    {
-     "t": "Cathode",
-     "bin": "Diode",
-     "why": "A diode's electrodes are the anode and cathode."
-    },
-    {
-     "t": "A stripe on the package",
-     "bin": "Diode",
-     "why": "The stripe marks a diode's cathode end."
-    },
-    {
-     "t": "Emitter",
-     "bin": "Bipolar",
-     "why": "Bipolar: emitter, base, collector."
-    },
-    {
-     "t": "Base",
-     "bin": "Bipolar",
-     "why": "Bipolar: emitter, base, collector."
-    },
-    {
-     "t": "Collector",
-     "bin": "Bipolar",
-     "why": "Bipolar: emitter, base, collector."
-    },
-    {
-     "t": "Gate",
-     "bin": "FET",
-     "why": "FET: gate, drain, source."
-    },
-    {
-     "t": "Drain",
-     "bin": "FET",
-     "why": "FET: gate, drain, source."
-    },
-    {
-     "t": "Source",
-     "bin": "FET",
-     "why": "FET: gate, drain, source."
-    }
-   ],
    "presets": [
     {
      "q": "T6B05",
-     "t": 6
+     "tab": "fet",
+     "lead": "g",
+     "focus": "gds"
+    },
+    {
+     "q": "T6B06",
+     "tab": "dio",
+     "lead": "k",
+     "focus": "stripe"
+    },
+    {
+     "q": "T6B08",
+     "tab": "fet",
+     "focus": "name"
     },
     {
      "q": "T6B09",
-     "t": 0
+     "tab": "dio",
+     "focus": "ak"
     },
     {
      "q": "T6B12",
-     "t": 3
+     "tab": "bjt",
+     "lead": "b",
+     "focus": "ebc"
     }
    ]
   }
