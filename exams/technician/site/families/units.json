@@ -49,64 +49,80 @@
   ]
  },
  "widget": {
-  "type": "match",
+  "type": "meter-bench",
   "config": {
-   "left": "Quantity",
-   "right": "Unit",
-   "pairs": [
-    [
-     "Current",
-     "Amperes"
-    ],
-    [
-     "Voltage",
-     "Volts"
-    ],
-    [
-     "Power",
-     "Watts"
-    ],
-    [
-     "Frequency",
-     "Hertz"
-    ],
-    [
-     "Capacitance",
-     "Farads"
-    ],
-    [
-     "Inductance",
-     "Henrys"
-    ],
-    [
-     "Impedance",
-     "Ohms"
-    ]
-   ],
    "presets": [
     {
      "q": "T5A01",
-     "i": 0
+     "tab": "dc",
+     "knob": "A",
+     "focus": "flow"
     },
     {
      "q": "T5A02",
-     "i": 2
+     "tab": "dc",
+     "knob": "W",
+     "focus": "watt"
+    },
+    {
+     "q": "T5A03",
+     "tab": "dc",
+     "knob": "A",
+     "focus": "flow"
+    },
+    {
+     "q": "T5A04",
+     "tab": "ac",
+     "hz": 3,
+     "focus": "cyc"
+    },
+    {
+     "q": "T5A05",
+     "tab": "dc",
+     "knob": "V",
+     "focus": "push"
     },
     {
      "q": "T5A06",
-     "i": 3
+     "tab": "ac",
+     "hz": 2,
+     "focus": "hz"
+    },
+    {
+     "q": "T5A10",
+     "tab": "dc",
+     "knob": "W",
+     "focus": "watt"
     },
     {
      "q": "T5C02",
-     "i": 4
+     "tab": "parts",
+     "part": "C",
+     "focus": "f"
     },
     {
      "q": "T5C04",
-     "i": 5
+     "tab": "parts",
+     "part": "L",
+     "focus": "h"
     },
     {
      "q": "T5C05",
-     "i": 6
+     "tab": "parts",
+     "part": "Z",
+     "focus": "z"
+    },
+    {
+     "q": "T7D01",
+     "tab": "dc",
+     "knob": "V",
+     "focus": "vm"
+    },
+    {
+     "q": "T7D04",
+     "tab": "dc",
+     "knob": "A",
+     "focus": "am"
     }
    ]
   }

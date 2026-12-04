@@ -277,6 +277,12 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .circ .cabody{fill:var(--tint);stroke:var(--line);stroke-width:2}.circ .cawh{fill:var(--ink)}.circ .caalt{fill:var(--card);stroke:var(--ink);stroke-width:2}.circ .caecu{fill:var(--mute)}.circ .caradio{fill:var(--blue)}
 .circ .vtok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.5}.circ .vtneed{fill:var(--badbg);stroke:var(--red);stroke-width:1.5}.circ .vtme{fill:var(--blue)}
 .circ .vtcall{font:700 22px "Barlow Condensed",sans-serif;fill:#fff;text-anchor:middle}
+/*TWC-BEGIN*/
+.circ .twe{fill:none;stroke:var(--blue);stroke-width:1.8}.circ .twm{fill:none;stroke:var(--red);stroke-width:1.4;stroke-dasharray:5 4;opacity:.75}
+.circ .twins{fill:#f2e6b8;opacity:.6}.circ .twbe{fill:var(--blue)}.circ .twbm{fill:var(--red)}.circ .twdi{fill:var(--ink)}
+.circ .twchip{fill:light-dark(#2b2f2d,#3a3f3c);stroke:var(--line)}.circ .twic{fill:none;stroke:#c99a2e;stroke-width:1.2}
+.circ .twbody{fill:light-dark(#2b2f2d,#4a4f4c)}.circ .twstripe{fill:light-dark(#e8ebe5,#c8cdc3)}.circ .twsig{fill:var(--blue);opacity:.75}
+/*TWC-END*/
 </style>
 </head>
 <body style="--call-size:20px;--call-w:8.4em">
@@ -3824,6 +3830,380 @@ WIDGETS['whose-rules']=(el,c)=>{
   kit(el,c,D,draw,el.querySelector('.tabs'));
 };
 
+/*TW-BEGIN*/
+/* ---- Technician hands-on widgets (Dec 2026 upgrade). Shared drawing helpers for them: ---- */
+const twFlow=(d,sp)=>sp>0?`<path d="${d}" class="flow" style="animation-duration:${fmt(Math.max(.25,Math.min(6,sp)),3)}s"/>`:'';
+const twBat=(x,y,off)=>`<path d="M${x} ${y-24}V${y-6}M${x-13} ${y-6}h26M${x-7} ${y+4}h14M${x} ${y+4}V${y+24}" class="rcw" style="stroke-width:2.5${off?';opacity:.35':''}"/><text class="fcax" x="${x+16}" y="${y-8}" style="text-anchor:start">+</text>`;
+const twZig=(x,y,w,v)=>{let d=`M${x} ${y}`;const n=6,s=w/n;for(let i=0;i<n;i++)d+=v?` L${x+(i%2?-6:6)} ${y+s*(i+.5)}`:` L${x+s*(i+.5)} ${y+(i%2?6:-6)}`;return d+(v?` L${x} ${y+w}`:` L${x+w} ${y}`)};
+const twMeter=(x,y,t,hl)=>`<circle cx="${x}" cy="${y}" r="15" class="mtr"${hl?' style="stroke-width:4"':''}/><text x="${x}" y="${y+7}">${t}</text>`;
+const twTxt=(x,y,t,a='middle',s=11,cl='lbl')=>`<text class="${cl}" x="${x}" y="${y}" style="font-size:${s}px;text-anchor:${a}">${t}</text>`;
+const twFoc=(eq,E,st)=>E[st.focus]||eq;
+
+/* meter-bench (units): battery and lamp with a meter knob (volts across the lamp, amperes in the path, watts, ohms with the power off),
+   an AC generator whose complete cycles you count over one second, and the parts whose units look alike.
+   config {presets:[{q, tab dc|ac|parts, knob V|A|W|R, v volts, hz, part C|L|Z, val, focus}]} */
+WIDGETS['meter-bench']=(el,c)=>{
+  const D=()=>({tab:'dc',knob:'V',v:6,hz:3,part:'C',cv:47,lv:10,zv:50,focus:null}),RL=6;
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Meter bench</h3><p class="small mute lead">Turn the meter's knob and the battery's voltage. Each quantity has its own unit and its own way to connect the meter.</p>
+  ${tabRow('tab',{dc:'Battery and lamp',ac:'AC generator',parts:'Parts'})}
+  <div data-show="tab=dc"><div class="seg" role="group" aria-label="Meter knob"><button data-k="knob" data-v="V">Volts</button><button data-k="knob" data-v="A">Amps</button><button data-k="knob" data-v="W">Watts</button><button data-k="knob" data-v="R">Ohms</button></div>
+    <svg class="circ mbg" viewBox="0 0 300 150" role="img"></svg><label for="mb-v">Battery: <b class="mbv"></b></label><input id="mb-v" type="range" min="1.5" max="12" step="0.5" data-k="v"></div>
+  <div data-show="tab=ac"><svg class="circ mba" viewBox="0 0 300 150" role="img"></svg><label for="mb-h">Generator speed: <b class="mbh"></b></label><input id="mb-h" type="range" min="1" max="6" step="1" data-k="hz"></div>
+  <div data-show="tab=parts"><div class="seg" role="group" aria-label="Part"><button data-k="part" data-v="C">Capacitor</button><button data-k="part" data-v="L">Inductor</button><button data-k="part" data-v="Z">AC load</button></div>
+    <svg class="circ mbp" viewBox="0 0 300 120" role="img"></svg>
+    <div data-show="part=C"><label for="mb-c">Size: <b class="mbc"></b></label><input id="mb-c" type="range" data-k="cv" data-log="0.00001,1000"></div>
+    <div data-show="part=L"><label for="mb-l">Size: <b class="mbl"></b></label><input id="mb-l" type="range" data-k="lv" data-log="0.1,100000"></div>
+    <div data-show="part=Z"><label for="mb-z">Size: <b class="mbz"></b></label><input id="mb-z" type="range" data-k="zv" data-log="1,1000"></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres');
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='';
+    if(st.tab==='dc'){
+      const k=st.knob,I=st.v/RL,P=st.v*I,off=k==='R';el.querySelector('.mbv').textContent=fmt(st.v,3)+' V';
+      const loop='M40 75 V30 H260 V120 H40 Z';
+      g+=`<path d="M40 51 V30 H${k==='A'||k==='W'?135:260} M${k==='A'||k==='W'?165:260} 30 H260 V59 M260 91 V120 H40 V99" class="rcw"/>`+twBat(40,75,off);
+      if(off)g+=`<path d="M40 99 V112 M34 104 l12 -6" class="rcw" style="stroke:var(--red)"/>`+twTxt(70,140,'battery unplugged','start',10,'fcax');
+      g+=`<circle cx="260" cy="75" r="16" class="lglamp${!off&&P>2?' on':!off&&P>.3?' dim':''}"/>`+twTxt(260,106,'lamp','middle',10,'fcax');
+      if(!off)g+=twFlow(loop,2.4/I);
+      if(k==='A'||k==='W')g+=twMeter(150,30,k,st.focus==='am');
+      if(k==='V'||k==='R')g+=`<path d="M260 50 H205 V60 M205 90 V100 H260" class="rcw" style="stroke:var(--red)"/>`+twMeter(205,75,k==='V'?'V':'Ω',st.focus==='vm');
+      const sv=el.querySelector('.mbg');sv.innerHTML=g;sv.setAttribute('aria-label',{V:'Voltmeter across the lamp',A:'Ammeter in the path',W:'Wattmeter',R:'Ohmmeter on the unplugged lamp'}[k]);
+      if(k==='V'){eq=`Voltmeter: <em>${fmt(st.v,3)} volts</em>`;
+        say.push(`<span${H('vm')}>To measure electric potential, use <b>a voltmeter</b>. It goes <b>across</b> the part, side by side with it, and reads volts.</span>`);
+        say.push(`<span${H('push')}>Voltage is the push. <b>A difference in voltage</b> between the battery's two ends is what causes electron flow. Slide it to zero and the lamp goes dark.</span> Not ampere-hours, capacitance or inductance.`)}
+      if(k==='A'){eq=`Ammeter: <em>${fmt(I,3)} amperes</em>`;
+        say.push(`<span${H('am')}>To measure electric current, use <b>an ammeter</b>. The wire is broken and the meter goes <b>in the path</b>, so every electron passes through it.</span>`);
+        say.push(`<span${H('flow')}>The flow of electrons in a circuit is <b>current</b>. It is measured in <b>amperes</b> (amps), not volts, watts or ohms.</span> Here ${fmt(st.v,3)} V / ${RL} Ω = ${fmt(I,3)} A.`)}
+      if(k==='W'){eq=`Power: <em>${fmt(P,3)} watts</em>`;
+        say.push(`<span${H('watt')}>The rate at which electrical energy is used is <b>power</b>, measured in <b>watts</b>. Here ${fmt(st.v,3)} V x ${fmt(I,3)} A = ${fmt(P,3)} W.</span>`);
+        say.push('Watt-hours are not power: they are energy, power used over a time (this lamp for one hour would use '+fmt(P,3)+' watt-hours).')}
+      if(k==='R'){eq=`Ohmmeter: <em>${RL} ohms</em>`;say.push(`An ohmmeter measures resistance with the power off: the lamp is ${RL} Ω. Opposition to current, resistance and impedance alike, is measured in <b>ohms</b>.`)}
+    }
+    if(st.tab==='ac'){
+      el.querySelector('.mbh').textContent=st.hz+(st.hz>1?' turns':' turn')+' each second';
+      const X=t=>40+t*240,Y=v=>62-v*36,pts=[];for(let i=0;i<=400;i++){const t=i/400;pts.push([X(t),Y(Math.sin(2*Math.PI*st.hz*t))])}
+      g+=`<circle cx="18" cy="62" r="13" class="iqblk"/><path d="M10 62 q4 -8 8 0 t8 0" class="rcw"/><line x1="40" x2="280" y1="62" y2="62" class="fcgr"/><path d="${pth(pts)}" class="fccur"/>`;
+      for(let n=1;n<=st.hz;n++){const x=X(n/st.hz);g+=`<line x1="${x}" x2="${x}" y1="22" y2="104" class="fcgr"/>`+twTxt(x-120/st.hz,116,'cycle '+n,'middle',st.hz>4?8:10,'fcax')}
+      g+=`<line x1="40" x2="280" y1="130" y2="130" class="rcw"/><path d="M40 125v10M280 125v10" class="rcw"/>`+twTxt(160,146,'one second','middle',11,'fcax');
+      const sv=el.querySelector('.mba');sv.innerHTML=g;sv.setAttribute('aria-label',`${st.hz} cycles in one second`);
+      eq=`${st.hz} cycles per second = <em>${st.hz} hertz</em>`;
+      say.push(`<span${H('cyc')}>The number of times per second an alternating current makes a complete cycle is its <b>frequency</b>.</span> <span${H('hz')}>The unit of frequency is the <b>hertz</b>: one complete cycle per second.</span>`);
+      say.push('Henry looks like hertz, but it is the unit of inductance. A 2-meter radio on 146 MHz swings through 146 million cycles every second.');
+    }
+    if(st.tab==='parts'){
+      const p=st.part;
+      if(p==='C'){g+=`<path d="M30 60 H138 M162 60 H270" class="rcw"/><rect x="136" y="26" width="6" height="68" class="pbcan"/><rect x="158" y="26" width="6" height="68" class="pbcan"/>`+twTxt(150,112,'capacitor','middle',12);
+        el.querySelector('.mbc').textContent=fmtSI(st.cv*1e-6,'F',2);eq=`Capacitance: <em>farads</em>`;
+        say.push(`<span${H('f')}>The unit of capacitance is the <b>farad</b>. A farad is huge, so real parts read in µF or pF: this one is ${fmtSI(st.cv*1e-6,'F',2)} = ${fmt(st.cv*1e-6,2)} farad.</span>`)}
+      if(p==='L'){let d='M30 60 H90';for(let i=0;i<6;i++)d+=` a10 14 0 1 1 20 0`;g+=`<path d="${d} H270" class="rcw" style="stroke-width:2.5"/>`+twTxt(150,112,'inductor (coil)','middle',12);
+        el.querySelector('.mbl').textContent=fmtSI(st.lv*1e-6,'H',2);eq=`Inductance: <em>henrys</em>`;
+        say.push(`<span${H('h')}>The unit of inductance is the <b>henry</b>. This coil is ${fmtSI(st.lv*1e-6,'H',2)}.</span> Not the farad (capacitance) and not the coulomb (electric charge).`)}
+      if(p==='Z'){g+=`<path d="M30 60 H110 M190 60 H270" class="rcw"/><rect x="110" y="40" width="80" height="40" rx="6" class="iqblk"/>`+twTxt(150,64,fmt(st.zv,3)+' Ω','middle',13)+twTxt(150,112,'opposition to AC current','middle',12);
+        el.querySelector('.mbz').textContent=fmt(st.zv,3)+' Ω';eq=`Impedance: <em>ohms</em>`;
+        say.push(`<span${H('z')}>Impedance, the opposition to AC current flow, is measured in <b>ohms</b>, just like resistance.</span> Not volts, amperes or coulombs.`)}
+      const sv=el.querySelector('.mbp');sv.innerHTML=g;sv.setAttribute('aria-label',{C:'Capacitor',L:'Inductor',Z:'AC load'}[p]);
+    }
+    eq=twFoc(eq,{flow:'Flow of electrons: <em>current</em>',push:'Difference in voltage: <em>electrons flow</em>',cyc:'Cycles per second: <em>frequency</em>',vm:'Electric potential: <em>a voltmeter</em>',am:'Electric current: <em>an ammeter</em>'},st);
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* store-lab (capacitor vs inductor): charge a capacitor (electric field between plates with an insulator), run current through a coil
+   (magnetic field), and join a capacitor to a coil so the energy swings back and forth (resonant circuit; a resistor just burns it off).
+   config {presets:[{q, tab cap|coil|lc, v volts, i amps, mate cap|res, focus}]} */
+WIDGETS['store-lab']=(el,c)=>{
+  const D=()=>({tab:'cap',v:8,i:1.2,mate:'cap',focus:null});let ph=0,t0=0,K=null,lastMate='cap';
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Energy store</h3><p class="small mute lead">Both parts store energy, in different fields. Charge one, drive the other, then join them.</p>
+  ${tabRow('tab',{cap:'Capacitor',coil:'Inductor',lc:'Join them'})}
+  <svg class="circ slg" viewBox="0 0 300 150" role="img"></svg>
+  <div data-show="tab=cap"><label for="sl-v">Charging voltage: <b class="slv"></b></label><input id="sl-v" type="range" min="0" max="12" step="0.5" data-k="v"></div>
+  <div data-show="tab=coil"><label for="sl-i">Current through the coil: <b class="sli"></b></label><input id="sl-i" type="range" min="0" max="2" step="0.1" data-k="i"></div>
+  <div data-show="tab=lc"><div class="seg" role="group" aria-label="Partner for the inductor"><button data-k="mate" data-v="cap">Inductor + capacitor</button><button data-k="mate" data-v="res">Inductor + resistor</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.slg');
+  function lcSvg(st){
+    const rm=reduceMotion(),t=rm?.7:ph,dec=st.mate==='res'?Math.exp(-(rm?2.5:(ph-t0))*.9):1,Ec=dec*Math.cos(t)**2,Em=dec*Math.sin(t)**2;
+    let g=`<path d="M60 22 H240 M60 128 H240 M60 22 V62 M60 88 V128 M240 22 V50 M240 100 V128" class="rcw"/>`;
+    g+=st.mate==='cap'?`<rect x="44" y="61" width="32" height="5" class="pbcan"/><rect x="44" y="84" width="32" height="5" class="pbcan"/>`+twTxt(60,146,'capacitor'):`<path d="${twZig(60,62,26,1)}" class="rcw"/>`+twTxt(60,146,'resistor');
+    if(st.mate==='cap')for(let k=0;k<Math.round(Ec*5);k++)g+=`<path d="M${50+k*5} 68 V82" class="twe"/>`;
+    let d='M240 50';for(let i=0;i<5;i++)d+=` a14 5 0 1 1 0 10`;g+=`<path d="${d}" class="rcw" style="stroke-width:2.5"/>`+twTxt(240,146,'inductor');
+    for(let k=1;k<=Math.round(Em*3);k++)g+=`<ellipse cx="240" cy="75" rx="${14+k*9}" ry="${30+k*6}" class="twm"/>`;
+    const bar=(y,l,v,cl)=>`<rect x="105" y="${y}" width="90" height="12" rx="5" class="plbg"/><rect x="105" y="${y}" width="${90*v}" height="12" rx="5" class="${cl}"/>`+twTxt(150,y-5,l,'middle',10,'fcax');
+    g+=bar(50,'electric field',Ec,'twbe')+bar(88,'magnetic field',Em,'twbm');
+    if(st.mate==='res')g+=twTxt(150,118,dec<.05?'all turned to heat':'heating the resistor','middle',10,'fcax');
+    sv.innerHTML=g;sv.setAttribute('aria-label',st.mate==='cap'?'Energy swinging between capacitor and inductor':'Energy dying away in a resistor');
+  }
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='';
+    if(st.mate!==lastMate){t0=ph;lastMate=st.mate}
+    if(st.tab==='cap'){
+      el.querySelector('.slv').textContent=fmt(st.v,3)+' V';const n=Math.round(st.v/12*7);
+      g+=`<path d="M40 51 V12 H121 V26 M40 99 V140 H178 V124" class="rcw"/>`+twBat(40,75)+`<rect x="126" y="30" width="48" height="90" class="twins"/>`+twTxt(232,96,'insulator','start',10,'fcax')+twTxt(232,108,'between','start',10,'fcax')+twTxt(232,120,'the plates','start',10,'fcax');
+      g+=`<rect x="117" y="26" width="9" height="98" class="pbcan"/><rect x="174" y="26" width="9" height="98" class="pbcan"/>`;
+      for(let k=0;k<n;k++){const y=34+k*(82/Math.max(1,n-1||1));g+=`<path d="M128 ${n===1?75:y} H170 m-6 -4 l6 4 l-6 4" class="twe"/>`;g+=twTxt(108,(n===1?75:y)+4,'+','middle',12,'fcax')+twTxt(192,(n===1?75:y)+4,'−','middle',12,'fcax')}
+      g+=`<rect x="226" y="18" width="62" height="10" rx="4" class="plbg"/><rect x="226" y="18" width="${62*(st.v/12)**2}" height="10" rx="4" class="twbe"/>`+twTxt(257,40,'stored energy','middle',9,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Capacitor charged to ${st.v} volts`);
+      eq=st.v?`Stored in an <em>electric field</em>`:'Uncharged: <em>no field</em>';
+      say.push(`<span${H('build')}>A <b>capacitor</b> is <b>conductive surfaces separated by an insulator</b>: two plates that never touch.</span> <span${H('cap')}>Charge it and the energy sits in the <b>electric field</b> between the plates (the arrows). The <b>capacitor</b> is the part that stores energy in an electric field.</span>`);
+      say.push(`<span${H('ab')}>The ability to store energy in an electric field is called <b>capacitance</b>.</span>`);
+    }
+    if(st.tab==='coil'){
+      el.querySelector('.sli').textContent=fmt(st.i,2)+' A';const n=Math.round(st.i/2*4);
+      for(let k=n;k>=1;k--)g+=`<ellipse cx="150" cy="75" rx="${62+k*16}" ry="${20+k*13}" class="twm"/>`;
+      let d='M30 75 H90';for(let i=0;i<6;i++)d+=` a10 18 0 1 1 20 0`;g+=`<path d="${d} H270" class="rcw" style="stroke-width:3"/>`+twTxt(150,140,'a coil of wire','middle',10,'fcax');
+      g+=twFlow('M30 75 H90',st.i?1.5/st.i:0)+twFlow('M210 75 H270',st.i?1.5/st.i:0);
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Coil with ${st.i} amperes`);
+      eq=st.i?`Stored in a <em>magnetic field</em>`:'No current: <em>no field</em>';
+      say.push(`<span${H('build')}>An <b>inductor</b> is typically built as <b>a coil of wire</b>.</span> <span${H('coil')}>Run current through it and the energy sits in the <b>magnetic field</b> around it (the loops). The <b>inductor</b> is the part that stores energy in a magnetic field.</span>`);
+      say.push(`<span${H('ab')}>The ability to store energy in a magnetic field is called <b>inductance</b>.</span>`);
+    }
+    if(st.tab==='lc'){
+      lcSvg(st);
+      eq=st.mate==='cap'?'Coil + <em>capacitor</em>: resonant circuit':'Coil + resistor: <em>energy dies away</em>';
+      say.push(`<span${H('lc')}>Join an inductor to a <b>capacitor</b> and the energy swings back and forth, electric field to magnetic field and back, at one frequency. That is a <b>resonant circuit</b>, the heart of a tuned circuit.</span>`);
+      say.push('Swap in a resistor and there is nothing to swing back: the energy just turns into heat. A zener diode or a potentiometer would not resonate either.');
+    }
+    wsay(res,eq,say);
+  }
+  K=kit(el,c,D,draw,el.querySelector('.tabs'));
+  const tick=()=>{if(!el.isConnected)return;if(K.st.tab==='lc'&&!reduceMotion()&&!document.hidden){ph+=.09;lcSvg(K.st)}setTimeout(tick,50)};tick();
+};
+
+/* opposition (resistance vs impedance): DC, AC or RF through a resistor with an ammeter and a current trace.
+   config {presets:[{q, src dc|ac|rf, r ohms, focus}]} */
+WIDGETS.opposition=(el,c)=>{
+  const D=()=>({src:'dc',r:100,focus:null}),V=12,SRC={dc:'DC (battery)',ac:'AC (60 Hz)',rf:'RF (14 MHz)'};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Opposition to current</h3><p class="small mute lead">Feed the same 12 volts as DC, AC or RF through one resistor and watch the current.</p>
+  <div class="seg" role="group" aria-label="Source">${Object.entries(SRC).map(([k,v])=>`<button data-k="src" data-v="${k}">${v}</button>`).join('')}</div>
+  <svg class="circ opg" viewBox="0 0 300 160" role="img"></svg>
+  <label for="op-r">Resistor: <b class="opr"></b></label><input id="op-r" type="range" data-k="r" data-log="10,1000">
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.opg');
+  function draw(st){
+    const H=hlf(st),I=V/st.r;el.querySelector('.opr').textContent=fmt(st.r,3)+' Ω';
+    const dc=st.src==='dc';let g=`<path d="M40 ${dc?24:36} V14 H120 M180 14 H260 V33 M260 63 V84 H40 V${dc?72:60}" class="rcw"/><path d="${twZig(120,14,60)}" class="rcw" style="stroke-width:2.2"/>`+twTxt(150,36,fmt(st.r,3)+' Ω','middle',11);
+    g+=dc?twBat(40,48):`<circle cx="40" cy="48" r="12" class="iqblk"/><path d="M32 48 q4 -8 8 0 t8 0" class="rcw"/>`;
+    g+=twMeter(260,48,'A');
+    g+=twFlow('M40 14 H260 V84 H40 Z',dc?.12/I:0);
+    if(!dc&&!reduceMotion())g+=`<circle cy="84" r="4" class="fcpt"><animate attributeName="cx" values="150;166;150;134;150" dur="${st.src==='ac'?1.6:.25}s" repeatCount="indefinite"/></circle>`;
+    const Y0=132,A=Math.min(22,I*230),cyc=st.src==='dc'?0:st.src==='ac'?2:24,pts=[];for(let i=0;i<=480;i++){const t=i/480;pts.push([20+t*260,Y0-(cyc?A*Math.sin(2*Math.PI*cyc*t):A)])}
+    g+=`<line x1="20" x2="280" y1="${Y0}" y2="${Y0}" class="fcgr"/><path d="${pth(pts)}" class="fccur"/>`+twTxt(20,104,'current through the resistor','start',10,'fcax');
+    sv.innerHTML=g;sv.setAttribute('aria-label',`${SRC[st.src]} through ${fmt(st.r,3)} ohms: ${fmt(I*1000,3)} milliamperes ${st.src==='dc'?'':'peak'}`);
+    let eq=`${SRC[st.src].split(' ')[0]}: <em>${fmt(I*1000,3)} mA</em>${st.src==='dc'?'':' peak'}`,say=[];
+    say.push(`<span${H('all')}>A resistor opposes every kind of current the same way: ${V} V / ${fmt(st.r,3)} Ω gives ${fmt(I*1000,3)} mA whether it is DC, AC or RF. Which current flow does resistance oppose? <b>All these choices are correct</b>: direct, alternating and RF.</span>`);
+    say.push(`<span${H('res')}>In a DC circuit, the part that opposes the flow of current is the <b>resistor</b>.</span>`);
+    say.push(`<span${H('imp')}>With AC, the total opposition to current is called <b>impedance</b>: <b>the opposition to AC current flow</b>, measured in ohms. Here it is just the resistor's ${fmt(st.r,3)} Ω.</span> It is not the inverse of resistance or of reactance, and not a power rating.`);
+    eq=twFoc(eq,{imp:'Opposition to AC: <em>impedance</em>',res:'Opposes DC: <em>the resistor</em>',all:'DC, AC and RF: <em>all opposed</em>'},st);
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.seg'));
+};
+
+/* part-jobs (what each component does): a power supply chain (transformer, rectifier, regulator) with a scope after the chosen block,
+   a diode you can flip, a transistor switch with power gain, a relay, and an integrated circuit you can zoom into.
+   config {presets:[{q, tab sup|dio|sw|ic, blk wall|xf|rect|reg, mains V, flip, dev tr|relay, drive, coil, zoom, focus}]} */
+WIDGETS['part-jobs']=(el,c)=>{
+  const D=()=>({tab:'sup',blk:'xf',mains:120,flip:false,dev:'tr',drive:60,coil:false,zoom:50,focus:null});
+  const BLK={wall:'Wall outlet',xf:'Transformer',rect:'Rectifier',reg:'Regulator'};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Parts at work</h3><p class="small mute lead">Each part has one job. Switch it on, flip it, or follow the power through it.</p>
+  ${tabRow('tab',{sup:'Power supply',dio:'Diode',sw:'Switches',ic:'Chip'})}
+  <div data-show="tab=sup"><div class="seg" role="group" aria-label="Block" style="flex-wrap:wrap">${Object.entries(BLK).map(([k,v])=>`<button data-k="blk" data-v="${k}" style="flex:1 1 40%">${v}</button>`).join('')}</div></div>
+  <div data-show="tab=sw"><div class="seg" role="group" aria-label="Device"><button data-k="dev" data-v="tr">Transistor</button><button data-k="dev" data-v="relay">Relay</button></div></div>
+  <svg class="circ pjg" viewBox="0 0 300 160" role="img"></svg>
+  <div data-show="tab=sup"><label for="pj-m">Wall voltage: <b class="pjm"></b></label><input id="pj-m" type="range" min="105" max="130" step="1" data-k="mains"></div>
+  <div data-show="tab=dio"><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="flip" data-v="!">Flip the battery</button></div></div>
+  <div data-show="tab=sw"><div data-show="dev=tr"><label for="pj-d">Small control current into the transistor: <b class="pjd"></b></label><input id="pj-d" type="range" min="0" max="100" step="5" data-k="drive"></div>
+    <div data-show="dev=relay"><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="coil" data-v="!">Power the relay coil</button></div></div></div>
+  <div data-show="tab=ic"><label for="pj-z">Look inside: <b class="pjz"></b></label><input id="pj-z" type="range" min="0" max="100" step="5" data-k="zoom"></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.pjg');
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='';
+    if(st.tab==='sup'){
+      el.querySelector('.pjm').textContent=st.mains+' V AC';const ks=Object.keys(BLK);
+      ks.forEach((k,i)=>{const x=6+i*74;g+=`<rect x="${x}" y="8" width="62" height="30" rx="5" class="iqblk${k===st.blk?' on':''}"/>`+twTxt(x+31,27,BLK[k].replace('Wall outlet','120 V AC'),'middle',10);if(i<3)g+=`<path d="M${x+62} 23 h12 m-5 -4 l5 4 l-5 4" class="rcw"/>`});
+      const pk=st.mains*1.414,sec=pk*13/120,X=t=>20+t*260,Y0=104,pts=[];let lab='',sc;
+      if(st.blk==='wall'){sc=40/170;lab=`${st.mains} V AC, peaks of ${Math.round(pk)} V`}
+      if(st.blk==='xf'){sc=40/30;lab=`lower AC: about ${fmt(st.mains*13/120,3)} V`}
+      if(st.blk==='rect'){sc=40/30;lab=`varying DC, ${fmt(sec*.95,3)} V peaks`}
+      if(st.blk==='reg'){sc=40/30;lab='steady 13.8 V DC'}
+      for(let i=0;i<=360;i++){const t=i/360,s=Math.sin(2*Math.PI*3*t);let v=st.blk==='wall'?pk*s:st.blk==='xf'?sec*s:st.blk==='rect'?Math.abs(sec*s)-.7:13.8;pts.push([X(t),Y0-v*sc])}
+      g+=`<line x1="20" x2="280" y1="${Y0}" y2="${Y0}" class="fcgr"/><path d="${pth(pts)}" class="fccur"/>`+twTxt(20,56,'scope after this block: '+lab,'start',10,'fcax')+twTxt(284,Y0+4,'0 V','end',9,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`After the ${BLK[st.blk]}: ${lab}`);
+      eq={wall:'Wall: <em>120 V AC</em>',xf:'<em>Transformer</em>: lower AC',rect:'<em>Rectifier</em>: AC to varying DC',reg:'<em>Regulator</em>: steady voltage'}[st.blk];
+      if(st.blk==='wall')say.push('The wall gives 120 V AC, far too much for a radio. Follow it through the supply.');
+      if(st.blk==='xf')say.push(`<span${H('xf')}>A <b>transformer</b> changes 120 V AC power to a lower AC voltage for other uses. It is still AC: the trace still swings above and below zero.</span>`);
+      if(st.blk==='rect')say.push(`<span${H('rect')}>A <b>rectifier</b> changes an alternating current into a varying direct current signal: every swing now points the same way, but it still bumps up and down.</span>`);
+      if(st.blk==='reg')say.push(`<span${H('reg')}>A <b>regulator</b> is the circuit that controls the amount of voltage from a power supply. Slide the wall voltage: the bumps before it change, the 13.8 V after it doesn't.</span>`);
+    }
+    if(st.tab==='dio'){
+      const fw=!st.flip;g+=`<path d="M40 51 V30 H120 M150 30 H260 V59 M260 91 V120 H40 V99" class="rcw"/>`+(st.flip?`<g transform="rotate(180 40 75)">${twBat(40,75)}</g>`:twBat(40,75));
+      g+=st.flip?twTxt(60,140,'battery flipped','start',10,'fcax'):'';
+      g+=`<path d="M120 18 V42 L148 30 Z" class="twdi"/><path d="M150 16 V44" class="rcw" style="stroke-width:3"/>`+twTxt(110,58,'anode','middle',9,'fcax')+twTxt(156,58,'cathode','middle',9,'fcax');
+      g+=`<circle cx="260" cy="75" r="16" class="lglamp${fw?' on':''}"/>`+(fw?twFlow('M40 51 V30 H260 V120 H40 Z',1.2):'')+twTxt(150,80,fw?'current flows':'blocked: no current','middle',12,fw?'lbl':'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',fw?'Diode conducting, lamp lit':'Diode blocking, lamp dark');
+      eq=fw?'Forward: <em>current flows</em>':'Reversed: <em>blocked</em>';
+      say.push(`<span${H('dio')}>A <b>diode</b> allows current to flow in only one direction, the way its arrow points. Flip the battery and it blocks.</span> A resistor or a fuse passes current either way.`);
+    }
+    if(st.tab==='sw'&&st.dev==='tr'){
+      el.querySelector('.pjd').textContent=st.drive+'%';const on=st.drive/100,pin=.02*on,pout=12*Math.min(1,on*1.4);
+      g+=`<path d="M206 20 H260 V59 M260 91 V140 H206 V96 M206 20 V64" class="rcw"/><circle cx="200" cy="80" r="20" class="iqblk"/><path d="M188 80 h6 M194 68 v24 M194 74 L206 64 M194 86 L206 96" class="rcw" style="stroke-width:2"/>`;
+      g+=`<path d="M60 80 H188" class="rcw" style="stroke-width:${1+on}"/>`+twTxt(60,72,'small control current','start',10,'fcax')+`<circle cx="260" cy="75" r="16" class="lglamp${pout>9?' on':pout>1?' dim':''}"/>`+twFlow('M206 20 H260 V140 H206 Z',pout>0.2?6/pout:0);
+      g+=`<rect x="20" y="112" width="70" height="10" rx="4" class="plbg"/><rect x="20" y="112" width="${70*pin/.02}" height="10" rx="4" class="twbm"/>`+twTxt(20,106,'in: '+fmt(pin*1000,2)+' mW','start',9,'fcax');
+      g+=`<rect x="100" y="112" width="70" height="10" rx="4" class="plbg"/><rect x="100" y="112" width="${70*pout/12}" height="10" rx="4" class="twbe"/>`+twTxt(100,106,'out: '+fmt(pout,3)+' W','start',9,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Transistor ${on?'on':'off'}`);
+      eq=on?`Power gain: <em>${fmt(pout/pin,2)} times</em>`:'Transistor <em>off</em>';
+      say.push(`<span${H('sw')}>A <b>transistor</b> can be used as an <b>electronic switch</b>: no control current, lamp off; enough, lamp on. No moving parts.</span>`);
+      say.push(`<span${H('gain')}>It can also <b>provide power gain</b>: ${fmt(pin*1000,2)} mW in controls ${fmt(pout,3)} W out. A transformer, resistor or reactor can't give power gain.</span>`);
+    }
+    if(st.tab==='sw'&&st.dev==='relay'){
+      g+=`<path d="M30 40 V110 M30 40 H60 M30 110 H60" class="rcw"/><rect x="60" y="50" width="34" height="50" rx="4" class="iqblk"/>`;let d='M66 52';for(let i=0;i<4;i++)d+=` a11 5 0 1 1 0 11`;g+=`<path d="${d}" class="rcw"/>`+twTxt(77,124,'coil','middle',10,'fcax');
+      g+=st.coil?`<ellipse cx="77" cy="75" rx="30" ry="36" class="twm"/>`:'';
+      g+=`<path d="M150 30 H240 V60 M240 90 V120 H150 V100 M150 30 V58" class="rcw"/><circle cx="150" cy="${st.coil?78:62}" r="3" class="fcpt"/><path d="M150 100 L${st.coil?150:172} ${st.coil?80:70}" class="rcw" style="stroke-width:3"/><circle cx="240" cy="75" r="16" class="lglamp${st.coil?' on':''}"/>`+twTxt(170,138,'switch contacts','middle',10,'fcax');
+      if(st.coil)g+=twFlow('M150 30 H240 V120 H150 Z',1.2)+`<path d="M107 75 h30 m-5 -4 l5 4 l-5 4" class="rcw" style="stroke:var(--blue)"/>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',st.coil?'Relay energized, contacts closed':'Relay off, contacts open');
+      eq=st.coil?'Coil on: <em>contacts close</em>':'Coil off: <em>contacts open</em>';
+      say.push(`<span${H('relay')}>A <b>relay</b> is <b>an electrically-controlled switch</b>: current in its coil makes a magnet that pulls the contacts shut, switching a separate circuit.</span> It is not an amplifier.`);
+    }
+    if(st.tab==='ic'){
+      el.querySelector('.pjz').textContent=st.zoom+'%';const z=st.zoom/100;
+      g+=`<rect x="${150-60-z*60}" y="${20-z*8}" width="${120+z*120}" height="${110+z*16}" rx="6" class="twchip"/>`;
+      for(let i=0;i<8;i++)g+=`<path d="M${86+i*18} ${130+z*8} v12 M${86+i*18} ${20-z*8} v-10" class="rcw" style="opacity:${1-z}"/>`;
+      const n=Math.round(z*z*42),rnd=seeded(3);for(let i=0;i<n;i++){const x=48+(i%7)*29+rnd()*4,y=30+Math.floor(i/7)*17;g+=i%3?`<path d="M${x} ${y} h5 M${x+5} ${y-5} v10 M${x+5} ${y-2} l6 -4 M${x+5} ${y+2} l6 4" class="twic"/>`:`<path d="${twZig(x,y,16)}" class="twic"/>`}
+      g+=z<.2?twTxt(150,80,'IC','middle',18,'lbl'):'';
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Chip at ${st.zoom}% zoom, ${n} parts visible`);
+      eq=`<em>Integrated circuit</em>: ${n||'many'} parts inside`;
+      say.push(`<span${H('ic')}>An <b>integrated circuit</b> is a device that combines several semiconductors and other components into one package. Zoom in to see the transistors and resistors inside.</span> A transducer, a relay or a transformer is one part, not many.`);
+    }
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* lead-bench (lead names): diode (anode, cathode, stripe; flip it), bipolar transistor (emitter, base, collector; base current),
+   field-effect transistor (gate, drain, source; gate voltage). Tap a lead to name it.
+   config {presets:[{q, tab dio|bjt|fet, lead, flip, drive, focus}]} */
+WIDGETS['lead-bench']=(el,c)=>{
+  const D=()=>({tab:'dio',lead:'',flip:false,drive:60,focus:null});
+  const L={dio:[['a','Anode'],['k','Cathode']],bjt:[['e','Emitter'],['b','Base'],['c','Collector']],fet:[['g','Gate'],['d','Drain'],['s','Source']]};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Lead bench</h3><p class="small mute lead">Each part has its own set of lead names. Tap a lead, then make the part conduct.</p>
+  ${tabRow('tab',{dio:'Diode',bjt:'Bipolar transistor',fet:'FET'})}
+  ${Object.entries(L).map(([t,ls])=>`<div data-show="tab=${t}"><div class="seg" role="group" aria-label="Leads">${ls.map(([k,n])=>`<button data-k="lead" data-v="${k}">${n}</button>`).join('')}</div></div>`).join('')}
+  <svg class="circ lbg" viewBox="0 0 300 150" role="img"></svg>
+  <div data-show="tab=dio"><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="flip" data-v="!">Turn the diode around</button></div></div>
+  <div data-show="tab=bjt|fet"><label for="lb-d">Control (<span class="lbn"></span>): <b class="lbd"></b></label><input id="lb-d" type="range" min="0" max="100" step="5" data-k="drive"></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.lbg');
+  function draw(st){
+    const H=hlf(st),hi=k=>st.lead===k?' style="stroke:var(--red);stroke-width:4"':'',ht=k=>st.lead===k?'fill:var(--red);font-weight:700':'';let eq='',say=[],g='';
+    if(st.tab==='dio'){
+      const sx=st.flip?60:220,on=!st.flip;
+      g+=`<rect x="80" y="48" width="140" height="34" rx="16" class="twbody"/><rect x="${st.flip?94:190}" y="48" width="16" height="34" class="twstripe"${st.focus==='stripe'?' style="stroke:var(--red);stroke-width:3"':''}/>`;
+      g+=`<path d="M20 65 H80"${hi(st.flip?'k':'a')} class="rcw"/><path d="M220 65 H280"${hi(st.flip?'a':'k')} class="rcw"/>`;
+      g+=`<text class="lbl" x="30" y="56" style="font-size:12px;text-anchor:start;${ht(st.flip?'k':'a')}">${st.flip?'cathode':'anode'}</text><text class="lbl" x="270" y="56" style="font-size:12px;text-anchor:end;${ht(st.flip?'a':'k')}">${st.flip?'anode':'cathode'}</text>`;
+      g+=`<path d="M${st.flip?'176 110 L148 98 V122 Z':'124 98 V122 L152 110 Z'}" class="twdi"/><path d="M${st.flip?146:154} 96 V124" class="rcw" style="stroke-width:2.5"/>`+twTxt(150,140,'symbol: the bar is the stripe end','middle',10,'fcax');
+      g+=twTxt(20,26,'+ battery side','start',10,'fcax')+twTxt(280,26,'− battery side','end',10,'fcax')+twTxt(150,26,on?'conducting':'blocked','middle',12,on?'lbl':'fcax')+(on?twFlow('M20 65 H280',1.2):'');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Diode, stripe on the ${st.flip?'left':'right'}, ${on?'conducting':'blocking'}`);
+      eq=st.lead==='a'?'<em>Anode</em>: current goes in here':st.lead==='k'?'<em>Cathode</em>: the striped end':on?'Anode to +: <em>lamp on</em>':'Reversed: <em>lamp off</em>';
+      say.push(`<span${H('ak')}>A diode's two electrodes are the <b>anode and cathode</b>. Current flows in at the anode and out at the cathode.</span>`);
+      say.push(`<span${H('stripe')}>The cathode lead is marked on the package <b>with a stripe</b>, matching the bar in the symbol.</span> Not with a C or a K, and not with the word.`);
+    }
+    if(st.tab==='bjt'||st.tab==='fet'){
+      const b=st.tab==='bjt',on=st.drive/100,K=b?['b','c','e']:['g','d','s'],N=b?['Base','Collector','Emitter']:['Gate','Drain','Source'];
+      el.querySelector('.lbn').textContent=b?'base current':'gate voltage';el.querySelector('.lbd').textContent=st.drive+'%';
+      g+=`<circle cx="150" cy="75" r="34" class="iqblk"/>`;
+      if(b)g+=`<path d="M128 56 V94" class="rcw" style="stroke-width:4"/><path d="M128 66 L160 46 M128 84 L160 104" class="rcw"/><path d="M152 96 l8 8 l-11 1" class="rcw"/>`;
+      else g+=`<path d="M124 56 V94" class="rcw" style="stroke-width:2.5"/><path d="M132 52 V98" class="rcw" style="stroke-width:3"/><path d="M132 60 H160 M132 90 H160" class="rcw"/>`;
+      g+=`<path d="M40 75 H${b?128:124}"${hi(K[0])} class="rcw"/><path d="M160 ${b?46:60} V16"${hi(K[1])} class="rcw"/><path d="M160 ${b?104:90} V134"${hi(K[2])} class="rcw"/>`;
+      g+=`<text class="lbl" x="40" y="66" style="font-size:12px;text-anchor:start;${ht(K[0])}">${N[0]}</text><text class="lbl" x="166" y="36" style="font-size:12px;text-anchor:start;${ht(K[1])}">${N[1]}</text><text class="lbl" x="166" y="126" style="font-size:12px;text-anchor:start;${ht(K[2])}">${N[2]}</text>`;
+      g+=`<path d="M160 16 H250 V60 M250 90 V134 H160" class="rcw"/><circle cx="250" cy="75" r="15" class="lglamp${on>.6?' on':on>.2?' dim':''}"/>`+(on>.2?twFlow('M160 16 H250 V134 H160',2/on):'');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${b?'Bipolar':'Field-effect'} transistor, ${N.join(', ')}`);
+      const ln=L[st.tab].find(([k])=>k===st.lead);
+      eq=ln?`<em>${ln[1]}</em>`:b?'<em>Emitter, base, collector</em>':'<em>Gate, drain, source</em>';
+      if(b)say.push(`<span${H('ebc')}>The electrodes of a bipolar junction transistor are the <b>emitter, base, collector</b>. A small current into the <b>base</b> lets a big current flow from collector to emitter.</span> Gate, drain and source belong to the FET.`);
+      else{say.push(`<span${H('gds')}>A transistor with a <b>gate, drain, and source</b> is a <b>field-effect</b> transistor. Voltage on the <b>gate</b> opens a path from drain to source.</span> Emitter, base and collector belong to the bipolar transistor.`);
+        say.push(`<span${H('name')}>FET stands for <b>Field Effect Transistor</b>.</span>`)}
+    }
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* radio-chain (radio building blocks): a receiver and transmitter block diagram; each block's own control on a spectrum or scope
+   (sensitivity, selectivity, oscillator, VFO, mixer, transverter, modulation). config {presets:[{q, blk sens|sel|osc|vfo|mix|xvt|mod, sens, bw kHz, vfo kHz, mic, xvt, focus}]} */
+WIDGETS['radio-chain']=(el,c)=>{
+  const D=()=>({blk:'vfo',sens:40,bw:6,vfo:14230,mic:60,xvt:false,focus:null});
+  const B={sens:'Sensitivity',sel:'Selectivity',osc:'Oscillator',vfo:'VFO',mix:'Mixer',xvt:'Transverter',mod:'Modulator'};
+  const STN=[[14205,.9,'W1AW'],[14230,.7,'K5XY'],[14233,.6,'VE3QQ'],[14262,.12,'weak DX']];
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Inside a transceiver</h3><p class="small mute lead">Tap a block to see its job and work its control.</p>
+  <div class="seg segw" role="group" aria-label="Block">${Object.entries(B).map(([k,v])=>`<button data-k="blk" data-v="${k}">${v}</button>`).join('')}</div>
+  <svg class="circ rcd" viewBox="0 0 300 60" role="img" aria-label="Block diagram"></svg>
+  <svg class="circ rcg" viewBox="0 0 300 130" role="img"></svg>
+  <div data-show="blk=sens"><label for="rc-s">Receiver sensitivity: <b class="rcs"></b></label><input id="rc-s" type="range" min="0" max="100" step="5" data-k="sens"></div>
+  <div data-show="blk=sel"><label for="rc-b">Filter width: <b class="rcb"></b></label><input id="rc-b" type="range" min="0.5" max="10" step="0.5" data-k="bw"></div>
+  <div data-show="blk=vfo|sel|osc|mix|sens"><label for="rc-v">VFO knob: <b class="rcv"></b></label><input id="rc-v" type="range" min="14190" max="14275" step="1" data-k="vfo"></div>
+  <div data-show="blk=mod"><label for="rc-m">Your voice into the mic: <b class="rcm"></b></label><input id="rc-m" type="range" min="0" max="100" step="5" data-k="mic"></div>
+  <div data-show="blk=xvt"><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="xvt" data-v="!">Add the transverter</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.rcg'),dg=el.querySelector('.rcd');
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='';
+    const bx=[['ant',4,'antenna'],['sens',50,'RF amp'],['mix',100,'mixer'],['sel',150,'filter'],['det',200,'detector'],['spk',250,'speaker']];
+    let d='';bx.forEach(([k,x,t],i)=>{const on=k===st.blk;d+=`<rect x="${x}" y="6" width="44" height="22" rx="4" class="iqblk${on?' on':''}"/>`+twTxt(x+22,21,t,'middle',9);if(i<5)d+=`<path d="M${x+44} 17 h6" class="rcw"/>`});
+    d+=`<rect x="100" y="36" width="44" height="20" rx="4" class="iqblk${st.blk==='vfo'||st.blk==='osc'?' on':''}"/>`+twTxt(122,50,'VFO','middle',9)+`<path d="M122 36 V28" class="rcw"/>`;
+    d+=`<rect x="200" y="36" width="44" height="20" rx="4" class="iqblk${st.blk==='mod'?' on':''}"/>`+twTxt(222,50,'mic, mod','middle',9);
+    dg.innerHTML=d;
+    el.querySelector('.rcs').textContent=st.sens+'%';el.querySelector('.rcb').textContent=fmt(st.bw,2)+' kHz';el.querySelector('.rcv').textContent=fmt(st.vfo/1000,5)+' MHz';el.querySelector('.rcm').textContent=st.mic+'%';
+    const X=f=>10+(f-14190)/85*280,noise=.35-st.sens/100*.3;
+    if(['sens','sel','vfo','osc','mix'].includes(st.blk)){
+      g+=`<line x1="10" x2="290" y1="100" y2="100" class="fcgr"/>`;
+      const nz=[];const r=seeded(9);for(let i=0;i<=140;i++)nz.push([10+i*2,100-noise*40*(.5+r()*.5)]);g+=`<path d="${pth(nz)}" class="iqpath"/>`;
+      STN.forEach(([f,a,n],i)=>{const h=a*70;g+=`<path d="M${X(f)-4} 100 L${X(f)} ${100-h} L${X(f)+4} 100" class="twsig"/>`+twTxt(X(f)+(i===1?-6:i===2?6:0),100-h-4,n,i===1?'end':i===2?'start':'middle',9,'fcax')});
+      const w=st.blk==='sel'?st.bw:3;g+=`<rect x="${X(st.vfo-w/2)}" y="16" width="${Math.max(2,X(st.vfo+w/2)-X(st.vfo-w/2))}" height="84" class="fchl"/><line x1="${X(st.vfo)}" x2="${X(st.vfo)}" y1="10" y2="104" class="pllim"/>`;
+      g+=twTxt(10,118,'14.190','start',9,'fcax')+twTxt(290,118,'14.275 MHz','end',9,'fcax');
+      const inF=STN.filter(([f])=>Math.abs(f-st.vfo)<=w/2+.5),heard=inF.filter(([,a])=>a*70>noise*40+4);
+      const hear=heard.length>1?'two stations at once: '+heard.map(s=>s[2]).join(' and '):heard.length?heard[0][2]+', clear':inF.length?'only noise: '+inF[0][2]+' is buried':'nothing but noise';
+      g+=twTxt(150,128,'speaker: '+hear,'middle',10,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label','Spectrum: '+hear);
+      if(st.blk==='sens'){eq=heard.some(s=>s[2]==='weak DX')?'Weak DX: <em>detected</em>':'Turn up the sensitivity, tune to the weak DX';
+        say.push(`<span${H('sens')}>The ability of a receiver to detect the presence of a signal is its <b>sensitivity</b>. Tune to the weak DX at 14.262 and raise it: the signal climbs out of the noise.</span> RF gain is a knob, not the receiver's ability.`)}
+      if(st.blk==='sel'){eq=heard.length>1?'Too wide: <em>two stations</em>':'Narrow: <em>one station</em>';
+        say.push(`<span${H('sel')}>The ability of a receiver to discriminate between multiple signals is its <b>selectivity</b>. Park on K5XY and VE3QQ 3 kHz apart, then narrow the filter until only one is left.</span> Sensitivity is hearing a signal at all; selectivity is picking one out.`)}
+      if(st.blk==='vfo'){eq=`VFO: <em>${fmt(st.vfo/1000,5)} MHz</em> receive and transmit`;
+        say.push(`<span${H('vfo')}>The Variable Frequency Oscillator's job is to <b>set the receive and transmit frequency</b>. Turn the knob: the red line is where you listen and where you'd transmit.</span>`)}
+      if(st.blk==='osc'){eq='<em>Oscillator</em>: one frequency';
+        say.push(`<span${H('osc')}>The circuit that generates a signal at a specific frequency is an <b>oscillator</b>. The VFO is an oscillator you can tune.</span> A filter or modulator doesn't make a signal of its own.`)}
+      if(st.blk==='mix'){eq=`<em>Mixer</em>: ${fmt(st.vfo/1000,5)} MHz in, 9 MHz out`;
+        say.push(`<span${H('mix')}>A <b>mixer</b> converts a signal from one frequency to another. It combines the antenna signal with the VFO and moves the station you tuned to one fixed frequency (here 9 MHz) where the filter does its work.</span>`)}
+    }
+    if(st.blk==='xvt'){
+      g+=`<rect x="20" y="30" width="80" height="44" rx="6" class="iqblk"/>`+twTxt(60,50,'HF rig','middle',12)+twTxt(60,66,'28 MHz','middle',10,'fcax');
+      if(st.xvt)g+=`<path d="M100 52 H130" class="rcw"/><rect x="130" y="30" width="80" height="44" rx="6" class="iqblk on"/>`+twTxt(170,50,'transverter','middle',12)+twTxt(170,66,'28 ↔ 144 MHz','middle',10,'fcax')+`<path d="M210 52 H250 V20 M240 20 h20 M244 26 h12" class="rcw"/>`+twTxt(250,96,'2 m antenna','middle',10,'fcax');
+      else g+=`<path d="M100 52 H250 V20 M240 20 h20 M244 26 h12" class="rcw"/>`+twTxt(250,96,'10 m antenna','middle',10,'fcax');
+      g+=twTxt(150,120,st.xvt?'Talking and listening on 144 MHz':'Talking and listening on 28 MHz','middle',11);
+      sv.innerHTML=g;sv.setAttribute('aria-label',st.xvt?'HF rig with transverter on 2 meters':'HF rig on 10 meters');
+      eq=st.xvt?'<em>Transverter</em>: same rig, 2 meters':'HF rig on <em>10 meters</em>';
+      say.push(`<span${H('xvt')}>A <b>transverter</b> converts the RF input and output of a transceiver to another band: the rig still thinks it is on 28 MHz.</span> Filters don't change bands.`);
+    }
+    if(st.blk==='mod'){
+      const m=st.mic/100,pts=[],env=[];for(let i=0;i<=600;i++){const t=i/600,v=m*(.5+.5*Math.sin(2*Math.PI*3*t)*Math.sin(2*Math.PI*.9*t+1)),y=65-(.25+.7*Math.abs(v))*40*Math.sin(2*Math.PI*60*t);pts.push([10+t*280,y]);env.push([10+t*280,65-(.25+.7*Math.abs(v))*40])}
+      g+=`<path d="${pth(pts)}" class="iqpath"/><path d="${pth(env)}" class="fccur"/>`+twTxt(150,124,m?'your voice shapes the RF carrier':'no voice: plain carrier','middle',11);
+      sv.innerHTML=g;sv.setAttribute('aria-label','RF carrier with speech');
+      eq=m?'<em>Modulation</em>: speech on the carrier':'Plain <em>carrier</em>';
+      say.push(`<span${H('mod')}>Combining speech with an RF carrier signal is <b>modulation</b>. The blue outline follows your voice; the fast wiggles inside are the RF carrier.</span> Oscillation makes the carrier; modulation puts the voice on it.`);
+    }
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.seg'));
+};
+/*TW-END*/
 function coreHtml(c){
   if(!c)return'';
   if(c.type==='rule-table'){const[h,...rows]=c.rows;return`<table><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`}

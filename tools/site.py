@@ -198,6 +198,10 @@ def check(exam):
                 bad.append(f"{fid}: preset {pr.get('q')}: needs sb lsb/usb, shift 85/170/425/850, baud 45.45/50/75, gen afsk/fsk")
             if t == "psk" and pr.get("m", "qpsk") not in ("bpsk", "qpsk"):
                 bad.append(f"{fid}: preset {pr.get('q')}: m must be bpsk or qpsk")
+            # Technician hands-on widgets: the key that picks the view must name one that exists
+            for k, ok in TW_VIEWS.get(t, {}).items():
+                if k in pr and pr[k] not in ok:
+                    bad.append(f"{fid}: preset {pr.get('q')}: {k} must be one of {', '.join(ok)}")
             if t == "arq" and not (pr.get("mode") in ("arq", "fec") and 0 <= pr.get("noise", 30) <= 100 and pr.get("part", "hdr") in ("hdr", "data", "crc")):
                 bad.append(f"{fid}: preset {pr.get('q')}: needs mode arq/fec, noise 0-100, part hdr/data/crc")
             if t == "net-map" and not (pr.get("tab") in ("winlink", "mesh", "modes") and pr.get("proto", "packet") in ("packet", "pactor", "vara") and set(pr.get("down", [])) <= set("ABCEF") and pr.get("grp", "dv") in ("dv", "ft", "ws", "wl")):
@@ -250,6 +254,16 @@ def check(exam):
                     bad.append(f"{fid}: preset {pr.get('q')}: band or item out of range")
     return bad + check_refs(exam, BY)
 
+
+# views of the Technician hands-on widgets (see SPEC.md), checked in presets
+TW_VIEWS = {
+    "meter-bench": {"tab": ("dc", "ac", "parts"), "knob": ("V", "A", "W", "R"), "part": ("C", "L", "Z")},
+    "store-lab": {"tab": ("cap", "coil", "lc"), "mate": ("cap", "res")},
+    "opposition": {"src": ("dc", "ac", "rf")},
+    "part-jobs": {"tab": ("sup", "dio", "sw", "ic"), "blk": ("wall", "xf", "rect", "reg"), "dev": ("tr", "relay")},
+    "lead-bench": {"tab": ("dio", "bjt", "fet"), "lead": ("a", "k", "e", "b", "c", "g", "d", "s")},
+    "radio-chain": {"blk": ("sens", "sel", "osc", "vfo", "mix", "xvt", "mod")},
+}
 
 # band edges in kHz for band-tuner presets (the full plan is USPLAN in app/template.html)
 USPLAN = {"160": (1800, 2000), "80": (3500, 4000), "40": (7000, 7300), "30": (10100, 10150), "20": (14000, 14350), "17": (18068, 18168),

@@ -34,79 +34,44 @@
   ]
  },
  "widget": {
-  "type": "sort-bins",
+  "type": "store-lab",
   "config": {
-   "bins": [
-    "Capacitor",
-    "Inductor"
-   ],
-   "cards": [
-    {
-     "t": "Stores energy in an electric field",
-     "bin": "Capacitor",
-     "why": "Electric field = capacitor."
-    },
-    {
-     "t": "Stores energy in a magnetic field",
-     "bin": "Inductor",
-     "why": "Magnetic field = inductor."
-    },
-    {
-     "t": "Conductive surfaces separated by an insulator",
-     "bin": "Capacitor",
-     "why": "Plates with an insulator between them make a capacitor."
-    },
-    {
-     "t": "A coil of wire",
-     "bin": "Inductor",
-     "why": "A coil of wire is an inductor."
-    },
-    {
-     "t": "Capacitance",
-     "bin": "Capacitor",
-     "why": "The capacitor's property is capacitance."
-    },
-    {
-     "t": "Inductance",
-     "bin": "Inductor",
-     "why": "The inductor's property is inductance."
-    },
-    {
-     "t": "Measured in farads",
-     "bin": "Capacitor",
-     "why": "Capacitance is in farads."
-    },
-    {
-     "t": "Measured in henrys",
-     "bin": "Inductor",
-     "why": "Inductance is in henrys."
-    },
-    {
-     "t": "Combined with an inductor to make a resonant circuit",
-     "bin": "Capacitor",
-     "why": "An inductor plus a capacitor makes a resonant circuit."
-    }
-   ],
    "presets": [
     {
+     "q": "T5C01",
+     "tab": "cap",
+     "focus": "ab"
+    },
+    {
+     "q": "T5C03",
+     "tab": "coil",
+     "focus": "ab"
+    },
+    {
      "q": "T6A04",
-     "t": 0
+     "tab": "cap",
+     "focus": "cap"
     },
     {
      "q": "T6A05",
-     "t": 2
+     "tab": "cap",
+     "focus": "build"
     },
     {
      "q": "T6A06",
-     "t": 1
+     "tab": "coil",
+     "focus": "coil"
     },
     {
      "q": "T6A07",
-     "t": 3
+     "tab": "coil",
+     "focus": "build"
     },
     {
      "q": "T6D08",
-     "t": 8
+     "tab": "lc",
+     "mate": "cap",
+     "focus": "lc"
     }
    ]
   }

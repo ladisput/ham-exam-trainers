@@ -24,47 +24,23 @@
   ]
  },
  "widget": {
-  "type": "sort-bins",
+  "type": "opposition",
   "config": {
-   "bins": [
-    "Resistance",
-    "Impedance",
-    "Both"
-   ],
-   "cards": [
-    {
-     "t": "The opposition to AC current flow",
-     "bin": "Impedance",
-     "why": "That is the definition of impedance."
-    },
-    {
-     "t": "Opposes DC, AC and RF current",
-     "bin": "Resistance",
-     "why": "Resistance opposes all of them."
-    },
-    {
-     "t": "Measured in ohms",
-     "bin": "Both",
-     "why": "Resistance and impedance are both in ohms."
-    },
-    {
-     "t": "What a resistor gives a DC circuit",
-     "bin": "Resistance",
-     "why": "A resistor opposes current flow in a DC circuit."
-    }
-   ],
    "presets": [
     {
      "q": "T5C12",
-     "t": 0
+     "src": "ac",
+     "focus": "imp"
     },
     {
      "q": "T5A11",
-     "t": 1
+     "src": "rf",
+     "focus": "all"
     },
     {
      "q": "T6A01",
-     "t": 3
+     "src": "dc",
+     "focus": "res"
     }
    ]
   }
