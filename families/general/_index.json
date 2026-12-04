@@ -578,7 +578,7 @@
     "G7B05",
     "G7B06"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "filters",
@@ -593,7 +593,7 @@
     "G7C13",
     "G7C14"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "sdr-iq",
@@ -606,7 +606,7 @@
     "G7C10",
     "G7C11"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "semiconductors",
@@ -622,7 +622,7 @@
     "G6A12",
     "G6B08"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "parts-types",
@@ -637,7 +637,7 @@
     "G6B05",
     "G6B10"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "connectors",

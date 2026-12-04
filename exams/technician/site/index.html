@@ -241,6 +241,22 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .cqln .smb{min-width:40px;padding:0}.cqt,.act{flex-wrap:nowrap}.cqt button,.act button{flex:1 1 0;min-width:0;padding:4px 4px;text-align:center}.cqb button,.rcf button,.rck button,.acc button{flex:1 1 0;min-width:0;padding:4px 3px;text-align:center}.rck,.rcf{flex-wrap:nowrap}.acs{margin-top:6px}
 .circ .rcbx{fill:var(--card);stroke:var(--line);stroke-width:1.5}.circ .rcbx.hot{stroke:var(--red);stroke-width:2.5}.circ .rcw{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}.circ .rcd{fill:var(--ink)}.circ .rcdot{fill:var(--ink)}
 .circ .rcsq{fill:none;stroke:var(--blue);stroke-width:2}.circ .rccore{fill:light-dark(#c9ccc4,#3a3f3c);stroke:var(--ink);stroke-width:1.5}
+.tabs{flex-wrap:nowrap}.tabs button{flex:1 1 0;min-width:0;padding:4px 3px;text-align:center;line-height:1.15}.segw{flex-wrap:wrap}.segw button{flex:1 1 auto;padding:6px 10px;line-height:1.15}
+.circ .lgw{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.circ .lgw.on{stroke:var(--blue);stroke-width:4}.circ .lggate{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.circ .lgbt{font:700 16px "Barlow Condensed",sans-serif;fill:var(--mute);text-anchor:middle}.circ .lgbt.on{fill:var(--blue)}
+.circ .lglamp{fill:var(--tint);stroke:var(--ink);stroke-width:2}.circ .lglamp.on{fill:#f2b33d;stroke:#c99a2e}.circ .lglamp.on.red{fill:#ff5a3c;stroke:var(--red)}.circ .lglamp.dim{fill:#f2b33d;opacity:.45}
+.circ .lgbit{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.circ .lgbit.on{fill:light-dark(#d5e1f2,#1d2b40);stroke:var(--blue);stroke-width:2.5}
+.circ .lgst{fill:var(--tint);stroke:var(--line)}.circ .lgst.on{fill:var(--blue);stroke:var(--blue)}
+.lgt{border-collapse:collapse;margin:10px auto 0;font:600 16px "Barlow Condensed",sans-serif}.lgt th,.lgt td{padding:4px 18px;text-align:center;border-top:1px solid var(--line)}.lgt th{color:var(--mute);border-top:0}.lgt tr.on td{background:var(--tint);color:var(--blue)}
+.circ .fcbg{fill:var(--face);stroke:var(--line)}.circ .fcgr{stroke:var(--line);stroke-width:1}.circ .fcax{font:600 10px Barlow,sans-serif;fill:var(--mute);text-anchor:end}
+.circ .fccur{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}.circ .fchl{fill:var(--red);opacity:.13}.circ .fcmk{fill:none;stroke:var(--red);stroke-width:2}
+.circ .fctx{font:600 11px Barlow,sans-serif;fill:var(--red)}.circ .fcpt{fill:var(--red);stroke:var(--card);stroke-width:1.5}.circ .fccar{stroke:var(--red);stroke-width:3}
+.circ .iqpath{fill:none;stroke:var(--mute);stroke-width:1.5}.circ .iqI{fill:none;stroke:var(--blue);stroke-width:2}.circ .iqQ{fill:none;stroke:var(--red);stroke-width:2}
+.circ .iqblk{fill:var(--card);stroke:var(--line);stroke-width:1.5}.circ .iqblk.sw{fill:light-dark(#d5e1f2,#1d2b40)}.circ .iqblk.on{stroke:var(--red);stroke-width:3}.circ .iqsw{fill:var(--blue);opacity:.18}
+.circ .bmsub{fill:light-dark(#d8d4c4,#3a372d)}.circ .bmsd{fill:light-dark(#b9c9de,#2e4058);stroke:var(--line)}.circ .bmch{fill:var(--blue)}.circ .bmox{fill:#f2e6b8;stroke:#c99a2e}.circ .bmg{fill:var(--ink)}
+.circ .btgrid{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 6}.circ .btgrid.scr{stroke:var(--blue)}.circ .bte{fill:var(--blue)}
+.circ .pbcan{fill:#1d4e8f}.circ .pbcer{fill:#c99a2e}.circ .pbfld{fill:none;stroke:var(--blue);stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}
+.circ .pbcore{fill:light-dark(#4a4f4c,#5a605c)}.circ .pbhole{fill:var(--card)}.circ .pbcoax{fill:light-dark(#2b2f2d,#4a4f4c)}
 </style>
 </head>
 <body style="--call-size:20px;--call-w:8.2em">
@@ -2667,6 +2683,378 @@ WIDGETS['amp-class']=(el,c)=>{
   chips(el,c.presets,p=>{st=Object.assign(D(),p);delete st.q;draw()},el.querySelector('.act'));
   draw();
 };
+/* kit: shared state wiring for the batch 8+ widgets. D() gives the default state; draw(st) redraws everything.
+   Buttons with data-k/data-v set st[k]=v ('!' toggles a boolean) and light up when it matches; range inputs with data-k set st[k]
+   (data-log="a,b" makes the slider logarithmic from a to b); any node with data-show="k=v1|v2" shows only when st[k] is one of them.
+   Changing anything but 'focus' clears the focus highlight. Presets replace the state. Returns {st, sync}. */
+function kit(el,c,D,draw,before){
+  let st=D();
+  const sync=()=>{
+    el.querySelectorAll('button[data-k]').forEach(b=>{const k=b.dataset.k,v=b.dataset.v,on=v==='!'?!!st[k]:String(st[k])===v;b.classList.toggle('pri',on);b.setAttribute('aria-pressed',on)});
+    el.querySelectorAll('input[data-k]').forEach(i=>{const k=i.dataset.k,l=i.dataset.log;i.value=l?LOGI(...l.split(',').map(Number),st[k]):st[k]});
+    el.querySelectorAll('[data-show]').forEach(p=>{const[k,v]=p.dataset.show.split('=');p.hidden=!v.split('|').includes(String(st[k]))});
+    draw(st);
+  };
+  el.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||!el.contains(b))return;const k=b.dataset.k,v=b.dataset.v;
+    st[k]=v==='!'?!st[k]:(/^-?[\d.]+$/.test(v)?+v:v);if(k!=='focus')st.focus=null;unchip(el);sync()});
+  el.addEventListener('input',e=>{const i=e.target;if(!i.dataset||!i.dataset.k)return;const l=i.dataset.log;st[i.dataset.k]=l?LOGS(...l.split(',').map(Number),+i.value):+i.value;st.focus=null;unchip(el);sync()});
+  chips(el,c.presets,p=>{st=Object.assign(D(),p);delete st.q;sync()},before);
+  const K={sync,get st(){return st}};
+  sync();return K;
+}
+const tabRow=(k,T,lab)=>`<div class="seg tabs" role="group" aria-label="${lab||'Part'}">${Object.entries(T).map(([v,t])=>`<button data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>`;
+const wsay=(res,eq,say,v)=>{res.innerHTML=`<div class="eq">${eq}</div>${v||''}${say.map(x=>`<p>${x}</p>`).join('')}`};
+const hlf=st=>k=>st.focus===k?' class="hl"':'';
+const pth=(pts)=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+
+/* logic: AND gate with two inputs and a lamp, an n-bit counter with a clock button, a 4-bit shift register, and CMOS vs TTL vs op amp.
+   config {presets:[{q, tab and|cnt|sr|ic, a, b, bits 2-4, n, reg '0101', din, chip cmos|ttl|opamp, focus}]} */
+WIDGETS.logic=(el,c)=>{
+  const D=()=>({tab:'and',a:false,b:false,bits:3,n:0,reg:'0000',din:true,chip:'cmos',focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Logic bench</h3><p class="small mute lead">Flip the inputs, clock the counter, shift bits along. High is 1, low is 0.</p>
+  ${tabRow('tab',{and:'AND gate',cnt:'Counter',sr:'Shift register',ic:'Chips'})}
+  <div data-show="tab=and"><svg class="circ lga" viewBox="0 0 300 116" role="img"></svg>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="a" data-v="!">Input A</button><button class="smb" style="flex:1" data-k="b" data-v="!">Input B</button></div>
+    <table class="lgt"></table></div>
+  <div data-show="tab=cnt"><div class="seg" role="group" aria-label="Bits">${[2,3,4].map(b=>`<button data-k="bits" data-v="${b}">${b} bits</button>`).join('')}</div>
+    <svg class="circ lgc" viewBox="0 0 300 120" role="img"></svg>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="pri lgclk" style="flex:2">Clock pulse</button><button class="lgrst" style="flex:1">Reset</button></div></div>
+  <div data-show="tab=sr"><svg class="circ lgs" viewBox="0 0 300 110" role="img"></svg>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="din" data-v="!">Data in</button><button class="pri lgsh" style="flex:2">Clock pulse</button></div></div>
+  <div data-show="tab=ic"><div class="seg" role="group" aria-label="Chip"><button data-k="chip" data-v="cmos">CMOS gate</button><button data-k="chip" data-v="ttl">TTL gate</button><button data-k="chip" data-v="opamp">Op amp</button></div>
+    <svg class="circ lgi" viewBox="0 0 300 130" role="img"></svg></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres');
+  const bitBox=(x,y,on,lab,w=34)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="6" class="lgbit${on?' on':''}"/><text class="lgbt${on?' on':''}" x="${x+w/2}" y="${y+24}">${on?1:0}</text>${lab?`<text class="lbl" x="${x+w/2}" y="${y+48}" style="font-size:10px">${lab}</text>`:''}`;
+  function draw(st){
+    const H=hlf(st);let eq,say=[],v='';
+    if(st.tab==='and'){
+      const o=st.a&&st.b,w=x=>x?'lgw on':'lgw';
+      let g=`<line x1="20" y1="38" x2="112" y2="38" class="${w(st.a)}"/><line x1="20" y1="78" x2="112" y2="78" class="${w(st.b)}"/>
+      <text class="lgbt${st.a?' on':''}" x="38" y="30">${st.a?1:0}</text><text class="lgbt${st.b?' on':''}" x="38" y="70">${st.b?1:0}</text>
+      <text class="lbl" x="12" y="42" style="text-anchor:end">A</text><text class="lbl" x="12" y="82" style="text-anchor:end">B</text>
+      <path d="M112 22 H150 A36 36 0 0 1 150 94 H112 Z" class="lggate"/><text class="lbl" x="140" y="63" style="font-size:14px;font-weight:700">AND</text>
+      <line x1="186" y1="58" x2="246" y2="58" class="${w(o)}"/><text class="lgbt${o?' on':''}" x="216" y="50">${o?1:0}</text>
+      <circle cx="264" cy="58" r="16" class="lglamp${o?' on':''}"/><text class="lbl" x="264" y="96" style="font-size:11px">${o?'lit':'dark'}</text>`;
+      const sv=el.querySelector('.lga');sv.innerHTML=g;sv.setAttribute('aria-label',`AND gate, A ${+st.a}, B ${+st.b}, output ${+o}`);
+      el.querySelector('.lgt').innerHTML=`<tr><th>A</th><th>B</th><th>Out</th></tr>`+[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>`<tr${a==st.a&&b==st.b?' class="on"':''}><td>${a}</td><td>${b}</td><td>${a&b}</td></tr>`).join('');
+      eq=`${+st.a} AND ${+st.b} = <em>${+o}</em>`;
+      say.push(`<span${H('and')}>A two-input <b>AND</b> gate's output is <b>high only when both inputs are high</b>. Any low input holds the output low.</span>`);
+      say.push(o?'Both inputs are 1, so the lamp lights.':'Turn both inputs on to light the lamp.');
+    }
+    if(st.tab==='cnt'){
+      const N=2**st.bits,n=st.n%N,bs=n.toString(2).padStart(st.bits,'0');
+      let g='';const x0=150-st.bits*21;
+      bs.split('').forEach((b,i)=>g+=bitBox(x0+i*42,8,b==='1',`${2**(st.bits-1-i)}s`));
+      const cw=Math.min(34,(286)/N);for(let i=0;i<N;i++){const x=150-cw*N/2+i*cw;g+=`<rect x="${x+1}" y="74" width="${cw-2}" height="24" rx="4" class="lgst${i===n?' on':''}"/><text class="lbl" x="${x+cw/2}" y="91" style="font-size:${N>8?9:11}px;${i===n?'fill:#fff;font-weight:700':''}">${i}</text>`}
+      g+=`<text class="lbl" x="150" y="114" style="font-size:11px">${N} states, then it wraps back to ${'0'.repeat(st.bits)}</text>`;
+      const sv=el.querySelector('.lgc');sv.innerHTML=g;sv.setAttribute('aria-label',`${st.bits}-bit counter at ${bs}`);
+      eq=`${st.bits} bits: <em>${N} states</em>`;
+      say.push(`<span${H('states')}>Each bit is 0 or 1, so ${st.bits} bits give ${Array(st.bits).fill(2).join(' x ')} = <b>${N} states</b> (${'0'.repeat(st.bits)} to ${'1'.repeat(st.bits)}).${st.bits===3?' A 3-bit binary counter has 8 states.':''}</span>`);
+      say.push(`Now showing <b>${bs}</b> (${n}). Press Clock pulse to count up by one.`);
+    }
+    if(st.tab==='sr'){
+      const r=st.reg.split('');let g=`<text class="lbl" x="24" y="20" style="font-size:11px">data in</text>${bitBox(8,28,st.din,'')}<path d="M46 45 h12" class="lgw on" style="stroke:var(--ink)"/>`;
+      r.forEach((b,i)=>{g+=bitBox(62+i*46,28,b==='1',`stage ${i+1}`,40);if(i<3)g+=`<path d="M${102+i*46} 45 h6" class="lgw" style="stroke:var(--ink)"/>`});
+      g+=`<path d="M244 45 h14" class="lgw" style="stroke:var(--ink)"/><text class="lbl" x="276" y="49" style="font-size:11px">out</text><text class="lbl" x="150" y="100" style="font-size:11px">Each clock pulse moves every bit one stage to the right</text>`;
+      const sv=el.querySelector('.lgs');sv.innerHTML=g;sv.setAttribute('aria-label',`Shift register holding ${st.reg}`);
+      eq=`Register: <em>${st.reg}</em>`;
+      say.push(`<span${H('sr')}>A <b>shift register</b> is <b>a clocked array of circuits that passes data in steps along the array</b>: on each clock pulse every stage hands its bit to the next one.</span>`);
+      say.push('It is not a mixer and has no op amps: it just stores and moves bits. Set Data in, then press Clock pulse a few times.');
+    }
+    if(st.tab==='ic'){
+      let g='';
+      if(st.chip==='opamp'){
+        let pi=[],po=[],pd=[];for(let i=0;i<=200;i++){const t=i/200,s=Math.sin(2*Math.PI*2*t)*.6+Math.sin(2*Math.PI*5*t)*.25;pi.push([20+120*t,40-16*s]);po.push([160+120*t,40-30*s]);pd.push([160+120*t,s>0?100:124])}
+        g=`<text class="lbl" x="80" y="12" style="font-size:11px">in</text><text class="lbl" x="220" y="12" style="font-size:11px">op amp out: any voltage</text><path d="${pth(pi)}" class="msau"/><path d="${pth(po)}" class="msau" style="stroke:var(--blue)"/>
+        <path d="M144 26 l14 14 l-14 14 z" class="lggate"/><text class="lbl" x="220" y="90" style="font-size:11px">a logic gate out: only high or low</text><path d="${pth(pd)}" class="msau" style="stroke:var(--mute);stroke-width:1.5"/>`;
+        eq='Op amp: <em>analog</em>';
+        say.push(`<span${H('opamp')}>An integrated circuit <b>operational amplifier</b> is an <b>analog</b> device: its output follows the input smoothly and can sit at any voltage in between. A logic gate's output is only high or low.</span>`);
+        say.push('It is not digital, not programmable logic, and not an MMIC (a microwave amplifier chip).');
+      }else{
+        const P={cmos:4,ttl:92};
+        g=`<text class="lbl" x="150" y="16" style="font-size:12px">Power drawn by one gate, same job</text>`+Object.entries(P).map(([k,p],i)=>`<text class="lbl" x="8" y="${50+i*44}" style="text-anchor:start;font-size:13px;${k===st.chip?'fill:var(--ink);font-weight:700':''}">${k.toUpperCase()}</text><rect x="60" y="${36+i*44}" width="226" height="20" rx="6" class="plbg"/><rect x="60" y="${36+i*44}" width="${Math.max(4,2.26*p)}" height="20" rx="6" class="${k==='cmos'?'plok':'plover'}"/>`).join('');
+        eq=st.chip==='cmos'?'CMOS: <em>low power</em>':'TTL: <em>more power</em>';
+        say.push(`<span${H('cmos')}>Both are digital logic families. The advantage of <b>CMOS</b> over TTL is <b>low power consumption</b>: a CMOS gate draws almost no current except when it switches.</span>`);
+        say.push('Neither is meant for RF amplification, power handling or power supply regulation.');
+      }
+      const sv=el.querySelector('.lgi');sv.innerHTML=g;sv.setAttribute('aria-label',st.chip==='opamp'?'Op amp output is continuous':'CMOS draws far less power than TTL');
+    }
+    wsay(res,eq,say,v);
+  }
+  const K=kit(el,c,D,draw,el.querySelector('.tabs'));
+  el.querySelector('.lgclk').onclick=()=>{K.st.n=(K.st.n+1)%(2**K.st.bits);unchip(el);K.sync()};
+  el.querySelector('.lgrst').onclick=()=>{K.st.n=0;unchip(el);K.sync()};
+  el.querySelector('.lgsh').onclick=()=>{K.st.reg=(K.st.din?'1':'0')+K.st.reg.slice(0,3);unchip(el);K.sync()};
+};
+
+/* filter-curve: a filter's response in dB. Band-pass (audio, Hz) or low-pass (MHz). Analog = fixed crystal filters; DSP = any edges and
+   steepness. Name buttons point out passband, insertion loss, cutoff, rolloff, ultimate rejection and bandwidth; a notch can be tuned onto a carrier.
+   config {presets:[{q, kind bp|lp, dsp, lo, hi, fc, ord, notch, nf, focus pass|il|cut|roll|ult|bw|notch|dsp}]} */
+WIDGETS['filter-curve']=(el,c)=>{
+  const D=()=>({kind:'bp',dsp:false,w:2400,lo:300,hi:2700,fc:30,ord:4,notch:false,nf:1200,focus:null});
+  const IL=2,CAR=1800,NAMES={pass:'Passband',il:'Insertion loss',cut:'Cutoff',roll:'Rolloff',ult:'Ultimate rejection',bw:'Bandwidth'};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Read a filter's curve</h3><p class="small mute lead">Signals inside the passband get through; outside it they are cut down. Tap a name to find it on the curve.</p>
+  <div class="seg" role="group" aria-label="Filter"><button data-k="kind" data-v="bp">Band-pass (receiver)</button><button data-k="kind" data-v="lp">Low-pass (transmitter)</button></div>
+  <div class="seg" role="group" aria-label="Built as"><button data-k="dsp" data-v="!" class="fcd">DSP filter</button></div>
+  <svg class="circ fcg" viewBox="0 0 300 170" role="img"></svg>
+  <div class="seg segw fcn" role="group" aria-label="Name a part">${Object.entries(NAMES).map(([k,v])=>`<button data-k="focus" data-v="${k}">${v}</button>`).join('')}</div>
+  <div data-show="kind=bp"><div data-show="dsp=false"><p class="small mute" style="margin:10px 0 0">Analog crystal filters come in fixed widths:</p><div class="seg"><button data-k="w" data-v="2400">2.4 kHz (voice)</button><button data-k="w" data-v="500">500 Hz (CW)</button></div></div>
+    <div data-show="dsp=true"><label for="fc-lo">Low edge: <b class="fclo"></b></label><input id="fc-lo" type="range" min="100" max="1500" step="50" data-k="lo">
+    <label for="fc-hi">High edge: <b class="fchi"></b></label><input id="fc-hi" type="range" min="1600" max="3600" step="50" data-k="hi">
+    <label for="fc-o">Skirt steepness: <b class="fco"></b></label><input id="fc-o" type="range" min="2" max="24" step="1" data-k="ord"></div>
+    <div class="row" style="gap:8px;margin-top:10px"><button class="smb" style="flex:1" data-k="notch" data-v="!">Notch filter</button></div>
+    <div data-show="notch=true"><label for="fc-nf">Notch frequency: <b class="fcnf"></b></label><input id="fc-nf" type="range" min="300" max="3000" step="25" data-k="nf"></div></div>
+  <div data-show="kind=lp"><label for="fc-fc">Cutoff: <b class="fcfc"></b></label><input id="fc-fc" type="range" min="10" max="60" step="1" data-k="fc"></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.fcg');
+  function draw(st){
+    const bp=st.kind==='bp',ord=st.dsp?st.ord:8,floor=st.dsp?80:60;
+    let lo=st.lo,hi=st.hi;if(bp&&!st.dsp){const ctr=st.w===500?700:1500;lo=ctr-st.w/2;hi=ctr+st.w/2}
+    const fmax=bp?4000:100,X=f=>20+270*f/fmax,Y=db=>14+120*Math.min(90,db)/90;
+    const att=f=>{let x=bp?Math.abs(f-(lo+hi)/2)/((hi-lo)/2):f/st.fc;let a=IL+10*Math.log10(1+x**(2*ord));a=Math.min(a,floor);if(bp&&st.notch)a+=55*Math.exp(-(((f-st.nf)/45)**2));return Math.min(a,90)};
+    el.querySelector('.fcd').textContent=st.dsp?'DSP filter (any shape)':'Analog filter (tap for DSP)';
+    el.querySelector('.fclo').textContent=st.lo+' Hz';el.querySelector('.fchi').textContent=st.hi+' Hz';el.querySelector('.fco').textContent=st.ord;el.querySelector('.fcnf').textContent=st.nf+' Hz';el.querySelector('.fcfc').textContent=st.fc+' MHz';
+    let g=`<rect x="20" y="14" width="270" height="120" class="fcbg"/>`;
+    [0,20,40,60,80].forEach(d=>g+=`<line x1="20" x2="290" y1="${Y(d)}" y2="${Y(d)}" class="fcgr"/><text class="fcax" x="17" y="${Y(d)+4}">${d?'-'+d:'0'}</text>`);
+    (bp?[0,1000,2000,3000,4000]:[0,25,50,75,100]).forEach(f=>g+=`<text class="fcax" x="${X(f)}" y="148" style="text-anchor:middle">${bp?f/1000+'k':f}</text>`);
+    g+=`<text class="fcax" x="155" y="164" style="text-anchor:middle">${bp?'audio frequency, Hz':'frequency, MHz'}</text><text class="fcax" x="4" y="10" style="text-anchor:start">dB</text>`;
+    const F=st.focus,pts=[];for(let i=0;i<=540;i++){const f=fmax*i/540;pts.push([X(f),Y(att(f))])}
+    const e1=bp?lo:0,e2=bp?hi:st.fc;
+    if(F==='pass'||F==='bw')g+=`<rect x="${X(e1)}" y="14" width="${X(e2)-X(e1)}" height="120" class="fchl"/>`;
+    if(F==='roll'){const sk=(a,b)=>`<rect x="${X(Math.min(a,b))}" y="14" width="${Math.abs(X(b)-X(a))}" height="120" class="fchl"/>`;const s=(hi-lo)/2;g+=bp?sk(lo,Math.max(0,lo-s*.6))+sk(hi,hi+s*.6):sk(st.fc,st.fc*1.6)}
+    g+=`<path d="${pth(pts)}" class="fccur"/>`;
+    if(F==='il'){const xm=X(bp?(lo+hi)/2:st.fc*.4);g+=`<line x1="20" x2="290" y1="${Y(0)}" y2="${Y(0)}" class="fcmk" style="stroke-dasharray:4 3"/><path d="M${xm} ${Y(0)} V${Y(IL)}" class="fcmk"/><text class="fctx" x="${xm+6}" y="${Y(IL)+14}">${IL} dB lost inside the passband</text>`}
+    if(F==='cut'||F==='bw'){[e1,e2].filter((f,i)=>bp||i).forEach(f=>{g+=`<line x1="${X(f)}" x2="${X(f)}" y1="${Y(IL+3)}" y2="134" class="fcmk" style="stroke-dasharray:2 3"/><circle cx="${X(f)}" cy="${Y(IL+3)}" r="5" class="fcpt"/>`});g+=`<line x1="20" x2="290" y1="${Y(IL+3)}" y2="${Y(IL+3)}" class="fcmk" style="stroke-dasharray:4 3"/><text class="fctx" x="${bp?(X(lo)+X(hi))/2:X(e2)+8}" y="${Y(IL+3)+16}" style="text-anchor:${bp?'middle':'start'}">half power (3 dB down)</text>`}
+    if(F==='bw'&&bp)g+=`<path d="M${X(lo)} ${Y(45)} H${X(hi)} M${X(lo)+6} ${Y(45)-5} L${X(lo)} ${Y(45)} L${X(lo)+6} ${Y(45)+5} M${X(hi)-6} ${Y(45)-5} L${X(hi)} ${Y(45)} L${X(hi)-6} ${Y(45)+5}" class="fcmk"/><text class="fctx" x="${(X(lo)+X(hi))/2}" y="${Y(45)-8}" style="text-anchor:middle">bandwidth: ${hi-lo} Hz</text>`;
+    if(F==='ult')g+=`<line x1="20" x2="290" y1="${Y(floor)}" y2="${Y(floor)}" class="fcmk"/><text class="fctx" x="155" y="${Y(floor)-6}" style="text-anchor:middle">the floor: ${floor} dB is the most it can reject</text>`;
+    if(bp&&st.notch){g+=`<line x1="${X(CAR)}" x2="${X(CAR)}" y1="${Y(0)-4}" y2="${Y(att(CAR))}" class="fccar"/><text class="fctx" x="${X(CAR)}" y="10" style="text-anchor:middle;fill:var(--red)">carrier (whistle)</text>`}
+    sv.innerHTML=g;sv.setAttribute('aria-label',`${bp?'Band-pass':'Low-pass'} filter response`);
+    const H=hlf(st);let eq,say=[],v='';
+    const hit=bp&&st.notch&&Math.abs(st.nf-CAR)<=60;
+    if(F==='notch'||(bp&&st.notch)){eq=hit?'Notch on the carrier: <em>whistle gone</em>':'Notch: <em>tune it onto the whistle</em>';
+      v=hit?'<div class="verdict ok">The steady carrier inside the passband is notched out; voices either side still get through.</div>':'';
+      say.push(`<span${H('notch')}>A <b>notch filter</b> cuts one narrow slot <b>to reduce interference from carriers in the receiver passband</b>. Slide the notch to ${CAR} Hz.</span>`,'It does not narrow your transmitted audio, stop impulse noise (that is the noise blanker) or remove splatter from signals next door.')}
+    else if(F==='dsp'||(st.dsp&&!F)){eq='DSP: <em>any width, any shape</em>';say.push(`<span${H('dsp')}>A <b>DSP filter</b> is arithmetic in software, so <b>a wide range of filter bandwidths and shapes can be created</b>: drag the edges and the steepness. An analog filter is whatever crystals were built in.</span>`,'It does not mean fewer parts, fewer mixing products, or better results at VHF.')}
+    else{const n=F?NAMES[F]:(bp?'Passband':'Low-pass');eq=F==='bw'?`Bandwidth: <em>${bp?(hi-lo)+' Hz':'up to '+st.fc+' MHz'}</em>`:F==='cut'?`Cutoff: <em>${bp?lo+' and '+hi+' Hz':st.fc+' MHz'}</em>`:F==='ult'?`Ultimate rejection: <em>${floor} dB</em>`:F==='il'?`Insertion loss: <em>${IL} dB</em>`:`<em>${n}</em>`;
+      say.push(`<span${H('pass')}>The <b>passband</b> is the range the filter lets through.</span> <span${H('il')}><b>Insertion loss</b> is the filter's attenuation <b>inside its passband</b>.</span>`);
+      say.push(`<span${H('cut')}>The <b>cutoff frequency</b> is where the output falls to <b>half the input power</b> (3 dB down)${bp?'':'; above it a low-pass filter passes less than half the power'}.</span> <span${H('roll')}><b>Rolloff</b> is how steeply the skirts fall beyond it.</span>`);
+      say.push(`<span${H('ult')}><b>Ultimate rejection</b> is the filter's <b>maximum ability to reject signals outside its passband</b>: the floor of the curve.</span>${bp?` <span${H('bw')}>A band-pass filter's <b>bandwidth</b> is measured between the <b>upper and lower half-power</b> points.</span>`:''}`);}
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.seg'));
+};
+
+/* iq-sdr: I and Q phasor (adjustable phase difference), how I/Q makes every modulation, the SDR's software blocks, and a DDS.
+   config {presets:[{q, tab iq|mod|sdr|dds, ph, m am|fm|ssb|psk, blk, f, lpf, focus}]} */
+WIDGETS['iq-sdr']=(el,c)=>{
+  const D=()=>({tab:'iq',ph:90,m:'ssb',blk:'filt',f:7,lpf:false,play:!reduceMotion(),focus:null});
+  const BLK={adc:['Antenna to ADC','hardware','The analog-to-digital converter samples the band as I and Q numbers.'],filt:['Filtering','software','Narrow or wide, any shape: the filter is arithmetic on the numbers.'],det:['Detection','software','Pulling the audio back out of the signal (product detector, FM discriminator) is a calculation.'],mod:['Modulation','software','On transmit, software works out the I and Q numbers for SSB, FM, PSK or any mode.'],dac:['DAC to power amp','hardware','A digital-to-analog converter turns the numbers back into RF for the amplifier.']};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Inside a software-defined radio</h3><p class="small mute lead">Two copies of one signal, 90 degrees apart, and software does the rest.</p>
+  ${tabRow('tab',{iq:'I and Q',mod:'Any mode',sdr:'Software',dds:'DDS'})}
+  <div data-show="tab=iq"><svg class="circ iqg" viewBox="0 0 300 140" role="img"></svg>
+    <label for="iq-ph">Phase difference between I and Q: <b class="iqpv"></b></label><input id="iq-ph" type="range" min="0" max="180" step="15" data-k="ph">
+    <div class="row" style="gap:8px;margin-top:8px"><button class="smb" data-k="play" data-v="!" style="flex:1">Rotate</button></div></div>
+  <div data-show="tab=mod"><div class="seg" role="group" aria-label="Mode">${['am','fm','ssb','psk'].map(m=>`<button data-k="m" data-v="${m}">${m.toUpperCase()}</button>`).join('')}</div><svg class="circ iqm" viewBox="0 0 300 140" role="img"></svg></div>
+  <div data-show="tab=sdr"><svg class="circ iqs" viewBox="0 0 300 92" role="img"></svg><div class="seg segw" role="group" aria-label="Block">${Object.entries(BLK).map(([k,v])=>`<button data-k="blk" data-v="${k}">${v[0]}</button>`).join('')}</div></div>
+  <div data-show="tab=dds"><label for="iq-f">Output frequency: <b class="iqfv"></b></label><input id="iq-f" type="range" data-k="f" data-log="0.1,40">
+    <svg class="circ iqd" viewBox="0 0 300 124" role="img"></svg><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="lpf" data-v="!">Low-pass filter after the DAC</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres');let th=0,raf=0,K;
+  function iqFig(st){
+    const r=44,cx=60,cy=70,p=st.ph*Math.PI/180,I=Math.cos(th),Q=Math.cos(th-p);
+    let lis=[];for(let i=0;i<=120;i++){const t=2*Math.PI*i/120;lis.push([cx+r*Math.cos(t),cy-r*Math.cos(t-p)])}
+    let g=`<line x1="${cx-r-8}" x2="${cx+r+8}" y1="${cy}" y2="${cy}" class="fcgr"/><line x1="${cx}" x2="${cx}" y1="${cy-r-8}" y2="${cy+r+8}" class="fcgr"/><text class="fcax" x="${cx+r+10}" y="${cy+4}" style="text-anchor:start">I</text><text class="fcax" x="${cx}" y="${cy-r-11}" style="text-anchor:middle">Q</text>`;
+    g+=`<path d="${pth(lis)}Z" class="iqpath"/><line x1="${cx}" y1="${cy}" x2="${cx+r*I}" y2="${cy-r*Q}" class="psarm"/><circle cx="${cx+r*I}" cy="${cy-r*Q}" r="5" class="fcpt"/>`;
+    const tr=(y0,f,cls,lab)=>{let a=[];for(let i=0;i<=80;i++){const t=i/80;a.push([130+160*t,y0-20*f(th-4*Math.PI*t)])}return`<text class="fcax" x="128" y="${y0-24}" style="text-anchor:start">${lab}</text><path d="${pth(a)}" class="${cls}"/><circle cx="130" cy="${y0-20*f(th)}" r="4" class="fcpt"/>`};
+    g+=tr(38,Math.cos,'iqI','I (in phase)')+tr(108,t=>Math.cos(t-p),'iqQ','Q (quadrature)');
+    return g;
+  }
+  function draw(st){
+    const H=hlf(st);let eq,say=[],v='';
+    if(st.tab==='iq'){
+      el.querySelector('.iqpv').textContent=st.ph+'°';const sv=el.querySelector('.iqg');sv.innerHTML=iqFig(st);sv.setAttribute('aria-label',`I and Q ${st.ph} degrees apart`);
+      eq=`I and Q: <em>${st.ph}°</em> apart`;
+      v=st.ph===90?'<div class="verdict ok">90 degrees: the dot runs round a true circle, so software can read any amplitude and phase, and which way it turns.</div>':st.ph===0||st.ph===180?'<div class="verdict no">The two are just copies (or upside-down copies): the dot slides on a line and the direction of rotation is lost.</div>':'<div class="verdict no">Not 90 degrees: the circle squashes into an ellipse and the radio\'s arithmetic goes wrong.</div>';
+      say.push(`<span${H('90')}>An SDR splits the signal into <b>I</b> (in phase) and <b>Q</b> (quadrature): the same signal with a <b>90 degree</b> phase difference.</span>`);
+    }else{cancelAnimationFrame(raf);raf=0}
+    if(st.tab==='mod'){
+      const N=160;let I=[],Q=[],L=[];for(let i=0;i<=N;i++){const t=i/N,a=Math.sin(2*Math.PI*2*t);let x,y;
+        if(st.m==='am'){x=.55+.4*a;y=0}else if(st.m==='fm'){const ph=6*Math.cos(2*Math.PI*2*t);x=Math.cos(ph);y=Math.sin(ph)}else if(st.m==='ssb'){x=.9*Math.cos(2*Math.PI*3*t);y=.9*Math.sin(2*Math.PI*3*t)}else{const b=[1,-1,-1,1,-1,1,1,-1][Math.floor(t*8)%8];x=b*.9;y=0}
+        I.push([120+170*t,34-22*x]);Q.push([120+170*t,106-22*y]);L.push([56+44*x,70-44*y])}
+      const sv=el.querySelector('.iqm');sv.innerHTML=`<line x1="8" x2="104" y1="70" y2="70" class="fcgr"/><line x1="56" x2="56" y1="22" y2="118" class="fcgr"/><path d="${pth(L)}" class="iqpath" style="stroke-width:2.5"/><text class="fcax" x="56" y="134" style="text-anchor:middle">the I/Q plane</text>
+        <text class="fcax" x="120" y="8" style="text-anchor:start">I numbers</text><path d="${pth(I)}" class="iqI"/><text class="fcax" x="120" y="80" style="text-anchor:start">Q numbers</text><path d="${pth(Q)}" class="iqQ"/>`;
+      sv.setAttribute('aria-label',`${st.m.toUpperCase()} as I and Q`);
+      eq=`I and Q make <em>any mode</em>`;
+      say.push(`<span${H('any')}>The hardware is the same for every mode: two converters for I and Q. Only the numbers change. So with I-Q modulation <b>all types of modulation can be created with appropriate processing</b>.</span>`,
+        {am:'AM: I rises and falls with the audio; Q stays at zero.',fm:'FM: the dot swings back and forth round the circle at constant size.',ssb:'SSB (one tone): the dot turns steadily one way; the other sideband would turn the other way.',psk:'BPSK: the dot jumps between two opposite points.'}[st.m]);
+      say.push('It does not remove the need for good analog-to-digital converters, or lower the minimum detectable signal.');
+    }
+    if(st.tab==='sdr'){
+      const ks=Object.keys(BLK),w=54;let g='';ks.forEach((k,i)=>{const x=4+i*59,sw=BLK[k][1]==='software',on=k===st.blk;g+=`<rect x="${x}" y="14" width="${w}" height="46" rx="8" class="iqblk${sw?' sw':''}${on?' on':''}"/><text class="lbl" x="${x+w/2}" y="34" style="font-size:10px;font-weight:700">${BLK[k][0].split(' ')[0]}</text><text class="lbl" x="${x+w/2}" y="48" style="font-size:9px">${sw?'software':'hardware'}</text>${i<ks.length-1?`<path d="M${x+w} 37 h5" class="rcw"/>`:''}`});
+      g+=`<rect x="63" y="70" width="172" height="16" rx="4" class="iqsw"/><text class="lbl" x="149" y="82" style="font-size:10px">done in software</text>`;
+      const sv=el.querySelector('.iqs');sv.innerHTML=g;sv.setAttribute('aria-label','SDR blocks');
+      const b=BLK[st.blk];eq=`${b[0]}: <em>${b[1]}</em>`;
+      say.push(b[2],`<span${H('sw')}>In an SDR, <b>filtering, detection and modulation are all done by software</b>: all these choices are correct.</span>`);
+    }
+    if(st.tab==='dds'){
+      el.querySelector('.iqfv').textContent=fmt(st.f,3)+' MHz';const CLK=100,spc=CLK/st.f,cyc=3;let p=[],s=[];
+      for(let i=0;i<=300;i++){const t=cyc*i/300,idx=Math.floor(t*spc),ts=idx/spc;s.push([20+260*i/300,62-36*Math.sin(2*Math.PI*(st.lpf?t:ts))])}
+      const sv=el.querySelector('.iqd');sv.innerHTML=`<rect x="4" y="4" width="292" height="100" rx="8" class="msscr"/><path d="${pth(s)}" class="msrf" style="stroke-width:2"/><text class="wfst" x="12" y="18">DAC out, 3 cycles</text><text class="lbl" x="150" y="120" style="font-size:11px">Clock: 100 MHz crystal. ${fmt(spc,3)} samples per cycle</text>`;
+      sv.setAttribute('aria-label',st.lpf?'Smoothed sine wave':'Stair-stepped sine wave');
+      const drift=st.f*1e6*1e-6;
+      eq=`${fmt(st.f,3)} MHz with <em>crystal stability</em>`;
+      say.push(`<span${H('dds')}>A <b>direct digital synthesizer</b> builds the wave from a table of numbers clocked by one crystal. Change a number and it jumps to a new frequency, so you get <b>variable output frequency with the stability of a crystal oscillator</b>.</span>`);
+      say.push(`Its tuning range is wide (slide it), its output is milliwatts, and ${st.lpf?'it needs this filter to smooth the steps.':'its raw output is <b>not</b> a pure sine wave: see the steps. Add the filter.'}`);
+    }
+    wsay(res,eq,say,v);
+    if(st.tab==='iq'&&st.play&&!raf){let last=performance.now();const step=now=>{if(!el.isConnected||!K||K.st.tab!=='iq'||!K.st.play){raf=0;return}th+=(now-last)/1000*1.6;last=now;const sv=el.querySelector('.iqg');sv.innerHTML=iqFig(K.st);raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+  }
+  K=kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* bias-lab: diode I-V with a voltage slider (germanium 0.3 V, silicon 0.7 V, LED), a transistor switch (cutoff, active, saturation),
+   a MOSFET cross-section (insulated gate) and a tube (control grid, screen grid).
+   config {presets:[{q, tab diode|bjt|mos|tube, part ge|si|led, v, drive, g, grid, scr, focus}]} */
+WIDGETS['bias-lab']=(el,c)=>{
+  const D=()=>({tab:'diode',part:'si',v:0.4,drive:10,g:0,grid:-4,scr:false,focus:null});
+  const VT={ge:.3,si:.7,led:1.8},PN={ge:'Germanium',si:'Silicon',led:'LED'};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Bias it and watch</h3><p class="small mute lead">Slide the voltage on each device and see when current flows.</p>
+  ${tabRow('tab',{diode:'Diodes',bjt:'Transistor switch',mos:'MOSFET',tube:'Tube'})}
+  <div data-show="tab=diode"><div class="seg" role="group" aria-label="Diode">${Object.entries(PN).map(([k,v])=>`<button data-k="part" data-v="${k}">${v}</button>`).join('')}</div>
+    <svg class="circ bdg" viewBox="0 0 300 150" role="img"></svg><label for="bl-v">Voltage across it: <b class="blv"></b></label><input id="bl-v" type="range" min="-2" max="2.5" step="0.05" data-k="v"></div>
+  <div data-show="tab=bjt"><svg class="circ bbg" viewBox="0 0 300 130" role="img"></svg><label for="bl-d">Base drive: <b class="bld"></b></label><input id="bl-d" type="range" min="0" max="100" step="1" data-k="drive"></div>
+  <div data-show="tab=mos"><svg class="circ bmg" viewBox="0 0 300 140" role="img"></svg><label for="bl-g">Gate voltage: <b class="blg"></b></label><input id="bl-g" type="range" min="0" max="10" step="0.5" data-k="g"></div>
+  <div data-show="tab=tube"><svg class="circ btg" viewBox="0 0 300 160" role="img"></svg><label for="bl-c">Control grid voltage: <b class="blc"></b></label><input id="bl-c" type="range" min="-10" max="0" step="0.5" data-k="grid">
+    <div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="scr" data-v="!">Screen grid</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres');
+  const Id=(p,v)=>Math.min(60,Math.max(0,v-(VT[p]-.12))**2*900);
+  function draw(st){
+    const H=hlf(st);let eq,say=[],v='';
+    if(st.tab==='diode'){
+      el.querySelector('.blv').textContent=fmt(st.v,2)+' V';
+      const X=x=>30+(x+2)*260/4.5,Y=i=>120-i*1.6;let g=`<line x1="30" x2="290" y1="120" y2="120" class="fcgr"/><line x1="${X(0)}" x2="${X(0)}" y1="16" y2="128" class="fcgr"/><text class="fcax" x="290" y="147" style="text-anchor:end">volts</text><text class="fcax" x="${X(0)+4}" y="16" style="text-anchor:start">current</text>`;
+      ['ge','si','led'].forEach(p=>{const pts=[];for(let i=0;i<=200;i++){const x=-2+4.5*i/200;pts.push([X(x),Y(Id(p,x))])}g+=`<path d="${pth(pts)}" class="${p===st.part?'fccur':'iqpath'}" style="${p===st.part?'':'opacity:.35'}"/><text class="fcax" x="${X(VT[p])}" y="133" style="text-anchor:middle;${p===st.part?'fill:var(--ink);font-weight:700':''}">${VT[p]} V</text>`});
+      const I=Id(st.part,st.v),on=I>1;g+=`<circle cx="${X(st.v)}" cy="${Y(I)}" r="6" class="fcpt"/>`;
+      if(st.part==='led')g+=`<circle cx="60" cy="50" r="14" class="lglamp${on?' on red':''}"/><text class="lbl" x="60" y="80" style="font-size:11px">LED ${on?'lit':'dark'}</text>`;
+      const sv=el.querySelector('.bdg');sv.innerHTML=g;sv.setAttribute('aria-label',`${PN[st.part]} at ${st.v} volts, ${on?'conducting':'off'}`);
+      eq=st.v<0?`<em>Reverse biased</em>: no current`:st.part==='led'?(on?'LED: <em>forward biased</em>, lit':'LED: <em>dark</em>'):`${PN[st.part]}: <em>${VT[st.part]} V</em> ${on?'and on':'to turn on'}`;
+      say.push(`<span${H('ge')}>A <b>germanium</b> diode starts to conduct at about <b>0.3 volts</b>.</span> <span${H('si')}>A <b>silicon</b> junction diode needs about <b>0.7 volts</b>.</span>`);
+      say.push(`<span${H('led')}>An <b>LED</b> emits light when it is <b>forward biased</b> (positive on the anode) and current flows. Reverse biased, it stays dark.</span>`);
+    }
+    if(st.tab==='bjt'){
+      el.querySelector('.bld').textContent=st.drive+'%';const r=st.drive<15?'cut':st.drive>70?'sat':'act',ic=r==='cut'?0:r==='sat'?1:(st.drive-15)/55,vce=1-ic,heat=ic*vce*4;
+      const X=x=>40+x*230,Y=y=>110-y*86;let g=`<rect x="40" y="24" width="${X(.05)-40}" height="86" class="fchl"/><rect x="${X(.95)}" y="24" width="${270-X(.95)}" height="86" class="fchl"/>`;
+      g+=`<line x1="40" y1="110" x2="270" y2="110" class="fcgr"/><line x1="40" y1="24" x2="40" y2="110" class="fcgr"/><path d="M${X(0)} ${Y(1)} L${X(1)} ${Y(0)}" class="iqpath"/>`;
+      g+=`<text class="fcax" x="${X(.02)}" y="18" style="text-anchor:start">saturation</text><text class="fcax" x="${X(1)}" y="18" style="text-anchor:end">cutoff</text><text class="fcax" x="155" y="60">active region</text><text class="fcax" x="155" y="126">voltage across the transistor</text>`;
+      g+=`<circle cx="${X(vce)}" cy="${Y(ic)}" r="7" class="fcpt"/><circle cx="276" cy="64" r="12" class="lglamp${ic>.98?' on':ic>.05?' dim':''}"/>`;
+      const sv=el.querySelector('.bbg');sv.innerHTML=g;sv.setAttribute('aria-label',`Transistor in ${r}`);
+      eq=r==='sat'?'<em>Saturation</em>: fully on':r==='cut'?'<em>Cutoff</em>: fully off':'Active region: <em>half on</em>';
+      v=r==='act'?`<div class="verdict no">Half on, the transistor drops voltage while passing current: it gets hot (${fmt(heat*25,2)} W wasted here). A switch never parks here.</div>`:'<div class="verdict ok">At either end the transistor wastes almost no power.</div>';
+      say.push(`<span${H('sw')}>A bipolar transistor used as a <b>switch</b> sits at <b>saturation and cutoff</b>: fully on or fully off.</span> The active region in between is for amplifiers.`);
+    }
+    if(st.tab==='mos'){
+      el.querySelector('.blg').textContent=fmt(st.g,2)+' V';const ch=Math.max(0,Math.min(1,(st.g-2)/5)),F=st.focus;
+      const hl=k=>F===k?' style="stroke:var(--red);stroke-width:3"':'';
+      let g=`<rect x="20" y="60" width="260" height="70" rx="4" class="bmsub"/><text class="lbl" x="150" y="122" style="font-size:11px">silicon</text>
+      <rect x="30" y="60" width="60" height="26" rx="4" class="bmsd"${hl('sd')}/><rect x="210" y="60" width="60" height="26" rx="4" class="bmsd"${hl('sd')}/><text class="lbl" x="60" y="78" style="font-size:11px">source</text><text class="lbl" x="240" y="78" style="font-size:11px">drain</text>
+      <rect x="90" y="60" width="120" height="${4+8*ch}" class="bmch" style="opacity:${.15+.85*ch}"${hl('ch')}/>
+      <rect x="86" y="48" width="128" height="10" class="bmox"${hl('ox')}/><rect x="86" y="26" width="128" height="22" rx="3" class="bmg"${hl('gate')}/><text class="lbl" x="150" y="41" style="font-size:11px;fill:var(--card)">gate (metal)</text>
+      <text class="fcax" x="82" y="56" style="text-anchor:end;fill:var(--red)">thin oxide: insulator</text>${ch>0?`<text class="fcax" x="150" y="${78+8*ch}" style="text-anchor:middle">channel</text>`:''}`;
+      const sv=el.querySelector('.bmg');sv.innerHTML=g;sv.setAttribute('aria-label',`MOSFET with gate at ${st.g} volts`);
+      eq=`Gate <em>insulated</em>; channel ${ch>0?'open':'closed'}`;
+      say.push(`<span${H('ox')}>In a <b>MOSFET</b> (metal-oxide-semiconductor) <b>the gate is separated from the channel by a thin insulating layer</b>. No current flows into the gate; its voltage alone pulls a channel open between source and drain.</span>`);
+      say.push('The gate is not a back-biased junction (that is a JFET), and nothing insulates the source from the drain except the missing channel.');
+    }
+    if(st.tab==='tube'){
+      el.querySelector('.blc').textContent=fmt(st.grid,2)+' V';const fl=Math.max(0,(st.grid+8)/8),n=Math.round(fl*14),F=st.focus,rnd=seeded(7);
+      const hl=k=>F===k?' style="stroke:var(--red);stroke-width:3"':'';
+      let g=`<rect x="70" y="14" width="160" height="12" rx="3" class="bmg"${hl('plate')}/><text class="lbl" x="240" y="24" style="text-anchor:start;font-size:11px">plate</text>
+      <rect x="70" y="138" width="160" height="10" rx="3" class="bmsd"/><text class="lbl" x="240" y="147" style="text-anchor:start;font-size:11px">cathode</text>
+      <line x1="70" x2="230" y1="104" y2="104" class="btgrid"${hl('grid')}/><text class="lbl" x="240" y="108" style="text-anchor:start;font-size:11px">control grid</text>`;
+      if(st.scr)g+=`<line x1="70" x2="230" y1="64" y2="64" class="btgrid scr"${hl('scr')}/><text class="lbl" x="240" y="68" style="text-anchor:start;font-size:11px">screen grid</text>`;
+      for(let i=0;i<n;i++){const x=80+rnd()*140,y=34+rnd()*96;g+=`<circle cx="${x}" cy="${y}" r="3" class="bte"/>`}
+      for(let i=0;i<14-n;i++){const x=80+rnd()*140,y=112+rnd()*20;g+=`<circle cx="${x}" cy="${y}" r="3" class="bte" style="opacity:.35"/>`}
+      const cg=st.scr?8:100;g+=`<text class="fcax" x="8" y="64" style="text-anchor:start">grid-to-plate</text><text class="fcax" x="8" y="76" style="text-anchor:start">capacitance</text><rect x="8" y="82" width="52" height="10" rx="3" class="plbg"/><rect x="8" y="82" width="${52*cg/100}" height="10" rx="3" class="${st.scr?'plok':'plover'}"/>`;
+      const sv=el.querySelector('.btg');sv.innerHTML=g;sv.setAttribute('aria-label',`Tube with control grid at ${st.grid} volts`);
+      eq=st.focus==='scr'||st.scr?'Screen grid: <em>less grid-to-plate capacitance</em>':`Control grid: <em>${Math.round(fl*100)}%</em> of the electrons through`;
+      say.push(`<span${H('grid')}>The <b>control grid</b> sits between cathode and plate and <b>regulates the flow of electrons</b>: make it more negative and fewer electrons get through.</span>`);
+      say.push(`<span${H('scr')}>A <b>screen grid</b> between the control grid and the plate shields one from the other. Its primary purpose is <b>to reduce grid-to-plate capacitance</b>, which otherwise feeds output back to the input.</span>`);
+    }
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* parts-bench: capacitor types, wire-wound vs film resistor impedance against frequency, ferrite toroid vs air coil, ferrite mixes,
+   and a ferrite bead on coax. config {presets:[{q, part elec|cer|ww|tor|mix|bead, f MHz, bead, focus}]} */
+WIDGETS['parts-bench']=(el,c)=>{
+  const D=()=>({part:'elec',f:14,bead:false,focus:null});
+  const PT={elec:'Electrolytic cap',cer:'Ceramic cap',ww:'Wire-wound resistor',tor:'Ferrite toroid',mix:'Ferrite mix',bead:'Ferrite bead'};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Parts bench</h3><p class="small mute lead">Pick a part and see the one thing the exam wants you to know about it.</p>
+  <div class="seg segw" role="group" aria-label="Part">${Object.entries(PT).map(([k,v])=>`<button data-k="part" data-v="${k}">${v}</button>`).join('')}</div>
+  <svg class="circ pbg" viewBox="0 0 300 150" role="img"></svg>
+  <div data-show="part=ww|mix"><label for="pb-f">Frequency: <b class="pbf"></b></label><input id="pb-f" type="range" data-k="f" data-log="0.1,500"></div>
+  <div data-show="part=bead"><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="bead" data-v="!">Snap a bead on the coax</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.pbg');
+  const LX=f=>30+260*Math.log(f/.1)/Math.log(5000);
+  function draw(st){
+    const H=hlf(st);let eq,say=[],v='',g='';el.querySelector('.pbf').textContent=fmt(st.f,3)+' MHz';
+    if(st.part==='elec'||st.part==='cer'){
+      const B={elec:[['Capacitance for its size',95],['Low cost',45]],cer:[['Capacitance for its size',20],['Low cost',95]]};
+      g=`<rect x="20" y="20" width="60" height="70" rx="6" class="${st.part==='elec'?'pbcan':'pbcer'}"/>${st.part==='elec'?'<line x1="30" y1="30" x2="30" y2="80" class="rcw" style="stroke:#fff"/><text class="lbl" x="50" y="60" style="fill:#fff;font-size:12px">+</text>':''}<text class="lbl" x="50" y="108" style="font-size:11px">${PT[st.part]}</text>`;
+      B[st.part].forEach(([t,p],i)=>g+=`<text class="lbl" x="100" y="${38+i*44}" style="text-anchor:start;font-size:12px">${t}</text><rect x="100" y="${44+i*44}" width="186" height="14" rx="5" class="plbg"/><rect x="100" y="${44+i*44}" width="${1.86*p}" height="14" rx="5" class="plok"/>`);
+      eq=st.part==='elec'?'Electrolytic: <em>high capacitance for its size</em>':'Low-voltage ceramic: <em>comparatively low cost</em>';
+      say.push(st.part==='elec'?`<span${H('elec')}>An <b>electrolytic</b> capacitor packs <b>high capacitance for a given volume</b>: that is why power supply filters use them.</span> It does not have a tight tolerance or low leakage, and it is no RF part.`:`<span${H('cer')}>Low-voltage <b>ceramic</b> capacitors are known for <b>comparatively low cost</b>.</span> Their tolerance and stability are not their selling point, and they hold far less capacitance for their size than an electrolytic.`);
+    }
+    if(st.part==='ww'){
+      const zw=f=>Math.hypot(50,2*Math.PI*f*5),zf=f=>Math.hypot(50,2*Math.PI*f*.01),Y=z=>130-100*Math.log10(z/10)/Math.log10(1e4);
+      const pw=[],pf=[];for(let i=0;i<=200;i++){const f=.1*5000**(i/200);pw.push([LX(f),Y(zw(f))]);pf.push([LX(f),Y(zf(f))])}
+      g=`<line x1="30" x2="290" y1="130" y2="130" class="fcgr"/>${[10,100,1000,1e4].map(z=>`<line x1="30" x2="290" y1="${Y(z)}" y2="${Y(z)}" class="fcgr" style="opacity:.5"/><text class="fcax" x="27" y="${Y(z)+4}">${z>=1000?z/1000+'k':z}</text>`).join('')}
+      <path d="${pth(pf)}" class="iqI"/><path d="${pth(pw)}" class="iqQ"/><text class="fcax" x="290" y="${Y(zf(400))-6}" style="text-anchor:end;fill:var(--blue)">film resistor</text><text class="fcax" x="200" y="${Y(zw(40))-8}" style="text-anchor:end;fill:var(--red)">wire-wound</text>
+      <line x1="${LX(st.f)}" x2="${LX(st.f)}" y1="20" y2="130" class="fcmk"/><text class="fcax" x="160" y="146" style="text-anchor:middle">frequency (MHz), ohms up the side</text>`;
+      eq=`50 Ω wire-wound at ${fmt(st.f,3)} MHz: <em>${fmt(zw(st.f),3)} Ω</em>`;
+      say.push(`<span${H('ww')}>A <b>wire-wound</b> resistor is a coil of resistance wire, so it has <b>inductance</b>. At RF its impedance climbs far above its marked value, which <b>could make circuit performance unpredictable</b>.</span>`,`A film resistor of the same value stays near 50 Ω (${fmt(zf(st.f),3)} Ω here).`);
+    }
+    if(st.part==='tor'){
+      g=`<g><path d="M20 70 h20" class="rcw"/>${[0,1,2,3,4,5].map(i=>`<ellipse cx="${50+i*12}" cy="70" rx="6" ry="16" class="rcw"/>`).join('')}<path d="M116 70 h12" class="rcw"/>
+      ${[24,36,48].map(r=>`<ellipse cx="80" cy="70" rx="${40+r}" ry="${r}" class="pbfld"/>`).join('')}<text class="lbl" x="80" y="140" style="font-size:11px">air coil: field spreads out</text></g>
+      <g><circle cx="232" cy="68" r="38" class="pbcore"/><circle cx="232" cy="68" r="18" class="pbhole"/>${Array.from({length:10},(_,i)=>{const a=i*Math.PI/5;return`<line x1="${232+14*Math.cos(a)}" y1="${68+14*Math.sin(a)}" x2="${232+42*Math.cos(a)}" y2="${68+42*Math.sin(a)}" class="rcw" style="stroke:#c47a2c;stroke-width:3"/>`}).join('')}
+      <circle cx="232" cy="68" r="28" class="pbfld" style="stroke-dasharray:none"/><text class="lbl" x="232" y="140" style="font-size:11px">toroid: field kept in the core</text></g>`;
+      eq='Ferrite toroid: <em>all these choices</em>';
+      say.push(`<span${H('tor')}>A ferrite-core toroid gives <b>large values of inductance</b> from few turns, a core whose <b>magnetic properties can be optimized for a range of frequencies</b>, and <b>most of the magnetic field contained in the core</b>, so it couples little to nearby parts. All these choices are correct.</span>`);
+    }
+    if(st.part==='mix'){
+      const M=[['low HF',1.5,'#c4301c'],['HF',30,'#1d4e8f'],['VHF',250,'#257238']],z=(f,c)=>Math.exp(-((Math.log(f/c))**2)/1.6),Y=x=>125-95*x;
+      M.forEach(([n,c0,col])=>{const p=[];for(let i=0;i<=200;i++){const f=.1*5000**(i/200);p.push([LX(f),Y(z(f,c0))])}g+=`<path d="${pth(p)}" style="fill:none;stroke:${col};stroke-width:2.5"/>`});
+      const best=M.reduce((a,b)=>z(st.f,b[1])>z(st.f,a[1])?b:a);
+      g+=`<line x1="30" x2="290" y1="125" y2="125" class="fcgr"/><line x1="${LX(st.f)}" x2="${LX(st.f)}" y1="20" y2="125" class="fcmk"/><text class="fcax" x="160" y="142" style="text-anchor:middle">frequency (MHz); higher curve = works better</text>`;
+      M.forEach(([n,c0,col])=>g+=`<text class="fcax" x="${Math.min(250,Math.max(70,LX(c0)))}" y="${Y(1)-6}" style="text-anchor:middle;fill:${col};font-weight:700">${n} mix</text>`);
+      eq=`Best at ${fmt(st.f,3)} MHz: <em>the ${best[0]} mix</em>`;
+      say.push(`<span${H('mix')}>Every ferrite core is made from a blend of materials. <b>The composition, or mix</b>, decides how well it performs at each frequency. Slide the frequency and a different mix wins.</span>`,'Not its thickness, its conductivity, or the ratio of its diameters.');
+    }
+    if(st.part==='bead'){
+      const I=st.bead?.15:1;
+      g=`<rect x="10" y="56" width="280" height="22" rx="11" class="pbcoax"/><line x1="10" x2="290" y1="67" y2="67" class="rcw" style="stroke:#c47a2c"/>
+      ${st.bead?'<rect x="130" y="44" width="40" height="46" rx="8" class="pbcore"/>':''}
+      ${[30,80,200,250].map(x=>`<path d="M${x} 46 l14 0 m-5 -4 l5 4 l-5 4" style="fill:none;stroke:var(--red);stroke-width:${1+3*I};opacity:${.3+.7*I}"/>`).join('')}
+      <text class="fcax" x="150" y="30" style="text-anchor:middle;fill:var(--red)">common-mode current on the outside of the shield</text><text class="lbl" x="150" y="110" style="font-size:11px">${st.bead?'the bead puts impedance in its path':'no bead: it flows freely'}</text>`;
+      eq=st.bead?'With a bead: <em>current choked</em>':'No bead: <em>current flows</em>';
+      say.push(`<span${H('bead')}>A ferrite bead or core reduces common-mode RF current on a coax shield <b>by creating an impedance in the current's path</b>. The signal inside the coax is not affected.</span>`,'It does not convert the current to differential mode, cancel it with an opposite current, or expel magnetic fields.');
+    }
+    sv.innerHTML=g;sv.setAttribute('aria-label',PT[st.part]);
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.seg'));
+};
+
 function coreHtml(c){
   if(!c)return'';
   if(c.type==='rule-table'){const[h,...rows]=c.rows;return`<table><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`}
