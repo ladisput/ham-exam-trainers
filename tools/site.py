@@ -208,6 +208,16 @@ def check(exam):
                 bad.append(f"{fid}: preset {pr.get('q')}: needs k half/full/bridge/smps and f none/c/lc")
             if t == "amp-class" and not (pr.get("tab") in ("cls", "eff", "tune") and pr.get("cls", "A") in ("A", "AB", "B", "C") and pr.get("sig", "ssb") in ("fm", "am", "ssb")):
                 bad.append(f"{fid}: preset {pr.get('q')}: needs tab cls/eff/tune, cls A/AB/B/C, sig fm/am/ssb")
+            if t == "logic" and not (pr.get("tab") in ("and", "cnt", "sr", "ic") and pr.get("bits", 3) in (2, 3, 4) and pr.get("chip", "cmos") in ("cmos", "ttl", "opamp")):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs tab and/cnt/sr/ic, bits 2-4, chip cmos/ttl/opamp")
+            if t == "filter-curve" and pr.get("kind", "bp") not in ("bp", "lp"):
+                bad.append(f"{fid}: preset {pr.get('q')}: kind must be bp or lp")
+            if t == "iq-sdr" and not (pr.get("tab") in ("iq", "mod", "sdr", "dds") and pr.get("m", "ssb") in ("am", "fm", "ssb", "psk") and pr.get("blk", "filt") in ("adc", "filt", "det", "mod", "dac")):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs tab iq/mod/sdr/dds, m am/fm/ssb/psk, blk adc/filt/det/mod/dac")
+            if t == "bias-lab" and not (pr.get("tab") in ("diode", "bjt", "mos", "tube") and pr.get("part", "si") in ("ge", "si", "led")):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs tab diode/bjt/mos/tube and part ge/si/led")
+            if t == "parts-bench" and pr.get("part") not in ("elec", "cer", "ww", "tor", "mix", "bead"):
+                bad.append(f"{fid}: preset {pr.get('q')}: part must be elec, cer, ww, tor, mix or bead")
             if w.get("type") == "band-chart":
                 B = c["bands"][pr.get("b", 0)] if pr.get("b", 0) < len(c["bands"]) else None
                 if B is None or ("i" in pr and not 0 <= pr["i"] < len(B.get("segs", [])) + len(B.get("marks", []))):
