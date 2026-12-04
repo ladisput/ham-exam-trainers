@@ -1,0 +1,202 @@
+{
+ "id": "remote-third-party",
+ "exam": "general",
+ "title": "Remote operation, third party and ITU regions",
+ "idea": "The station's location decides the rules: a US station needs a US license even when you control it from abroad; a South American station runs under that country's rules. Third-party traffic needs an agreement and is limited to radio talk, personal remarks and emergencies. North and South America are ITU Region 2.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Question",
+    "Answer"
+   ],
+   [
+    "Controlling a US station from abroad",
+    "US operator/primary license"
+   ],
+   [
+    "Controlling a South American station from the US",
+    "Only that country's rules"
+   ],
+   [
+    "Third-party traffic via remote",
+    "Whenever FCC rules allow third-party traffic"
+   ],
+   [
+    "Who can't be a third party",
+    "Someone whose license was revoked"
+   ],
+   [
+    "Messages under an agreement",
+    "Amateur radio, personal remarks, emergencies"
+   ],
+   [
+    "Contacts abroad",
+    "Any country except those objecting to the ITU"
+   ],
+   [
+    "10 m repeater relaying a Tech's 2 m signal",
+    "Repeater control operator holds General or higher"
+   ],
+   [
+    "Robot to robot",
+    "6 m and shorter, plus limited HF segments"
+   ],
+   [
+    "Robot outside its segments",
+    "The calling station is under local or remote control"
+   ],
+   [
+    "The Americas",
+    "ITU Region 2"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "whose-rules",
+  "config": {
+   "presets": [
+    {
+     "q": "G1D05",
+     "tab": "rem",
+     "you": "abroad",
+     "stn": "us",
+     "focus": "lic"
+    },
+    {
+     "q": "G1D12",
+     "tab": "rem",
+     "you": "us",
+     "stn": "sa",
+     "focus": "rules"
+    },
+    {
+     "q": "G1E12",
+     "tab": "rem",
+     "focus": "tp"
+    },
+    {
+     "q": "G1E01",
+     "tab": "tp",
+     "who": "revoked",
+     "focus": "who"
+    },
+    {
+     "q": "G1E05",
+     "tab": "tp",
+     "dest": "agree",
+     "msg": "personal",
+     "focus": "msg"
+    },
+    {
+     "q": "G1B08",
+     "tab": "tp",
+     "focus": "contact"
+    },
+    {
+     "q": "G1E02",
+     "tab": "auto",
+     "part": "rpt",
+     "rc": "gen",
+     "focus": "rpt"
+    },
+    {
+     "q": "G1E11",
+     "tab": "auto",
+     "part": "dig",
+     "band": "vhf",
+     "init": "auto",
+     "focus": "band"
+    },
+    {
+     "q": "G1E03",
+     "tab": "auto",
+     "part": "dig",
+     "band": "hfother",
+     "init": "local",
+     "focus": "init"
+    },
+    {
+     "q": "G1E06",
+     "tab": "itu",
+     "reg": "r2",
+     "focus": "am"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Contact",
+   "how": "Ham to ham: any country that hasn't objected."
+  },
+  {
+   "term": "Third-party traffic",
+   "how": "For a non-ham: needs an agreement."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G1D05",
+   "wrong": "Only a license from the foreign country, as long as the call sign includes identification of portable operation in the US",
+   "why": "A US station needs a US license."
+  },
+  {
+   "q": "G1D12",
+   "wrong": "Those of both the remote station’s country and the FCC",
+   "why": "Only the remote station's country."
+  },
+  {
+   "q": "G1E12",
+   "wrong": "Under no circumstances except for emergencies",
+   "why": "Any time FCC rules allow third-party traffic."
+  },
+  {
+   "q": "G1E01",
+   "wrong": "The third party is not a US citizen",
+   "why": "Citizenship doesn't matter; a revoked license does."
+  },
+  {
+   "q": "G1E05",
+   "wrong": "They must relate to emergencies or disaster relief",
+   "why": "Personal remarks and radio talk count too."
+  },
+  {
+   "q": "G1B08",
+   "wrong": "Only when the foreign country has a formal third-party agreement filed with the FCC",
+   "why": "That's for third-party traffic. Plain contacts: any country that hasn't objected."
+  },
+  {
+   "q": "G1E02",
+   "wrong": "Under no circumstances",
+   "why": "It can, if the repeater's control operator is General or higher."
+  },
+  {
+   "q": "G1E11",
+   "wrong": "On any band segment where digital operation is permitted",
+   "why": "Only 6 m and shorter, plus limited HF segments."
+  },
+  {
+   "q": "G1E03",
+   "wrong": "The interrogating transmission must be made by another automatically controlled station",
+   "why": "The opposite: the caller must be under local or remote control."
+  },
+  {
+   "q": "G1E06",
+   "wrong": "Region 1",
+   "why": "Region 1 is Europe and Africa; the Americas are Region 2."
+  }
+ ],
+ "questions": [
+  "G1B08",
+  "G1D05",
+  "G1D12",
+  "G1E01",
+  "G1E02",
+  "G1E03",
+  "G1E05",
+  "G1E06",
+  "G1E11",
+  "G1E12"
+ ]
+}
