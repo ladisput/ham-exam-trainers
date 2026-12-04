@@ -37,71 +37,62 @@
   ]
  },
  "widget": {
-  "type": "match",
+  "type": "license-clock",
   "config": {
-   "left": "Number",
-   "right": "Meaning",
-   "pairs": [
-    [
-     "10 years",
-     "License term"
-    ],
-    [
-     "90 days",
-     "Earliest renewal request"
-    ],
-    [
-     "2 years",
-     "Grace period after expiring"
-    ],
-    [
-     "10 minutes",
-     "How often to give your call sign"
-    ],
-    [
-     "50 km",
-     "Altitude of a space station"
-    ],
-    [
-     "4 members",
-     "Smallest club for a license"
-    ]
-   ],
    "presets": [
     {
      "q": "T1C07",
-     "i": 1,
-     "from": "r"
+     "tab": "life",
+     "t": 9.85,
+     "focus": "early"
     },
     {
      "q": "T1C08",
-     "i": 0,
-     "from": "r"
+     "tab": "life",
+     "t": 5,
+     "focus": "term"
     },
     {
      "q": "T1C09",
-     "i": 2,
-     "from": "r"
+     "tab": "life",
+     "t": 11,
+     "focus": "grace"
+    },
+    {
+     "q": "T1C10",
+     "tab": "first",
+     "proof": "fcc",
+     "focus": "first"
+    },
+    {
+     "q": "T1C11",
+     "tab": "life",
+     "t": 11,
+     "focus": "tx"
     },
     {
      "q": "T1F02",
-     "i": 3,
-     "from": "r"
+     "tab": "id",
+     "min": 25,
+     "focus": "tac"
     },
     {
      "q": "T1F03",
-     "i": 3,
-     "from": "r"
+     "tab": "id",
+     "min": 25,
+     "focus": "id"
     },
     {
      "q": "T1A07",
-     "i": 4,
-     "from": "r"
+     "tab": "space",
+     "km": 100,
+     "focus": "sp"
     },
     {
      "q": "T1F11",
-     "i": 5,
-     "from": "r"
+     "tab": "club",
+     "n": 4,
+     "focus": "club"
     }
    ]
   }

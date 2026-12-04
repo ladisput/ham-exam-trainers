@@ -29,55 +29,36 @@
   ]
  },
  "widget": {
-  "type": "sort-bins",
+  "type": "emcomm",
   "config": {
-   "bins": [
-    "RACES",
-    "ARES",
-    "Both"
-   ],
-   "cards": [
-    {
-     "t": "An FCC Part 97 service for civil defense communications",
-     "bin": "RACES",
-     "why": "RACES is the Radio Amateur Civil Emergency Service."
-    },
-    {
-     "t": "Needs certification by a civil defense agency",
-     "bin": "RACES",
-     "why": "RACES control operators need certification of enrollment by a civil defense organization."
-    },
-    {
-     "t": "Hams who voluntarily register their skills and equipment for public service",
-     "bin": "ARES",
-     "why": "That's the Amateur Radio Emergency Service."
-    },
-    {
-     "t": "FCC Part 97 rules still apply",
-     "bin": "Both",
-     "why": "FCC rules always apply."
-    }
-   ],
    "presets": [
     {
      "q": "T1A10",
-     "t": 1
+     "tab": "join",
+     "cd": true,
+     "focus": "cert"
     },
     {
      "q": "T2C01",
-     "t": 3
+     "tab": "rules",
+     "focus": "always"
     },
     {
      "q": "T2C04",
-     "t": 0
+     "tab": "join",
+     "focus": "races"
     },
     {
      "q": "T2C06",
-     "t": 2
+     "tab": "join",
+     "ares": true,
+     "focus": "ares"
     },
     {
      "q": "T2C12",
-     "t": 1
+     "tab": "join",
+     "cd": true,
+     "focus": "which"
     }
    ]
   }

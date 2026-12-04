@@ -63,7 +63,7 @@ Families already built on a calculator, ladder, triangle, circuit or band chart 
 | T-up 1 | units, capacitor-vs-inductor, resistance-vs-impedance, component-jobs, lead-names, radio-building-blocks | `meter-bench`, `store-lab`, `opposition`, `part-jobs`, `lead-bench`, `radio-chain` | done |
 | T-up 2 | you-sound-bad, swr, coax-connectors, antenna-length, bandwidth-ladder | `fm-mic`, `swr-meter`, `coax-lab`, `antenna-tune`, `sig-width` | done |
 | T-up 3 | which-propagation, polarization, weather-terrain | `prop-path`, `wave-pol`, `weather-path` | done |
-| T-up 4 | the-numbers, whos-responsible, control-types, only-when-exceptions, races-vs-ares | | todo |
+| T-up 4 | the-numbers, whos-responsible, control-types, only-when-exceptions, races-vs-ares | `license-clock`, `station-roles`, `rule-switch`, `emcomm` | done |
 | T-up 5 | repeater-alphabet-soup, internet-linking, interference-whose-fix, grounding-lightning, rf-exposure | | todo |
 
 ## Reference pages

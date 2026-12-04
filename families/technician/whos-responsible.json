@@ -37,77 +37,90 @@
   ]
  },
  "widget": {
-  "type": "match",
+  "type": "station-roles",
   "config": {
-   "left": "Question",
-   "right": "Answer",
-   "pairs": [
-    [
-     "Names the control operator",
-     "The station licensee"
-    ],
-    [
-     "Keeps people under RF exposure limits",
-     "The station licensee"
-    ],
-    [
-     "Sets which frequencies you can use",
-     "The control operator's license class"
-    ],
-    [
-     "Responsible when a friend operates your station",
-     "Both of you"
-    ],
-    [
-     "Accountable when a repeater relays a violation",
-     "The originating control operator"
-    ],
-    [
-     "Recommends repeater channels",
-     "A volunteer frequency coordinator"
-    ],
-    [
-     "Chooses the frequency coordinator",
-     "Local hams who could run repeaters"
-    ],
-    [
-     "Control operator through a satellite",
-     "Any ham allowed on the uplink"
-    ]
-   ],
    "presets": [
     {
+     "q": "T1E01",
+     "tab": "who",
+     "op": "none",
+     "focus": "never"
+    },
+    {
      "q": "T1E02",
-     "i": 7
+     "tab": "sat",
+     "up": "70cm",
+     "cls": "T",
+     "focus": "sat"
     },
     {
      "q": "T1E03",
-     "i": 0
+     "tab": "who",
+     "op": "guest",
+     "focus": "desig"
     },
     {
      "q": "T1E04",
-     "i": 2
+     "tab": "who",
+     "op": "guest",
+     "focus": "priv"
+    },
+    {
+     "q": "T1E05",
+     "tab": "ctl",
+     "mode": "local",
+     "focus": "cp"
+    },
+    {
+     "q": "T1E06",
+     "tab": "who",
+     "op": "guest",
+     "cls": "T",
+     "seg": "extra",
+     "focus": "tech"
     },
     {
      "q": "T1E07",
-     "i": 3
+     "tab": "who",
+     "op": "guest",
+     "focus": "both"
+    },
+    {
+     "q": "T1E11",
+     "tab": "who",
+     "op": "self",
+     "focus": "def"
     },
     {
      "q": "T1F10",
-     "i": 4
+     "tab": "rpt",
+     "focus": "rpt"
     },
     {
      "q": "T0C13",
-     "i": 1
+     "tab": "rf",
+     "focus": "rf"
     },
     {
      "q": "T1A08",
-     "i": 5
+     "tab": "coord",
+     "step": 3,
+     "focus": "rec"
     },
     {
      "q": "T1A09",
-     "i": 6
+     "tab": "coord",
+     "step": 1,
+     "focus": "pick"
     }
+   ],
+   "tabs": [
+    "who",
+    "rpt",
+    "sat",
+    "coord",
+    "rf",
+    "ctl"
    ]
   }
  },
