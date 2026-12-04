@@ -41,78 +41,77 @@
   ]
  },
  "widget": {
-  "type": "match",
+  "type": "repeater-key",
   "config": {
-   "left": "Term",
-   "right": "Answer",
-   "pairs": [
-    [
-     "Reverse",
-     "Listen on the repeater's input"
-    ],
-    [
-     "CTCSS",
-     "A sub-audible tone that opens the squelch"
-    ],
-    [
-     "DTMF",
-     "Two audio tones at once"
-    ],
-    [
-     "Linked repeater network",
-     "Every repeater transmits what one receives"
-    ],
-    [
-     "Talkgroup",
-     "An ID that organizes DMR traffic"
-    ],
-    [
-     "Color code",
-     "An access code for a specific DMR repeater"
-    ],
-    [
-     "Code plug",
-     "Configuration data loaded onto the radio"
-    ],
-    [
-     "Can't get into a repeater you can hear",
-     "Offset, tone or code is wrong"
-    ]
-   ],
    "presets": [
     {
      "q": "T2B01",
-     "i": 0
+     "tab": "rev",
+     "rev": true,
+     "focus": "rev"
     },
     {
      "q": "T2B02",
-     "i": 1,
-     "from": "r"
+     "tab": "in",
+     "need": "ctcss",
+     "off": "minus",
+     "acc": "t100",
+     "focus": "ctcss"
     },
     {
      "q": "T2B03",
-     "i": 3
+     "tab": "link",
+     "src": "A",
+     "focus": "link"
     },
     {
      "q": "T2B04",
-     "i": 7
+     "tab": "in",
+     "need": "ctcss",
+     "off": "plus",
+     "acc": "t88",
+     "focus": "why"
     },
     {
      "q": "T2B06",
-     "i": 2,
-     "from": "r"
+     "tab": "dtmf",
+     "key": "5",
+     "focus": "dtmf"
+    },
+    {
+     "q": "T2B07",
+     "tab": "dmr",
+     "cc": 1,
+     "tg": "state",
+     "focus": "join"
     },
     {
      "q": "T2B12",
-     "i": 5
+     "tab": "dmr",
+     "cc": 1,
+     "tg": "local",
+     "focus": "cc"
     },
     {
      "q": "T2B14",
-     "i": 4
+     "tab": "dmr",
+     "cc": 1,
+     "tg": "world",
+     "focus": "tg"
     },
     {
      "q": "T4B07",
-     "i": 6
+     "tab": "dmr",
+     "cc": 1,
+     "tg": "local",
+     "focus": "plug"
+    },
+    {
+     "q": "T4B09",
+     "tab": "dmr",
+     "cc": 1,
+     "tg": "state",
+     "focus": "sel"
     }
    ]
   }

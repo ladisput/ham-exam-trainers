@@ -37,116 +37,68 @@
   ]
  },
  "widget": {
-  "type": "sort-bins",
+  "type": "lightning-path",
   "config": {
-   "bins": [
-    "Do it",
-    "Don't"
-   ],
-   "cards": [
-    {
-     "t": "Keep ground connections short and direct",
-     "bin": "Do it",
-     "why": "That's good practice for lightning protection."
-    },
-    {
-     "t": "Make every ground wire bend a right angle",
-     "bin": "Don't",
-     "why": "Sharp bends must be avoided, right angles included."
-    },
-    {
-     "t": "Avoid sharp bends in grounding conductors",
-     "bin": "Do it",
-     "why": "Right. Sharp bends must be avoided."
-    },
-    {
-     "t": "Bond all ground rods together with heavy wire or strap",
-     "bin": "Do it",
-     "why": "All external ground rods and earth connections get bonded together."
-    },
-    {
-     "t": "Keep ground rods as far apart as possible, unbonded",
-     "bin": "Don't",
-     "why": "They should be bonded together, not kept separate."
-    },
-    {
-     "t": "Separate 8-foot ground rods for each tower leg, bonded together",
-     "bin": "Do it",
-     "why": "That's the proper grounding method for a tower."
-    },
-    {
-     "t": "Ground the tower to a cold-water pipe",
-     "bin": "Don't",
-     "why": "Use separate 8-foot ground rods for each leg, bonded to the tower and each other."
-    },
-    {
-     "t": "Put the lightning arrester on a grounded panel where feed lines enter the building",
-     "bin": "Do it",
-     "why": "That's where the arrester goes."
-    },
-    {
-     "t": "Put the lightning arrester at the transceiver's output connector",
-     "bin": "Don't",
-     "why": "It goes on a grounded panel near where the feed lines enter the building."
-    },
-    {
-     "t": "Bond at RF with flat copper strap",
-     "bin": "Do it",
-     "why": "Flat copper strap is the preferred conductor for RF bonding."
-    },
-    {
-     "t": "Bond at RF with braid removed from coax",
-     "bin": "Don't",
-     "why": "Flat copper strap is preferred."
-    },
-    {
-     "t": "Fuse in series with the hot conductor only",
-     "bin": "Do it",
-     "why": "That's where a fuse or circuit breaker goes in a 120 V AC circuit."
-    },
-    {
-     "t": "Fuse in the hot and the neutral conductors",
-     "bin": "Don't",
-     "why": "Only the hot conductor gets the fuse."
-    },
-    {
-     "t": "Follow local electrical codes for tower grounding",
-     "bin": "Do it",
-     "why": "Local electrical codes set the grounding requirements, not FCC Part 97."
-    }
-   ],
    "presets": [
     {
-     "q": "T0B01",
-     "t": 0
-    },
-    {
-     "q": "T0B10",
-     "t": 1
-    },
-    {
-     "q": "T0A09",
-     "t": 3
-    },
-    {
-     "q": "T0B08",
-     "t": 6
-    },
-    {
      "q": "T0A07",
-     "t": 8
-    },
-    {
-     "q": "T4A08",
-     "t": 10
+     "tab": "house",
+     "arr": "entry",
+     "bond": true,
+     "focus": "arr"
     },
     {
      "q": "T0A08",
-     "t": 12
+     "tab": "fuse",
+     "fz": "hot",
+     "focus": "fuse"
+    },
+    {
+     "q": "T0A09",
+     "tab": "house",
+     "arr": "entry",
+     "bond": true,
+     "focus": "bond"
+    },
+    {
+     "q": "T0B01",
+     "tab": "tower",
+     "tg": "legs",
+     "rt": "direct",
+     "cond": "strap",
+     "focus": "short"
+    },
+    {
+     "q": "T0B08",
+     "tab": "tower",
+     "tg": "legs",
+     "rt": "direct",
+     "cond": "strap",
+     "focus": "legs"
+    },
+    {
+     "q": "T0B10",
+     "tab": "tower",
+     "tg": "legs",
+     "rt": "bends",
+     "cond": "strap",
+     "focus": "bend"
     },
     {
      "q": "T0B11",
-     "t": 13
+     "tab": "tower",
+     "tg": "legs",
+     "rt": "direct",
+     "cond": "strap",
+     "focus": "code"
+    },
+    {
+     "q": "T4A08",
+     "tab": "tower",
+     "tg": "legs",
+     "rt": "direct",
+     "cond": "strap",
+     "focus": "strap"
     }
    ]
   }

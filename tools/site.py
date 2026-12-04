@@ -276,6 +276,15 @@ TW_VIEWS = {
                       "seg": ("tech", "gen", "extra"), "mode": ("local", "remote", "auto"), "kind": ("hf", "rpt", "dig"), "up": ("70cm", "20m")},
     "rule-switch": {"act": ("oneway", "code", "music", "sale", "pay", "news", "noid", "out")},
     "emcomm": {"tab": ("join", "rules"), "op": ("races", "ares", "fema")},
+    "repeater-key": {"tab": ("in", "rev", "dtmf", "dmr", "link"), "off": ("plus", "minus", "simplex"), "acc": ("none", "t88", "t100", "dcs"),
+                     "need": ("ctcss", "dcs"), "tg": ("local", "state", "world"), "src": ("A", "B", "C")},
+    "net-link": {"tab": ("irlp", "echo", "voip", "gate", "hot"), "dial": ("dtmf", "ctcss", "pass")},
+    "rfi-fix": {"tab": ("nb", "mine", "dev", "catv"), "src": ("fund", "harm", "spur"), "fix": ("none", "rx", "tx", "mode"),
+                "mf": ("none", "pre", "coax", "byp", "notch"), "cf": ("none", "conn", "lpf", "hpf", "pre")},
+    "lightning-path": {"tab": ("house", "tower", "fuse"), "arr": ("rig", "feed", "panel", "entry"), "tg": ("one", "choke", "pipe", "legs"),
+                       "rt": ("direct", "bends", "loop"), "cond": ("strap", "braid", "steel", "twist"), "fz": ("hot", "both", "par")},
+    "wave-ruler": {"tab": ("len", "race", "ant")},
+    "rf-dose": {"tab": ("kind", "band", "duty", "near"), "src": ("rf", "light", "uv", "x", "gamma"), "pat": ("omni", "beam")},
 }
 
 # band edges in kHz for band-tuner presets (the full plan is USPLAN in app/template.html)

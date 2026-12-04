@@ -4895,6 +4895,410 @@ WIDGETS.emcomm=(el,c)=>{
   }
   kit(el,c,D,draw,el.querySelector('.tabs'));
 };
+/* shared for batch 5: a person, a labelled box, a radio tower */
+const twMan=(x,y,cl)=>`<circle cx="${x}" cy="${y}" r="8" class="twppl${cl?' '+cl:''}"/><path d="M${x-11} ${y+27} q11 -24 22 0" class="twppl${cl?' '+cl:''}"/>`;
+const twBox=(x,y,w,h,t,on,s=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="iqblk${on?' on':''}"/>`+twTxt(x+w/2,y+h/2+4,t,'middle',s);
+const twMast=(x,y,h)=>`<path d="M${x} ${y+h} V${y} M${x-10} ${y+8} h20 M${x-6} ${y+16} h12" class="rcw" style="stroke-width:2.5"/>`;
+
+/* repeater-key (repeater alphabet soup): getting into an analog repeater (offset plus CTCSS tone or DCS code), the reverse button,
+   a DTMF keypad that shows (and plays) its two tones, a DMR code plug with color code and talkgroup, and a linked repeater network.
+   config {presets:[{q, tab in|rev|dtmf|dmr|link, off plus|minus|simplex, acc none|t88|t100|dcs, need ctcss|dcs, rev, key, cc 0-15, tg local|state|world, src A|B|C, focus}]} */
+WIDGETS['repeater-key']=(el,c)=>{
+  const D=()=>({tab:'in',off:'minus',acc:'none',need:'ctcss',rev:false,key:'5',cc:3,tg:'local',src:'A',focus:null});
+  const ROW=[697,770,852,941],COL=[1209,1336,1477],KEYS='123456789*0#';
+  const TG={local:['Local','9'],state:['Statewide','3100'],world:['Worldwide','91']};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Getting into a repeater</h3><p class="small mute lead">A repeater only lets you in with the right key: offset, tone, code or ID. Set your radio and key up.</p>
+  ${tabRow('tab',{in:'Get in',rev:'Reverse',dtmf:'Keypad',dmr:'DMR',link:'Linked'}).replace('seg tabs','seg tabs segw tw5')}
+  <div data-show="tab=in">
+    <div class="seg" role="group" aria-label="This repeater wants"><button data-k="need" data-v="ctcss">Repeater wants tone 100.0 Hz</button><button data-k="need" data-v="dcs">Repeater wants DCS 023</button></div>
+    <p class="small mute" style="margin:8px 0 2px">Your radio's offset</p><div class="seg" role="group" aria-label="Offset"><button data-k="off" data-v="minus">−600 kHz</button><button data-k="off" data-v="plus">+600 kHz</button><button data-k="off" data-v="simplex">None</button></div>
+    <p class="small mute" style="margin:8px 0 2px">Your radio's access</p><div class="seg" role="group" aria-label="Access"><button data-k="acc" data-v="none">Nothing</button><button data-k="acc" data-v="t88">Tone 88.5</button><button data-k="acc" data-v="t100">Tone 100.0</button><button data-k="acc" data-v="dcs">DCS 023</button></div></div>
+  <div data-show="tab=rev"><div class="seg" role="group" aria-label="Reverse"><button data-k="rev" data-v="!">REV button</button></div></div>
+  <div data-show="tab=dtmf"><div class="rkpad" role="group" aria-label="Keypad" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0">${[...KEYS].map(k=>`<button data-k="key" data-v="${k}" class="rkk">${k}</button>`).join('')}</div></div>
+  <div data-show="tab=dmr"><label for="rk-cc">Color code in your code plug: <b class="rkc"></b></label><input id="rk-cc" type="range" min="0" max="15" step="1" data-k="cc">
+    <p class="small mute" style="margin:8px 0 2px">Talkgroup ID in your channel</p><div class="seg" role="group" aria-label="Talkgroup">${Object.entries(TG).map(([k,v])=>`<button data-k="tg" data-v="${k}">${v[0]} (${v[1]})</button>`).join('')}</div></div>
+  <div data-show="tab=link"><div class="seg" role="group" aria-label="Key up on">${['A','B','C'].map(k=>`<button data-k="src" data-v="${k}">Talk into repeater ${k}</button>`).join('')}</div></div>
+  <svg class="circ rkg" viewBox="0 0 300 150" role="img"></svg><div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.rkg');
+  el.querySelector('.rkpad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=KEYS.indexOf(b.dataset.v),A=audioCtx();if(!A||i<0)return;
+    const g=A.createGain();g.gain.value=.08;g.connect(A.destination);[ROW[Math.floor(i/3)],COL[i%3]].forEach(f=>{const o=A.createOscillator();o.frequency.value=f;o.connect(g);o.start();o.stop(A.currentTime+.25)})});
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='';
+    if(st.tab==='in'){
+      const offOK=st.off==='minus',accOK=st.need==='ctcss'?st.acc==='t100':st.acc==='dcs',ok=offOK&&accOK;
+      g+=`<rect x="14" y="70" width="56" height="34" rx="6" class="iqblk"/>`+twTxt(42,91,'your radio','middle',10)+twMast(230,20,70)+twBox(196,92,68,26,'repeater',0,10);
+      g+=`<path d="M200 40 C150 40, 100 50, 70 74" class="twray"/>`+twTxt(150,36,'output 146.940: you hear it','middle',9,'fcax');
+      g+=`<path d="M70 100 C110 112, 160 112, 196 106" class="${ok?'twray':'twray off'}"/>`+twTxt(132,126,`you send ${st.off==='minus'?'146.340':st.off==='plus'?'147.540':'146.940'}`,'middle',9,'fcax');
+      const chk=(y,t,okk)=>twTxt(286,y,(okk?'✓ ':'✗ ')+t,'end',10,okk?'lbl':'fcax');
+      g+=chk(134,'offset',offOK)+chk(146,st.need==='ctcss'?'tone':'code',accOK);
+      g+=`<circle cx="276" cy="72" r="8" class="lglamp${ok?' on':''}"/>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?'The repeater opens':'You hear the repeater but can\'t get in');
+      eq=ok?'Repeater opens: <em>you\'re in</em>':!offOK?'Can hear it, can\'t get in: <em>wrong offset</em>':`Can hear it, can't get in: <em>wrong ${st.need==='ctcss'?'CTCSS tone':'DCS code'}</em>`;
+      say.push(`<span${H('why')}>You can hear a repeater but can't get in. Improper offset, wrong CTCSS tone, wrong DCS code? <b>All these choices are correct</b>. Each one is part of the key.</span>`);
+      say.push(`<span${H('ctcss')}>A sub-audible tone sent along with your voice to open the receiver's squelch is called <b>CTCSS</b>. DCS does the same job with a digital code.</span>`);
+    }
+    if(st.tab==='rev'){
+      g+=`<rect x="14" y="84" width="56" height="34" rx="6" class="iqblk${st.rev?' on':''}"/>`+twTxt(42,105,'you','middle',10)+twMast(150,14,60)+twBox(118,76,64,24,'repeater',0,10)+`<rect x="230" y="84" width="56" height="34" rx="6" class="iqblk"/>`+twTxt(258,105,'Sam','middle',10);
+      g+=`<path d="M230 92 C210 70, 190 60, 168 50" class="twray"/>`+twTxt(220,62,'Sam sends 146.340','start',9,'fcax');
+      g+=`<path d="M132 50 C110 60, 90 70, 70 92" class="${st.rev?'twray off':'twray'}"/>`+twTxt(40,62,'output 146.940','start',9,'fcax');
+      if(st.rev)g+=`<path d="M230 110 H70" class="twray"/>`+twTxt(150,132,'you hear Sam directly on the input','middle',10,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label',st.rev?'Listening on the input':'Listening on the output');
+      el.querySelector('[data-k="rev"]').textContent=st.rev?'REV on: listening on 146.340':'REV off: listening on 146.940';
+      eq=st.rev?'Reverse: <em>listening on the input</em>':'Normal: <em>listening on the output</em>';
+      say.push(`<span${H('rev')}>The purpose of the reverse function: <b>To listen on a repeater’s input frequency</b>. If you hear the other station there, you can talk direct, off the repeater.</span>`);
+    }
+    if(st.tab==='dtmf'){
+      const i=Math.max(0,KEYS.indexOf(String(st.key))),fr=ROW[Math.floor(i/3)],fc=COL[i%3];
+      const wave=(y,f,a,cl)=>{let p=[];for(let x=0;x<=260;x+=2){const t=x/260*0.006;p.push([20+x,y-a*(cl==='twbm'?Math.sin(2*Math.PI*fr*t)+Math.sin(2*Math.PI*fc*t):Math.sin(2*Math.PI*f*t))])}return `<path d="${pth(p)}" class="${cl==='twbm'?'twbf':'twef'}" style="stroke-width:1.6"/>`};
+      g+=twTxt(20,14,`${fr} Hz (row)`,'start',10,'fcax')+wave(30,fr,10)+twTxt(20,58,`${fc} Hz (column)`,'start',10,'fcax')+wave(74,fc,10)+twTxt(20,104,'sent together','start',10,'lbl')+wave(126,0,10,'twbm');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Key ${st.key}: ${fr} and ${fc} hertz together`);
+      eq=`Key ${st.key}: <em>two tones at once</em>`;
+      say.push(`<span${H('dtmf')}>Signaling to a repeater with two simultaneous audio tones is <b>DTMF</b> (dual-tone multi-frequency). Each key mixes one row tone with one column tone. Tap a key to hear it.</span>`);
+    }
+    if(st.tab==='dmr'){
+      const cc=st.cc,ok=cc===1;el.querySelector('.rkc').textContent=cc;
+      g+=`<rect x="10" y="20" width="92" height="74" rx="6" class="iqblk${st.focus==='plug'?' on':''}"/>`+twTxt(56,36,'code plug','middle',10,'lbl')+twTxt(18,54,'439.4125 MHz','start',9,'fcax')+twTxt(18,68,'color code '+cc,'start',9,ok?'fcax':'lbl')+twTxt(18,82,'talkgroup '+TG[st.tg][1],'start',9,'fcax');
+      g+=twMast(150,20,40)+twBox(120,60,60,24,'CC 1',!ok,10)+`<path d="M102 56 H120" class="${ok?'twray':'twray off'}"/>`;
+      Object.keys(TG).forEach((k,j)=>{const y=24+j*40,on=ok&&k===st.tg;g+=`<path d="M180 72 L214 ${y+12}" class="${on?'twray':'twray off'}"/>`+twMan(230,y+2,on?'hot':'off')+twMan(256,y+2,on?'hot':'off')+twTxt(284,y+16,TG[k][1],'end',9,on?'lbl':'fcax')});
+      g+=twTxt(10,114,ok?'color code matches: you\'re in':'color code ≠ 1: ignored','start',10,ok?'lbl':'fcax')+twTxt(10,130,ok?`only talkgroup ${TG[st.tg][1]} hears you`:'','start',10,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?`In, on talkgroup ${TG[st.tg][1]}`:'Wrong color code');
+      eq=ok?`Talkgroup ${TG[st.tg][1]}: <em>${TG[st.tg][0].toLowerCase()} group hears you</em>`:`Color code ${cc}: <em>locked out</em>`;
+      say.push(`<span${H('cc')}>The DMR color code is <b>an access code which must be programmed into a DMR transmitter to access a specific repeater</b>.</span> <span${H('plug')}>A DMR code plug is <b>configuration data loaded onto your radio to access repeaters and talkgroups</b>.</span>`);
+      say.push(`<span${H('tg')}>A talkgroup is <b>an identifier used by DMR to organize radio traffic so that those who want to hear the group aren’t bothered by other radio traffic</b>.</span> <span${H('join')}>To join one: <b>Program your radio with the group’s ID or code</b>.</span> <span${H('sel')}>To select a group on a DMR radio: <b>By entering the group’s identification code</b>.</span>`);
+    }
+    if(st.tab==='link'){
+      const xs={A:50,B:150,C:250};
+      g+=`<path d="M50 87 H250" class="twm" style="stroke-width:2"/>`+twTxt(100,82,'linked','middle',9,'fcax')+twTxt(200,82,'linked','middle',9,'fcax');
+      Object.entries(xs).forEach(([k,x])=>{const me=k===st.src;g+=twMast(x,36,40)+twBox(x-20,76,40,22,k,me,11)+`<path d="M${x-14} 30 a14 14 0 0 1 28 0 M${x-22} 26 a22 22 0 0 1 44 0" class="twray"/>`+twMan(x,108,me?'hot':'')+twTxt(x,148,me?'you talk':'hears you','middle',9,me?'lbl':'fcax')});
+      sv.innerHTML=g;sv.setAttribute('aria-label','Every repeater in the network transmits your signal');
+      eq=`Into ${st.src}: <em>out of all three</em>`;
+      say.push(`<span${H('link')}>A linked repeater network is <b>a network of repeaters in which signals received by one repeater are transmitted by all the repeaters in the network</b>.</span>`);
+    }
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* net-link (internet linking): your radio, a node or gateway, the internet and the far end. IRLP reached over the air with DTMF,
+   EchoLink from a computer once registered, VoIP packets, a gateway station and a hotspot. config {presets:[{q, tab irlp|echo|voip|gate|hot, dial dtmf|ctcss|pass, reg, focus}]} */
+WIDGETS['net-link']=(el,c)=>{
+  const D=()=>({tab:'irlp',dial:'pass',reg:false,focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Radio over the internet</h3><p class="small mute lead">Follow your voice from the radio, through the internet, to a station far away.</p>
+  ${tabRow('tab',{irlp:'IRLP',echo:'EchoLink',voip:'VoIP',gate:'Gateway',hot:'Hotspot'}).replace('seg tabs','seg tabs segw tw5')}
+  <div data-show="tab=irlp"><p class="small mute" style="margin:6px 0 2px">How you ask the node to connect</p><div class="seg" role="group" aria-label="Dial"><button data-k="dial" data-v="dtmf">DTMF keypad tones</button><button data-k="dial" data-v="ctcss">CTCSS tone</button><button data-k="dial" data-v="pass">Say a password</button></div></div>
+  <div data-show="tab=echo"><div class="seg" role="group" aria-label="Sign up"><button data-k="reg" data-v="!">Register call sign + proof of license</button></div></div>
+  <svg class="circ nlg" viewBox="0 0 300 140" role="img"></svg><div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.nlg');
+  const cloud=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="36" ry="18" class="twcloud"/>`+twTxt(x,y+4,'internet','middle',10,'lbl');
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='',ok=true;
+    if(st.tab==='irlp'){
+      ok=st.dial==='dtmf';
+      g+=twMan(26,60,'hot')+twTxt(4,104,'you, on a radio','start',9,'fcax')+twMast(90,30,40)+twBox(64,70,52,30,'node',0,10)+twTxt(90,116,'local repeater','middle',9,'fcax');
+      g+=`<path d="M38 72 Q60 50 80 40" class="twray"/>`+twTxt(52,40,st.dial==='dtmf'?'# 4 1 2 0':st.dial==='ctcss'?'tone':'"password"','middle',9,'lbl');
+      g+=`<path d="M116 85 H114" class="rcw"/><path d="M116 85 C130 85, 132 70, 140 70" class="${ok?'twray':'twray off'}"/>`+cloud(170,70)+`<path d="M206 70 C220 70, 222 85, 236 85" class="${ok?'twray':'twray off'}"/>`+twMast(262,30,40)+twBox(236,70,52,30,'far rptr',0,9)+twTxt(262,116,ok?'connected':'not linked','middle',10,ok?'lbl':'fcax');
+      eq=ok?'DTMF tones: <em>linked</em>':'The node <em>ignores that</em>';
+      say.push(`<span${H('irlp')}>IRLP, the Internet Radio Linking Project, is <b>a technique to connect amateur radio systems, such as repeaters, via the internet</b>.</span> <span${H('dtmf')}>Over-the-air access to an IRLP node: <b>By using Dual-Tone Multi-Frequency (DTMF) signals</b> from your keypad.</span>`);
+    }
+    if(st.tab==='echo'){
+      ok=!!st.reg;
+      g+=`<rect x="10" y="50" width="54" height="36" rx="4" class="iqblk"/><path d="M28 86 v8 h18 v-8" class="rcw"/>`+twTxt(37,72,'computer','middle',9)+twTxt(37,112,'no radio','middle',9,'fcax');
+      g+=`<path d="M64 68 H100" class="${ok?'twray':'twray off'}"/>`+cloud(136,68)+`<path d="M172 68 H196" class="${ok?'twray':'twray off'}"/>`+twMast(222,28,36)+twBox(196,64,52,26,'repeater',0,9);
+      g+=`<path d="M208 26 a14 14 0 0 1 28 0" class="${ok?'twray':'twray off'}"/>`+twMan(276,60,ok?'hot':'off')+twTxt(222,116,ok?'on the air through the repeater':'not validated yet','middle',10,ok?'lbl':'fcax');
+      eq=ok?'Registered: <em>on the air</em>':'EchoLink: <em>register first</em>';
+      say.push(`<span${H('echo')}>The protocol that lets an amateur station transmit through a repeater without using a radio to start it: <b>EchoLink</b>.</span> <span${H('reg')}>Before using EchoLink: <b>Register your call sign and provide proof of license</b>. No training, software license or General class needed.</span>`);
+    }
+    if(st.tab==='voip'){
+      let p=[];for(let x=0;x<=70;x+=2)p.push([10+x,70-16*Math.sin(x/5)*Math.sin(x/22)]);
+      g+=`<path d="${pth(p)}" class="twef"/>`+twTxt(45,106,'your voice','middle',9,'fcax')+`<path d="M84 70 H100" class="rcw"/>`;
+      for(let i=0;i<4;i++)g+=`<rect x="${104+i*14}" y="62" width="10" height="16" rx="2" class="twbe"/>`;
+      g+=twTxt(128,100,'digital packets','middle',9,'fcax')+cloud(200,70);
+      p=[];for(let x=0;x<=40;x+=2)p.push([244+x,70-16*Math.sin(x/5)*Math.sin(x/22)]);g+=`<path d="M236 70 H244" class="rcw"/><path d="${pth(p)}" class="twef"/>`+twTxt(266,106,'voice again','middle',9,'fcax');
+      eq='VoIP: <em>voice as internet packets</em>';
+      say.push(`<span${H('voip')}>Voice Over Internet Protocol (VoIP) is <b>a method of delivering voice communications over the internet using digital techniques</b>. IRLP and EchoLink both ride on it.</span>`);
+    }
+    if(st.tab==='gate'){
+      [16,58,100].forEach(y=>g+=twMan(30,y,'')+`<path d="M46 ${y+12} L114 69" class="twray"/>`);
+      g+=twBox(118,52,62,34,'gateway',1,11)+`<path d="M180 69 H206" class="twray"/>`+cloud(242,69)+twTxt(150,40,'a ham station on radio + internet','start',9,'fcax');
+      eq='The link station: <em>a gateway</em>';
+      say.push(`<span${H('gate')}>An amateur station that connects other amateur stations to the internet: <b>A gateway</b>. Not a repeater, digipeater or beacon.</span>`);
+    }
+    if(st.tab==='hot'){
+      g+=`<rect x="20" y="44" width="22" height="44" rx="4" class="iqblk"/><path d="M36 44 V26" class="rcw"/>`+twTxt(31,106,'handheld','middle',9,'fcax')+`<path d="M44 66 Q70 50 96 66" class="twray"/>`+twTxt(70,46,'low power','middle',9,'fcax');
+      g+=twBox(98,54,58,26,'hotspot',1,10)+`<path d="M156 67 H178" class="twray"/>`+cloud(214,67)+twTxt(214,106,'DMR, D-STAR, Fusion networks','middle',9,'fcax')+twMan(276,46,'hot');
+      eq='Hotspot: <em>your door to a digital network</em>';
+      say.push(`<span${H('hot')}>A digital mode hotspot provides <b>Communication with a digital voice or data network</b> for nearby radios, through your internet connection.</span>`);
+    }
+    sv.innerHTML=g;sv.setAttribute('aria-label',eq.replace(/<[^>]+>/g,''));
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* rfi-fix (interference: whose fix is it): your signal swamping a neighbour's FM radio (overload vs harmonics vs spurious, and where
+   the filter goes), a broadcast station swamping your 2 m radio, a neighbour's device, and cable TV.
+   config {presets:[{q, tab nb|mine|dev|catv, src fund|harm|spur, fix none|rx|tx|mode, chk, mf none|pre|coax|byp|notch, step 1-3, cf none|conn|lpf|hpf|pre, focus}]} */
+WIDGETS['rfi-fix']=(el,c)=>{
+  const D=()=>({tab:'nb',src:'fund',fix:'none',chk:false,mf:'none',step:1,cf:'none',focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Interference: find the fix</h3><p class="small mute lead">Somebody hears something they shouldn't. Try fixes and see which one works, and where it goes.</p>
+  ${tabRow('tab',{nb:'Neighbor hears you',mine:'You hear FM',dev:'Neighbor\'s device',catv:'Cable TV'})}
+  <div data-show="tab=nb"><p class="small mute" style="margin:6px 0 2px">What reaches the neighbor's FM radio</p><div class="seg" role="group" aria-label="Cause"><button data-k="src" data-v="fund">Your strong signal</button><button data-k="src" data-v="harm">A harmonic</button><button data-k="src" data-v="spur">A spurious emission</button></div>
+    <p class="small mute" style="margin:8px 0 2px">Try a fix</p><div class="seg segw" role="group" aria-label="Fix"><button data-k="fix" data-v="rx" style="flex:1 1 40%">Filter at the radio's antenna input</button><button data-k="fix" data-v="tx" style="flex:1 1 40%">Filter on your transmitter</button><button data-k="fix" data-v="mode" style="flex:1 1 40%">Switch FM to SSB</button><button data-k="fix" data-v="none" style="flex:1 1 40%">No fix</button></div>
+    <div class="seg" role="group" aria-label="First step" style="margin-top:8px"><button data-k="chk" data-v="!">Check my own radio and TV first</button></div></div>
+  <div data-show="tab=mine"><div class="seg segw" role="group" aria-label="Fix">${Object.entries({pre:'RF preamplifier',coax:'Double-shielded coax',byp:'Mic bypass capacitors',notch:'Band-reject filter',none:'Nothing'}).map(([k,v])=>`<button data-k="mf" data-v="${k}" style="flex:1 1 40%">${v}</button>`).join('')}</div></div>
+  <div data-show="tab=dev"><label for="rf-s">Step: <b class="rfs"></b></label><input id="rf-s" type="range" min="1" max="3" step="1" data-k="step"></div>
+  <div data-show="tab=catv"><p class="small mute" style="margin:6px 0 2px">First thing to try</p><div class="seg segw" role="group" aria-label="Fix">${Object.entries({conn:'Check the TV coax connectors',lpf:'Low-pass filter at the TV',hpf:'High-pass filter at the TV',pre:'TV preamplifier'}).map(([k,v])=>`<button data-k="cf" data-v="${k}" style="flex:1 1 40%">${v}</button>`).join('')}</div></div>
+  <svg class="circ rfg" viewBox="0 0 300 150" role="img"></svg><div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.rfg');
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='',v='';
+    if(st.tab==='nb'){
+      // spectrum 40-170 MHz, linear
+      const X=f=>14+(f-40)/130*272,base=112;
+      const rxOn=st.fix==='rx',txOn=st.fix==='tx';
+      g+=`<rect x="${X(88)}" y="20" width="${X(108)-X(88)}" height="${base-20}" class="twsky" style="opacity:.25"/>`+twTxt((X(88)+X(108))/2,16,'FM radio band','middle',9,'lbl');
+      // the radio's front end: wide (poor rejection) or filtered
+      g+=`<path d="${rxOn?`M${X(70)} ${base} L${X(84)} 30 H${X(112)} L${X(126)} ${base}`:`M${X(42)} ${base} L${X(48)} 30 H${X(150)} L${X(166)} ${base}`}" class="twbf" style="stroke-dasharray:4 3"/>`+twTxt(rxOn?X(128):X(110),rxOn?50:60,rxOn?'radio with filter':'what the radio lets in','start',9,'fcax');
+      const sig=(f,h,cl)=>`<path d="M${X(f)} ${base} V${base-h}" class="${cl}" style="stroke-width:5;stroke-linecap:round"/>`;
+      g+=sig(52,80,'twray')+twTxt(X(52),base+14,'52 MHz: you','middle',9,'fcax');
+      if(st.src==='harm')g+=sig(104,txOn?4:22,'twray')+twTxt(X(104),base+14,'2nd harmonic','middle',9,'fcax');
+      if(st.src==='spur')g+=sig(95,txOn?4:18,'twray')+twTxt(X(95),base+14,'spur','middle',9,'fcax');
+      g+=`<path d="M10 ${base} H290" class="rcw"/>`;
+      const fixed=st.src==='fund'?rxOn:txOn;
+      g+=`<circle cx="276" cy="134" r="8" class="lglamp${fixed?'':' on red'}"/>`+twTxt(264,138,fixed?'radio clean':'radio hears you','end',10,fixed?'lbl':'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',fixed?'Interference gone':'Interference');
+      eq=fixed?'Fixed: <em>'+(rxOn?'filter at the receiver':'filter on the transmitter')+'</em>':st.fix==='none'?'Neighbor hears you: <em>'+({fund:'overload',harm:'harmonic',spur:'spurious'}[st.src])+'</em>':'<em>Still there</em>';
+      if(st.chk)v='<div class="verdict ok">Your own radio and TV on the same channel are clean, so your station is working properly.</div>';
+      say.push(`<span${H('why')}>Why would a broadcast AM or FM radio pick up your transmission? <b>The receiver is unable to reject strong signals outside the AM or FM band</b>. That's fundamental overload.</span> <span${H('cause')}>What can cause radio frequency interference: fundamental overload, harmonics, spurious emissions? <b>All these choices are correct</b>.</span>`);
+      say.push(`<span${H('rx')}>For overload, <b>block the amateur signal with a filter at the antenna input of the affected receiver</b>. A filter on your transmitter or a mode change doesn't help a receiver that can't reject a clean signal.</span>`);
+      say.push(`<span${H('first')}>When a neighbor complains: <b>Make sure that your station is functioning properly and that it does not cause interference to your own radio or television when it is tuned to the same channel</b>.</span>`);
+    }
+    if(st.tab==='mine'){
+      const ok=st.mf==='notch',worse=st.mf==='pre';
+      g+=twMast(40,20,70)+twTxt(40,108,'FM broadcaster','middle',9,'fcax')+twTxt(40,120,'98 MHz, 50 kW','middle',9,'fcax')+`<path d="M58 40 C120 30, 180 40, 222 70" class="twray" style="stroke-width:${worse?5:3}"/>`;
+      if(ok)g+=`<rect x="190" y="58" width="22" height="28" rx="3" class="iqblk on"/>`+twTxt(201,100,'notch','middle',9,'lbl');
+      g+=`<rect x="222" y="60" width="64" height="40" rx="6" class="iqblk${ok?'':' on'}"/>`+twTxt(254,78,'your 2 m rig','middle',9)+twTxt(254,92,ok?'quiet':worse?'worse!':'overloaded','middle',9,ok?'lbl':'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?'Band-reject filter stops the broadcast signal':'2 meter radio overloaded');
+      eq=ok?'Band-reject filter: <em>fixed</em>':worse?'Preamp: <em>makes it worse</em>':st.mf==='none'?'Your 2 m radio: <em>overloaded</em>':'<em>No change</em>';
+      say.push(`<span${H('notch')}>To reduce interference to a 2-meter radio from a nearby commercial FM station: <b>Installing a band-reject filter</b> that notches out the broadcast band. A preamp only adds more signal.</span>`);
+    }
+    if(st.tab==='dev'){
+      const S=['','Make sure your own station meets good amateur practice','Work with your neighbor to find the device','Politely explain that FCC rules prohibit devices that cause interference'];el.querySelector('.rfs').textContent=S[st.step];
+      g+=`<rect x="10" y="50" width="70" height="40" rx="6" class="iqblk${st.step===1?' on':''}"/>`+twTxt(45,74,'your rig','middle',10)+twTxt(45,104,'buzz on 40 m','middle',9,'fcax');
+      g+=`<path d="M200 30 L250 10 L300 30" class="rcw"/><rect x="204" y="30" width="92" height="80" class="iqblk${st.step>1?' on':''}"/>`+twTxt(250,50,'neighbor','middle',10)+`<rect x="226" y="64" width="48" height="26" rx="3" class="twchip"/>`+twTxt(250,82,'device','middle',9,'ccin').replace('class="ccin"','class="ccin" style="text-anchor:middle;font-size:9px"');
+      g+=`<path d="M200 76 C160 90, 120 60, 82 70" class="twm" style="stroke-width:2"/>`+twMan(140,110,'hot')+twTxt(140,148,'step '+st.step+' of 3','middle',10,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label','Step '+st.step+': '+S[st.step]);
+      eq=`Step ${st.step}: <em>${['','check yourself','work together','explain the rules'][st.step]}</em>`;
+      say.push(`<span${H('dev')}>When something in a neighbor's home interferes with you: work with your neighbor to find it, politely tell them FCC rules prohibit devices that cause interference, and make sure your station meets good amateur practice? <b>All these choices are correct</b>.</span>`);
+    }
+    if(st.tab==='catv'){
+      const ok=st.cf==='conn';
+      g+=twMast(30,20,70)+twTxt(30,108,'you','middle',9,'fcax')+`<path d="M44 40 C90 30, 130 40, 170 60" class="twray"/>`;
+      g+=`<rect x="200" y="40" width="80" height="54" rx="6" class="iqblk${ok?'':' on'}"/>`+twTxt(240,72,ok?'clean picture':'interference','middle',10,ok?'lbl':'fcax');
+      g+=`<path d="M240 94 V120 H160" class="twcoax" style="stroke:var(--ink);stroke-width:4;fill:none"/>`+`<rect x="${ok?172:180}" y="114" width="16" height="12" rx="2" class="${ok?'twbe':'twloose'}"/>`+twTxt(174,140,ok?'connector tight':'loose connector','middle',9,ok?'lbl':'fcax')+twTxt(120,124,'cable TV coax','end',9,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?'Connectors fixed':'Loose connector lets your signal in');
+      eq=ok?'First step: <em>check the connectors</em>':'<em>Not the first step</em>';
+      say.push(`<span${H('catv')}>First step for cable TV (not fiber) interference from your transmitter: <b>Be sure all TV feed line coaxial connectors are installed properly</b>. A loose shield lets your signal in.</span>`);
+    }
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* lightning-path (grounding and lightning): a strike on the tower and the path it takes. Where the arrester goes, bonded ground rods,
+   the tower's own ground rods, wire route and conductor, and where a fuse goes in a 120 V circuit.
+   config {presets:[{q, tab house|tower|fuse, arr rig|feed|panel|entry, bond, tg one|choke|pipe|legs, rt direct|bends|loop, cond strap|braid|steel|twist, fz hot|both|par, focus}]} */
+WIDGETS['lightning-path']=(el,c)=>{
+  const D=()=>({tab:'house',arr:'rig',bond:false,tg:'one',rt:'bends',cond:'braid',fz:'both',focus:null});
+  const B=(k,o)=>`<div class="seg segw" role="group" aria-label="${k}">${Object.entries(o).map(([v,t])=>`<button data-k="${k}" data-v="${v}" style="flex:1 1 40%">${t}</button>`).join('')}</div>`;
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Where does the strike go?</h3><p class="small mute lead">Lightning wants the shortest path to earth. Build the path so it never runs through the house or the radio.</p>
+  ${tabRow('tab',{house:'Into the house',tower:'Tower ground',fuse:'Fuse'})}
+  <div data-show="tab=house"><p class="small mute" style="margin:6px 0 2px">Lightning arrester</p>${B('arr',{rig:'At the radio',feed:'At the antenna',panel:'At the AC panel',entry:'Grounded panel where coax enters'})}
+    <div class="seg" role="group" aria-label="Rods" style="margin-top:8px"><button data-k="bond" data-v="!">Bond all ground rods together</button></div></div>
+  <div data-show="tab=tower"><p class="small mute" style="margin:6px 0 2px">Tower ground</p>${B('tg',{one:'One 4 ft rod near the base',choke:'RF choke to ground',pipe:'Cold-water pipe',legs:'8 ft rod per leg, bonded'})}
+    <p class="small mute" style="margin:8px 0 2px">Wire route</p>${B('rt',{direct:'Short and direct',bends:'Neat right angles',loop:'Drip loop'})}
+    <p class="small mute" style="margin:8px 0 2px">Conductor</p>${B('cond',{strap:'Flat copper strap',braid:'Braid from coax',steel:'Copper-clad steel',twist:'Twisted pair'})}</div>
+  <div data-show="tab=fuse"><p class="small mute" style="margin:6px 0 2px">Fuse or breaker goes</p>${B('fz',{hot:'In series, hot wire only',both:'In series, hot and neutral',par:'In parallel with hot'})}</div>
+  <svg class="circ ltg" viewBox="0 0 300 160" role="img"></svg><div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.ltg');
+  const bolt=(x,y)=>`<path d="M${x} ${y} l-8 14 h7 l-9 16" class="twbf" style="stroke:#f2b33d;stroke-width:3"/>`;
+  const rod=(x,y,l)=>`<path d="M${x} ${y} V${y+l}" class="rcw" style="stroke-width:3"/>`;
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='';
+    if(st.tab==='house'){
+      const ok=st.arr==='entry'&&st.bond,G=132;
+      g+=`<rect x="0" y="${G}" width="300" height="28" class="twearth"/>`+bolt(46,4)+twMast(40,30,G-30)+rod(40,G,20);
+      g+=`<path d="M175 70 L230 40 L285 70 V${G} H175 Z" class="iqblk"/>`+`<rect x="240" y="100" width="36" height="22" rx="3" class="iqblk${st.arr==='rig'?' on':''}"/>`+twTxt(258,115,'radio','middle',9);
+      g+=`<path d="M52 44 C110 44, 120 96, 176 96 H240" class="rcw" style="stroke-width:3"/>`+twTxt(120,62,'coax','middle',9,'fcax');
+      const AX={rig:236,feed:56,panel:212,entry:168}[st.arr],AY={rig:96,feed:44,panel:120,entry:96}[st.arr];
+      if(st.arr==='panel')g+=`<rect x="200" y="108" width="24" height="18" class="iqblk"/>`+twTxt(212,104,'AC','middle',8,'fcax');
+      g+=`<rect x="${AX-7}" y="${AY-7}" width="14" height="14" rx="2" class="twbe"/>`;
+      if(st.arr==='entry')g+=`<path d="M168 103 V${G}" class="rcw" style="stroke-width:3"/>`+rod(168,G,20);
+      if(st.bond)g+=`<path d="M40 ${G+4} H168" class="rcw" style="stroke-width:3;stroke:#c99a2e"/>`+twTxt(104,G+16,'bonded','middle',9,'lbl');
+      g+=ok?`<path d="M40 30 V${G}" class="twray" style="stroke:#f2b33d;stroke-width:3"/>`:`<path d="M52 44 C110 44, 120 96, 176 96 H240" class="twray" style="stroke:#ff5a3c;stroke-width:2;stroke-dasharray:5 4"/>`+twTxt(258,92,'surge!','middle',10,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?'The surge goes to ground outside':'The surge reaches the house');
+      eq=ok?'Surge to ground: <em>outside the house</em>':st.arr!=='entry'?'Arrester: <em>wrong spot</em>':'Rods not bonded: <em>surge jumps between them</em>';
+      say.push(`<span${H('arr')}>A lightning arrester in a coax feed line goes <b>on a grounded panel near where feed lines enter the building</b>, so the surge leaves before it gets inside.</span> <span${H('bond')}>All external ground rods and earth connections: <b>Bond them together with heavy wire or conductive strap</b>, so no voltage builds between them.</span>`);
+    }
+    if(st.tab==='tower'){
+      const G=126,legs=st.tg==='legs',okR=st.rt==='direct',okC=st.cond==='strap',ok=legs&&okR&&okC;
+      g+=`<rect x="0" y="${G}" width="300" height="34" class="twearth"/>`+bolt(108,4)+`<path d="M70 ${G} L100 20 L130 ${G} M80 90 H120 M90 55 H110 M70 ${G} L120 90 M130 ${G} L80 90" class="rcw" style="stroke-width:2"/>`;
+      if(st.tg==='one')g+=rod(112,G,14)+twTxt(112,G+26,'one 4 ft rod','middle',9,'fcax');
+      if(st.tg==='choke')g+=`<path d="M100 ${G} v6" class="rcw"/><rect x="92" y="${G+6}" width="16" height="10" class="twferr"/>`+rod(100,G+16,8)+twTxt(100,G+32,'choke','middle',9,'fcax');
+      if(st.tg==='pipe')g+=`<path d="M100 ${G} H190" class="rcw" style="stroke-width:3"/><path d="M190 ${G-4} H260" class="rcw" style="stroke-width:7;stroke:var(--blue)"/>`+twTxt(225,G-10,'water pipe','middle',9,'fcax');
+      if(legs)g+=rod(70,G,30)+rod(130,G,30)+rod(100,G,30)+`<path d="M70 ${G+2} H130" class="rcw" style="stroke-width:3;stroke:#c99a2e"/>`+twTxt(150,G+28,'8 ft rod per leg','start',9,'lbl');
+      // ground wire from the antenna mount down, route style and conductor
+      const route=st.rt==='direct'?`M200 40 L200 ${G}`:st.rt==='bends'?`M200 40 H230 V80 H200 V${G}`:`M200 40 V90 a10 10 0 1 0 0.1 0 V${G}`;
+      g+=`<rect x="190" y="30" width="20" height="10" class="iqblk"/>`+`<path d="${route}" class="rcw" style="stroke-width:${okC?6:2};stroke:${okC?'#c99a2e':'var(--ink)'}${st.cond==='twist'?';stroke-dasharray:2 2':''}"/>`;
+      if(!okR)g+=twTxt(240,64,'arc!','start',9,'lbl')+`<path d="M232 66 l6 -4 l-2 6 l6 -4" class="twbf" style="stroke:#f2b33d"/>`;
+      g+=rod(200,G,20)+twTxt(206,22,{strap:'flat strap',braid:'coax braid',steel:'clad steel',twist:'twisted pair'}[st.cond],'start',9,'fcax');
+      g+=`<rect x="226" y="96" width="70" height="22" rx="3" class="iqblk${st.focus==='code'?' on':''}"/>`+twTxt(261,111,'local code','middle',9);
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?'Tower grounded properly':'Tower ground has a weak spot');
+      eq=ok?'Tower ground: <em>by the book</em>':!legs?'Tower: <em>needs a rod per leg</em>':!okR?'Route: <em>avoid the bends</em>':'Conductor: <em>use flat strap</em>';
+      say.push(`<span${H('legs')}>A proper tower ground: <b>Separate eight-foot ground rods for each tower leg, bonded to the tower and each other</b>.</span> <span${H('code')}>Grounding requirements for a tower or antenna are set by <b>Local electrical codes</b>, not Part 97, the FAA or UL.</span>`);
+      say.push(`<span${H('short')}>Good practice for tower ground wires: <b>Ensure that connections are short and direct</b>.</span> <span${H('bend')}>For lightning grounding conductors, <b>sharp bends must be avoided</b>: the surge would rather jump than turn.</span> <span${H('strap')}>The preferred conductor for bonding at RF: <b>Flat copper strap</b>.</span>`);
+    }
+    if(st.tab==='fuse'){
+      const ok=st.fz==='hot';
+      g+=twTxt(14,34,'hot','start',10,'lbl')+twTxt(14,94,'neutral','start',10,'fcax')+twTxt(14,134,'ground','start',10,'fcax');
+      g+=`<path d="M60 30 H250 V50 M250 90 V70 M60 90 H250 M60 130 H262" class="rcw" style="stroke-width:2.5"/><circle cx="250" cy="60" r="12" class="lglamp${st.fz!=='par'?' on':''}"/>`+twTxt(274,64,'load','start',9,'fcax');
+      const fuse=(x,y)=>`<rect x="${x-14}" y="${y-6}" width="28" height="12" rx="6" class="iqblk on"/>`;
+      if(st.fz==='hot'||st.fz==='both')g+=fuse(130,30);
+      if(st.fz==='both')g+=fuse(130,90)+twTxt(130,114,'neutral could open alone: load stays live','middle',9,'lbl');
+      if(st.fz==='par')g+=`<path d="M110 30 V10 H150 V30" class="rcw"/>`+fuse(130,10)+twTxt(170,54,'parallel: no protection','middle',9,'lbl');
+      if(ok)g+=twTxt(130,54,'opens the hot wire: everything past it is dead','middle',9,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?'Fuse in series with the hot wire':'Fuse in the wrong place');
+      eq=ok?'Fuse: <em>hot wire only</em>':'<em>Wrong place</em>';
+      say.push(`<span${H('fuse')}>A fuse or circuit breaker in a 120V AC circuit goes <b>in series with the hot conductor only</b>.</span>`);
+    }
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* rf-dose (RF exposure): what kind of radiation RF is, the exposure limit against frequency, duty cycle over the averaging time, and a
+   station near people (power, distance, pattern, moving the antenna, touching it).
+   config {presets:[{q, tab kind|band|duty|near, src rf|light|uv|x|gamma, f MHz, dc %, w, d m, pat omni|beam, move, touch, focus}]} */
+WIDGETS['rf-dose']=(el,c)=>{
+  const D=()=>({tab:'kind',src:'rf',f:146,dc:100,w:100,d:4,pat:'omni',move:false,touch:false,focus:null});
+  const MPE=f=>f<1.34?100:f<30?180/(f*f):f<300?.2:f<1500?f/1500:1; // uncontrolled, mW/cm²
+  el.classList.add('wg');
+  el.innerHTML=`<h3>RF exposure lab</h3><p class="small mute lead">How much RF is too much depends on the frequency, the time on the air, the power and the distance.</p>
+  ${tabRow('tab',{kind:'What it is',band:'Frequency',duty:'Duty cycle',near:'Near people'})}
+  <div data-show="tab=kind"><div class="seg" role="group" aria-label="Source">${Object.entries({rf:'Radio',light:'Light',uv:'UV',x:'X-ray',gamma:'Gamma'}).map(([k,v])=>`<button data-k="src" data-v="${k}">${v}</button>`).join('')}</div></div>
+  <div data-show="tab=band"><label for="rd-f">Frequency: <b class="rdf"></b></label><input id="rd-f" type="range" data-k="f" data-log="1,3000"></div>
+  <div data-show="tab=duty"><label for="rd-d">Duty cycle: <b class="rdd"></b></label><input id="rd-d" type="range" min="10" max="100" step="5" data-k="dc"></div>
+  <div data-show="tab=near"><label for="rd-w">Power: <b class="rdw"></b></label><input id="rd-w" type="range" data-k="w" data-log="5,1500">
+    <label for="rd-m">Distance to the neighbor's yard: <b class="rdm"></b></label><input id="rd-m" type="range" data-k="d" data-log="1,30">
+    <div class="seg" role="group" aria-label="Antenna"><button data-k="pat" data-v="omni">Vertical</button><button data-k="pat" data-v="beam">Beam aimed at them</button><button data-k="move" data-v="!">Relocate antenna</button><button data-k="touch" data-v="!">Touch it</button></div></div>
+  <svg class="circ rdg" viewBox="0 0 300 150" role="img"></svg><div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.rdg');
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='',v='';
+    if(st.tab==='kind'){
+      const S=[['rf','radio'],['light','light'],['uv','UV'],['x','X-ray'],['gamma','gamma']],X=i=>20+i*60;
+      g+=`<rect x="${X(2)-12}" y="30" width="${290-X(2)+12}" height="50" class="plover" style="opacity:.18"/>`+twTxt(X(3)+20,24,'ionizing: can break DNA','middle',10,'lbl');
+      g+=`<path d="M${X(2)-12} 26 V90" class="pllim"/>`;
+      S.forEach(([k,t],i)=>{const on=k===st.src;let p=[];const wl=26-i*5;for(let x=0;x<=44;x+=1)p.push([X(i)-22+x,56-12*Math.sin(x/wl*2*Math.PI)]);g+=`<path d="${pth(p)}" class="${on?'twef':'twbf'}" style="${on?'stroke-width:3':'opacity:.4'}"/>`+twTxt(X(i),104,t,'middle',11,on?'lbl':'fcax')});
+      g+=`<path d="M20 124 H280" class="rcw"/><path d="M280 124 l-8 -4 v8 z" class="twdi"/>`+twTxt(150,142,'more energy per photon →','middle',10,'fcax');
+      sv.innerHTML=g;const ion=['uv','x','gamma'].includes(st.src);sv.setAttribute('aria-label',ion?'Ionizing':'Non-ionizing');
+      eq=st.src==='rf'?'Radio: <em>non-ionizing</em>':ion?({uv:'UV',x:'X-rays',gamma:'Gamma'})[st.src]+': <em>ionizing</em>':'Light: <em>non-ionizing</em>';
+      say.push(`<span${H('ion')}>Radio signals are <b>non-ionizing radiation</b>, like light, unlike gamma rays.</span> <span${H('dna')}>How RF differs from ionizing radiation: <b>RF radiation does not have sufficient energy to cause chemical changes in cells and damage DNA</b>. Its hazard is heating.</span>`);
+    }
+    if(st.tab==='band'){
+      const LX=f=>14+Math.log10(f)/Math.log10(3000)*272,LY=m=>118-Math.log10(m/.1)/Math.log10(1000)*100;
+      el.querySelector('.rdf').textContent=fmt(st.f,3)+' MHz';
+      let p=[];for(let i=0;i<=200;i++){const f=Math.pow(3000,i/200);p.push([LX(f),LY(MPE(f))])}
+      g+=`<path d="${pth(p)}" class="twef"/>`+`<rect x="${LX(30)}" y="${LY(.2)}" width="${LX(300)-LX(30)}" height="${118-LY(.2)}" class="plover" style="opacity:.12"/>`+twTxt((LX(30)+LX(300))/2,134,'body absorbs most','middle',9,'lbl');
+      [3.5,50,440,1296].forEach(f=>g+=`<circle cx="${LX(f)}" cy="${LY(MPE(f))}" r="3" class="twdi"/>`+twTxt(LX(f),LY(MPE(f))-8,f+'','middle',9,'fcax'));
+      g+=`<path d="M${LX(st.f)} 10 V118" class="pllim"/><circle cx="${LX(st.f)}" cy="${LY(MPE(st.f))}" r="5" class="fcpt"/>`+twTxt(286,14,'allowed (higher = more)','end',9,'fcax')+`<path d="M10 118 H290" class="rcw"/>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Limit at ${fmt(st.f,3)} megahertz: ${fmt(MPE(st.f),2)} milliwatts per square centimetre`);
+      eq=`${fmt(st.f,3)} MHz: <em>${fmt(MPE(st.f),2)} mW/cm²</em>`;
+      say.push(`<span${H('low')}>Of 3.5, 50, 440 and 1296 MHz, the band with the lowest maximum permissible exposure: <b>50 MHz</b>. The strictest limits run from 30 to 300 MHz.</span> <span${H('abs')}>Limits vary with frequency because <b>the human body absorbs more RF energy at some frequencies than at others</b>.</span>`);
+    }
+    if(st.tab==='duty'){
+      const dc=st.dc;el.querySelector('.rdd').textContent=dc+'%';
+      for(let i=0;i<10;i++){const on=(i*10)<dc;g+=`<rect x="${14+i*27}" y="20" width="${on&&(i+1)*10>dc?27*(dc-i*10)/10:on?27:0}" height="30" class="twbe" style="opacity:.8"/>`}
+      g+=`<rect x="14" y="20" width="270" height="30" class="plbg" style="fill:none"/>`+twTxt(14,64,'averaging time: on the air '+dc+'%','start',10,'fcax');
+      g+=`<rect x="14" y="84" width="${270*dc/100}" height="16" class="plok"/>`+twTxt(14,116,'average exposure','start',10,'fcax');
+      g+=twTxt(286,140,`allowed peak power density ×${fmt(100/dc,2)}`,'end',12,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Duty cycle ${dc} percent`);
+      eq=`Duty cycle ${dc}%: <em>limit ×${fmt(100/dc,2)}</em>`;
+      say.push(`<span${H('def')}>Duty cycle during the averaging time is <b>the percentage of time that a transmitter is transmitting</b>.</span> <span${H('avg')}>It counts because <b>it affects the average exposure to radiation</b>.</span>`);
+      say.push(`<span${H('x2')}>From 100 percent to 50 percent duty cycle, the allowable power density? <b>It increases by a factor of 2</b>.</span>`);
+    }
+    if(st.tab==='near'){
+      el.querySelector('.rdw').textContent=fmt(st.w,3)+' W';el.querySelector('.rdm').textContent=fmt(st.d,3)+' m';
+      const dist=st.d+(st.move?10:0),G=st.pat==='beam'?10:1,S=1000*st.w*G/(4*Math.PI*Math.pow(dist*100,2)),lim=.2,ok=S<=lim;
+      const ax=st.move?40:110,hx=250;
+      for(let r=1;r<=4;r++)g+=st.pat==='beam'?`<path d="M${ax} 70 L${ax+r*40} ${70-r*12} A${r*12} ${r*12} 0 0 1 ${ax+r*40} ${70+r*12} Z" class="rebeam" style="opacity:${.3/r}"/>`:`<circle cx="${ax}" cy="70" r="${r*22}" class="rebeam" style="opacity:${.25/r}"/>`;
+      g+=twMast(ax,50,30)+`<rect x="${hx-30}" y="40" width="70" height="70" class="iqblk${ok?'':' on'}"/>`+twMan(hx,56,ok?'':'hot')+twTxt(hx+5,124,'neighbor','middle',9,'fcax');
+      if(st.touch)g+=twMan(ax-24,56,'hot')+`<path d="M${ax-14} 74 L${ax-3} 62" class="twbf" style="stroke:#ff5a3c;stroke-width:3"/>`+twTxt(ax-24,108,'RF burn','middle',10,'lbl');
+      g+=twTxt(150,144,`${fmt(S,2)} mW/cm² at the yard, limit ${lim} (2 m)`,'middle',10,ok?'fcax':'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?'Under the limit':'Over the limit');
+      eq=ok?'Under the limit: <em>compliant</em>':'Over the limit: <em>fix it</em>';
+      if(st.touch)v='<div class="verdict no">Touching an antenna while transmitting: RF burn to skin.</div>';
+      say.push(`<span${H('fac')}>What affects exposure near your antenna: frequency and power, distance, the antenna's radiation pattern? <b>All these choices are correct</b>. Move the sliders and the beam to see each.</span> <span${H('move')}>An action that reduces exposure: <b>Relocate antennas</b>. Moving the transmitter does nothing; more duty cycle makes it worse.</span>`);
+      say.push(`<span${H('eval')}>To check compliance you can calculate from OET Bulletin 65, use computer modeling or measure with calibrated equipment: <b>All these choices are correct</b>.</span> <span${H('re')}>To stay compliant: <b>By re-evaluating the station whenever an item in the transmitter or antenna system is changed</b>.</span>`);
+      say.push(`<span${H('lic')}>Responsible for keeping everyone under the limits: <b>The station licensee</b>.</span> <span${H('burn')}>Touching an antenna during a transmission causes <b>RF burn to skin</b>.</span>`);
+    }
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* wave-ruler (wavelength and frequency): a wave on a ruler with 300 / MHz and the band's name in meters, a race between VHF, UHF and
+   microwaves, and an antenna whose length sets its resonant frequency (a 19-inch quarter-wave on 2 m).
+   config {presets:[{q, tab len|race|ant, f MHz, inch, focus}]} */
+WIDGETS['wave-ruler']=(el,c)=>{
+  const D=()=>({tab:'len',f:146,inch:19,focus:null});
+  const BANDS=[[1.8,2,'160 meter'],[3.5,4,'80 meter'],[7,7.3,'40 meter'],[14,14.35,'20 meter'],[21,21.45,'15 meter'],[28,29.7,'10 meter'],[50,54,'6 meter'],[144,148,'2 meter'],[222,225,'1.25 meter'],[420,450,'70 centimeter'],[1240,1300,'23 centimeter']];
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Wave ruler</h3><p class="small mute lead">Every radio wave moves at the speed of light. Raise the frequency and each wave gets shorter.</p>
+  ${tabRow('tab',{len:'Wavelength',race:'Speed',ant:'Antenna length'})}
+  <div data-show="tab=len"><label for="wr-f">Frequency: <b class="wrf"></b></label><input id="wr-f" type="range" data-k="f" data-log="1.8,1300"></div>
+  <div data-show="tab=ant"><label for="wr-i">Vertical antenna length: <b class="wri"></b></label><input id="wr-i" type="range" min="10" max="40" step="0.5" data-k="inch"></div>
+  <svg class="circ wrg" viewBox="0 0 300 140" role="img"></svg><div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.wrg');
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='';
+    if(st.tab==='len'){
+      const f=st.f,lam=300/f,b=BANDS.find(x=>f>=x[0]&&f<=x[1]);el.querySelector('.wrf').textContent=fmt(f,3)+' MHz';
+      // show 4 wavelengths at most on a log-ish scale: px per wave shrinks with frequency
+      const px=Math.max(12,Math.min(260,60*Math.pow(146/f,.35)*2));let p=[];for(let x=0;x<=272;x+=1)p.push([14+x,60-26*Math.sin(2*Math.PI*x/px)]);
+      g+=`<path d="${pth(p)}" class="twef"/><path d="M14 104 H${14+px}" class="pllim"/><path d="M14 98 V110 M${14+px} 98 V110" class="pllim"/>`+twTxt(14+Math.max(px,60)/2,124,'one wavelength','middle',9,'fcax');
+      g+=twTxt(286,124,`λ = 300 / ${fmt(f,3)} = ${fmt(lam,3)} m`,'end',12,'lbl')+twTxt(286,16,b?`the ${b[2]} band`:'not a ham band','end',11,b?'lbl':'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${fmt(f,3)} megahertz: wavelength ${fmt(lam,3)} metres`);
+      eq=`${fmt(f,3)} MHz: <em>${fmt(lam,3)} m</em>`+(b?` (${b[2]} band)`:'');
+      say.push(`<span${H('rel')}>Wavelength and frequency: <b>Wavelength gets shorter as frequency increases</b>.</span> <span${H('form')}>The formula: <b>Wavelength in meters equals 300 divided by frequency in megahertz</b>.</span>`);
+      say.push(`<span${H('band')}>Besides frequency, bands are named by <b>the approximate wavelength in meters</b>: 146 MHz is about 2 m, so it's the 2 meter band.</span>`);
+    }
+    if(st.tab==='race'){
+      [['VHF',146],['UHF',440],['Microwaves',10000]].forEach(([n,f],i)=>{const y=30+i*36,px=Math.max(6,40*Math.pow(146/f,.5));let p=[];for(let x=0;x<=180;x+=1)p.push([70+x,y-10*Math.sin(2*Math.PI*x/px)]);g+=twTxt(14,y+4,n,'start',10,'lbl')+`<path d="${pth(p)}" class="twef" style="stroke-width:1.5"/><circle cx="250" cy="${y}" r="4" class="fcpt"/>`});
+      g+=`<path d="M258 14 V122" class="pllim" style="stroke-dasharray:5 4"/>`+twTxt(150,134,'all arrive together: 300,000,000 m per second','middle',10,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label','All three arrive at the same time');
+      eq='Every frequency: <em>the speed of light</em>';
+      say.push(`<span${H('c')}>A radio wave in free space travels at the <b>Speed of light</b>, about <b>300,000,000 meters per second</b>.</span> <span${H('same')}>Microwaves, UHF or VHF, which is fastest? <b>All radio frequencies travel at the same velocity</b>.</span>`);
+    }
+    if(st.tab==='ant'){
+      const L=st.inch,f=146*19/L,ok=Math.abs(f-146)<4; // a quarter-wave scales as 1/f; 19 inches resonates near 146 MHz
+      el.querySelector(".wri").textContent=fmt(L,3)+" in";
+      const h=L*2.6;g+=`<rect x="20" y="118" width="80" height="8" rx="2" class="twbody"/><path d="M60 118 V${118-h}" class="rcw" style="stroke-width:3"/>`+twTxt(70,118-h/2,fmt(L,3)+' in','start',10,'lbl');
+      const X=m=>130+(m-100)/120*150;g+=`<path d="M130 100 H280" class="rcw"/>`;[110,146,180,210].forEach(m=>g+=`<path d="M${X(m)} 96 V104" class="rcw"/>`+twTxt(X(m),116,m+'','middle',9,'fcax'));
+      g+=`<rect x="${X(144)}" y="84" width="${X(148)-X(144)}" height="14" class="plok"/>`+twTxt(X(144)-4,96,'2 m band','end',9,'fcax');
+      const fx=X(Math.max(100,Math.min(220,f)));g+=`<path d="M${fx} 40 V100" class="pllim"/><circle cx="${fx}" cy="40" r="5" class="fcpt"/>`+twTxt(fx,28,'resonates at '+fmt(f,3)+' MHz','middle',10,'lbl')+twTxt(205,134,'MHz','middle',9,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${fmt(L,3)} inches resonates near ${fmt(f,3)} megahertz`);
+      eq=ok?'19 inches: <em>quarter-wave on 2 m</em>':L<19?'Shorter: <em>higher frequency</em>':'Longer: <em>lower frequency</em>';
+      say.push(`<span${H('qw')}>Why a 19-inch vertical on 2 meters? <b>It is a resonant quarter-wave</b>: a quarter of 2 m is about 19 inches.</span> <span${H('short')}>What raises a dipole's resonant frequency? <b>Shortening it</b>. Lengthening, coils or capacitive loading lower it.</span>`);
+    }
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
 /*TW-END*/
 function coreHtml(c){
   if(!c)return'';

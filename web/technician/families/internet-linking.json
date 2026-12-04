@@ -29,65 +29,47 @@
   ]
  },
  "widget": {
-  "type": "scenario",
+  "type": "net-link",
   "config": {
-   "heading": "Which one do you need?",
-   "lead": "Pick what you want to do.",
-   "situations": [
-    {
-     "label": "Talk through a repeater from my computer, no radio",
-     "title": "EchoLink",
-     "text": "EchoLink lets a station transmit through a repeater without using a radio. Before you use it, register your call sign and provide proof of license. Any license class works, and there's no fee or training."
-    },
-    {
-     "label": "Reach an internet-linked node from my radio",
-     "title": "IRLP, using DTMF",
-     "text": "IRLP connects repeaters and other ham systems over the internet. Over the air, you access a node with DTMF tones, not a password or a CTCSS tone."
-    },
-    {
-     "label": "Get my digital radio onto a network from home",
-     "title": "A hotspot",
-     "text": "A digital mode hotspot lets nearby transceivers communicate with a digital voice or data network."
-    },
-    {
-     "label": "Connect other hams' stations to the internet",
-     "title": "A gateway",
-     "text": "An amateur station that connects other amateur stations to the internet is a gateway."
-    },
-    {
-     "label": "Carry voice over the internet",
-     "title": "VoIP",
-     "text": "Voice Over Internet Protocol delivers voice over the internet using digital techniques."
-    }
-   ],
    "presets": [
     {
      "q": "T8C06",
-     "s": 1
+     "tab": "irlp",
+     "dial": "dtmf",
+     "focus": "dtmf"
     },
     {
      "q": "T8C07",
-     "s": 4
+     "tab": "voip",
+     "focus": "voip"
     },
     {
      "q": "T8C08",
-     "s": 1
+     "tab": "irlp",
+     "dial": "dtmf",
+     "focus": "irlp"
     },
     {
      "q": "T8C09",
-     "s": 0
+     "tab": "echo",
+     "reg": true,
+     "focus": "echo"
     },
     {
      "q": "T8C10",
-     "s": 0
+     "tab": "echo",
+     "reg": true,
+     "focus": "reg"
     },
     {
      "q": "T8C11",
-     "s": 3
+     "tab": "gate",
+     "focus": "gate"
     },
     {
      "q": "T4A10",
-     "s": 2
+     "tab": "hot",
+     "focus": "hot"
     }
    ]
   }

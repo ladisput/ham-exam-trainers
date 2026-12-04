@@ -33,66 +33,51 @@
   ]
  },
  "widget": {
-  "type": "sort-bins",
+  "type": "rfi-fix",
   "config": {
-   "bins": [
-    "Their receiver",
-    "Your station",
-    "Together"
-   ],
-   "cards": [
-    {
-     "t": "A filter at the antenna input of the neighbor's radio, to block your signal",
-     "bin": "Their receiver",
-     "why": "Blocking the amateur signal at the affected receiver's antenna input can reduce the interference."
-    },
-    {
-     "t": "Check the TV feed line connectors are installed properly",
-     "bin": "Their receiver",
-     "why": "That's the first step for cable TV interference that isn't fiber optic."
-    },
-    {
-     "t": "Make sure your station works properly and doesn't interfere with your own TV on the same channel",
-     "bin": "Your station",
-     "why": "That's the first thing to do when a neighbor reports interference."
-    },
-    {
-     "t": "A band-reject filter on your 2 m radio, against a nearby commercial FM station",
-     "bin": "Your station",
-     "why": "Here your radio is the one being interfered with, so the filter goes on it."
-    },
-    {
-     "t": "Make sure your station meets the standards of good amateur practice",
-     "bin": "Your station",
-     "why": "Do this when a neighbor's device is interfering with you, too."
-    },
-    {
-     "t": "Work with your neighbor to find the device causing interference to you",
-     "bin": "Together",
-     "why": "When something in their home interferes with you, start by finding it together."
-    },
-    {
-     "t": "Politely tell your neighbor that FCC rules prohibit devices that cause interference",
-     "bin": "Together",
-     "why": "That's part of the right approach, along with finding the device and checking your own station."
-    }
-   ],
    "presets": [
     {
+     "q": "T7B02",
+     "tab": "nb",
+     "src": "fund",
+     "focus": "why"
+    },
+    {
+     "q": "T7B03",
+     "tab": "nb",
+     "src": "harm",
+     "focus": "cause"
+    },
+    {
      "q": "T7B05",
-     "t": 0
+     "tab": "nb",
+     "src": "fund",
+     "fix": "rx",
+     "focus": "rx"
     },
     {
      "q": "T7B06",
-     "t": 2
+     "tab": "nb",
+     "chk": true,
+     "focus": "first"
     },
     {
      "q": "T7B07",
-     "t": 3
+     "tab": "mine",
+     "mf": "notch",
+     "focus": "notch"
+    },
+    {
+     "q": "T7B08",
+     "tab": "dev",
+     "step": 2,
+     "focus": "dev"
     },
     {
      "q": "T7B09",
-     "t": 1
+     "tab": "catv",
+     "cf": "conn",
+     "focus": "catv"
     }
    ]
   }
