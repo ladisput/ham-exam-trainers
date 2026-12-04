@@ -247,6 +247,9 @@ Radio front panel and logbook. Keep it consistent with the live pages (copy thei
 - `tools/test_web.py` = headless check of `web/`: hub, manifest and icons, service worker, fonts, then offline: opens,
   answers, family page with figures, progress kept across a reload. `SITE=web/<exam> tools/test_app.py <exam>` walks the
   web build with the normal test.
+- `tools/test_sliders.py <exam>` = opens every family page and checks every slider: no code sets a value the slider
+  can't hold (min/max clamp), reading a slider's own value back doesn't move the number shown, and dragging works.
+  A log slider (`data-log`) runs 0-1000; `kit()` sets that range, so a hand-built log slider needs `min=0 max=1000`.
 
 ## Saved progress
 
