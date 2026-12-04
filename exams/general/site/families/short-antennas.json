@@ -1,0 +1,154 @@
+{
+ "id": "short-antennas",
+ "exam": "general",
+ "title": "Short and loaded antennas",
+ "idea": "A short mobile whip needs loading to resonate, and pays in efficiency and bandwidth. Capacitance hats lengthen it electrically, screwdrivers move a coil, corona balls calm the tip. Traps make one antenna multiband, harmonics included.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Part",
+    "Job"
+   ],
+   [
+    "Capacitance hat",
+    "Electrically lengthens a short antenna"
+   ],
+   [
+    "Corona ball",
+    "Reduces RF discharge from the tip"
+   ],
+   [
+    "Screwdriver antenna",
+    "Varies its base loading inductance"
+   ],
+   [
+    "Traps",
+    "Multiband operation"
+   ],
+   [
+    "Biggest mobile limit",
+    "Short antenna's efficiency"
+   ],
+   [
+    "Short antenna's cost",
+    "Very limited bandwidth"
+   ],
+   [
+    "Multiband's cost",
+    "Poor harmonic rejection"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "mobile-whip",
+  "config": {
+   "presets": [
+    {
+     "q": "G4E05",
+     "tab": "whip",
+     "len": 0.15,
+     "load": "coil",
+     "focus": "eff"
+    },
+    {
+     "q": "G4E06",
+     "tab": "whip",
+     "len": 0.2,
+     "load": "coil",
+     "focus": "bw"
+    },
+    {
+     "q": "G4E01",
+     "tab": "whip",
+     "len": 0.3,
+     "load": "hat",
+     "focus": "hat"
+    },
+    {
+     "q": "G9D08",
+     "tab": "whip",
+     "len": 0.3,
+     "load": "coil",
+     "focus": "sd"
+    },
+    {
+     "q": "G4E02",
+     "tab": "whip",
+     "len": 0.3,
+     "load": "coil",
+     "corona": true,
+     "focus": "corona"
+    },
+    {
+     "q": "G9D04",
+     "tab": "trap",
+     "band": "20",
+     "focus": "traps"
+    },
+    {
+     "q": "G9D11",
+     "tab": "trap",
+     "band": "40",
+     "focus": "harm"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Capacitance hat",
+   "how": "At the top: makes it act longer."
+  },
+  {
+   "term": "Loading coil",
+   "how": "In the whip: tunes it to resonance."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G4E01",
+   "wrong": "To lower the radiation angle",
+   "why": "It electrically lengthens the antenna."
+  },
+  {
+   "q": "G4E02",
+   "wrong": "To reduce the chance of damage if the antenna should strike an object",
+   "why": "It stops RF discharge from the tip."
+  },
+  {
+   "q": "G4E05",
+   "wrong": "The wire gauge of the DC power line to the transceiver",
+   "why": "The short antenna's efficiency is the big limit."
+  },
+  {
+   "q": "G4E06",
+   "wrong": "Q of the antenna will be very low",
+   "why": "Its Q is high, so the bandwidth is narrow."
+  },
+  {
+   "q": "G9D08",
+   "wrong": "By extending and retracting the whip",
+   "why": "A motor moves the base loading coil."
+  },
+  {
+   "q": "G9D04",
+   "wrong": "To notch spurious frequencies",
+   "why": "Traps give multiband operation."
+  },
+  {
+   "q": "G9D11",
+   "wrong": "They must be used with an antenna tuner",
+   "why": "Their drawback is poor harmonic rejection."
+  }
+ ],
+ "questions": [
+  "G4E01",
+  "G4E02",
+  "G4E05",
+  "G4E06",
+  "G9D04",
+  "G9D08",
+  "G9D11"
+ ]
+}

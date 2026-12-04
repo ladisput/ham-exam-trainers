@@ -741,7 +741,7 @@
     "G9A05",
     "G9A06"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "dipole-feed",
@@ -756,7 +756,7 @@
     "G9B09",
     "G9D02"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "patterns",
@@ -773,7 +773,7 @@
     "G9D09",
     "G9D10"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "yagi",
@@ -790,7 +790,7 @@
     "G9C12",
     "G9D05"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "short-antennas",
@@ -806,7 +806,7 @@
     "G9D08",
     "G9D11"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "station-power",

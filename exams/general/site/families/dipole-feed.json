@@ -1,0 +1,132 @@
+{
+ "id": "dipole-feed",
+ "exam": "general",
+ "title": "Feed point impedance: height, feed point, radials",
+ "idea": "Impedance is voltage over current. A dipole's drops as it comes down toward the ground and rises as the feed moves out to the end (very high at the end). Droop a ground plane's radials to reach 50 ohms.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Change",
+    "Feed point impedance"
+   ],
+   [
+    "Dipole lowered toward 1/10 λ",
+    "Steadily decreases"
+   ],
+   [
+    "Feed moved from center to end",
+    "Steadily increases"
+   ],
+   [
+    "End-fed half wave",
+    "Very high"
+   ],
+   [
+    "Ground-plane radials sloped down",
+    "Rises toward 50 ohms"
+   ],
+   [
+    "Ground-mounted radials",
+    "On the surface or a few inches under"
+   ],
+   [
+    "Horizontal vs. vertical",
+    "Lower ground losses"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "dipole-lab",
+  "config": {
+   "presets": [
+    {
+     "q": "G9B07",
+     "tab": "h",
+     "h": 0.1,
+     "focus": "low"
+    },
+    {
+     "q": "G9B08",
+     "tab": "feed",
+     "p": 0.12,
+     "focus": "move"
+    },
+    {
+     "q": "G9D02",
+     "tab": "feed",
+     "p": 0.25,
+     "focus": "end"
+    },
+    {
+     "q": "G9B02",
+     "tab": "gp",
+     "mount": "elev",
+     "ang": 45,
+     "focus": "slope"
+    },
+    {
+     "q": "G9B06",
+     "tab": "gp",
+     "mount": "ground",
+     "focus": "gnd"
+    },
+    {
+     "q": "G9B09",
+     "tab": "pol",
+     "focus": "pol"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Center feed",
+   "how": "Current high, voltage low: low impedance."
+  },
+  {
+   "term": "End feed",
+   "how": "Current low, voltage high: very high impedance."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G9B07",
+   "wrong": "It steadily increases",
+   "why": "Backwards: it drops as the dipole comes down."
+  },
+  {
+   "q": "G9B08",
+   "wrong": "It steadily decreases",
+   "why": "Backwards: it rises toward the ends."
+  },
+  {
+   "q": "G9D02",
+   "wrong": "Approximately 50 ohms",
+   "why": "At the end the impedance is very high."
+  },
+  {
+   "q": "G9B02",
+   "wrong": "Slope the radials upward",
+   "why": "Sloping them down raises the impedance to 50 ohms."
+  },
+  {
+   "q": "G9B06",
+   "wrong": "As high as possible above the ground",
+   "why": "Ground-mounted radials lie on or in the ground."
+  },
+  {
+   "q": "G9B09",
+   "wrong": "Lower feed point impedance",
+   "why": "The advantage is lower ground losses."
+  }
+ ],
+ "questions": [
+  "G9B02",
+  "G9B06",
+  "G9B07",
+  "G9B08",
+  "G9B09",
+  "G9D02"
+ ]
+}

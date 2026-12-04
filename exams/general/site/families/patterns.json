@@ -1,0 +1,146 @@
+{
+ "id": "patterns",
+ "exam": "general",
+ "title": "Radiation patterns",
+ "idea": "Seen from above: a dipole is a figure-eight broadside to the wire, verticals and halos are round, a small loop has nulls broadside, a Yagi has a main lobe and a back, and a Beverage listens one way.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Antenna",
+    "Pattern"
+   ],
+   [
+    "Dipole, free space",
+    "Figure-eight at right angles to the wire"
+   ],
+   [
+    "Low dipole, high angles",
+    "Almost omnidirectional"
+   ],
+   [
+    "Ground-plane vertical",
+    "Omnidirectional in azimuth"
+   ],
+   [
+    "Halo",
+    "Omnidirectional in the plane of the halo"
+   ],
+   [
+    "Small loop",
+    "Nulls broadside to the loop"
+   ],
+   [
+    "Beverage",
+    "Directional receiving, MF and low HF"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "pattern-viewer",
+  "config": {
+   "presets": [
+    {
+     "q": "G9B04",
+     "ant": "dipole",
+     "el": "low",
+     "focus": "fs"
+    },
+    {
+     "q": "G9B05",
+     "ant": "dipole",
+     "el": "high",
+     "h": 0.3,
+     "focus": "hi"
+    },
+    {
+     "q": "G9B03",
+     "ant": "gp",
+     "focus": "gp"
+    },
+    {
+     "q": "G9D03",
+     "ant": "halo",
+     "focus": "halo"
+    },
+    {
+     "q": "G9D10",
+     "ant": "loop",
+     "focus": "loop"
+    },
+    {
+     "q": "G9C08",
+     "ant": "yagi",
+     "focus": "main"
+    },
+    {
+     "q": "G9C07",
+     "ant": "yagi",
+     "focus": "fb"
+    },
+    {
+     "q": "G9D09",
+     "ant": "bev",
+     "focus": "bev"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Dipole",
+   "how": "Nulls off the ends."
+  },
+  {
+   "term": "Small loop",
+   "how": "Nulls broadside to the loop."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G9B04",
+   "wrong": "It is a figure-eight off both ends of the antenna",
+   "why": "The ends are the nulls; the lobes are broadside."
+  },
+  {
+   "q": "G9B03",
+   "wrong": "Isotropic",
+   "why": "Isotropic means equal in every direction, up included. A vertical is omni in azimuth only."
+  },
+  {
+   "q": "G9D10",
+   "wrong": "In the plane of the loop",
+   "why": "The loop's maximum is in its plane; the nulls are broadside."
+  },
+  {
+   "q": "G9D03",
+   "wrong": "Broadside to the plane of the halo",
+   "why": "A halo radiates in its own plane."
+  },
+  {
+   "q": "G9D09",
+   "wrong": "Directional transmitting for low HF bands",
+   "why": "A Beverage is a receiving antenna."
+  },
+  {
+   "q": "G9C07",
+   "wrong": "The ratio of forward gain to dipole gain",
+   "why": "That's gain in dBd, not front-to-back."
+  },
+  {
+   "q": "G9B05",
+   "wrong": "Antenna height has no effect on the pattern",
+   "why": "Below 1/2 wavelength, high-angle radiation is almost omnidirectional."
+  }
+ ],
+ "questions": [
+  "G9B03",
+  "G9B04",
+  "G9B05",
+  "G9C07",
+  "G9C08",
+  "G9D03",
+  "G9D09",
+  "G9D10"
+ ]
+}

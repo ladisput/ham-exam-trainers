@@ -228,6 +228,16 @@ def check(exam):
                 bad.append(f"{fid}: preset {pr.get('q')}: needs tab avg/eval/case, m fm/cw/ssb, step ex/eval/over, cs beam/indoor")
             if t == "feedline-sim" and not (5 <= pr.get("r", 50) <= 500 and 0 <= pr.get("loss", 0) <= 10):
                 bad.append(f"{fid}: preset {pr.get('q')}: needs r 5-500 ohms and loss 0-10 dB")
+            if t == "line-builder" and pr.get("tab") not in ("par", "coax"):
+                bad.append(f"{fid}: preset {pr.get('q')}: tab must be par or coax")
+            if t == "dipole-lab" and not (pr.get("tab") in ("h", "feed", "gp", "pol") and pr.get("mount", "elev") in ("elev", "ground") and 0 <= pr.get("p", 0) <= 0.25):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs tab h/feed/gp/pol, mount elev/ground, p 0-0.25")
+            if t == "pattern-viewer" and not (pr.get("ant") in ("dipole", "gp", "halo", "loop", "yagi", "bev") and pr.get("el", "low") in ("low", "high")):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs ant dipole/gp/halo/loop/yagi/bev, el low/high")
+            if t == "yagi-builder" and not (pr.get("tab") in ("build", "stack", "match", "dbi") and 2 <= pr.get("n", 3) <= 8 and pr.get("stk", "one") in ("one", "two") and pr.get("m", "gamma") in ("gamma", "hair")):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs tab build/stack/match/dbi, n 2-8, stk one/two, m gamma/hair")
+            if t == "mobile-whip" and not (pr.get("tab") in ("whip", "trap") and pr.get("load", "coil") in ("none", "coil", "hat") and pr.get("band", "40") in ("40", "20")):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs tab whip/trap, load none/coil/hat, band 40/20")
             if w.get("type") == "band-chart":
                 B = c["bands"][pr.get("b", 0)] if pr.get("b", 0) < len(c["bands"]) else None
                 if B is None or ("i" in pr and not 0 <= pr["i"] < len(B.get("segs", [])) + len(B.get("marks", []))):
