@@ -45,65 +45,79 @@
   ]
  },
  "widget": {
-  "type": "sort-bins",
+  "type": "coax-lab",
   "config": {
-   "bins": [
-    "More loss",
-    "Less loss"
-   ],
-   "cards": [
-    {
-     "t": "Raising the frequency in the same cable",
-     "bin": "More loss",
-     "why": "Loss in coax increases as frequency goes up. The impedance doesn't change."
-    },
-    {
-     "t": "Foam dielectric instead of solid",
-     "bin": "Less loss",
-     "why": "Foam-dielectric coax has less loss per foot."
-    },
-    {
-     "t": "RG-213 instead of RG-58",
-     "bin": "Less loss",
-     "why": "RG-213 has less loss at a given frequency."
-    },
-    {
-     "t": "Air-insulated hardline instead of flexible coax",
-     "bin": "Less loss",
-     "why": "Air-insulated hardline has the lowest loss of all."
-    },
-    {
-     "t": "RG-58 instead of RG-213",
-     "bin": "More loss",
-     "why": "RG-58 is the lossier of the two."
-    },
-    {
-     "t": "Solid dielectric instead of foam",
-     "bin": "More loss",
-     "why": "Foam is the low-loss one, so solid loses more per foot."
-    },
-    {
-     "t": "Lowering the frequency in the same cable",
-     "bin": "Less loss",
-     "why": "Loss goes down as frequency goes down."
-    }
-   ],
    "presets": [
     {
-     "q": "T9B05",
-     "t": 0
+     "q": "T7C07",
+     "tab": "loss",
+     "cab": "rg58",
+     "f": 440,
+     "focus": "heat"
+    },
+    {
+     "q": "T7C09",
+     "tab": "wet",
+     "uv": false,
+     "yrs": 8,
+     "focus": "wet"
+    },
+    {
+     "q": "T7C10",
+     "tab": "wet",
+     "uv": false,
+     "yrs": 5,
+     "focus": "uv"
     },
     {
      "q": "T7C11",
-     "t": 1
+     "tab": "loss",
+     "cab": "rg58",
+     "foam": true,
+     "f": 146,
+     "focus": "foam"
+    },
+    {
+     "q": "T9B02",
+     "tab": "loss",
+     "cab": "rg213",
+     "f": 146,
+     "focus": "z"
+    },
+    {
+     "q": "T9B05",
+     "tab": "loss",
+     "cab": "rg58",
+     "f": 1200,
+     "focus": "freq"
+    },
+    {
+     "q": "T9B06",
+     "tab": "plug",
+     "plug": "n",
+     "f": 1200,
+     "focus": "n"
+    },
+    {
+     "q": "T9B07",
+     "tab": "plug",
+     "plug": "pl",
+     "f": 14,
+     "focus": "pl"
     },
     {
      "q": "T9B10",
-     "t": 2
+     "tab": "loss",
+     "cab": "rg213",
+     "f": 146,
+     "focus": "213"
     },
     {
      "q": "T9B11",
-     "t": 3
+     "tab": "loss",
+     "cab": "hard",
+     "f": 440,
+     "focus": "hard"
     }
    ]
   }
