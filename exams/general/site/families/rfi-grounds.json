@@ -1,0 +1,191 @@
+{
+ "id": "rfi-grounds",
+ "exam": "general",
+ "title": "RF in the shack: grounds, bonding and chokes",
+ "idea": "A ground wire near a quarter wave long is not a ground: the radio end goes RF hot. Bond the enclosures together, choke common-mode current, bypass audio circuits, and ground every metal case for safety.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Problem",
+    "Cause or fix"
+   ],
+   [
+    "RF burns, hot chassis",
+    "Ground wire high impedance (resonant) on that band"
+   ],
+   [
+    "Hum on your transmitted audio",
+    "Ground loop: bond the enclosures"
+   ],
+   [
+    "RF hot spots",
+    "Bond all enclosures together"
+   ],
+   [
+    "RF on an audio cable",
+    "Ferrite choke; bypass capacitor inside"
+   ],
+   [
+    "Wideband noise",
+    "Arcing at a poor connection"
+   ],
+   [
+    "SSB / CW in audio gear",
+    "Distorted speech / on-off clicks"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "shack-rf",
+  "config": {
+   "presets": [
+    {
+     "q": "G4C05",
+     "tab": "wire",
+     "band": "20",
+     "len": 17,
+     "focus": "z"
+    },
+    {
+     "q": "G4C06",
+     "tab": "wire",
+     "band": "40",
+     "len": 34,
+     "focus": "res"
+    },
+    {
+     "q": "G4C03",
+     "tab": "hear",
+     "src": "ssb",
+     "focus": "ssb"
+    },
+    {
+     "q": "G4C04",
+     "tab": "hear",
+     "src": "cw",
+     "focus": "cw"
+    },
+    {
+     "q": "G4C02",
+     "tab": "hear",
+     "src": "arc",
+     "focus": "arc"
+    },
+    {
+     "q": "G4C01",
+     "tab": "hear",
+     "src": "ssb",
+     "cap": true,
+     "focus": "cap"
+    },
+    {
+     "q": "G4C08",
+     "tab": "hear",
+     "src": "ssb",
+     "choke": true,
+     "focus": "choke"
+    },
+    {
+     "q": "G4C10",
+     "tab": "bond",
+     "bond": false,
+     "focus": "hum"
+    },
+    {
+     "q": "G4C09",
+     "tab": "bond",
+     "bond": true,
+     "focus": "bond"
+    },
+    {
+     "q": "G4C11",
+     "tab": "bond",
+     "bond": true,
+     "focus": "bond"
+    },
+    {
+     "q": "G4C12",
+     "tab": "safe",
+     "gnd": true,
+     "fault": true,
+     "focus": "gnd"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Bypass capacitor",
+   "how": "Shunts RF to ground inside audio circuits."
+  },
+  {
+   "term": "Ferrite choke",
+   "how": "Blocks common-mode RF on the outside of a cable."
+  },
+  {
+   "term": "Bonding",
+   "how": "Ties the cases together: no loops, no hot spots."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G4C05",
+   "wrong": "The ground rod is resonant",
+   "why": "It's the wire's impedance at that frequency, not the rod."
+  },
+  {
+   "q": "G4C06",
+   "wrong": "A ground loop",
+   "why": "A resonant ground puts RF voltage on the cases."
+  },
+  {
+   "q": "G4C03",
+   "wrong": "Clearly audible speech",
+   "why": "Detected SSB sounds distorted."
+  },
+  {
+   "q": "G4C04",
+   "wrong": "A CW signal at a nearly pure audio frequency",
+   "why": "It comes through as on-off humming or clicking."
+  },
+  {
+   "q": "G4C01",
+   "wrong": "Bypass inductor",
+   "why": "An inductor blocks RF in series; a bypass capacitor shunts it."
+  },
+  {
+   "q": "G4C09",
+   "wrong": "Connect all ground conductors in series",
+   "why": "Bond the enclosures together instead."
+  },
+  {
+   "q": "G4C11",
+   "wrong": "Placing low-pass filters on all feed lines",
+   "why": "Hot spots are cured by bonding the enclosures."
+  },
+  {
+   "q": "G4C08",
+   "wrong": "Add an additional insulating jacket to the cable",
+   "why": "Insulation doesn't stop RF; a ferrite choke does."
+  },
+  {
+   "q": "G4C12",
+   "wrong": "It prevents signal overload",
+   "why": "Grounding is for safety: no hazardous voltage on the case."
+  }
+ ],
+ "questions": [
+  "G4C01",
+  "G4C02",
+  "G4C03",
+  "G4C04",
+  "G4C05",
+  "G4C06",
+  "G4C08",
+  "G4C09",
+  "G4C10",
+  "G4C11",
+  "G4C12"
+ ]
+}

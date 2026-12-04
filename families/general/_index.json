@@ -650,7 +650,7 @@
     "G6B11",
     "G6B12"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "rfi-grounds",
@@ -670,7 +670,7 @@
     "G4C11",
     "G4C12"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "ac-lightning",
@@ -688,7 +688,7 @@
     "G0B13",
     "G4C07"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "rf-exposure",
@@ -709,7 +709,7 @@
     "G0A11",
     "G0A12"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "swr",
@@ -728,7 +728,7 @@
     "G9A10",
     "G9A11"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "feed-lines",

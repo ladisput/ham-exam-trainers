@@ -2,6 +2,21 @@
  "exam": "general",
  "families": [
   {
+   "id": "ac-lightning",
+   "title": "AC wiring, breakers and lightning",
+   "questions": [
+    "G0B01",
+    "G0B02",
+    "G0B03",
+    "G0B04",
+    "G0B05",
+    "G0B06",
+    "G0B11",
+    "G0B13",
+    "G4C07"
+   ]
+  },
+  {
    "id": "amp-classes",
    "title": "Amplifier classes and efficiency",
    "questions": [
@@ -64,6 +79,16 @@
     "G5C12",
     "G5C13",
     "G5C14"
+   ]
+  },
+  {
+   "id": "connectors",
+   "title": "RF connectors",
+   "questions": [
+    "G6B04",
+    "G6B07",
+    "G6B11",
+    "G6B12"
    ]
   },
   {
@@ -337,6 +362,41 @@
    ]
   },
   {
+   "id": "rf-exposure",
+   "title": "RF exposure",
+   "questions": [
+    "G0A01",
+    "G0A02",
+    "G0A03",
+    "G0A04",
+    "G0A05",
+    "G0A06",
+    "G0A07",
+    "G0A08",
+    "G0A09",
+    "G0A10",
+    "G0A11",
+    "G0A12"
+   ]
+  },
+  {
+   "id": "rfi-grounds",
+   "title": "RF in the shack: grounds, bonding and chokes",
+   "questions": [
+    "G4C01",
+    "G4C02",
+    "G4C03",
+    "G4C04",
+    "G4C05",
+    "G4C06",
+    "G4C08",
+    "G4C09",
+    "G4C10",
+    "G4C11",
+    "G4C12"
+   ]
+  },
+  {
    "id": "rms-peak-pep",
    "title": "RMS, peak, peak-to-peak and PEP",
    "questions": [
@@ -477,6 +537,22 @@
     "G4D02",
     "G4D03",
     "G8A10"
+   ]
+  },
+  {
+   "id": "swr",
+   "title": "SWR, mismatch and line loss",
+   "questions": [
+    "G4A06",
+    "G4B10",
+    "G4B11",
+    "G9A02",
+    "G9A04",
+    "G9A07",
+    "G9A08",
+    "G9A09",
+    "G9A10",
+    "G9A11"
    ]
   },
   {
