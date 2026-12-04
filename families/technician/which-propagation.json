@@ -37,168 +37,58 @@
   ]
  },
  "widget": {
-  "type": "scenario",
+  "type": "prop-path",
   "config": {
-   "heading": "What's carrying the signal?",
-   "lead": "Pick what you're hearing. For F-region openings, set the band, sunspots and time.",
-   "situations": [
-    {
-     "label": "Sudden strong signals beyond the horizon",
-     "title": "Sporadic E",
-     "text": "Occasional strong signals from beyond the radio horizon on the 10, 6 and 2 meter bands."
-    },
-    {
-     "label": "Regular VHF/UHF out to about 300 miles",
-     "title": "Tropospheric ducting",
-     "text": "Over-the-horizon VHF and UHF to about 300 miles on a regular basis. It's caused by temperature inversions in the atmosphere."
-    },
-    {
-     "label": "Raspy, distorted VHF signals",
-     "title": "Auroral backscatter",
-     "text": "VHF signals off the aurora are distorted, with a raspy sound."
-    },
-    {
-     "label": "Getting past a ridge between stations",
-     "title": "Knife-edge diffraction",
-     "text": "A sharp edge, like a ridge, can bend signals over the obstruction."
-    },
-    {
-     "label": "Short bursts off meteor trails",
-     "title": "Meteor scatter",
-     "text": "The band best suited for it is 6 meters."
-    },
-    {
-     "label": "Long distance through the F region",
-     "dims": [
-      {
-       "id": "band",
-       "label": "Band",
-       "options": [
-        "10 m",
-        "6 m",
-        "2 m",
-        "70 cm"
-       ]
-      },
-      {
-       "id": "sun",
-       "label": "Sunspots",
-       "options": [
-        "High (peak of the cycle)",
-        "Low"
-       ]
-      },
-      {
-       "id": "time",
-       "label": "Time of day",
-       "options": [
-        "Dawn to just after sunset",
-        "Night"
-       ]
-      }
-     ],
-     "title": "F region",
-     "rules": [
-      {
-       "when": {
-        "band": [
-         "10 m",
-         "6 m"
-        ],
-        "sun": [
-         "High (peak of the cycle)"
-        ],
-        "time": [
-         "Dawn to just after sunset"
-        ]
-       },
-       "title": "Open: long distance via the F region",
-       "text": "High sunspots and daytime: the best time for long-distance 10 meter contacts, and at the sunspot peak 6 meters can open too."
-      },
-      {
-       "when": {
-        "band": [
-         "10 m",
-         "6 m"
-        ],
-        "sun": [
-         "High (peak of the cycle)"
-        ],
-        "time": [
-         "Night"
-        ]
-       },
-       "title": "Less likely at night",
-       "text": "The best time for 10 meter F-region contacts is from dawn to shortly after sunset."
-      },
-      {
-       "when": {
-        "band": [
-         "10 m",
-         "6 m"
-        ],
-        "sun": [
-         "Low"
-        ]
-       },
-       "title": "Unlikely with low sunspots",
-       "text": "Long-distance F-region openings on these bands come with high sunspot activity."
-      },
-      {
-       "when": {
-        "band": [
-         "2 m",
-         "70 cm"
-        ]
-       },
-       "title": "Not via the F region",
-       "text": "At the peak of the sunspot cycle, the bands that open through the F region are 6 and 10 meters."
-      }
-     ]
-    }
-   ],
    "presets": [
     {
      "q": "T3C03",
-     "s": 2
+     "m": "aur",
+     "focus": "aur"
     },
     {
      "q": "T3C04",
-     "s": 0
+     "m": "es",
+     "cloud": true,
+     "focus": "es"
     },
     {
      "q": "T3C05",
-     "s": 3
+     "m": "knife",
+     "focus": "knife"
     },
     {
      "q": "T3C06",
-     "s": 1
+     "m": "duct",
+     "inv": 80,
+     "focus": "duct"
     },
     {
      "q": "T3C07",
-     "s": 4
+     "m": "met",
+     "band": "6",
+     "focus": "met"
     },
     {
      "q": "T3C08",
-     "s": 1
+     "m": "duct",
+     "inv": 80,
+     "focus": "cause"
     },
     {
      "q": "T3C09",
-     "s": 5,
-     "dims": {
-      "band": "10 m",
-      "sun": "High (peak of the cycle)",
-      "time": "Dawn to just after sunset"
-     }
+     "m": "f2",
+     "band": "10",
+     "sun": "hi",
+     "tod": "day",
+     "focus": "time"
     },
     {
      "q": "T3C10",
-     "s": 5,
-     "dims": {
-      "band": "6 m",
-      "sun": "High (peak of the cycle)",
-      "time": "Dawn to just after sunset"
-     }
+     "m": "f2",
+     "band": "6",
+     "sun": "hi",
+     "tod": "day",
+     "focus": "bands"
     }
    ]
   }

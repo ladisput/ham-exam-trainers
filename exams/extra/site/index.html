@@ -277,6 +277,11 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .circ .twloose{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:3 3}.circ .twcoax{fill:light-dark(#2b2f2d,#4a4f4c)}.circ .twheat{fill:#ff7a2c}
 .circ .twcrack{fill:none;stroke:#f2e6b8;stroke-width:1.5}.circ .twdrop{fill:#4f9fe0;opacity:.8}
 .tw5 button{min-width:30%}
+.circ .twearth{fill:light-dark(#c9d3b8,#26301f)}.circ .twlay{fill:none;stroke:var(--mute);stroke-width:6;opacity:.22}.circ .twinv{fill:none;stroke:#f2b33d;stroke-width:5;opacity:.5}
+.circ .twray{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}.circ .twray.off{stroke:var(--mute);stroke-dasharray:5 4}.circ .twcloud{fill:var(--blue);opacity:.35}
+.circ .twaur{fill:none;stroke:#3fb27f;stroke-width:3;opacity:.7}.circ .twmet{stroke:#f2b33d;stroke-width:2.5;stroke-linecap:round}
+.circ .twef{fill:none;stroke:var(--blue);stroke-width:2.5}.circ .twbf{fill:none;stroke:var(--red);stroke-width:2;opacity:.8}
+.circ .twrain{stroke:#4f9fe0;stroke-width:1.5}.circ .twfog{fill:var(--mute);opacity:.25}.circ .twtree{fill:#3f8f4f;opacity:.85}
 /*TWC-END*/
 </style>
 </head>
@@ -4480,6 +4485,164 @@ WIDGETS['sig-width']=(el,c)=>{
     wsay(res,eq,say);
   }
   kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* prop-path (which propagation, when): a cross-section of curved Earth, the lower atmosphere and the E and F regions, with a ray from
+   your station to one past the horizon for sporadic E, tropospheric ducting, aurora, knife-edge diffraction, meteor scatter and the
+   F region (band, sunspots, time of day); Listen plays what it sounds like.
+   config {presets:[{q, m es|duct|aur|knife|met|f2, cloud, inv, band 10|6|2|70, sun hi|lo, tod day|night, focus}]} */
+WIDGETS['prop-path']=(el,c)=>{
+  const D=()=>({m:'es',cloud:true,inv:70,band:'6',sun:'hi',tod:'day',focus:null});
+  const M={es:'Sporadic E',duct:'Ducting',aur:'Aurora',knife:'Ridge',met:'Meteors',f2:'F region'};
+  const BAND={10:'10 m',6:'6 m',2:'2 m',70:'70 cm'};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>What's carrying the signal?</h3><p class="small mute lead">Pick what's happening overhead and watch the path from your station to one past the horizon.</p>
+  ${tabRow('m',M,'Propagation').replace('seg tabs','seg tabs segw tw5')}
+  <svg class="circ ppg" viewBox="0 0 300 170" role="img"></svg>
+  <div data-show="m=es"><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="cloud" data-v="!">Dense E cloud overhead</button></div></div>
+  <div data-show="m=duct"><label for="pp-i">Temperature inversion: <b class="ppi"></b></label><input id="pp-i" type="range" min="0" max="100" step="5" data-k="inv"></div>
+  <div data-show="m=met|f2"><div class="seg" role="group" aria-label="Band">${Object.entries(BAND).map(([k,v])=>`<button data-k="band" data-v="${k}">${v}</button>`).join('')}</div></div>
+  <div data-show="m=f2"><div class="seg" role="group" aria-label="Sunspots" style="margin-top:6px"><button data-k="sun" data-v="hi">High sunspots</button><button data-k="sun" data-v="lo">Low sunspots</button></div>
+    <div class="seg" role="group" aria-label="Time" style="margin-top:6px"><button data-k="tod" data-v="day">Dawn to just after sunset</button><button data-k="tod" data-v="night">Night</button></div></div>
+  <div class="row" style="gap:8px;margin-top:10px"><button class="smb ppl" style="flex:1">Listen</button></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.ppg');let K=null,last={};
+  const gy=x=>150-34*Math.sin(Math.PI*x/300);
+  const lay=(h,cl,lab)=>{const p=[];for(let x=0;x<=300;x+=10)p.push([x,gy(x)-h]);return`<path d="${pth(p)}" class="${cl}"/>`+twTxt(296,gy(296)-h-3,lab,'end',9,'fcax')};
+  function f2open(st){return st.tod==='day'&&st.sun==='hi'&&(st.band==='10'||st.band==='6')}
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='',v='';
+    let earth=[];for(let x=0;x<=300;x+=10)earth.push([x,gy(x)]);g+=`<path d="${pth(earth)} L300 170 L0 170 Z" class="twearth"/>`;
+    g+=lay(105,'twlay','F region')+lay(70,'twlay','E region');
+    const A=[22,gy(22)],B=[278,gy(278)];g+=`<path d="M${A[0]} ${A[1]} v-12 M${B[0]} ${B[1]} v-12" class="rcw" style="stroke-width:2.5"/>`+twTxt(A[0],A[1]+14,'you','middle',9,'fcax')+twTxt(B[0],B[1]+14,'them','middle',9,'fcax');
+    const ray=(pts,ok)=>`<path d="${pth(pts)}" class="${ok?'twray':'twray off'}"/>`;
+    el.querySelector('.ppi').textContent=st.inv+'%';
+    if(st.m==='es'){
+      if(st.cloud)g+=`<ellipse cx="150" cy="${gy(150)-70}" rx="34" ry="8" class="twcloud"/>`;
+      g+=st.cloud?ray([[A[0],A[1]-12],[150,gy(150)-70],[B[0],B[1]-12]],1):ray([[A[0],A[1]-12],[150,gy(150)-70],[205,12]],0);
+      eq=st.cloud?'<em>Sporadic E</em>: sudden strong signals':'No cloud: <em>through to space</em>';
+      say.push(`<span${H('es')}>Occasional strong signals on the 10, 6 and 2 meter bands from beyond the radio horizon: <b>sporadic E</b>. Patchy, dense clouds in the E region pop up for minutes or hours, mostly in summer.</span>`);
+    }
+    if(st.m==='duct'){
+      const h=12+st.inv*.12,trap=st.inv>=40;g+=lay(h+8,'twinv','warm layer')+twTxt(150,gy(150)-h-14,'cool air below, warm air above: an inversion','middle',9,'fcax');
+      const p=[[A[0],A[1]-12]];for(let i=1;i<=6;i++){const x=22+i*256/6;p.push([x-21,gy(x-21)-(i%2?h+6:2)])}p.push([B[0],B[1]-12]);
+      g+=trap?ray(p,1):ray([[A[0],A[1]-12],[110,gy(110)-30],[200,8]],0);
+      eq=trap?'<em>Tropospheric ducting</em>: about 300 miles':'Weak inversion: <em>no duct</em>';
+      say.push(`<span${H('duct')}>Over-the-horizon VHF and UHF out to about 300 miles on a regular basis: <b>tropospheric ducting</b>.</span> <span${H('cause')}>It is caused by <b>temperature inversions in the atmosphere</b>: warm air sitting on cool air bends the signal back down, again and again. Slide the inversion away and the duct opens up into space.</span>`);
+    }
+    if(st.m==='aur'){
+      for(let i=0;i<6;i++)g+=`<path d="M${120+i*12} ${gy(120+i*12)-72} q6 -18 0 -36" class="twaur"/>`;
+      g+=ray([[A[0],A[1]-12],[150,gy(150)-82],[B[0],B[1]-12]],1)+twTxt(150,14,'aurora (aim north)','middle',10,'lbl');
+      eq='<em>Aurora</em>: raspy';
+      say.push(`<span${H('aur')}>VHF signals received via auroral backscatter: <b>they are distorted, with a characteristic raspy sound</b>. Press Listen.</span> They don't come from 10,000 miles, and you aim north, not west.`);
+    }
+    if(st.m==='knife'){
+      g+=`<path d="M120 ${gy(120)} L150 ${gy(150)-50} L180 ${gy(180)} Z" class="twrock"/>`+ray([[A[0],A[1]-12],[150,gy(150)-52],[B[0],B[1]-12]],1)+twTxt(150,gy(150)-58,'sharp ridge','middle',10,'lbl');
+      eq='<em>Knife-edge diffraction</em>';
+      say.push(`<span${H('knife')}>A ridge between the stations: <b>knife-edge diffraction</b> bends the signal over the sharp edge and down the other side, so it can travel beyond the obstruction.</span> Not Faraday rotation, quantum tunneling or Doppler shift.`);
+    }
+    if(st.m==='met'){
+      const n={10:3,6:5,2:2,70:1}[st.band],r=seeded(+st.band);for(let i=0;i<n;i++){const x=100+r()*100,y=gy(x)-70-r()*14;g+=`<path d="M${x} ${y} l${22} -${9}" class="twmet"/>`}
+      g+=ray([[A[0],A[1]-12],[150,gy(150)-74],[B[0],B[1]-12]],st.band==='6');
+      g+=twTxt(150,24,{10:'some trails reflect it',6:'best: many short bursts',2:'fewer bursts',70:'hardly any'}[st.band],'middle',11,'lbl');
+      eq=st.band==='6'?'Meteor scatter: <em>6 meters</em> is best':`${BAND[st.band]}: <em>${st.band==='2'?'fewer':'weak'} bursts</em>`;
+      say.push(`<span${H('met')}>Meteors leave short-lived ionized trails in the E region that reflect signals for a second or two. The band best suited for meteor scatter is <b>6 meters</b>.</span>`);
+    }
+    if(st.m==='f2'){
+      const op=f2open(st);g+=op?ray([[A[0],A[1]-12],[150,gy(150)-105],[B[0],B[1]-12]],1):ray([[A[0],A[1]-12],[150,gy(150)-105],[220,4]],0);
+      if(st.tod==='night')g+=`<circle cx="40" cy="22" r="10" class="spmoon"/>`;else g+=`<circle cx="40" cy="22" r="11" class="spsun"/>`;
+      eq=op?`${BAND[st.band]}: <em>open, long distance</em>`:`${BAND[st.band]}: <em>through to space</em>`;
+      say.push(`<span${H('time')}>Best time for long-distance 10 meters via the F region: <b>from dawn to shortly after sunset during periods of high sunspot activity</b>.</span> Night or low sunspots, the F region can't bend 10 meters back.`);
+      say.push(`<span${H('bands')}>At the peak of the sunspot cycle the F region can carry <b>6 and 10 meters</b> long distance. 2 meters and 70 cm go straight through.</span>`);
+    }
+    eq=twFoc(eq,{cause:'Ducting: <em>temperature inversions</em>',time:'10 m: <em>dawn to after sunset, high sunspots</em>',bands:'Sunspot peak: <em>6 and 10 meters</em>'},st);
+    sv.innerHTML=g;sv.setAttribute('aria-label',M[st.m]+': '+eq.replace(/<[^>]+>/g,''));
+    wsay(res,eq,say,v);last=st;
+  }
+  el.querySelector('.ppl').onclick=()=>{const st=K.st,o={es:{text:'CQ 6M',lvl:1},duct:{text:'CQ CQ',lvl:.8,noise:.05},aur:{text:'CQ AU',flut:true,noise:.25,lvl:.9},knife:{text:'CQ',lvl:.6,noise:.1},met:{text:'K',lvl:st.band==='6'?1:.3,noise:.2},f2:{text:'CQ DX',lvl:f2open(st)?.9:.05,noise:.2}}[st.m];
+    if(st.m==='es'&&!st.cloud)o.lvl=.03;if(st.m==='duct'&&st.inv<40)o.lvl=.04;playCW(o)};
+  K=kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* wave-pol (polarization): a radio wave with its electric field (blue) and magnetic field (red) at right angles, set by the transmitting
+   antenna's angle; two antennas over a line-of-sight path (cross-polarized loss), the ionosphere scrambling it, and which way the
+   VHF/UHF weak-signal crowd mounts their beams. config {presets:[{q, tab wave|los|iono|dx, tx deg, rx deg, use fm|ssb, focus}]} */
+WIDGETS['wave-pol']=(el,c)=>{
+  const D=()=>({tab:'wave',tx:0,rx:0,use:'ssb',focus:null});let K=null,ph=0;
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Polarization</h3><p class="small mute lead">Tilt the antennas and watch the wave. Polarization follows the electric field.</p>
+  ${tabRow('tab',{wave:'The wave',los:'Line of sight',iono:'Via the ionosphere',dx:'VHF DX'})}
+  <svg class="circ wpg" viewBox="0 0 300 160" role="img"></svg>
+  <div data-show="tab=wave|los|iono"><label for="wp-t">Transmitting antenna: <b class="wpt"></b></label><input id="wp-t" type="range" min="0" max="90" step="5" data-k="tx"></div>
+  <div data-show="tab=los|iono"><label for="wp-r">Receiving antenna: <b class="wpr"></b></label><input id="wp-r" type="range" min="0" max="90" step="5" data-k="rx"></div>
+  <div data-show="tab=dx"><div class="seg" role="group" aria-label="Activity"><button data-k="use" data-v="fm">FM through a repeater</button><button data-k="use" data-v="ssb">Long-distance CW and SSB</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.wpg'),ang=a=>a===0?'vertical':a===90?'horizontal':a+'° from vertical';
+  function waveSvg(st,y0,a,x0,x1,amp){
+    const r=a*Math.PI/180,P=(x,u,w)=>[x+u*.5,y0-w+u*.42],pe=[],pm=[];for(let i=0;i<=120;i++){const t=i/120,x=x0+t*(x1-x0),s=Math.sin(2*Math.PI*(2.5*t)-ph),e=amp*s,m=amp*.75*s;
+      pe.push(P(x,e*Math.sin(r),e*Math.cos(r)));pm.push(P(x,m*Math.cos(r),-m*Math.sin(r)))}
+    return`<line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" class="fcgr"/><path d="${pth(pm)}" class="twbf"/><path d="${pth(pe)}" class="twef"/>`}
+  const ant=(x,y,a,lab)=>{const r=a*Math.PI/180,u=18*Math.sin(r),w=18*Math.cos(r);return`<path d="M${x-u*.5} ${y+w-u*.42} L${x+u*.5} ${y-w+u*.42}" class="pvant"/><circle cx="${x}" cy="${y}" r="3" class="pvdot"/>`+twTxt(x,y+32,lab,'middle',9,'fcax')};
+  function svg(st){
+    let g='';el.querySelector('.wpt').textContent=ang(st.tx);el.querySelector('.wpr').textContent=ang(st.rx);
+    if(st.tab==='wave'){g+=ant(30,70,st.tx,'antenna')+waveSvg(st,70,st.tx,56,290,40)+twTxt(290,150,'blue: electric field   red: magnetic field','end',9,'fcax')}
+    if(st.tab==='los'){const d=Math.abs(st.tx-st.rx),k=Math.max(.01,Math.cos(d*Math.PI/180)**2),db=10*Math.log10(k);
+      g+=ant(30,70,st.tx,'yours')+waveSvg(st,70,st.tx,56,244,30)+ant(270,70,st.rx,'theirs');
+      g+=`<rect x="60" y="134" width="180" height="12" rx="5" class="plbg"/><rect x="60" y="134" width="${180*(1+db/20)}" height="12" rx="5" class="${db<-3?'plover':'plok'}"/>`+twTxt(56,144,'received','end',9,'fcax')+twTxt(244,144,db>-.1?'full':fmt(db,2)+' dB','start',9,'fcax')}
+    if(st.tab==='iono'){const rnd=(ph*37)%90;g+=`<path d="M0 26 Q150 2 300 26" class="twlay"/>`+twTxt(150,12,'ionosphere','middle',9,'fcax')+ant(30,120,st.tx,'yours')+ant(270,120,st.rx,'theirs');
+      g+=`<path d="M40 106 L150 22 L260 106" class="twray"/>`+`<ellipse cx="205" cy="64" rx="14" ry="7" class="twef" transform="rotate(${rnd} 205 64)"/>`+twTxt(205,90,'tilt keeps changing','middle',9,'fcax')}
+    if(st.tab==='dx'){const hz=st.use==='ssb';
+      g+=hz?`<path d="M60 70 H160 M80 58 v24 M110 56 v28 M140 60 v20" class="pvant"/><path d="M110 70 V130" class="rcw"/>`+twTxt(110,146,'beam, elements horizontal','middle',10,'fcax'):`<path d="M110 30 V110" class="pvant"/><path d="M110 110 V130" class="rcw"/>`+twTxt(110,146,'vertical whip or ground plane','middle',10,'fcax');
+      g+=twTxt(220,70,hz?'horizontal':'vertical','middle',16,'lbl')}
+    sv.innerHTML=g;
+  }
+  function draw(st){
+    svg(st);const H=hlf(st);let eq='',say=[];
+    if(st.tab==='wave'){eq=`Electric field ${st.tx===0?'up and down':st.tx===90?'side to side':'tilted'}: <em>${ang(st.tx)}</em>`;
+      say.push(`<span${H('two')}>The two components of a radio wave: <b>electric and magnetic fields</b>.</span> <span${H('right')}>They are <b>at right angles</b> to each other, and travel together at the same speed.</span>`);
+      say.push(`<span${H('pol')}>Polarization is defined by <b>the orientation of the electric field</b>, the blue one. Tilt the antenna and the blue wave tilts with it. An antenna's polarization is described the same way: <b>by the orientation of the electric field</b>.</span>`)}
+    if(st.tab==='los'){const d=Math.abs(st.tx-st.rx);eq=d<10?'Matched: <em>full strength</em>':d>80?'Cross-polarized: <em>much weaker</em>':`${d}° apart: <em>weaker</em>`;
+      say.push(`<span${H('cross')}>Antenna cross-polarization over a line-of-sight VHF or UHF path: <b>received signal strength is reduced</b>. Set one vertical and the other horizontal.</span> No echoes, no inverted sidebands.`)}
+    if(st.tab==='iono'){eq='Via the ionosphere: <em>either antenna works</em>';
+      say.push(`<span${H('ell')}>Signals that come back from the ionosphere are elliptically polarized, their tilt rolling around. So <b>either vertically or horizontally polarized antennas may be used for transmission or reception</b>. Try any pair of angles.</span>`)}
+    if(st.tab==='dx'){eq=st.use==='ssb'?'Weak-signal VHF/UHF: <em>horizontal</em>':'FM and repeaters: <em>vertical</em>';
+      say.push(`<span${H('hz')}>The polarization normally used for long-distance CW and SSB contacts on the VHF and UHF bands is <b>horizontal</b>. FM and repeaters use vertical, so the two groups don't mix well over line of sight.</span>`)}
+    wsay(res,eq,say);
+  }
+  K=kit(el,c,D,draw,el.querySelector('.tabs'));
+  const tick=()=>{if(!el.isConnected)return;if(!reduceMotion()&&!document.hidden&&K.st.tab!=='dx'){ph+=.25;svg(K.st)}setTimeout(tick,70)};tick();
+};
+
+/* weather-path: a signal crossing the weather between two stations; frequency slider from 10 meters to 3 cm, clear, fog or rain,
+   and trees in the path. config {presets:[{q, f MHz, wx clear|fog|rain, trees, focus}]} */
+WIDGETS['weather-path']=(el,c)=>{
+  const D=()=>({f:10000,wx:'rain',trees:false,focus:null});
+  const BANDS=[[28,'10 m'],[50,'6 m'],[146,'2 m'],[440,'70 cm'],[1296,'23 cm'],[10000,'3 cm']];
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Weather and trees</h3><p class="small mute lead">Change the band and the weather between two stations. See how much of the signal arrives.</p>
+  <div class="seg" role="group" aria-label="Weather"><button data-k="wx" data-v="clear">Clear</button><button data-k="wx" data-v="fog">Fog</button><button data-k="wx" data-v="rain">Heavy rain</button></div>
+  <svg class="circ wtg" viewBox="0 0 300 150" role="img"></svg>
+  <label for="wt-f">Band: <b class="wtf"></b></label><input id="wt-f" type="range" data-k="f" data-log="28,10000">
+  <div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="trees" data-v="!">Trees in the path</button></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.wtg');
+  function draw(st){
+    const H=hlf(st),G=st.f/1000,rain=st.wx==='rain'?(G>2?1.8*G*G/10:0.02):0,fog=st.wx==='fog'?(G>5?.4*G/10:0):0,tree=st.trees?(st.f<100?.3:st.f<300?2:st.f<1000?8:18):0,L=rain+fog+tree,keep=10**(-L/10);
+    const near=BANDS.reduce((a,b)=>Math.abs(Math.log(b[0]/st.f))<Math.abs(Math.log(a[0]/st.f))?b:a);el.querySelector('.wtf').textContent=`${near[1]} (${st.f>=1000?fmt(G,3)+' GHz':fmt(st.f,3)+' MHz'})`;
+    let g=`<rect x="10" y="60" width="30" height="40" rx="5" class="iqblk"/><rect x="260" y="60" width="30" height="40" rx="5" class="iqblk"/><path d="M40 80 H260" class="twray" style="stroke-width:${1+keep*5};opacity:${.25+keep*.75}"/>`;
+    if(st.wx==='rain')for(let i=0;i<40;i++){const r=seeded(i)();g+=`<path d="M${50+i*5.2} ${20+r*60} l-3 9" class="twrain"/>`}
+    if(st.wx==='fog')g+=`<rect x="50" y="40" width="200" height="70" rx="20" class="twfog"/>`;
+    if(st.trees)for(let i=0;i<4;i++)g+=`<circle cx="${110+i*26}" cy="76" r="16" class="twtree"/><path d="M${110+i*26} 90 v22" class="rcw"/>`;
+    g+=twTxt(150,134,'arrives: '+(keep>.99?'all of it':keep>.5?Math.round(keep*100)+'%':keep>.01?Math.round(keep*100)+'%, weak':'almost nothing'),'middle',12,'lbl');
+    sv.innerHTML=g;sv.setAttribute('aria-label',`${near[1]}, ${st.wx}${st.trees?', trees':''}: ${Math.round(keep*100)} percent arrives`);
+    let eq=L<.2?`${near[1]}: <em>little effect</em>`:`${near[1]}: <em>${fmt(L,2)} dB absorbed</em>`,say=[];
+    say.push(`<span${H('rain')}>Which weather can decrease range at microwave frequencies? <b>Precipitation</b>. Rain drops are about the size of a microwave's wavelength and soak it up.</span> Wind, pressure and cold don't.`);
+    say.push(`<span${H('veg')}>Vegetation and UHF or microwave signals: it <b>absorbs signals, leading to poor reception of weak signals</b>. Leaves are full of water.</span>`);
+    say.push(`<span${H('low')}>Fog or rain on 10 and 6 meter signals: <b>little effect</b>. Slide down to 10 m and turn on the rain.</span>`);
+    eq=twFoc(eq,{veg:st.trees?`Trees on ${near[1]}: <em>absorbed</em>`:eq},st);
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.seg'));
 };
 /*TW-END*/
 function coreHtml(c){
