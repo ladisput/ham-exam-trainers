@@ -49,181 +49,84 @@
   ]
  },
  "widget": {
-  "type": "scenario",
+  "type": "rf-dose",
   "config": {
-   "heading": "RF safety, case by case",
-   "lead": "Pick a case. Some let you change a setting.",
-   "situations": [
-    {
-     "label": "Is RF like radioactivity?",
-     "title": "No: non-ionizing",
-     "text": "Radio signals are non-ionizing radiation. They don't have enough energy to cause chemical changes in cells and damage DNA."
-    },
-    {
-     "label": "Which band has the strictest limit?",
-     "dims": [
-      {
-       "id": "band",
-       "label": "Band",
-       "options": [
-        "3.5 MHz",
-        "50 MHz",
-        "440 MHz",
-        "1296 MHz"
-       ]
-      }
-     ],
-     "title": "Exposure limits",
-     "rules": [
-      {
-       "when": {
-        "band": [
-         "50 MHz"
-        ]
-       },
-       "title": "50 MHz: the lowest limit of these",
-       "text": "Of these bands, 50 MHz has the lowest maximum permissible exposure. Limits vary with frequency because the body absorbs more RF at some frequencies than at others."
-      },
-      {
-       "when": {
-        "band": [
-         "3.5 MHz",
-         "440 MHz",
-         "1296 MHz"
-        ]
-       },
-       "title": "A higher limit than 50 MHz",
-       "text": "This band's limit is higher than 50 MHz's. Limits vary because the body absorbs more RF energy at some frequencies than at others."
-      }
-     ]
-    },
-    {
-     "label": "Someone stands near my antenna",
-     "title": "Four things set their exposure",
-     "text": "The frequency and power level of the RF field, the distance from the antenna, and the antenna's radiation pattern. All of them count."
-    },
-    {
-     "label": "I transmit less of the time",
-     "dims": [
-      {
-       "id": "duty",
-       "label": "Duty cycle (time spent transmitting)",
-       "options": [
-        "100%",
-        "50%"
-       ]
-      }
-     ],
-     "title": "Duty cycle",
-     "rules": [
-      {
-       "when": {
-        "duty": [
-         "100%"
-        ]
-       },
-       "title": "Transmitting all the time",
-       "text": "Duty cycle is the percentage of time a transmitter is transmitting. It matters because it affects the average exposure."
-      },
-      {
-       "when": {
-        "duty": [
-         "50%"
-        ]
-       },
-       "title": "Allowed power density doubles",
-       "text": "Going from 100% to 50% duty cycle increases the allowable power density by a factor of 2, because the average exposure halves."
-      }
-     ]
-    },
-    {
-     "label": "Does my station comply?",
-     "title": "Calculate or measure",
-     "text": "Calculation based on FCC OET Bulletin 65, calculation based on computer modeling, or measurement with calibrated equipment: any of them is acceptable. Re-evaluate whenever an item in the transmitter or antenna system changes."
-    },
-    {
-     "label": "Lower the exposure near my station",
-     "title": "Relocate antennas",
-     "text": "Moving the antennas reduces exposure. Moving the transmitter doesn't help, and a higher duty cycle makes it worse."
-    },
-    {
-     "label": "Touch the antenna while transmitting",
-     "title": "RF burn to skin",
-     "text": "Touching an antenna during a transmission can cause an RF burn to the skin. It isn't ionizing radiation."
-    },
-    {
-     "label": "Who answers for it?",
-     "title": "The station licensee",
-     "text": "The station licensee is responsible for making sure no person is exposed to RF energy above the FCC limits."
-    }
-   ],
    "presets": [
     {
      "q": "T0C01",
-     "s": 0
-    },
-    {
-     "q": "T0C12",
-     "s": 0
+     "tab": "kind",
+     "src": "rf",
+     "focus": "ion"
     },
     {
      "q": "T0C02",
-     "s": 1,
-     "dims": {
-      "band": "50 MHz"
-     }
-    },
-    {
-     "q": "T0C05",
-     "s": 1,
-     "dims": {
-      "band": "50 MHz"
-     }
-    },
-    {
-     "q": "T0C04",
-     "s": 2
+     "tab": "band",
+     "f": 50,
+     "focus": "low"
     },
     {
      "q": "T0C03",
-     "s": 3,
-     "dims": {
-      "duty": "50%"
-     }
+     "tab": "duty",
+     "dc": 50,
+     "focus": "x2"
     },
     {
-     "q": "T0C10",
-     "s": 3,
-     "dims": {
-      "duty": "100%"
-     }
+     "q": "T0C04",
+     "tab": "near",
+     "pat": "beam",
+     "focus": "fac"
     },
     {
-     "q": "T0C11",
-     "s": 3,
-     "dims": {
-      "duty": "100%"
-     }
+     "q": "T0C05",
+     "tab": "band",
+     "f": 146,
+     "focus": "abs"
     },
     {
      "q": "T0C06",
-     "s": 4
-    },
-    {
-     "q": "T0C09",
-     "s": 4
-    },
-    {
-     "q": "T0C08",
-     "s": 5
+     "tab": "near",
+     "focus": "eval"
     },
     {
      "q": "T0C07",
-     "s": 6
+     "tab": "near",
+     "touch": true,
+     "focus": "burn"
+    },
+    {
+     "q": "T0C08",
+     "tab": "near",
+     "pat": "beam",
+     "move": true,
+     "focus": "move"
+    },
+    {
+     "q": "T0C09",
+     "tab": "near",
+     "focus": "re"
+    },
+    {
+     "q": "T0C10",
+     "tab": "duty",
+     "dc": 50,
+     "focus": "avg"
+    },
+    {
+     "q": "T0C11",
+     "tab": "duty",
+     "dc": 40,
+     "focus": "def"
+    },
+    {
+     "q": "T0C12",
+     "tab": "kind",
+     "src": "gamma",
+     "focus": "dna"
     },
     {
      "q": "T0C13",
-     "s": 7
+     "tab": "near",
+     "focus": "lic"
     }
    ]
   }

@@ -64,7 +64,7 @@ Families already built on a calculator, ladder, triangle, circuit or band chart 
 | T-up 2 | you-sound-bad, swr, coax-connectors, antenna-length, bandwidth-ladder | `fm-mic`, `swr-meter`, `coax-lab`, `antenna-tune`, `sig-width` | done |
 | T-up 3 | which-propagation, polarization, weather-terrain | `prop-path`, `wave-pol`, `weather-path` | done |
 | T-up 4 | the-numbers, whos-responsible, control-types, only-when-exceptions, races-vs-ares | `license-clock`, `station-roles`, `rule-switch`, `emcomm` | done |
-| T-up 5 | repeater-alphabet-soup, internet-linking, interference-whose-fix, grounding-lightning, rf-exposure | | todo |
+| T-up 5 | repeater-alphabet-soup, internet-linking, interference-whose-fix, grounding-lightning, rf-exposure | `repeater-key`, `net-link`, `rfi-fix`, `lightning-path`, `rf-dose`; also wavelength-frequency → `wave-ruler` | done |
 
 ## Reference pages
 

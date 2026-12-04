@@ -14,14 +14,53 @@
   ]
  },
  "widget": {
-  "type": "calculator",
+  "type": "wave-ruler",
   "config": {
-   "calc": "wavelength",
-   "mhz": 146,
    "presets": [
     {
+     "q": "T3B04",
+     "tab": "race",
+     "focus": "c"
+    },
+    {
+     "q": "T3B05",
+     "tab": "len",
+     "f": 440,
+     "focus": "rel"
+    },
+    {
+     "q": "T3B06",
+     "tab": "len",
+     "f": 146,
+     "focus": "form"
+    },
+    {
+     "q": "T3B07",
+     "tab": "len",
+     "f": 146,
+     "focus": "band"
+    },
+    {
+     "q": "T3B11",
+     "tab": "race",
+     "focus": "c"
+    },
+    {
+     "q": "T3B12",
+     "tab": "race",
+     "focus": "same"
+    },
+    {
+     "q": "T9A05",
+     "tab": "ant",
+     "inch": 16,
+     "focus": "short"
+    },
+    {
      "q": "T9A08",
-     "mhz": 146
+     "tab": "ant",
+     "inch": 19,
+     "focus": "qw"
     }
    ]
   }
