@@ -41,116 +41,56 @@
   ]
  },
  "widget": {
-  "type": "sort-bins",
+  "type": "rule-switch",
   "config": {
-   "bins": [
-    "Allowed",
-    "Not allowed"
-   ],
-   "cards": [
-    {
-     "t": "Music, incidental to retransmitting manned spacecraft communications",
-     "bin": "Allowed",
-     "why": "That's the one case music is allowed."
-    },
-    {
-     "t": "Music, kept under three minutes an hour",
-     "bin": "Not allowed",
-     "why": "There's no time allowance. Music is only for retransmitting manned spacecraft."
-    },
-    {
-     "t": "Coded commands to control a space station",
-     "bin": "Allowed",
-     "why": "Control commands to space stations or model craft may be encoded."
-    },
-    {
-     "t": "Approved digital codes used to hide a message's meaning",
-     "bin": "Not allowed",
-     "why": "Obscuring meaning is only for control commands to space stations or model craft."
-    },
-    {
-     "t": "Broadcasting to the general public",
-     "bin": "Not allowed",
-     "why": "One-way broadcasting is prohibited."
-    },
-    {
-     "t": "Morse code practice transmissions",
-     "bin": "Allowed",
-     "why": "Code practice is an allowed one-way transmission."
-    },
-    {
-     "t": "Mentioning your ham gear for sale, now and then",
-     "bin": "Allowed",
-     "why": "Amateur equipment, not on a regular basis, is fine."
-    },
-    {
-     "t": "Getting paid to operate as part of classroom instruction",
-     "bin": "Allowed",
-     "why": "Compensation is allowed for classroom instruction at a school."
-    },
-    {
-     "t": "Getting paid to gather emergency info for a broadcast station",
-     "bin": "Not allowed",
-     "why": "Classroom instruction is the compensation exception, not this."
-    },
-    {
-     "t": "Helping news gathering when life is in immediate danger and there's no other way",
-     "bin": "Allowed",
-     "why": "Allowed when directly related to the immediate safety of life or property."
-    },
-    {
-     "t": "Skipping your ID during brief station adjustments",
-     "bin": "Not allowed",
-     "why": "Only model craft control signals skip ID."
-    },
-    {
-     "t": "Skipping your ID while controlling a model craft",
-     "bin": "Allowed",
-     "why": "Model craft control signals don't need ID."
-    },
-    {
-     "t": "Going outside your privileges to protect someone's life",
-     "bin": "Allowed",
-     "why": "Allowed only for the immediate safety of life or property."
-    },
-    {
-     "t": "Going outside your privileges as part of a RACES plan",
-     "bin": "Not allowed",
-     "why": "A plan doesn't do it. Only an immediate threat to life or property."
-    }
-   ],
    "presets": [
     {
      "q": "T1D02",
-     "t": 4
+     "act": "oneway",
+     "cond": "bc",
+     "focus": "x"
     },
     {
      "q": "T1D03",
-     "t": 3
+     "act": "code",
+     "cond": "ctl",
+     "focus": "x"
     },
     {
      "q": "T1D04",
-     "t": 1
+     "act": "music",
+     "cond": "ret",
+     "focus": "x"
     },
     {
      "q": "T1D05",
-     "t": 6
+     "act": "sale",
+     "cond": "ham",
+     "focus": "x"
     },
     {
      "q": "T1D08",
-     "t": 8
+     "act": "pay",
+     "cond": "cls",
+     "focus": "x"
     },
     {
      "q": "T1D09",
-     "t": 9
+     "act": "news",
+     "cond": "life",
+     "focus": "x"
     },
     {
      "q": "T1D11",
-     "t": 10
+     "act": "noid",
+     "cond": "mod",
+     "focus": "x"
     },
     {
      "q": "T2C09",
-     "t": 13
+     "act": "out",
+     "cond": "life",
+     "focus": "x"
     }
    ]
   }

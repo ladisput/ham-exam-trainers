@@ -291,6 +291,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .circ .twaur{fill:none;stroke:#3fb27f;stroke-width:3;opacity:.7}.circ .twmet{stroke:#f2b33d;stroke-width:2.5;stroke-linecap:round}
 .circ .twef{fill:none;stroke:var(--blue);stroke-width:2.5}.circ .twbf{fill:none;stroke:var(--red);stroke-width:2;opacity:.8}
 .circ .twrain{stroke:#4f9fe0;stroke-width:1.5}.circ .twfog{fill:var(--mute);opacity:.25}.circ .twtree{fill:#3f8f4f;opacity:.85}
+.circ .twppl{fill:none;stroke:var(--ink);stroke-width:2}.circ .twppl.off{stroke:var(--mute);opacity:.35;stroke-dasharray:3 3}.circ .twppl.hot{stroke:var(--blue);stroke-width:2.5}
+.circ .twcp{fill:var(--blue);opacity:.12;stroke:var(--blue);stroke-dasharray:4 3}.circ .twsky{fill:var(--blue);opacity:.08}
 /*TWC-END*/
 </style>
 </head>
@@ -4652,6 +4654,246 @@ WIDGETS['weather-path']=(el,c)=>{
     wsay(res,eq,say);
   }
   kit(el,c,D,draw,el.querySelector('.seg'));
+};
+
+/* license-clock (the numbers): a license's life on a timeline (10-year term, renew from 90 days before, 2-year grace with no
+   transmitting), your first license (what lets you transmit), a contact clock with call sign IDs every 10 minutes and at the end,
+   altitude for a space station (50 km), members for a club license (4).
+   config {presets:[{q, tab life|first|id|space|club, t years, proof csce|arrl|fcc|mail, min, km, n, focus}]} */
+WIDGETS['license-clock']=(el,c)=>{
+  const D=()=>({tab:'life',t:5,proof:'csce',min:25,km:20,n:2,focus:null});
+  const PROOF={csce:'CSCE in hand',arrl:'Grant on the ARRL website',fcc:'Grant in the FCC database',mail:'License in the mail'};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>The numbers, live</h3><p class="small mute lead">Slide through time, altitude and members. Each number is a line you can cross.</p>
+  ${tabRow('tab',{life:'License life',first:'First license',id:'ID clock',space:'Altitude',club:'Club'}).replace('seg tabs','seg tabs segw tw5')}
+  <div data-show="tab=first"><div class="seg segw" role="group" aria-label="What you have">${Object.entries(PROOF).map(([k,v])=>`<button data-k="proof" data-v="${k}" style="flex:1 1 40%">${v}</button>`).join('')}</div></div>
+  <svg class="circ lcg" viewBox="0 0 300 140" role="img"></svg>
+  <div data-show="tab=life"><label for="lc-t">Years since the grant: <b class="lct"></b></label><input id="lc-t" type="range" min="0" max="13" step="0.05" data-k="t"></div>
+  <div data-show="tab=id"><label for="lc-m">Length of the contact: <b class="lcm"></b></label><input id="lc-m" type="range" min="2" max="45" step="1" data-k="min"></div>
+  <div data-show="tab=space"><label for="lc-k">Station altitude: <b class="lck"></b></label><input id="lc-k" type="range" data-k="km" data-log="0.1,400"></div>
+  <div data-show="tab=club"><label for="lc-n">Club members: <b class="lcn"></b></label><input id="lc-n" type="range" min="1" max="8" step="1" data-k="n"></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.lcg');
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='',v='';
+    if(st.tab==='life'){
+      const X=y=>16+y/13*268,t=st.t;el.querySelector('.lct').textContent=t<1?Math.round(t*365)+' days':fmt(t,3)+' years';
+      g+=`<rect x="${X(0)}" y="50" width="${X(10)-X(0)}" height="20" rx="4" class="plok"/><rect x="${X(10-90/365)}" y="50" width="${X(10)-X(10-90/365)}" height="20" class="twbe"/><rect x="${X(10)}" y="50" width="${X(12)-X(10)}" height="20" class="plbg" style="stroke:var(--red)"/>`;
+      g+=twTxt(X(5),64,'10-year term: on the air','middle',11,'ccin').replace('class="ccin"','class="ccin" style="text-anchor:middle;font-size:11px"');
+      g+=twTxt(X(10-90/365),40,'renew from 90 days before','end',9,'fcax')+twTxt(X(11),86,'2-year grace','middle',9,'fcax')+twTxt(X(11),98,'no transmitting','middle',9,'fcax');
+      [0,2,4,6,8,10,12].forEach(y=>g+=twTxt(X(y),120,y+' y','middle',9,'fcax'));
+      g+=`<path d="M${X(t)} 30 V78" class="pllim"/><circle cx="${X(t)}" cy="30" r="5" class="fcpt"/>`;
+      const s=t<10-90/365?'ok':t<10?'win':t<12?'grace':'gone';
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${fmt(t,3)} years after the grant: ${s}`);
+      eq={ok:'Licensed: <em>on the air</em>',win:'<em>Renewal window</em> open',grace:'Expired: <em>grace period</em>, off the air',gone:'Past grace: <em>start over</em>'}[s];
+      if(s==='grace')v='<div class="verdict no">You may renew, but you may not transmit until the renewal is granted.</div>';
+      say.push(`<span${H('term')}>The normal term of an FCC amateur license: <b>ten years</b>.</span> <span${H('early')}>You may request renewal up to <b>90 days</b> before it expires.</span>`);
+      say.push(`<span${H('grace')}>The grace period after it expires: <b>two years</b>.</span> <span${H('tx')}>Can you transmit during the grace period? <b>No, you must wait until the license has been renewed</b>.</span>`);
+    }
+    if(st.tab==='first'){
+      const steps=['csce','arrl','fcc','mail'],i=steps.indexOf(st.proof);
+      steps.forEach((k,j)=>{const x=16+j*70;g+=`<rect x="${x}" y="30" width="62" height="40" rx="6" class="iqblk${k===st.proof?' on':''}"/>`+twTxt(x+31,46,['exam day','days later','days later','weeks later'][j],'middle',9,'fcax')+twTxt(x+31,62,['CSCE','ARRL site','FCC database','mail'][j],'middle',10);if(j<3)g+=`<path d="M${x+62} 50 h8" class="rcw"/>`});
+      const ok=i>=2;g+=`<circle cx="150" cy="104" r="14" class="lglamp${ok?' on':''}"/>`+twTxt(150,134,ok?'on the air':'not yet','middle',11,ok?'lbl':'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?'You may transmit':'Not yet');
+      eq=st.proof==='fcc'?'Grant in the FCC database: <em>go</em>':ok?'Already on the air: <em>the database came first</em>':`${PROOF[st.proof]}: <em>not yet</em>`;
+      say.push(`<span${H('first')}>Your first license: you may transmit <b>as soon as your operator/station license grant appears in the FCC's license database</b>. The CSCE alone or the ARRL website isn't enough, and you don't wait for paper in the mail.</span>`);
+    }
+    if(st.tab==='id'){
+      const T=st.min,X=m=>16+m/45*268;el.querySelector('.lcm').textContent=T+' minutes';
+      g+=`<rect x="${X(0)}" y="50" width="${X(T)-X(0)}" height="18" rx="4" class="plbg"/>`+twTxt(X(0),40,'"Race Headquarters" (tactical call) on the air','start',9,'fcax');
+      let n=0;for(let m=10;m<T;m+=10){n++;g+=`<path d="M${X(m)} 44 V74" class="pllim"/>`+twTxt(X(m),88,m+' min','middle',9,'fcax')+twTxt(X(m),100,'ID','middle',10,'lbl')}
+      g+=`<path d="M${X(T)} 44 V74" class="pllim" style="stroke:var(--blue)"/>`+twTxt(X(T),112,'end: ID','middle',10,'lbl');n++;
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${T} minute contact: ${n} identifications`);
+      eq=`${T} minutes: <em>${n} ID${n>1?'s':''}</em>`;
+      say.push(`<span${H('id')}>When must you give your assigned call sign? <b>At least every 10 minutes during and at the end of a communication</b>. Not at the start, not every transmission, not every 15 minutes.</span>`);
+      say.push(`<span${H('tac')}>Tactical calls like "Race Headquarters" don't change that: still your FCC call sign at least every 10 minutes during and at the end.</span>`);
+    }
+    if(st.tab==='space'){
+      const km=st.km,Y=k=>130-Math.log10(k/.1)/Math.log10(4000)*120,sp=km>50;el.querySelector('.lck').textContent=fmt(km,3)+' km';
+      g+=`<rect x="0" y="${Y(50)}" width="300" height="${130-Y(50)}" class="twsky"/><path d="M0 ${Y(50)} H300" class="pllim" style="stroke-dasharray:6 4"/>`+twTxt(296,Y(50)-4,'50 km','end',10,'lbl');
+      [[.1,'house'],[10,'airliner'],[30,'balloon'],[400,'space station orbit']].forEach(([k,t])=>g+=twTxt(8,Y(k)+3,t,'start',9,'fcax'));
+      g+=`<circle cx="180" cy="${Y(km)}" r="7" class="fcpt"/>`+twTxt(194,Y(km)+4,sp?'space station':'earth station','start',11,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${fmt(km,3)} kilometers: ${sp?'space':'earth'} station`);
+      eq=sp?`${fmt(km,3)} km: <em>space station</em>`:`${fmt(km,3)} km: <em>not yet space</em>`;
+      say.push(`<span${H('sp')}>The Part 97 definition of a space station: <b>an amateur station located more than 50 km above Earth's surface</b>. It doesn't have to be a satellite or carry people.</span>`);
+    }
+    if(st.tab==='club'){
+      const n=st.n,ok=n>=4;el.querySelector('.lcn').textContent=n;
+      for(let i=0;i<8;i++){const x=30+i*32;g+=`<circle cx="${x}" cy="56" r="10" class="${i<n?'twppl':'twppl off'}"/><path d="M${x-12} 84 q12 -22 24 0" class="${i<n?'twppl':'twppl off'}"/>`}
+      g+=`<path d="M${30+3.5*32} 36 V96" class="pllim"/>`+twTxt(30+3.5*32,108,'4 members','middle',10,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${n} members: ${ok?'can':'cannot'} get a club license`);
+      eq=ok?`${n} members: <em>club license OK</em>`:`${n} member${n>1?'s':''}: <em>too few</em>`;
+      say.push(`<span${H('club')}>A requirement for a club station license grant: <b>the club must have at least four members</b>. No Extra class trustee or ARRL registration needed.</span>`);
+    }
+    eq=twFoc(eq,{term:'License term: <em>ten years</em>',early:'Renew up to <em>90 days</em> early',grace:'Grace period: <em>two years</em>',tx:'In the grace period: <em>no transmitting</em>'},st);
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* station-roles (who's responsible, control types): the people and places around a station. Who is at the controls, their class and
+   the band segment; a repeater passing on a bad transmission; a satellite uplink; who picks the frequency coordinator; RF exposure;
+   local, remote and automatic control with the control point; the auxiliary link. config {tabs:[...], presets:[{q, tab who|rpt|sat|coord|rf|ctl|aux,
+   op self|guest|none, lic T|G|E, cls T|G|E, seg tech|gen|extra, mode local|remote|auto, kind hf|rpt|dig, up 2m|70cm|20m, step 1-3, focus}]} */
+WIDGETS['station-roles']=(el,c)=>{
+  const D=()=>({tab:(c.tabs||['who'])[0],op:'guest',lic:'E',cls:'T',seg:'tech',mode:'remote',kind:'hf',up:'70cm',step:1,focus:null});
+  const ALL={who:'At the controls',rpt:'Through a repeater',sat:'Satellite',coord:'Coordinator',rf:'RF exposure',ctl:'Control types',aux:'Repeater link'};
+  const T=Object.fromEntries((c.tabs||Object.keys(ALL)).map(k=>[k,ALL[k]])),CL={T:'Technician',G:'General',E:'Extra'},SEG={tech:['28.4 MHz phone','T'],gen:['14.250 MHz phone','G'],extra:['14.160 MHz phone','E']};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Who's in charge?</h3><p class="small mute lead">Put people at the controls and see who may transmit and who answers for it.</p>
+  ${tabRow('tab',T,'Situation').replace('seg tabs',Object.keys(T).length>4?'seg tabs segw tw5':'seg tabs')}
+  <div data-show="tab=who"><div class="seg" role="group" aria-label="Control operator"><button data-k="op" data-v="self">Licensee operates</button><button data-k="op" data-v="guest">A guest operates</button><button data-k="op" data-v="none">Nobody</button></div>
+    <div data-show="op=guest"><div class="seg" role="group" aria-label="Guest class" style="margin-top:6px">${Object.entries(CL).map(([k,v])=>`<button data-k="cls" data-v="${k}">Guest: ${v}</button>`).join('')}</div></div>
+    <div class="seg" role="group" aria-label="Band segment" style="margin-top:6px">${Object.entries(SEG).map(([k,v])=>`<button data-k="seg" data-v="${k}">${v[0]}</button>`).join('')}</div></div>
+  <div data-show="tab=sat"><div class="seg" role="group" aria-label="Uplink"><button data-k="up" data-v="70cm">Uplink on 70 cm</button><button data-k="up" data-v="20m">Uplink on 20 m</button></div>
+    <div class="seg" role="group" aria-label="Your class" style="margin-top:6px">${Object.entries(CL).map(([k,v])=>`<button data-k="cls" data-v="${k}">${v}</button>`).join('')}</div></div>
+  <div data-show="tab=coord"><label for="sr-s">Step: <b class="srs"></b></label><input id="sr-s" type="range" min="1" max="3" step="1" data-k="step"></div>
+  <div data-show="tab=ctl"><div class="seg" role="group" aria-label="Control"><button data-k="mode" data-v="local">Local</button><button data-k="mode" data-v="remote">Remote</button><button data-k="mode" data-v="auto">Automatic</button></div>
+    <div data-show="mode=remote"><div class="seg" role="group" aria-label="Station" style="margin-top:6px"><button data-k="kind" data-v="hf">HF station</button><button data-k="kind" data-v="rpt">Repeater</button><button data-k="kind" data-v="dig">Digital station</button></div></div></div>
+  <svg class="circ srg" viewBox="0 0 300 150" role="img"></svg>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.srg'),rank={T:1,G:2,E:3};
+  const person=(x,y,lab,cl)=>`<circle cx="${x}" cy="${y}" r="9" class="twppl${cl?' '+cl:''}"/><path d="M${x-12} ${y+30} q12 -26 24 0" class="twppl${cl?' '+cl:''}"/>`+twTxt(x,y+44,lab,'middle',9,'fcax');
+  const box=(x,y,w,h,t,on)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="iqblk${on?' on':''}"/>`+twTxt(x+w/2,y+h/2+4,t,'middle',10);
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='',v='';
+    if(st.tab==='who'){
+      const opCls=st.op==='self'?st.lic:st.op==='guest'?st.cls:null,need=SEG[st.seg][1],ok=opCls&&rank[opCls]>=rank[need];
+      g+=person(50,40,'licensee (Extra)','')+box(110,40,80,40,'station',0)+(st.op!=='none'?person(250,40,st.op==='self'?'licensee at the mic':'guest: '+CL[st.cls],'hot'):twTxt(250,70,'nobody at the controls','middle',10,'lbl'));
+      if(st.op==='guest')g+=`<path d="M56 50 C120 10, 190 10, 236 40" class="twm" style="stroke-width:2"/>`+twTxt(150,18,'designates','middle',9,'lbl');
+      g+=`<circle cx="150" cy="122" r="12" class="lglamp${ok?' on':''}"/>`+twTxt(150,146,ok?'may transmit on '+SEG[st.seg][0]:'may not transmit here','middle',10,ok?'lbl':'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?'Transmission allowed':'Not allowed');
+      eq=st.op==='none'?'No control operator: <em>never</em>':ok?(st.op==='guest'?'Allowed: <em>both responsible</em>':'Allowed: <em>licensee in control</em>'):`${CL[opCls]} at the controls: <em>not in this segment</em>`;
+      if(st.op==='none')say.push(`<span${H('never')}>When may a station transmit without a control operator? <b>Never</b>. Even a repeater on automatic control has one.</span>`);
+      say.push(`<span${H('def')}>A control operator is <b>an amateur operator designated by the licensee of a station to be responsible for transmissions and FCC rules compliance at that station</b>.</span> <span${H('desig')}>Who designates the control operator? <b>The station licensee</b>.</span>`);
+      say.push(`<span${H('priv')}>What sets the frequency privileges? <b>The class of operator license held by the control operator</b>, not the licensee's and not anyone else's in the room.</span> <span${H('tech')}>So may a Technician be the control operator in an Extra segment, other than in an emergency? <b>At no time</b>, even at an Extra's station or club.</span>`);
+      say.push(`<span${H('both')}>When the control operator is not the station licensee, who is responsible? <b>The control operator and the station licensee</b>.</span>`);
+    }
+    if(st.tab==='rpt'){
+      g+=person(30,40,'originating station','hot')+`<path d="M50 60 H120" class="twray"/>`+box(120,40,60,40,'repeater',0)+`<path d="M180 60 H230" class="twray"/>`+person(255,40,'listeners','');
+      g+=person(150,100,'','')+twTxt(150,146,'repeater owner and its control operator','middle',9,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label','A repeater passes on a rule-breaking transmission');
+      eq='Accountable: <em>the originating station</em>';
+      say.push(`<span${H('rpt')}>A repeater inadvertently retransmits something that breaks the rules. Who is accountable? <b>The control operator of the originating station</b>. The repeater's owner and control operator didn't send it.</span>`);
+    }
+    if(st.tab==='sat'){
+      const tech=st.up==='70cm',ok=tech||rank[st.cls]>=2;
+      g+=`<rect x="190" y="14" width="40" height="22" rx="4" class="iqblk"/><path d="M178 25 h12 M230 25 h12" class="rcw" style="stroke-width:4"/>`+twTxt(210,48,'satellite','middle',9,'fcax');
+      g+=person(60,80,CL[st.cls]+' class',ok?'hot':'')+`<path d="M80 80 L196 38" class="${ok?'twray':'twray off'}"/>`+twTxt(118,44,'uplink '+(tech?'70 cm':'20 m'),'middle',10,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?'Allowed on the uplink':'Not allowed on this uplink');
+      eq=ok?'Allowed on the uplink: <em>you may be control operator</em>':'Uplink outside your privileges: <em>no</em>';
+      say.push(`<span${H('sat')}>Who may be the control operator of a station working through an amateur satellite? <b>Any amateur allowed to transmit on the satellite uplink frequency</b>. A Technician on a 70 cm uplink qualifies; no Extra class, certificate or AMSAT membership needed.</span>`);
+    }
+    if(st.tab==='coord'){
+      el.querySelector('.srs').textContent=['','Local hams pick a coordinator','Coordinator keeps the list','New repeater gets a pair'][st.step];
+      g+=person(40,30,'','')+person(80,30,'','')+person(120,30,'','')+twTxt(80,76,'local repeater and','middle',9,'fcax')+twTxt(80,87,'auxiliary station owners','middle',9,'fcax');
+      if(st.step>=1)g+=`<path d="M140 50 H180" class="twray"/>`+box(180,30,100,40,'coordinator',st.step===1);
+      if(st.step>=2)g+=twTxt(226,86,'tracks every channel pair','end',9,'fcax');
+      if(st.step>=3)g+=`<path d="M230 70 V100" class="twray"/>`+box(180,100,100,36,'146.94 / 146.34',1)+twTxt(120,124,'recommended pair','end',10,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label','Frequency coordination step '+st.step);
+      eq=['','Who selects it: <em>local amateurs</em>','A volunteer, <em>recognized locally</em>','Recommends: <em>channel pairs</em>'][st.step];
+      say.push(`<span${H('pick')}>Who selects a frequency coordinator? <b>Amateur operators in a local or regional area whose stations are eligible to be repeater or auxiliary stations</b>. Not the FCC.</span>`);
+      say.push(`<span${H('rec')}>Who recommends transmit/receive channels for repeater and auxiliary stations? <b>A Volunteer Frequency Coordinator recognized by local amateurs</b>.</span>`);
+    }
+    if(st.tab==='rf'){
+      g+=person(40,40,'station licensee','hot')+person(110,40,'guest operator','')+`<path d="M220 120 V40 M200 40 h40 M206 52 h28" class="rcw" style="stroke-width:3"/><circle cx="220" cy="60" r="50" class="rebeam" style="opacity:.15"/>`+person(270,80,'neighbor','');
+      sv.innerHTML=g;sv.setAttribute('aria-label','RF exposure responsibility');
+      eq='RF exposure: <em>the station licensee</em>';
+      say.push(`<span${H('rf')}>Who must make sure no person is exposed to RF above the FCC limits? <b>The station licensee</b>, whoever is at the mic. Not the FCC, the neighbors or the zoning board.</span>`);
+    }
+    if(st.tab==='ctl'){
+      const m=st.mode;g+=box(200,40,80,40,m==='auto'?'repeater':st.kind==='rpt'?'repeater':st.kind==='dig'?'digital stn':'HF station',0)+`<path d="M240 40 V16 M230 16 h20" class="rcw"/>`;
+      if(m==='local'){g+=person(170,52,'','hot')+`<circle cx="170" cy="70" r="34" class="twcp"/>`+twTxt(170,128,'control point: right here','middle',10,'lbl')}
+      if(m==='remote'){g+=person(40,52,'','hot')+`<circle cx="40" cy="70" r="34" class="twcp"/>`+twTxt(40,128,'control point','middle',10,'lbl')+`<path d="M76 70 C110 30, 160 110, 200 60" class="twm" style="stroke-width:2"/>`+twTxt(138,40,'internet','middle',10,'lbl')}
+      if(m==='auto'){g+=twTxt(120,70,'running on its own','middle',11,'lbl')+person(60,90,'control operator (off-site)','')}
+      sv.innerHTML=g;sv.setAttribute('aria-label',m+' control');
+      eq={local:'Local: <em>you at the radio</em>',remote:'Remote: <em>over the internet</em>',auto:'Automatic: <em>repeater operation</em>'}[m];
+      say.push(`<span${H('cp')}>The control point is <b>the location at which the control operator function is performed</b>: where you are, not where the radio or antenna is. Switch to Remote and watch it move.</span>`);
+      if(m==='remote')say.push(`<span${H('rem')}>An example of remote control: <b>operating the station over the internet</b>. An SDR, model craft or EME aren't.</span> <span${H('any')}>Which stations may be remotely controlled? <b>Any station</b>: try each kind.</span>`);
+      if(m==='auto')say.push(`<span${H('auto')}>An example of automatic control: <b>repeater operation</b>. Sending CW or IDs by computer is still you in control.</span>`);
+    }
+    if(st.tab==='aux'){
+      g+=box(10,40,80,40,'remote receiver',0)+`<path d="M50 40 V18 M40 18 h20" class="rcw"/><path d="M90 60 H200" class="twray"/>`+twTxt(145,52,'one-way link','middle',10,'lbl')+twTxt(145,76,'auxiliary station','middle',10,'lbl')+box(200,40,90,40,'main transmitter',0)+`<path d="M245 40 V18 M235 18 h20" class="rcw"/>`;
+      g+=person(40,96,'mobile on a hill','')+person(250,96,'listeners','');
+      sv.innerHTML=g;sv.setAttribute('aria-label','Auxiliary link from remote receiver to main transmitter');
+      eq='The link: <em>auxiliary station</em>';
+      say.push(`<span${H('aux')}>An example of an auxiliary station: <b>a station sending one-way transmissions between a remote repeater receiver and the main repeater transmitter</b>.</span> A backup radio or a second contest station isn't one.`);
+    }
+    eq=twFoc(eq,{desig:'Designates the control operator: <em>the station licensee</em>',priv:'Privileges: <em>the control operator\'s class</em>',def:'Control operator: <em>designated by the licensee</em>',cp:'Control point: <em>where the operator is</em>',any:'Remote control: <em>any station</em>'},st);
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* rule-switch (only-when exceptions): pick a banned activity, then flip one condition at a time; the on-air lamp lights only for the
+   one exception the rules allow. config {presets:[{q, act, cond, focus}]} */
+WIDGETS['rule-switch']=(el,c)=>{
+  const A={
+    oneway:['One-way transmissions',[['ann','Announcing a ham radio event',1],['cw','Morse code practice',1],['tel','Telecommand or telemetry',1],['bc','Broadcasting',0]],'Which one-way transmission is prohibited? <b>Broadcasting</b>. Event announcements, code practice and telemetry are fine.'],
+    code:['Messages coded to hide their meaning',[['con','A remote station in a contest',0],['dig','Approved digital codes',0],['ctl','Control commands to space stations or model craft',1]],'Coded messages are allowed <b>only when transmitting control commands to space stations or model craft</b>. Digital modes are not secret codes.'],
+    music:['Music on phone',[['sp','No spurious emissions',0],['3m','Under three minutes per hour',0],['up','Above 1280 MHz',0],['ret','Incidental to retransmitting manned spacecraft communications',1]],'Music only <b>when incidental to an authorized retransmission of manned spacecraft communications</b>.'],
+    sale:['Gear for sale',[['np','No profit made',0],['own','Not your own property',0],['ham','Amateur radio equipment, not on a regular basis',1]],'Offer gear on the air <b>when selling amateur radio equipment and not on a regular basis</b>. A business can\'t use the bands.'],
+    pay:['Getting paid to operate',[['emp','Your employer sells ham gear',0],['bc','Emergency information for a broadcast station',0],['cls','Classroom instruction at a school',1]],'The control operator may be paid <b>when the communication is a part of classroom instruction at an educational institution</b>.'],
+    news:['Helping news gathering',[['sh','Talking to the space shuttle',0],['npr','Programs for public radio',0],['life','Immediate safety of life or protection of property, no other means',1]],'Helping broadcasting or news gathering is allowed only <b>when such communications are directly related to the immediate safety of human life or protection of property</b>.'],
+    noid:['No call sign ID',[['adj','Brief station adjustments',0],['unm','Unmodulated carrier',0],['lo','Below 0.1 watt',0],['mod','Controlling a model craft',1]],'You may skip identifying only <b>when transmitting signals to control model craft</b>.'],
+    out:['Outside your privileges',[['fema','Part of a FEMA plan',0],['races','Part of a RACES plan',0],['life','Immediate safety of human life or protection of property',1]],'Operate outside your privileges? <b>Yes, but only in situations involving the immediate safety of human life or protection of property</b>. No FEMA or RACES plan stretches it.']};
+  const D=()=>({act:'music',cond:'',focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Is it allowed?</h3><p class="small mute lead">Pick something the rules mostly ban, then try each condition. The lamp lights only for the one real exception.</p>
+  <label for="rs-a" class="small mute">Activity</label><select id="rs-a" class="rsa" style="width:100%;min-height:44px;font:inherit;margin:4px 0 8px">${Object.entries(A).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select>
+  <div class="rsc"></div><svg class="circ rsg" viewBox="0 0 300 90" role="img"></svg><div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.rsg'),sel=el.querySelector('.rsa'),cb=el.querySelector('.rsc');
+  function draw(st){
+    const a=A[st.act];sel.value=st.act;
+    const oneway=st.act==='oneway';
+    cb.innerHTML=`<div class="seg segw" role="group" aria-label="Condition">${a[1].map(([k,t])=>`<button data-k="cond" data-v="${k}" style="flex:1 1 100%;text-align:left;padding:8px 12px">${t}</button>`).join('')}</div>`;
+    cb.querySelectorAll('button').forEach(b=>{const on=b.dataset.v===st.cond;b.classList.toggle('pri',on);b.setAttribute('aria-pressed',on)});
+    const ch=a[1].find(x=>x[0]===st.cond),ok=ch&&ch[2]===1;
+    let g=`<circle cx="40" cy="45" r="22" class="lglamp${ch?(ok?' on':' on red'):''}"/>`+twTxt(40,84,'on air','middle',9,'fcax');
+    g+=twTxt(80,50,ch?(oneway?(ok?'Allowed':'Prohibited'):(ok?'Allowed: the exception':'Still banned')):'Pick a condition','start',16,'lbl');
+    sv.innerHTML=g;sv.setAttribute('aria-label',ch?(ok?'Allowed':'Not allowed'):'No condition picked');
+    const eq=ch?(ok?`<em>Allowed</em>`:`<em>${oneway?'Prohibited':'Still banned'}</em>`):`${a[0]}: <em>pick a condition</em>`;
+    wsay(res,eq,[`<span${st.focus?' class="hl"':''}>${a[2]}</span>`]);
+  }
+  const K=kit(el,c,D,draw,sel.previousElementSibling);
+  sel.onchange=()=>{K.st.act=sel.value;K.st.cond='';K.st.focus=null;unchip(el);K.sync()};
+};
+
+/* emcomm (RACES vs ARES): you, a licensed ham, with civil defense certification and ARES registration switches, two doors (RACES
+   station control operator, ARES net), and the FCC rules banner over every kind of operation. config {presets:[{q, tab join|rules, cd, ares, op races|ares|fema, focus}]} */
+WIDGETS.emcomm=(el,c)=>{
+  const D=()=>({tab:'join',cd:false,ares:false,op:'races',focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Emergency service</h3><p class="small mute lead">Sign up for things and see which door opens. Then check whose rules apply.</p>
+  ${tabRow('tab',{join:'Sign up',rules:'Whose rules?'})}
+  <div data-show="tab=join"><div class="seg" role="group" aria-label="Your paperwork"><button data-k="cd" data-v="!">Civil defense certification</button><button data-k="ares" data-v="!">Registered with ARES</button></div></div>
+  <div data-show="tab=rules"><div class="seg" role="group" aria-label="Operating under"><button data-k="op" data-v="races">RACES</button><button data-k="op" data-v="ares">ARES</button><button data-k="op" data-v="fema">FEMA</button></div></div>
+  <svg class="circ ecg" viewBox="0 0 300 150" role="img"></svg>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.ecg');
+  function draw(st){
+    const H=hlf(st);let eq='',say=[],g='';
+    if(st.tab==='join'){
+      g+=`<circle cx="40" cy="44" r="10" class="twppl hot"/><path d="M28 74 q12 -26 24 0" class="twppl hot"/>`+twTxt(40,90,'you (licensed)','middle',9,'fcax');
+      const door=(x,t,s,open)=>`<rect x="${x}" y="20" width="90" height="70" rx="6" class="iqblk${open?' on':''}"/>`+twTxt(x+45,44,t,'middle',13)+twTxt(x+45,62,s,'middle',9,'fcax')+twTxt(x+45,80,open?'open':'locked','middle',10,open?'lbl':'fcax');
+      g+=door(100,'RACES','civil defense',st.cd)+door(200,'ARES','public service',st.ares);
+      g+=twTxt(150,118,st.cd?'RACES control operator: yes':'RACES needs civil defense certification','middle',10,'lbl')+twTxt(150,134,st.ares?'ARES: registered volunteer':'ARES: just register','middle',10,'fcax');
+      sv.innerHTML=g;sv.setAttribute('aria-label',`RACES ${st.cd?'open':'locked'}, ARES ${st.ares?'open':'locked'}`);
+      eq=st.cd?'RACES: <em>open</em>':'RACES: <em>needs certification</em>';
+      say.push(`<span${H('races')}>RACES is <b>an FCC Part 97 amateur radio service for civil defense communications during national emergencies</b>.</span> <span${H('cert')}>Besides your license, a RACES station's control operator needs <b>certification of current enrollment by a civil defense organization</b>. ARES membership or an ARRL letter won't do.</span>`);
+      say.push(`<span${H('ares')}>ARES (the Amateur Radio Emergency Service) is <b>a group of licensed amateurs who have voluntarily registered their qualifications and equipment for communications duty in the public service</b>.</span> <span${H('which')}>Which one requires certification by a civil defense agency? <b>RACES</b>. Not ARES, MARS or SKYWARN.</span>`);
+    }
+    if(st.tab==='rules'){
+      g+=`<rect x="10" y="14" width="280" height="30" rx="6" class="twbe"/><text class="ccin" x="150" y="34" style="text-anchor:middle;font-size:13px">FCC Part 97 rules</text>`;
+      ['races','ares','fema'].forEach((k,i)=>{const x=20+i*92;g+=`<path d="M${x+40} 44 V64" class="rcw"/><rect x="${x}" y="64" width="80" height="40" rx="6" class="iqblk${k===st.op?' on':''}"/>`+twTxt(x+40,88,k.toUpperCase(),'middle',13)});
+      g+=twTxt(150,130,'still under Part 97: yes','middle',11,'lbl');
+      sv.innerHTML=g;sv.setAttribute('aria-label','FCC rules apply over every kind of operation');
+      eq=`Under ${st.op.toUpperCase()}: <em>FCC rules apply</em>`;
+      say.push(`<span${H('always')}>When do the FCC Part 97 rules NOT apply to an amateur station? Never: <b>FCC rules always apply</b>, under RACES, ARES or FEMA alike.</span>`);
+    }
+    wsay(res,eq,say);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
 };
 /*TW-END*/
 function coreHtml(c){

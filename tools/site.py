@@ -271,6 +271,11 @@ TW_VIEWS = {
     "prop-path": {"m": ("es", "duct", "aur", "knife", "met", "f2"), "band": ("10", "6", "2", "70"), "sun": ("hi", "lo"), "tod": ("day", "night")},
     "wave-pol": {"tab": ("wave", "los", "iono", "dx"), "use": ("fm", "ssb")},
     "weather-path": {"wx": ("clear", "fog", "rain")},
+    "license-clock": {"tab": ("life", "first", "id", "space", "club"), "proof": ("csce", "arrl", "fcc", "mail")},
+    "station-roles": {"tab": ("who", "rpt", "sat", "coord", "rf", "ctl", "aux"), "op": ("self", "guest", "none"), "cls": ("T", "G", "E"),
+                      "seg": ("tech", "gen", "extra"), "mode": ("local", "remote", "auto"), "kind": ("hf", "rpt", "dig"), "up": ("70cm", "20m")},
+    "rule-switch": {"act": ("oneway", "code", "music", "sale", "pay", "news", "noid", "out")},
+    "emcomm": {"tab": ("join", "rules"), "op": ("races", "ares", "fema")},
 }
 
 # band edges in kHz for band-tuner presets (the full plan is USPLAN in app/template.html)
