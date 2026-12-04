@@ -259,6 +259,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .circ .pbcore{fill:light-dark(#4a4f4c,#5a605c)}.circ .pbhole{fill:var(--card)}.circ .pbcoax{fill:light-dark(#2b2f2d,#4a4f4c)}
 .circ .ccfade{fill:var(--card);opacity:.6}.circ .rebar{fill:var(--blue)}.circ .rebeam{fill:var(--red);opacity:.3;stroke:var(--red);stroke-width:1.5}
 .circ .ccin{font:700 11px Barlow,sans-serif;fill:#fff;text-anchor:end}.circ .fsv{font:700 22px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:start}
+.circ .lbsp{fill:var(--mute);opacity:.25}.circ .pvpat{fill:var(--blue);fill-opacity:.22;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}.circ .pvant{stroke:var(--ink);stroke-width:4;stroke-linecap:round}.circ .pvdot{fill:var(--ink)}
+.circ .pvl{font:600 11px Barlow,sans-serif;fill:var(--red);text-anchor:middle}.circ .mwspk{stroke:#f2b33d;stroke-width:2;stroke-linecap:round}
 </style>
 </head>
 <body style="--call-size:{{callSize}};--call-w:{{callWidth}}">
@@ -3321,6 +3323,250 @@ WIDGETS['feedline-sim']=(el,c)=>{
     wsay(res,eq,say,v);
   }
   kit(el,c,D,draw,el.querySelector('.fsg'));
+};
+
+/* line-builder: parallel-conductor line (spacing and wire size set Z0; length and frequency don't) and coax loss against frequency in dB per 100 ft.
+   config {presets:[{q, tab par|coax, D in, d in, len ft, f MHz, focus}]} */
+WIDGETS['line-builder']=(el,c)=>{
+  const D=()=>({tab:'par',D:1,d:0.08,len:100,f:14,focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Line builder</h3><p class="small mute lead">Change what the line is made of and how it is used. Watch which numbers move.</p>
+  ${tabRow('tab',{par:'Parallel line',coax:'Coax loss'})}
+  <svg class="circ lbg" viewBox="0 0 300 120" role="img"></svg>
+  <div data-show="tab=par"><label for="lb-D">Distance between centers: <b class="lbD"></b></label><input id="lb-D" type="range" min="0.25" max="2" step="0.05" data-k="D">
+    <label for="lb-d">Wire diameter: <b class="lbd"></b></label><input id="lb-d" type="range" min="0.03" max="0.25" step="0.005" data-k="d"></div>
+  <label for="lb-l">Length: <b class="lbl2"></b></label><input id="lb-l" type="range" min="10" max="300" step="10" data-k="len">
+  <label for="lb-f">Frequency: <b class="lbf"></b></label><input id="lb-f" type="range" data-k="f" data-log="1,450">
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.lbg'),per100=f=>.19*Math.sqrt(f)+.0035*f;
+  function draw(st){
+    const H=hlf(st);let eq,say=[],g='';
+    el.querySelector('.lbD').textContent=fmt(st.D,3)+' in';el.querySelector('.lbd').textContent=fmt(st.d,3)+' in';el.querySelector('.lbl2').textContent=st.len+' ft';el.querySelector('.lbf').textContent=fmt(st.f,3)+' MHz';
+    if(st.tab==='par'){
+      const z=120*Math.acosh(Math.max(1.01,st.D/st.d)),s=Math.min(90,st.D*40),w=Math.max(2,st.d*40);
+      g=`<line x1="20" x2="280" y1="${60-s/2}" y2="${60-s/2}" style="stroke:#c47a2c;stroke-width:${w};stroke-linecap:round"/><line x1="20" x2="280" y1="${60+s/2}" y2="${60+s/2}" style="stroke:#c47a2c;stroke-width:${w};stroke-linecap:round"/>`;
+      for(let x=40;x<280;x+=40)g+=`<rect x="${x-5}" y="${60-s/2}" width="10" height="${s}" class="lbsp"/>`;
+      g+=`<text class="fcax" x="150" y="${Math.min(116,60+s/2+18)}" style="text-anchor:middle">${st.len} ft at ${fmt(st.f,3)} MHz</text>`;
+      eq=`Z0 = <em>${Math.round(z)} Ω</em>`;
+      say.push(`<span${H('z')}>A parallel-conductor line's characteristic impedance is set by <b>the distance between the centers of the conductors and the radius of the conductors</b>. Wider spacing or thinner wire raises it. Slide the length or the frequency: it doesn't move.</span>`);
+      say.push(`<span${H('win')}><b>Window line</b> (two wires held apart by plastic with windows cut out) is nominally <b>450 ohms</b>.</span>`);
+    }else{
+      const a=per100(st.f),tot=a*st.len/100,rows=[1.8,3.5,7,14,28,50,144,440];
+      g=`<text class="fcax" x="20" y="14" style="text-anchor:start">A typical coax: loss per 100 feet</text>`+rows.map((f,i)=>{const x=20+i*34,h=per100(f)*12;return`<rect x="${x}" y="${100-h}" width="26" height="${h}" rx="3" class="${Math.abs(Math.log(f/st.f))<.35?'plover':'plbg'}"/><text class="fcax" x="${x+13}" y="112" style="text-anchor:middle">${f}</text>`}).join('');
+      g+=`<text class="fcax" x="290" y="14">MHz along the bottom</text>`;
+      eq=`${fmt(a,2)} dB per 100 ft: <em>${fmt(tot,2)} dB</em> in ${st.len} ft`;
+      say.push(`<span${H('f')}>Coax <b>attenuation increases</b> with frequency: the same cable that loses ${fmt(per100(3.5),2)} dB per 100 ft on 80 m loses ${fmt(per100(144),2)} dB on 2 m.</span>`);
+      say.push(`<span${H('units')}>Feed line loss is usually expressed in <b>decibels per 100 feet</b>, so double the length and the dB double.</span>`);
+    }
+    sv.innerHTML=g;sv.setAttribute('aria-label',st.tab==='par'?'Parallel line':'Coax loss chart');
+    {const E={z:`Spacing and wire size: <em>${Math.round(120*Math.acosh(Math.max(1.01,st.D/st.d)))} Ω</em>`,win:'Window line: <em>about 450 Ω</em>',f:`${fmt(st.f,3)} MHz: <em>more loss</em> as frequency rises`,units:'Loss in <em>dB per 100 feet</em>'};if(E[st.focus])eq=E[st.focus]}
+    wsay(res,eq,say,'');
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* dipole-lab: feed point impedance against dipole height, against feed point position (center to end; end-fed half wave), ground-plane radial
+   droop and ground-mounted radials, and horizontal vs. vertical ground loss.
+   config {presets:[{q, tab h|feed|gp|pol, h λ, p λ, ang deg, mount elev|ground, focus}]} */
+WIDGETS['dipole-lab']=(el,c)=>{
+  const D=()=>({tab:'h',h:.5,p:0,ang:0,mount:'elev',focus:null});
+  const Rh=h=>{const x=4*Math.PI*h;return 73-73*Math.sin(x)/x},Rp=p=>Math.min(5000,73/Math.cos(2*Math.PI*p)**2),Rg=a=>36+14*a/45;
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Dipole lab</h3><p class="small mute lead">Move the antenna, the feed point or the radials and watch the impedance meter.</p>
+  ${tabRow('tab',{h:'Height',feed:'Feed point',gp:'Ground plane',pol:'H or V'})}
+  <svg class="circ dlg" viewBox="0 0 300 150" role="img"></svg>
+  <div data-show="tab=h"><label for="dl-h">Height above ground: <b class="dlh"></b></label><input id="dl-h" type="range" min="0.05" max="1" step="0.01" data-k="h"></div>
+  <div data-show="tab=feed"><label for="dl-p">Feed point, from the center: <b class="dlp"></b></label><input id="dl-p" type="range" min="0" max="0.25" step="0.005" data-k="p"></div>
+  <div data-show="tab=gp"><div class="seg"><button data-k="mount" data-v="elev">Elevated</button><button data-k="mount" data-v="ground">Ground-mounted</button></div>
+    <div data-show="mount=elev"><label for="dl-a">Radial slope: <b class="dla"></b></label><input id="dl-a" type="range" min="-30" max="60" step="5" data-k="ang"></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.dlg');
+  const meter=(z,lab)=>`<text class="fcax" x="200" y="16" style="text-anchor:start">${lab}</text><text class="fsv" x="200" y="40">${z>=4999?'very high':Math.round(z)+' Ω'}</text>`;
+  function draw(st){
+    const H=hlf(st);let eq,say=[],g='',v='';
+    el.querySelector('.dlh').textContent=fmt(st.h,2)+' λ';el.querySelector('.dlp').textContent=st.p>=.25?'at the end':fmt(st.p,3)+' λ';el.querySelector('.dla').textContent=st.ang>0?st.ang+'° down':st.ang<0?(-st.ang)+'° up':'flat';
+    if(st.tab==='h'){
+      const X=h=>20+170*h,Y=r=>140-r*1.1;let p=[];for(let i=0;i<=100;i++){const h=.05+.95*i/100;p.push([X(h),Y(Rh(h))])}
+      g=`<line x1="20" x2="190" y1="140" y2="140" class="fcgr"/><line x1="20" x2="190" y1="${Y(73)}" y2="${Y(73)}" class="fcgr" style="stroke-dasharray:3 3"/><text class="fcax" x="24" y="${Y(73)+12}" style="text-anchor:start">73 Ω (free space)</text><path d="${pth(p)}" class="fccur"/><circle cx="${X(st.h)}" cy="${Y(Rh(st.h))}" r="5" class="fcpt"/><text class="fcax" x="105" y="150" style="text-anchor:middle">height (wavelengths)</text>`;
+      g+=meter(Rh(st.h),'feed point')+`<rect x="200" y="${142-st.h*80}" width="90" height="4" class="rcd"/><line x1="200" x2="290" y1="146" y2="146" class="rcw" style="stroke:#7a6a4a;stroke-width:3"/>`;
+      eq=`${fmt(st.h,2)} λ high: <em>${Math.round(Rh(st.h))} Ω</em>`;
+      say.push(`<span${H('low')}>Lower a horizontal half-wave dipole toward <b>1/10 wavelength</b> and its feed point impedance <b>steadily decreases</b>. Higher up it swings either side of the free-space 73 ohms.</span>`);
+    }
+    if(st.tab==='feed'){
+      const z=Rp(st.p),xs=150+st.p/.25*120;let I=[],V=[];for(let i=0;i<=100;i++){const s=-.25+.5*i/100,x=150+s/.25*120;I.push([x,70-30*Math.cos(2*Math.PI*s)]);V.push([x,70-30*Math.abs(Math.sin(2*Math.PI*s))])}
+      g=`<line x1="30" x2="270" y1="70" y2="70" class="rcw" style="stroke-width:3"/><path d="${pth(I)}" class="iqI"/><path d="${pth(V)}" class="iqQ"/><text class="fcax" x="150" y="34" style="text-anchor:middle;fill:var(--blue)">current</text><text class="fcax" x="272" y="34" style="fill:var(--red)">voltage</text>
+      <circle cx="${xs}" cy="70" r="6" class="fcpt"/><text class="fcax" x="${xs}" y="92" style="text-anchor:middle">feed</text>`+meter(z,'').replace('x="200" y="40"','x="20" y="130"');
+      eq=st.p>=.249?'End-fed half wave: <em>very high</em>':`Fed ${fmt(st.p,3)} λ off center: <em>${Math.round(z)} Ω</em>`;
+      say.push(`<span${H('move')}>Impedance = voltage / current. Move the feed point from the center toward the end: current falls, voltage rises, and the impedance <b>steadily increases</b>.</span>`);
+      say.push(`<span${H('end')}>At the very end you have an <b>end-fed half-wave</b> antenna: its feed point impedance is <b>very high</b>.</span>`);
+    }
+    if(st.tab==='gp'){
+      if(st.mount==='elev'){const z=Rg(st.ang),a=st.ang*Math.PI/180;
+        g=`<line x1="110" x2="110" y1="14" y2="80" class="rcw" style="stroke-width:3"/>`+[-1,1].map(s=>`<line x1="110" y1="80" x2="${110+s*70*Math.cos(a)}" y2="${80+70*Math.sin(a)}" class="rcw" style="stroke-width:2.5"/>`).join('')+`<line x1="110" y1="80" x2="${110+30*Math.cos(a)}" y2="${80+20*Math.sin(a)}" class="rcw" style="opacity:.5"/>`+meter(z,'feed point');
+        g+=`<line x1="200" x2="290" y1="${70}" y2="${70}" class="fcgr"/><rect x="${200+90*(z-25)/35-2}" y="60" width="4" height="20" class="fcpt"/><line x1="${200+90*25/35}" x2="${200+90*25/35}" y1="56" y2="84" class="fcmk" style="stroke:var(--ok)"/><text class="fcax" x="${200+90*25/35}" y="96" style="text-anchor:middle;fill:var(--ok)">50 Ω</text>`;
+        eq=`Radials ${st.ang>0?st.ang+'° down':st.ang<0?-st.ang+'° up':'flat'}: <em>${Math.round(z)} Ω</em>`;
+        v=Math.abs(z-50)<3?'<div class="verdict ok">About 50 ohms: a good match to coax.</div>':'';
+        say.push(`<span${H('slope')}>A quarter-wave ground plane with flat radials is about 36 ohms. <b>Slope the radials downward</b> and the feed point impedance rises toward <b>50 ohms</b>.</span> Sloping them up goes the wrong way.`)}
+      else{g=`<line x1="110" x2="110" y1="14" y2="96" class="rcw" style="stroke-width:3"/><rect x="0" y="100" width="300" height="50" class="bmsub"/><line x1="0" x2="300" y1="100" y2="100" class="rcw" style="stroke:#7a6a4a"/>`+[-1,1].map(s=>`<line x1="110" y1="100" x2="${110+s*100}" y2="100" class="rcw" style="stroke:#c47a2c;stroke-width:2.5"/><line x1="110" y1="106" x2="${110+s*90}" y2="106" class="rcw" style="stroke:#c47a2c;stroke-width:2;stroke-dasharray:4 3"/>`).join('')+`<text class="fcax" x="150" y="130" style="text-anchor:middle">radials on the surface, or a few inches down</text>`;
+        eq='Ground-mounted: <em>radials on or just under the surface</em>';say.push(`<span${H('gnd')}>For a <b>ground-mounted</b> vertical, the radial wires go <b>on the surface or buried a few inches below the ground</b>, not up in the air or along the element.</span>`)}
+    }
+    if(st.tab==='pol'){
+      g=`<rect x="0" y="110" width="300" height="40" class="bmsub"/><line x1="20" x2="130" y1="40" y2="40" class="rcw" style="stroke-width:3"/><text class="lbl" x="75" y="30" style="font-size:11px">horizontal dipole</text><line x1="220" x2="220" y1="40" y2="108" class="rcw" style="stroke-width:3"/><text class="lbl" x="220" y="30" style="font-size:11px">vertical</text>
+      <text class="fcax" x="20" y="78" style="text-anchor:start">ground loss</text><rect x="20" y="84" width="110" height="10" rx="3" class="plbg"/><rect x="20" y="84" width="20" height="10" rx="3" class="plok"/>
+      <text class="fcax" x="170" y="78" style="text-anchor:start">ground loss</text><rect x="170" y="84" width="110" height="10" rx="3" class="plbg"/><rect x="170" y="84" width="80" height="10" rx="3" class="plover"/>`;
+      eq='Horizontal: <em>lower ground losses</em>';say.push(`<span${H('pol')}>A vertical's return current flows through the ground, so it needs a good radial system. An advantage of a <b>horizontally polarized</b> HF antenna is <b>lower ground losses</b>.</span> Not a lower feed point impedance or radiation resistance.`);
+    }
+    sv.innerHTML=g;sv.setAttribute('aria-label','Antenna impedance');
+    {const E={low:`Down to ${fmt(st.h,2)} λ: <em>steadily lower</em> (${Math.round(Rh(st.h))} Ω)`,move:`Toward the end: <em>steadily higher</em> (${Math.round(Rp(st.p))} Ω)`};if(E[st.focus])eq=E[st.focus]}
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* pattern-viewer: azimuth patterns seen from above: dipole (low or high elevation angle, height), ground plane, halo, small loop, Yagi (main lobe,
+   front-to-back), Beverage (receive). config {presets:[{q, ant dipole|gp|halo|loop|yagi|bev, el low|high, h λ, focus}]} */
+WIDGETS['pattern-viewer']=(el,c)=>{
+  const A={dipole:'Dipole',gp:'Ground plane',halo:'Halo',loop:'Small loop',yagi:'Yagi',bev:'Beverage'};
+  const D=()=>({ant:'dipole',el:'low',h:.5,focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Radiation patterns from above</h3><p class="small mute lead">Pick an antenna. The shape shows how strongly it radiates (or hears) in each compass direction.</p>
+  <div class="seg segw" role="group" aria-label="Antenna">${Object.entries(A).map(([k,v])=>`<button data-k="ant" data-v="${k}">${v}</button>`).join('')}</div>
+  <svg class="circ pvg" viewBox="0 0 300 200" role="img"></svg>
+  <div data-show="ant=dipole"><div class="seg"><button data-k="el" data-v="low">Low angles (free space)</button><button data-k="el" data-v="high">High angles (above 45°)</button></div>
+    <label for="pv-h">Height: <b class="pvh"></b></label><input id="pv-h" type="range" min="0.1" max="1" step="0.05" data-k="h"></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.pvg'),cx=150,cy=100,R=82;
+  function pat(st){const e=st.el==='high'?60*Math.PI/180:0;return{dipole:p=>Math.sqrt(Math.max(0,1-(Math.cos(e)*Math.cos(p))**2)),gp:()=>1,halo:()=>1,loop:p=>Math.abs(Math.cos(p)),
+    yagi:p=>Math.max(.1*Math.max(0,-Math.cos(p))**2,((1+Math.cos(p))/2)**3),bev:p=>Math.max(.04,((1+Math.cos(p))/2)**6)}[st.ant]}
+  function draw(st){
+    el.querySelector('.pvh').textContent=fmt(st.h,2)+' λ';
+    const f=pat(st);let pts=[];for(let i=0;i<=360;i++){const p=i*Math.PI/180,r=R*f(p);pts.push([cx+r*Math.cos(p),cy-r*Math.sin(p)])}
+    let g=`<circle cx="${cx}" cy="${cy}" r="${R}" class="fcgr" style="fill:none"/><circle cx="${cx}" cy="${cy}" r="${R/2}" class="fcgr" style="fill:none;stroke-dasharray:3 3"/><line x1="${cx-R-6}" x2="${cx+R+6}" y1="${cy}" y2="${cy}" class="fcgr"/><line x1="${cx}" x2="${cx}" y1="${cy-R-6}" y2="${cy+R+6}" class="fcgr"/>
+      <path d="${pth(pts)}Z" class="pvpat"/>`;
+    const H=hlf(st),ant={dipole:`<line x1="${cx-40}" x2="${cx+40}" y1="${cy}" y2="${cy}" class="pvant"/>`,gp:`<circle cx="${cx}" cy="${cy}" r="4" class="pvdot"/>`+[0,1,2,3].map(i=>`<line x1="${cx}" y1="${cy}" x2="${cx+18*Math.cos(i*Math.PI/2+.8)}" y2="${cy+18*Math.sin(i*Math.PI/2+.8)}" class="pvant" style="stroke-width:2"/>`).join(''),
+      halo:`<circle cx="${cx}" cy="${cy}" r="16" class="pvant" style="fill:none"/>`,loop:`<line x1="${cx-16}" x2="${cx+16}" y1="${cy}" y2="${cy}" class="pvant" style="stroke-width:6"/>`,
+      yagi:`<line x1="${cx-30}" x2="${cx+30}" y1="${cy}" y2="${cy}" class="pvant" style="stroke-width:2"/>`+[-30,-10,10,30].map((x,i)=>`<line x1="${cx+x}" x2="${cx+x}" y1="${cy-(i?14-i*1.5:17)}" y2="${cy+(i?14-i*1.5:17)}" class="pvant"/>`).join(''),
+      bev:`<line x1="${cx-70}" x2="${cx+70}" y1="${cy}" y2="${cy}" class="pvant" style="stroke-width:2"/><rect x="${cx+66}" y="${cy-4}" width="8" height="8" class="pvdot"/><text class="fcax" x="${cx+70}" y="${cy+18}" style="text-anchor:middle">resistor</text>`}[st.ant];
+    g+=ant;
+    let eq,say=[];
+    if(st.ant==='dipole'){if(st.el==='low'){g+=`<text class="pvl" x="${cx}" y="12">broadside</text><text class="pvl" x="${cx+R+6}" y="${cy-6}" style="text-anchor:end">null off the end</text>`;eq='Dipole in free space: <em>figure-eight</em>';
+        say.push(`<span${H('fs')}>In the plane containing the wire, a dipole in free space radiates <b>a figure-eight at right angles to the antenna</b>: strongest broadside, nulls off the ends.</span>`)}
+      else{const low=st.h<.5;eq=low?'Under ½ λ, high angles: <em>almost omnidirectional</em>':'High angles, ½ λ up: <em>still mostly broadside</em>';
+        say.push(`<span${H('hi')}>Looking at radiation above about 45 degrees, <b>if the antenna is less than 1/2 wavelength high, the azimuthal pattern is almost omnidirectional</b>: a low dipole sends most of its energy upward, in every direction.</span>`,low?'':'Lower it below 1/2 wavelength and the high-angle radiation dominates.')}}
+    if(st.ant==='gp'){eq='Ground plane: <em>omnidirectional in azimuth</em>';say.push(`<span${H('gp')}>A quarter-wave ground-plane vertical radiates equally in every compass direction: <b>omnidirectional in azimuth</b>. Not isotropic (nothing goes straight up) and not hemispherical.</span>`)}
+    if(st.ant==='halo'){eq='Halo: <em>omnidirectional in its plane</em>';say.push(`<span${H('halo')}>A VHF/UHF <b>halo</b> is a dipole bent into a horizontal circle. Its maximum radiation is <b>omnidirectional in the plane of the halo</b>.</span>`)}
+    if(st.ant==='loop'){g+=`<text class="pvl" x="${cx}" y="12">null: broadside</text><text class="pvl" x="${cx+R+6}" y="${cy-6}" style="text-anchor:end">max: in the plane</text>`;eq='Small loop: nulls <em>broadside</em>';
+      say.push(`<span${H('loop')}>An electrically small loop (under 1/10 wavelength around) has its <b>nulls broadside to the loop</b>, at right angles to its plane. Its maximum is in the plane of the loop.</span>`)}
+    if(st.ant==='yagi'){const fb=10*Math.log10(f(0)**2/f(Math.PI)**2);g+=`<text class="pvl" x="${cx+R}" y="${cy-24}" style="text-anchor:end">main lobe</text><text class="pvl" x="${cx-R+4}" y="${cy-14}" style="text-anchor:start">back</text>`;
+      eq=`Front-to-back: <em>${Math.round(fb)} dB</em>`;
+      say.push(`<span${H('main')}>The <b>main lobe</b> is <b>the direction of maximum radiated field strength</b>.</span> <span${H('fb')}><b>Front-to-back ratio</b> is <b>the power radiated in the major lobe compared to that in the opposite direction</b>: here ${Math.round(fb)} dB.</span>`)}
+    if(st.ant==='bev'){g+=`<text class="pvl" x="${cx+R}" y="${cy-28}" style="text-anchor:end">hears this way</text>`;eq='Beverage: <em>directional receiving</em>';
+      say.push(`<span${H('bev')}>A <b>Beverage</b> is a long, low wire, terminated at the far end. Its primary use is <b>directional receiving for MF and low HF bands</b>: it rejects noise from other directions. It is not a transmitting antenna.</span>`)}
+    sv.innerHTML=g;sv.setAttribute('aria-label',`${A[st.ant]} pattern`);
+    {const E={main:'Main lobe: <em>strongest direction</em>'};if(E[st.focus])eq=E[st.focus]}
+    wsay(res,eq,say,'');
+  }
+  kit(el,c,D,draw,el.querySelector('.seg'));
+};
+
+/* yagi-builder: elements on a boom (gain and beamwidth), element diameter (bandwidth), spacing (front-to-back), two stacked (+3 dB, narrower in elevation),
+   gamma and hairpin matches, dBi vs dBd. config {presets:[{q, tab build|stack|match|dbi, n 2-8, fat, sp, stk one|two, m gamma|hair, focus}]} */
+WIDGETS['yagi-builder']=(el,c)=>{
+  const D=()=>({tab:'build',n:3,fat:false,sp:.15,stk:'one',m:'gamma',focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Yagi builder</h3><p class="small mute lead">Add directors, fatten the elements, stack two, and watch gain, beamwidth and bandwidth.</p>
+  ${tabRow('tab',{build:'Build',stack:'Stack',match:'Match',dbi:'dBi or dBd'})}
+  <svg class="circ ybg" viewBox="0 0 300 150" role="img"></svg>
+  <div data-show="tab=build"><label for="yb-n">Elements: <b class="ybn"></b></label><input id="yb-n" type="range" min="2" max="8" step="1" data-k="n">
+    <label for="yb-s">Element spacing: <b class="ybs"></b></label><input id="yb-s" type="range" min="0.08" max="0.3" step="0.01" data-k="sp">
+    <div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="fat" data-v="!">Larger-diameter elements</button></div></div>
+  <div data-show="tab=stack"><div class="seg"><button data-k="stk" data-v="one">One Yagi</button><button data-k="stk" data-v="two">Two, stacked ½ λ apart</button></div></div>
+  <div data-show="tab=match"><div class="seg"><button data-k="m" data-v="gamma">Gamma match</button><button data-k="m" data-v="hair">Beta (hairpin) match</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.ybg');
+  function draw(st){
+    st.two=st.stk==='two';
+    const H=hlf(st);let eq,say=[],g='';
+    const gd=10*Math.log10(st.n)+1.2+(1-Math.abs(st.sp-.18)*4)*.4+(st.two?3:0),bw=Math.round(86*st.n**-.3),fb=Math.round(Math.max(8,24-55*Math.abs(st.sp-.15))+st.n*.6),bwk=Math.round((st.fat?1.6:1)*(2.2+st.sp*6)*10)/10;
+    el.querySelector('.ybn').textContent=st.n+(st.n>3?` (${st.n-2} directors)`:st.n===3?' (reflector, driven, director)':' (reflector, driven)');el.querySelector('.ybs').textContent=fmt(st.sp,2)+' λ';
+    if(st.tab==='build'||st.tab==='dbi'){
+      const L=Math.min(250,(st.n-1)*st.sp*260),x0=150-L/2,w=st.fat?6:2.5;g=`<line x1="${x0-6}" x2="${x0+L+6}" y1="60" y2="60" class="rcw" style="stroke-width:4;stroke:var(--mute)"/>`;
+      for(let i=0;i<st.n;i++){const x=x0+i*L/(st.n-1),h=i===0?48:i===1?44:42-i*1.5;g+=`<line x1="${x}" x2="${x}" y1="${60-h}" y2="${60+h}" class="pvant" style="stroke-width:${w};${i===1?'stroke:var(--red)':''}"/>`}
+      g+=`<text class="fcax" x="${x0}" y="122" style="text-anchor:middle">reflector</text><text class="fcax" x="${x0+L/(st.n-1)}" y="134" style="text-anchor:middle;fill:var(--red)">driven</text><text class="fcax" x="290" y="146">boom: ${fmt((st.n-1)*st.sp,2)} λ</text>`;
+      if(st.tab==='build'){g+=`<text class="fcax" x="290" y="12">main lobe this way →</text>`;
+        eq=`<em>${fmt(gd,2)} dBd</em>, ${bw}° wide, ${bwk}% bandwidth`;
+        say.push(`<span${H('gain')}>A longer boom with more directors: <b>gain increases</b> and the beam gets narrower (not wider). It doesn't lower the resonant frequency.</span> <span${H('bw')}><b>Larger-diameter elements</b> increase the SWR <b>bandwidth</b>.</span>`);
+        say.push(`<span${H('adj')}>Boom length, the number of elements and the spacing of each element can all be adjusted to optimize <b>forward gain, front-to-back ratio or SWR bandwidth</b>: all these choices. Front-to-back here: ${fb} dB.</span>`)}
+      else{const dbi=gd+2.15;g=`<line x1="20" x2="280" y1="80" y2="80" class="fcgr"/>`+[0,2.15,dbi].map((v,i)=>`<line x1="${30+v*18}" x2="${30+v*18}" y1="${70}" y2="${90}" class="fcmk" style="stroke:${['var(--mute)','var(--blue)','var(--red)'][i]}"/><text class="fcax" x="${30+v*18}" y="${i?62:108}" style="text-anchor:middle;fill:${['var(--mute)','var(--blue)','var(--red)'][i]}">${['isotropic 0','dipole 2.15 dBi','your Yagi'][i]}</text>`).join('')+`<path d="M${30+2.15*18} 120 H${30+dbi*18}" class="fcmk" style="stroke:var(--blue)"/><text class="fcax" x="${30+(2.15+dbi)/2*18}" y="136" style="text-anchor:middle;fill:var(--blue)">${fmt(gd,2)} dBd</text><path d="M30 144 H${30+dbi*18}" class="fcmk"/><text class="fcax" x="${30+dbi*18}" y="148" style="text-anchor:start" dx="4">${fmt(dbi,2)} dBi</text>`;
+        eq=`${fmt(gd,2)} dBd = <em>${fmt(gd+2.15,2)} dBi</em>`;
+        say.push(`<span${H('dbi')}>dBi compares to an isotropic source, dBd to a dipole, and a dipole has 2.15 dBi. So the same antenna's <b>gain in dBi is 2.15 dB higher</b> than in dBd.</span>`)}
+    }
+    if(st.tab==='stack'){
+      const ew=st.two?18:36;g=`<line x1="30" x2="30" y1="20" y2="140" class="rcw" style="stroke-width:3;stroke:var(--mute)"/>${(st.two?[50,110]:[80]).map(y=>`<line x1="20" x2="50" y1="${y}" y2="${y}" class="pvant"/>`).join('')}
+      ${st.two?'<path d="M60 50 V110" class="fcmk"/><text class="fcax" x="64" y="84" style="text-anchor:start">½ λ</text>':''}<path d="M60 80 L280 ${80-Math.tan(ew*Math.PI/360)*220} L280 ${80+Math.tan(ew*Math.PI/360)*220} Z" class="rebeam" style="opacity:.25"/><text class="fcax" x="280" y="146">side view: the lobe in elevation (${ew*2}°)</text>`;
+      eq=st.two?`Two stacked: <em>about +3 dB</em>`:'One three-element Yagi';
+      say.push(`<span${H('gain')}>Two three-element Yagis stacked vertically 1/2 wavelength apart double the power in the forward direction: <b>approximately 3 dB</b> more gain (not 6 or 9).</span>`);
+      say.push(`<span${H('elev')}>Vertical stacking <b>narrows the main lobe in elevation</b>. The azimuth beamwidth stays about the same, and the polarization stays horizontal.</span>`);
+    }
+    if(st.tab==='match'){
+      g=`<line x1="40" x2="260" y1="40" y2="40" class="pvant" style="stroke-width:4"/><line x1="150" x2="150" y1="40" y2="120" class="rcw" style="stroke-width:6;stroke:var(--mute)"/><text class="fcax" x="156" y="118" style="text-anchor:start">boom</text>`;
+      if(st.m==='gamma')g+=`<line x1="150" x2="210" y1="50" y2="50" class="rcw" style="stroke:#c47a2c;stroke-width:3"/><path d="M210 50 V40" class="rcw" style="stroke:#c47a2c;stroke-width:3"/><rect x="132" y="56" width="20" height="16" rx="3" class="iqblk on"/><text class="fcax" x="128" y="68" style="text-anchor:end">coax + capacitor</text><text class="fcax" x="210" y="30" style="text-anchor:middle">gamma rod, shorted to the element</text><text class="fcax" x="150" y="140" style="text-anchor:middle">element continuous, bonded to the boom</text>`;
+      else g+=`<line x1="146" x2="154" y1="40" y2="40" style="stroke:var(--card);stroke-width:6"/><path d="M144 40 V90 H156 V40" class="rcw" style="stroke:#c47a2c;stroke-width:3"/><text class="fcax" x="162" y="80" style="text-anchor:start">hairpin: a shorted stub</text><text class="fcax" x="150" y="140" style="text-anchor:middle">element split at the feed point</text>`;
+      eq=st.m==='gamma'?'Gamma: <em>no insulation needed</em>':'Hairpin: <em>a shorted stub</em>';
+      say.push(st.m==='gamma'?`<span${H('gamma')}>A <b>gamma match</b> taps the element away from its center, and the center of a half-wave element is at zero RF voltage, so <b>the driven element doesn't need to be insulated from the boom</b>. It does use a capacitor.</span>`:`<span${H('hair')}>A <b>beta or hairpin match</b> is <b>a shorted transmission line stub placed at the feed point</b> of a Yagi to provide impedance matching.</span>`);
+    }
+    sv.innerHTML=g;sv.setAttribute('aria-label','Yagi');
+    {const E={gain:st.tab==='stack'?eq:`${st.n} elements: gain up to <em>${fmt(gd,2)} dBd</em>`,bw:`Larger elements: <em>${bwk}%</em> bandwidth`,adj:'Boom, elements, spacing: <em>all of them</em>',elev:'Stacked: <em>narrower in elevation</em>'};if(E[st.focus])eq=E[st.focus]}
+    wsay(res,eq,say,'');
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* mobile-whip: a short whip with loading (none, base coil, capacitance hat), screwdriver coil adjustment, corona ball; efficiency, bandwidth and SWR;
+   and a trap dipole with harmonic rejection. config {presets:[{q, tab whip|trap, len 0.1-1 (of a quarter wave), load none|coil|hat, corona, band 40|20, focus}]} */
+WIDGETS['mobile-whip']=(el,c)=>{
+  const D=()=>({tab:'whip',len:.3,load:'coil',corona:false,band:'40',focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Mobile whip</h3><p class="small mute lead">A whip on a car is far shorter than a quarter wave on HF. Shorten it, load it, and watch what it costs.</p>
+  ${tabRow('tab',{whip:'Short whip',trap:'Trap antenna'})}
+  <svg class="circ mwg" viewBox="0 0 300 160" role="img"></svg>
+  <div data-show="tab=whip"><label for="mw-l">Whip length: <b class="mwl"></b></label><input id="mw-l" type="range" min="0.1" max="1" step="0.05" data-k="len">
+    <div class="seg"><button data-k="load" data-v="none">No loading</button><button data-k="load" data-v="coil">Base coil</button><button data-k="load" data-v="hat">Capacitance hat</button></div>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="corona" data-v="!">Corona ball on the tip</button></div></div>
+  <div data-show="tab=trap"><div class="seg"><button data-k="band" data-v="40">Transmit on 40 m</button><button data-k="band" data-v="20">Transmit on 20 m</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.mwg');
+  function draw(st){
+    const H=hlf(st);let eq,say=[],g='',v='';
+    el.querySelector('.mwl').textContent=st.len>=1?'a full quarter wave':Math.round(st.len*100)+'% of a quarter wave';
+    if(st.tab==='whip'){
+      const res0=st.len>=.99||st.load!=='none',hat=st.load==='hat',eff=st.len>=.99?.9:Math.min(.9,36*st.len**2/(36*st.len**2+(hat?1.5:4)*(1-st.len)*3+1)),bw=Math.round((300*st.len**2+(1-eff)*15)*(hat?1.3:1)),tip=!st.corona&&st.len<.6&&res0;
+      const top=140-(30+90*st.len);g=`<rect x="20" y="140" width="140" height="14" rx="6" class="pbcoax"/><line x1="100" x2="100" y1="${st.load==='coil'?118:140}" y2="${top}" class="pvant" style="stroke-width:3"/>`;
+      if(st.load==='coil')g+=`<rect x="92" y="118" width="16" height="22" rx="3" class="iqblk on"/><path d="M92 122 h16 M92 127 h16 M92 132 h16" class="rcw"/>`;
+      if(hat)g+=[-1,1].map(s=>`<line x1="100" y1="${top}" x2="${100+s*26}" y2="${top+6}" class="pvant" style="stroke-width:2"/>`).join('')+`<line x1="74" x2="126" y1="${top+6}" y2="${top+6}" class="pvant" style="stroke-width:1.5;opacity:.6"/>`;
+      if(st.corona)g+=`<circle cx="100" cy="${top}" r="6" class="pvdot"/>`;
+      if(tip)g+=[0,1,2,3,4].map(i=>`<path d="M100 ${top} l${Math.cos(i*1.25)*14} ${-Math.abs(Math.sin(i*1.25))*14}" class="mwspk"/>`).join('');
+      g+=`<text class="fcax" x="180" y="20" style="text-anchor:start">efficiency</text><rect x="180" y="26" width="110" height="10" rx="3" class="plbg"/><rect x="180" y="26" width="${110*eff}" height="10" rx="3" class="${eff>.5?'plok':'plover'}"/>
+      <text class="fcax" x="180" y="56" style="text-anchor:start">bandwidth: ${bw} kHz</text><rect x="180" y="62" width="110" height="10" rx="3" class="plbg"/><rect x="180" y="62" width="${Math.min(110,bw/300*110)}" height="10" rx="3" class="plok"/>
+      <text class="fcax" x="180" y="92" style="text-anchor:start">${res0?'resonant (SWR low)':'not resonant: high SWR'}</text>${tip?'<text class="fcax" x="180" y="110" style="text-anchor:start;fill:var(--red)">tip discharging</text>':''}`;
+      eq=!res0?'Too short: <em>not resonant</em>':st.focus==='corona'||st.corona?'Corona ball: <em>no tip discharge</em>':`Efficiency <em>${Math.round(eff*100)}%</em>, ${bw} kHz wide`;
+      say.push(`<span${H('eff')}>What <b>most limits an HF mobile installation</b> is the <b>efficiency of the electrically short antenna</b>: most of the power heats the coil and the ground losses.</span> <span${H('bw')}>A shortened antenna has a high Q, so its <b>operating bandwidth may be very limited</b>: retune every few kHz.</span>`);
+      say.push(`<span${H('hat')}>A <b>capacitance hat</b> at the top <b>electrically lengthens a physically short antenna</b>, so it needs less coil.</span> <span${H('sd')}>A <b>screwdriver</b> antenna runs a motor that <b>varies its base loading inductance</b> to tune it.</span>`);
+      say.push(`<span${H('corona')}>The tip of a short loaded whip sits at high RF voltage. A <b>corona ball</b> rounds it off <b>to reduce RF voltage discharge from the tip while transmitting</b>.</span>`);
+    }else{
+      const f=st.band==='40'?7.15:14.3;g=`<line x1="20" x2="280" y1="60" y2="60" class="pvant" style="stroke-width:3;opacity:.35"/><line x1="${st.band==='20'?80:20}" x2="${st.band==='20'?220:280}" y1="60" y2="60" class="pvant" style="stroke-width:3"/>`;
+      [80,220].forEach(x=>g+=`<rect x="${x-10}" y="50" width="20" height="20" rx="4" class="iqblk${st.band==='20'?' on':''}"/><text class="fcax" x="${x}" y="90" style="text-anchor:middle">trap</text>`);
+      g+=`<circle cx="150" cy="60" r="4" class="fcpt"/><text class="fcax" x="150" y="40" style="text-anchor:middle">${st.band==='20'?'traps block 20 m: only the middle radiates':'40 m passes the traps: the whole wire works'}</text>`;
+      g+=`<text class="fcax" x="20" y="120" style="text-anchor:start">your ${f} MHz signal</text><rect x="20" y="126" width="120" height="10" rx="3" class="plok"/>${st.band==='40'?`<text class="fcax" x="160" y="120" style="text-anchor:start;fill:var(--red)">its 2nd harmonic, 14.3 MHz</text><rect x="160" y="126" width="80" height="10" rx="3" class="plover"/><text class="fcax" x="160" y="152" style="text-anchor:start;fill:var(--red)">the antenna radiates it too</text>`:''}`;
+      eq=st.focus==='harm'||st.band==='40'?'Multiband: <em>poor harmonic rejection</em>':'Traps: <em>multiband operation</em>';
+      say.push(`<span${H('traps')}>Antenna <b>traps</b> are tuned circuits that cut off the outer wire on the higher band. Their primary function is <b>to enable multiband operation</b>.</span>`);
+      say.push(`<span${H('harm')}>The catch: an antenna resonant on several bands is also resonant on your harmonics. A disadvantage of multiband antennas is <b>poor harmonic rejection</b>.</span>`);
+    }
+    sv.innerHTML=g;sv.setAttribute('aria-label',st.tab==='whip'?'Mobile whip':'Trap dipole');
+    {const E={eff:`Short whip: only <em>${Math.round(100*(st.len>=.99?.9:Math.min(.9,36*st.len**2/(36*st.len**2+(st.load==='hat'?1.5:4)*(1-st.len)*3+1))))}%</em> efficient`,bw:'Short whip: <em>very narrow bandwidth</em>',hat:'Capacitance hat: <em>electrically longer</em>',sd:'Screwdriver: <em>varies the base coil</em>'};if(E[st.focus])eq=E[st.focus]}
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
 };
 
 function coreHtml(c){

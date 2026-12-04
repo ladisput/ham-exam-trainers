@@ -1,0 +1,155 @@
+{
+ "id": "yagi",
+ "exam": "general",
+ "title": "Yagi design and stacking",
+ "idea": "More directors on a longer boom give more gain and a narrower beam; fatter elements give more bandwidth; boom, element count and spacing tune it all. Stack two for 3 dB and a flatter lobe. dBi is 2.15 dB above dBd.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Change",
+    "Effect"
+   ],
+   [
+    "Longer boom, more directors",
+    "Gain increases"
+   ],
+   [
+    "Larger-diameter elements",
+    "More bandwidth"
+   ],
+   [
+    "Boom, elements, spacing",
+    "Tune gain, front-to-back, SWR bandwidth"
+   ],
+   [
+    "Two stacked ½ λ apart",
+    "About 3 dB more; narrower in elevation"
+   ],
+   [
+    "dBi vs. dBd",
+    "dBi is 2.15 dB higher"
+   ],
+   [
+    "Gamma match",
+    "Element needn't be insulated from the boom"
+   ],
+   [
+    "Hairpin (beta) match",
+    "Shorted stub at the feed point"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "yagi-builder",
+  "config": {
+   "presets": [
+    {
+     "q": "G9C05",
+     "tab": "build",
+     "n": 6,
+     "focus": "gain"
+    },
+    {
+     "q": "G9C01",
+     "tab": "build",
+     "fat": true,
+     "focus": "bw"
+    },
+    {
+     "q": "G9C10",
+     "tab": "build",
+     "n": 4,
+     "sp": 0.2,
+     "focus": "adj"
+    },
+    {
+     "q": "G9C09",
+     "tab": "stack",
+     "stk": "two",
+     "focus": "gain"
+    },
+    {
+     "q": "G9D05",
+     "tab": "stack",
+     "stk": "two",
+     "focus": "elev"
+    },
+    {
+     "q": "G9C04",
+     "tab": "dbi",
+     "focus": "dbi"
+    },
+    {
+     "q": "G9C12",
+     "tab": "match",
+     "m": "gamma",
+     "focus": "gamma"
+    },
+    {
+     "q": "G9C11",
+     "tab": "match",
+     "m": "hair",
+     "focus": "hair"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Gamma match",
+   "how": "Rod and capacitor off a solid element."
+  },
+  {
+   "term": "Hairpin match",
+   "how": "Shorted stub across a split element."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G9C05",
+   "wrong": "Beamwidth increases",
+   "why": "More directors narrow the beam."
+  },
+  {
+   "q": "G9C01",
+   "wrong": "Closer element spacing",
+   "why": "Fatter elements widen bandwidth."
+  },
+  {
+   "q": "G9C09",
+   "wrong": "Approximately 6 dB higher",
+   "why": "Twice the antennas is twice the power: about 3 dB."
+  },
+  {
+   "q": "G9D05",
+   "wrong": "It narrows the main lobe in azimuth",
+   "why": "Vertical stacking narrows it in elevation."
+  },
+  {
+   "q": "G9C04",
+   "wrong": "Gain in dBi is 2.15 dB lower",
+   "why": "Backwards: dBi is 2.15 dB higher."
+  },
+  {
+   "q": "G9C12",
+   "wrong": "It does not require any inductors or capacitors",
+   "why": "A gamma match uses a capacitor."
+  },
+  {
+   "q": "G9C11",
+   "wrong": "A 1/4 wavelength section of 75-ohm coax in series with the feed point of a Yagi to provide impedance matching",
+   "why": "That's a Q-section. A hairpin is a shorted stub."
+  }
+ ],
+ "questions": [
+  "G9C01",
+  "G9C04",
+  "G9C05",
+  "G9C09",
+  "G9C10",
+  "G9C11",
+  "G9C12",
+  "G9D05"
+ ]
+}
