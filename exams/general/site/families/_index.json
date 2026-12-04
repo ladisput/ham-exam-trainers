@@ -398,6 +398,22 @@
    ]
   },
   {
+   "id": "remote-third-party",
+   "title": "Remote operation, third party and ITU regions",
+   "questions": [
+    "G1B08",
+    "G1D05",
+    "G1D12",
+    "G1E01",
+    "G1E02",
+    "G1E03",
+    "G1E05",
+    "G1E06",
+    "G1E11",
+    "G1E12"
+   ]
+  },
+  {
    "id": "rf-exposure",
    "title": "RF exposure",
    "questions": [
@@ -589,6 +605,21 @@
    ]
   },
   {
+   "id": "station-power",
+   "title": "Mobile, battery and solar power",
+   "questions": [
+    "G4E03",
+    "G4E04",
+    "G4E07",
+    "G4E08",
+    "G4E09",
+    "G4E10",
+    "G4E11",
+    "G6A01",
+    "G6A02"
+   ]
+  },
+  {
    "id": "swr",
    "title": "SWR, mismatch and line loss",
    "questions": [
@@ -615,6 +646,22 @@
     "G5C07",
     "G5A10",
     "G7C03"
+   ]
+  },
+  {
+   "id": "ve-licensing",
+   "title": "Exams, VEs and upgrades",
+   "questions": [
+    "G1D01",
+    "G1D02",
+    "G1D03",
+    "G1D04",
+    "G1D06",
+    "G1D07",
+    "G1D08",
+    "G1D09",
+    "G1D10",
+    "G1D11"
    ]
   },
   {

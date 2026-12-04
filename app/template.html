@@ -261,6 +261,13 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .circ .ccin{font:700 11px Barlow,sans-serif;fill:#fff;text-anchor:end}.circ .fsv{font:700 22px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:start}
 .circ .lbsp{fill:var(--mute);opacity:.25}.circ .pvpat{fill:var(--blue);fill-opacity:.22;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}.circ .pvant{stroke:var(--ink);stroke-width:4;stroke-linecap:round}.circ .pvdot{fill:var(--ink)}
 .circ .pvl{font:600 11px Barlow,sans-serif;fill:var(--red);text-anchor:middle}.circ .mwspk{stroke:#f2b33d;stroke-width:2;stroke-linecap:round}
+.circ .spfr{fill:light-dark(#2b3a52,#1d2b40);stroke:var(--line)}.circ .spc{fill:light-dark(#3f5f8f,#2e4058)}.circ .spc.on{fill:light-dark(#4f82c9,#4a78b8)}
+.circ .spsun{fill:#f2b33d;stroke:#c99a2e;stroke-width:2}.circ .spmoon{fill:var(--mute)}
+.circ .spw{fill:none;stroke:var(--mute);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.circ .spw.on{stroke:var(--blue)}.circ .spw.bad{stroke:var(--red)}
+.circ .spd{fill:var(--ink)}.circ .spdl{stroke:var(--ink);stroke-width:2.5}.circ .spctl{fill:var(--card);stroke:var(--ink);stroke-width:2}.circ .spbat{fill:var(--tint);stroke:var(--ink);stroke-width:2}
+.circ .cabody{fill:var(--tint);stroke:var(--line);stroke-width:2}.circ .cawh{fill:var(--ink)}.circ .caalt{fill:var(--card);stroke:var(--ink);stroke-width:2}.circ .caecu{fill:var(--mute)}.circ .caradio{fill:var(--blue)}
+.circ .vtok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.5}.circ .vtneed{fill:var(--badbg);stroke:var(--red);stroke-width:1.5}.circ .vtme{fill:var(--blue)}
+.circ .vtcall{font:700 22px "Barlow Condensed",sans-serif;fill:#fff;text-anchor:middle}
 </style>
 </head>
 <body style="--call-size:{{callSize}};--call-w:{{callWidth}}">
@@ -3564,6 +3571,245 @@ WIDGETS['mobile-whip']=(el,c)=>{
     }
     sv.innerHTML=g;sv.setAttribute('aria-label',st.tab==='whip'?'Mobile whip':'Trap dipole');
     {const E={eff:`Short whip: only <em>${Math.round(100*(st.len>=.99?.9:Math.min(.9,36*st.len**2/(36*st.len**2+(st.load==='hat'?1.5:4)*(1-st.len)*3+1))))}%</em> efficient`,bw:'Short whip: <em>very narrow bandwidth</em>',hat:'Capacitance hat: <em>electrically longer</em>',sd:'Screwdriver: <em>varies the base coil</em>'};if(E[st.focus])eq=E[st.focus]}
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* power-bench: solar cells in series and parallel charging a battery (diode at night, charge controller for LiFePO4), lead-acid discharge floor
+   and internal resistance, and wiring a 100 W mobile rig (battery vs. alternator vs. aux socket, heavy vs. thin wire, vehicle noise sources).
+   config {presets:[{q, tab sol|bat|car, ns 1-40, np 1-4, sun, diode, ctrl, chem pb|lfp, v volts, ri ohms, src bat|alt|aux, wire heavy|thin, chg, fuel, ecu, focus}]} */
+WIDGETS['power-bench']=(el,c)=>{
+  const D=()=>({tab:'sol',ns:36,np:1,sun:true,diode:true,ctrl:true,chem:'pb',v:12.6,ri:.05,src:'bat',wire:'heavy',chg:false,fuel:false,ecu:false,focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Power bench</h3><p class="small mute lead">Build a solar panel, drain a battery, and wire a radio into a car.</p>
+  ${tabRow('tab',{sol:'Solar',bat:'Battery',car:'In the car'})}
+  <svg class="circ pbg" viewBox="0 0 300 150" role="img"></svg>
+  <div data-show="tab=sol"><label for="pw-ns">Cells in series: <b class="pwns"></b></label><input id="pw-ns" type="range" min="1" max="40" step="1" data-k="ns">
+    <label for="pw-np">Strings in parallel: <b class="pwnp"></b></label><input id="pw-np" type="range" min="1" max="4" step="1" data-k="np">
+    <div class="seg segw" role="group" aria-label="Solar parts"><button data-k="sun" data-v="!">Sun</button><button data-k="diode" data-v="!">Series diode</button><button data-k="ctrl" data-v="!">Charge controller</button></div>
+    <div class="seg" role="group" aria-label="Battery type"><button data-k="chem" data-v="pb">Lead-acid</button><button data-k="chem" data-v="lfp">Lithium iron phosphate</button></div></div>
+  <div data-show="tab=bat"><label for="pw-v">Lead-acid battery voltage under load: <b class="pwv"></b></label><input id="pw-v" type="range" min="9" max="12.8" step="0.1" data-k="v">
+    <label for="pw-ri">Internal resistance: <b class="pwri"></b></label><input id="pw-ri" type="range" data-k="ri" data-log="0.005,1"></div>
+  <div data-show="tab=car"><div class="seg" role="group" aria-label="Power from"><button data-k="src" data-v="bat">Battery</button><button data-k="src" data-v="alt">Alternator</button><button data-k="src" data-v="aux">Aux socket</button></div>
+    <div class="seg" role="group" aria-label="Wire" data-show="src=bat|alt"><button data-k="wire" data-v="heavy">Heavy-gauge wire</button><button data-k="wire" data-v="thin">Thin wire</button></div>
+    <p class="small mute" style="margin:8px 0 0">Noise sources running:</p>
+    <div class="seg segw" role="group" aria-label="Noise sources"><button data-k="chg" data-v="!">Charging system</button><button data-k="fuel" data-v="!">Fuel pump</button><button data-k="ecu" data-v="!">Control computers</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.pbg'),BV={pb:12.8,lfp:13.3};
+  function draw(st){
+    const H=hlf(st);let eq,say=[],v='',g='';
+    el.querySelector('.pwns').textContent=st.ns;el.querySelector('.pwnp').textContent=st.np;el.querySelector('.pwv').textContent=fmt(st.v,3)+' V';el.querySelector('.pwri').textContent=fmtSI(st.ri,'Ω',2);
+    if(st.tab==='sol'){
+      const voc=st.sun?.5*st.ns:0,bv=BV[st.chem],chg=st.sun&&voc>bv+1,back=!st.sun&&!st.diode,amps=chg?3*st.np:0;
+      const cw=Math.min(9,150/st.ns),rh=Math.min(18,72/st.np),y0=24;
+      g=`<rect x="6" y="${y0-6}" width="${cw*st.ns+12}" height="${rh*st.np+12}" rx="4" class="spfr"/>`;
+      for(let r=0;r<st.np;r++)for(let i=0;i<st.ns;i++)g+=`<rect x="${12+i*cw}" y="${y0+r*rh}" width="${cw-1.2}" height="${rh-1.5}" class="spc${st.sun?' on':''}"/>`;
+      g+=st.sun?`<circle cx="276" cy="20" r="10" class="spsun"/>`:`<path d="M282 12 a10 10 0 1 0 0 18 a8 8 0 1 1 0 -18" class="spmoon"/>`;
+      const px=12+st.ns*cw+6,yw=y0+rh*st.np/2,wc=back?'spw bad':chg?'spw on':'spw';
+      g+=`<path d="M${px} ${yw} H${Math.max(px,186)} V112 H200" class="${wc}"/>`;
+      g+=st.diode?`<path d="M200 104 V120 L214 112 Z" class="spd"/><line x1="214" y1="103" x2="214" y2="121" class="spdl"/><text class="fcax" x="207" y="136" style="text-anchor:middle">diode</text>`:`<line x1="200" y1="112" x2="214" y2="112" class="${wc}"/>`;
+      g+=`<line x1="214" y1="112" x2="${st.ctrl?222:246}" y2="112" class="${wc}"/>`;
+      if(st.ctrl)g+=`<rect x="222" y="100" width="24" height="24" rx="4" class="spctl"/><text class="fcax" x="234" y="136" style="text-anchor:middle">ctrl</text>`;
+      g+=`<line x1="246" y1="112" x2="252" y2="112" class="${wc}"/><rect x="252" y="96" width="40" height="32" rx="4" class="spbat"/><text class="lbl" x="272" y="117" style="text-anchor:middle;font-size:11px">${st.chem==='pb'?'Pb':'LiFePO₄'}</text>`;
+      g+=`<text class="fcax" x="12" y="14" style="text-anchor:start">${st.ns} in series × ${st.np} in parallel</text>`;
+      if(chg)g+=`<text class="pvl" x="150" y="146">→ ${amps} A charging</text>`;
+      if(back)g+=`<text class="pvl" x="150" y="146">← battery draining back through the panel</text>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Solar panel of ${st.ns} by ${st.np} cells, ${st.sun?'in sun':'dark'}`);
+      eq=st.sun?`${st.ns} × 0.5 V = <em>${fmt(voc,3)} V</em> open circuit, ${st.np} string${st.np>1?'s':''} → up to ${3*st.np} A`:'<em>Night: 0 V from the panel</em>';
+      if(back)v='<div class="verdict no">No diode and no sun: the battery pushes current backward through the dark cells and slowly discharges.</div>';
+      else if(st.chem==='lfp'&&!st.ctrl)v='<div class="verdict no">A lithium iron phosphate battery on a bare panel will be overcharged. It needs a charge controller.</div>';
+      else if(st.sun&&!chg)v=`<div class="verdict no">${fmt(voc,3)} V can't push current into a ${bv} V battery. Add cells in series.</div>`;
+      else if(chg)v='<div class="verdict ok">Charging.</div>';
+      say.push(`<span${H('cell')}>A fully lit silicon photovoltaic cell gives about <b>0.5 V DC</b> open circuit, however big it is.</span>`);
+      say.push(`<span${H('series')}>So a panel's cells are wired <b>series-parallel</b>: cells in series add up the voltage, strings in parallel add up the current.</span>`);
+      say.push(`<span${H('diode')}>A <b>series diode</b> between panel and battery <b>prevents the battery discharging through the panel</b> when there is little or no light. Turn the sun and the diode off to see it.</span>`);
+      say.push(`<span${H('ctrl')}>Connecting a panel to a <b>lithium iron phosphate</b> battery? The panel <b>must have a charge controller</b>.</span>`);
+    }
+    if(st.tab==='bat'){
+      const X=x=>20+(x-9)*260/3.8,ok=st.v>=10.5;
+      g=`<text class="fcax" x="20" y="14" style="text-anchor:start">12 V lead-acid, discharging</text><rect x="20" y="22" width="260" height="22" rx="5" class="plbg"/><rect x="20" y="22" width="${X(10.5)-20}" height="22" rx="5" class="skz"/>
+        <rect x="20" y="22" width="${X(st.v)-20}" height="22" rx="5" class="${ok?'plok':'plover'}"/><line x1="${X(10.5)}" x2="${X(10.5)}" y1="16" y2="50" class="pllim"/><text class="pvl" x="${X(10.5)}" y="62">10.5 V</text>
+        ${[9,10,11,12].map(x=>`<text class="fcax" x="${X(x)}" y="62" style="text-anchor:middle">${x}</text>`).join('')}`;
+      const I=Math.min(2000,12.6/st.ri),bw=Math.max(2,Math.log10(I)/Math.log10(2000)*170);
+      g+=`<rect x="20" y="78" width="70" height="52" rx="6" class="spbat"/><path d="M40 104 h6 l3 -7 l5 14 l5 -14 l5 14 l3 -7 h6" class="spdl" style="fill:none"/><text class="fcax" x="55" y="124" style="text-anchor:middle">inside: ${fmtSI(st.ri,'Ω',2)}</text>
+        <text class="fcax" x="110" y="92" style="text-anchor:start">Most current it can deliver</text><rect x="110" y="100" width="170" height="16" rx="5" class="plbg"/><rect x="110" y="100" width="${bw}" height="16" rx="5" class="plok"/><text class="fcax" x="280" y="132">about ${fmt(I,2)} A</text>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Battery at ${fmt(st.v,3)} volts, internal resistance ${fmtSI(st.ri,'ohms',2)}`);
+      eq=ok?`${fmt(st.v,3)} V: <em>keep going</em>`:`${fmt(st.v,3)} V: <em>stop, below 10.5 V</em>`;
+      if(st.focus==='ri')eq=`${fmtSI(st.ri,'Ω',2)} inside: <em>about ${fmt(I,2)} A</em> available`;
+      v=ok?'':'<div class="verdict no">Below 10.5 V the battery is being deep-discharged, which shortens its life. Recharge.</div>';
+      say.push(`<span${H('min')}>For maximum life, don't discharge a standard 12 V lead-acid battery below <b>10.5 volts</b>.</span>`);
+      say.push(`<span${H('ri')}>Low <b>internal resistance</b> lets a battery deliver a <b>high discharge current</b>: the less resistance inside, the more amps it can push out. Slide it down and watch the bar.</span>`);
+    }
+    if(st.tab==='car'){
+      const P={bat:[40,52],alt:[92,64],aux:[136,74]},[sx,sy]=P[st.src],thin=st.src==='aux'||st.wire==='thin',R=thin?.004:.0006,drop=20*R*30,fuse=st.src==='aux';
+      g=`<path d="M8 110 V78 Q12 60 40 56 L104 52 L130 26 H214 L246 52 H284 Q292 56 292 76 V110 Z" class="cabody"/><circle cx="64" cy="112" r="14" class="cawh"/><circle cx="240" cy="112" r="14" class="cawh"/>
+        <rect x="26" y="42" width="28" height="20" rx="3" class="spbat"/><text class="fcax" x="40" y="38" style="text-anchor:middle">battery</text>
+        <circle cx="92" cy="64" r="9" class="caalt"/><text class="fcax" x="92" y="86" style="text-anchor:middle">alternator</text>
+        <rect x="104" y="92" width="16" height="10" rx="2" class="caecu"/><text class="fcax" x="112" y="124" style="text-anchor:middle">computer</text>
+        <circle cx="136" cy="74" r="4" class="caalt"/><text class="fcax" x="136" y="92" style="text-anchor:middle">socket</text>
+        <rect x="164" y="62" width="44" height="22" rx="3" class="caradio"/><text class="fcax" x="186" y="77" style="text-anchor:middle;fill:#fff">100 W</text>
+        <rect x="194" y="91" width="14" height="12" rx="2" class="caecu"/><text class="fcax" x="201" y="124" style="text-anchor:middle">fuel pump</text>`;
+      g+=`<path d="M${sx} ${sy} Q${(sx+164)/2} 36 164 68" class="spw ${fuse?'bad':'on'}" style="stroke-width:${thin?1.5:4.5}"/>`;
+      const zz=(x,y)=>`<path d="M${x} ${y} l4 -5 l4 5 l4 -5 l4 5" class="mwspk" style="fill:none"/>`;
+      if(st.chg)g+=zz(70,74);if(st.ecu)g+=zz(122,97);if(st.fuel)g+=zz(193,85);
+      const n=+st.chg+ +st.fuel+ +st.ecu;
+      g+=`<text class="fcax" x="186" y="54" style="text-anchor:middle">${n?`noise: S${3+2*n}`:'quiet'}</text>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Car with radio powered from the ${st.src}`);
+      eq=fuse?'<em>Aux socket: wiring too light</em>':`${thin?'Thin':'Heavy'} wire at 20 A: <em>${fmt(drop,2)} V drop</em>`;
+      if(st.focus==='noise')eq=`${n} noise sources: <em>all of them</em> cause interference`;
+      v=fuse?'<div class="verdict no">A 100 W rig draws about 20 A on transmit. The socket\'s wiring and fuse are made for a phone charger, not that.</div>':st.src==='alt'?'<div class="verdict no">Wire it to the battery instead. The battery smooths the alternator\'s output, and the fused run is shorter and cleaner.</div>':thin?'<div class="verdict no">Thin wire drops too much voltage at 20 A. Use heavy-gauge wire.</div>':'<div class="verdict ok">Fused, heavy-gauge wire straight to the battery: the best connection.</div>';
+      say.push(`<span${H('wire')}>For a 100 W HF mobile rig, run a direct, fused connection <b>to the battery using heavy-gauge wire</b>.</span>`);
+      say.push(`<span${H('socket')}>Don't use the <b>auxiliary power socket</b>: its <b>wiring may be inadequate for the current the transceiver draws</b>.</span>`);
+      say.push(`<span${H('noise')}>Receive interference in a vehicle can come from <b>the battery charging system, the fuel delivery system and the control computers</b>: all of them. Turn them on.</span>`);
+    }
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* ve-timeline: CSCE and the /AG suffix along a day slider, expired-license credit and the 2-year grace period, and who may be a VE.
+   config {presets:[{q, tab csce|exp|ve, d days, posted, y years, old nov|tech|gen|adv|extra, age, cls tech|gen|extra, cit us|non, focus}]} */
+WIDGETS['ve-timeline']=(el,c)=>{
+  const D=()=>({tab:'csce',d:20,posted:false,y:1,old:'gen',age:25,cls:'gen',cit:'us',focus:null});
+  const CL={nov:'Novice',tech:'Technician',gen:'General',adv:'Advanced',extra:'Amateur Extra'};
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Upgrade timeline</h3><p class="small mute lead">Slide the calendar after your exam, let a license lapse, or try to sign up as an examiner.</p>
+  ${tabRow('tab',{csce:'After you pass',exp:'Expired license',ve:'Be a VE'})}
+  <svg class="circ vtg" viewBox="0 0 300 130" role="img"></svg>
+  <div data-show="tab=csce"><label for="vt-d">Days since you passed General: <b class="vtd"></b></label><input id="vt-d" type="range" min="0" max="420" step="1" data-k="d">
+    <div class="seg" role="group" aria-label="Database"><button data-k="posted" data-v="!">Upgrade shows in the FCC database</button></div></div>
+  <div data-show="tab=exp"><div class="seg segw" role="group" aria-label="Old license">${Object.entries(CL).map(([k,t])=>`<button data-k="old" data-v="${k}">${t}</button>`).join('')}</div>
+    <label for="vt-y">Years since it expired: <b class="vty"></b></label><input id="vt-y" type="range" min="0" max="30" step="0.5" data-k="y"></div>
+  <div data-show="tab=ve"><label for="vt-a">Your age: <b class="vta"></b></label><input id="vt-a" type="range" min="12" max="40" step="1" data-k="age">
+    <div class="seg" role="group" aria-label="Your license"><button data-k="cls" data-v="tech">Technician</button><button data-k="cls" data-v="gen">General</button><button data-k="cls" data-v="extra">Extra</button></div>
+    <div class="seg" role="group" aria-label="Citizenship"><button data-k="cit" data-v="us">US citizen</button><button data-k="cit" data-v="non">Not a US citizen</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.vtg');
+  function draw(st){
+    const H=hlf(st);let eq,say=[],v='',g='';
+    el.querySelector('.vtd').textContent=st.d;el.querySelector('.vty').textContent=st.y;el.querySelector('.vta').textContent=st.age;
+    if(st.tab==='csce'){
+      const X=d=>16+d*268/420,live=st.d<=365;
+      g=`<rect x="16" y="30" width="${X(365)-16}" height="14" rx="4" class="vtok"/><rect x="${X(365)}" y="30" width="${X(420)-X(365)}" height="14" rx="4" class="plbg"/>
+        <line x1="${X(365)}" x2="${X(365)}" y1="22" y2="52" class="pllim"/><text class="pvl" x="${X(365)}" y="16">365 days</text><text class="fcax" x="20" y="62" style="text-anchor:start">CSCE valid for credit</text>
+        <circle cx="${X(st.d)}" cy="37" r="8" class="vtme"/>`;
+      const call=st.posted?'K1ABC':'K1ABC/AG';
+      g+=`<rect x="60" y="76" width="180" height="40" rx="8" class="caradio"/><text x="150" y="103" class="vtcall">${call}</text><text class="fcax" x="150" y="128" style="text-anchor:middle">on a General-only frequency</text>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',`Day ${st.d}, signing ${call}`);
+      eq=st.posted?'Upgrade posted: <em>no suffix</em>':`Not posted yet: <em>sign /AG</em> on General frequencies`;
+      if(st.focus==='csce')eq='CSCE in hand: <em>any General or Technician segment</em>';
+      if(st.focus==='valid')eq=`Day ${st.d}: <em>CSCE good for 365 days</em>`;
+      if(!live)v='<div class="verdict no">Past 365 days the CSCE no longer counts for exam element credit.</div>';
+      say.push(`<span${H('csce')}>A Technician holding an unexpired <b>CSCE</b> for General may operate <b>on any General or Technician band segment</b> right away, 30 and 60 meters included. No waiting for the database.</span>`);
+      say.push(`<span${H('ag')}>Until the upgrade shows in the FCC database, add <b>“AG”</b> after your call sign <b>whenever you use General class frequency privileges</b>. On Technician frequencies, no suffix needed.</span>`);
+      say.push(`<span${H('valid')}>A CSCE is good for exam element credit for <b>365 days</b>.</span>`);
+    }
+    if(st.tab==='exp'){
+      const hi=['gen','adv','extra'].includes(st.old),grace=st.y<=2,X=y=>16+y*268/30;
+      g=`<rect x="16" y="22" width="${X(2)-16}" height="14" rx="4" class="vtok"/><rect x="${X(2)}" y="22" width="${X(30)-X(2)}" height="14" rx="4" class="plbg"/><line x1="${X(2)}" x2="${X(2)}" y1="14" y2="44" class="pllim"/><text class="pvl" x="${X(2)+4}" y="56" style="text-anchor:start">2-year grace</text><circle cx="${X(st.y)}" cy="29" r="8" class="vtme"/>`;
+      const E=[['2','Technician'],['3','General'],['4','Extra']],cred=k=>!grace&&hi&&(k==='3'||(k==='4'&&st.old==='extra'));
+      if(!grace)E.forEach(([k,t],i)=>{const x=24+i*92,cr=cred(k);g+=`<rect x="${x}" y="70" width="84" height="40" rx="6" class="${cr?'vtok':k==='2'?'vtneed':'plbg'}"/><text class="lbl" x="${x+42}" y="88" style="text-anchor:middle;font-size:12px">Element ${k}</text><text class="fcax" x="${x+42}" y="103" style="text-anchor:middle">${cr?'credit':k==='2'?'must pass':'not needed'}</text>`});
+      else g+=`<text class="lbl" x="150" y="96" style="text-anchor:middle">Still in the grace period: renew it</text>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',`${CL[st.old]} license expired ${st.y} years ago`);
+      eq=grace?'<em>Grace period:</em> renew, no exam':hi?`${CL[st.old]}: <em>pass Element 2</em>, credit for the rest`:`${CL[st.old]}: <em>no credit</em>, start over`;
+      say.push(`<span${H('credit')}>Partial credit goes to <b>anyone who can show they once held an FCC General, Advanced or Amateur Extra license that was not revoked</b>, however long ago. ${hi?'':'A Novice or Technician license earns no credit.'}</span>`);
+      say.push(`<span${H('lapsed')}>Past the <b>two-year grace period</b>, getting General back means <b>showing proof of the expired license grant and passing the current Element 2</b> exam.</span>`);
+    }
+    if(st.tab==='ve'){
+      const okAge=st.age>=18,okLic=st.cls!=='tech',ok=okAge&&okLic,can=st.cls==='extra'?'Technician, General and Extra':st.cls==='gen'?'Technician only':'none';
+      const ppl=(x,lab)=>`<circle cx="${x}" cy="88" r="10" class="vtme"/><path d="M${x-14} 118 q14 -22 28 0" class="vtme"/><text class="fcax" x="${x}" y="70" style="text-anchor:middle">${lab}</text>`;
+      g=`<rect x="16" y="8" width="268" height="36" rx="8" class="${ok?'vtok':'plbg'}"/><text class="lbl" x="150" y="31" style="text-anchor:middle;font-size:12px">${ok?'Accredited by a VEC':'Can\'t be accredited'}</text>`+ppl(70,'VE 1')+ppl(150,'VE 2')+ppl(230,'VE 3');
+      g+=`<text class="fcax" x="150" y="128" style="text-anchor:middle">three VEs, General or higher, at every session</text>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',ok?'You can be a VE':'You cannot be a VE yet');
+      eq=ok?`You can give: <em>${can}</em>`:`<em>Not yet</em>`;
+      {const E={vec:'Accredited by <em>a VEC</em>',age:'Minimum age: <em>18</em>',three:'<em>Three VEs</em>, General or higher'};if(E[st.focus])eq=E[st.focus]}
+      v=!okAge?'<div class="verdict no">Too young: a VE must be at least 18.</div>':!okLic?'<div class="verdict no">A Technician can\'t be a VE. You need General or higher.</div>':'';
+      say.push(`<span${H('vec')}>Volunteer Examiners are accredited by a <b>Volunteer Examiner Coordinator</b> (VEC), not the FCC itself.</span>`);
+      say.push(`<span${H('age')}>A VE must be at least <b>18 years</b> old.</span>`);
+      say.push(`<span${H('gen')}>A General class VE may give <b>Technician exams only</b>. Extra class VEs can give all three.</span>`);
+      say.push(`<span${H('cit')}>Not a US citizen? That's fine, as long as you <b>hold an FCC amateur license of General class or above</b>.</span>`);
+      say.push(`<span${H('three')}>Even a Technician exam must be observed by <b>at least three VEs of General class or higher</b>.</span>`);
+    }
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* whose-rules: remote control across borders, third-party traffic (agreements, who may speak, what may be said), relays and automatic digital
+   stations, and ITU regions.
+   config {presets:[{q, tab rem|tp|auto|itu, you us|abroad, stn us|sa, dest agree|none, who ok|revoked|foreign|lang, msg personal|ham|emerg|business,
+   part rpt|dig, rc tech|gen, band vhf|hfseg|hfother, init auto|local, reg r1|r2|r3, focus}]} */
+WIDGETS['whose-rules']=(el,c)=>{
+  const D=()=>({tab:'rem',you:'us',stn:'us',dest:'agree',who:'ok',msg:'personal',part:'rpt',rc:'tech',band:'vhf',init:'auto',reg:'r2',focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Whose rules?</h3><p class="small mute lead">Set up the situation and see what's allowed.</p>
+  ${tabRow('tab',{rem:'Remote',tp:'Third party',auto:'Relays, robots',itu:'ITU regions'})}
+  <svg class="circ wrg" viewBox="0 0 300 130" role="img"></svg>
+  <div data-show="tab=rem"><div class="seg" role="group" aria-label="You are"><button data-k="you" data-v="us">You: in the US</button><button data-k="you" data-v="abroad">You: abroad</button></div>
+    <div class="seg" role="group" aria-label="Station is"><button data-k="stn" data-v="us">Station: in the US</button><button data-k="stn" data-v="sa">Station: South America</button></div></div>
+  <div data-show="tab=tp"><div class="seg" role="group" aria-label="Other country"><button data-k="dest" data-v="agree">Has a third-party agreement</button><button data-k="dest" data-v="none">No agreement</button></div>
+    <div class="seg segw" role="group" aria-label="Third party"><button data-k="who" data-v="ok">Friend</button><button data-k="who" data-v="foreign">Not a US citizen</button><button data-k="who" data-v="lang">Speaks Spanish</button><button data-k="who" data-v="revoked">License revoked</button></div>
+    <div class="seg segw" role="group" aria-label="Message"><button data-k="msg" data-v="personal">Personal</button><button data-k="msg" data-v="ham">About radio</button><button data-k="msg" data-v="emerg">Emergency</button><button data-k="msg" data-v="business">Business</button></div></div>
+  <div data-show="tab=auto"><div class="seg" role="group" aria-label="Part"><button data-k="part" data-v="rpt">10 m repeater</button><button data-k="part" data-v="dig">Automatic digital</button></div>
+    <div class="seg" role="group" aria-label="Repeater control operator" data-show="part=rpt"><button data-k="rc" data-v="tech">Repeater operator: Technician</button><button data-k="rc" data-v="gen">General or higher</button></div>
+    <div data-show="part=dig"><div class="seg segw" role="group" aria-label="Band"><button data-k="band" data-v="vhf">6 m and shorter</button><button data-k="band" data-v="hfseg">HF auto segments</button><button data-k="band" data-v="hfother">Elsewhere on HF</button></div>
+      <div class="seg" role="group" aria-label="Who starts"><button data-k="init" data-v="auto">Started by another robot</button><button data-k="init" data-v="local">Started by a human operator</button></div></div></div>
+  <div data-show="tab=itu"><div class="seg" role="group" aria-label="Region"><button data-k="reg" data-v="r1">Region 1</button><button data-k="reg" data-v="r2">Region 2</button><button data-k="reg" data-v="r3">Region 3</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.wrg');
+  const box=(x,y,w,t,s,cl)=>`<rect x="${x}" y="${y}" width="${w}" height="44" rx="8" class="${cl||'plbg'}"/><text class="lbl" x="${x+w/2}" y="${y+20}" style="text-anchor:middle;font-size:12px">${t}</text><text class="fcax" x="${x+w/2}" y="${y+35}" style="text-anchor:middle">${s}</text>`;
+  function draw(st){
+    const H=hlf(st);let eq,say=[],v='',g='';
+    if(st.tab==='rem'){
+      const where={us:'United States',abroad:'Another country',sa:'South America'};
+      g=box(10,40,100,'You',where[st.you])+box(190,40,100,'The station',where[st.stn],'vtok')+`<path d="M110 62 C140 30 160 94 190 62" class="spw on" style="fill:none;stroke-dasharray:5 4"/><text class="fcax" x="150" y="34" style="text-anchor:middle">internet</text><path d="M240 40 V18 M232 18 L240 8 L248 18" class="spdl" style="fill:none"/>`;
+      g+=`<text class="pvl" x="240" y="104">its rules apply</text>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',`You in ${where[st.you]}, station in ${where[st.stn]}`);
+      eq=st.stn==='us'?`Station in the US: <em>FCC rules, US license</em>`:`Station in South America: <em>only that country's rules</em>`;
+      if(st.focus==='tp')eq='Third party via remote: <em>whenever FCC rules allow it</em>';
+      say.push(`<span${H('lic')}>Controlling a <b>US station</b> from outside the country? The control operator needs <b>a US operator/primary station license</b>. No special permit.</span>`);
+      say.push(`<span${H('rules')}>Controlling a station in <b>South America</b> over the internet from the US? <b>Only the rules of the remote station's country</b> apply: the transmitter is where the signal is.</span>`);
+      say.push(`<span${H('tp')}>Third-party messages via remote control are fine <b>under any circumstances in which third-party messages are permitted by FCC rules</b>.</span>`);
+    }
+    if(st.tab==='tp'){
+      const bad=st.who==='revoked'?'Someone whose amateur license was revoked and not reinstated can\'t be a third party.':st.dest==='none'?'No third-party agreement: you can\'t pass messages for a non-ham to that country (unless they could be a control operator).':st.msg==='business'?'Under an agreement, messages must be about amateur radio, personal remarks, or emergencies and disaster relief. Business is out.':'';
+      g=box(6,40,84,'Third party',{ok:'a friend',foreign:'not a US citizen',lang:'in Spanish',revoked:'license revoked'}[st.who],st.who==='revoked'?'skz':'plbg')+box(108,40,84,'You','US station','vtok')+box(210,40,84,'Ham abroad',st.dest==='agree'?'agreement':'no agreement',st.dest==='agree'?'vtok':'skz');
+      g+=`<path d="M90 62 H108 M192 62 H210" class="spw ${bad?'bad':'on'}"/><text class="fcax" x="150" y="112" style="text-anchor:middle">message: ${({personal:'personal remarks',ham:'about amateur radio',emerg:'emergency or disaster relief',business:'business'})[st.msg]}</text>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',bad?'Not allowed':'Allowed');
+      eq=bad?'<em>Not allowed</em>':'<em>Allowed</em>';v=bad?`<div class="verdict no">${bad}</div>`:'<div class="verdict ok">Go ahead. Citizenship and language don\'t matter.</div>';
+      if(st.focus==='contact')eq='Plain contacts: <em>any country that hasn\'t objected</em>';
+      say.push(`<span${H('who')}>What disqualifies a third party? <b>Their amateur license has been revoked and not reinstated</b>. Not citizenship, not language.</span>`);
+      say.push(`<span${H('msg')}>To a country with a third-party agreement, messages must <b>relate to amateur radio, be remarks of a personal character, or relate to emergencies or disaster relief</b>.</span>`);
+      say.push(`<span${H('contact')}>Just talking ham to ham is wider: you may contact amateurs in <b>any country except those whose administrations have told the ITU they object</b>.</span>`);
+    }
+    if(st.tab==='auto'){
+      if(st.part==='rpt'){
+        const ok=st.rc==='gen';
+        g=box(6,40,84,'Tech on 2 m','144 MHz')+box(108,40,84,'Repeater',`out on 10 m`,ok?'vtok':'skz')+box(210,40,84,'Listeners','29 MHz');
+        g+=`<path d="M90 62 H108 M192 62 H210" class="spw ${ok?'on':'bad'}"/><text class="fcax" x="150" y="112" style="text-anchor:middle">10 m repeater control operator: ${ok?'General or higher':'Technician'}</text>`;
+        eq=ok?'<em>Allowed</em>':'<em>Not allowed</em>';
+        v=ok?'<div class="verdict ok">The repeater\'s control operator holds General, so the 2 m signal can go out on 10 m.</div>':'<div class="verdict no">The 10 m repeater\'s control operator needs at least General.</div>';
+        say.push(`<span${H('rpt')}>A 10 m repeater may retransmit a Technician's 2 m signal <b>only if the 10 m repeater's control operator holds at least a General license</b>.</span>`);
+      }else{
+        const zone=st.band!=='hfother',ok=zone||st.init==='local';
+        g=box(6,40,110,st.init==='auto'?'Robot station':'Human operator',st.init==='auto'?'automatic control':'local or remote control')+box(184,40,110,'Robot station','automatic control','vtok');
+        g+=`<path d="M116 62 H184" class="spw ${ok?'on':'bad'}"/><text class="fcax" x="150" y="112" style="text-anchor:middle">${({vhf:'6 m and shorter',hfseg:'limited HF automatic segments',hfother:'HF, outside the automatic segments'})[st.band]}</text>`;
+        eq=ok?'<em>Allowed</em>':'<em>Not allowed</em>';
+        v=ok?'':'<div class="verdict no">Outside the automatic control segments a robot can only answer a station under local or remote control.</div>';
+        say.push(`<span${H('band')}>Automatically controlled RTTY or data stations may talk to each other <b>anywhere in the 6 m and shorter bands, and in limited segments of some HF bands</b>.</span>`);
+        say.push(`<span${H('init')}>Outside those segments, the <b>station starting the contact must be under local or remote control</b>.</span>`);
+      }
+      sv.innerHTML=g;sv.setAttribute('aria-label',eq.replace(/<[^>]+>/g,''));
+    }
+    if(st.tab==='itu'){
+      const R={r2:[10,80,'Region 2','The Americas'],r1:[110,80,'Region 1','Europe, Africa, Middle East'],r3:[210,80,'Region 3','Asia and Pacific']};
+      g=Object.entries(R).map(([k,[x,w,t,s]])=>`<rect x="${x}" y="14" width="${w}" height="94" rx="10" class="${k===st.reg?'vtok':'plbg'}"/><text class="lbl" x="${x+w/2}" y="56" style="text-anchor:middle;font-size:13px">${t}</text>${s.split(', ').map((p,i)=>`<text class="fcax" x="${x+w/2}" y="${74+i*13}" style="text-anchor:middle">${p}</text>`).join('')}`).join('');
+      g+=`<text class="fcax" x="150" y="126" style="text-anchor:middle">west to east</text>`;
+      sv.innerHTML=g;sv.setAttribute('aria-label',R[st.reg][2]+': '+R[st.reg][3]);
+      eq=`${R[st.reg][2]}: <em>${R[st.reg][3]}</em>`;
+      say.push(`<span${H('am')}>Hams in <b>North and South America</b> follow the frequency allocations of <b>ITU Region 2</b>.</span>`);
+    }
     wsay(res,eq,say,v);
   }
   kit(el,c,D,draw,el.querySelector('.tabs'));

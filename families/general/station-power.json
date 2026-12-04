@@ -1,0 +1,187 @@
+{
+ "id": "station-power",
+ "exam": "general",
+ "title": "Mobile, battery and solar power",
+ "idea": "A silicon solar cell gives about 0.5 V, so panels are wired series-parallel. A series diode stops the battery draining back at night; lithium iron phosphate needs a charge controller. Run a 100 W mobile rig straight to the battery with heavy, fused wire, and don't take a lead-acid battery below 10.5 V.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Question",
+    "Answer"
+   ],
+   [
+    "One lit silicon cell",
+    "About 0.5 V DC"
+   ],
+   [
+    "Cells in a panel",
+    "Series-parallel"
+   ],
+   [
+    "Series diode to the battery",
+    "Stops discharge through the panel in the dark"
+   ],
+   [
+    "Panel to LiFePO4",
+    "Must have a charge controller"
+   ],
+   [
+    "Lead-acid floor for long life",
+    "10.5 V"
+   ],
+   [
+    "Low internal resistance",
+    "High discharge current"
+   ],
+   [
+    "100 W mobile power",
+    "Fused, heavy-gauge wire to the battery"
+   ],
+   [
+    "Aux power socket",
+    "Wiring may be too light for the current"
+   ],
+   [
+    "Vehicle receive noise",
+    "Charging system, fuel system, computers: all"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "power-bench",
+  "config": {
+   "presets": [
+    {
+     "q": "G4E09",
+     "tab": "sol",
+     "ns": 1,
+     "np": 1,
+     "focus": "cell"
+    },
+    {
+     "q": "G4E08",
+     "tab": "sol",
+     "ns": 36,
+     "np": 2,
+     "focus": "series"
+    },
+    {
+     "q": "G4E10",
+     "tab": "sol",
+     "sun": false,
+     "diode": false,
+     "focus": "diode"
+    },
+    {
+     "q": "G4E11",
+     "tab": "sol",
+     "chem": "lfp",
+     "ctrl": false,
+     "focus": "ctrl"
+    },
+    {
+     "q": "G6A01",
+     "tab": "bat",
+     "v": 10.5,
+     "focus": "min"
+    },
+    {
+     "q": "G6A02",
+     "tab": "bat",
+     "ri": 0.01,
+     "focus": "ri"
+    },
+    {
+     "q": "G4E03",
+     "tab": "car",
+     "src": "bat",
+     "wire": "heavy",
+     "focus": "wire"
+    },
+    {
+     "q": "G4E04",
+     "tab": "car",
+     "src": "aux",
+     "focus": "socket"
+    },
+    {
+     "q": "G4E07",
+     "tab": "car",
+     "chg": true,
+     "fuel": true,
+     "ecu": true,
+     "focus": "noise"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Series cells",
+   "how": "Add voltage, 0.5 V each."
+  },
+  {
+   "term": "Parallel strings",
+   "how": "Add current."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G4E09",
+   "wrong": "1.38 VDC",
+   "why": "That's about two diode drops; a silicon cell gives 0.5 V."
+  },
+  {
+   "q": "G4E08",
+   "wrong": "Full-wave bridge",
+   "why": "A bridge is a rectifier. Cells are wired series-parallel."
+  },
+  {
+   "q": "G4E10",
+   "wrong": "To prevent overload by regulating the charging voltage",
+   "why": "A diode doesn't regulate; it blocks backward current at night."
+  },
+  {
+   "q": "G4E11",
+   "wrong": "A series resistor must be in place",
+   "why": "The LiFePO4 rule is a charge controller."
+  },
+  {
+   "q": "G6A01",
+   "wrong": "12 volts",
+   "why": "12 V is still well charged; the floor is 10.5 V."
+  },
+  {
+   "q": "G6A02",
+   "wrong": "Long life",
+   "why": "Low internal resistance means high discharge current."
+  },
+  {
+   "q": "G4E03",
+   "wrong": "To the alternator or generator using heavy-gauge wire",
+   "why": "Go to the battery."
+  },
+  {
+   "q": "G4E04",
+   "wrong": "The DC polarity of the socket is reversed from the polarity of modern HF transceivers",
+   "why": "Polarity is fine; the wiring is too light."
+  },
+  {
+   "q": "G4E07",
+   "wrong": "The battery charging system",
+   "why": "Partly right. All three cause interference."
+  }
+ ],
+ "questions": [
+  "G4E03",
+  "G4E04",
+  "G4E07",
+  "G4E08",
+  "G4E09",
+  "G4E10",
+  "G4E11",
+  "G6A01",
+  "G6A02"
+ ]
+}

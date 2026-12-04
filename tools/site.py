@@ -238,6 +238,12 @@ def check(exam):
                 bad.append(f"{fid}: preset {pr.get('q')}: needs tab build/stack/match/dbi, n 2-8, stk one/two, m gamma/hair")
             if t == "mobile-whip" and not (pr.get("tab") in ("whip", "trap") and pr.get("load", "coil") in ("none", "coil", "hat") and pr.get("band", "40") in ("40", "20")):
                 bad.append(f"{fid}: preset {pr.get('q')}: needs tab whip/trap, load none/coil/hat, band 40/20")
+            if t == "power-bench" and not (pr.get("tab") in ("sol", "bat", "car") and 1 <= pr.get("ns", 36) <= 40 and 1 <= pr.get("np", 1) <= 4 and pr.get("chem", "pb") in ("pb", "lfp") and 9 <= pr.get("v", 12.6) <= 12.8 and 0.005 <= pr.get("ri", 0.05) <= 1 and pr.get("src", "bat") in ("bat", "alt", "aux") and pr.get("wire", "heavy") in ("heavy", "thin")):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs tab sol/bat/car, ns 1-40, np 1-4, chem pb/lfp, v 9-12.8, ri 0.005-1, src bat/alt/aux, wire heavy/thin")
+            if t == "ve-timeline" and not (pr.get("tab") in ("csce", "exp", "ve") and 0 <= pr.get("d", 0) <= 420 and 0 <= pr.get("y", 0) <= 30 and pr.get("old", "gen") in ("nov", "tech", "gen", "adv", "extra") and 12 <= pr.get("age", 25) <= 40 and pr.get("cls", "gen") in ("tech", "gen", "extra") and pr.get("cit", "us") in ("us", "non")):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs tab csce/exp/ve, d 0-420, y 0-30, old nov/tech/gen/adv/extra, age 12-40, cls tech/gen/extra, cit us/non")
+            if t == "whose-rules" and not (pr.get("tab") in ("rem", "tp", "auto", "itu") and pr.get("you", "us") in ("us", "abroad") and pr.get("stn", "us") in ("us", "sa") and pr.get("dest", "agree") in ("agree", "none") and pr.get("who", "ok") in ("ok", "revoked", "foreign", "lang") and pr.get("msg", "personal") in ("personal", "ham", "emerg", "business") and pr.get("part", "rpt") in ("rpt", "dig") and pr.get("rc", "tech") in ("tech", "gen") and pr.get("band", "vhf") in ("vhf", "hfseg", "hfother") and pr.get("init", "auto") in ("auto", "local") and pr.get("reg", "r2") in ("r1", "r2", "r3")):
+                bad.append(f"{fid}: preset {pr.get('q')}: bad whose-rules preset values")
             if w.get("type") == "band-chart":
                 B = c["bands"][pr.get("b", 0)] if pr.get("b", 0) < len(c["bands"]) else None
                 if B is None or ("i" in pr and not 0 <= pr["i"] < len(B.get("segs", [])) + len(B.get("marks", []))):

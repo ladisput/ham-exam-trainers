@@ -1,0 +1,202 @@
+{
+ "id": "ve-licensing",
+ "exam": "general",
+ "title": "Exams, VEs and upgrades",
+ "idea": "Pass General and you can use General privileges the same day with your CSCE, signing /AG on General frequencies until the database shows the upgrade. A CSCE lasts 365 days. VEs are 18 or older, accredited by a VEC; a General VE gives Technician exams only, and three General-or-higher VEs run every session.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Question",
+    "Answer"
+   ],
+   [
+    "Tech with a General CSCE",
+    "Any General or Technician segment"
+   ],
+   [
+    "When to sign /AG",
+    "Using General frequency privileges, until posted"
+   ],
+   [
+    "CSCE good for",
+    "365 days"
+   ],
+   [
+    "Expired General, Advanced or Extra",
+    "Partial credit, if not revoked"
+   ],
+   [
+    "Past the 2-year grace",
+    "Proof of the old grant and pass Element 2"
+   ],
+   [
+    "Who accredits VEs",
+    "A Volunteer Examiner Coordinator"
+   ],
+   [
+    "Minimum VE age",
+    "18"
+   ],
+   [
+    "General VE may give",
+    "Technician exams only"
+   ],
+   [
+    "Non-US citizen VE",
+    "Needs an FCC General or higher license"
+   ],
+   [
+    "Observing a Tech exam",
+    "Three VEs, General or higher"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "ve-timeline",
+  "config": {
+   "presets": [
+    {
+     "q": "G1D03",
+     "tab": "csce",
+     "d": 30,
+     "focus": "csce"
+    },
+    {
+     "q": "G1D06",
+     "tab": "csce",
+     "d": 10,
+     "focus": "ag"
+    },
+    {
+     "q": "G1D09",
+     "tab": "csce",
+     "d": 365,
+     "focus": "valid"
+    },
+    {
+     "q": "G1D01",
+     "tab": "exp",
+     "y": 20,
+     "old": "gen",
+     "focus": "credit"
+    },
+    {
+     "q": "G1D11",
+     "tab": "exp",
+     "y": 5,
+     "old": "gen",
+     "focus": "lapsed"
+    },
+    {
+     "q": "G1D07",
+     "tab": "ve",
+     "focus": "vec"
+    },
+    {
+     "q": "G1D10",
+     "tab": "ve",
+     "age": 18,
+     "focus": "age"
+    },
+    {
+     "q": "G1D02",
+     "tab": "ve",
+     "cls": "gen",
+     "focus": "gen"
+    },
+    {
+     "q": "G1D08",
+     "tab": "ve",
+     "cit": "non",
+     "cls": "gen",
+     "focus": "cit"
+    },
+    {
+     "q": "G1D04",
+     "tab": "ve",
+     "focus": "three"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "CSCE",
+   "how": "Your proof of passing, good for 365 days."
+  },
+  {
+   "term": "Grace period",
+   "how": "Two years after expiry to renew without an exam."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G1D03",
+   "wrong": "Only the Technician band segments until your upgrade is posted in the FCC database",
+   "why": "The CSCE lets you use General privileges right away."
+  },
+  {
+   "q": "G1D03",
+   "wrong": "On any General or Technician class band segment except 30 meters and 60 meters",
+   "why": "No exceptions: 30 and 60 meters are included."
+  },
+  {
+   "q": "G1D06",
+   "wrong": "Whenever they operate on any amateur frequency",
+   "why": "Only on General frequency privileges."
+  },
+  {
+   "q": "G1D09",
+   "wrong": "180 days",
+   "why": "365 days."
+  },
+  {
+   "q": "G1D01",
+   "wrong": "Only persons who once held an FCC issued Novice, Technician, or Technician Plus license",
+   "why": "Credit is for General, Advanced or Extra."
+  },
+  {
+   "q": "G1D11",
+   "wrong": "Contact the FCC to have the license reinstated",
+   "why": "Past the grace period: proof of the old grant and pass Element 2."
+  },
+  {
+   "q": "G1D07",
+   "wrong": "The Federal Communications Commission",
+   "why": "A VEC accredits VEs."
+  },
+  {
+   "q": "G1D10",
+   "wrong": "21 years",
+   "why": "18."
+  },
+  {
+   "q": "G1D02",
+   "wrong": "General and Technician",
+   "why": "A General VE gives Technician exams only."
+  },
+  {
+   "q": "G1D08",
+   "wrong": "None of these choices is correct; a non-US citizen cannot be a Volunteer Examiner",
+   "why": "They can, with an FCC General or higher license."
+  },
+  {
+   "q": "G1D04",
+   "wrong": "At least two Volunteer Examiners of General class or higher",
+   "why": "Three VEs."
+  }
+ ],
+ "questions": [
+  "G1D01",
+  "G1D02",
+  "G1D03",
+  "G1D04",
+  "G1D06",
+  "G1D07",
+  "G1D08",
+  "G1D09",
+  "G1D10",
+  "G1D11"
+ ]
+}

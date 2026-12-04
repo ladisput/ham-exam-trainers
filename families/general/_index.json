@@ -824,7 +824,7 @@
     "G6A01",
     "G6A02"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "ve-licensing",
@@ -843,7 +843,7 @@
     "G1D10",
     "G1D11"
    ],
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "remote-third-party",
@@ -862,7 +862,7 @@
     "G1E11",
     "G1E12"
    ],
-   "status": "todo"
+   "status": "done"
   }
  ]
 }
