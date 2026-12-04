@@ -24,7 +24,7 @@ sitebuild = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(sit
 ROOT = sitebuild.ROOT
 WEB = os.path.join(ROOT, "web")
 SRC = os.path.join(ROOT, "app", "web")
-WEB_EXAMS = ["technician"]  # add "general" and "extra" here when their sites are ready for the public
+WEB_EXAMS = ["technician", "general"]  # add "extra" here when its site is ready for the public
 BG, INK, FACE, RED = "#e6e9e1", "#151918", "#f3f0e4", "#c4301c"
 
 FONTS = [("Barlow", 400, "barlow-latin-400-normal"), ("Barlow", 500, "barlow-latin-500-normal"),

@@ -1,0 +1,174 @@
+{
+ "id": "ac-lightning",
+ "exam": "general",
+ "title": "AC wiring, breakers and lightning",
+ "idea": "Breakers protect the wire: AWG 14 gets 15 A, AWG 12 gets 20 A, and only hot wires get one. A GFCI trips on current leaking to ground. Lightning grounds go outside, bonded, never soldered.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Rule",
+    "Answer"
+   ],
+   [
+    "AWG 14 wire",
+    "15 A breaker"
+   ],
+   [
+    "20 A breaker",
+    "AWG 12 or thicker"
+   ],
+   [
+    "Fuse which wires (240 V)",
+    "Only the hot wires"
+   ],
+   [
+    "GFCI trips on",
+    "Hot to ground"
+   ],
+   [
+    "Lightning ground",
+    "Outside the building, all grounds bonded"
+   ],
+   [
+    "Arrestors",
+    "Where feed lines enter the building"
+   ],
+   [
+    "Solder in lightning grounds",
+    "No: the strike's heat melts it"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "breaker-panel",
+  "config": {
+   "presets": [
+    {
+     "q": "G0B02",
+     "tab": "amps",
+     "awg": 12,
+     "brk": 20,
+     "focus": "12"
+    },
+    {
+     "q": "G0B03",
+     "tab": "amps",
+     "awg": 14,
+     "brk": 15,
+     "focus": "14"
+    },
+    {
+     "q": "G0B06",
+     "tab": "amps",
+     "awg": 14,
+     "brk": 15,
+     "focus": "nec"
+    },
+    {
+     "q": "G0B01",
+     "tab": "v240",
+     "w": "hot",
+     "focus": "hot"
+    },
+    {
+     "q": "G0B05",
+     "tab": "gfci",
+     "flow": "leak",
+     "focus": "gfci"
+    },
+    {
+     "q": "G0B04",
+     "tab": "bolt",
+     "focus": "out"
+    },
+    {
+     "q": "G0B13",
+     "tab": "bolt",
+     "arr": "entry",
+     "focus": "arr"
+    },
+    {
+     "q": "G0B11",
+     "tab": "bolt",
+     "bnd": true,
+     "focus": "bnd"
+    },
+    {
+     "q": "G4C07",
+     "tab": "bolt",
+     "joint": "solder",
+     "focus": "sol"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Breaker",
+   "how": "Trips on too much current in the hot wire."
+  },
+  {
+   "term": "GFCI",
+   "how": "Trips when current leaks from hot to ground."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G0B01",
+   "wrong": "All wires",
+   "why": "Opening the neutral or ground leaves the hots live."
+  },
+  {
+   "q": "G0B02",
+   "wrong": "AWG number 16",
+   "why": "Too thin; 20 A needs AWG 12."
+  },
+  {
+   "q": "G0B03",
+   "wrong": "20 amperes",
+   "why": "AWG 14 is good for 15 A only."
+  },
+  {
+   "q": "G0B05",
+   "wrong": "Current flowing from one or more of the hot wires to the neutral wire",
+   "why": "That's normal load current."
+  },
+  {
+   "q": "G0B04",
+   "wrong": "As close to the station equipment as possible",
+   "why": "Keep the strike outside: the ground goes outside the building."
+  },
+  {
+   "q": "G0B11",
+   "wrong": "They must be bonded to all buried water and gas lines",
+   "why": "Bond the rods together with all other grounds."
+  },
+  {
+   "q": "G0B13",
+   "wrong": "On the antenna, opposite the feed point",
+   "why": "Arrestors go where the feed lines enter the building."
+  },
+  {
+   "q": "G4C07",
+   "wrong": "Solder flux will prevent a low conductivity connection",
+   "why": "The problem is heat: a strike melts the solder."
+  },
+  {
+   "q": "G0B06",
+   "wrong": "RF exposure limits of the human body",
+   "why": "The NEC covers electrical safety, not RF exposure."
+  }
+ ],
+ "questions": [
+  "G0B01",
+  "G0B02",
+  "G0B03",
+  "G0B04",
+  "G0B05",
+  "G0B06",
+  "G0B11",
+  "G0B13",
+  "G4C07"
+ ]
+}
