@@ -218,6 +218,16 @@ def check(exam):
                 bad.append(f"{fid}: preset {pr.get('q')}: needs tab diode/bjt/mos/tube and part ge/si/led")
             if t == "parts-bench" and pr.get("part") not in ("elec", "cer", "ww", "tor", "mix", "bead"):
                 bad.append(f"{fid}: preset {pr.get('q')}: part must be elec, cer, ww, tor, mix or bead")
+            if t == "connector-chart" and not (pr.get("pick") in ("rca", "bnc", "sma", "n") and pr.get("f", 0) > 0):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs pick rca/bnc/sma/n and f (MHz)")
+            if t == "shack-rf" and not (pr.get("tab") in ("wire", "hear", "bond", "safe") and pr.get("band", "20") in ("40", "20", "10") and pr.get("src", "ssb") in ("ssb", "cw", "arc")):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs tab wire/hear/bond/safe, band 40/20/10, src ssb/cw/arc")
+            if t == "breaker-panel" and not (pr.get("tab") in ("amps", "v240", "gfci", "bolt") and pr.get("awg", 14) in (16, 14, 12) and pr.get("brk", 20) in (15, 20, 30) and pr.get("flow", "load") in ("load", "leak", "over")):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs tab amps/v240/gfci/bolt, awg 16/14/12, brk 15/20/30, flow load/leak/over")
+            if t == "rf-exposure" and not (pr.get("tab") in ("avg", "eval", "case") and pr.get("m", "fm") in ("fm", "cw", "ssb") and pr.get("step", "ex") in ("ex", "eval", "over") and pr.get("cs", "beam") in ("beam", "indoor")):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs tab avg/eval/case, m fm/cw/ssb, step ex/eval/over, cs beam/indoor")
+            if t == "feedline-sim" and not (5 <= pr.get("r", 50) <= 500 and 0 <= pr.get("loss", 0) <= 10):
+                bad.append(f"{fid}: preset {pr.get('q')}: needs r 5-500 ohms and loss 0-10 dB")
             if w.get("type") == "band-chart":
                 B = c["bands"][pr.get("b", 0)] if pr.get("b", 0) < len(c["bands"]) else None
                 if B is None or ("i" in pr and not 0 <= pr["i"] < len(B.get("segs", [])) + len(B.get("marks", []))):

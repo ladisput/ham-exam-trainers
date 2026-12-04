@@ -257,6 +257,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .circ .btgrid{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 6}.circ .btgrid.scr{stroke:var(--blue)}.circ .bte{fill:var(--blue)}
 .circ .pbcan{fill:#1d4e8f}.circ .pbcer{fill:#c99a2e}.circ .pbfld{fill:none;stroke:var(--blue);stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}
 .circ .pbcore{fill:light-dark(#4a4f4c,#5a605c)}.circ .pbhole{fill:var(--card)}.circ .pbcoax{fill:light-dark(#2b2f2d,#4a4f4c)}
+.circ .ccfade{fill:var(--card);opacity:.6}.circ .rebar{fill:var(--blue)}.circ .rebeam{fill:var(--red);opacity:.3;stroke:var(--red);stroke-width:1.5}
+.circ .ccin{font:700 11px Barlow,sans-serif;fill:#fff;text-anchor:end}.circ .fsv{font:700 22px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:start}
 </style>
 </head>
 <body style="--call-size:{{callSize}};--call-w:{{callWidth}}">
@@ -3053,6 +3055,272 @@ WIDGETS['parts-bench']=(el,c)=>{
     wsay(res,eq,say,v);
   }
   kit(el,c,D,draw,el.querySelector('.seg'));
+};
+
+/* connector-chart: RF connectors on a log frequency chart (DC to 20 GHz) with a frequency slider; tap one for what it is.
+   config {presets:[{q, pick rca|bnc|sma|n, f MHz, focus}]} */
+WIDGETS['connector-chart']=(el,c)=>{
+  const CN={rca:['RCA phono',null,'audio, low frequency and DC','A push-on plug for audio, low frequency or DC connections to a transceiver (key lines, audio in and out, accessory power).'],
+    bnc:['BNC',4000,'about 4 GHz','A small 50-ohm bayonet connector (push and twist). Low SWR up to about 4 GHz.'],
+    sma:['SMA',18000,'several GHz','A small threaded connector suitable for signals up to several GHz: handheld antennas, microwave gear.'],
+    n:['Type N',10000,'10 GHz','A larger threaded connector, moisture resistant (gasketed), useful to 10 GHz: good for outdoor feed lines.']};
+  const D=()=>({pick:'bnc',f:146,focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>How high can each connector go?</h3><p class="small mute lead">Slide the frequency. A connector whose bar reaches the line still works there with low SWR.</p>
+  <div class="seg" role="group" aria-label="Connector">${Object.entries(CN).map(([k,v])=>`<button data-k="pick" data-v="${k}">${v[0]}</button>`).join('')}</div>
+  <svg class="circ ccg" viewBox="0 0 300 176" role="img"></svg>
+  <label for="cc-f">Frequency: <b class="ccf"></b></label><input id="cc-f" type="range" data-k="f" data-log="0.001,20000">
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.ccg'),X=f=>70+220*Math.log(f/.001)/Math.log(2e7);
+  const fs=f=>f>=1000?fmt(f/1000,3)+' GHz':f>=1?fmt(f,3)+' MHz':f>=.001?fmt(f*1000,3)+' kHz':'DC';
+  function draw(st){
+    el.querySelector('.ccf').textContent=st.f<=.0011?'DC to audio':fs(st.f);
+    let g='';[[.001,'1 kHz'],[1,'1 MHz'],[1000,'1 GHz'],[10000,'10 GHz']].forEach(([f,l])=>g+=`<line x1="${X(f)}" x2="${X(f)}" y1="10" y2="146" class="fcgr"/><text class="fcax" x="${X(f)}" y="160" style="text-anchor:middle">${l}</text>`);
+    Object.entries(CN).forEach(([k,[n,top,lab]],i)=>{const y=18+i*32,hi=top?X(top):X(.03),ok=top?st.f<=top:st.f<=.03,on=k===st.pick;
+      g+=`<text class="lbl" x="64" y="${y+15}" style="text-anchor:end;font-size:13px;${on?'fill:var(--ink);font-weight:700':''}">${n}</text><rect x="70" y="${y}" width="${hi-70}" height="20" rx="6" class="${ok?'plok':'plover'}" style="opacity:${on?1:.45}"/>${top?`<text class="ccin" x="${hi-6}" y="${y+14}">${lab}</text>`:`<text class="fcax" x="${hi+4}" y="${y+14}" style="text-anchor:start;${on?'fill:var(--ink)':''}">${lab}</text>`}`});
+    g+=`<line x1="${X(st.f)}" x2="${X(st.f)}" y1="10" y2="146" class="fcmk"/><text class="fcax" x="180" y="174" style="text-anchor:middle">frequency (log scale)</text>`;
+    sv.innerHTML=g;sv.setAttribute('aria-label','Connector frequency limits');
+    const[n,top,lab,txt]=CN[st.pick],ok=top?st.f<=top:st.f<=.03;
+    const eq=st.pick==='rca'?'RCA phono: <em>low frequency and DC</em>':`${n}: <em>${lab}</em>`;
+    const v=`<div class="verdict ${ok?'ok':'no'}">${ok?`${n} is fine at ${st.f<=.0011?'DC and audio':fs(st.f)}.`:`${n} is past its limit at ${fs(st.f)}.`}</div>`;
+    wsay(res,eq,[`<span${hlf(st)(st.pick)}>${txt}</span>`],v);
+  }
+  kit(el,c,D,draw,el.querySelector('.seg'));
+};
+
+/* shack-rf: RF in the shack. A ground wire's length against the band (quarter wave = RF hot chassis), what RF interference sounds like
+   in audio gear and the fixes (bypass capacitor, ferrite choke), bonding against hot spots and ground-loop hum, and why the chassis is grounded.
+   config {presets:[{q, tab wire|hear|bond|safe, band, len ft, src ssb|cw|arc, cap, choke, bond, gnd, fault, focus}]} */
+WIDGETS['shack-rf']=(el,c)=>{
+  const BD={'40':7.15,'20':14.2,'10':28.4},SRC={ssb:'SSB phone',cw:'CW',arc:'Arcing connection'};
+  const D=()=>({tab:'wire',band:'20',len:8,src:'ssb',cap:false,choke:false,bond:false,gnd:true,fault:false,focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>RF where it shouldn't be</h3><p class="small mute lead">Your own RF can get onto the ground wire, the equipment cases and the neighbours' audio. See why, then fix it.</p>
+  ${tabRow('tab',{wire:'Ground wire',hear:'What they hear',bond:'Bonding',safe:'Safety ground'})}
+  <div data-show="tab=wire"><div class="seg" role="group" aria-label="Band">${Object.keys(BD).map(b=>`<button data-k="band" data-v="${b}">${b} m</button>`).join('')}</div>
+    <svg class="circ srw" viewBox="0 0 300 150" role="img"></svg><label for="sr-l">Ground wire length: <b class="srl"></b></label><input id="sr-l" type="range" min="2" max="40" step="0.5" data-k="len"></div>
+  <div data-show="tab=hear"><div class="seg" role="group" aria-label="Source">${Object.entries(SRC).map(([k,v])=>`<button data-k="src" data-v="${k}">${v}</button>`).join('')}</div>
+    <svg class="circ srh" viewBox="0 0 300 120" role="img"></svg>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="cap" data-v="!">Bypass capacitor</button><button class="smb" style="flex:1" data-k="choke" data-v="!">Ferrite choke on the cable</button></div></div>
+  <div data-show="tab=bond"><svg class="circ srb" viewBox="0 0 300 150" role="img"></svg><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="bond" data-v="!">Bond the enclosures together</button></div></div>
+  <div data-show="tab=safe"><svg class="circ srs" viewBox="0 0 300 130" role="img"></svg><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="gnd" data-v="!">Chassis grounded</button><button class="smb" style="flex:1" data-k="fault" data-v="!">Internal short to the case</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres');
+  function draw(st){
+    const H=hlf(st);let eq,say=[],v='',g='';
+    if(st.tab==='wire'){
+      el.querySelector('.srl').textContent=st.len+' ft';const lam=984/BD[st.band],q=lam/4,el2=st.len/lam,bl=2*Math.PI*el2,vt=Math.min(12,Math.abs(Math.tan(bl))),hot=vt>3;
+      const XL=74+210*st.len/40,Vd=d=>Math.min(5,Math.abs(Math.sin(2*Math.PI*d/lam))/Math.max(.2,Math.abs(Math.cos(bl))));
+      g=`<rect x="10" y="80" width="60" height="40" rx="6" class="iqblk${hot?' on':''}"/><text class="lbl" x="40" y="104" style="font-size:12px">radio</text><path d="M70 112 H${XL} V128 m-10 0 h20 m-15 5 h10" class="rcw" style="stroke-width:3"/><text class="lbl" x="${XL}" y="146" style="font-size:10px">ground rod</text>`;
+      let p=[];for(let i=0;i<=120;i++){const s=i/120,x=70+(XL-70)*s;p.push([x,108-10*Vd(st.len*(1-s))])}
+      g+=`<path d="${pth(p)}" class="iqQ"/><text class="fcax" x="${XL+8}" y="108" style="text-anchor:start;fill:var(--red)">${XL<200?'RF voltage on the wire':''}</text>`;
+      g+=`<text class="fcax" x="10" y="14" style="text-anchor:start">RF voltage on the radio's case</text><rect x="10" y="20" width="276" height="12" rx="4" class="plbg"/><rect x="10" y="20" width="${276*vt/12}" height="12" rx="4" class="${hot?'plover':'plok'}"/><text class="fcax" x="286" y="46">quarter wave on ${st.band} m: ${fmt(q,3)} ft</text>`;
+      const sv=el.querySelector('.srw');sv.innerHTML=g;sv.setAttribute('aria-label',`Ground wire ${st.len} feet on ${st.band} meters`);
+      eq=hot?`${fmt(el2,2)} λ: <em>RF hot chassis</em>`:`${fmt(el2,2)} λ: <em>case stays cool</em>`;
+      v=hot?'<div class="verdict no">Near a quarter wavelength, the wire looks like a high impedance at the radio end, so RF voltage stands there: RF burns from the case and the mic.</div>':'';
+      say.push(`<span${H('z')}>A ground wire is only "ground" if it is short compared to the wavelength. Close to a <b>quarter wave</b> (or any odd multiple), <b>the ground wire has high impedance on that frequency</b>: that is what makes the high voltages that cause RF burns.</span>`);
+      say.push(`<span${H('res')}>A <b>resonant ground connection</b> puts <b>high RF voltages on the enclosures of station equipment</b>. Change band and the same wire may be fine.</span>`);
+    }
+    if(st.tab==='hear'){
+      const N=300,rnd=seeded(5);let p=[];const fixd=st.src==='arc'?st.choke&&false:(st.cap||st.choke);
+      for(let i=0;i<=N;i++){const t=i/N;let y=0;
+        if(st.src==='ssb'){const env=Math.abs(Math.sin(2*Math.PI*3*t))*(.5+.5*Math.sin(2*Math.PI*.7*t+1));y=env*(Math.sin(2*Math.PI*40*t)+.6*Math.sign(Math.sin(2*Math.PI*57*t)))*.6}
+        else if(st.src==='cw'){const key=Math.floor(t*10)%3!==2&&Math.floor(t*30)%2===0?1:0;y=key*(Math.sin(2*Math.PI*60*t)>0?.8:-.8)}
+        else y=(rnd()-.5)*1.6*(rnd()<.3?1.3:.5);
+        if(fixd)y*=.06;p.push([10+280*t,60-40*y])}
+      g=`<rect x="4" y="4" width="292" height="112" rx="8" class="msscr"/><path d="${pth(p)}" class="msrf"/><text class="wfst" x="12" y="18">${st.src==='arc'?'every band, wideband noise':'the neighbour\'s speaker'}</text>`;
+      const sv=el.querySelector('.srh');sv.innerHTML=g;sv.setAttribute('aria-label',`${SRC[st.src]} interference`);
+      if(st.src==='ssb'){eq='SSB into audio: <em>distorted speech</em>';say.push(`<span${H('ssb')}>An audio device picking up a nearby <b>SSB phone</b> transmitter detects the RF and you hear <b>distorted speech</b> (not clear speech, and not a steady hum).</span>`)}
+      if(st.src==='cw'){eq='CW into audio: <em>on-and-off humming or clicking</em>';say.push(`<span${H('cw')}>From a <b>CW</b> transmitter it is <b>on-and-off humming or clicking</b>, in time with the keying. It is not a clean audio tone.</span>`)}
+      if(st.src==='arc'){eq='Arcing: <em>wide range of frequencies</em>';say.push(`<span${H('arc')}><b>Arcing at a poor electrical connection</b> sprays noise across <b>a wide range of frequencies</b>. The fix is to repair the connection, not a filter on someone's speaker.</span>`)}
+      if(st.src!=='arc')say.push(`<span${H('cap')}>Inside audio circuits a <b>bypass capacitor</b> shunts the RF to ground while audio passes.</span> <span${H('choke')}>RF riding on the <i>outside</i> of an audio cable (common-mode current) is stopped by <b>a ferrite choke on the cable</b>.</span>${fixd?' Fixed.':''}`);
+    }
+    if(st.tab==='bond'){
+      const B=st.bond;g='';[['radio',20],['amp',115],['computer',210]].forEach(([n,x],i)=>{g+=`<rect x="${x}" y="30" width="70" height="44" rx="6" class="iqblk${!B&&i===1?' on':''}"/><text class="lbl" x="${x+35}" y="56" style="font-size:12px">${n}</text>`;if(!B)g+=`<path d="M${x+35} 74 V${110+i*8} " class="rcw"/><path d="M${x+28} ${110+i*8} h14" class="rcw"/>`});
+      if(B)g+=`<path d="M30 80 H270" class="rcw" style="stroke:#c47a2c;stroke-width:6"/><path d="M55 74 v6 M150 74 v6 M245 74 v6" class="rcw"/><path d="M150 80 V120 m-8 0 h16" class="rcw"/><text class="lbl" x="150" y="100" style="font-size:10px;text-anchor:start" dx="6">one bond, one ground</text>`;
+      else g+=`<path d="M90 52 C100 20, 110 20, 115 40" class="iqQ"/><text class="fcax" x="150" y="20" style="text-anchor:middle;fill:var(--red)">loop current: hum, and an RF hot spot on the amp</text>`;
+      const sv=el.querySelector('.srb');sv.innerHTML=g;sv.setAttribute('aria-label',B?'Enclosures bonded':'Separate grounds');
+      eq=B?'Bonded: <em>no hum, no hot spots</em>':'Separate grounds: <em>hum on your signal</em>';
+      v=B?'<div class="verdict ok">Every case sits at the same potential, so nothing drives a loop current.</div>':'<div class="verdict no">Reports come back: "you have hum on your audio".</div>';
+      say.push(`<span${H('hum')}>A ground loop in your audio connections shows up as <b>reports of hum on your transmitted signal</b>.</span>`);
+      say.push(`<span${H('bond')}><b>Bond equipment enclosures together</b>: it minimizes ground loops and <b>RF hot spots</b>.</span> Not grounds in series, not neutral tied to ground.`);
+    }
+    if(st.tab==='safe'){
+      const live=st.fault&&!st.gnd,trip=st.fault&&st.gnd;
+      g=`<rect x="90" y="20" width="120" height="70" rx="8" class="iqblk${live?' on':''}"/><text class="lbl" x="160" y="44" style="font-size:12px">metal case</text>${st.fault?'<path d="M100 40 l14 14 l-8 4 l14 18" class="iqQ" style="stroke-width:3"/><text class="fcax" x="150" y="86" style="text-anchor:middle;fill:var(--red)">short to the case</text>':''}
+      <path d="M30 40 H90" class="rcw"/><text class="fcax" x="30" y="34" style="text-anchor:start">hot</text>${st.gnd?'<path d="M150 90 V118 m-10 0 h20" class="rcw" style="stroke:var(--ok);stroke-width:3"/>':''}
+      <circle cx="250" cy="70" r="14" class="lglamp${live?' on red':''}"/><text class="lbl" x="250" y="100" style="font-size:11px">${live?'120 V on the case':trip?'breaker trips':'case safe'}</text>`;
+      const sv=el.querySelector('.srs');sv.innerHTML=g;sv.setAttribute('aria-label',live?'Case is live':'Case is safe');
+      eq=live?'<em>Hazardous voltage on the chassis</em>':st.gnd?'Grounded: <em>case cannot go live</em>':'Ungrounded: <em>waiting for a fault</em>';
+      say.push(`<span${H('gnd')}>All metal enclosures must be grounded so that <b>hazardous voltages cannot appear on the chassis</b>: a short to the case sends the current down the ground wire and trips the breaker, instead of through you.</span>`);
+    }
+    {const E={cap:'Bypass capacitor: <em>RF shunted away</em>',choke:'Ferrite choke: <em>common-mode RF blocked</em>',z:`Ground wire: <em>high impedance</em> on ${st.band} m`,res:'Resonant ground: <em>RF on the cases</em>'};if(E[st.focus])eq=E[st.focus]}
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* breaker-panel: wire gauge vs breaker size, which wires of a 240 V circuit get a breaker, a GFCI with three kinds of current, and lightning
+   protection choices. config {presets:[{q, tab amps|v240|gfci|bolt, awg 16|14|12, brk 15|20|30, w hot|neut|gnd, flow load|leak|over, arr, bnd, joint, focus}]} */
+WIDGETS['breaker-panel']=(el,c)=>{
+  const RATE={16:null,14:15,12:20};
+  const D=()=>({tab:'amps',awg:14,brk:20,w:'hot',flow:'load',arr:'entry',bnd:true,joint:'clamp',focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Breaker panel</h3><p class="small mute lead">Match the wire to the breaker, find the wires that get one, trip a GFCI, and ground for lightning.</p>
+  ${tabRow('tab',{amps:'Wire size',v240:'240 V',gfci:'GFCI',bolt:'Lightning'})}
+  <div data-show="tab=amps"><p class="small mute" style="margin:10px 0 0">Wire</p><div class="seg">${[16,14,12].map(a=>`<button data-k="awg" data-v="${a}">AWG ${a}</button>`).join('')}</div>
+    <p class="small mute" style="margin:10px 0 0">Breaker</p><div class="seg">${[15,20,30].map(a=>`<button data-k="brk" data-v="${a}">${a} A</button>`).join('')}</div><svg class="circ bpa" viewBox="0 0 300 90" role="img"></svg></div>
+  <div data-show="tab=v240"><svg class="circ bp2" viewBox="0 0 300 126" role="img"></svg><div class="seg">${[['hot','A hot wire'],['neut','Neutral'],['gnd','Ground']].map(([k,v])=>`<button data-k="w" data-v="${k}">${v}</button>`).join('')}</div></div>
+  <div data-show="tab=gfci"><svg class="circ bpg" viewBox="0 0 300 120" role="img"></svg><div class="seg segw">${[['load','Hot to neutral (a lamp)'],['leak','Hot to ground (through you)'],['over','Overvoltage on the hots']].map(([k,v])=>`<button data-k="flow" data-v="${k}">${v}</button>`).join('')}</div></div>
+  <div data-show="tab=bolt"><svg class="circ bpl" viewBox="0 0 300 164" role="img"></svg>
+    <p class="small mute" style="margin:10px 0 0">Lightning arrestor</p><div class="seg segw">${[['entry','Where the feed line enters'],['ant','On the antenna'],['pole','At the power pole']].map(([k,v])=>`<button data-k="arr" data-v="${k}">${v}</button>`).join('')}</div>
+    <p class="small mute" style="margin:10px 0 0">Ground connections</p><div class="seg">${[['clamp','Clamped or welded'],['solder','Soldered']].map(([k,v])=>`<button data-k="joint" data-v="${k}">${v}</button>`).join('')}</div>
+    <div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="bnd" data-v="!">Rods bonded to all other grounds</button></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres');
+  function draw(st){
+    const H=hlf(st);let eq,say=[],v='',g='';
+    if(st.tab==='amps'){
+      const r=RATE[st.awg],ok=r&&st.brk<=r,heat=r?Math.min(1.6,st.brk/r):1.6;
+      g=`<text class="fcax" x="10" y="18" style="text-anchor:start">Wire temperature at the breaker's full current</text><rect x="10" y="26" width="280" height="18" rx="6" class="plbg"/><rect x="10" y="26" width="${280*heat/1.6}" height="18" rx="6" class="${ok?'plok':'plover'}"/><line x1="${10+280/1.6}" x2="${10+280/1.6}" y1="20" y2="50" class="pllim"/><text class="fcax" x="${10+280/1.6}" y="62" style="text-anchor:middle;fill:var(--red)">safe limit</text>
+      <rect x="${150-(18-st.awg)*3}" y="70" width="${(18-st.awg)*6}" height="10" rx="5" class="rcd"/>`;
+      const sv=el.querySelector('.bpa');sv.innerHTML=g;sv.setAttribute('aria-label',ok?'Safe':'Wire overheats');
+      eq=`AWG ${st.awg} on ${st.brk} A: <em>${ok?'safe':'too thin'}</em>`;
+      v=ok?'<div class="verdict ok">The breaker trips before the wire can overheat.</div>':'<div class="verdict no">The wire can carry more current than it is rated for before the breaker trips: it overheats inside the wall.</div>';
+      say.push(`<span${H('14')}><b>AWG 14</b> wire goes with a <b>15 ampere</b> fuse or breaker.</span> <span${H('12')}>A <b>20 ampere</b> breaker needs at least <b>AWG 12</b>.</span> A smaller AWG number is a thicker wire.`);
+      say.push(`<span${H('nec')}>These rules come from the <b>National Electrical Code</b>, which covers the <b>electrical safety of the station</b>, not bandwidth, modulation or RF exposure.</span>`);
+    }
+    if(st.tab==='v240'){
+      const W=[['Hot (L1)','hot','#c4301c'],['Hot (L2)','hot','#151918'],['Neutral','neut','#e8e8e8'],['Ground','gnd','#257238']];
+      W.forEach(([n,k,col],i)=>{const y=28+i*28,br=k==='hot';g+=`<path d="M84 ${y} H286" style="stroke:${col};stroke-width:6;stroke-linecap:round"/><path d="M84 ${y} H286" style="stroke:var(--ink);stroke-width:7;opacity:.15"/><text class="lbl" x="76" y="${y+4}" style="text-anchor:end;font-size:11px">${n}</text>${br?`<rect x="130" y="${y-10}" width="40" height="20" rx="4" class="iqblk on"/><text class="lbl" x="150" y="${y+4}" style="font-size:10px">breaker</text>`:''}${k===st.w?`<rect x="4" y="${y-12}" width="290" height="24" rx="6" style="fill:none;stroke:var(--blue);stroke-width:2"/>`:''}`});
+      const sv=el.querySelector('.bp2');sv.innerHTML=g;sv.setAttribute('aria-label','Four-wire 240 V circuit');
+      eq=st.w==='hot'?'Hot wire: <em>breaker, yes</em>':st.w==='neut'?'Neutral: <em>never fused</em>':'Ground: <em>never fused</em>';
+      say.push(`<span${H('hot')}>In a four-conductor 240 VAC circuit, fuses or breakers go on <b>only the hot wires</b>.</span> ${st.w==='hot'?'Each hot gets one, so a fault on either side opens it.':'Open the '+(st.w==='neut'?'neutral':'ground')+' and the load stops working but the hots are still live: everything looks dead and is not.'}`);
+    }
+    if(st.tab==='gfci'){
+      const trip=st.flow==='leak';
+      g=`<rect x="20" y="30" width="70" height="60" rx="8" class="iqblk${trip?' on':''}"/><text class="lbl" x="55" y="56" style="font-size:12px">GFCI</text><text class="lbl" x="55" y="72" style="font-size:10px">${trip?'TRIPPED':'on'}</text>
+      <path d="M90 44 H${trip?120:200}" class="rcw" style="stroke:#c4301c;stroke-width:3"/><text class="fcax" x="96" y="38" style="text-anchor:start">hot out: ${trip?'cut':st.flow==='over'?'135 V':'1 A'}</text>
+      <path d="M90 76 H200" class="rcw" style="stroke:var(--mute);stroke-width:3"/><text class="fcax" x="96" y="92" style="text-anchor:start">neutral back: ${trip?'0':st.flow==='leak'?'less':'1 A'}</text>
+      <rect x="200" y="36" width="70" height="48" rx="8" class="iqblk"/><text class="lbl" x="235" y="64" style="font-size:12px">lamp</text>
+      ${st.flow==='leak'?'<path d="M235 84 V110 m-10 0 h20" class="iqQ" style="stroke-width:3"/><text class="fcax" x="228" y="104" style="fill:var(--red)">leak to ground</text>':''}`;
+      const sv=el.querySelector('.bpg');sv.innerHTML=g;sv.setAttribute('aria-label',trip?'GFCI tripped':'GFCI on');
+      eq=trip?'Hot to ground: <em>GFCI trips</em>':st.flow==='load'?'Hot to neutral: <em>no trip</em>':'Overvoltage: <em>no trip</em>';
+      say.push(`<span${H('gfci')}>A GFCI compares the current going out on the hot with the current coming back on the neutral. It disconnects power when <b>current flows from a hot wire directly to ground</b>, because some current did not come back.</span>`);
+      say.push(st.flow==='load'?'Hot to neutral is just the normal load current: out and back match.':st.flow==='over'?'Overvoltage is not its job: out and back still match.':'Even a few milliamps through a person is enough to trip it.');
+    }
+    if(st.tab==='bolt'){
+      const ok=st.arr==='entry'&&st.bnd&&st.joint==='clamp';
+      const AP={entry:[186,90,'start',-14],ant:[250,30,'end',0],pole:[288,132,'end',0]}[st.arr];
+      g=`<path d="M30 140 V80 L105 40 L180 80 V140 Z" class="iqblk"/><text class="lbl" x="105" y="72" style="font-size:12px">house</text><rect x="56" y="104" width="40" height="22" rx="3" class="iqblk"/><text class="lbl" x="76" y="119" style="font-size:10px">radio</text>
+      <path d="M250 14 V140" class="rcw" style="stroke-width:3"/><path d="M234 18 h32" class="rcw" style="stroke-width:3"/><path d="M250 90 H96 V104" class="rcw" style="stroke:#c47a2c;stroke-width:2.5"/><path d="M288 100 V146" class="rcw" style="stroke-width:4;opacity:.5"/><text class="fcax" x="286" y="96">pole</text>
+      <circle cx="${AP[0]}" cy="${AP[1]}" r="8" class="lglamp on"/><text class="fcax" x="${AP[0]+(AP[2]==='start'?-6:-10)}" y="${AP[1]+AP[3]-2}" style="text-anchor:${AP[2]==='start'?'start':'end'};fill:var(--ink)">arrestor</text>
+      <path d="M215 140 v10 M250 140 v10" class="rcw" style="stroke-width:3"/>${st.bnd?'<path d="M30 152 H250" class="rcw" style="stroke:var(--ok);stroke-width:2.5"/><text class="fcax" x="105" y="160" style="text-anchor:middle;fill:var(--ok)">all grounds bonded</text>':''}<text class="fcax" x="232" y="160" style="text-anchor:middle">rods outside</text>${st.joint==='solder'?'<text class="fcax" x="244" y="134" style="fill:var(--red)">soldered</text>':''}`;
+      const sv=el.querySelector('.bpl');sv.innerHTML=g;sv.setAttribute('aria-label','Lightning protection');
+      eq=ok?'Lightning protection: <em>done right</em>':'Lightning protection: <em>not yet</em>';
+      say.push(`<span${H('out')}>The lightning protection ground system goes <b>outside the building</b>, so the strike's current never comes in.</span> <span${H('arr')}>Arrestors go <b>where the feed lines enter the building</b>.</span>${st.arr==='entry'?'':' <b>Move the arrestor.</b>'}`);
+      say.push(`<span${H('bnd')}>Ground rods <b>must be bonded together with all other grounds</b>.</span>${st.bnd?'':' <b>Bond them.</b>'} <span${H('sol')}>No solder: <b>a soldered joint will likely be destroyed by the heat of a lightning strike</b>. Clamp or weld.</span>${st.joint==='clamp'?'':' <b>Replace the solder.</b>'}`);
+    }
+    {const E={nec:'National Electrical Code: <em>electrical safety</em>',out:'Lightning ground: <em>outside the building</em>',arr:'Arrestor: <em>where the feed line enters</em>',bnd:'Ground rods: <em>bonded with all grounds</em>',sol:'Soldered joint: <em>melts in a strike</em>',hot:'Breakers: <em>only the hot wires</em>'};if(E[st.focus])eq=E[st.focus]}
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* rf-exposure: a time-averaging meter (power, mode duty cycle, share of the averaging window on the air, distance) against an example limit,
+   the evaluation steps (exemption, OET Bulletin 65 by calculation, modeling or measurement, then prevent exposure), and two cases
+   (a beam pointed at a neighbour, an indoor antenna). config {presets:[{q, tab avg|eval|case, w, m fm|cw|ssb, on %, d m, step, cs beam|indoor, away, focus}]} */
+WIDGETS['rf-exposure']=(el,c)=>{
+  const DUTY={fm:[100,'FM or FT8 carrier'],cw:[40,'CW'],ssb:[20,'SSB voice']},LIM=.5;
+  const STEP={ex:'1. Exemption?',eval:'2. Evaluate',over:'3. Over the limit?'};
+  const D=()=>({tab:'avg',w:100,m:'fm',on:50,d:3,step:'ex',cs:'beam',away:false,focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>RF exposure meter</h3><p class="small mute lead">Exposure is power density, averaged over time. Slide the power, the mode and how long you are on the air.</p>
+  ${tabRow('tab',{avg:'Time average',eval:'Check your station',case:'Two cases'})}
+  <div data-show="tab=avg"><div class="seg" role="group" aria-label="Mode">${Object.entries(DUTY).map(([k,v])=>`<button data-k="m" data-v="${k}">${v[1].split(' ')[0]} ${v[0]}%</button>`).join('')}</div>
+    <svg class="circ rxg2" viewBox="0 0 300 150" role="img"></svg>
+    <label for="re-w">Transmitter power: <b class="rew"></b></label><input id="re-w" type="range" data-k="w" data-log="0.1,1500">
+    <label for="re-o">Share of the averaging time on the air: <b class="reo"></b></label><input id="re-o" type="range" min="0" max="100" step="5" data-k="on">
+    <label for="re-d">Distance from the antenna: <b class="red"></b></label><input id="re-d" type="range" min="1" max="20" step="0.5" data-k="d"></div>
+  <div data-show="tab=eval"><div class="seg">${Object.entries(STEP).map(([k,v])=>`<button data-k="step" data-v="${k}">${v}</button>`).join('')}</div><div class="rest"></div></div>
+  <div data-show="tab=case"><div class="seg"><button data-k="cs" data-v="beam">Beam and neighbour</button><button data-k="cs" data-v="indoor">Indoor antenna</button></div><svg class="circ reg" viewBox="0 0 300 150" role="img"></svg>
+    <div data-show="cs=beam"><div class="row" style="gap:8px;margin-top:8px"><button class="smb" style="flex:1" data-k="away" data-v="!">Never point it at them when they're home</button></div></div></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres');
+  function draw(st){
+    const H=hlf(st);let eq,say=[],v='',g='';
+    if(st.tab==='avg'){
+      const du=DUTY[st.m][0],avg=st.w*du/100*st.on/100,S=avg*1.64/(4*Math.PI*st.d**2),pct=S/LIM*100;
+      el.querySelector('.rew').textContent=fmt(st.w,3)+' W';el.querySelector('.reo').textContent=st.on+'%';el.querySelector('.red').textContent=fmt(st.d,3)+' m';
+      const N=40;for(let i=0;i<N;i++){const onAir=i<N*st.on/100,h=onAir?12+46*Math.log(st.w/.1)/Math.log(15000):0,x=14+i*272/N;
+        if(onAir)g+=st.m==='fm'?`<rect x="${x}" y="${70-h}" width="${272/N-1}" height="${h}" class="rebar"/>`:Array.from({length:3},(_,j)=>{const r=seeded(i*7+j)(),hh=h*(st.m==='cw'?(r<.6?1:0):r*.9+.1);return`<rect x="${x+j*(272/N)/3}" y="${70-hh}" width="${272/N/3-.5}" height="${hh}" class="rebar"/>`}).join('')}
+      g+=`<line x1="14" x2="286" y1="70" y2="70" class="fcgr"/><text class="fcax" x="14" y="84" style="text-anchor:start">0</text><text class="fcax" x="286" y="84">end of the averaging period</text>`;
+      g+=`<text class="fcax" x="14" y="104" style="text-anchor:start">Averaged exposure, ${fmt(st.d,3)} m away (example limit)</text><rect x="14" y="110" width="272" height="16" rx="6" class="plbg"/><rect x="14" y="110" width="${272*Math.min(1.5,pct/100)/1.5}" height="16" rx="6" class="${pct>100?'plover':'plok'}"/><line x1="${14+272/1.5}" x2="${14+272/1.5}" y1="104" y2="132" class="pllim"/><text class="fcax" x="${14+272/1.5}" y="144" style="text-anchor:middle;fill:var(--red)">limit</text>`;
+      const sv=el.querySelector('.rxg2');sv.innerHTML=g;sv.setAttribute('aria-label',`Average exposure ${Math.round(pct)}% of the limit`);
+      eq=`Average power: <em>${fmt(avg,3)} W</em>`;
+      v=avg<=.001?'<div class="verdict ok">Under one milliwatt averaged: the FCC RF exposure rules do not apply.</div>':pct>100?'<div class="verdict no">Over the limit where someone could stand: act to prevent exposure (less power, less time, more distance).</div>':'<div class="verdict ok">Under the limit at this distance.</div>';
+      say.push(`<span${H('avg')}><b>Time averaging</b>: the total RF exposure <b>averaged over a certain period</b>. Short bursts count less than a steady carrier.</span> <span${H('duty')}>Here ${fmt(st.w,3)} W x ${du}% duty x ${st.on}% of the time = ${fmt(avg,3)} W average. <b>A lower duty cycle permits greater power</b> for the same exposure.</span>`);
+      say.push(`<span${H('what')}>Exposure depends on <b>power density</b> (power and distance), <b>frequency</b> and <b>duty cycle</b>: all these.</span> <span${H('heat')}>RF's effect on the body is that it <b>heats body tissue</b>; it is not ionizing radiation.</span>`);
+      say.push(`<span${H('mw')}>The rules apply to <b>all stations with a time-averaged transmission of more than one milliwatt</b>, amateurs included.</span>`);
+    }
+    if(st.tab==='eval'){
+      const T={ex:['First: does your station meet the FCC\'s exemption criteria? If not, you must <b>perform an RF exposure evaluation in accordance with FCC OET Bulletin 65</b> (not WMO guidelines, and you don\'t call the FCC for permission).','Exemption or evaluation'],
+        eval:['Show compliance <b>by calculation based on OET Bulletin 65</b>, <b>by computer modeling</b>, or <b>by measuring field strength with calibrated equipment</b>: all these. Measuring takes <b>a calibrated field strength meter with a calibrated antenna</b>; an SWR meter or a scope won\'t do.','Calculate, model or measure'],
+        over:['If the evaluation shows too much RF where people can be, <b>take action to prevent human exposure</b>: <b>perform a routine RF exposure evaluation and prevent access to any identified high exposure areas</b>. No neighbour permission slips, no environmental filings.','Prevent exposure']};
+      el.querySelector('.rest').innerHTML='';eq=`<em>${T[st.step][1]}</em>`;say.push(`<span${H(st.step)}>${T[st.step][0]}</span>`);
+    }
+    if(st.tab==='case'){
+      if(st.cs==='beam'){const ang=st.away?180:0;g=`<rect x="236" y="58" width="50" height="40" rx="4" class="iqblk"/><text class="lbl" x="261" y="114" style="font-size:11px">neighbour</text>
+        <g transform="translate(140 78) rotate(${ang})"><path d="M0 0 C40 -34, 120 -30, 125 0 C120 30, 40 34, 0 0 Z" class="rebeam"/><path d="M0 0 C-8 -8, -22 -8, -24 0 C-22 8, -8 8, 0 0 Z" class="rebeam"/></g><circle cx="140" cy="78" r="5" class="fcpt"/><text class="lbl" x="140" y="134" style="font-size:11px">your beam</text>`;
+        eq=st.away?'Beam turned away: <em>neighbour protected</em>':'Main lobe on the neighbour: <em>too much</em>';
+        say.push(`<span${H('beam')}>If a neighbour could get too much RF from the <b>main lobe</b> of a directional antenna, <b>make sure the antenna cannot be pointed their way when they are present</b>.</span> A better front-to-back ratio only helps behind the beam, not in front of it.`)}
+      else{g=`<rect x="20" y="20" width="260" height="110" rx="4" class="iqblk"/><path d="M150 20 V130" class="rcw"/><text class="lbl" x="85" y="40" style="font-size:11px">shack</text><text class="lbl" x="215" y="40" style="font-size:11px">living room</text>
+        <path d="M60 90 h50" class="rcw" style="stroke:var(--red);stroke-width:4"/><circle cx="85" cy="90" r="30" class="rebeam" style="opacity:.3"/><circle cx="85" cy="90" r="58" class="rebeam" style="opacity:.14"/><circle cx="215" cy="100" r="7" class="fcpt"/><text class="fcax" x="215" y="122" style="text-anchor:middle">someone on the couch</text>`;
+        eq='Indoor antenna: <em>check occupied areas</em>';say.push(`<span${H('indoor')}>With an indoor transmitting antenna, people are close by: <b>make sure MPE limits are not exceeded in occupied areas</b>.</span> Putting it near your operating position or shielding it is not the answer.`)}
+      const sv=el.querySelector('.reg');sv.innerHTML=g;sv.setAttribute('aria-label',st.cs==='beam'?'Beam and neighbour':'Indoor antenna');
+    }
+    {const E={heat:'RF <em>heats</em> body tissue',meter:'Measure: <em>calibrated meter and antenna</em>',ex:'No exemption: <em>evaluate per OET 65</em>',eval:'Calculate, model or measure: <em>all count</em>',over:'Over the limit: <em>prevent exposure</em>',what:'Density, frequency, duty: <em>all count</em>',duty:'Lower duty cycle: <em>more power allowed</em>',mw:'Covered above <em>1 mW</em> averaged'};if(E[st.focus])eq=E[st.focus]}
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.tabs'));
+};
+
+/* feedline-sim: a 50-ohm feed line to a resistive load (slider) with line loss, an optional tuner at the transmitter, a directional wattmeter,
+   or an antenna analyzer in place of the radio. config {presets:[{q, r ohms, loss dB, tuner, an, focus}]} */
+WIDGETS['feedline-sim']=(el,c)=>{
+  const D=()=>({r:50,loss:0,tuner:false,an:false,focus:null});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>Feed line simulator</h3><p class="small mute lead">A 50-ohm line feeds the antenna. Change the antenna's impedance and the line loss, and see the SWR on the line and at the radio.</p>
+  <svg class="circ fsg" viewBox="0 0 300 150" role="img"></svg>
+  <label for="fs-r">Antenna feed point impedance: <b class="fsr"></b></label><input id="fs-r" type="range" data-k="r" data-log="5,500">
+  <label for="fs-l">Feed line loss: <b class="fsl"></b></label><input id="fs-l" type="range" min="0" max="10" step="0.5" data-k="loss">
+  <div class="row" style="gap:8px;margin-top:10px"><button class="smb" style="flex:1" data-k="tuner" data-v="!">Tuner at the radio</button><button class="smb" style="flex:1" data-k="an" data-v="!">Antenna analyzer</button></div>
+  <div class="wres"></div>`;
+  const res=el.querySelector('.wres'),sv=el.querySelector('.fsg'),sw=g=>(1+g)/(1-g);
+  function draw(st){
+    const r=Math.round(st.r),G=Math.abs((r-50)/(r+50)),S=sw(G),a=10**(st.loss/10),Gin=G/a,Sin=sw(Gin);
+    const tl=st.loss?10*Math.log10((a*a-G*G)/(a*(1-G*G))):0,extra=tl-st.loss,P=100,ref=P*Gin*Gin;
+    el.querySelector('.fsr').textContent=r+' Ω';el.querySelector('.fsl').textContent=st.loss+' dB';
+    const H=hlf(st);let g=`<rect x="6" y="40" width="54" height="40" rx="6" class="iqblk"/><text class="lbl" x="33" y="64" style="font-size:11px">${st.an?'analyzer':'radio'}</text>`;
+    if(st.tuner&&!st.an)g+=`<rect x="64" y="44" width="30" height="32" rx="5" class="iqblk sw"/><text class="lbl" x="79" y="64" style="font-size:9px">tuner</text>`;
+    const x0=st.tuner&&!st.an?94:60,x1=250;g+=`<path d="M${x0} 60 H${x1}" class="rcw" style="stroke:#c47a2c;stroke-width:4"/>`;
+    let p=[],q=[];for(let i=0;i<=200;i++){const s=i/200,dist=(1-s),gl=G*10**(-st.loss*dist*2/20)*1,env=1+gl*Math.cos(4*Math.PI*dist*3),fade=10**(-st.loss*dist/20);const x=x0+(x1-x0)*s;p.push([x,60-22*env*Math.sqrt(fade)/1.4]);q.push([x,60+22*env*Math.sqrt(fade)/1.4])}
+    g+=`<path d="${pth(p)}" class="iqI" style="opacity:.7"/><path d="${pth(q)}" class="iqI" style="opacity:.7"/><text class="fcax" x="${(x0+x1)/2}" y="24" style="text-anchor:middle">voltage along the line: ${G<.02?'flat (no standing waves)':'standing waves'}</text>`;
+    g+=`<path d="M${x1} 60 h10 M260 30 V90 M250 30 h20" class="rcw" style="stroke-width:3"/><text class="lbl" x="268" y="104" style="font-size:11px">${r} Ω</text>`;
+    g+=`<text class="fcax" x="8" y="104" style="text-anchor:start">SWR on the line</text><text class="fsv" x="8" y="126">${fmt(S,3)}:1</text><text class="fcax" x="${st.tuner&&!st.an?110:140}" y="104" style="text-anchor:start">${st.tuner&&!st.an?'radio sees':'SWR at the radio end'}</text><text class="fsv" x="${st.tuner&&!st.an?110:140}" y="126">${st.tuner&&!st.an?'1':fmt(Sin,3)}:1</text>`;
+    if(!st.an&&!st.tuner)g+=`<text class="fcax" x="8" y="144" style="text-anchor:start">Directional wattmeter at the radio: forward ${P} W, reflected ${fmt(ref,2)} W</text>`;
+    sv.innerHTML=g;sv.setAttribute('aria-label',`SWR ${fmt(S,3)} to 1`);
+    let eq=`${r} Ω on 50 Ω: <em>${fmt(S,3)}:1</em>`,say=[],v='';
+    say.push(`<span${H('ratio')}>SWR for a resistive load = bigger impedance over smaller: ${Math.max(r,50)} / ${Math.min(r,50)} = <b>${fmt(S,3)}:1</b>.</span> <span${H('refl')}>Power reflects at the feed point because of <b>a difference between feed line impedance and antenna feed point impedance</b>; ${G<.02?'here they match, so <b>no standing waves</b>.':'match them and the standing waves vanish.'}</span>`);
+    if(st.loss)say.push(`<span${H('input')}>Loss eats the reflected power on its way back, so <b>higher loss reduces the SWR measured at the input</b>: ${fmt(Sin,3)}:1 at the radio, while the antenna is really at ${fmt(S,3)}:1.</span> <span${H('loss')}><b>High SWR increases loss</b> in a lossy line: ${fmt(tl,2)} dB in all, ${fmt(extra,2)} dB more than matched.</span>`);
+    else say.push(`<span${H('loss')}>Add some line loss: high SWR makes a lossy line lose more, and the loss hides the SWR at the radio.</span>`);
+    if(st.tuner&&!st.an){eq=`Tuner: radio sees <em>1:1</em>, line stays ${fmt(S,3)}:1`;say.unshift(`<span${H('tuner')}>An antenna tuner at the radio <b>increases power transfer from the transmitter to the feed line</b>. It does not touch the line: with 5:1 on the feed line and the tuner showing 1:1, the line is still at <b>5:1</b> (here ${fmt(S,3)}:1).</span>`)}
+    if(st.an){eq=`Analyzer: <em>${fmt(Sin,3)}:1</em>`;say.unshift(`<span${H('an')}>An <b>antenna analyzer</b> makes its own small signal, so no transmitter or receiver is needed: just connect <b>the antenna and feed line</b>.</span>`)}
+    if(!st.an&&!st.tuner)say.push(`<span${H('watt')}>A <b>directional wattmeter</b> reads forward and reflected power, so it gives you the <b>standing wave ratio</b>.</span>`);
+    {const E={refl:G<.02?'Matched: <em>no standing waves</em>':'Mismatch: <em>power reflects</em>',loss:'High SWR: <em>more line loss</em>',input:`Loss hides it: <em>${fmt(Sin,3)}:1</em> at the radio`,watt:'Directional wattmeter: <em>SWR</em>',an:'Analyzer: <em>antenna and feed line</em>',xfer:'Tuner: <em>more power into the feed line</em>',tuner:st.tuner?`Tuner: radio sees 1:1, line stays <em>${fmt(S,3)}:1</em>`:eq};if(E[st.focus])eq=E[st.focus]}
+    wsay(res,eq,say,v);
+  }
+  kit(el,c,D,draw,el.querySelector('.fsg'));
 };
 
 function coreHtml(c){

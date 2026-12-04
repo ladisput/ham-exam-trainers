@@ -1,0 +1,110 @@
+{
+ "id": "connectors",
+ "exam": "general",
+ "title": "RF connectors",
+ "idea": "Each connector has a frequency ceiling: RCA phono for audio and DC, BNC to about 4 GHz, SMA to several GHz, type N to 10 GHz and weatherproof.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Connector",
+    "Good to",
+    "Known for"
+   ],
+   [
+    "RCA phono",
+    "Low frequency, DC",
+    "Audio and accessory connections"
+   ],
+   [
+    "BNC",
+    "About 4 GHz",
+    "Small bayonet"
+   ],
+   [
+    "SMA",
+    "Several GHz",
+    "Small and threaded"
+   ],
+   [
+    "Type N",
+    "10 GHz",
+    "Moisture resistant"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "connector-chart",
+  "config": {
+   "presets": [
+    {
+     "q": "G6B04",
+     "pick": "bnc",
+     "f": 4000
+    },
+    {
+     "q": "G6B07",
+     "pick": "n",
+     "f": 10000
+    },
+    {
+     "q": "G6B11",
+     "pick": "sma",
+     "f": 5000
+    },
+    {
+     "q": "G6B12",
+     "pick": "rca",
+     "f": 0.001
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "BNC",
+   "how": "Bayonet: push and twist."
+  },
+  {
+   "term": "SMA",
+   "how": "Small and threaded."
+  },
+  {
+   "term": "Type N",
+   "how": "Larger, threaded, moisture resistant."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G6B04",
+   "wrong": "500 MHz",
+   "why": "BNC is good far higher: about 4 GHz."
+  },
+  {
+   "q": "G6B04",
+   "wrong": "40 GHz",
+   "why": "Nowhere near: about 4 GHz."
+  },
+  {
+   "q": "G6B07",
+   "wrong": "A nickel plated version of the PL-259",
+   "why": "Type N is its own weatherproof design, good to 10 GHz."
+  },
+  {
+   "q": "G6B11",
+   "wrong": "A type-S to type-M adaptor",
+   "why": "SMA is a small threaded connector, not an adaptor."
+  },
+  {
+   "q": "G6B12",
+   "wrong": "BNC",
+   "why": "BNC is an RF connector; low frequency and DC use RCA phono."
+  }
+ ],
+ "questions": [
+  "G6B04",
+  "G6B07",
+  "G6B11",
+  "G6B12"
+ ]
+}
