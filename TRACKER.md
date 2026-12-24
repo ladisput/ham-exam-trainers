@@ -150,12 +150,32 @@ plain scenario only where nothing can be varied, and the reason is recorded (CW 
 
 | # | Task | Status |
 |---|---|---|
-| X1 | Map Extra families into `families/extra/_index.json` | todo |
-| X2 | Build Extra family pages | todo |
+| X1 | Map Extra families into `families/extra/_index.json` | done |
+| X2 | Build Extra family pages | doing |
+
+### Extra families (88)
+
+All 599 questions are in a family (none in more than two). Question lists and each family's planned interaction are in
+`families/extra/_index.json`; `python3 tools/site.py status extra` shows which pages are built, so there is no status column here.
+
+| Category | Families |
+|---|---|
+| Math (10) | resonance, q-bandwidth, time-constants, phase-angle, admittance, impedance-plane, reactive-power, db-chains, mod-index, waveforms |
+| Circuits (14) | rf-parts, op-amps, gates, flip-flops, extra-amp-classes, amp-circuits, matching-networks, filter-types, regulators, power-conversion, fm-circuits, mixers-detectors, oscillators, pll-dds |
+| Rules (10) | band-edges, lf-bands, ships-abroad, control-links, emission-limits, special-places, allowed-or-not, space-telecommand, satellite-bands, ve-exams |
+| Safety (2) | rf-safety, tower-ground |
+| Operating (2) | transponders, contest-dx |
+| Digital (14) | fast-scan-tv, sstv, mesh, weak-signal-modes, aprs, hf-digital, sampling, adc-bits, dsp-filters, multiplexing, constellations, keying-bandwidth, codes-errors, afsk-imd |
+| Propagation (6) | em-waves, eme-meteor, ducts-aurora, tep-es-chordal, hf-paths, space-weather |
+| Instruments (3) | oscilloscope, spectrum-counters, vna |
+| Receivers (5) | noise-floor, strong-signals, dynamic-range, noise-tools, noise-hunt |
+| Components (9) | doping, transistors, diodes, extra-symbols, comparators-logic, crystals, cores, mmic-packages, opto |
+| Antennas (13) | antenna-basics, reading-patterns, antenna-modeling, phased-verticals, wire-antennas, takeoff-angle, dish-yagi, loaded-whips, antenna-matching, velocity-factor, line-stubs, smith-chart, receiving-antennas |
 
 ## Log
 
 - 2026-12-24 (R2, R3): abbreviations glossaries for General and Extra (Brooke's ask; replaces the 2026-11-24 "Technician only"). Band buttons now count plurals, and a glossary group can take `only` (see SPEC.md). The template change does nothing on Technician. After merge: republish General and Extra with their new `references/` files.
+- 2026-12-24 (Extra family map): 88 families covering all 599 questions. Pool still current: 4th errata, Feb 4 2026. New widgets now live in their own files (`app/widgets/`, see SPEC.md) and go only into the exams that use them, so Extra batches leave the Technician and General sites unchanged. New check: `tools/test_presets.py`.
 - 2026-12-04 (General finished): PRs #19, #20, #21 and #22 merged in order. Republished from main: General v7 (all 53 family pages), Technician v17, Extra v11 (template changed). General is still not on the public website (Brooke's call, 2026-11-18).
 - 2026-12-04 (General batch 11, PR general-batch11, built on general-batch10): Mobile, battery and solar power; exams, VEs and upgrades; remote operation, third party and ITU regions. All 53 General families are now built. New widgets: `power-bench` (solar cells in series and parallel at 0.5 V each, sun, series diode, charge controller for LiFePO4; lead-acid 10.5 V floor and internal resistance vs. current; a car with battery/alternator/aux socket, heavy or thin wire, and noise sources), `ve-timeline` (CSCE and /AG along a day slider with the 365-day mark; expired license credit and the 2-year grace period; who can be a VE and what they may give), `whose-rules` (remote control across borders, third-party traffic, 10 m repeater relay and automatic digital stations, ITU regions). Remote and third party got a hands-on situation builder instead of the planned plain scenario. Every preset clicked headless in light and dark at 390 px.
 - 2026-12-04 (General batch 10, PR general-batch10, built on general-batch9): Feed line types and loss, feed point impedance, radiation patterns, Yagi design and stacking, short and loaded antennas. New widgets: `line-builder` (parallel line Z0 from spacing and wire size; coax loss per 100 ft against frequency), `dipole-lab` (impedance vs. height, feed position to the end-fed limit, ground-plane radial slope, ground-mounted radials, H vs. V ground loss; simplified models), `pattern-viewer` (azimuth patterns for dipole at low or high angles, ground plane, halo, small loop, Yagi with front-to-back, Beverage), `yagi-builder` (elements, spacing, element diameter; stacking +3 dB and narrower elevation; gamma and hairpin; dBi vs. dBd), `mobile-whip` (short whip efficiency and bandwidth, coil, capacitance hat, screwdriver, corona ball; trap dipole and harmonics). Gains, beamwidths and impedances are illustrative models, matched to the pool's answers. Every preset clicked headless in light and dark at 390 px. Next batch: families 51-53.

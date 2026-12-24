@@ -1,0 +1,1401 @@
+{
+ "exam": "extra",
+ "families": [
+  {
+   "id": "resonance",
+   "title": "Resonance in series and parallel circuits",
+   "category": "math",
+   "widget": "RLC bench: sliders for R, L, C and frequency; the resonance peak, the current and the voltages across each part move live, series or parallel",
+   "questions": [
+    "E5A01",
+    "E5A02",
+    "E5A03",
+    "E5A04",
+    "E5A06",
+    "E5A07",
+    "E5A08",
+    "E5A10"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "q-bandwidth",
+   "title": "Q and bandwidth",
+   "category": "math",
+   "widget": "Resonance curve with frequency and Q sliders; the half-power points and bandwidth are marked, and internal voltage rises with Q",
+   "questions": [
+    "E5A05",
+    "E5A09",
+    "E5A11",
+    "E5A12",
+    "E5A13",
+    "E4B08",
+    "E9D08"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "time-constants",
+   "title": "Time constants: charging a capacitor",
+   "category": "math",
+   "widget": "RC charge and discharge curve with R and C combined in series or parallel, a time slider, plus the high-voltage supply's step-start and equalizing resistors",
+   "questions": [
+    "E5B01",
+    "E5B04",
+    "E7D14",
+    "E7D15"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "phase-angle",
+   "title": "Phase angle: who leads whom",
+   "category": "math",
+   "widget": "Two live waves and a phasor triangle; slide R, XL and XC and watch voltage lead or lag",
+   "questions": [
+    "E5B07",
+    "E5B08",
+    "E5B09",
+    "E5B10",
+    "E5B11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "admittance",
+   "title": "Admittance and susceptance: flip it over",
+   "category": "math",
+   "widget": "Impedance arrow beside its reciprocal; change the magnitude and angle and both turn",
+   "questions": [
+    "E5B02",
+    "E5B03",
+    "E5B05",
+    "E5B06",
+    "E5B12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "impedance-plane",
+   "title": "Plotting impedance: rectangular and polar",
+   "category": "math",
+   "widget": "Impedance plane with R, L, C and frequency sliders dropping a point; matched to the pool's Figure E5-1",
+   "questions": [
+    "E5C01",
+    "E5C02",
+    "E5C03",
+    "E5C04",
+    "E5C05",
+    "E5C06",
+    "E5C07",
+    "E5C08",
+    "E5C09",
+    "E5C10",
+    "E5C11",
+    "E5C12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "reactive-power",
+   "title": "Real power vs. reactive power",
+   "category": "math",
+   "widget": "Voltage, current and power waves with a phase slider: energy sloshing back shows below the line",
+   "questions": [
+    "E5D03",
+    "E5D09",
+    "E5D11",
+    "E5D12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "rf-parts",
+   "title": "What parts really do at RF",
+   "category": "circuits",
+   "widget": "Frequency slider on a wire, a capacitor and a coil: skin depth, lead reactance and self-resonance appear as it rises",
+   "questions": [
+    "E5D01",
+    "E5D02",
+    "E5D04",
+    "E5D05",
+    "E5D06",
+    "E5D07",
+    "E5D08",
+    "E5D10"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "db-chains",
+   "title": "ERP, EIRP and link margin",
+   "category": "math",
+   "widget": "Staircase of gains and losses in dB that ends in watts, or in margin at a receiver",
+   "questions": [
+    "E4D12",
+    "E4D13",
+    "E9A02",
+    "E9A03",
+    "E9A06",
+    "E9A07",
+    "E9A12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "mod-index",
+   "title": "Modulation index and deviation ratio",
+   "category": "math",
+   "widget": "FM signal with deviation and audio sliders; the ratio is worked live and shown on the wave",
+   "questions": [
+    "E8B01",
+    "E8B02",
+    "E8B03",
+    "E8B04",
+    "E8B05",
+    "E8B06",
+    "E8B09"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "op-amps",
+   "title": "Op-amps: gain set by two resistors",
+   "category": "circuits",
+   "widget": "Working inverting amplifier: slide R1, RF and the input and watch the output; add a capacitor to make it a filter",
+   "questions": [
+    "E7G01",
+    "E7G02",
+    "E7G03",
+    "E7G04",
+    "E7G05",
+    "E7G06",
+    "E7G07",
+    "E7G08",
+    "E7G09",
+    "E7G10",
+    "E7G11",
+    "E7G12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "band-edges",
+   "title": "Band edges: where the sideband lands",
+   "category": "rules",
+   "widget": "Tuner with a carrier, a sideband and a bandwidth slider against the band edge",
+   "questions": [
+    "E1A01",
+    "E1A02",
+    "E1A03",
+    "E1A04",
+    "E1A06",
+    "E1B02",
+    "E1C01"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "lf-bands",
+   "title": "The 2200 and 630 meter bands",
+   "category": "rules",
+   "widget": "Station planner: EIRP dial against each band's limit, distance to a power line system, UTC notice and a day counter",
+   "questions": [
+    "E1A07",
+    "E1A09",
+    "E1C03",
+    "E1C07",
+    "E1C12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "ships-abroad",
+   "title": "Ships, planes and operating abroad",
+   "category": "rules",
+   "widget": "World map: move your station onto a ship, into Europe or the Americas and see which paper you need",
+   "questions": [
+    "E1A05",
+    "E1A10",
+    "E1A11",
+    "E1C02",
+    "E1C04",
+    "E1C06",
+    "E1C11",
+    "E1F02"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "control-links",
+   "title": "Automatic and remote control",
+   "category": "rules",
+   "widget": "Station chain with switches: who sent it, break the control link, watch the 3-minute timer and the latency",
+   "questions": [
+    "E1A08",
+    "E1C05",
+    "E1C08",
+    "E1F10",
+    "E2C01",
+    "E2C12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "emission-limits",
+   "title": "Spurious emissions and amplifier certification",
+   "category": "rules",
+   "widget": "Spectrum with a spur whose level slides against the 43 dB line, plus the amplifier rule tests",
+   "questions": [
+    "E1B01",
+    "E1C09",
+    "E1C10",
+    "E1F03",
+    "E1F11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "special-places",
+   "title": "Places with special rules",
+   "category": "rules",
+   "widget": "Map with a movable station: Line A, the Quiet Zone, an FCC monitoring post, an airport, a zoning board",
+   "questions": [
+    "E1B03",
+    "E1B04",
+    "E1B05",
+    "E1B06",
+    "E1B07",
+    "E1B08",
+    "E1B11",
+    "E1F04",
+    "E1F05"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "allowed-or-not",
+   "title": "Allowed or prohibited?",
+   "category": "rules",
+   "widget": "Rule switch: pick a transmission, change one condition at a time and watch it turn legal or not",
+   "questions": [
+    "E1B09",
+    "E1B10",
+    "E1D02",
+    "E1F01",
+    "E1F06",
+    "E1F07",
+    "E1F08",
+    "E1F09"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "space-telecommand",
+   "title": "Telemetry, telecommand and Earth stations",
+   "category": "rules",
+   "widget": "Ground to space diagram: pick who is transmitting and what, up to a satellite, a balloon or a model craft",
+   "questions": [
+    "E1D01",
+    "E1D03",
+    "E1D04",
+    "E1D05",
+    "E1D06",
+    "E1D10",
+    "E1D11",
+    "E1D12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "satellite-bands",
+   "title": "Satellite bands and mode letters",
+   "category": "rules",
+   "widget": "Band chart with uplink and downlink pickers that spell out the mode designator",
+   "questions": [
+    "E1D07",
+    "E1D08",
+    "E1D09",
+    "E2A04",
+    "E2A05",
+    "E2A09"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "ve-exams",
+   "title": "Running an exam session as a VE",
+   "category": "rules",
+   "widget": "Exam session you step through: relatives, a rule breaker, a pass, a fail, and where the papers go",
+   "questions": [
+    "E1E01",
+    "E1E02",
+    "E1E03",
+    "E1E04",
+    "E1E05",
+    "E1E06",
+    "E1E07",
+    "E1E08",
+    "E1E09",
+    "E1E10",
+    "E1E11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "rf-safety",
+   "title": "RF exposure: whose job, and which limit",
+   "category": "safety",
+   "widget": "Limit curve against frequency with several transmitters on one site and the 5 percent rule",
+   "questions": [
+    "E0A02",
+    "E0A03",
+    "E0A04",
+    "E0A05",
+    "E0A06",
+    "E0A08",
+    "E0A09",
+    "E0A10"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "tower-ground",
+   "title": "Tower climbing, grounding and lightning",
+   "category": "safety",
+   "widget": "Climb the tower a step at a time moving two lanyards; then strike the station and see where the current goes",
+   "questions": [
+    "E0A01",
+    "E0A07",
+    "E0A11",
+    "E0A12",
+    "E4E13",
+    "E4E14"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "transponders",
+   "title": "Satellites: orbits and transponders",
+   "category": "operating",
+   "widget": "Pass viewer and an inverting transponder: tune the uplink and the downlink moves the other way, too much power robs everyone",
+   "questions": [
+    "E2A01",
+    "E2A02",
+    "E2A03",
+    "E2A06",
+    "E2A07",
+    "E2A08",
+    "E2A10",
+    "E2A11",
+    "E2A12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "fast-scan-tv",
+   "title": "Fast-scan and digital TV",
+   "category": "digital",
+   "widget": "TV raster you can slow down (odd lines, then even), a vestigial sideband spectrum and a coding-rate slider",
+   "questions": [
+    "E2B01",
+    "E2B02",
+    "E2B03",
+    "E2B05",
+    "E2B06",
+    "E2B07",
+    "E2B08"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "sstv",
+   "title": "Slow-scan TV",
+   "category": "digital",
+   "widget": "Tone to picture: slide the tone and paint the brightness, line by line, colour by colour",
+   "questions": [
+    "E2B04",
+    "E2B09",
+    "E2B10",
+    "E2B11",
+    "E2B12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "contest-dx",
+   "title": "Contests, DX and logging",
+   "category": "operating",
+   "widget": "Contest desk: pick a band, work a split pileup, then send the log and the confirmation to the right place",
+   "questions": [
+    "E2C02",
+    "E2C03",
+    "E2C05",
+    "E2C06",
+    "E2C07",
+    "E2C08",
+    "E2C10",
+    "E2C11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "mesh",
+   "title": "Mesh networks",
+   "category": "digital",
+   "widget": "Mesh of routers on a hill: add and remove nodes and watch them discover each other and link",
+   "questions": [
+    "E1F09",
+    "E2C04",
+    "E2C09",
+    "E8C14",
+    "E8C15"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "weak-signal-modes",
+   "title": "WSJT-X modes: pick the right one",
+   "category": "digital",
+   "widget": "Signal-strength slider and path picker (moon, meteor, HF): which mode still decodes, on a clock of timed slots",
+   "questions": [
+    "E2D01",
+    "E2D02",
+    "E2D03",
+    "E2D05",
+    "E2D06",
+    "E2D09",
+    "E2E02",
+    "E2E03",
+    "E2E04",
+    "E2E05",
+    "E2E06",
+    "E2E07"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "aprs",
+   "title": "APRS and packet paths",
+   "category": "digital",
+   "widget": "Digipeater map: send a beacon with a WIDE path and watch the hops count down",
+   "questions": [
+    "E2D04",
+    "E2D07",
+    "E2D08",
+    "E2D10",
+    "E2D11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "hf-digital",
+   "title": "HF digital modes side by side",
+   "category": "digital",
+   "widget": "Bandwidth, speed and features on one spectrum; pick a job (binary file, narrowest, fastest) and see which mode fits",
+   "questions": [
+    "E2E01",
+    "E2E08",
+    "E2E09",
+    "E2E10",
+    "E2E11",
+    "E2E12",
+    "E2E13"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "em-waves",
+   "title": "Electromagnetic waves and polarization",
+   "category": "propagation",
+   "widget": "A 3D wave: turn the polarization from linear to circular and slow it with a denser medium",
+   "questions": [
+    "E3A04",
+    "E3A05",
+    "E3A10",
+    "E3A14",
+    "E3B04",
+    "E3B13"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "eme-meteor",
+   "title": "Moonbounce and meteor scatter",
+   "category": "propagation",
+   "widget": "Moon distance and libration on one tab, a meteor trail in the E region with a band slider on the other",
+   "questions": [
+    "E3A01",
+    "E3A02",
+    "E3A03",
+    "E3A08",
+    "E3A09",
+    "E2D06"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "ducts-aurora",
+   "title": "Ducts, aurora and the radio horizon",
+   "category": "propagation",
+   "widget": "Path over water with an inversion slider, an aurora that smears voice but not CW, and a horizon ruler",
+   "questions": [
+    "E3A07",
+    "E3A11",
+    "E3A12",
+    "E3A13",
+    "E3C03",
+    "E3C06"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "tep-es-chordal",
+   "title": "TEP, sporadic E and chordal hops",
+   "category": "propagation",
+   "widget": "Globe cross-section: slide distance, hour and season to open each path",
+   "questions": [
+    "E3B01",
+    "E3B02",
+    "E3B03",
+    "E3B09",
+    "E3B10",
+    "E3B11",
+    "E3B12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "hf-paths",
+   "title": "HF paths: hour, band and angle",
+   "category": "propagation",
+   "widget": "Day and night globe with band and elevation sliders showing hop length and absorption",
+   "questions": [
+    "E3A06",
+    "E3B05",
+    "E3B06",
+    "E3B07",
+    "E3B08",
+    "E3C11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "space-weather",
+   "title": "Reading space weather",
+   "category": "propagation",
+   "widget": "Space-weather panel: Bz needle north or south, flare class, G scale, K index and what each does to the bands",
+   "questions": [
+    "E3C01",
+    "E3C02",
+    "E3C04",
+    "E3C05",
+    "E3C07",
+    "E3C08",
+    "E3C09",
+    "E3C10",
+    "E3C12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "oscilloscope",
+   "title": "Using an oscilloscope",
+   "category": "instruments",
+   "widget": "Scope with a probe trimmer, a sample-rate slider that aliases, and trigger choices",
+   "questions": [
+    "E4A01",
+    "E4A04",
+    "E4A06",
+    "E4A09",
+    "E4A10"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "spectrum-counters",
+   "title": "Spectrum analyzers, counters and meters",
+   "category": "instruments",
+   "widget": "Two-tone test on a spectrum analyzer, a counter with a prescaler and a time-base error, and a loaded voltmeter",
+   "questions": [
+    "E4A02",
+    "E4A03",
+    "E4A05",
+    "E4B01",
+    "E4B02",
+    "E4B10"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "vna",
+   "title": "Antenna analyzers and S parameters",
+   "category": "instruments",
+   "widget": "Two-port analyzer: put a load or a filter on it, read S11 and S21, and calibrate with open, short and 50 ohms",
+   "questions": [
+    "E4A07",
+    "E4A08",
+    "E4A11",
+    "E4B03",
+    "E4B04",
+    "E4B05",
+    "E4B06",
+    "E4B07",
+    "E4B09",
+    "E4B11",
+    "E9E07"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "noise-floor",
+   "title": "Noise floor, noise figure and MDS",
+   "category": "receivers",
+   "widget": "Noise floor thermometer in dBm: slide bandwidth, noise figure and attenuation",
+   "questions": [
+    "E4C04",
+    "E4C05",
+    "E4C06",
+    "E4C07",
+    "E4C10",
+    "E4C11",
+    "E4D14"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "strong-signals",
+   "title": "Phase noise, roofing filters and preselectors",
+   "category": "receivers",
+   "widget": "Receiver chain with a strong neighbour: move the filter, dirty the oscillator, overload the converter",
+   "questions": [
+    "E4C01",
+    "E4C02",
+    "E4C03",
+    "E4C08",
+    "E4C09",
+    "E4C12",
+    "E4C13",
+    "E4C14",
+    "E4D09"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "dynamic-range",
+   "title": "Dynamic range and intermodulation",
+   "category": "receivers",
+   "widget": "Input-output graph: signal and third-order lines climb to the intercept point; blocking point and noise floor marked",
+   "questions": [
+    "E4D01",
+    "E4D02",
+    "E4D03",
+    "E4D04",
+    "E4D06",
+    "E4D07",
+    "E4D08",
+    "E4D10",
+    "E4D11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "noise-tools",
+   "title": "Blankers, notch filters and noise reduction",
+   "category": "receivers",
+   "widget": "Receiver audio with pulses, hiss or a carrier; switch each tool on and see what it removes and what it harms",
+   "questions": [
+    "E4E01",
+    "E4E02",
+    "E4E03",
+    "E4E09",
+    "E7F02"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "noise-hunt",
+   "title": "Finding the source of interference",
+   "category": "receivers",
+   "widget": "Noise detective: read the pattern on the waterfall, pick the source, then fit the right cure",
+   "questions": [
+    "E4E04",
+    "E4E05",
+    "E4E06",
+    "E4E07",
+    "E4E08",
+    "E4E10",
+    "E4E11",
+    "E4E12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "doping",
+   "title": "Doping, junctions and materials",
+   "category": "components",
+   "widget": "Crystal you dope with donors or acceptors, then a junction whose depletion region widens as you reverse the bias",
+   "questions": [
+    "E6A01",
+    "E6A02",
+    "E6A03",
+    "E6A04",
+    "E6E01",
+    "E6E03"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "transistors",
+   "title": "Transistor behaviour: beta, cutoff, depletion",
+   "category": "components",
+   "widget": "Curve tracer: base current or gate voltage slider, beta worked live, gain falling with frequency",
+   "questions": [
+    "E6A05",
+    "E6A06",
+    "E6A07",
+    "E6A08",
+    "E6A09",
+    "E6A12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "diodes",
+   "title": "Diode types and their jobs",
+   "category": "components",
+   "widget": "Curve tracer that swaps diodes: forward drop, Zener voltage, varactor capacitance, PIN attenuation",
+   "questions": [
+    "E6B01",
+    "E6B02",
+    "E6B03",
+    "E6B04",
+    "E6B05",
+    "E6B06",
+    "E6B07",
+    "E6B08",
+    "E6B09",
+    "E6B11",
+    "E7D03"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "extra-symbols",
+   "title": "Schematic symbols (Figures E6-1, E6-2, E6-3)",
+   "category": "components",
+   "widget": "Figure explorer (built for Technician) on the pool's three figures; a fixed drawing, nothing to vary",
+   "questions": [
+    "E6A10",
+    "E6A11",
+    "E6B10",
+    "E6C08",
+    "E6C10",
+    "E6C11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "comparators-logic",
+   "title": "Comparators and logic families",
+   "category": "components",
+   "widget": "Noisy input into a comparator with a hysteresis slider, then a gate input with threshold, pull-up and tri-state",
+   "questions": [
+    "E6C01",
+    "E6C02",
+    "E6C03",
+    "E6C04",
+    "E6C05",
+    "E6C06",
+    "E6C07",
+    "E6C09"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "crystals",
+   "title": "Quartz crystals and piezoelectricity",
+   "category": "components",
+   "widget": "Squeeze the crystal for a voltage, apply a voltage to flex it, and sweep its equivalent circuit",
+   "questions": [
+    "E6D01",
+    "E6D02",
+    "E6D03",
+    "E7C09",
+    "E7H12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "cores",
+   "title": "Inductor cores: ferrite, powdered iron, brass",
+   "category": "components",
+   "widget": "Wind a core: turns, material and current sliders with inductance, heating and saturation",
+   "questions": [
+    "E6D04",
+    "E6D05",
+    "E6D06",
+    "E6D08",
+    "E6D09",
+    "E6D10",
+    "E6D11",
+    "E6D12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "mmic-packages",
+   "title": "MMICs and chip packages",
+   "category": "components",
+   "widget": "Swap packages while frequency rises: lead inductance grows, and an MMIC on microstrip gets its supply",
+   "questions": [
+    "E6E02",
+    "E6E04",
+    "E6E05",
+    "E6E06",
+    "E6E07",
+    "E6E08",
+    "E6E09",
+    "E6E10",
+    "E6E11",
+    "E6E12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "opto",
+   "title": "Light and semiconductors",
+   "category": "components",
+   "widget": "Light slider on a solar cell, a photoconductor, an optocoupler and a shaft encoder",
+   "questions": [
+    "E6F01",
+    "E6F02",
+    "E6F03",
+    "E6F04",
+    "E6F05",
+    "E6F06",
+    "E6F07",
+    "E6F08",
+    "E6F09",
+    "E6F10",
+    "E6F11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "gates",
+   "title": "Logic gates and truth tables",
+   "category": "circuits",
+   "widget": "Gate you switch between NAND, OR and XNOR with live inputs and its truth table",
+   "questions": [
+    "E7A07",
+    "E7A08",
+    "E7A09",
+    "E7A10",
+    "E7A11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "flip-flops",
+   "title": "Flip-flops, counters and multivibrators",
+   "category": "circuits",
+   "widget": "Pulse train through 1 to 4 flip-flops, a decade counter, and one-shot vs. free-running timing",
+   "questions": [
+    "E7A01",
+    "E7A02",
+    "E7A03",
+    "E7A04",
+    "E7A05",
+    "E7A06"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "extra-amp-classes",
+   "title": "Amplifier classes: A, AB, C and D",
+   "category": "circuits",
+   "widget": "Load line with a bias slider, conduction angle, efficiency and a switching stage with its filter",
+   "questions": [
+    "E7B01",
+    "E7B02",
+    "E7B03",
+    "E7B04",
+    "E7B07",
+    "E7B08"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "amp-circuits",
+   "title": "Amplifier circuits part by part",
+   "category": "circuits",
+   "widget": "Common emitter stage from Figure E7-1 you can change part by part, beside an emitter follower and a grounded grid stage",
+   "questions": [
+    "E7B05",
+    "E7B06",
+    "E7B09",
+    "E7B10",
+    "E7B11",
+    "E7B12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "matching-networks",
+   "title": "Pi, T and Pi-L networks",
+   "category": "circuits",
+   "widget": "Build the network from coils and capacitors and see its response and its match",
+   "questions": [
+    "E7C01",
+    "E7C02",
+    "E7C03",
+    "E7C04",
+    "E7C07"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "filter-types",
+   "title": "Filter types and shape factor",
+   "category": "circuits",
+   "widget": "Response curves to overlay: Chebyshev ripple, elliptical notches, cavity and helical, with a shape factor readout",
+   "questions": [
+    "E7C05",
+    "E7C06",
+    "E7C08",
+    "E7C10",
+    "E7C11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "regulators",
+   "title": "Voltage regulators",
+   "category": "circuits",
+   "widget": "Regulator bench: slide input voltage and load; series, shunt and switching, with heat and dropout shown, plus Figure E7-2",
+   "questions": [
+    "E7D01",
+    "E7D02",
+    "E7D04",
+    "E7D05",
+    "E7D06",
+    "E7D07",
+    "E7D08",
+    "E7D12",
+    "E7D13"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "power-conversion",
+   "title": "Batteries, inverters and switching supplies",
+   "category": "circuits",
+   "widget": "Battery run-time calculator, switching frequency against transformer size, and a solar inverter",
+   "questions": [
+    "E7D09",
+    "E7D10",
+    "E7D11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "fm-circuits",
+   "title": "FM circuits: modulator to discriminator",
+   "category": "circuits",
+   "widget": "FM chain: vary the capacitance, add pre-emphasis, tune the discriminator",
+   "questions": [
+    "E7E01",
+    "E7E02",
+    "E7E03",
+    "E7E05",
+    "E7E06"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "mixers-detectors",
+   "title": "Mixers, SSB and detectors",
+   "category": "circuits",
+   "widget": "Mixer with two sliders and an overdrive knob, a balanced modulator plus filter, and an envelope or product detector",
+   "questions": [
+    "E7E04",
+    "E7E07",
+    "E7E08",
+    "E7E09",
+    "E7E10",
+    "E7E11",
+    "E7F03",
+    "E7F04"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "sampling",
+   "title": "Sampling rate, aliasing and decimation",
+   "category": "digital",
+   "widget": "Sample dots on a wave: slide the rate below twice the frequency and a false wave appears",
+   "questions": [
+    "E7F01",
+    "E7F05",
+    "E7F08",
+    "E7F09",
+    "E7F10",
+    "E4A06"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "adc-bits",
+   "title": "Bits, dither and converters",
+   "category": "digital",
+   "widget": "Staircase on a wave with a bits slider, dither, reference voltage and the output filter",
+   "questions": [
+    "E7F06",
+    "E7F11",
+    "E8A02",
+    "E8A04",
+    "E8A08",
+    "E8A09",
+    "E8A10",
+    "E8A11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "dsp-filters",
+   "title": "DSP filters and the FFT",
+   "category": "digital",
+   "widget": "Taps slider sharpening a filter, and a time view flipping to a frequency view",
+   "questions": [
+    "E7F07",
+    "E7F12",
+    "E7F13",
+    "E7F14",
+    "E8A03"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "waveforms",
+   "title": "Square waves, true RMS and PEP",
+   "category": "math",
+   "widget": "Add odd harmonics one by one to build a square wave; meter true RMS and a voice's peak to average",
+   "questions": [
+    "E8A01",
+    "E8A05",
+    "E8A06",
+    "E8A07"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "oscillators",
+   "title": "Oscillators and drift",
+   "category": "circuits",
+   "widget": "Three feedback circuits with the feedback path lit, then warm it, tap it and load the crystal",
+   "questions": [
+    "E7H01",
+    "E7H02",
+    "E7H04",
+    "E7H05",
+    "E7H07",
+    "E7H08",
+    "E7H12",
+    "E7H13"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "pll-dds",
+   "title": "PLL and direct digital synthesis",
+   "category": "circuits",
+   "widget": "Loop that hunts for lock as you change the divider, and a phase wheel stepping through a sine table",
+   "questions": [
+    "E7H03",
+    "E7H06",
+    "E7H09",
+    "E7H10",
+    "E7H11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "multiplexing",
+   "title": "OFDM, FDM, TDM and spread spectrum",
+   "category": "digital",
+   "widget": "Time-frequency grid that you fill by each method; hop or spread the signal and add interference",
+   "questions": [
+    "E8B07",
+    "E8B08",
+    "E8B10",
+    "E8B11",
+    "E8D01",
+    "E8D02",
+    "E8D03"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "constellations",
+   "title": "QAM, symbols and data rate",
+   "category": "digital",
+   "widget": "Constellation you step through symbol by symbol, with noise and bits per symbol",
+   "questions": [
+    "E8C01",
+    "E8C02",
+    "E8C10",
+    "E8C11",
+    "E8C13",
+    "E2B07"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "keying-bandwidth",
+   "title": "Bandwidth of CW and data, and key clicks",
+   "category": "digital",
+   "widget": "Keying edge slider with its spectrum, plus speed, shift and baud calculators",
+   "questions": [
+    "E8C03",
+    "E8C04",
+    "E8C05",
+    "E8C06",
+    "E8C07",
+    "E8C12",
+    "E8D04",
+    "E8D05"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "codes-errors",
+   "title": "Gray code, parity, ARQ, Baudot and ASCII",
+   "category": "digital",
+   "widget": "Bit switches: flip one bit and see parity catch it, count in Gray code, type in Baudot or ASCII",
+   "questions": [
+    "E8C08",
+    "E8C09",
+    "E8D06",
+    "E8D10",
+    "E8D11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "afsk-imd",
+   "title": "Overdriven AFSK and IMD",
+   "category": "digital",
+   "widget": "Audio level slider with a spectrum: the side tones rise past -30 dB",
+   "questions": [
+    "E8D07",
+    "E8D08",
+    "E8D09"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "antenna-basics",
+   "title": "Isotropic radiators, efficiency and ground",
+   "category": "antennas",
+   "widget": "Antenna with radiation and loss resistance sliders, radials and soil, and a Fresnel zone by band",
+   "questions": [
+    "E9A01",
+    "E9A04",
+    "E9A05",
+    "E9A08",
+    "E9A09",
+    "E9A10",
+    "E9A11",
+    "E9B07"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "reading-patterns",
+   "title": "Reading antenna patterns (Figures E9-1, E9-2)",
+   "category": "antennas",
+   "widget": "Pattern with a movable cursor: read beamwidth, front-to-back, front-to-side and elevation",
+   "questions": [
+    "E9B01",
+    "E9B02",
+    "E9B03",
+    "E9B04",
+    "E9B05",
+    "E9B06"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "antenna-modeling",
+   "title": "Antenna modeling and the far field",
+   "category": "antennas",
+   "widget": "Wire cut into segments with a slider; the current steps smooth out and the impedance settles",
+   "questions": [
+    "E9B08",
+    "E9B09",
+    "E9B10",
+    "E9B11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "phased-verticals",
+   "title": "Phased verticals",
+   "category": "antennas",
+   "widget": "Two verticals with spacing and phase sliders and a live pattern",
+   "questions": [
+    "E9C01",
+    "E9C02",
+    "E9C03",
+    "E9E11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "wire-antennas",
+   "title": "Wire antennas by name",
+   "category": "antennas",
+   "widget": "Wire you lengthen, fold, end-feed or terminate; its name, pattern and impedance follow",
+   "questions": [
+    "E9C04",
+    "E9C05",
+    "E9C06",
+    "E9C07",
+    "E9C08",
+    "E9C09",
+    "E9C10",
+    "E9C12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "takeoff-angle",
+   "title": "Takeoff angle: height, slope and seawater",
+   "category": "antennas",
+   "widget": "Elevation pattern with height, slope and ground type",
+   "questions": [
+    "E9C11",
+    "E9C13",
+    "E9C14"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "dish-yagi",
+   "title": "Dishes, crossed Yagis and parasitic elements",
+   "category": "antennas",
+   "widget": "Dish gain against frequency, two crossed Yagis with a phase slider, and element length on a Yagi",
+   "questions": [
+    "E9D01",
+    "E9D02",
+    "E9D05",
+    "E9D11",
+    "E9D12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "loaded-whips",
+   "title": "Short antennas and loading coils",
+   "category": "antennas",
+   "widget": "Short whip: slide its length and move the coil; reactance, radiation resistance, efficiency and bandwidth respond",
+   "questions": [
+    "E9D03",
+    "E9D04",
+    "E9D06",
+    "E9D07",
+    "E9D09",
+    "E9D10"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "antenna-matching",
+   "title": "Gamma, hairpin, stub and Q-section matches",
+   "category": "antennas",
+   "widget": "Matching bench: choose a method, adjust it and bring the SWR down",
+   "questions": [
+    "E9E01",
+    "E9E02",
+    "E9E03",
+    "E9E04",
+    "E9E05",
+    "E9E06",
+    "E9E08",
+    "E9E09"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "velocity-factor",
+   "title": "Velocity factor and line length",
+   "category": "antennas",
+   "widget": "Pulse racing down air and coax; slide the dielectric and frequency to get the physical length",
+   "questions": [
+    "E9F01",
+    "E9F02",
+    "E9F03",
+    "E9F05",
+    "E9F06",
+    "E9F07",
+    "E9F08"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "line-stubs",
+   "title": "Shorted and open line sections",
+   "category": "antennas",
+   "widget": "Line length slider with the end open or shorted; the input impedance swings from short to open",
+   "questions": [
+    "E9F04",
+    "E9F09",
+    "E9F10",
+    "E9F11",
+    "E9F12"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "smith-chart",
+   "title": "The Smith chart",
+   "category": "antennas",
+   "widget": "Live Smith chart: move an impedance, turn around the chart by line length, draw the SWR circle",
+   "questions": [
+    "E9G01",
+    "E9G02",
+    "E9G03",
+    "E9G04",
+    "E9G05",
+    "E9G06",
+    "E9G07",
+    "E9G08",
+    "E9G09",
+    "E9G10",
+    "E9G11"
+   ],
+   "status": "todo"
+  },
+  {
+   "id": "receiving-antennas",
+   "title": "Receiving loops, Beverages and direction finding",
+   "category": "antennas",
+   "widget": "Loop you rotate for its null, a sense antenna that makes a cardioid, and a terminated Beverage",
+   "questions": [
+    "E9H01",
+    "E9H02",
+    "E9H03",
+    "E9H04",
+    "E9H05",
+    "E9H06",
+    "E9H07",
+    "E9H08",
+    "E9H09",
+    "E9H10",
+    "E9H11"
+   ],
+   "status": "todo"
+  }
+ ]
+}

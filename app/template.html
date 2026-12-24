@@ -285,6 +285,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .circ .twppl{fill:none;stroke:var(--ink);stroke-width:2}.circ .twppl.off{stroke:var(--mute);opacity:.35;stroke-dasharray:3 3}.circ .twppl.hot{stroke:var(--blue);stroke-width:2.5}
 .circ .twcp{fill:var(--blue);opacity:.12;stroke:var(--blue);stroke-dasharray:4 3}.circ .twsky{fill:var(--blue);opacity:.08}
 /*TWC-END*/
+/*WIDGET-CSS*/
 </style>
 </head>
 <body style="--call-size:{{callSize}};--call-w:{{callWidth}}">
@@ -5326,6 +5327,7 @@ async function showFam(id){
 /* ---- Reference pages ----
    Look-up pages that are not tied to any question (no "Still confused?" button, no drill). references/_index.json lists them;
    each page is references/<id>.json with a `kind`; REFS[kind](doc) returns its cards. Shown in #fam like a family page. */
+/*WIDGET-MODULES*/
 const REFS={};
 /* Words in a question and its answers, as the glossary check in tools/site.py sees them: whole tokens and their
    -/ parts, leading digits and trailing periods dropped (120V -> V, U.S. -> U.S). */
