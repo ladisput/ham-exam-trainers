@@ -1,0 +1,112 @@
+{
+ "id": "loaded-whips",
+ "exam": "extra",
+ "title": "Short antennas and loading coils",
+ "idea": "A short whip looks like a capacitor and barely radiates. Loading makes it resonant, at a price in efficiency and bandwidth.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Change",
+    "Result"
+   ],
+   [
+    "Below resonant frequency",
+    "Radiation resistance decreases"
+   ],
+   [
+    "Add a loading coil",
+    "Cancels the capacitive reactance; bandwidth decreases"
+   ],
+   [
+    "Coil near the center",
+    "Most efficient place"
+   ],
+   [
+    "High reactance-to-resistance coil",
+    "Maximizes efficiency"
+   ],
+   [
+    "Top loading",
+    "Improves radiation efficiency"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-loaded-whips",
+  "config": {
+   "presets": [
+    {
+     "q": "E9D10",
+     "f": 4,
+     "coil": false
+    },
+    {
+     "q": "E9D09",
+     "f": 7
+    },
+    {
+     "q": "E9D03",
+     "f": 7,
+     "p": 50
+    },
+    {
+     "q": "E9D04",
+     "f": 7,
+     "p": 50,
+     "Q": 500
+    },
+    {
+     "q": "E9D06",
+     "f": 7,
+     "p": 50
+    },
+    {
+     "q": "E9D07",
+     "f": 7,
+     "hat": true
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9D03",
+   "wrong": "As low as possible on the vertical radiator",
+   "why": "Easy to mount, but then the current starts tapering right at the bottom."
+  },
+  {
+   "q": "E9D04",
+   "wrong": "To minimize the Q",
+   "why": "A high ratio of reactance to resistance is a high Q."
+  },
+  {
+   "q": "E9D06",
+   "wrong": "It is unchanged if the loading coil is located at the feed point",
+   "why": "Where the coil sits makes no difference to this one. Loaded and short means narrow."
+  },
+  {
+   "q": "E9D09",
+   "wrong": "To lower the losses",
+   "why": "The coil adds loss. It is there for resonance."
+  },
+  {
+   "q": "E9D10",
+   "wrong": "Radiation resistance increases",
+   "why": "It shrinks with electrical length, and lower frequency means electrically shorter."
+  },
+  {
+   "q": "E9D07",
+   "wrong": "Lower Q",
+   "why": "The exam wants the benefit in efficiency."
+  }
+ ],
+ "questions": [
+  "E9D03",
+  "E9D04",
+  "E9D06",
+  "E9D07",
+  "E9D09",
+  "E9D10"
+ ]
+}

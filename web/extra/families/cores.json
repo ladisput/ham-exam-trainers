@@ -1,0 +1,140 @@
+{
+ "id": "cores",
+ "exam": "extra",
+ "title": "Inductor cores: ferrite, powdered iron, brass",
+ "idea": "Permeability is what a core brings: more of it means more inductance per turn. Ferrite has the most, powdered iron is the steadiest, brass takes inductance away.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Core",
+    "Known for"
+   ],
+   [
+    "Ferrite",
+    "Fewest turns; beads stop VHF/UHF parasitics"
+   ],
+   [
+    "Powdered iron",
+    "Best temperature stability"
+   ],
+   [
+    "Brass",
+    "Lowers the inductance"
+   ],
+   [
+    "Thin layers",
+    "Less eddy current loss"
+   ],
+   [
+    "Toroid",
+    "Keeps its field inside"
+   ],
+   [
+    "Too much flux",
+    "Saturation"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-cores",
+  "config": {
+   "presets": [
+    {
+     "q": "E6D05",
+     "tab": "w",
+     "m": "fe",
+     "n": 5
+    },
+    {
+     "q": "E6D06",
+     "tab": "w",
+     "m": "pi",
+     "n": 45
+    },
+    {
+     "q": "E6D11",
+     "tab": "w",
+     "m": "br",
+     "n": 20
+    },
+    {
+     "q": "E6D12",
+     "tab": "sat",
+     "i": 3
+    },
+    {
+     "q": "E6D04",
+     "tab": "lam",
+     "lay": 6
+    },
+    {
+     "q": "E6D08",
+     "tab": "tc"
+    },
+    {
+     "q": "E6D10",
+     "tab": "sh",
+     "k": "tor"
+    },
+    {
+     "q": "E6D09",
+     "tab": "bd",
+     "bead": true
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Ferrite",
+   "how": "High permeability, few turns, drifts with heat."
+  },
+  {
+   "term": "Powdered iron",
+   "how": "Lower permeability, more turns, very steady."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E6D05",
+   "wrong": "Ferrite cores generally have better temperature stability",
+   "why": "That is powdered iron. Ferrite saves turns."
+  },
+  {
+   "q": "E6D06",
+   "wrong": "Permittivity",
+   "why": "One letter group away. Permittivity is for capacitors."
+  },
+  {
+   "q": "E6D08",
+   "wrong": "Ferrite",
+   "why": "Ferrite drifts a lot with heat."
+  },
+  {
+   "q": "E6D10",
+   "wrong": "Toroidal cores make it easier to couple the magnetic energy into other components",
+   "why": "The opposite. The field stays in the ring."
+  },
+  {
+   "q": "E6D11",
+   "wrong": "Ferrite",
+   "why": "Ferrite raises inductance."
+  },
+  {
+   "q": "E6D12",
+   "wrong": "Operation at too high a frequency",
+   "why": "Saturation is about flux, which comes from current."
+  }
+ ],
+ "questions": [
+  "E6D04",
+  "E6D05",
+  "E6D06",
+  "E6D08",
+  "E6D09",
+  "E6D10",
+  "E6D11",
+  "E6D12"
+ ]
+}

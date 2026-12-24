@@ -9,7 +9,7 @@ Status: `todo`, `doing`, `done`. Update this file at the end of every session, t
 | S1 | Merge the Technician and Extra `index.html` into one template plus per-exam config; keep each live `LS` key and db path; retest both and republish | done |
 | S2 | Add family support to the app: `#family-<id>` route, "Still confused?" button, family page renderer, "Drill these N" | done |
 | S3 | Build the reusable widgets listed in SPEC.md as they're first needed | doing (built: `formula-triangle`, `ladder`, `calculator` with `db` and `wavelength`, `circuit-toggle`, `sort-bins`, `match`, `figure-explorer`, `scenario`, calc `multipath`, `band-chart`, `power-wheel`, `sine-wave`, `s-meter`, `combiner`, `transformer`, `reactance-graph`, `antenna-ruler`, `fm-spectrum`, `link-budget`, `mixer`, `two-tone`, `sun-timeline`, `sun-indices`, `ionosphere`, `skip-zone`, `great-circle`, `band-tuner`, `power-limit`, `beacon`, `bw-scope`, `voice-scope`, `mod-scope`, `rx-panel`, `waterfall`, `rtty`, `psk`, `arq`, `net-map`, `cw-qso`, `rectifier`, `amp-class`) |
-| S4 | Public website: Technician as an installable offline web app (PWA) on Cloudflare Pages, progress saved on each device; General and Extra added later via `WEB_EXAMS` | doing (built and tested; waiting on Brooke to connect Cloudflare) |
+| S4 | Public website: all three trainers as installable offline web apps (PWA) on Cloudflare Pages, progress saved on each device; exams listed in `WEB_EXAMS` | done |
 
 ## Technician families (34)
 
@@ -174,6 +174,7 @@ All 599 questions are in a family (none in more than two). Question lists and ea
 
 ## Log
 
+- 2026-12-24 (Extra on the website): Brooke approved adding Extra to the public website. `WEB_EXAMS` now lists all three exams, and `web/extra/` holds all 88 family pages plus the abbreviations page.
 - 2026-12-24 (Extra finished): all 88 Extra family pages built, merged (PRs #32 to #42) and live, each with a hands-on widget in `app/widgets/x-<id>.js` and pool questions as presets. Whole-set check on main: family check, app test, `test_presets.py` (88 pages) and `test_sliders.py` all clean, and the live artifact matches main, abbreviations page included. `test_sliders.py` takes an optional part (`extra 1/4` to `4/4`) so the parts can run side by side. Extra is not on the public website: Brooke's call.
 - 2026-12-04 (slider fix): Brooke found log sliders jumping to a tiny range on the first touch (SWR meter 60 Ω to 14 Ω, Ohm's bench 50 Ω to 2 Ω). Cause: `data-log` sliders had no min/max, so the browser kept its 0-100 default while `kit()` works in 0-1000. `kit()` now sets min 0, max 1000, step 1 on every `data-log` slider (19 sliders on Technician and General pages). New `tools/test_sliders.py` checks all 134 sliders (44 Technician, 90 General); it fails on the old template and passes now. Republish all three artifacts and the website after merge.
 - 2026-12-24 (R2, R3): abbreviations glossaries for General and Extra (Brooke's ask; replaces the 2026-11-24 "Technician only"). Band buttons now count plurals, and a glossary group can take `only` (see SPEC.md). The template change does nothing on Technician. After merge: republish General and Extra with their new `references/` files.

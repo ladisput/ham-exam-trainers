@@ -1,0 +1,130 @@
+{
+ "id": "rf-safety",
+ "exam": "extra",
+ "title": "RF exposure: whose job, and which limit",
+ "idea": "Exposure limits depend on frequency and on who is being exposed. Neighbors get the stricter, uncontrolled limit.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Question",
+    "Answer"
+   ],
+   [
+    "Strictest frequencies",
+    "30-300 MHz"
+   ],
+   [
+    "Your neighbor's home",
+    "Uncontrolled MPE limits"
+   ],
+   [
+    "Shared site over the limit",
+    "Everyone at 5% or more of their MPE fixes it"
+   ],
+   [
+    "SAR",
+    "How fast the body absorbs RF"
+   ],
+   [
+    "Evaluate on 80 m?",
+    "Always"
+   ],
+   [
+    "Exempt",
+    "Handhelds sold before May 3, 2021"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-rf-safety",
+  "config": {
+   "presets": [
+    {
+     "q": "E0A03",
+     "tab": "lim",
+     "f": 100
+    },
+    {
+     "q": "E0A02",
+     "tab": "lim",
+     "f": 14,
+     "who": "nb"
+    },
+    {
+     "q": "E0A04",
+     "tab": "site"
+    },
+    {
+     "q": "E0A05",
+     "tab": "beam",
+     "part": "dish",
+     "g": 30
+    },
+    {
+     "q": "E0A06",
+     "tab": "beam",
+     "part": "eh"
+    },
+    {
+     "q": "E0A08",
+     "tab": "beam",
+     "part": "sar"
+    },
+    {
+     "q": "E0A10",
+     "tab": "ev",
+     "rig": "hf",
+     "w": 5
+    },
+    {
+     "q": "E0A09",
+     "tab": "ev",
+     "rig": "ht"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E0A02",
+   "wrong": "Ensure signals from your station are less than the uncontrolled maximum permissible emission (MPE) limits",
+   "why": "Nearly right. The E stands for exposure."
+  },
+  {
+   "q": "E0A02",
+   "wrong": "Ensure signals from your station are less than the controlled maximum permissible exposure (MPE) limits",
+   "why": "Controlled is for you and people who know about the RF. Neighbors get uncontrolled."
+  },
+  {
+   "q": "E0A03",
+   "wrong": "3 - 30 MHz",
+   "why": "The limit is still tightening there. It bottoms out from 30 to 300 MHz."
+  },
+  {
+   "q": "E0A04",
+   "wrong": "Each transmitter that produces 20 percent or more of its MPE limit in areas where the total MPE limit is exceeded",
+   "why": "The cutoff is 5 percent."
+  },
+  {
+   "q": "E0A05",
+   "wrong": "Microwaves are ionizing radiation",
+   "why": "They are not. High-gain antennas are the hazard."
+  },
+  {
+   "q": "E0A10",
+   "wrong": "When the output power from the transmitter is less than 100 watts",
+   "why": "Power does not decide it. Always evaluate."
+  }
+ ],
+ "questions": [
+  "E0A02",
+  "E0A03",
+  "E0A04",
+  "E0A05",
+  "E0A06",
+  "E0A08",
+  "E0A09",
+  "E0A10"
+ ]
+}

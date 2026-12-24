@@ -1,0 +1,99 @@
+{
+ "id": "q-bandwidth",
+ "exam": "extra",
+ "title": "Q and bandwidth",
+ "idea": "Q measures how sharp a tuned circuit is. High Q is narrow with high voltages inside; low Q is broad.",
+ "core": {
+  "type": "formula",
+  "text": "Bandwidth = f / Q",
+  "lines": [
+   "Series circuit: Q = X / R",
+   "Parallel circuit: Q = R / X"
+  ]
+ },
+ "widget": {
+  "type": "x-q-bandwidth",
+  "config": {
+   "presets": [
+    {
+     "q": "E5A11",
+     "tab": "bw",
+     "f": 7.1,
+     "Q": 150
+    },
+    {
+     "q": "E5A12",
+     "tab": "bw",
+     "f": 3.7,
+     "Q": 118
+    },
+    {
+     "q": "E5A05",
+     "tab": "bw",
+     "Q": 200
+    },
+    {
+     "q": "E5A13",
+     "tab": "bw",
+     "Q": 200
+    },
+    {
+     "q": "E4B08",
+     "tab": "bw"
+    },
+    {
+     "q": "E5A09",
+     "tab": "rx",
+     "kind": "par",
+     "R": 20000
+    },
+    {
+     "q": "E9D08",
+     "tab": "ant",
+     "Q": 150
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E5A11",
+   "wrong": "23.67 kHz",
+   "why": "That is half the bandwidth: one side only. Bandwidth covers both sides of the peak."
+  },
+  {
+   "q": "E5A12",
+   "wrong": "15.7 kHz",
+   "why": "Half again. 3.7 MHz / 118 is 31.4 kHz."
+  },
+  {
+   "q": "E5A09",
+   "wrong": "Reactance of either the inductance or capacitance divided by the resistance",
+   "why": "That is the series formula. In parallel it flips."
+  },
+  {
+   "q": "E4B08",
+   "wrong": "The resonant frequency of the circuit",
+   "why": "You need the bandwidth too: Q is frequency divided by bandwidth."
+  },
+  {
+   "q": "E9D08",
+   "wrong": "SWR bandwidth increases",
+   "why": "Higher Q is always narrower."
+  },
+  {
+   "q": "E5A05",
+   "wrong": "Losses increase",
+   "why": "Higher Q means lower loss. What you give up is bandwidth."
+  }
+ ],
+ "questions": [
+  "E5A05",
+  "E5A09",
+  "E5A11",
+  "E5A12",
+  "E5A13",
+  "E4B08",
+  "E9D08"
+ ]
+}

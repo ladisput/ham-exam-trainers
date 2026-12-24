@@ -1,0 +1,137 @@
+{
+ "id": "special-places",
+ "exam": "extra",
+ "title": "Places with special rules",
+ "idea": "Where you stand can change the rules: near a monitoring station, an airport, the Canadian border or a radio telescope.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Place",
+    "Rule"
+   ],
+   [
+    "FCC monitoring facility",
+    "Protect it within 1 mile"
+   ],
+   [
+    "North of Line A",
+    "No 420-430 MHz"
+   ],
+   [
+    "National Radio Quiet Zone",
+    "Around the National Radio Astronomy Observatory"
+   ],
+   [
+    "Near a public airport",
+    "FAA notice and FCC registration (Part 17)"
+   ],
+   [
+    "City or state zoning",
+    "PRB-1: reasonable accommodation"
+   ],
+   [
+    "Sharing 70 cm with radar",
+    "Fix it or stop"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-special-places",
+  "config": {
+   "presets": [
+    {
+     "q": "E1B03",
+     "tab": "mon",
+     "mi": 1
+    },
+    {
+     "q": "E1F04",
+     "tab": "la",
+     "n": "south"
+    },
+    {
+     "q": "E1F05",
+     "tab": "la",
+     "n": "north",
+     "f": 425
+    },
+    {
+     "q": "E1B05",
+     "tab": "qz",
+     "z": "gb"
+    },
+    {
+     "q": "E1B06",
+     "tab": "tw",
+     "by": "air"
+    },
+    {
+     "q": "E1B07",
+     "tab": "tw",
+     "by": "city",
+     "ask": "fair"
+    },
+    {
+     "q": "E1B11",
+     "tab": "tw",
+     "by": "city",
+     "ask": "fair"
+    },
+    {
+     "q": "E1B04",
+     "tab": "ri",
+     "v": "radar"
+    },
+    {
+     "q": "E1B08",
+     "tab": "ri",
+     "v": "bc"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E1B04",
+   "wrong": "Reduce the repeater antenna HAAT (Height Above Average Terrain)",
+   "why": "The duty is to end the interference, by any change that works, or stop."
+  },
+  {
+   "q": "E1B05",
+   "wrong": "An area surrounding the FCC monitoring station in Laurel, Maryland",
+   "why": "Close by on the map, but the Quiet Zone protects radio telescopes."
+  },
+  {
+   "q": "E1B07",
+   "wrong": "Homeowners associations",
+   "why": "Those are private agreements. PRB-1 covers state and local zoning."
+  },
+  {
+   "q": "E1B08",
+   "wrong": "The amateur station must cease operation",
+   "why": "Only certain hours, and only on the frequencies that cause it."
+  },
+  {
+   "q": "E1B11",
+   "wrong": "No limitations may be placed on antenna size or placement",
+   "why": "Reasonable accommodation still leaves room for limits."
+  },
+  {
+   "q": "E1F05",
+   "wrong": "440 MHz - 450 MHz",
+   "why": "That end of the band stays open. The bottom 10 MHz is closed."
+  }
+ ],
+ "questions": [
+  "E1B03",
+  "E1B04",
+  "E1B05",
+  "E1B06",
+  "E1B07",
+  "E1B08",
+  "E1B11",
+  "E1F04",
+  "E1F05"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "takeoff-angle",
+ "exam": "extra",
+ "title": "Takeoff angle: height, slope and seawater",
+ "idea": "Low takeoff angles reach farther. Go higher, use the downhill side, or put a vertical by the sea.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Change",
+    "Effect"
+   ],
+   [
+    "Raise a horizontal antenna",
+    "Lowest lobe drops"
+   ],
+   [
+    "Put it above a long slope",
+    "Lower takeoff angle downhill"
+   ],
+   [
+    "Vertical over seawater instead of soil",
+    "More radiation at low angles"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-takeoff-angle",
+  "config": {
+   "presets": [
+    {
+     "q": "E9C13",
+     "tab": "hgt",
+     "h": 1
+    },
+    {
+     "q": "E9C14",
+     "tab": "slp",
+     "h": 0.75,
+     "sl": 10
+    },
+    {
+     "q": "E9C11",
+     "tab": "sea",
+     "g": "sea"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9C13",
+   "wrong": "The takeoff angle of the lowest elevation lobe increases",
+   "why": "Higher antenna, lower angle."
+  },
+  {
+   "q": "E9C13",
+   "wrong": "The horizontal beamwidth decreases",
+   "why": "Height works on the vertical angle only."
+  },
+  {
+   "q": "E9C14",
+   "wrong": "The main lobe takeoff angle increases in the downhill direction",
+   "why": "That happens uphill. Downhill the lobe tips toward the horizon."
+  },
+  {
+   "q": "E9C11",
+   "wrong": "Radiation at low angles decreases",
+   "why": "Seawater is a better mirror than soil, so low angles gain."
+  }
+ ],
+ "questions": [
+  "E9C11",
+  "E9C13",
+  "E9C14"
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "id": "reading-patterns",
+ "exam": "extra",
+ "title": "Reading antenna patterns (Figures E9-1, E9-2)",
+ "idea": "Every pattern question is the same move: find the peak, find the other point, and subtract the two ring values.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Asked for",
+    "Read"
+   ],
+   [
+    "3 dB beamwidth",
+    "Both crossings of the -3 ring, added: 25 + 25"
+   ],
+   [
+    "Front-to-back",
+    "Peak minus the curve at 180 degrees"
+   ],
+   [
+    "Front-to-side",
+    "Peak minus the curve at 90 degrees"
+   ],
+   [
+    "Elevation or azimuth",
+    "Half circle over ground = elevation"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-reading-patterns",
+  "config": {
+   "presets": [
+    {
+     "q": "E9B01",
+     "tab": "az",
+     "m": "bw"
+    },
+    {
+     "q": "E9B02",
+     "tab": "az",
+     "m": "fb"
+    },
+    {
+     "q": "E9B03",
+     "tab": "az",
+     "m": "fs"
+    },
+    {
+     "q": "E9B05",
+     "tab": "el"
+    },
+    {
+     "q": "E9B06",
+     "tab": "el",
+     "e": "pk"
+    },
+    {
+     "q": "E9B04",
+     "tab": "el",
+     "e": "fb"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9B01",
+   "wrong": "25 degrees",
+   "why": "Only one side of the lobe. Beamwidth is both sides."
+  },
+  {
+   "q": "E9B02",
+   "wrong": "14 dB",
+   "why": "That is front-to-side, at 90 degrees."
+  },
+  {
+   "q": "E9B03",
+   "wrong": "18 dB",
+   "why": "That is front-to-back, at 180 degrees."
+  },
+  {
+   "q": "E9B05",
+   "wrong": "Azimuth",
+   "why": "An azimuth pattern is a full circle seen from above. This one is cut off by the ground."
+  },
+  {
+   "q": "E9B06",
+   "wrong": "45 degrees",
+   "why": "There is a lobe there, but it does not reach the outer ring."
+  },
+  {
+   "q": "E9B04",
+   "wrong": "38 dB",
+   "why": "The small rear lobe is just outside the -30 ring, so less than 30."
+  }
+ ],
+ "questions": [
+  "E9B01",
+  "E9B02",
+  "E9B03",
+  "E9B04",
+  "E9B05",
+  "E9B06"
+ ]
+}
