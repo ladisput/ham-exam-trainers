@@ -1,0 +1,119 @@
+{
+ "id": "hf-paths",
+ "exam": "extra",
+ "title": "HF paths: hour, band and angle",
+ "idea": "High bands need sunlight, low bands need darkness. The takeoff angle sets how long each hop is.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "If",
+    "Then"
+   ],
+   [
+    "MUF falls as it gets dark",
+    "Go to a lower band"
+   ],
+   [
+    "160 m, long distance",
+    "The whole path in darkness"
+   ],
+   [
+    "Long path",
+    "Most often 40 m and 20 m"
+   ],
+   [
+    "Lower elevation angle",
+    "Longer hops"
+   ],
+   [
+    "Higher frequency",
+    "Shorter ground wave"
+   ],
+   [
+    "VOACAP",
+    "Software that models HF propagation"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-hf-paths",
+  "config": {
+   "presets": [
+    {
+     "q": "E3A06",
+     "tab": "muf",
+     "hr": 21,
+     "b": 20
+    },
+    {
+     "q": "E3B05",
+     "tab": "muf",
+     "hr": 1,
+     "b": 160
+    },
+    {
+     "q": "E3C11",
+     "tab": "muf",
+     "hr": 14,
+     "b": 20
+    },
+    {
+     "q": "E3B07",
+     "tab": "ang",
+     "e": 3
+    },
+    {
+     "q": "E3B06",
+     "tab": "lp",
+     "b": 20
+    },
+    {
+     "q": "E3B08",
+     "tab": "gw",
+     "f": 28
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E3A06",
+   "wrong": "Switch to a higher frequency HF band",
+   "why": "The MUF is the ceiling, and it just came down. Go under it."
+  },
+  {
+   "q": "E3B05",
+   "wrong": "A path entirely in sunlight",
+   "why": "Daylight absorbs 160 m."
+  },
+  {
+   "q": "E3B06",
+   "wrong": "160 meters and 80 meters",
+   "why": "Those need darkness all the way, which is rare over the long way round."
+  },
+  {
+   "q": "E3B07",
+   "wrong": "The MUF decreases",
+   "why": "A lower angle actually raises the usable frequency. What the pool wants is longer hops."
+  },
+  {
+   "q": "E3B08",
+   "wrong": "It increases",
+   "why": "Ground wave favors low frequencies."
+  },
+  {
+   "q": "E3C11",
+   "wrong": "VHF radio propagation",
+   "why": "VOACAP is for HF."
+  }
+ ],
+ "questions": [
+  "E3A06",
+  "E3B05",
+  "E3B06",
+  "E3B07",
+  "E3B08",
+  "E3C11"
+ ]
+}
