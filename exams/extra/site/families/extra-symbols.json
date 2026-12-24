@@ -1,0 +1,131 @@
+{
+ "id": "extra-symbols",
+ "exam": "extra",
+ "title": "Schematic symbols (Figures E6-1, E6-2, E6-3)",
+ "idea": "Every symbol is built from a few features. Learn what each feature means and you can read all of them.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Feature",
+    "Means"
+   ],
+   [
+    "Arrow pointing in",
+    "N-channel"
+   ],
+   [
+    "Arrow pointing out",
+    "P-channel"
+   ],
+   [
+    "Gate not touching the channel",
+    "MOSFET"
+   ],
+   [
+    "S-shaped bar",
+    "Schottky diode"
+   ],
+   [
+    "Flat back, round front",
+    "AND"
+   ],
+   [
+    "Curved back, pointed front",
+    "OR"
+   ],
+   [
+    "Bubble",
+    "Output inverted"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-extra-symbols",
+  "config": {
+   "presets": [
+    {
+     "q": "E6A10",
+     "tab": "fet",
+     "ins": true,
+     "two": true,
+     "ar": "in"
+    },
+    {
+     "q": "E6A11",
+     "tab": "fet",
+     "ins": false,
+     "ar": "out"
+    },
+    {
+     "q": "E6B10",
+     "tab": "dio",
+     "bar": "s"
+    },
+    {
+     "q": "E6C08",
+     "tab": "gate",
+     "body": "and",
+     "bub": true
+    },
+    {
+     "q": "E6C10",
+     "tab": "gate",
+     "body": "or",
+     "bub": true
+    },
+    {
+     "q": "E6C11",
+     "tab": "gate",
+     "body": "tri",
+     "bub": true
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E6A10",
+   "wrong": "5",
+   "why": "Same two gates, but the arrow points out: P-channel."
+  },
+  {
+   "q": "E6A10",
+   "wrong": "2",
+   "why": "N-channel MOSFET, but with only one gate."
+  },
+  {
+   "q": "E6A11",
+   "wrong": "6",
+   "why": "A junction FET, but its arrow points in: N-channel."
+  },
+  {
+   "q": "E6A11",
+   "wrong": "3",
+   "why": "P-channel, but the gate does not touch the channel: a MOSFET."
+  },
+  {
+   "q": "E6B10",
+   "wrong": "3",
+   "why": "Slanted ends make a Z: Zener."
+  },
+  {
+   "q": "E6C08",
+   "wrong": "4",
+   "why": "Has the bubble, but the curved OR body: NOR."
+  },
+  {
+   "q": "E6C10",
+   "wrong": "3",
+   "why": "OR with no bubble."
+  }
+ ],
+ "questions": [
+  "E6A10",
+  "E6A11",
+  "E6B10",
+  "E6C08",
+  "E6C10",
+  "E6C11"
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "id": "doping",
+ "exam": "extra",
+ "title": "Doping, junctions and materials",
+ "idea": "Add atoms with a spare electron and you get N-type. Add atoms that are one short and you get P-type. Put the two together and you have a diode.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "",
+    "N-type",
+    "P-type"
+   ],
+   [
+    "Impurity",
+    "Donor",
+    "Acceptor"
+   ],
+   [
+    "What is extra",
+    "Free electrons",
+    "Holes"
+   ],
+   [
+    "Reverse bias",
+    "Pulled away from the junction",
+    "Pulled away from the junction"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-doping",
+  "config": {
+   "presets": [
+    {
+     "q": "E6A02",
+     "tab": "dope",
+     "imp": "don"
+    },
+    {
+     "q": "E6A04",
+     "tab": "dope",
+     "imp": "acc"
+    },
+    {
+     "q": "E6A03",
+     "tab": "jn",
+     "v": -6
+    },
+    {
+     "q": "E6A01",
+     "tab": "mat",
+     "cmp": "race"
+    },
+    {
+     "q": "E6E01",
+     "tab": "mat",
+     "cmp": "race",
+     "t": 100
+    },
+    {
+     "q": "E6E03",
+     "tab": "mat",
+     "cmp": "mmic",
+     "m": "gan"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Donor",
+   "how": "Gives an electron. Makes N-type."
+  },
+  {
+   "term": "Acceptor",
+   "how": "Takes an electron, leaving a hole. Makes P-type."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E6A01",
+   "wrong": "In high-current rectifier circuits",
+   "why": "Its strength is speed, so it goes in microwave circuits."
+  },
+  {
+   "q": "E6A02",
+   "wrong": "P-type",
+   "why": "P-type has extra holes. Electrons are negative, so N."
+  },
+  {
+   "q": "E6A03",
+   "wrong": "Excess holes in P-type material combine with the electrons in N-type material, converting the entire diode into an insulator",
+   "why": "They are pulled apart, not combined."
+  },
+  {
+   "q": "E6A04",
+   "wrong": "Donor impurity",
+   "why": "A donor adds electrons. An acceptor adds holes."
+  },
+  {
+   "q": "E6E01",
+   "wrong": "Higher noise figures",
+   "why": "That would be a drawback."
+  },
+  {
+   "q": "E6E03",
+   "wrong": "Silicon dioxide",
+   "why": "That is glass, an insulator."
+  }
+ ],
+ "questions": [
+  "E6A01",
+  "E6A02",
+  "E6A03",
+  "E6A04",
+  "E6E01",
+  "E6E03"
+ ]
+}

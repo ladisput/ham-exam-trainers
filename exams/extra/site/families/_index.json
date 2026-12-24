@@ -51,6 +51,34 @@
    ]
   },
   {
+   "id": "comparators-logic",
+   "title": "Comparators and logic families",
+   "questions": [
+    "E6C01",
+    "E6C02",
+    "E6C03",
+    "E6C04",
+    "E6C05",
+    "E6C06",
+    "E6C07",
+    "E6C09"
+   ]
+  },
+  {
+   "id": "contest-dx",
+   "title": "Contests, DX and logging",
+   "questions": [
+    "E2C02",
+    "E2C03",
+    "E2C05",
+    "E2C06",
+    "E2C07",
+    "E2C08",
+    "E2C10",
+    "E2C11"
+   ]
+  },
+  {
    "id": "control-links",
    "title": "Automatic and remote control",
    "questions": [
@@ -60,6 +88,31 @@
     "E1F10",
     "E2C01",
     "E2C12"
+   ]
+  },
+  {
+   "id": "cores",
+   "title": "Inductor cores: ferrite, powdered iron, brass",
+   "questions": [
+    "E6D04",
+    "E6D05",
+    "E6D06",
+    "E6D08",
+    "E6D09",
+    "E6D10",
+    "E6D11",
+    "E6D12"
+   ]
+  },
+  {
+   "id": "crystals",
+   "title": "Quartz crystals and piezoelectricity",
+   "questions": [
+    "E6D01",
+    "E6D02",
+    "E6D03",
+    "E7C09",
+    "E7H12"
    ]
   },
   {
@@ -73,6 +126,35 @@
     "E9A06",
     "E9A07",
     "E9A12"
+   ]
+  },
+  {
+   "id": "diodes",
+   "title": "Diode types and their jobs",
+   "questions": [
+    "E6B01",
+    "E6B02",
+    "E6B03",
+    "E6B04",
+    "E6B05",
+    "E6B06",
+    "E6B07",
+    "E6B08",
+    "E6B09",
+    "E6B11",
+    "E7D03"
+   ]
+  },
+  {
+   "id": "doping",
+   "title": "Doping, junctions and materials",
+   "questions": [
+    "E6A01",
+    "E6A02",
+    "E6A03",
+    "E6A04",
+    "E6E01",
+    "E6E03"
    ]
   },
   {
@@ -120,6 +202,18 @@
     "E1C10",
     "E1F03",
     "E1F11"
+   ]
+  },
+  {
+   "id": "extra-symbols",
+   "title": "Schematic symbols (Figures E6-1, E6-2, E6-3)",
+   "questions": [
+    "E6A10",
+    "E6A11",
+    "E6B10",
+    "E6C08",
+    "E6C10",
+    "E6C11"
    ]
   },
   {
@@ -224,6 +318,22 @@
    ]
   },
   {
+   "id": "mmic-packages",
+   "title": "MMICs and chip packages",
+   "questions": [
+    "E6E02",
+    "E6E04",
+    "E6E05",
+    "E6E06",
+    "E6E07",
+    "E6E08",
+    "E6E09",
+    "E6E10",
+    "E6E11",
+    "E6E12"
+   ]
+  },
+  {
    "id": "mod-index",
    "title": "Modulation index and deviation ratio",
    "questions": [
@@ -252,6 +362,23 @@
     "E7G10",
     "E7G11",
     "E7G12"
+   ]
+  },
+  {
+   "id": "opto",
+   "title": "Light and semiconductors",
+   "questions": [
+    "E6F01",
+    "E6F02",
+    "E6F03",
+    "E6F04",
+    "E6F05",
+    "E6F06",
+    "E6F07",
+    "E6F08",
+    "E6F09",
+    "E6F10",
+    "E6F11"
    ]
   },
   {
@@ -467,6 +594,33 @@
     "E0A12",
     "E4E13",
     "E4E14"
+   ]
+  },
+  {
+   "id": "transistors",
+   "title": "Transistor behaviour: beta, cutoff, depletion",
+   "questions": [
+    "E6A05",
+    "E6A06",
+    "E6A07",
+    "E6A08",
+    "E6A09",
+    "E6A12"
+   ]
+  },
+  {
+   "id": "transponders",
+   "title": "Satellites: orbits and transponders",
+   "questions": [
+    "E2A01",
+    "E2A02",
+    "E2A03",
+    "E2A06",
+    "E2A07",
+    "E2A08",
+    "E2A10",
+    "E2A11",
+    "E2A12"
    ]
   },
   {

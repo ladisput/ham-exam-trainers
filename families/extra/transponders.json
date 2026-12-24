@@ -1,0 +1,137 @@
+{
+ "id": "transponders",
+ "exam": "extra",
+ "title": "Satellites: orbits and transponders",
+ "idea": "An inverting transponder subtracts your signal from a local oscillator, so everything comes down in reverse. Everyone on it shares one transmitter.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Term",
+    "Meaning"
+   ],
+   [
+    "Ascending pass",
+    "South to north"
+   ],
+   [
+    "Inverting transponder",
+    "Band position and sideband flip, Doppler shrinks"
+   ],
+   [
+    "Keplerian elements",
+    "Numbers that define the orbit"
+   ],
+   [
+    "Geostationary",
+    "Stays in one spot in the sky"
+   ],
+   [
+    "Store-and-forward",
+    "Holds messages for later download"
+   ],
+   [
+    "Circular polarization",
+    "Beats spin and Faraday rotation"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-transponders",
+  "config": {
+   "presets": [
+    {
+     "q": "E2A03",
+     "tab": "tp",
+     "u": 30
+    },
+    {
+     "q": "E2A02",
+     "tab": "tp",
+     "u": 30,
+     "sb": "usb",
+     "dop": true
+    },
+    {
+     "q": "E2A08",
+     "tab": "tp",
+     "e": 1000
+    },
+    {
+     "q": "E2A07",
+     "tab": "tp"
+    },
+    {
+     "q": "E2A01",
+     "tab": "orb",
+     "o": "asc"
+    },
+    {
+     "q": "E2A06",
+     "tab": "orb",
+     "o": "asc",
+     "t": 70
+    },
+    {
+     "q": "E2A10",
+     "tab": "orb",
+     "o": "geo"
+    },
+    {
+     "q": "E2A11",
+     "tab": "ant",
+     "an": "circ",
+     "r": 90
+    },
+    {
+     "q": "E2A12",
+     "tab": "sf",
+     "p": 50
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E2A01",
+   "wrong": "From west to east",
+   "why": "Ascending means climbing in latitude: south to north."
+  },
+  {
+   "q": "E2A03",
+   "wrong": "The signal is detected and remodulated on the reverse sideband",
+   "why": "Nothing is detected. It is only mixed."
+  },
+  {
+   "q": "E2A08",
+   "wrong": "To avoid interfering with terrestrial QSOs",
+   "why": "The victims are the other satellite users sharing the downlink."
+  },
+  {
+   "q": "E2A10",
+   "wrong": "LEO",
+   "why": "A low orbit crosses the sky in minutes."
+  },
+  {
+   "q": "E2A11",
+   "wrong": "A linearly polarized antenna",
+   "why": "It fades every time the wave turns crosswise."
+  },
+  {
+   "q": "E2A12",
+   "wrong": "To relay messages between satellites",
+   "why": "They stay in one satellite until someone downloads them."
+  }
+ ],
+ "questions": [
+  "E2A01",
+  "E2A02",
+  "E2A03",
+  "E2A06",
+  "E2A07",
+  "E2A08",
+  "E2A10",
+  "E2A11",
+  "E2A12"
+ ]
+}

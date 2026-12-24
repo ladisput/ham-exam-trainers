@@ -5521,6 +5521,93 @@ WIDGETS['x-band-edges']=(el,c)=>{
       ['E1A06','On a 60 m channel a CW signal goes <b>at the center frequency of the channel</b>. Being somewhere inside it is not enough.']]};
   }});
 };
+/* x-comparators-logic: a comparator with noise and hysteresis, CMOS threshold, pull-up resistor, tri-state bus, logic families, FPGA.
+   presets: tab cmp|cm|pull|bus|fam|fpga, nz 0-100, hy 0-100, vdd volts, vin % of supply, rp none|up|down, sw (switch closed), d1 d2 0|1|z, fm cmos|bic|nmos|ttl|ecl, hd and|or|xor */
+WIDGETS['x-comparators-logic']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,gnd}=XG,nzf=i=>Math.sin(i*2.7)*.5+Math.sin(i*1.31+1)*.3+Math.sin(i*4.3+2)*.35;
+  lab(el,c,{title:'High, low, or neither',lead:'Everything here is about deciding whether a voltage counts as a 1 or a 0.',
+  tabs:{cmp:'Comparator',cm:'CMOS input',pull:'Pull-up',bus:'Tri-state',fam:'Families',fpga:'FPGA'},D:{nz:50,hy:0,vdd:5,vin:30,rp:'none',sw:false,d1:'1',d2:'0',fm:'ttl',hd:'and'},h:s=>({cmp:180,cm:150,pull:150,bus:140,fam:130,fpga:140})[s.tab],
+  ui:[{k:'nz',t:'Noise on the input',min:0,max:100,step:5,tab:'cmp',u:v=>v+'%'},{k:'hy',t:'Hysteresis',min:0,max:100,step:5,tab:'cmp',u:v=>v?v+'%':'none'},
+    {k:'vdd',t:'Supply voltage',min:3,max:15,step:1,tab:'cm',u:v=>v+' V'},{k:'vin',t:'Input',min:0,max:100,step:1,tab:'cm',u:(v,s)=>fmt(v*s.vdd/100,2)+' V'},
+    {k:'rp',opts:{none:'No resistor',up:'Pull-up',down:'Pull-down'},tab:'pull'},{k:'sw',tog:'Switch closed',tab:'pull'},
+    {k:'d1',opts:{0:'A: 0',1:'A: 1',z:'A: high-Z'},tab:'bus'},{k:'d2',opts:{0:'B: 0',1:'B: 1',z:'B: high-Z'},tab:'bus'},
+    {k:'fm',opts:{cmos:'CMOS',bic:'BiCMOS',nmos:'NMOS',ttl:'Schottky TTL',ecl:'ECL'},tab:'fam'},{k:'hd',opts:{and:'a & b',or:'a | b',xor:'a ^ b'},tab:'fpga'}],
+  draw(s){
+    if(s.tab==='cmp'){
+      const N=300,h=s.hy*.2,y0=62,v=i=>40*Math.sin(i/N*4*Math.PI-.6)+s.nz*.17*nzf(i);let st=v(0)>0,k=0,a='',b='';
+      for(let i=0;i<=N;i++){const x=30+i*.85,q=v(i);if(!st&&q>h||st&&q<-h){st=!st;k++}a+=(i?'L':'M')+x.toFixed(1)+' '+(y0-q).toFixed(1);b+=(i?`H${x.toFixed(1)} V`:`M${x} `)+(st?132:164)}
+      const ok=k<=4;
+      return{g:R(30,8,255,108,'face',3,1,'line',1)+(h?R(30,y0-h,255,2*h,'okbg'):'')+L(30,y0-h,285,y0-h,'amber',1.8,'5 4')+(h?L(30,y0+h,285,y0+h,'amber',1.8,'5 4'):'')+P(a,'blue',1.6)+P(b,ok?'ok':'red',2)+T(26,y0+4,'in','end','ink',12)+T(26,152,'out','end','ink',12)+T(284,127,h?'dashed: two thresholds':'dashed: threshold','end','ink',11),
+        eq:`The output flips <em>${k} times</em>`,ok:ok?'Clean: one flip for each real crossing.':'',no:ok?'':'Chatter: the noise keeps crossing the threshold.',say:[
+        ['E6C01','Hysteresis splits the threshold in two, <b>to prevent input noise from causing unstable output signals</b>. Once it has flipped, noise is too small to flip it back.'],
+        ['E6C02','Each time the input crosses the threshold voltage, <b>the comparator changes its output state</b>. That is all a comparator does.']]};
+    }
+    if(s.tab==='cm'){
+      const v=s.vin,hi=v>50,m=Math.abs(v-50),y=p=>132-p*1.1;
+      return{g:R(60,22,50,110,'face',2,1,'ink',1.5)+R(60,22,50,55,'okbg')+R(60,77,50,55,'badbg')+L(52,77,200,77,'amber',2.5,'5 4')+T(56,28,`${s.vdd} V`,'end','ink',12)+T(56,134,'0 V','end','ink',12)+T(85,48,'1','middle','ok',18)+T(85,112,'0','middle','red',18)+T(128,72,`threshold ${fmt(s.vdd/2,3)} V`,'start','ink',12)+C(110,y(v),6,'blue','card')+L(116,y(v),150,y(v),'blue',2)+R(214,60,46,34,'card',3,1,'ink',2)+T(237,83,hi?1:0,'middle',hi?'ok':'red',18)+T(237,110,'reads as')+T(192,144,`noise needed to flip it: ${fmt(m*s.vdd/100,2)} V`,'middle','ink',12),
+        eq:`Threshold: <em>half of ${s.vdd} V</em>`,say:[['E6C06','CMOS shrugs off noise because <b>the input switching threshold is about half the power supply voltage</b>. That leaves the widest margin on both sides.'],['','Raise the supply and the margin grows with it.']]};
+    }
+    if(s.tab==='pull'){
+      const cl=s.sw,up=s.rp==='up',dn=s.rp==='down',sup=dn,v=cl?(sup?1:0):up?1:dn?0:null;
+      let g=L(60,14,240,14,'red',2.5)+T(54,18,'+5 V','end','red',12)+L(120,70,200,70,'ink',2.5)+C(120,70,3,'ink')+R(200,52,60,36,'card',3,1,'ink',2)+T(230,48,'logic input','middle','mute',10)+T(230,76,v===null?'?':v,'middle',v===null?'red':'ok',20);
+      const swt=(a,b)=>L(120,a,120,a+12,'ink',2.5)+L(120,b-12,120,b,'ink',2.5)+(cl?L(120,a+12,120,b-12,'ink',2.5):L(120,b-12,134,a+14,'ink',2.5))+C(120,a+12,2.5,'ink')+C(120,b-12,2.5,'ink'),rr=(a,b)=>res(120,(a+b)/2,b-a,1,'blue');
+      g+=dn?swt(14,70)+rr(70,126)+gnd(120,126):(up?rr(14,70):'')+swt(70,126)+gnd(120,126);
+      return{g:g+T(150,60,up||dn||cl?'':'floating','start','red',11),eq:v===null?'Input is <em>floating</em>':`Input is a solid <em>${v}</em>`,ok:v===null?'':cl?'The switch decides.':'The resistor decides.',no:v===null?'With the switch open nothing sets the voltage. It could read anything.':'',say:[['E6C07','A pull-up or pull-down resistor is <b>a resistor connected to the positive or negative supply used to establish a voltage when an input or output is an open circuit</b>.'],['',dn?'Pull-down: open reads 0.':'Pull-up: open reads 1, closed reads 0.']]};
+    }
+    if(s.tab==='bus'){
+      const a=String(s.d1),b=String(s.d2),za=a==='z',zb=b==='z',cf=!za&&!zb&&a!==b,v=za?(zb?null:b):a,dev=(x,n,q)=>R(x,20,70,40,q==='z'?'tint':'card',4,1,q==='z'?'line':'ink',2)+T(x+35,38,n,'middle','ink',13)+T(x+35,54,q==='z'?'high-Z':q,'middle',q==='z'?'mute':'blue',13)+(q==='z'?L(x+35,60,x+35,70,'mute',2)+L(x+35,82,x+35,96,'mute',2)+L(x+35,82,x+48,70,'mute',2):L(x+35,60,x+35,96,cf?'red':'blue',3));
+      return{g:dev(30,'A',a)+dev(200,'B',b)+L(16,96,284,96,cf?'red':v===null?'mute':'blue',5)+T(150,122,cf?'fight on the wire':v===null?'nobody is driving':`the shared wire carries ${v}`,'middle',cf?'red':'ink',13),
+        eq:cf?'<em>Conflict</em>':za||zb?(v===null?'Everyone <em>let go</em>':`${za?'B':'A'} has the wire <em>to itself</em>`):'They <em>happen to agree</em>',ok:!cf&&(za!==zb)?'High impedance means disconnected.':'',no:cf?'One output pulls up while the other pulls down.':'',say:[['E6C03','Tri-state logic means <b>logic devices with 0, 1, and high-impedance output states</b>. The third state lets go of the wire so another chip can use it.'],['','It is still ordinary binary. Nothing counts in threes.']]};
+    }
+    if(s.tab==='fam'){
+      const F={cmos:['CMOS',.95,.35,.06],bic:['BiCMOS',.95,.92,.2],nmos:['NMOS',.95,.3,.45],ttl:['Schottky TTL',.35,.85,.6],ecl:['ECL',.45,.92,1]}[s.fm],row=(y,t,v,cl)=>T(128,y+13,t,'end','ink',12)+R(134,y,150,18,'face',3,1,'line',1)+R(134,y,150*v,18,cl,3);
+      return{g:T(150,16,F[0],'middle','ink',15)+row(28,'input impedance',F[1],'blue')+row(58,'output drive',F[2],'blue')+row(88,'power consumption',F[3],F[3]<.1?'ok':'red')+T(209,122,'typical, not to scale'),
+        eq:s.fm==='cmos'?'<em>Lowest power</em>':s.fm==='bic'?'<em>Best of both</em>':s.fm==='ecl'?'Fast, but <em>power hungry</em>':`More power <em>than CMOS</em>`,say:[
+        ['E6C05','Of these families <b>CMOS</b> has the lowest power consumption. It draws almost nothing except while switching.'],
+        ['E6C04','BiCMOS <b>has the high input impedance of CMOS and the low output impedance of bipolar transistors</b>. Low output impedance is the same thing as strong drive. It is not cheaper, and static can still kill it.']]};
+    }
+    const op={and:['&amp;','AND','M170 36 H194 A22 22 0 0 1 194 80 H170 Z'],or:['|','OR','M166 36 Q180 58 166 80 H184 Q208 78 220 58 Q208 38 184 36 Z'],xor:['^','XOR','M166 36 Q180 58 166 80 H184 Q208 78 220 58 Q208 38 184 36 Z M159 36 Q173 58 159 80']}[s.hd];
+    return{g:R(10,30,112,56,'tint',4,1,'line')+T(18,50,'module gate(...)','start','mute',11)+T(18,70,`y = a ${op[0]} b;`,'start','blue',15)+A(126,58,142,58,'ink')+R(146,14,146,92,'none',4,1,'ink',2)+P(op[2],'ink',2.5,'','card')+L(150,46,170,46)+L(150,70,170,70)+L(218,58,286,58)+T(219,98,op[1]+' gate inside the FPGA','middle','ink',11)+T(66,104,'your text')+T(150,130,'change the text, get different hardware','middle','ink',12),
+      eq:'Written, <em>not wired</em>',say:[['E6C09','An FPGA\'s configuration is designed in a <b>hardware description language (HDL)</b>, such as Verilog or VHDL.'],['','It looks like a program, but it describes a circuit. Machine and assembly language are for processors.']]};
+  }});
+};
+/* x-contest-dx: contest bands, where the action is on VHF, working a split pileup, and where logs and confirmations go.
+   presets: tab band|vhf|pile|log, b 40|30|20|6|70|33, f MHz on 2 m, split, call full|two|long|grid, to spon|prog|lotw|mgr */
+WIDGETS['x-contest-dx']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,BN={40:'40 m',30:'30 m',20:'20 m',6:'6 m',70:'70 cm',33:'33 cm'};
+  lab(el,c,{title:'At the contest desk',lead:'Pick a band, find the crowd, break the pileup, then send the paperwork to the right place.',
+  tabs:{band:'Which band',vhf:'VHF contest',pile:'Pileup',log:'Logs and cards'},D:{b:20,f:146,split:false,call:'two',to:'spon'},h:s=>({band:120,vhf:140,pile:160,log:120})[s.tab],
+  ui:[{k:'b',opts:{40:'40 m',30:'30 m',20:'20 m',6:'6 m',70:'70 cm',33:'33 cm'},tab:'band'},{k:'f',t:'Tune 2 meters',min:144,max:148,step:.05,tab:'vhf',u:v=>v.toFixed(2)+' MHz'},
+    {k:'split',tog:'DX station listens on another frequency',tab:'pile'},{k:'call',opts:{full:'“K1ABC”',two:'“BC, BC”',grid:'“K1ABC FN42”',long:'“DX DX DX this is…”'},tab:'pile'},
+    {k:'to',opts:{spon:'To the contest sponsor',prog:'To another log program',lotw:'To LoTW',mgr:'To a DX QSL manager'},tab:'log'}],
+  draw(s){
+    if(s.tab==='band'){
+      const no=String(s.b)==='30';let g=R(20,34,260,54,'face',4,1,'line',1);
+      for(let i=0;i<(no?3:26);i++){const r=k=>{const z=Math.sin((i+1)*k)*43758.5;return z-Math.floor(z)},x=28+r(12.9)*244,h=no?14:14+r(78.2)*32;g+=L(x,88,x,88-h,no?'mute':'blue',3)}
+      return{g:g+T(150,24,`${BN[s.b]} on a contest weekend`,'middle','ink',12)+T(150,108,no?'a refuge for everyone else':'packed with contest stations','middle',no?'ok':'mute',12),
+        eq:no?'30 m: <em>no contesting</em>':`${BN[s.b]}: <em>contest away</em>`,say:[['E2C03','Contesting is generally kept off <b>30 meters</b>. (17 and 12 meters are contest-free too.)'],['','6 meters, 70 cm and 33 cm all have contest activity, so they are the wrong answers.']]};
+    }
+    if(s.tab==='vhf'){
+      const act=f=>f<144.1||f>144.6?.04:.04+.96*Math.exp(-Math.pow((f-144.2)/.07,2)),x=f=>20+(f-144)*65,near=Math.abs(s.f-144.2)<.11,n=act(s.f);
+      return{g:R(20,24,260,74,'face',3,1,'line',1)+R(x(144.05),24,x(144.4)-x(144.05),74,'okbg')+P(plot(p=>96-66*act(144+(p-20)/65),20,280,400),'blue',2)+L(x(s.f),18,x(s.f),98,'red',2.5)+T(x(144.4)+6,40,'calling frequency 144.200','start','ok',12)+L(x(144.2),30,x(144.2),24,'ok',2)+T(20,114,'144','start')+T(280,114,'148 MHz','end')+T(150,132,'SSB and CW activity in a contest'),
+        eq:near?'<em>Here they are</em>':'<em>Quiet</em>',ok:near?'Weak-signal segment, beside the calling frequency.':'',no:near?'':'Hardly any SSB or CW here. Tune down.',say:[['E2C06','In a VHF/UHF contest, look <b>in the weak signal segment of the band, with most of the activity near the calling frequency</b>.'],['','Not the middle of the band and not the top.']]};
+    }
+    if(s.tab==='pile'){
+      const ok=s.call==='full',sp=s.split;let g=R(16,36,268,58,'face',3,1,'line',1);
+      for(let i=0;i<22;i++){const x=(sp?150:62)+((i*53)%96)*(sp?1.25:.42)-(sp?0:12);g+=L(x,94,x,94-14-((i*31)%24),'mute',2.5)}
+      g+=L(70,94,70,46,'red',5)+T(70,28,'DX','middle','red',14)+T(sp?210:120,28,sp?'callers, 5 up':'callers','middle','mute',12)+T(150,112,sp?'you can hear the DX station':'the callers bury the DX station','middle',sp?'ok':'red',12)+T(150,142,{full:'“K1ABC”',two:'“BC, BC”',grid:'“K1ABC FN42”',long:'“DX DX DX this is K1ABC K1ABC K1ABC”'}[s.call],'middle',ok?'ok':'red',s.call==='long'?13:17);
+      return{g,eq:ok&&sp?'<em>In the log</em>':ok?'Good call, <em>bad traffic</em>':'<em>Fix your call</em>',ok:ok&&sp?'A clear call on the right frequency.':'',no:ok?(sp?'':'Everyone is calling on top of the DX station.'):{two:'A partial call only makes the DX station ask again.',grid:'Nobody asked for your grid. It wastes time.',long:'Far too long.'}[s.call],say:[
+        ['E2C11','In a contest or a pileup, <b>send your full call sign once or twice</b>. Nothing shorter, nothing longer.'],
+        ['E2C10','DX stations work split <b>to separate the calling stations from the DX station</b>, <b>to improve operating efficiency by reducing interference</b>, and <b>because the DX station may be transmitting on a frequency that is prohibited to some responding stations</b>. All these choices are correct.']]};
+    }
+    const D={spon:['Cabrillo','contest sponsor','Use the <em>Cabrillo</em> format'],prog:['ADIF','other software','Use an <em>ADIF</em> file'],lotw:['confirmations','LoTW','<em>LoTW</em> takes them all'],mgr:['QSL cards','QSL manager','Ask the <em>QSL manager</em>']}[s.to];
+    return{g:R(20,34,70,48,'card',3,1,'ink',2)+[46,56,66].map(y=>L(30,y+2,80,y+2,'line',2)).join('')+T(55,100,'your log','middle','ink',12)+A(98,58,196,58,'blue',3)+T(147,48,D[0],'middle','blue',14)+R(202,34,84,48,'okbg',4,1,'ok',2)+T(244,62,D[1],'middle','ink',11),
+      eq:D[2],say:{spon:[['E2C07','Cabrillo is <b>a standard for submission of electronic contest logs</b>. C for contest.'],['','It does not set the rules, and it is not used during the contact.']],
+        prog:[['E2C02','To exchange amateur radio log data between programs, the format is <b>ADIF</b>.'],['','NEC, ARLD and OCF are unrelated. For a contest entry use Cabrillo.']],
+        lotw:[['E2C08','Logbook of The World can confirm <b>special event contacts between stations in the US</b>, <b>contacts between a US station and a non-US station</b>, and <b>contacts for Worked All States credit</b>. All these choices are correct.']],
+        mgr:[['E2C05','A DX QSL manager\'s job is to <b>handle the receiving and sending of confirmations for a DX station</b>.'],['','They don\'t run the frequency or the pileup.']]}[s.to]};
+  }});
+};
 /* x-control-links: remote control (latency, link failure, call sign), message forwarding, and who or what is allowed.
    presets: tab lat|fail|fwd|who, ms, min minutes on the air after the link fails, src 1-4 (where the message began), w id|auto|aux, m rtty|data|ssb|cw, cl n|t|g|e, suf none|st|r */
 WIDGETS['x-control-links']=(el,c)=>{
@@ -5559,6 +5646,92 @@ WIDGETS['x-control-links']=(el,c)=>{
       eq:ok?'<em>Allowed</em>':'<em>Not allowed</em>',ok:ok?'This class may run an auxiliary station.':'',no:ok?'':'Novice is the one class left out.',say:[['E1F10','<b>Only Technician, General, Advanced, or Amateur Extra class operators</b> may be the control operator of an auxiliary station.'],['','“Any licensed amateur” is the trap: a few people still hold Novice licenses.']]};
   }});
 };
+/* x-cores: wind a coil on different cores, saturate one, laminate one, warm one up, compare toroid and solenoid, and tame a parasitic with a bead.
+   Example cores: ferrite AL 400, powdered iron AL 5, no core AL 0.6, brass AL 0.45 nH per turn squared.
+   presets: tab w|sat|lam|tc|sh|bd, m air|fe|pi|br, n turns, i amps, lay, t degrees C, k tor|sol, bead */
+WIDGETS['x-cores']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,AL={air:.6,fe:400,pi:5,br:.45},NM={air:'nothing (air)',fe:'ferrite',pi:'powdered iron',br:'brass'};
+  lab(el,c,{title:'Wind a coil',lead:'The core decides how much inductance each turn gives you, and what can go wrong.',
+  tabs:{w:'Winding',sat:'Saturation',lam:'Thin layers',tc:'Heat',sh:'Toroid',bd:'Beads'},D:{m:'air',n:10,i:1,lay:1,t:70,k:'sol',bead:false},h:s=>({w:156,sat:166,lam:140,tc:136,sh:150,bd:140})[s.tab],
+  ui:[{k:'m',opts:{air:'Air',fe:'Ferrite',pi:'Powdered iron',br:'Brass'},tab:'w'},{k:'n',t:'Turns',min:1,max:60,step:1,tab:'w',u:v=>v},{k:'i',t:'Current in the winding',min:0,max:5,step:.1,tab:'sat',u:v=>fmt(v,2)+' A'},{k:'lay',t:'Layers in the core',min:1,max:12,step:1,tab:'lam',u:v=>v},
+    {k:'t',t:'Core temperature',min:25,max:85,step:5,tab:'tc',u:v=>v+' °C'},{k:'k',opts:{sol:'Solenoid',tor:'Toroid'},tab:'sh'},{k:'bead',tog:'Ferrite beads on the leads',tab:'bd'}],
+  draw(s){
+    if(s.tab==='w'){
+      const u=AL[s.m]*s.n*s.n/1000,need=Math.max(1,Math.round(Math.sqrt(1e4/AL[s.m]))),cl={air:'none',fe:'mute',pi:'red',br:'amber'}[s.m],k=Math.min(s.n,22),sp=190/k,x=v=>50+200*(Math.log10(Math.max(1e-3,v))+3)/7,lb=v=>v>=1000?fmt(v/1000,3)+' mH':v>=1?fmt(v,3)+' µH':fmt(v*1000,3)+' nH';
+      let g=s.m==='air'?R(50,34,200,26,'none',3,1,'line',1.5):R(50,34,200,26,cl,3,.75);for(let i=0;i<k;i++)g+=P(`M${55+i*sp} 64 C${55+i*sp-3} 24 ${55+i*sp+sp*.8} 24 ${55+i*sp+sp*.7} 64`,'ink',2);
+      g+=T(150,18,`${s.n} turn${s.n>1?'s':''} on ${NM[s.m]}`,'middle','ink',13)+R(50,92,200,14,'face',2,1,'line',1)+R(50,92,x(u)-50,14,'blue',2)+L(x(10),84,x(10),112,'ok',2.5)+T(x(10),126,'10 µH','middle','ok',12)+T(150,150,`turns needed for 10 µH: ${need}`,'middle','ink',13);
+      return{g,alt:`Coil of ${s.n} turns, ${lb(u)}`,eq:`<em>${lb(u)}</em>`,say:[
+        ['E6D05',`Ferrite is far more permeable than powdered iron, so <b>ferrite cores generally require fewer turns to produce a given inductance value</b>: 5 turns against 45 for 10 µH here.`],
+        ['E6D06','The core property that sets the inductance is its <b>permeability</b>. (Permittivity belongs to capacitors.)'],
+        ['E6D11','<b>Brass</b> lowers the inductance when you slide it into a coil. It isn\'t magnetic, and currents induced in it push back against the field.']]};
+    }
+    if(s.tab==='sat'){
+      const B=i=>Math.tanh(i/1.6),Ld=i=>1-Math.tanh(i/1.6)**2,X=i=>44+i*47,p=Ld(s.i),bad=p<.5;
+      return{g:R(44,20,236,112,'face',4,1,'line',1)+L(44,34,280,34,'red',1.5,'5 4')+T(50,30,'the core can hold no more','start','red',11).replace(/^/,'')+P(plot(x=>128-94*B((x-44)/47),44,280))+C(X(s.i),128-94*B(s.i),6,'red','card')+T(40,84,'flux','end','ink',12)+T(162,148,'current')+T(272,118,`inductance ${fmt(p*100,2)}%`,'end',bad?'red':'ok',13),
+        eq:bad?'<em>Saturated</em>':'Inductance at <em>'+fmt(p*100,2)+'%</em>',no:bad?'More current adds hardly any flux, so the inductance collapses.':'',ok:bad?'':'Flux still follows the current.',say:[['E6D12','Inductor saturation comes from <b>operation at excessive magnetic flux</b>. Too much current drives it there, not too high a frequency.']]};
+    }
+    if(s.tab==='lam'){
+      const n=s.lay,loss=1/n/n,h=92/n;let g='';for(let i=0;i<n;i++){const y=20+i*h;g+=R(40,y,110,Math.max(2,h-2),'tint',1,1,'mute',1.2);if(h>6)g+=`<ellipse cx="95" cy="${y+h/2-1}" rx="46" ry="${Math.max(1.5,h/2-5)}" style="fill:none;stroke:var(--red);stroke-width:${Math.max(1,4*Math.sqrt(loss)).toFixed(1)}"/>`}
+      return{g:g+T(95,130,`${n} layer${n>1?'s':''}, end view`)+T(180,40,'eddy current loss','start','mute',12)+R(180,48,104,18,'face',3,1,'line',1)+R(180,48,104*loss,18,'red',3)+T(180,86,fmt(loss*100,2)+'%','start','red',18),
+        eq:n>1?`Loss down to <em>${fmt(loss*100,2)}%</em>`:'One solid block: <em>full loss</em>',say:[['E6D04','Cores are built from thin, insulated layers <b>to reduce power loss from eddy currents in the core</b>. Each layer leaves only a small loop for the current to circle in.'],['','It isn\'t cheaper or easier to build.']]};
+    }
+    if(s.tab==='tc'){
+      const d=s.t-25,fe=d*.8,pi=d*.0095,row=(y,n,v,cl)=>T(110,y+14,n,'end','ink',13)+R(116,y,130,20,'face',3,1,'line',1)+R(116,y,Math.max(1,130*v/50),20,cl,3)+T(252,y+15,fmt(v,2)+'%','start',cl,13);
+      return{g:T(181,24,'change in permeability','middle','mute',12)+row(34,'Ferrite',fe,'red')+row(74,'Powdered iron',pi,'ok')+T(150,122,'example materials, starting from 25 °C'),
+        eq:'Powdered iron <em>holds steady</em>',say:[['E6D08','<b>Powdered iron</b> has the highest temperature stability of its magnetic characteristics. Pick it for tuned circuits that must not drift.'],['','Ferrite wins on turns, powdered iron wins on stability.']]};
+    }
+    if(s.tab==='sh'){
+      const tor=s.k==='tor';let g='';
+      if(tor){g+=C(90,72,34,'none','mute',16)+C(90,72,34,'none','blue',2.5);for(let a=0;a<14;a++){const q=a/14*2*Math.PI;g+=L(90+24*Math.cos(q),72+24*Math.sin(q),90+45*Math.cos(q),72+45*Math.sin(q),'ink',2)}}
+      else{g+=R(72,40,36,64,'mute',2,.6);for(let i=0;i<7;i++)g+=L(68,46+i*9,112,42+i*9,'ink',2);[24,42,62].forEach((r,i)=>{g+=P(`M96 40 C${96+r} ${10-i*2} ${112+r*1.35} 40 ${112+r*1.35} 72 C${112+r*1.35} 104 ${96+r} ${134+i*2} 96 104 M84 40 C${84-r} ${10-i*2} ${68-r} 40 ${68-r} 72 C${68-r} 104 ${84-r} ${134+i*2} 84 104`,'blue',1.8)})}
+      g+=R(222,48,28,48,'tint',2,1,'ink',1.5);for(let i=0;i<5;i++)g+=L(218,56+i*8,254,53+i*8,'ink',2);
+      return{g:g+T(236,114,'another coil')+T(236,38,tor?'undisturbed':'picks it up','middle',tor?'ok':'red',13)+T(90,146,tor?'field stays in the ring':'field spreads around','middle','blue',12),
+        eq:tor?'Field <em>stays home</em>':'Field <em>leaks</em>',say:[['E6D10','The advantage of a toroid over a solenoid: <b>toroidal cores confine most of the magnetic field within the core material</b>. Neighboring parts don\'t feel it, so there is less need for shielding.']]};
+    }
+    const b=s.bead;
+    return{g:P('M56 44 V92 L108 68 Z','ink',2.5,'','card')+L(16,68,56,68,'ink',2.5)+L(108,68,150,68,'ink',2.5)+T(76,73,'HF','middle','ink',12)+(b?R(28,60,18,16,'mute',3)+R(120,60,18,16,'mute',3)+T(82,116,'a bead at the input and the output','middle','ink',11):T(82,116,'transistor HF amplifier','middle','mute',11))+R(168,24,116,84,'face',3,1,'line',1)+P(plot(x=>66-26*Math.sin((x-168)*.11)-(b?0:9*Math.sin((x-168)*1.7)),168,284,500),b?'ok':'red',1.8)+T(226,126,b?'clean output':'VHF oscillation on top','middle',b?'ok':'red',12),
+      eq:b?'Parasitic <em>gone</em>':'Parasitic <em>oscillation</em>',say:[['E6D09','<b>Ferrite beads</b> at the input and output terminals of a transistor HF amplifier work as VHF and UHF parasitic suppressors. HF slips through; the higher frequencies are soaked up.']]};
+  }});
+};
+/* x-crystals: piezoelectric effect both ways, equivalent circuit with its reactance, load capacitance, crystal lattice filter.
+   Example crystal: 10 MHz, motional C 0.02 pF, holder C 5 pF, specified load 20 pF.
+   presets: tab pz|eqc|ld|fl, way sq|v, x -100..100, part all|ser|sh, f kHz above 9980, cl pF, n crystals */
+WIDGETS['x-crystals']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,ind,cap}=XG;
+  lab(el,c,{title:'Squeeze a crystal',lead:'Quartz turns force into voltage and voltage into movement. That makes it a superb tuned circuit.',
+  tabs:{pz:'Piezo effect',eqc:'Equivalent circuit',ld:'Load capacitance',fl:'Filter'},D:{way:'sq',x:0,part:'all',f:10,cl:40,n:2},h:s=>({pz:150,eqc:226,ld:130,fl:160})[s.tab],
+  ui:[{k:'way',opts:{sq:'Press on it',v:'Apply a voltage'},tab:'pz'},{k:'x',t:'Amount',min:-100,max:100,step:5,tab:'pz',u:(v,s)=>s.way==='sq'?(v>0?'squeeze ':v<0?'stretch ':'')+Math.abs(v)+'%':v+' V'},
+    {k:'part',opts:{all:'Whole crystal',ser:'The quartz itself',sh:'Electrodes'},tab:'eqc'},{k:'f',t:'Frequency',min:0,max:60,step:.5,tab:'eqc',u:v=>(9.98+v/1000).toFixed(4)+' MHz'},
+    {k:'cl',t:'Parallel capacitance across the crystal',min:5,max:60,step:1,tab:'ld',u:v=>v+' pF'},{k:'n',t:'Crystals in the filter',min:1,max:8,step:1,tab:'fl',u:v=>v}],
+  draw(s){
+    if(s.tab==='pz'){
+      const q=s.x/100,sq=s.way==='sq',h=64-18*q,w=110+16*q,y=74-h/2,x=110-w/2;let g=R(x,y,w,h,'tint',3,1,'ink',2)+R(x,y-6,w,6,'mute')+R(x,y+h,w,6,'mute')+T(110,78,'quartz','middle','ink',14);
+      if(sq&&q)g+=q>0?A(110,8,110,y-9,'red',3)+A(110,142,110,y+h+9,'red',3):A(110,y-9,110,8,'red',3)+A(110,y+h+9,110,142,'red',3);
+      g+=P(`M${x+w} ${y-3} H232 V48 M${x+w} ${y+h+3} H232 V100`,sq?'blue':'red',2)+C(232,74,26,'card',sq?'blue':'red',2.5)+T(232,79,(q>0?'+':'')+Math.round(s.x*(sq?.5:1))+' V','middle',sq?'blue':'red',14)+T(232,136,sq?'voltmeter':'battery');
+      return{g,alt:'Quartz slab with electrodes',eq:sq?(q?'Force in, <em>voltage out</em>':'Press on it'):(q?'Voltage in, <em>it flexes</em>':'Apply a voltage'),say:[
+        ['E6D01','Piezoelectricity is <b>a characteristic of materials that generate a voltage when stressed and that flex when a voltage is applied</b>. It works in both directions.'],
+        ['E6D03','One side of the effect: <b>mechanical deformation of material due to the application of a voltage</b>. Voltage, not a magnetic field and not light.']]};
+    }
+    if(s.tab==='eqc'){
+      const se=s.part!=='sh',sh=s.part!=='ser',f=9.98+s.f/1000,X0=6.28*5e-6,cm=.02,fs=10,xs=f=>{const w=2*Math.PI*f;return 1e6/(w*cm)*((f/fs)**2-1)},xp=f=>-1e6/(2*Math.PI*f*5),xt=f=>{const a=xs(f),b=xp(f);return s.part==='ser'?a:s.part==='sh'?b:a*b/(a+b)};
+      const Y=v=>166-Math.max(-42,Math.min(42,v/160)),X=f=>40+(f-9.98)*4000,v=xt(f);
+      let g=L(24,50,54,50,'ink',2)+L(246,50,276,50,'ink',2)+P('M54 50 V22 H76 M224 22 H246 V50',se?'blue':'line',2.5)+res(96,22,40,0,se?'blue':'line')+ind(150,22,40,0,se?'blue':'line')+cap(204,22,40,0,se?'blue':'line')+L(116,22,130,22,se?'blue':'line',2.5)+L(170,22,184,22,se?'blue':'line',2.5)+P('M54 50 V80 H130 M170 80 H246 V50',sh?'red':'line',2.5)+cap(150,80,40,0,sh?'red':'line');
+      g+=T(150,46,'series RLC: the quartz','middle',se?'blue':'mute',12)+T(150,104,'shunt C: electrodes and stray','middle',sh?'red':'mute',12);
+      let d='',pv=null;for(let i=0;i<=480;i++){const ff=9.98+i*.06/480,q=xt(ff);if(pv===null||Math.abs(q-pv)>9e3)d+='M';else d+='L';d+=X(ff).toFixed(1)+' '+Y(q).toFixed(1);pv=q}
+      g+=R(40,122,240,88,'face',3,1,'line',1)+L(40,166,280,166,'mute',1)+P(d,'ink',2)+C(X(f),Y(v),5,'red','card')+T(36,134,'coil','end','mute',10)+T(36,206,'cap','end','mute',10)+T(120,222,'10.000')+T(200,222,'10.020')+T(278,222,'MHz','end');
+      return{g,alt:'Crystal equivalent circuit and its reactance',eq:{_:Math.abs(v)<700?'Series resonance: <em>low impedance</em>':Math.abs(v)>6000?'Parallel resonance: <em>high impedance</em>':v>0?'Looks like a <em>coil</em>':'Looks like a <em>capacitor</em>',E6D02:'Two paths <em>side by side</em>'},say:[
+        ['E6D02','A quartz crystal\'s equivalent circuit is <b>series RLC in parallel with a shunt C representing electrode and stray capacitance</b>. The vibrating quartz is the RLC; its metal plates are the extra capacitor.'],['','Slide the frequency: because of that shunt C the crystal has two resonances, very close together.']]};
+    }
+    if(s.tab==='ld'){
+      const df=.01*(1/(5+s.cl)-1/25)*1e7,ok=Math.abs(s.cl-20)<.6,x=150+Math.max(-125,Math.min(125,df/33));
+      return{g:P('M60 26 H110 M60 70 H110 M60 26 V40 M60 56 V70 M50 40 H70 M50 56 H70','ink',2)+R(50,44,20,8,'card',1,1,'ink',2)+cap(110,48,44,1,ok?'ok':'red')+T(44,53,'crystal','end','ink',12)+T(124,53,`${s.cl} pF`,'start',ok?'ok':'red',14)+T(236,40,`${(10+df/1e6).toFixed(5)}`,'middle',ok?'ok':'red',19)+T(236,58,'MHz')+L(25,100,275,100,'line',2)+L(150,92,150,108,'ok',3)+C(x,100,6,ok?'ok':'red','card')+T(150,124,'marked 10.00000 MHz, 20 pF load'),
+        eq:ok?'<em>On frequency</em>':`<em>${fmt(Math.abs(df)/1000,2)} kHz ${df>0?'high':'low'}</em>`,ok:ok?'That is the load the maker had in mind.':'',no:ok?'':'Wrong load, wrong frequency.',say:[['E7H12','To land on the marked frequency, <b>provide the crystal with a specified parallel capacitance</b>.'],['','Not an inductance, and no particular bias voltage or current. Quartz has no bias.']]};
+    }
+    const H=x=>1/Math.sqrt(1+Math.pow(Math.abs(x-160)/30,2*s.n)),dB=x=>Math.max(-60,20*Math.log10(H(x)));
+    return{g:R(40,16,240,104,'face',4,1,'line',1)+R(130,16,60,104,'okbg')+P(plot(x=>20-dB(x)*1.6,40,280,240),'blue',2.5)+T(160,134,'the signal you want','middle','ok',11)+T(36,24,'0','end')+T(36,118,'-60','end')+T(36,72,'dB','end')+Array.from({length:s.n},(_,i)=>{const x=160+(i-(s.n-1)/2)*22;return R(x-3,142,6,14,'card',1,1,'ink',1.5)+L(x-7,142,x-7,156,'ink',2)+L(x+7,142,x+7,156,'ink',2)}).join(''),
+      eq:s.n<4?'<em>Gentle</em> skirts':'<em>Steep</em> skirts',say:[['E7C09','A crystal lattice filter is <b>a filter for low-level signals made using quartz crystals</b>. Low-level because quartz can only stand a little power.'],['','“Lattice” is how the crystals are wired together, not the shape they are cut to.']]};
+  }});
+};
 /* x-db-chains: dB staircase for ERP/EIRP and for a receiver's link margin; dBi vs. dBd.
    presets: tab erp|link|ref, w watts, l1 feed line, l2 duplexer, l3 circulator (dB), g gain, u dBd|dBi; tx dBm, ga antenna gains, cl cable loss, pl path loss, mds dBm, snr dB; gi dBi */
 WIDGETS['x-db-chains']=(el,c)=>{
@@ -5590,6 +5763,87 @@ WIDGETS['x-db-chains']=(el,c)=>{
     const X=v=>30+14*v,dd=s.gi-2.15;
     return{g:L(20,60,290,60,'mute',2)+C(X(0),60,5,'mute')+T(X(0),80,'isotropic')+C(X(2.15),60,5,'blue')+T(X(2.15)+4,48,'dipole 2.15','middle','blue')+C(X(s.gi),60,7,'red','card')+T(X(s.gi),28,`antenna ${s.gi} dBi`,s.gi>12?'end':s.gi<3?'start':'middle','red',13)+(Math.abs(dd)>.4?A(X(2.15),98,X(s.gi),98,'red',2):'')+T(150,122,`${fmt(dd,3)} dB over the dipole`,'middle','ink',14),
       eq:`${s.gi} - 2.15 = <em>${fmt(dd,3)} dB</em>`,say:[['E9A12',`A dipole already has 2.15 dB over isotropic. So ${s.gi} dBi is only ${s.gi} - 2.15 = <b>${fmt(dd,3)} dB</b> over a dipole.`],['','Compared to a dipole the number is always the smaller one.']]};
+  }});
+};
+/* x-diodes: one tab per diode and its job. Example values: silicon drop 0.7 V, Schottky 0.3 V, 5.1 V Zener fed through 100 ohms, 1 A rated diode.
+   presets: tab sch|zen|led|var|pin|hot, d si|sch|pc, job rect|det, vs volts, eg eV, vr volts, i mA, a amps */
+WIDGETS['x-diodes']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,cap,gnd}=XG,di=(x,y,k)=>P(`M${x-9} ${y-9} V${y+9} L${x+9} ${y} Z`,'ink',2,'','ink')+(k==='sch'?P(`M${x+5} ${y-6} V${y-10} H${x+10} V${y+10} H${x+15} V${y+6}`,'ink',2):k==='zen'?P(`M${x+5} ${y-13} L${x+10} ${y-9} V${y+9} L${x+15} ${y+13}`,'ink',2):L(x+10,y-10,x+10,y+10,'ink',2));
+  lab(el,c,{title:'Six diodes, six jobs',lead:'Every diode here is picked for one special trick. Find it with the slider.',
+  tabs:{sch:'Schottky',zen:'Zener',led:'LED',var:'Varactor',pin:'PIN',hot:'Overload'},D:{d:'si',job:'rect',vs:12,eg:1.9,vr:4,i:0,a:1},h:s=>({sch:170,zen:150,led:130,var:166,pin:146,hot:140})[s.tab],
+  ui:[{k:'d',opts:{si:'Silicon',sch:'Schottky',pc:'Point-contact'},tab:'sch'},{k:'job',opts:{rect:'In a power supply',det:'At VHF/UHF'},tab:s=>s.tab==='sch'&&s.d!=='pc'},{k:'vs',t:'Supply voltage',min:7,max:15,step:.5,tab:'zen',u:v=>fmt(v,3)+' V'},
+    {k:'eg',t:'Band gap of the material',min:1.7,max:3.1,step:.1,tab:'led',u:v=>fmt(v,2)+' eV'},{k:'vr',t:'Reverse voltage',min:0,max:20,step:.5,tab:'var',u:v=>fmt(v,3)+' V'},{k:'i',t:'Forward DC bias current',min:0,max:50,step:1,tab:'pin',u:v=>v+' mA'},{k:'a',t:'Current through a 1 A diode',min:0,max:5,step:.1,tab:'hot',u:v=>fmt(v,2)+' A'}],
+  draw(s){
+    if(s.tab==='sch'){
+      const sch=s.d==='sch',pc=s.d==='pc',det=pc||s.job==='det',vf=sch?.3:.7;
+      if(!det){const X=v=>50+v*230,cv=v0=>x=>130-Math.min(108,100*Math.exp(((x-50)/230-v0)/.035));
+        return{g:R(50,20,230,110,'face',4,1,'line',1)+P(plot(cv(.3),50,122,200),sch?'red':'line',sch?3:2)+P(plot(cv(.7),50,214,200),sch?'line':'red',sch?2:3)+T(X(.3)-6,44,'Schottky','end',sch?'red':'mute',12)+T(X(.7)-6,44,'silicon','end',sch?'mute':'red',12)+[0,.3,.7].map(v=>T(X(v),145,v+' V','middle','ink')).join('')+T(165,164,'forward voltage at full current')+T(44,30,'I','end','ink',13),
+          eq:`Drop: <em>${vf} V</em>, ${fmt(vf*10,2)} W at 10 A`,say:[
+          ['E6B02','As a power supply rectifier, a Schottky beats silicon because of its <b>lower forward voltage drop</b>. Less drop, less heat.'],
+          ['E6B08','A Schottky barrier diode is a <b>metal-semiconductor junction</b>: metal pressed against silicon, with no P side at all.'],
+          ['E6B06','It is also fast, which makes it a common <b>VHF/UHF mixer or detector</b>. Switch the job to see it.']]};}
+      const env=x=>.55+.45*Math.sin((x-30)/19),slow=s.d==='si',o=x=>env(x)*(slow?.12:1);
+      return{g:T(24,18,'RF in','start','mute',12)+P(plot(x=>52-26*env(x)*Math.sin((x-24)*1.5),24,134,600),'blue',1.2)+(pc?P('M150 60 h22 M158 62 L166 44 L172 40 h8','ink',2.5)+T(164,76,'cat\'s whisker','middle','mute',10):di(162,52,s.d))+T(192,18,'audio out','start','mute',12)+L(192,78,288,78,'line',1)+P(plot(x=>78-46*o(x-160),192,288),slow?'red':'ok',3)+T(150,112,slow?'too slow: hardly any output':pc?'a fine wire touching a crystal':'fast enough to follow the RF','middle',slow?'red':'ok',13),
+        eq:pc?'Point-contact: <em>RF detector</em>':slow?'Silicon junction: <em>too slow</em>':'Schottky: <em>mixer or detector</em>',say:[
+        pc?['E6B09','A common use for point-contact diodes is <b>as an RF detector</b>. That is the old crystal set.']:['E6B06','Common use of a Schottky diode: <b>as a VHF/UHF mixer or detector</b>. No charge is stored in the junction, so it switches very fast.'],
+        ['E6B08','A Schottky barrier diode is a <b>metal-semiconductor junction</b>.']]};
+    }
+    if(s.tab==='zen'){const i=(s.vs-5.1)/100*1000;
+      return{g:P('M40 36 H76 M116 36 H232 M170 36 V64 M170 88 V112 M40 112 H232','ink',2)+res(96,36)+`<g transform="rotate(-90 170 76)">${di(170,76,'zen')}</g>`+C(170,36,3,'ink')+T(34,30,fmt(s.vs,3)+' V','start','ink',13)+T(96,62,'100 Ω')+T(238,66,'5.1 V','start','ok',19)+T(238,82,'output','start','mute',11)+T(186,96,`${fmt(i,3)} mA`,'start','red',13)+T(40,128,'Zener current','start','red',11)+R(40,133,i*2,10,'red',2),
+        eq:'Output holds at <em>5.1 V</em>',say:[['E6B01','A Zener\'s useful trait: <b>a constant voltage drop under conditions of varying current</b>. The supply moves, the current moves, the voltage does not.'],['E7D03','That makes <b>a Zener diode</b> the part to use as a stable voltage reference.']]};}
+    if(s.tab==='led'){const nm=1240/s.eg,cl=nm>620?'#d9342b':nm>590?'#ef8a17':nm>565?'#d8b400':nm>500?'#2f9e44':nm>450?'#2f7de1':'#7048c6',cn=nm>620?'red':nm>590?'orange':nm>565?'yellow':nm>500?'green':nm>450?'blue':'violet';
+      return{g:C(84,58,34,cl,'none').replace('opacity:1','')+C(84,58,46,'none',cl,2)+P('M84 92 V112','ink',2.5)+T(84,126,cn,'middle','ink',14)+T(150,40,'band gap','start','mute',12)+R(150,46,s.eg*38,14,'amber',2)+T(150,84,'forward drop','start','mute',12)+R(150,90,s.eg*38,14,'blue',2),
+        eq:`About <em>${fmt(s.eg,2)} V</em> to light it`,say:[['E6B03','An LED\'s forward voltage drop is set by the <b>band gap</b> of its semiconductor material. A bigger gap needs more volts and gives bluer light.'],['','Junction depth and capacitance have nothing to do with it.']]};}
+    if(s.tab==='var'){const pf=v=>60/Math.sqrt(1+v/.7),X=v=>44+v*11.8,Y=p=>134-p*1.8,p=pf(s.vr);
+      return{g:R(44,20,236,114,'face',4,1,'line',1)+P(plot(x=>Y(pf((x-44)/11.8)),44,280))+C(X(s.vr),Y(p),6,'red','card')+R(196-(6+s.vr*.8)-14,42,14,36,'mute',1)+R(196+(6+s.vr*.8),42,14,36,'mute',1)+T(196,94,'plates move apart','middle','mute',11)+T(40,28,'pF','end')+[0,10,20].map(v=>T(X(v),148,v)).join('')+T(162,163,'reverse volts'),
+        eq:`${fmt(s.vr,3)} V gives <em>${fmt(p,2)} pF</em>`,say:[['E6B04','The <b>varactor diode</b> is made to be a voltage-controlled capacitor. More reverse voltage widens the depletion region, which is like spreading the plates.']]};}
+    if(s.tab==='pin'){const r=s.i?Math.min(3000,40/Math.pow(s.i,.9)):0,on=s.i>0,at=on?20*Math.log10(1+r/100):45,o=Math.pow(10,-at/20);
+      return{g:P(plot(x=>54-26*Math.sin((x-20)*.38),20,96,300),'blue',2)+L(100,54,138,54,'ink',2)+di(150,54)+L(160,54,200,54,'ink',2)+P(plot(x=>54-26*o*Math.sin((x-20)*.38),204,280,300),on?'ok':'red',2)+T(58,16,'RF in')+T(242,16,'RF out')+T(150,86,on?`${s.i} mA DC`:'no bias','middle','amber',13)+R(40,108,220,14,'face',3,1,'line',1)+R(40,108,220*Math.min(1,at/45),14,on?'ok':'red',3)+T(150,138,`attenuation ${fmt(at,2)} dB`,'middle','ink',12),
+        eq:on?`Switch on: <em>${fmt(at,2)} dB</em> lost`:'Switch <em>off</em>',say:[['E6B11','The attenuation of RF through a PIN diode is controlled by the <b>forward DC bias current</b>. More DC, less loss.'],['E6B05','It is a good RF switch because of its <b>low junction capacitance</b>: with the bias off, almost no RF sneaks across.']]};}
+    const t=25+s.a*.9*55,bad=t>150;
+    return{g:R(24,46,150,44,'tint',3,1,'ink',2)+R(24,46,16,44,'mute',1)+L(4,68,24,68,'ink',3)+L(174,68,194,68,'ink',3)+C(100,68,8+s.a*2.4,bad?'red':'amber','none',0)+T(100,110,'junction','middle','ink',12)+R(232,16,18,100,'face',9,1,'line',1.5)+R(234,116-Math.min(98,t*.35),14,Math.min(98,t*.35),bad?'red':'ok',6)+L(226,116-52.5,256,116-52.5,'red',2)+T(260,67,'150 C','start','red',12)+T(241,134,`${fmt(t,3)} C`,'middle',bad?'red':'ink',13)+(bad?P('M84 52 L96 66 L90 72 L104 86','card',3):''),
+      eq:bad?'<em>Cooked</em>':'Junction at <em>'+fmt(t,3)+' C</em>',no:bad?'Too hot: the junction is destroyed.':'',ok:bad?'':'Within limits.',say:[['E6B07','Too much current kills a junction diode through <b>excessive junction temperature</b>. The current makes heat, and the heat does the damage.'],['','Excessive inverse voltage is a different way to break one.']]};
+  }});
+};
+/* x-doping: dope a silicon crystal, bias the junction, compare materials.
+   presets: tab dope|jn|mat, imp none|don|acc, n atoms, v volts, cmp race|mmic, t 0-100, m si|sin|sio2|gan */
+WIDGETS['x-doping']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,minus=(x,y,r=5)=>C(x,y,r,'blue')+L(x-2.6,y,x+2.6,y,'card',1.6),hole=(x,y,r=5)=>C(x,y,r,'card','red',2);
+  lab(el,c,{title:'Build a semiconductor',lead:'Swap in impurity atoms, join the two types, and put a voltage across them.',
+  tabs:{dope:'Dope it',jn:'PN junction',mat:'Materials'},D:{imp:'none',n:4,v:0,cmp:'race',t:60,m:'si'},h:s=>s.tab==='mat'?136:166,
+  ui:[{k:'imp',opts:{none:'Pure silicon',don:'Donor',acc:'Acceptor'},tab:'dope'},{k:'n',t:'Impurity atoms',min:1,max:8,step:1,tab:s=>s.tab==='dope'&&s.imp!=='none'},
+    {k:'v',t:'Voltage on the P side',min:-10,max:.8,step:.1,tab:'jn',u:v=>`${fmt(v,2)} V${v<-.05?' (reverse bias)':v>.05?' (forward bias)':''}`},
+    {k:'cmp',opts:{race:'Race the electrons',mmic:'Best for an MMIC'},tab:'mat'},{k:'t',t:'Time',min:0,max:100,step:1,tab:s=>s.tab==='mat'&&s.cmp==='race',u:v=>v+'%'},{k:'m',opts:{si:'Silicon',sin:'Silicon nitride',sio2:'Silicon dioxide',gan:'Gallium nitride'},tab:s=>s.tab==='mat'&&s.cmp==='mmic'}],
+  draw(s){
+    if(s.tab==='dope'){
+      const at=[[2,1],[5,2],[0,3],[7,0],[4,0],[1,2],[6,3],[3,3]].slice(0,s.imp==='none'?0:s.n),don=s.imp==='don';let g='';
+      for(let i=0;i<8;i++)for(let j=0;j<4;j++){const x=32+i*34,y=24+j*36;if(i<7)g+=L(x,y,x+34,y,'line',2);if(j<3)g+=L(x,y,x,y+36,'line',2)}
+      for(let i=0;i<8;i++)for(let j=0;j<4;j++){const x=32+i*34,y=24+j*36,d=at.some(a=>a[0]===i&&a[1]===j);g+=C(x,y,9,d?(don?'blue':'red'):'tint',d?'none':'mute',1.5)+(d?T(x,y+4,don?'D':'A','middle','card',11):'');if(d)g+=don?minus(x+(i===7?-17:17),y+(j===3?-18:18)):hole(x+(i===7?-17:17),y)}
+      const k=at.length;
+      return{g:g+T(150,162,s.imp==='none'?'every bond filled, hardly anything free':don?`${k} free electron${k>1?'s':''}`:`${k} hole${k>1?'s':''} where an electron is missing`,'middle','ink',12),alt:'Silicon crystal lattice',
+        eq:s.imp==='none'?'Pure: <em>poor conductor</em>':don?'<em>N-type</em>: extra electrons':'<em>P-type</em>: extra holes',say:[
+        ['E6A02','<b>N-type</b> material contains excess free electrons. N for negative, like the electrons.'],
+        ['E6A04','An <b>acceptor impurity</b> adds holes: it is one electron short and accepts one from a neighbor. A donor gives one away instead.']]};
+    }
+    if(s.tab==='jn'){
+      const w=s.v>=.6?0:Math.sqrt(Math.max(0,.7-s.v))*17,on=s.v>=.6,mid=150;let g=R(20,34,130,80,'badbg',2)+R(150,34,130,80,'okbg',2);
+      if(w)g+=R(mid-w,34,2*w,80,'card',0,1,'mute',1.5);
+      for(let i=0;i<5;i++)for(let j=0;j<3;j++){const f=(130-w-16)/4;g+=hole(30+i*f,50+j*24)+minus(270-i*f,50+j*24)}
+      g+=T(24,26,'P (holes)','start','red',13)+T(276,26,'N (electrons)','end','blue',13)+(w>8?T(150,130,'depletion region','middle','ink',12)+(w>30?T(150,78,'empty','middle','mute',12):''):'')+(on?A(110,146,190,146,'ok',4)+T(150,164,'current flows','middle','ok',12):T(150,152,'no current','middle','red',13));
+      return{g,alt:`PN junction at ${s.v} volts`,eq:on?'<em>Conducting</em>':s.v<-.05?'Reverse biased: <em>blocked</em>':'<em>Not yet</em>',ok:on?'The depletion region is gone, so the charges meet and cross.':'',say:[
+        ['E6A03','Reverse bias blocks because <b>holes in P-type material and electrons in the N-type material are separated by the applied voltage, widening the depletion region</b>. Nothing is left near the junction to carry current.'],
+        ['','Slide to the right: around 0.6 V the gap closes.']]};
+    }
+    if(s.cmp==='race'){
+      const f=s.t/100,x=m=>78+Math.min(1,m/8500*f)*190;
+      return{g:T(70,46,'Si','end','ink',14)+T(70,90,'GaAs','end','ink',14)+R(78,32,200,20,'face',10,1,'line',1)+R(78,76,200,20,'face',10,1,'line',1)+minus(x(1400)+4,42,7)+minus(x(8500)+4,86,7)+T(150,124,'same voltage, same length of crystal'),
+        eq:'GaAs electrons: <em>6 times faster</em>',say:[
+        ['E6E01','Gallium arsenide is useful at UHF and higher frequencies for its <b>higher electron mobility</b>: the electrons get across before the signal reverses.'],
+        ['E6A01','So you find it <b>in microwave circuits</b>, not in power rectifiers or audio amplifiers.']]};
+    }
+    const M={si:['Silicon',.25,'It works, but it runs out first.'],sin:['Silicon nitride',0,'An insulator. It protects chips, it does not amplify.'],sio2:['Silicon dioxide',0,'Glass. An insulator.'],gan:['Gallium nitride',1,'']};
+    return{g:['si','sin','sio2','gan'].map((k,i)=>{const on=s.m===k,m=M[k];return T(110,27+i*28,m[0],'end',on?'ink':'mute',12)+R(118,14+i*28,166,18,'face',3,1,'line',1)+(m[1]?R(118,14+i*28,160*m[1],18,on?(k==='gan'?'ok':'red'):'mute',3,on?1:.4):T(126,27+i*28,'insulator','start','mute',11))}).join('')+T(200,130,'frequency it can reach (not to scale)','middle','mute',11),
+      eq:s.m==='gan'?'<em>Gallium nitride</em> wins':`Not ${M[s.m][0].toLowerCase()}`,ok:s.m==='gan'?'The highest frequency of these four.':'',no:M[s.m][2],say:[['E6E03','Of these materials in an MMIC, <b>gallium nitride</b> supports the highest frequency of operation.'],['','The other three answers all start with silicon.']]};
   }});
 };
 /* x-ducts-aurora: a microwave duct under a temperature inversion, the auroral oval against the K index, and geographic vs. radio horizon.
@@ -5768,6 +6022,47 @@ WIDGETS['x-emission-limits']=(el,c)=>{
     const t=Math.min(1500,s.full),x=w=>30+w*.096;
     return{g:T(30,20,`full output ${s.full} W`,'start','ink',12)+R(30,28,x(s.full)-30,20,'mute',3,.55)+L(x(1500),14,x(1500),108,'amber',2.5,'5 4')+T(x(1500),124,'1500 W','middle','ink',12)+T(30,70,`test it at ${t} W`,'start','red',13)+R(30,78,x(t)-30,20,'red',3)+T(150,144,'the lesser of the two'),
       eq:`Tested at <em>${t} W</em>`,say:[['E1F11','To be certified, an amplifier <b>must satisfy the FCC\'s spurious emission standards when operated at the lesser of 1500 watts or its full output power</b>.'],['',s.full>1500?'This one can do more than the legal limit, so it is tested at 1500 W.':'This one never reaches 1500 W, so it is tested flat out.']]};
+  }});
+};
+/* x-extra-symbols: build a FET, diode or logic gate symbol from its features and see which number it is in the pool's figures E6-1, E6-2, E6-3.
+   presets: tab fet|dio|gate, ins (insulated gate), two (gates), ar in|out, bar flat|z|s|arc|led, body and|or|tri, bub, a, b (gate inputs) */
+WIDGETS['x-extra-symbols']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG;
+  // figure file, pixel size, ring radius, center of each symbol in figure pixels
+  const F={fet:['e6-1',801,570,26,{1:[114,138],2:[408,138],3:[702,138],4:[114,430],5:[408,430],6:[702,430]}],dio:['e6-2',826,540,20,{1:[110,173],3:[492,173],4:[695,173],5:[118,398],6:[296,398]}],gate:['e6-3',790,533,22,{1:[108,150],2:[388,150],3:[662,150],4:[118,425],5:[388,425]}]};
+  lab(el,c,{title:'Build the symbol',lead:'Change one feature at a time. The ring shows which symbol in the exam figure you have built.',
+  tabs:{fet:'FETs (E6-1)',dio:'Diodes (E6-2)',gate:'Gates (E6-3)'},D:{ins:true,two:false,ar:'in',bar:'flat',body:'and',bub:false,a:true,b:false},h:s=>126+300*F[s.tab][2]/F[s.tab][1],
+  ui:[{k:'ins',tog:'Insulated gate (MOSFET)',tab:'fet'},{k:'two',tog:'Two gates',tab:s=>s.tab==='fet'&&s.ins},{k:'ar',opts:{in:'Arrow points in',out:'Arrow points out'},tab:'fet'},
+    {k:'bar',opts:{flat:'Plain bar',z:'Slanted ends',s:'Hooked ends',led:'Light arrows',arc:'Curved line'},tab:'dio'},
+    {k:'body',opts:{and:'Flat back, round front',or:'Curved back, pointed',tri:'Triangle'},tab:'gate'},{k:'bub',tog:'Bubble on the output',tab:'gate'},{k:'a',tog:'Input A high',tab:'gate'},{k:'b',tog:'Input B high',tab:s=>s.tab==='gate'&&s.body!=='tri'}],
+  draw(s){
+    let g='',n=0,name='',say=[];
+    if(s.tab==='fet'){
+      const i=s.ar==='in',two=s.two&&s.ins;g=C(150,60,44,'none','ink',3);
+      const ah=(x,l)=>P(l?`M${x} 60 l14 -8 v16 Z`:`M${x+14} 60 l-14 -8 v16 Z`,'red',1,'','red');
+      g+=L(150,28,150,92,'ink',3)+L(150,42,222,42,'ink',2.5)+L(150,78,222,78,'ink',2.5)+T(228,46,'D','start','ink',13)+T(228,82,'S','start','ink',13);
+      if(!s.ins)g+=L(78,60,150,60,'ink',2.5)+T(72,64,'G','end','ink',13)+ah(i?132:118,!i);
+      else{g+=(two?L(138,30,138,54,'ink',3)+L(138,66,138,90,'ink',3)+L(78,54,138,54,'ink',2.5)+L(78,72,138,72,'ink',2.5)+T(72,56,'G2','end','ink',13)+T(72,78,'G1','end','ink',13):L(138,34,138,86,'ink',3)+L(78,78,138,78,'ink',2.5)+T(72,82,'G','end','ink',13))+L(150,60,178,60,'ink',2.5)+L(178,60,178,78,'ink',2.5)+C(178,78,3.5,'ink')+ah(i?152:158,i)}
+      n=!s.ins?(i?6:1):two?(i?4:5):(i?2:3);name=`${i?'N':'P'}-channel ${s.ins?(two?'dual-gate ':'')+'MOSFET':'junction FET'}`;
+      say=[['E6A10',`N-channel dual-gate MOSFET is symbol <b>4</b>: two gates that don't touch the channel, and the arrow pointing in. N = poi<b>N</b>ting i<b>N</b>.`],['E6A11','P-channel junction FET is symbol <b>1</b>: the gate wire runs right into the channel, and the arrow points out. P = <b>P</b>ointing out.'],
+        ['',s.ins?'A gap between gate and channel means insulated gate: a MOSFET.':'The gate touches the channel: a junction FET.']];
+    }else if(s.tab==='dio'){
+      g=L(70,60,120,60,'ink',3)+P('M120 38 L160 60 L120 82 Z','ink',2,'','ink')+L(160,60,226,60,'ink',3);const b=s.bar;
+      g+=b==='z'?P('M148 24 L160 34 V86 L172 96','red',4):b==='s'?P('M150 44 V34 H160 V86 H170 V76','red',4):L(160,34,160,86,'ink',4);
+      if(b==='led')g+=A(160,32,184,10,'red',3)+A(176,38,200,16,'red',3);if(b==='arc')g+=P('M130 24 Q146 60 130 96','red',4);
+      n={flat:4,z:3,s:6,led:5,arc:1}[b];name={flat:'Ordinary diode',z:'Zener diode',s:'Schottky diode',led:'Light-emitting diode',arc:'Diode with a curved line'}[b];
+      say=[['E6B10','The Schottky diode is symbol <b>6</b>: both ends of its bar are hooked, like a squared-off S. S for Schottky.'],['','The Zener\'s bar has slanted ends, like a Z. That is symbol 3, the look-alike.']];
+    }else{
+      const tri=s.body==='tri',or=s.body==='or',A1=s.a,B1=s.b,raw=tri?A1:or?A1||B1:A1&&B1,out=s.bub?!raw:raw,ex=tri?156:or?176:172,wc=v=>v?'ok':'mute';
+      g=(tri?L(70,60,112,60,wc(A1),4):L(70,44,or?116:110,44,wc(A1),4)+L(70,76,or?116:110,76,wc(B1),4))+L(ex+(s.bub?14:0),60,226,60,wc(out),4);
+      g+=P(tri?'M112 34 L156 60 L112 86 Z':or?'M106 28 Q124 60 106 92 H128 Q160 88 176 60 Q160 32 128 28 Z':'M110 28 H140 A32 32 0 0 1 140 92 H110 Z','ink',4,'','card')+(s.bub?C(ex+7,60,7,'card','red',3.5):'');
+      g+=T(62,tri?65:49,(tri?'':'A ')+(A1?1:0),'end',wc(A1),14)+(tri?'':T(62,81,'B '+(B1?1:0),'end',wc(B1),14))+T(234,65,out?1:0,'start',wc(out),18);
+      n=tri?(s.bub?5:0):or?(s.bub?4:3):(s.bub?2:1);name=tri?(s.bub?'NOT gate (inverter)':'Buffer'):(s.bub?'N':'')+(or?'OR':'AND')+' gate';
+      say=[['E6C08','NAND is symbol <b>2</b>: the AND shape with a bubble. The bubble flips the output, so it is low only when both inputs are high.'],['E6C10','NOR is symbol <b>4</b>: the OR shape with a bubble. The output is high only when both inputs are low.'],['E6C11','NOT is symbol <b>5</b>: a triangle with a bubble. Whatever goes in comes out flipped.'],['','The bubble always means “the opposite”.']].filter(x=>!x[0]||x[0]===({21:'E6C08',41:'E6C10',51:'E6C11'}[n*10+1]||''));
+    }
+    const[f,w,ph,r,pt]=F[s.tab],p=pt[n],k=300/w;
+    g+=`<image href="fig/${f}.png" x="0" y="122" width="300" height="${ph*k}"/>`+(p?C(p[0]*k,122+p[1]*k,r,'none','red',3):'');
+    return{g,alt:`${name}, ${n?'symbol '+n+' in the figure':'not in the figure'}`,eq:n?`<em>Symbol ${n}</em>: ${name}`:`${name}: <em>not in the figure</em>`,say};
   }});
 };
 /* x-fast-scan-tv: an interlaced raster drawn line by line, a vestigial sideband spectrum, digital TV coding rate and symbols, and a cable-ready TV on 70 cm.
@@ -6052,6 +6347,60 @@ WIDGETS['x-mesh']=(el,c)=>{
       ['E8C14','Every node has an <b>Internet Protocol (IP)</b> address, because this is a computer network that happens to use ham radio.']]};
   }});
 };
+/* x-mmic-packages: package types on a board, lead inductance against frequency, MMIC response and hookup, preamp noise figure.
+   Example inductances: DIP lead 10 nH, surface mount 0.6 nH. presets: tab pk|ld|rs|hk|nf, p dip|plcc|bga|sot|ax|to, f MHz, feed in|out|none, line ms|coax|wg|pw, n dB */
+WIDGETS['x-mmic-packages']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,ind,cap}=XG,N={dip:'DIP',plcc:'PLCC',bga:'BGA',sot:'SOT',ax:'Axial lead'};
+  lab(el,c,{title:'Every bit of wire counts',lead:'At UHF the legs of a chip are part of the circuit. Swap packages, then wire up an MMIC.',
+  tabs:{pk:'Packages',ld:'Lead length',rs:'What an MMIC does',hk:'Hook it up',nf:'Noise figure'},D:{p:'sot',f:10,feed:'in',line:'coax',n:4},h:s=>({pk:150,ld:140,rs:160,hk:160,nf:140})[s.tab],
+  ui:[{k:'p',opts:{dip:'DIP',plcc:'PLCC',bga:'BGA',sot:'SOT',ax:'Axial lead'},tab:s=>s.tab==='pk'||s.tab==='ld'},{k:'f',t:'Frequency',min:1,max:5000,log:1,tab:s=>s.tab==='ld'||s.tab==='rs',u:v=>v>=1000?fmt(v/1000,3)+' GHz':fmt(v,3)+' MHz'},
+    {k:'feed',opts:{in:'Feed at the input',out:'Feed at the output',none:'No supply'},tab:'hk'},{k:'line',opts:{ms:'Microstrip',coax:'Miniature coax',pw:'Parallel wire',wg:'Waveguide'},tab:'hk'},{k:'n',t:'Preamp noise figure',min:.5,max:8,step:.5,tab:'nf',u:v=>fmt(v,2)+' dB'}],
+  draw(s){
+    if(s.tab==='pk'){
+      const th=s.p==='dip'||s.p==='ax',by=96;let g=R(16,by,150,14,'okbg',0,1,'ok',1.5);
+      if(s.p==='dip')g+=R(56,52,70,28,'ink',3)+[56,126].map((x,i)=>P(`M${x} 66 h${i?8:-8} V126`,'mute',4)).join('')+T(91,142,'pins go through');
+      else if(s.p==='ax')g+=R(66,62,50,18,'amber',8)+P('M66 71 H44 V126 M116 71 H138 V126','mute',3)+T(91,142,'wires go through');
+      else if(s.p==='plcc')g+=R(56,64,70,26,'ink',2)+P('M56 76 h-6 v18 h10 M126 76 h6 v18 h-10','mute',4)+T(91,142,'soldered on top');
+      else if(s.p==='bga')g+=R(56,68,70,18,'ink',2)+[0,1,2,3,4].map(i=>C(64+i*13.5,91,4.5,'mute')).join('')+T(91,142,'solder balls underneath');
+      else g+=R(74,72,34,18,'ink',2)+P('M74 82 h-8 v12 h-8 M108 82 h8 v12 h8','mute',3.5)+T(91,142,'soldered on top');
+      g+=T(91,30,N[s.p]+', side view','middle','ink',12);
+      if(s.p==='dip')g+=R(206,24,44,90,'ink',4)+[0,1,2,3,4,5].map(i=>R(196,31+i*13.5,10,7,'mute')+R(250,31+i*13.5,10,7,'mute')).join('')+T(228,142,'from above');
+      else if(s.p==='bga')g+=R(196,36,66,66,'tint',3,1,'ink',2)+[0,1,2,3,4].map(i=>[0,1,2,3,4].map(j=>C(205+i*12,45+j*12,3.5,'mute')).join('')).join('')+T(229,142,'from below');
+      else if(s.p==='plcc')g+=[0,1,2,3,4].map(i=>R(204+i*11,32,6,76,'mute')+R(192,44+i*11,76,6,'mute')).join('')+R(200,40,60,60,'ink',3)+T(230,142,'from above');
+      else if(s.p==='sot')g+=R(206,54,48,32,'ink',2)+R(212,86,7,10,'mute')+R(241,86,7,10,'mute')+R(226,44,7,10,'mute')+T(230,142,'from above');
+      return{g,alt:N[s.p]+' package',eq:th?'<em>Through-hole</em>':'<em>Surface mount</em>',say:[
+        ['E6E02','The through-hole type in the list is <b>DIP</b>. PLCC, BGA and SOT all sit on the surface.'],
+        ['E6E11','DIP means <b>dual in-line package: two rows of connecting pins on opposite sides of the package</b>. Not two chips.'],
+        ['E6E10','Surface mount gives you a <b>smaller circuit area</b>, <b>shorter circuit board traces</b>, and <b>components with less parasitic inductance and capacitance</b>. All these choices are correct.']]};
+    }
+    if(s.tab==='ld'){
+      const nH={dip:10,plcc:3,bga:.5,sot:.6,ax:15}[s.p],sm=nH<5,x=2*Math.PI*s.f*nH/1000,bad=x>10,w=Math.min(1,x/50),lw=Math.min(90,nH*6);
+      return{g:R(40,34,40,28,'ink',3)+L(80,48,80+lw,48,'mute',4)+T(60,80,N[s.p],'middle','ink',13)+T(86,34,`${nH} nH`,'start','ink',12)+T(230,34,'reactance of one lead','middle','mute',11)+T(230,60,`${fmt(x,2)} Ω`,'middle',bad?'red':'ok',20)+R(40,100,220,16,'face',3,1,'line',1)+R(40,100,Math.max(1,220*w),16,bad?'red':'ok',3)+T(40,132,'0','start')+T(260,132,'50 Ω, a whole circuit\'s worth','end'),
+        eq:`<em>${fmt(x,2)} Ω</em> you did not ask for`,ok:bad?'':'Small enough to ignore.',no:bad?'The leads are now part of the circuit.':'',say:[
+        ['E6E12','DIP through-hole ICs are not typically used at UHF and higher because of their <b>excessive lead length</b>. Lead length is inductance.'],
+        ['E6E09','Above HF, <b>surface mount</b> packages have the least parasitic effects. No leads, almost no stray inductance.']]};
+    }
+    if(s.tab==='rs'){
+      const X=f=>44+236*Math.log10(f)/3.7,G=f=>20/Math.sqrt(1+Math.pow(f/9000,2)),g0=G(s.f);
+      return{g:R(44,18,236,104,'face',4,1,'line',1)+P(plot(x=>122-4*G(Math.pow(10,(x-44)/236*3.7)),44,280))+L(44,92,280,92,'ok',2.5)+T(52,36,'gain','start','blue',12)+T(52,86,'50 Ω in and out','start','ok',12)+C(X(s.f),122-4*g0,6,'red','card')+C(X(s.f),92,5,'red','card')+[[1,'1 MHz'],[30,'30'],[300,'300'],[5000,'5 GHz']].map(([f,t],i)=>T(X(f),136,t,i===3?'end':'middle')).join('')+T(162,154,'example amplifier MMIC'),
+        eq:`${fmt(g0,3)} dB, <em>still 50 Ω</em>`,say:[
+        ['E6E04','The most common input and output impedance of MMICs is <b>50 ohms</b>, so it drops straight into a 50 ohm line.'],
+        ['E6E06','MMICs are popular from VHF through microwave for their <b>controlled gain, low noise figure, and constant input and output impedance over the specified frequency range</b>. Not infinite gain, not high Q.']]};
+    }
+    if(s.tab==='hk'){
+      const o=s.feed==='out',i=s.feed==='in',ms=s.line==='ms',lc=ms?'ok':'mute';let g=R(16,104,268,20,ms?'okbg':'tint',0,1,ms?'ok':'line')+T(150,118,ms?'ground plane under the board':'','middle','ok',11);
+      const tr=(a,b)=>ms?R(a,80,b-a,12,'amber',1):s.line==='coax'?R(a,78,b-a,16,'none',7,1,'ink',2)+L(a,86,b,86,'ink',2):s.line==='pw'?L(a,82,b,82,'ink',2)+L(a,92,b,92,'ink',2):R(a,72,b-a,26,'none',1,1,'ink',2);
+      g+=tr(16,126)+tr(174,284)+P('M126 66 V106 L174 86 Z','ink',2.5,'','card')+T(140,90,o?'on':'','middle','ok',11);
+      const fx=o?200:80;if(o||i)g+=L(fx,80,fx,72,'blue',2.5)+ind(fx,54,36,1,'blue')+res(fx+36,16,40,0,'blue')+P(`M${fx} 36 V16 H${fx+16}`,'blue',2.5)+T(fx+60,20,'+V','start','blue',13)+T(fx+12,58,'RF choke','start','blue',11);
+      return{g:g+T(18,146,'in: 50 Ω','start')+T(282,146,'out: 50 Ω','end'),eq:o?'It <em>amplifies</em>':'<em>No output</em>',ok:o?'Supply and signal share the output lead.':'',no:o?'':i?'The supply is on the wrong lead.':'An MMIC still needs power.',say:[
+        ['E6E08','The most common MMICs get their power <b>through a resistor and/or RF choke connected to the amplifier output lead</b>. The choke lets DC in and keeps the RF from leaking out.'],
+        ['E6E07','The usual transmission line to an MMIC is <b>microstrip</b>: a flat trace over a ground plane, made right on the circuit board.']]};
+    }
+    const nz=k=>Math.sin(k*2.7)*.5+Math.sin(k*1.31+1)*.3+Math.sin(k*4.3+2)*.4,am=3+s.n*3.6,good=s.n<=1;
+    return{g:R(20,16,260,92,'face',4,1,'line',1)+P(plot(x=>86-am*Math.abs(nz(x*.7))-(Math.abs(x-150)<5?34*(1-Math.abs(x-150)/5):0),20,280,520),good?'ok':'red',1.6)+T(150,130,'a weak UHF signal in the middle of the band','middle','ink',12),
+      eq:good?'The signal <em>stands out</em>':s.n<4?'<em>Getting</em> buried':'<em>Lost</em> in the noise',say:[['E6E05','A low-noise UHF preamplifier typically has a noise figure of about <b>0.5 dB</b>.'],['','A noise figure is a small positive number of dB. Negative values and dBm are impossible answers.']]};
+  }});
+};
 /* x-mod-index: FM carrier swinging with the audio, index worked live; PM index against carrier frequency. presets: tab fm|pm, dev, af kHz, fc MHz, peak (true: the question says 'deviation ratio') */
 WIDGETS['x-mod-index']=(el,c)=>{
   const{T,L,R,C,P,plot,A}=XG;
@@ -6106,6 +6455,48 @@ WIDGETS['x-op-amps']=(el,c)=>{
       ['E7G12','An op-amp is <b>a high-gain, direct-coupled differential amplifier with very high input impedance and very low output impedance</b>.'],
       ['E7G03','Input impedance: <b>very high</b>. It listens without loading the circuit in front.'],['E7G01','Output impedance: <b>very low</b>. It can drive what comes next.'],
       ['E7G04','Real chips aren\'t perfectly balanced. The input offset voltage is <b>the differential input voltage needed to bring the open loop output voltage to zero</b>: 1.5 mV for this one. Find it with the slider.']]};
+  }});
+};
+/* x-opto: solar cell, photoconductor, optoisolator and solid-state relay, optical shaft encoder.
+   presets: tab pv|pc|iso|enc, li light %, ef efficiency %, k iso|ssr|wire, on, fault, a degrees, look cell|eff */
+WIDGETS['x-opto']=(el,c)=>{
+  const{T,L,R,C,P,A,res}=XG,sun=(x,y,q)=>C(x,y,13,'amber','none',0)+[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,r=18+10*q;return q?L(x+17*Math.cos(a),y+17*Math.sin(a),x+r*Math.cos(a),y+r*Math.sin(a),'amber',2.5):''}).join('');
+  lab(el,c,{title:'Let there be light',lead:'Turn up the light on four devices and see what each one does with it.',
+  tabs:{pv:'Solar cell',pc:'Photoconductor',iso:'Optoisolator',enc:'Shaft encoder'},D:{li:40,ef:20,look:'cell',k:'wire',on:true,fault:false,a:0},h:s=>({pv:150,pc:130,iso:150,enc:150})[s.tab],
+  ui:[{k:'look',opts:{cell:'Inside the cell',eff:'Efficiency'},tab:'pv'},{k:'li',t:'Light',min:0,max:100,step:5,tab:s=>s.tab==='pc'||s.tab==='pv'&&s.look==='cell',u:v=>v?v+'%':'dark'},{k:'ef',t:'Efficiency',min:5,max:40,step:1,tab:s=>s.tab==='pv'&&s.look==='eff',u:v=>v+'%'},
+    {k:'k',opts:{wire:'Direct wire',iso:'Optoisolator',ssr:'Solid-state relay'},tab:'iso'},{k:'on',tog:'Control signal on',tab:'iso'},{k:'fault',tog:'120 V fault',tab:'iso'},{k:'a',t:'Shaft turned',min:0,max:360,step:5,tab:'enc',u:v=>v+'°'}],
+  draw(s){
+    const q=s.li/100;
+    if(s.tab==='pv'){
+      if(s.look==='eff')return{g:A(16,62,96,62,'amber',14).replace(/stroke-width:14/,'stroke-width:22')+T(50,38,'light: 100%','middle','ink',12)+R(104,30,22,66,'blue',2)+T(115,24,'cell')+A(132,42,250,42,'ok',Math.max(1.5,s.ef*.3))+T(190,28,`electricity ${s.ef}%`,'middle','ok',13)+A(132,82,250,82,'red',Math.max(3,(100-s.ef)*.2))+T(190,110,`heat and reflection ${100-s.ef}%`,'middle','red',12),
+        eq:`<em>${s.ef}%</em> becomes current`,say:[['E6F09','A photovoltaic cell\'s efficiency is <b>the relative fraction of light that is converted to current</b>. Not volts over amps, and not lumens.'],['','Typical silicon panels turn roughly a fifth of the light into electricity.']]};
+      const v=q?Math.max(0,.5+.03*Math.log(q)):0,n=Math.round(q*8);let g=sun(34,32,q)+R(90,54,130,28,'okbg',0,1,'ink',1.5)+R(90,82,130,34,'badbg',0,1,'ink',1.5)+T(96,71,'N','start','blue',13)+T(96,106,'P','start','red',13);
+      for(let i=0;i<Math.ceil(q*4);i++)g+=A(62+i*30,18,104+i*30,50,'amber',2);for(let i=0;i<n;i++)g+=C(118+i*12.5,68+(i%2)*6,4.5,'blue');for(let i=0;i<n;i++)g+=C(118+i*12.5,96+(i%2)*8,4,'card','red',1.8);
+      return{g:g+P('M220 62 H252 V72 M220 108 H252 V98','ink',2)+C(252,85,0)+T(256,90,fmt(v,2)+' V','middle','ok',17)+T(155,140,q?'blue: electrons knocked loose by the light':'dark: nothing moves','middle','ink',11),
+        eq:q?`Open circuit: <em>${fmt(v,2)} V</em>`:'<em>No light, no voltage</em>',say:[
+        ['E6F01','The light\'s energy is absorbed by <b>electrons</b>. They break free and become the current. (Photons are the light itself.)'],
+        ['E6F04','The photovoltaic effect is <b>the conversion of light to electrical energy</b>.'],
+        ['E6F11','A fully illuminated silicon cell gives about <b>0.5 volts</b> with nothing connected. More light mostly means more current, not more voltage.'],
+        ['E6F10','Power-generating cells are most commonly made of <b>silicon</b>.']]};
+    }
+    if(s.tab==='pc'){
+      const r=1e6*Math.pow(10,-3*q),n=Math.round(q*14);let g=sun(40,30,q)+R(84,56,132,34,'tint',4,1,'ink',2);for(let i=0;i<n;i++)g+=C(94+(i*47)%112,64+(i*13)%20,3.5,'blue');for(let i=0;i<Math.ceil(q*4);i++)g+=A(70+i*32,20,104+i*32,52,'amber',2);
+      return{g:g+L(56,73,84,73,'ink',2.5)+L(216,73,244,73,'ink',2.5)+T(150,118,r>=1e6?'1 MΩ':r>=1000?fmt(r/1000,2)+' kΩ':fmt(r,2)+' Ω','middle',q>.5?'ok':'red',20),
+        eq:`Resistance: <em>${r>=1e6?'1 MΩ':r>=1000?fmt(r/1000,2)+' kΩ':fmt(r,2)+' Ω'}</em>`,say:[['E6F02','When light shines on photoconductive material, its <b>resistance decreases</b>. Light frees charge carriers, and more carriers means easier going.'],['E6F06','These devices are most commonly made of <b>crystalline semiconductor</b>.']]};
+    }
+    if(s.tab==='iso'){
+      const w=s.k==='wire',ssr=s.k==='ssr',on=s.on,hurt=w&&s.fault;let g=R(8,48,66,40,hurt?'badbg':'card',4,1,hurt?'red':'ink',2)+T(41,66,'controller','middle',hurt?'red':'ink',11)+T(41,80,hurt?'destroyed':'5 V','middle',hurt?'red':'mute',11)+R(226,48,66,40,'card',4,1,'ink',2)+T(259,66,'120 VAC','middle','ink',12)+T(259,80,s.fault?'fault':on?'load on':'load off','middle',s.fault?'red':on?'ok':'mute',11);
+      if(w)g+=L(74,68,226,68,hurt?'red':'ink',3)+T(150,58,'copper all the way','middle',hurt?'red':'mute',11);
+      else g+=R(100,28,100,80,'none',5,1,ssr?'blue':'ink',2.5)+L(74,56,118,56,'ink',2)+L(74,80,118,80,'ink',2)+P('M110 58 H126 L118 74 Z M110 75 H126 M118 56 V58 M118 75 V80','ink',2,'',on?'red':'card')+(on?A(130,62,152,62,'red',2.5)+A(130,72,152,72,'red',2.5):'')+L(164,54,164,82,'ink',4)+P('M164 60 L180 50 V44 H226 V48 M164 76 L180 86 V94 H226 V88','ink',2)+T(119,96,'LED','middle','mute',10)+T(152,104,ssr?'switch':'transistor','middle','mute',10);
+      return{g:g+T(150,136,w?'fault current has a path back':s.fault?'only light crosses the gap, so the controller is safe':ssr?'no coil, no contacts, nothing moves':'only light crosses the gap','middle',hurt?'red':'ink',11),eq:hurt?'The fault <em>reaches the controller</em>':w?'<em>Nothing in between</em>':s.fault?'Controller <em>protected</em>':ssr?'A relay with <em>no moving parts</em>':on?'LED lit, transistor <em>conducts</em>':'LED dark, transistor <em>off</em>',ok:!w&&s.fault?'There is no wire between the two sides.':'',no:hurt?'That is why you isolate.':'',say:ssr?[['E6F07','A solid-state relay is <b>a device that uses semiconductors to implement the functions of an electromechanical relay</b>.'],['','It doesn\'t drive a relay coil. There is no coil.']]:[
+        ['E6F03','The usual optoisolator or optocoupler is <b>an LED and a phototransistor</b> in one package. No lasers, no lenses.'],
+        ['E6F08','They are used with solid-state circuits that control 120 VAC because <b>optoisolators provide an electrical isolation between a control circuit and the circuit being switched</b>.']]};
+    }
+    const cx=74,cy=70,sl=8,open=a=>((a%(360/sl))+360)%(360/sl)<360/sl/2,lit=open(s.a),n=Math.floor(s.a/(360/sl));let g=C(cx,cy,52,'mute','ink',2);
+    for(let i=0;i<sl;i++){const a0=(i*45-s.a-0)*Math.PI/180,a1=a0+Math.PI/8,p=(r,a)=>`${(cx+r*Math.cos(a)).toFixed(1)} ${(cy+r*Math.sin(a)).toFixed(1)}`;g+=P(`M${p(30,a0)} L${p(46,a0)} A46 46 0 0 1 ${p(46,a1)} L${p(30,a1)} A30 30 0 0 0 ${p(30,a0)} Z`,'ink',1,'','card')}
+    let d='';for(let a=0;a<=s.a;a+=2.5)d+=(a?`H${(150+a*.36).toFixed(1)} V`:`M150 `)+(open(a)?44:74);
+    return{g:g+C(cx,cy,6,'ink')+C(cx+38,cy+4,5.5,lit?'amber':'ink','red',2)+T(74,140,'light behind the wheel')+R(146,34,138,50,'face',2,1,'line',1)+P(d,'blue',2.5)+T(215,26,'light sensor','middle','mute',11)+T(215,112,`${n} slot${n===1?'':'s'} counted`,'middle','ink',15),
+      eq:lit?'Light <em>gets through</em>':'Light <em>blocked</em>',say:[['E6F05','An optical shaft encoder is <b>a device that detects rotation by interrupting a light source with a patterned wheel</b>. Count the flashes and you know how far the knob has turned.'],['','Many radios read their tuning knob this way.']]};
   }});
 };
 /* x-oscilloscope: probe compensation and ground lead, sampling and aliasing, trigger choice for ripple.
@@ -6699,6 +7090,93 @@ WIDGETS['x-tower-ground']=(el,c)=>{
       ['E0A01','The main job of an external earth connection or ground rod is <b>lightning charge dissipation</b>.'],
       ['E4E13','Put the station AC surge protector <b>on the single point ground panel</b>, next to the antenna-line protectors.'],
       ['E4E14','A single point ground panel is there to <b>ensure all lightning protectors activate at the same time</b>.']]};
+  }});
+};
+/* x-transistors: bias an NPN and read beta, alpha against frequency, depletion or enhancement FET, input impedance, a Zener-protected gate.
+   Example values: 10 uA base current at 0.6 V, alpha cutoff 100 MHz, bipolar input 2 kohm, FET input 10 Mohm.
+   presets: tab bjt|al|fet|zin|esd, v Vbe, beta, f MHz, md dep|enh, vg volts, rs kohm, z zener fitted */
+WIDGETS['x-transistors']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res}=XG,amp=a=>a>=.1?fmt(a,3)+' A':a>=1e-3?fmt(a*1e3,3)+' mA':a>=1e-6?fmt(a*1e6,3)+' µA':a>1e-10?fmt(a*1e9,2)+' nA':'0';
+  lab(el,c,{title:'Transistor bench',lead:'Turn the input up and down and watch what the output does.',
+  tabs:{bjt:'Bipolar',al:'Gain vs. frequency',fet:'FET',zin:'Input impedance',esd:'Static'},D:{v:.5,beta:100,f:1,md:'enh',vg:0,rs:10,z:false},h:s=>({bjt:166,al:166,fet:166,zin:150,esd:130})[s.tab],
+  ui:[{k:'v',t:'Base-to-emitter voltage',min:0,max:.7,step:.01,tab:'bjt',u:v=>fmt(v,2)+' V'},{k:'beta',t:'Beta of this transistor',min:20,max:300,step:10,tab:'bjt',u:v=>v},
+    {k:'f',t:'Frequency',min:.001,max:1000,log:1,tab:'al',u:v=>v<1?fmt(v*1000,3)+' kHz':fmt(v,3)+' MHz'},
+    {k:'md',opts:{dep:'Depletion-mode',enh:'Enhancement-mode'},tab:'fet'},{k:'vg',t:'Gate voltage',min:-4,max:4,step:.1,tab:'fet',u:v=>fmt(v,2)+' V'},
+    {k:'rs',t:'Resistance of the signal source',min:.1,max:1000,log:1,tab:'zin',u:v=>v>=1000?'1 MΩ':v<1?fmt(v*1000,2)+' Ω':fmt(v,2)+' kΩ'},{k:'z',tog:'Zener diodes on the gate',tab:'esd'}],
+  draw(s){
+    if(s.tab==='bjt'){
+      const ib=v=>v<.45?0:1e-5*Math.exp((v-.6)/.04),i=ib(s.v),ic=i*s.beta,on=s.v>=.595,X=v=>44+v*320,Y=a=>132-Math.min(1,a/.0366)*106;
+      return{g:R(44,20,236,112,'face',4,1,'line',1)+R(X(.6),20,X(.7)-X(.6),112,'okbg')+T(X(.65),14,'on','middle','ok',12)+P(plot(x=>Y(ib((x-44)/320)*s.beta),44,268,200))+L(X(s.v),20,X(s.v),132,'red',1.5,'4 3')+C(X(s.v),Y(ic),6,'red','card')+[0,.2,.4,.6].map(v=>T(X(v),146,v)).join('')+T(156,162,'base-to-emitter volts')+T(40,30,'Ic','end','ink',13)+T(52,56,`base ${amp(i)}`,'start','red',13)+T(52,74,`collector ${amp(ic)}`,'start','blue',13),
+        eq:{_:on?`${amp(ic)} / ${amp(i)} = <em>${s.beta}</em>`:'<em>Off</em>',E6A07:`${fmt(s.v,2)} V: <em>biased on</em>`},ok:on?'Turned on: a small base current controls a big collector current.':'',no:on?'':'Not enough voltage to turn the junction on.',say:[
+        ['E6A07','A silicon NPN is biased on when you measure a <b>base-to-emitter voltage of approximately 0.6 volts to 0.7 volts</b>. Volts, not ohms, and not 6 or 7.'],
+        ['E6A06','Beta is <b>the change in collector current with respect to the change in base current</b>. Move the beta slider: same base current, different collector current.']]};
+    }
+    if(s.tab==='al'){
+      const al=f=>1/Math.hypot(1,f/100),X=f=>44+236*Math.log10(f/.001)/6,Y=a=>132-a*96,a=al(s.f),cut=Math.abs(a-.707)<.012;
+      return{g:R(44,20,236,112,'face',4,1,'line',1)+P(plot(x=>Y(al(.001*Math.pow(10,(x-44)/236*6))),44,280))+L(44,Y(.7),280,Y(.7),'amber',2,'5 4')+T(50,Y(.7)+14,'0.7 of the 1 kHz gain','start','ink',12)+L(X(100),Y(.7),X(100),132,'red',1.5,'4 3')+C(X(s.f),Y(a),6,'red','card')+[[.001,'1 kHz'],[.1,'100 kHz'],[10,'10 MHz'],[1000,'1 GHz']].map(([f,t],i)=>T(X(f),146,t,i===0?'middle':i===3?'end':'middle')).join('')+T(162,162,'grounded-base current gain (alpha)'),
+        eq:`Gain is <em>${fmt(a,2)}</em> of its 1 kHz value`,no:cut?'':'',ok:cut?'This is the cutoff frequency.':'',say:[
+        ['E6A08','The frequency where grounded-base current gain has dropped to 0.7 is the <b>alpha cutoff frequency</b>. Grounded base goes with alpha, not beta.'],['','Example transistor: cutoff at 100 MHz.']]};
+    }
+    if(s.tab==='fet'){
+      const dep=s.md==='dep',th=dep?-3:1.5,id=v=>v<=th?0:Math.min(1,Math.pow((v-th)/(dep?5:3.5),2)*1.3),X=v=>150+v*30,Y=i=>126-i*92,i=id(s.vg),z=Math.abs(s.vg)<.05;
+      return{g:R(30,20,240,106,'face',4,1,'line',1)+L(150,20,150,126,'line',1.5)+P(plot(x=>Y(id((x-150)/30)),30,270,240))+C(X(0),Y(id(0)),4,'amber')+L(X(s.vg),20,X(s.vg),126,'red',1.5,'4 3')+C(X(s.vg),Y(i),6,'red','card')+[-4,-2,0,2,4].map(v=>T(X(v),140,v)).join('')+T(150,158,'gate volts')+T(30,14,'source to drain current','start','ink',12),
+        eq:i>0?`Current flows${z?', <em>with 0 V on the gate</em>':''}`:`<em>No current</em>${z?' at 0 V':''}`,say:[
+        ['E6A09','A depletion-mode FET is <b>an FET that exhibits a current flow between source and drain when no gate voltage is applied</b>. You use the gate to choke it off.'],
+        ['',dep?'Slide the gate negative until the current stops.':'Enhancement-mode is the other way round: nothing flows until you apply gate voltage.']]};
+    }
+    if(s.tab==='zin'){
+      const f=zi=>zi/(zi+s.rs),a=f(2),b=f(1e4),row=(y,n,v,z)=>T(16,y+15,n,'start','ink',13)+T(16,y+30,z,'start','mute',11)+R(96,y+4,150,20,'face',3,1,'line',1)+R(96,y+4,150*v,20,v>.5?'ok':'red',3)+T(252,y+19,fmt(v*100,2)+'%','start',v>.5?'ok':'red',13);
+      return{g:T(171,16,'signal that survives at the input','middle','mute',12)+row(26,'Bipolar',a,'about 2 kΩ')+row(80,'FET',b,'megohms'),
+        eq:'FET input: <em>much higher</em>',say:[['E6A05','<b>An FET has higher input impedance</b> than a bipolar transistor. Its gate draws almost no current, so it barely loads the source.'],['','Raise the source resistance. The bipolar input drags the signal down, the FET hardly notices.']]};
+    }
+    const z=s.z,dz=(y,d)=>P(d?`M178 ${y} h16 l-8 13 z M176 ${y+15} l3 -2 h14 l3 -2`:`M178 ${y+13} h16 l-8 -13 z M176 ${y+2} l3 -2 h14 l3 -2`,'blue',2,'','tint');
+    return{g:P('M26 18 L16 40 H28 L18 62','amber',4)+T(42,34,'static spark','start','ink',12)+L(30,56,214,56,'ink',2)+L(214,30,214,82,'ink',3)+L(222,28,222,84,z?'ink':'red',4)+P('M222 34 H256 V16 M222 78 H256 V104','ink',2)+T(262,24,'D','start','ink',13)+T(262,102,'S','start','ink',13)+T(206,48,'G','end','ink',13)+(z?L(186,56,186,64,'blue',2)+dz(64,true)+dz(82,false)+L(186,79,186,82,'blue',2)+L(186,95,186,104,'blue',2)+L(186,104,256,104,'blue',2)+A(150,66,168,96,'amber',2.5):P('M216 48 l5 5 l-6 4 l6 6','red',2.5))+T(150,124,z?'the spark goes around the gate':'the thin gate insulation is punched through','middle',z?'ok':'red',12),
+      eq:z?'Gate <em>survives</em>':'Gate <em>destroyed</em>',ok:z?'The Zeners conduct before the insulation breaks.':'',no:z?'':'A spark you can\'t even feel is enough.',say:[['E6A12','Zener diodes between a MOSFET gate and its source or drain are there <b>to protect the gate from static damage</b>.'],['','They are not a voltage reference here, and they don\'t prevent overheating.']]};
+  }});
+};
+/* x-transponders: an inverting linear transponder (tune the uplink, raise the power, let the satellite approach), passes and orbits, antenna polarization, store-and-forward.
+   Example passband: up 145.900-146.000 MHz, down 435.800-435.900 MHz, local oscillator 581.800 MHz.
+   presets: tab tp|orb|ant|sf, u kHz above 145.900, sb usb|lsb, e watts ERP, dop, sig a|b|c, o asc|desc|geo, t 0-100, r degrees, an lin|circ, p 0-100 */
+WIDGETS['x-transponders']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,sat=(x,y,k=1)=>R(x-8,y-7,16,14,'card',2,1,'ink',2)+R(x-30,y-5,20,10,'tint',1,1,'ink',1.5)+R(x+10,y-5,20,10,'tint',1,1,'ink',1.5);
+  const O=[[20,'A'],[72,'B']];
+  lab(el,c,{title:'Work the bird',lead:'Tune your uplink and watch the downlink go the other way. Then turn up the power and see who suffers.',
+  tabs:{tp:'Transponder',orb:'Orbits',ant:'Antenna',sf:'Store-and-forward'},D:{u:40,sb:'lsb',e:50,dop:false,sig:'b',o:'asc',t:35,r:60,an:'lin',p:0},h:s=>({tp:190,orb:176,ant:140,sf:140})[s.tab],
+  ui:[{k:'u',t:'Your uplink',min:0,max:100,step:1,tab:'tp',u:v=>(145.9+v/1000).toFixed(3)+' MHz'},{k:'sb',opts:{lsb:'Send LSB',usb:'Send USB'},tab:'tp'},{k:'e',t:'Your ERP',min:10,max:2000,log:1,tab:'tp',u:v=>fmt(v,2)+' W'},{k:'dop',tog:'Satellite coming toward you',tab:'tp'},{k:'sig',opts:{a:'FM, CW',b:'SSB, SSTV',c:'PSK, packet'},tab:'tp'},
+    {k:'o',opts:{asc:'Ascending',desc:'Descending',geo:'Geostationary'},tab:'orb'},{k:'t',t:'Time',min:0,max:100,step:1,tab:'orb',u:(v,s)=>s.o==='geo'?fmt(v*.24,2)+' hours':fmt(v*.15,2)+' minutes into the pass'},
+    {k:'an',opts:{lin:'Linear antenna',circ:'Circular antenna'},tab:'ant'},{k:'r',t:'Signal\'s polarization has turned',min:0,max:180,step:5,tab:'ant',u:v=>v+'°'},
+    {k:'p',t:'Satellite\'s trip',min:0,max:100,step:1,tab:'sf',u:v=>v<25?'over you':v<75?'over the ocean':'over your friend'}],
+  draw(s){
+    if(s.tab==='tp'){
+      const x=k=>40+k*2.3,y1=66,y2=150,sh=Math.max(1,s.e/100),big=30*Math.min(1,.55+.45*Math.log10(Math.max(10,s.e)/10)/2.3),oth=26/sh,me=s.u,dn=100-me;
+      let g=R(40,34,230,32,'tint',2,1,'line',1)+R(40,112,230,38,'tint',2,1,'line',1)+T(34,54,'up','end','red',13)+T(34,136,'down','end','blue',13);
+      O.forEach(([k,n])=>{g+=L(x(k),y1,x(k),y1-20,'mute',4)+T(x(k)-6,y1-9,n,'end','mute',10)+L(x(k),y1,x(100-k),y2-38,'line',1)+L(x(100-k),y2,x(100-k),y2-Math.max(1,oth),'mute',4)});
+      g+=L(x(me),y1,x(me),y1-28,'red',5)+L(x(me),y1,x(dn),y2-38,'amber',2,'4 3')+L(x(dn),y2,x(dn),y2-big,'blue',5);
+      const up=s.sb;g+=T(155,14,`you: ${(145.9+me/1000).toFixed(3)} MHz ${up.toUpperCase()}`,'middle','red',13)+T(155,168,`heard: ${(435.8+dn/1000).toFixed(3)} MHz ${up==='lsb'?'USB':'LSB'}`,'middle','blue',13);
+      g+=T(155,186,s.dop?'Doppler: up +3.4 kHz arrives as -3.4, down +10.2: net +6.8 kHz':`${{a:'FM and CW',b:'SSB and SSTV',c:'PSK and packet'}[s.sig]} pass straight through. A, B: other stations`,'middle','mute',10);
+      return{g,alt:'Uplink and downlink passbands of an inverting transponder',eq:{_:`581.800 - ${(145.9+me/1000).toFixed(3)} = <em>${(435.8+dn/1000).toFixed(3)} MHz</em>`,E2A07:'<em>All of them</em> go through',E2A08:'Your signal is <em>eating the downlink</em>'},no:s.e>100?`Everyone else is down to ${fmt(100/sh,2)}% of the power they had.`:'',say:[
+        ['E2A03','The satellite does not decode you. <b>The signal is mixed with a local oscillator signal and the difference product is transmitted</b>. Subtracting is what turns the band around.'],
+        ['E2A02','Inverting does three things: the <b>signal position in the band is reversed</b>, <b>upper sideband on the uplink becomes lower sideband on the downlink, and vice versa</b>, and <b>Doppler shift is reduced because the uplink and downlink shifts are in opposite directions</b>. All these choices are correct.'],
+        ['E2A08','All users share one downlink transmitter. Limit your ERP <b>to avoid reducing the downlink power to all other users</b>.'],
+        ['E2A07','A linear transponder passes whatever you send: <b>FM and CW</b>, <b>SSB and SSTV</b>, <b>PSK and packet</b>. All these choices are correct.']]};
+    }
+    if(s.tab==='orb'){
+      const geo=s.o==='geo',cx=94,cy=88,q=s.t/100;let g;
+      if(geo){const a=q*2*Math.PI,px=cx+30*Math.cos(a),py=cy-30*Math.sin(a),sx=cx+74*Math.cos(a),sy=cy-74*Math.sin(a);g=C(cx,cy,74,'none','line',1.5)+C(cx,cy,30,'tint','ink')+L(px,py,sx,sy,'ok',1.5,'4 3')+C(px,py,4.5,'red')+C(sx,sy,6,'blue','card')+T(cx,cy+4,'Earth')+T(186,40,'seen from above','start')+T(186,56,'the North Pole','start')+T(192,112,'you','start','red',13)+T(192,130,'satellite','start','blue',13);}
+      else{const up=s.o==='asc',k=up?q:1-q,sy=148-120*k,sx=76+36*k;g=C(cx,cy,66,'tint','ink')+P('M28 88 H160','line',1.5)+T(cx,14,'N','middle','ink',13)+T(cx,170,'S','middle','ink',13)+A(76,148,112,28,'line',2).replace(/^/,'')+(up?A(76,148,112,28,'blue',2):A(112,28,76,148,'blue',2))+C(sx,sy,7,'blue','card')+C(120,74,4,'red')+T(130,78,'you','start','red',12)+T(186,72,up?'south':'north','start','ink',14)+T(186,90,'to','start')+T(186,108,up?'north':'south','start','blue',14);}
+      return{g,alt:'Satellite orbit',eq:geo?'It <em>stays put</em> in your sky':s.o==='asc'?'Ascending: <em>south to north</em>':'Descending: <em>north to south</em>',say:[
+        geo?['E2A10','A <b>geostationary</b> satellite goes around once while the Earth turns once, so it appears to stay in one position.']:['E2A01','On an ascending pass the satellite travels <b>from south to north</b>: up the map. East and west are not part of the definition.'],
+        ['E2A06','Keplerian elements are <b>parameters that define the orbit of a satellite</b>. Tracking software turns them into where to point and when.']]};
+    }
+    if(s.tab==='ant'){
+      const circ=s.an==='circ',v=circ?.5:Math.cos(s.r*Math.PI/180)**2,a=s.r*Math.PI/180,m=Math.max(0,v);
+      return{g:T(60,18,'arriving wave','middle','mute',12)+C(60,66,36,'none','line',1.5)+L(60-34*Math.sin(a),66+34*Math.cos(a),60+34*Math.sin(a),66-34*Math.cos(a),'red',4)+T(150,18,'your antenna','middle','mute',12)+C(150,66,36,'none','line',1.5)+(circ?P('M150 66 a6 6 0 0 1 10 6 a14 14 0 0 1 -24 -2 a20 20 0 0 1 34 -12 a26 26 0 0 1 4 24','blue',3.5):L(150,100,150,32,'blue',4))+T(238,18,'received','middle','mute',12)+R(222,30,32,74,'face',3,1,'line',1)+R(222,104-74*m,32,74*m,m<.12?'red':'ok',2)+T(238,124,m<.0001?'gone':`${fmt(10*Math.log10(m),2)} dB`,'middle',m<.12?'red':'ink',13),
+        eq:circ?'<em>Steady</em> at any angle':m<.12?'<em>Deep fade</em>':'Fine, <em>for now</em>',ok:circ?'A steady 3 dB cost buys you no fades.':'',no:!circ&&m<.12?'The wave is crosswise to the antenna.':'',say:[
+        ['E2A11','A spinning satellite and Faraday rotation both keep turning the polarization. <b>A circularly polarized antenna</b> receives it equally at every angle.'],['','Turn the slider with the linear antenna, then switch.']]};
+    }
+    const X=40+s.p*2.2,has=s.p>=25,got=s.p>=75;
+    return{g:P('M0 124 Q150 96 300 124','ink',2,'','tint')+sat(X,34)+(has&&!got?R(X-8,48,16,11,'amber',1,1,'ink',1)+T(X,74,'holding 1 message','middle','ink',12).replace(/^/,''):'')+(s.p<25?A(48,98,X-2,46,'red'):got?A(X,46,250,98,'ok'):'')+T(40,136,'you','middle','red',13)+T(260,136,'friend','middle','ok',13),
+      eq:!has?'Message <em>going up</em>':got?'Message <em>delivered</em>':'Satellite <em>holds it</em>',say:[['E2A12','Digital store-and-forward is there <b>to hold digital messages in the satellite for later download</b>. You never have to be in view at the same time.'],['','It does not pass messages between satellites.']]};
   }});
 };
 /* x-ve-exams: walk an exam session (who may be tested, what to do in the room, pass or fail paperwork), who does what, and the VE's money and penalties.
