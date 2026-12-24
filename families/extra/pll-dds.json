@@ -1,0 +1,100 @@
+{
+ "id": "pll-dds",
+ "exam": "extra",
+ "title": "PLL and direct digital synthesis",
+ "idea": "A PLL steers an oscillator until it matches a reference. A DDS has no oscillator to steer: it reads a wave out of a table.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Word in the question",
+    "Answer"
+   ],
+   [
+    "Phase detector, loop, VCO",
+    "Phase-locked loop"
+   ],
+   [
+    "Accumulator, lookup table",
+    "Direct digital synthesizer"
+   ],
+   [
+    "What is in the table",
+    "Amplitude values"
+   ],
+   [
+    "DDS impurities",
+    "Spurs at discrete frequencies"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-pll-dds",
+  "config": {
+   "presets": [
+    {
+     "q": "E7H03",
+     "tab": "pll",
+     "n": 146
+    },
+    {
+     "q": "E7H06",
+     "tab": "pll",
+     "use": "fm"
+    },
+    {
+     "q": "E7H09",
+     "tab": "dds",
+     "m": 3,
+     "filt": true
+    },
+    {
+     "q": "E7H10",
+     "tab": "dds",
+     "m": 2
+    },
+    {
+     "q": "E7H11",
+     "tab": "dds",
+     "m": 5,
+     "bits": 3,
+     "view": "spec"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7H03",
+   "wrong": "An electronic servo loop consisting of a ratio detector, reactance modulator, and voltage-controlled oscillator",
+   "why": "Starts the same, but it needs a phase detector. It is in the name."
+  },
+  {
+   "q": "E7H09",
+   "wrong": "A phase-locked loop synthesizer",
+   "why": "A PLL has no lookup table."
+  },
+  {
+   "q": "E7H10",
+   "wrong": "Frequently used receiver and transmitter frequencies",
+   "why": "Those are memory channels. This table holds the shape of a wave."
+  },
+  {
+   "q": "E7H11",
+   "wrong": "Broadband noise",
+   "why": "A DDS repeats exactly, so its errors land on exact frequencies."
+  },
+  {
+   "q": "E7H06",
+   "wrong": "Comparison of two digital input signals and digital pulse counting",
+   "why": "Comparators and counters do that."
+  }
+ ],
+ "questions": [
+  "E7H03",
+  "E7H06",
+  "E7H09",
+  "E7H10",
+  "E7H11"
+ ]
+}

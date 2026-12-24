@@ -1,0 +1,92 @@
+{
+ "id": "constellations",
+ "exam": "extra",
+ "title": "QAM, symbols and data rate",
+ "idea": "A symbol is one state of the signal. Baud counts symbols each second; bits per symbol does the rest.",
+ "core": {
+  "type": "formula",
+  "text": "Data rate = symbol rate x bits per symbol",
+  "lines": [
+   "Symbol rate = baud",
+   "QAM: two carriers, same frequency, 90 degrees apart"
+  ]
+ },
+ "widget": {
+  "type": "x-constellations",
+  "config": {
+   "presets": [
+    {
+     "q": "E8C13",
+     "tab": "con",
+     "m": "q16"
+    },
+    {
+     "q": "E2B07",
+     "tab": "con",
+     "m": "qpsk",
+     "i": 3
+    },
+    {
+     "q": "E8C01",
+     "tab": "iq"
+    },
+    {
+     "q": "E8C02",
+     "tab": "rate",
+     "bd": 1200
+    },
+    {
+     "q": "E8C11",
+     "tab": "rate",
+     "bd": 1200
+    },
+    {
+     "q": "E8C10",
+     "tab": "rate",
+     "bd": 1200,
+     "b": 6
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E8C11",
+   "wrong": "Baud is twice the symbol rate",
+   "why": "Two names for one thing. It is the bit rate that can be higher."
+  },
+  {
+   "q": "E8C10",
+   "wrong": "It is impossible",
+   "why": "More bits per symbol does it. The cost is needing a cleaner signal."
+  },
+  {
+   "q": "E8C10",
+   "wrong": "Using forward error correction",
+   "why": "That adds extra bits, so less room for your data."
+  },
+  {
+   "q": "E8C02",
+   "wrong": "The number of characters carried per second by the station-to-station link",
+   "why": "A character takes several bits, and maybe several symbols."
+  },
+  {
+   "q": "E8C13",
+   "wrong": "How many carriers may be present at the same time",
+   "why": "Each dot is one possible state of the signal, not a carrier."
+  },
+  {
+   "q": "E2B07",
+   "wrong": "AM and OOK",
+   "why": "Digital TV needs both phase and amplitude: QAM and QPSK."
+  }
+ ],
+ "questions": [
+  "E8C01",
+  "E8C02",
+  "E8C10",
+  "E8C11",
+  "E8C13",
+  "E2B07"
+ ]
+}

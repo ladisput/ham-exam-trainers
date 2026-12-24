@@ -1,0 +1,32 @@
+/* x-dish-yagi: parabolic dish gain against frequency, two Yagis fed with a phase difference, and a two-element Yagi whose parasitic element you cut (worked from mutual impedance).
+   presets: tab dish|cir|ygi, f GHz, D meters, arr cross|par, ph degrees, pct = parasitic length against resonance, sp spacing, mhz */
+WIDGETS['x-dish-yagi']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,rad=Math.PI/180;
+  const Q=(f,a,b,n)=>{let s=0,h=(b-a)/n;for(let i=0;i<n;i++)s+=f(a+(i+.5)*h);return s*h},Ci=x=>.5772157+Math.log(x)+Q(t=>(Math.cos(t)-1)/t,0,x,90),Si=x=>Q(t=>Math.sin(t)/t,0,x,90),M=d=>{const p=2*Math.PI,q=Math.hypot(d,.5),u=[p*d,p*(q+.5),p*(q-.5)];return[30*(2*Ci(u[0])-Ci(u[1])-Ci(u[2])),-30*(2*Si(u[0])-Si(u[1])-Si(u[2]))]};
+  const two=(d,pct)=>{const X=pct*13,[r,x]=M(d),D=73*73+X*X,a=-(r*73+x*X)/D,b=-(x*73-r*X)/D,Pw=73*(1+a*a+b*b)+2*r*a;return{ph:Math.atan2(b,a)/rad,g:t=>{const w=2*Math.PI*d*Math.cos(t),k=Math.cos(w),q=Math.sin(w);return 73*((1+a*k-b*q)**2+(a*q+b*k)**2)/Pw}}},dB=v=>10*Math.log10(v);
+  lab(el,c,{title:'Dish, twist, trim',lead:'Double a dish\'s frequency, feed two crossed Yagis out of step, or trim a Yagi element and watch the beam swing.',
+  tabs:{dish:'Dish',cir:'Crossed Yagis',ygi:'Yagi elements'},D:{f:2,D:1,arr:'cross',ph:90,pct:3,sp:.2,mhz:14.2},h:s=>s.tab==='ygi'?226:176,
+  ui:[{k:'f',t:'Frequency',min:1,max:12,log:1,tab:'dish',u:v=>fmt(v,3)+' GHz'},{k:'D',t:'Dish diameter',min:.5,max:3,step:.1,tab:'dish',u:v=>fmt(v,2)+' m'},{k:'arr',opts:{cross:'Crossed, same boom',par:'Parallel'},tab:'cir'},{k:'ph',t:'Phase between the two feeds',min:0,max:90,step:5,tab:'cir',u:v=>v+'°'},
+    {k:'pct',t:'Second element, against resonant length',min:-8,max:8,step:.5,tab:'ygi',u:v=>v===0?'resonant':`${Math.abs(v)}% ${v>0?'longer':'shorter'}`},{k:'sp',t:'Element spacing',min:.1,max:.25,step:.01,tab:'ygi',u:v=>fmt(v,2)+' wavelength'},{k:'mhz',t:'Frequency',min:14,max:150,log:1,tab:'ygi',u:v=>fmt(v,3)+' MHz'}],
+  draw(s){
+    if(s.tab==='dish'){
+      const G=f=>20*Math.log10(Math.PI*s.D*f/.299792),g1=G(s.f),bw=f=>70*.299792/f/s.D,beam=(cy,f,cl)=>{const w=Math.min(60,bw(f))/2*rad,n=Math.log(.5)/Math.log(Math.cos(w));let d='M62 '+cy;for(let i=-60;i<=60;i++){const a=i/60*Math.min(1.5,w*2.6),r=150*Math.cos(a)**(n/1);d+=`L${(62+r*Math.cos(a)).toFixed(1)} ${(cy-r*Math.sin(a)).toFixed(1)}`}return P(`M46 ${cy-26} Q74 ${cy} 46 ${cy+26}`,'ink',4)+P(d+'Z',cl,2)};
+      return{g:beam(46,s.f,'blue')+beam(130,2*s.f,'red')+T(286,18,`${fmt(s.f,3)} GHz: ${fmt(g1,3)} dBi`,'end','blue',12)+T(286,102,`${fmt(2*s.f,3)} GHz: ${fmt(g1+6.02,3)} dBi`,'end','red',12)+T(286,168,'same dish, double the frequency','end'),alt:'Dish beam at two frequencies',eq:'Double the frequency: <em>+6 dB</em>',say:[
+        ['E9D01','Gain follows the dish\'s area measured in square wavelengths. Halve the wavelength and the dish is twice as wide and twice as tall: 4 times the area, which is <b>6 dB</b>.'],['','Move either slider. The two gains change, the gap between them never does.']]};
+    }
+    if(s.tab==='cir'){
+      const x=s.arr==='cross',cx=218,cy=78,K=52,y=(X,Y,r)=>L(X-r,Y,X+r,Y,'red',3.5);let g=x?L(38,78,122,78,'red',4)+L(80,36,80,120,'blue',4)+C(80,78,5,'ink'):L(38,52,122,52,'red',4)+L(38,104,122,104,'blue',4)+C(80,52,4,'ink')+C(80,104,4,'ink');g+=T(80,142,'looking down the boom')+C(cx,cy,K+6,'face','line',1);
+      let d='';for(let a=0;a<=360;a+=5){const u=x?K*Math.cos(a*rad):K*Math.cos(a*rad)*.5+K*Math.cos((a-s.ph)*rad)*.5,v=x?K*Math.cos((a-s.ph)*rad):0;d+=(d?'L':'M')+(cx+u).toFixed(1)+' '+(cy-v).toFixed(1)}g+=P(d,'red',3)+T(cx,150,'path of the electric field');
+      const ok=x&&s.ph===90;return{g,alt:'Two Yagis and the field they make',eq:ok?'The field turns: <em>circular</em>':x?(s.ph===0?'Linear, tilted 45°':'Elliptical'):'Still <em>linear</em>',ok:ok?'Equal strength, at right angles, 90 degrees apart in time.':'',no:x?'':'Parallel elements can only make a field in one line, whatever the phase.',say:[
+        ['E9D02','For circular polarization, <b>arrange two Yagis on the same axis and perpendicular to each other, with the driven elements at the same point on the boom, and feed them 90 degrees out of phase</b>. You need both 90s: one in space, one in time.'],['','Take away either one: slide the phase to 0, or make the Yagis parallel.']]};
+    }
+    const Y=two(s.sp,s.pct),fw=dB(Y.g(0)),bk=dB(Y.g(Math.PI)),dir=s.pct<0,cx=150,cy=74,K=62;let g=C(cx,cy,K*1.02,'face','line',1),d='';const mx=Math.max(Y.g(0),Y.g(Math.PI),1.64);for(let a=0;a<360;a+=3){const t=a*rad,r=K*Math.sqrt(Y.g(t)/mx)*Math.abs(Math.cos(Math.PI/2*Math.sin(t))/(Math.abs(Math.cos(t))<.01?1e9:Math.cos(t)));d+=(d?'L':'M')+(cx+r*Math.cos(t)).toFixed(1)+' '+(cy-r*Math.sin(t)).toFixed(1)}
+    const e=s.sp*100,l=24;g+=P(d+'Z','red',2.2,'','badbg')+L(cx,cy-l,cx,cy+l,'ink',4)+L(cx+e,cy-l*(1+s.pct/25),cx+e,cy+l*(1+s.pct/25),'blue',4)+T(18,20,'driven','start','ink',12)+T(282,20,'second element','end','blue',12)+T(18,152,`${fw>=bk?'→':'←'} best ${fmt(Math.max(fw,bk),2)} dB over a dipole`,'start','red',12)+T(282,152,s.pct>0?'a reflector':s.pct<0?'a director':'','end','blue',12);
+    const bestR=Math.max(...[1,2,3,4,5,6].map(p=>dB(two(s.sp,p*.5).g(Math.PI)))),bestD=Math.max(...[1,2,3,4,5,6,7,8].map(p=>dB(two(s.sp,-p).g(0))));
+    [['best reflector',bestR,'ink'],['best director',bestD,'mute']].forEach(([t,v,k],i)=>g+=T(112,180+i*20,t,'end','ink',12)+R(118,170+i*20,v*24,13,k==='ink'?'ok':'mute',2)+T(124+v*24,181+i*20,fmt(v,2)+' dB','start','ink',12));g+=T(150,220,`at ${fmt(s.sp,2)} wavelength spacing`);
+    return{g,alt:'Two-element Yagi',eq:{_:s.pct>0?'Longer: <em>pushes the beam away</em>':s.pct<0?'Shorter: <em>pulls the beam its way</em>':'Resonant element',E9D05:`Driven element: <em>1/2 wavelength</em>`,E9D11:'Reflector: <em>higher gain</em>',E9D12:`Phase of its current: <em>${Math.round(Y.ph)}°</em>`},say:[
+      ['E9D12',`Trimming the element changes the phase of the current induced in it, now ${Math.round(Y.ph)}°. Cutting parasitic elements longer or shorter than resonance is <b>control of phase shift</b>, and phase decides which way the signals add.`],
+      ['E9D11',`Compare the two bars. At normal spacing (about 0.15 to 0.2 wavelength) the best reflector beats the best director, so two-element Yagis use a reflector: <b>higher gain</b>.`],
+      ['E9D05',`The driven element is about <b>1/2 wavelength</b>: near ${fmt(468/s.mhz,3)} ft at ${fmt(s.mhz,3)} MHz. A quarter wave is a vertical, and 234 / f is the quarter-wave formula.`]]};
+  }});
+};

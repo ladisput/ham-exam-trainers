@@ -1,0 +1,62 @@
+{
+ "id": "power-conversion",
+ "exam": "extra",
+ "title": "Batteries, inverters and switching supplies",
+ "idea": "Match the units and the names: amp-hours over amps gives hours, high frequency gives small transformers, an inverter gives AC.",
+ "core": {
+  "type": "formula",
+  "text": "time = amp-hours / amps",
+  "lines": [
+   [
+    "Example: 20 Ah / 2 A = 10 hours",
+    "High frequency switching: small, light transformers",
+    "Inverter: DC in, AC out"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-power-conversion",
+  "config": {
+   "presets": [
+    {
+     "q": "E7D09",
+     "tab": "bat",
+     "ah": 100,
+     "a": 5
+    },
+    {
+     "q": "E7D10",
+     "tab": "sw",
+     "f": 100000
+    },
+    {
+     "q": "E7D11",
+     "tab": "sun",
+     "inv": true
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7D09",
+   "wrong": "Average current divided by capacity in amp-hours",
+   "why": "Upside down. More current must mean less time."
+  },
+  {
+   "q": "E7D10",
+   "wrong": "The inverter design does not require an output filter circuit",
+   "why": "It still needs a filter, only a much smaller one."
+  },
+  {
+   "q": "E7D11",
+   "wrong": "Maintain voltage with varying illumination levels",
+   "why": "A charge controller or regulator does that. An inverter makes AC."
+  }
+ ],
+ "questions": [
+  "E7D09",
+  "E7D10",
+  "E7D11"
+ ]
+}

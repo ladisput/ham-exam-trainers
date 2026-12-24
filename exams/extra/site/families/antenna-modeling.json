@@ -1,0 +1,86 @@
+{
+ "id": "antenna-modeling",
+ "exam": "extra",
+ "title": "Antenna modeling and the far field",
+ "idea": "Software cuts the antenna into short segments, assumes a steady current in each, and adds up the result far away.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Term",
+    "Meaning"
+   ],
+   [
+    "Method of Moments",
+    "The usual analysis for modeling antennas"
+   ],
+   [
+    "Segment",
+    "A piece of wire with one uniform current"
+   ],
+   [
+    "Under 10 per half wavelength",
+    "Feed point impedance may be wrong"
+   ],
+   [
+    "Far field",
+    "Pattern shape no longer varies with distance"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-antenna-modeling",
+  "config": {
+   "presets": [
+    {
+     "q": "E9B10",
+     "tab": "mom",
+     "n": 8
+    },
+    {
+     "q": "E9B09",
+     "tab": "mom",
+     "n": 20
+    },
+    {
+     "q": "E9B11",
+     "tab": "mom",
+     "n": 5
+    },
+    {
+     "q": "E9B08",
+     "tab": "far",
+     "d": 100
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9B10",
+   "wrong": "A wire is modeled as a series of segments, each having a distinct value of voltage across it",
+   "why": "Close, but the segments carry a uniform current."
+  },
+  {
+   "q": "E9B11",
+   "wrong": "Ground conductivity will not be accurately modeled",
+   "why": "Segments are about the wire. What goes wrong is the feed point impedance."
+  },
+  {
+   "q": "E9B08",
+   "wrong": "The region where radiated field strengths are constant",
+   "why": "The strength keeps falling. The shape is what holds still."
+  },
+  {
+   "q": "E9B09",
+   "wrong": "Graphical analysis",
+   "why": "Drawing by hand came before computers. The software uses the Method of Moments."
+  }
+ ],
+ "questions": [
+  "E9B08",
+  "E9B09",
+  "E9B10",
+  "E9B11"
+ ]
+}

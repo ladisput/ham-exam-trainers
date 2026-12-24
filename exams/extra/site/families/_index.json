@@ -2,6 +2,20 @@
  "exam": "extra",
  "families": [
   {
+   "id": "adc-bits",
+   "title": "Bits, dither and converters",
+   "questions": [
+    "E7F06",
+    "E7F11",
+    "E8A02",
+    "E8A04",
+    "E8A08",
+    "E8A09",
+    "E8A10",
+    "E8A11"
+   ]
+  },
+  {
    "id": "admittance",
    "title": "Admittance and susceptance: flip it over",
    "questions": [
@@ -24,6 +38,42 @@
     "E1F07",
     "E1F08",
     "E1F09"
+   ]
+  },
+  {
+   "id": "amp-circuits",
+   "title": "Amplifier circuits part by part",
+   "questions": [
+    "E7B05",
+    "E7B06",
+    "E7B09",
+    "E7B10",
+    "E7B11",
+    "E7B12"
+   ]
+  },
+  {
+   "id": "antenna-basics",
+   "title": "Isotropic radiators, efficiency and ground",
+   "questions": [
+    "E9A01",
+    "E9A04",
+    "E9A05",
+    "E9A08",
+    "E9A09",
+    "E9A10",
+    "E9A11",
+    "E9B07"
+   ]
+  },
+  {
+   "id": "antenna-modeling",
+   "title": "Antenna modeling and the far field",
+   "questions": [
+    "E9B08",
+    "E9B09",
+    "E9B10",
+    "E9B11"
    ]
   },
   {
@@ -62,6 +112,18 @@
     "E6C06",
     "E6C07",
     "E6C09"
+   ]
+  },
+  {
+   "id": "constellations",
+   "title": "QAM, symbols and data rate",
+   "questions": [
+    "E8C01",
+    "E8C02",
+    "E8C10",
+    "E8C11",
+    "E8C13",
+    "E2B07"
    ]
   },
   {
@@ -146,6 +208,17 @@
    ]
   },
   {
+   "id": "dish-yagi",
+   "title": "Dishes, crossed Yagis and parasitic elements",
+   "questions": [
+    "E9D01",
+    "E9D02",
+    "E9D05",
+    "E9D11",
+    "E9D12"
+   ]
+  },
+  {
    "id": "doping",
    "title": "Doping, junctions and materials",
    "questions": [
@@ -155,6 +228,17 @@
     "E6A04",
     "E6E01",
     "E6E03"
+   ]
+  },
+  {
+   "id": "dsp-filters",
+   "title": "DSP filters and the FFT",
+   "questions": [
+    "E7F07",
+    "E7F12",
+    "E7F13",
+    "E7F14",
+    "E8A03"
    ]
   },
   {
@@ -205,6 +289,18 @@
    ]
   },
   {
+   "id": "extra-amp-classes",
+   "title": "Amplifier classes: A, AB, C and D",
+   "questions": [
+    "E7B01",
+    "E7B02",
+    "E7B03",
+    "E7B04",
+    "E7B07",
+    "E7B08"
+   ]
+  },
+  {
    "id": "extra-symbols",
    "title": "Schematic symbols (Figures E6-1, E6-2, E6-3)",
    "questions": [
@@ -230,6 +326,17 @@
    ]
   },
   {
+   "id": "filter-types",
+   "title": "Filter types and shape factor",
+   "questions": [
+    "E7C05",
+    "E7C06",
+    "E7C08",
+    "E7C10",
+    "E7C11"
+   ]
+  },
+  {
    "id": "flip-flops",
    "title": "Flip-flops, counters and multivibrators",
    "questions": [
@@ -239,6 +346,17 @@
     "E7A04",
     "E7A05",
     "E7A06"
+   ]
+  },
+  {
+   "id": "fm-circuits",
+   "title": "FM circuits: modulator to discriminator",
+   "questions": [
+    "E7E01",
+    "E7E02",
+    "E7E03",
+    "E7E05",
+    "E7E06"
    ]
   },
   {
@@ -307,6 +425,17 @@
    ]
   },
   {
+   "id": "matching-networks",
+   "title": "Pi, T and Pi-L networks",
+   "questions": [
+    "E7C01",
+    "E7C02",
+    "E7C03",
+    "E7C04",
+    "E7C07"
+   ]
+  },
+  {
    "id": "mesh",
    "title": "Mesh networks",
    "questions": [
@@ -315,6 +444,20 @@
     "E2C09",
     "E8C14",
     "E8C15"
+   ]
+  },
+  {
+   "id": "mixers-detectors",
+   "title": "Mixers, SSB and detectors",
+   "questions": [
+    "E7E04",
+    "E7E07",
+    "E7E08",
+    "E7E09",
+    "E7E10",
+    "E7E11",
+    "E7F03",
+    "E7F04"
    ]
   },
   {
@@ -344,6 +487,19 @@
     "E8B05",
     "E8B06",
     "E8B09"
+   ]
+  },
+  {
+   "id": "multiplexing",
+   "title": "OFDM, FDM, TDM and spread spectrum",
+   "questions": [
+    "E8B07",
+    "E8B08",
+    "E8B10",
+    "E8B11",
+    "E8D01",
+    "E8D02",
+    "E8D03"
    ]
   },
   {
@@ -382,6 +538,20 @@
    ]
   },
   {
+   "id": "oscillators",
+   "title": "Oscillators and drift",
+   "questions": [
+    "E7H01",
+    "E7H02",
+    "E7H04",
+    "E7H05",
+    "E7H07",
+    "E7H08",
+    "E7H12",
+    "E7H13"
+   ]
+  },
+  {
    "id": "oscilloscope",
    "title": "Using an oscilloscope",
    "questions": [
@@ -401,6 +571,36 @@
     "E5B09",
     "E5B10",
     "E5B11"
+   ]
+  },
+  {
+   "id": "phased-verticals",
+   "title": "Phased verticals",
+   "questions": [
+    "E9C01",
+    "E9C02",
+    "E9C03",
+    "E9E11"
+   ]
+  },
+  {
+   "id": "pll-dds",
+   "title": "PLL and direct digital synthesis",
+   "questions": [
+    "E7H03",
+    "E7H06",
+    "E7H09",
+    "E7H10",
+    "E7H11"
+   ]
+  },
+  {
+   "id": "power-conversion",
+   "title": "Batteries, inverters and switching supplies",
+   "questions": [
+    "E7D09",
+    "E7D10",
+    "E7D11"
    ]
   },
   {
@@ -424,6 +624,33 @@
     "E5D09",
     "E5D11",
     "E5D12"
+   ]
+  },
+  {
+   "id": "reading-patterns",
+   "title": "Reading antenna patterns (Figures E9-1, E9-2)",
+   "questions": [
+    "E9B01",
+    "E9B02",
+    "E9B03",
+    "E9B04",
+    "E9B05",
+    "E9B06"
+   ]
+  },
+  {
+   "id": "regulators",
+   "title": "Voltage regulators",
+   "questions": [
+    "E7D01",
+    "E7D02",
+    "E7D04",
+    "E7D05",
+    "E7D06",
+    "E7D07",
+    "E7D08",
+    "E7D12",
+    "E7D13"
    ]
   },
   {
@@ -466,6 +693,18 @@
     "E0A08",
     "E0A09",
     "E0A10"
+   ]
+  },
+  {
+   "id": "sampling",
+   "title": "Sampling rate, aliasing and decimation",
+   "questions": [
+    "E7F01",
+    "E7F05",
+    "E7F08",
+    "E7F09",
+    "E7F10",
+    "E4A06"
    ]
   },
   {
@@ -559,6 +798,15 @@
     "E2B10",
     "E2B11",
     "E2B12"
+   ]
+  },
+  {
+   "id": "takeoff-angle",
+   "title": "Takeoff angle: height, slope and seawater",
+   "questions": [
+    "E9C11",
+    "E9C13",
+    "E9C14"
    ]
   },
   {
@@ -683,6 +931,20 @@
     "E2E05",
     "E2E06",
     "E2E07"
+   ]
+  },
+  {
+   "id": "wire-antennas",
+   "title": "Wire antennas by name",
+   "questions": [
+    "E9C04",
+    "E9C05",
+    "E9C06",
+    "E9C07",
+    "E9C08",
+    "E9C09",
+    "E9C10",
+    "E9C12"
    ]
   }
  ]
