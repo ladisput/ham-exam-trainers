@@ -1,0 +1,195 @@
+{
+ "id": "abbreviations",
+ "exam": "general",
+ "kind": "glossary",
+ "title": "Abbreviations",
+ "idea": "Every abbreviation in the General pool, grouped with the ones it gets mixed up with.",
+ "groups": [
+  {"title": "Frequency and bands", "items": [
+   ["RF", "Radio Frequency"],
+   ["MF", "Medium Frequency (300 kHz to 3 MHz; the 160-meter band)"],
+   ["HF", "High Frequency (3 to 30 MHz)"],
+   ["VHF", "Very High Frequency (30 to 300 MHz)"],
+   ["UHF", "Ultra High Frequency (300 MHz to 3 GHz)"],
+   ["Hz", "Hertz (cycles per second)"],
+   ["kHz", "Kilohertz (1,000 Hz)"],
+   ["MHz", "Megahertz (1,000 kHz)"],
+   ["GHz", "Gigahertz (1,000 MHz)"]
+  ]},
+  {"title": "Propagation", "items": [
+   ["MUF", "Maximum Usable Frequency", "Between two points. The least attenuation is just below it."],
+   ["LUF", "Lowest Usable Frequency", "Between two points. Signals below it are absorbed. If it rises above the MUF, skywave is out."],
+   ["NVIS", "Near Vertical Incidence Skywave", "Straight up and back down, for short distances on MF and HF."]
+  ]},
+  {"title": "Decibels and signal strength", "only": {"C": ["G2C07"]}, "items": [
+   ["dB", "Decibel"],
+   ["dBi", "Decibels of gain compared to an isotropic antenna", "2.15 dB higher than the same gain in dBd."],
+   ["dBd", "Decibels of gain compared to a dipole"],
+   ["S9", "9 on the S meter (S = signal strength)", "One S unit is about 6 dB, which is 4 times the power."],
+   ["RST", "Readability, Strength, Tone (a signal report)"],
+   ["C", "Added to an RST report: chirpy or unstable signal"]
+  ]},
+  {"title": "Electricity", "only": {"X": ["G5A11"], "Y": ["G5A11"], "Z": ["G5A11"], "B": ["G5A11"]}, "items": [
+   ["AC", "Alternating Current"],
+   ["DC", "Direct Current", "Also written dc."],
+   ["VAC", "Volts, Alternating Current"],
+   ["VDC", "Volts, Direct Current"],
+   ["RMS", "Root Mean Square (the AC value that heats a resistor like the same DC value)"],
+   ["PEP", "Peak Envelope Power"],
+   ["X", "Reactance (the letter in formulas)"],
+   ["Z", "Impedance (the letter in formulas)"],
+   ["Y", "Admittance (the letter in formulas)"],
+   ["B", "Susceptance (the letter in formulas)"],
+   ["LC", "Inductor and capacitor together (L = inductance, C = capacitance)"]
+  ]},
+  {"title": "Voice and Morse modes", "items": [
+   ["CW", "Continuous Wave (Morse code)"],
+   ["AM", "Amplitude Modulation"],
+   ["FM", "Frequency Modulation"],
+   ["SSB", "Single Sideband (a form of AM)"],
+   ["USB", "Upper Sideband", "The standard for 20 meters and up, for VHF/UHF, and for digital modes like FT8 on every band."],
+   ["LSB", "Lower Sideband", "The standard for voice on 160, 75 and 40 meters, and for RTTY sent by AFSK."],
+   ["DSB", "Double Sideband"],
+   ["SSB-SC", "Single Sideband, Suppressed Carrier"]
+  ]},
+  {"title": "Keying: how data rides the signal", "items": [
+   ["FSK", "Frequency-Shift Keying (shifts the frequency directly)"],
+   ["AFSK", "Audio Frequency-Shift Keying (tones fed into an SSB transmitter)"],
+   ["PSK", "Phase-Shift Keying"],
+   ["PSK31", "Phase-Shift Keying at about 31 baud"],
+   ["BPSK31", "Binary PSK31 (two phases)"],
+   ["QPSK", "Quadrature Phase-Shift Keying (four phases)"],
+   ["QPSK31", "Quadrature PSK31 (adds error correction)"],
+   ["MFSK16", "Multiple Frequency-Shift Keying with 16 tones"],
+   ["MFSK32", "Multiple Frequency-Shift Keying with 32 tones"],
+   ["MSK144", "Minimum-Shift Keying mode for meteor scatter"]
+  ]},
+  {"title": "Digital modes and error control", "items": [
+   ["RTTY", "Radioteletype"],
+   ["AMTOR", "Amateur Teleprinting Over Radio"],
+   ["PACTOR", "Packet + AMTOR, combined", "A connection is limited to two stations."],
+   ["VARA", "A digital protocol used with Winlink"],
+   ["FT8", "Franke-Taylor 8-tone mode (named for its designers)"],
+   ["FT4", "Franke-Taylor 4-tone mode (faster than FT8)"],
+   ["FST4", "A four-tone weak-signal mode from the same software family as FT8"],
+   ["JT65", "Joe Taylor's 65-tone weak-signal mode"],
+   ["JT9", "Joe Taylor's 9-tone weak-signal mode"],
+   ["WSPR", "Weak Signal Propagation Reporter", "The low-power beacon mode for checking HF propagation."],
+   ["ARQ", "Automatic Repeat reQuest (asks for a resend when it finds an error)"],
+   ["NAK", "Negative Acknowledgment", "In ARQ it means: send that packet again."],
+   ["FEC", "Forward Error Correction (sends extra data so the receiver can fix errors itself)"]
+  ]},
+  {"title": "Digital voice, pictures and networks", "items": [
+   ["DMR", "Digital Mobile Radio"],
+   ["D-STAR", "Digital Smart Technologies for Amateur Radio"],
+   ["SSTV", "Slow-Scan Television (still pictures)"],
+   ["TV", "Television"],
+   ["AREDN", "Amateur Radio Emergency Data Network (a high-speed mesh)"],
+   ["SSID", "Service Set Identifier (a network's name)"],
+   ["SELCAL", "Selective Calling"],
+   ["EME", "Earth-Moon-Earth (moonbounce)"]
+  ]},
+  {"title": "Q signals", "items": [
+   ["QRL", "Are you busy? Is this frequency in use?"],
+   ["QRN", "I am troubled by static (natural noise)"],
+   ["QRP", "Low-power operation"],
+   ["QRS", "Send slower"],
+   ["QRV", "I am ready to receive"],
+   ["QSK", "Full break-in: hearing the other station between your own code elements"],
+   ["QSL", "I have received and understood"],
+   ["QSO", "A contact (a conversation)"],
+   ["QSY", "Change frequency"],
+   ["QTC", "I have messages for you"],
+   ["QRZ", "Who is calling me?"]
+  ]},
+  {"title": "Morse shorthand and calling", "items": [
+   ["CQ", "Calling any station"],
+   ["DX", "Distance (a far-away station)"],
+   ["DXer", "Someone who hunts far-away stations"],
+   ["KN", "Listening only for a specific station or stations"],
+   ["AR", "End of the formal message"],
+   ["SK", "End of the contact", "Not the end of a message: that is AR."],
+   ["BK", "Break (over to you, quickly)"],
+   ["AG", "Added to a Technician's call sign after passing General, until the FCC database shows the upgrade"]
+  ]},
+  {"title": "Receivers and signal processing", "items": [
+   ["VFO", "Variable Frequency Oscillator (sets the frequency)"],
+   ["LO", "Local Oscillator (feeds the mixer)"],
+   ["IF", "Intermediate Frequency (what the mixer hands on)"],
+   ["DDS", "Direct Digital Synthesizer (a tunable oscillator as steady as a crystal)"],
+   ["DSP", "Digital Signal Processing"],
+   ["SDR", "Software-Defined Radio"],
+   ["I-Q", "In-phase and Quadrature (two copies of a signal, 90 degrees apart)"]
+  ]},
+  {"title": "Transmitter controls", "items": [
+   ["ALC", "Automatic Level Control (stops the amplifier being overdriven)"],
+   ["PTT", "Push To Talk"],
+   ["VOX", "Voice-Operated Transmit (hands free)"]
+  ]},
+  {"title": "Parts and circuits", "items": [
+   ["LED", "Light-Emitting Diode"],
+   ["NPN", "Negative-Positive-Negative (a junction transistor's layers)"],
+   ["MOSFET", "Metal-Oxide-Semiconductor Field-Effect Transistor", "Its gate is insulated by a thin layer."],
+   ["CMOS", "Complementary Metal-Oxide-Semiconductor (logic chips that use little power)"],
+   ["TTL", "Transistor-Transistor Logic"],
+   ["MMIC", "Monolithic Microwave Integrated Circuit"]
+  ]},
+  {"title": "Antennas and connectors", "items": [
+   ["SWR", "Standing Wave Ratio"],
+   ["PL-259", "Plug 259 (the common UHF connector)"],
+   ["BNC", "Bayonet Neill-Concelman (a bayonet connector)"],
+   ["SMA", "SubMiniature version A (a small threaded connector, good to several GHz)"],
+   ["RCA", "Radio Corporation of America (the phono plug, for audio and low-frequency signals)"],
+   ["RJ-45", "Registered Jack 45 (the plug on a network cable)"]
+  ]},
+  {"title": "Safety and house wiring", "items": [
+   ["MPE", "Maximum Permissible Exposure (to RF)"],
+   ["GFCI", "Ground Fault Circuit Interrupter", "Trips when current goes from a hot wire straight to ground."],
+   ["AWG", "American Wire Gauge", "A smaller number is a thicker wire: 12 for 20 amperes, 14 for 15 amperes."],
+   ["RFI", "Radio Frequency Interference"]
+  ]},
+  {"title": "Rules and organizations", "items": [
+   ["FCC", "Federal Communications Commission"],
+   ["OET", "Office of Engineering and Technology (at the FCC)"],
+   ["FAA", "Federal Aviation Administration"],
+   ["ITU", "International Telecommunication Union"],
+   ["IEEE", "Institute of Electrical and Electronics Engineers"],
+   ["CSCE", "Certificate of Successful Completion of Examination"],
+   ["RACES", "Radio Amateur Civil Emergency Service"],
+   ["NATO", "North Atlantic Treaty Organization (its phonetic alphabet is Alpha, Bravo, Charlie...)"],
+   ["US", "United States"]
+  ]}
+ ],
+ "skip": {
+  "A": "the word a, and amplifier Class A",
+  "AB": "amplifier Class AB",
+  "D": "the D region of the ionosphere",
+  "E": "the E region of the ionosphere",
+  "F": "the F region of the ionosphere",
+  "F1": "the F1 region, and a frequency in an intermodulation formula",
+  "F2": "the F2 region, and a frequency in an intermodulation formula",
+  "3F2": "part of an intermodulation formula",
+  "F1-3F2": "part of an intermodulation formula (5F1-3F2)",
+  "F1-F2": "part of an intermodulation formula",
+  "V": "the inverted V antenna (named for its shape), and the Morse letter V",
+  "H": "the Lazy H antenna (named for its shape)",
+  "L": "the inverted L antenna (named for its shape)",
+  "N": "Type N connector (a name)",
+  "S": "S meter (see S9), and a made-up adaptor in a wrong answer",
+  "M": "a made-up adaptor in a wrong answer (G6B11)",
+  "I": "the word I, and half of I-Q",
+  "Q": "Q signal, half of I-Q, and how sharply an antenna or circuit tunes",
+  "II": "PACTOR version number",
+  "III": "PACTOR version number",
+  "AND": "a logic gate's name",
+  "dc": "listed under DC",
+  "LISTEN": "part of a wrong answer (G8C04)",
+  "MONITOR": "a mode name in a wrong answer (G2E09)",
+  "LOAD": "a control's label",
+  "TUNE": "a control's label",
+  "COUPLING": "a control's label",
+  "EIS-97": "a made-up form in a wrong answer (G0A05)",
+  "EasyPAL": "a product name",
+  "SystemFusion": "a product name"
+ }
+}
