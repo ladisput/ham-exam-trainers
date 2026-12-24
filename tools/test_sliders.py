@@ -2,11 +2,14 @@
 Checks (1) any code that sets a slider value the slider cannot hold (clamped by min/max),
 (2) touching a slider's thumb without moving it does not change the number shown in its label,
 (3) dragging end to end works without page errors.
-Usage: CHROME=... python3 tools/test_sliders.py <exam>   (exits 1 on any problem)"""
+Usage: CHROME=... python3 tools/test_sliders.py <exam> [k/n]   (exits 1 on any problem)
+k/n checks every nth page starting at the kth, so n copies can run side by side: 1/4 2/4 3/4 4/4"""
 import asyncio, json, os, re, subprocess, sys, time
 from playwright.async_api import async_playwright
 
 site, port = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "exams", sys.argv[1], "site"), "8795"
+shard, shards = map(int, sys.argv[2].split("/")) if len(sys.argv) > 2 else (1, 1)
+port = str(int(port) + shard - 1)
 HOOK = r"""
 window.__clamp=[];
 const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
@@ -43,7 +46,7 @@ async def drag_ends(pg, inp):
 
 async def main():
     srv = subprocess.Popen([sys.executable, "-m", "http.server", port], cwd=site, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-    fams = [f[:-5] for f in sorted(os.listdir(os.path.join(site, 'families'))) if f.endswith('.json') and not f.startswith('_')]
+    fams = [f[:-5] for f in sorted(os.listdir(os.path.join(site, 'families'))) if f.endswith('.json') and not f.startswith('_')][shard - 1::shards]
     problems = []; nsl = 0
     try:
         async with async_playwright() as p:
