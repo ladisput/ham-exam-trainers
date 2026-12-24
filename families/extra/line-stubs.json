@@ -1,0 +1,97 @@
+{
+ "id": "line-stubs",
+ "exam": "extra",
+ "title": "Shorted and open line sections",
+ "idea": "A quarter wave of line turns the far end upside down. A half wave repeats it. An eighth is a coil or a capacitor.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Length",
+    "Shorted at the far end",
+    "Open at the far end"
+   ],
+   [
+    "1/8 wavelength",
+    "Inductive reactance",
+    "Capacitive reactance"
+   ],
+   [
+    "1/4 wavelength",
+    "Very high impedance",
+    "Very low impedance"
+   ],
+   [
+    "1/2 wavelength",
+    "Very low impedance",
+    "(not asked)"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-line-stubs",
+  "config": {
+   "presets": [
+    {
+     "q": "E9F10",
+     "end": "short",
+     "l": 0.125
+    },
+    {
+     "q": "E9F11",
+     "end": "open",
+     "l": 0.125
+    },
+    {
+     "q": "E9F09",
+     "end": "short",
+     "l": 0.25
+    },
+    {
+     "q": "E9F12",
+     "end": "open",
+     "l": 0.25
+    },
+    {
+     "q": "E9F04",
+     "end": "short",
+     "l": 0.5
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9F04",
+   "wrong": "Very high impedance",
+   "why": "That is a quarter wave. A half wave repeats the short."
+  },
+  {
+   "q": "E9F09",
+   "wrong": "Very low impedance",
+   "why": "That is a half wave. A quarter wave flips the short into an open."
+  },
+  {
+   "q": "E9F10",
+   "wrong": "A capacitive reactance",
+   "why": "That is the open one. Shorted makes a loop, like a coil."
+  },
+  {
+   "q": "E9F11",
+   "wrong": "An inductive reactance",
+   "why": "That is the shorted one. Open wires are capacitor plates."
+  },
+  {
+   "q": "E9F12",
+   "wrong": "Very high impedance",
+   "why": "The far end is already open, and a quarter wave flips it."
+  }
+ ],
+ "questions": [
+  "E9F04",
+  "E9F09",
+  "E9F10",
+  "E9F11",
+  "E9F12"
+ ]
+}
