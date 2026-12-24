@@ -1,0 +1,137 @@
+{
+ "id": "resonance",
+ "exam": "extra",
+ "title": "Resonance in series and parallel circuits",
+ "idea": "At resonance the coil and the capacitor cancel each other, and only the resistance is left. L and C set the frequency; R never does.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "At resonance",
+    "Series",
+    "Parallel"
+   ],
+   [
+    "Impedance",
+    "R (lowest)",
+    "R (highest)"
+   ],
+   [
+    "Current from the source",
+    "Maximum",
+    "Minimum"
+   ],
+   [
+    "Inside L and C",
+    "High voltage",
+    "High circulating current"
+   ],
+   [
+    "Frequency",
+    "1 / (2π √LC)",
+    "1 / (2π √LC)"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-resonance",
+  "config": {
+   "presets": [
+    {
+     "q": "E5A02",
+     "tab": "ser",
+     "R": 22,
+     "L": 50,
+     "C": 40
+    },
+    {
+     "q": "E5A10",
+     "tab": "ser",
+     "R": 33,
+     "L": 50,
+     "C": 10
+    },
+    {
+     "q": "E5A03",
+     "tab": "ser"
+    },
+    {
+     "q": "E5A01",
+     "tab": "ser",
+     "R": 22
+    },
+    {
+     "q": "E5A08",
+     "tab": "ser"
+    },
+    {
+     "q": "E5A04",
+     "tab": "par",
+     "R": 5000
+    },
+    {
+     "q": "E5A06",
+     "tab": "par",
+     "R": 5000
+    },
+    {
+     "q": "E5A07",
+     "tab": "par",
+     "R": 5000
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Series resonance",
+   "how": "Lets the most current through. High voltage across each reactance."
+  },
+  {
+   "term": "Parallel resonance",
+   "how": "Lets the least current in. High current circulating inside."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E5A02",
+   "wrong": "22.36 MHz",
+   "why": "That comes from leaving out the 2π. Divide it in and you get 3.56 MHz."
+  },
+  {
+   "q": "E5A04",
+   "wrong": "High compared to the circuit resistance",
+   "why": "Parallel impedance is at its highest, but its highest is R itself, not more."
+  },
+  {
+   "q": "E5A06",
+   "wrong": "It is at a minimum",
+   "why": "The input current is at a minimum. The current circulating inside is at a maximum."
+  },
+  {
+   "q": "E5A07",
+   "wrong": "Maximum",
+   "why": "That is series resonance. A parallel circuit draws the least at resonance."
+  },
+  {
+   "q": "E5A03",
+   "wrong": "Approximately equal to inductive reactance",
+   "why": "XL and XC cancel, so neither one is left."
+  },
+  {
+   "q": "E5A10",
+   "wrong": "7.12 kHz",
+   "why": "Right digits, wrong unit. Microhenries with picofarads land in megahertz."
+  }
+ ],
+ "questions": [
+  "E5A01",
+  "E5A02",
+  "E5A03",
+  "E5A04",
+  "E5A06",
+  "E5A07",
+  "E5A08",
+  "E5A10"
+ ]
+}

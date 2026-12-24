@@ -1,0 +1,156 @@
+{
+ "id": "diodes",
+ "exam": "extra",
+ "title": "Diode types and their jobs",
+ "idea": "They all conduct one way. Each type is chosen for one special trait.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Diode",
+    "Special trait",
+    "Job"
+   ],
+   [
+    "Schottky",
+    "Low drop, fast",
+    "Rectifier, VHF/UHF mixer"
+   ],
+   [
+    "Zener",
+    "Constant voltage",
+    "Voltage reference"
+   ],
+   [
+    "Varactor",
+    "Capacitance follows voltage",
+    "Tuning"
+   ],
+   [
+    "PIN",
+    "Low capacitance, controlled by DC",
+    "RF switch, attenuator"
+   ],
+   [
+    "Point-contact",
+    "Tiny junction",
+    "RF detector"
+   ],
+   [
+    "LED",
+    "Drop set by band gap",
+    "Light"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-diodes",
+  "config": {
+   "presets": [
+    {
+     "q": "E6B02",
+     "tab": "sch",
+     "d": "sch"
+    },
+    {
+     "q": "E6B08",
+     "tab": "sch",
+     "d": "sch"
+    },
+    {
+     "q": "E6B06",
+     "tab": "sch",
+     "d": "sch",
+     "job": "det"
+    },
+    {
+     "q": "E6B09",
+     "tab": "sch",
+     "d": "pc"
+    },
+    {
+     "q": "E6B01",
+     "tab": "zen"
+    },
+    {
+     "q": "E7D03",
+     "tab": "zen",
+     "vs": 15
+    },
+    {
+     "q": "E6B03",
+     "tab": "led"
+    },
+    {
+     "q": "E6B04",
+     "tab": "var"
+    },
+    {
+     "q": "E6B05",
+     "tab": "pin",
+     "i": 0
+    },
+    {
+     "q": "E6B11",
+     "tab": "pin",
+     "i": 10
+    },
+    {
+     "q": "E6B07",
+     "tab": "hot",
+     "a": 4
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E6B01",
+   "wrong": "A constant current drop under conditions of varying voltage",
+   "why": "Swapped. The voltage stays constant while the current varies."
+  },
+  {
+   "q": "E6B02",
+   "wrong": "Much higher reverse voltage breakdown",
+   "why": "A Schottky is usually worse there. Its advantage is the low forward drop."
+  },
+  {
+   "q": "E6B04",
+   "wrong": "Zener diode",
+   "why": "A Zener holds voltage. A varactor varies capacitance."
+  },
+  {
+   "q": "E6B05",
+   "wrong": "Ability to dissipate large amounts of power",
+   "why": "What counts is letting no RF leak across when it is off."
+  },
+  {
+   "q": "E6B08",
+   "wrong": "PIN junction",
+   "why": "A Schottky is metal against semiconductor."
+  },
+  {
+   "q": "E6B09",
+   "wrong": "As a high-voltage rectifier",
+   "why": "The contact is far too delicate. It detects RF."
+  },
+  {
+   "q": "E6B11",
+   "wrong": "Reverse voltage larger than the RF signal",
+   "why": "Forward DC current does the controlling."
+  }
+ ],
+ "questions": [
+  "E6B01",
+  "E6B02",
+  "E6B03",
+  "E6B04",
+  "E6B05",
+  "E6B06",
+  "E6B07",
+  "E6B08",
+  "E6B09",
+  "E6B11",
+  "E7D03"
+ ]
+}

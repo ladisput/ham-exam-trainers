@@ -1,0 +1,122 @@
+{
+ "id": "wire-antennas",
+ "exam": "extra",
+ "title": "Wire antennas by name",
+ "idea": "Most wire antennas are a half-wave dipole with one thing changed: its length, its feed point, or a second wire.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Name",
+    "What it is"
+   ],
+   [
+    "Zepp",
+    "Half-wave dipole fed at the end"
+   ],
+   [
+    "Extended double Zepp",
+    "Center-fed, 1.25 wavelengths"
+   ],
+   [
+    "OCFD",
+    "Fed off center: similar impedance on several bands"
+   ],
+   [
+    "Folded dipole",
+    "Second parallel wire joining the ends, about 300 ohms"
+   ],
+   [
+    "G5RV",
+    "Center-fed wire, open-wire line, balun, coax"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-wire-antennas",
+  "config": {
+   "presets": [
+    {
+     "q": "E9C04",
+     "tab": "long",
+     "w": 4
+    },
+    {
+     "q": "E9C06",
+     "tab": "long",
+     "w": 3,
+     "term": true
+    },
+    {
+     "q": "E9C05",
+     "tab": "feed",
+     "x": 33
+    },
+    {
+     "q": "E9C10",
+     "tab": "feed",
+     "x": 0
+    },
+    {
+     "q": "E9C12",
+     "tab": "len",
+     "l": 1.25
+    },
+    {
+     "q": "E9C08",
+     "tab": "fold"
+    },
+    {
+     "q": "E9C07",
+     "tab": "fold"
+    },
+    {
+     "q": "E9C09",
+     "tab": "g5"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9C04",
+   "wrong": "Fewer lobes form with the major lobes increasing closer to broadside to the wire",
+   "why": "Exactly backwards: more lobes, closer to the wire."
+  },
+  {
+   "q": "E9C07",
+   "wrong": "72 ohms",
+   "why": "That is a plain dipole. Folding multiplies it by four."
+  },
+  {
+   "q": "E9C08",
+   "wrong": "A center-fed dipole with the ends folded down 90 degrees at the midpoint of each side",
+   "why": "The fold is a second wire back across, not drooping ends."
+  },
+  {
+   "q": "E9C12",
+   "wrong": "A center-fed 1.5-wavelength dipole antenna",
+   "why": "Too long: the broadside lobe has already collapsed."
+  },
+  {
+   "q": "E9C06",
+   "wrong": "It reflects the standing waves on the antenna elements back to the transmitter",
+   "why": "It absorbs the wave at the end, so nothing comes back."
+  },
+  {
+   "q": "E9C05",
+   "wrong": "To resonate the antenna across a wider range of frequencies",
+   "why": "The wire resonates where it always did. The point is a similar impedance on each band."
+  }
+ ],
+ "questions": [
+  "E9C04",
+  "E9C05",
+  "E9C06",
+  "E9C07",
+  "E9C08",
+  "E9C09",
+  "E9C10",
+  "E9C12"
+ ]
+}

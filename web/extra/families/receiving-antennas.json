@@ -1,0 +1,160 @@
+{
+ "id": "receiving-antennas",
+ "exam": "extra",
+ "title": "Receiving loops, Beverages and direction finding",
+ "idea": "On the low bands everyone hears plenty of noise. A good receiving antenna, or a direction finder, is judged by where it is deaf.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Antenna or part",
+    "Key fact"
+   ],
+   [
+    "Small loop",
+    "Two nulls: bidirectional"
+   ],
+   [
+    "Loop plus sense antenna",
+    "One null: cardioid"
+   ],
+   [
+    "Electrostatic shield",
+    "Deeper nulls"
+   ],
+   [
+    "Beverage",
+    "At least 1 wavelength; resistor absorbs the reverse direction"
+   ],
+   [
+    "Pennant",
+    "Terminated loop, cardioid"
+   ],
+   [
+    "RDF",
+    "Peak gain vs. average over the hemisphere"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-receiving-antennas",
+  "config": {
+   "presets": [
+    {
+     "q": "E9H05",
+     "tab": "df",
+     "a": 40
+    },
+    {
+     "q": "E9H08",
+     "tab": "df",
+     "a": 40,
+     "se": true
+    },
+    {
+     "q": "E9H11",
+     "tab": "df",
+     "a": 40,
+     "se": true
+    },
+    {
+     "q": "E9H04",
+     "tab": "df",
+     "a": 40,
+     "sh": true
+    },
+    {
+     "q": "E9H01",
+     "tab": "bev",
+     "len": 1,
+     "rt": 450
+    },
+    {
+     "q": "E9H07",
+     "tab": "bev",
+     "len": 1.5,
+     "rt": 450
+    },
+    {
+     "q": "E9H06",
+     "tab": "bev",
+     "len": 1,
+     "rt": 450
+    },
+    {
+     "q": "E9H09",
+     "tab": "pen",
+     "rp": 900
+    },
+    {
+     "q": "E9H02",
+     "tab": "rdf",
+     "dir": 9,
+     "loss": 20
+    },
+    {
+     "q": "E9H03",
+     "tab": "rdf",
+     "dir": 9,
+     "loss": 10
+    },
+    {
+     "q": "E9H10",
+     "tab": "vol",
+     "n": 10,
+     "ar": 9
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9H05",
+   "wrong": "It does not have a clearly defined null",
+   "why": "The null is sharp. The trouble is that there are two."
+  },
+  {
+   "q": "E9H11",
+   "wrong": "A very sharp peak",
+   "why": "The peak of a cardioid is broad. You point with the null."
+  },
+  {
+   "q": "E9H01",
+   "wrong": "It must be mounted more than 1 wavelength above ground",
+   "why": "A Beverage is a low wire. It is the length that must reach a wavelength."
+  },
+  {
+   "q": "E9H03",
+   "wrong": "Forward gain compared to the gain in the reverse direction",
+   "why": "That is front-to-back. RDF compares the peak with everything overhead."
+  },
+  {
+   "q": "E9H06",
+   "wrong": "Maximum DC current in the terminating resistor",
+   "why": "DC has nothing to do with it. Look for a flat SWR curve."
+  },
+  {
+   "q": "E9H02",
+   "wrong": "Low loss coax transmission line is essential for good performance",
+   "why": "Loss lowers noise and signal together, so it hardly matters."
+  },
+  {
+   "q": "E9H04",
+   "wrong": "It increases signal strength by providing a better match to the feed line",
+   "why": "A shield makes nulls deeper, not signals stronger."
+  }
+ ],
+ "questions": [
+  "E9H01",
+  "E9H02",
+  "E9H03",
+  "E9H04",
+  "E9H05",
+  "E9H06",
+  "E9H07",
+  "E9H08",
+  "E9H09",
+  "E9H10",
+  "E9H11"
+ ]
+}

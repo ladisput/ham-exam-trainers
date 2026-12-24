@@ -1,0 +1,162 @@
+{
+ "id": "impedance-plane",
+ "exam": "extra",
+ "title": "Plotting impedance: rectangular and polar",
+ "idea": "Every impedance is a point on a map: right for resistance, up for inductive, down for capacitive. Give the same point by across-and-up, or by distance and angle.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "",
+    "Rectangular",
+    "Polar"
+   ],
+   [
+    "You give",
+    "R and X",
+    "Magnitude and angle"
+   ],
+   [
+    "Looks like",
+    "300 + j400",
+    "500 Ω at 53°"
+   ],
+   [
+    "Inductive",
+    "+j, up",
+    "Positive angle"
+   ],
+   [
+    "Capacitive",
+    "-j, down",
+    "Negative angle"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-impedance-plane",
+  "config": {
+   "presets": [
+    {
+     "q": "E5C10",
+     "tab": "parts",
+     "part": "C",
+     "R": 400,
+     "pF": 38,
+     "f": 14
+    },
+    {
+     "q": "E5C11",
+     "tab": "parts",
+     "part": "L",
+     "R": 300,
+     "uH": 18,
+     "f": 3.505
+    },
+    {
+     "q": "E5C12",
+     "tab": "parts",
+     "part": "C",
+     "R": 300,
+     "pF": 19,
+     "f": 21.2
+    },
+    {
+     "q": "E5C06",
+     "tab": "pt",
+     "r": 50,
+     "x": -25
+    },
+    {
+     "q": "E5C01",
+     "tab": "pt",
+     "r": 0,
+     "x": -100
+    },
+    {
+     "q": "E5C07",
+     "tab": "pt",
+     "r": 60,
+     "x": 0
+    },
+    {
+     "q": "E5C09",
+     "tab": "pt"
+    },
+    {
+     "q": "E5C02",
+     "tab": "pt",
+     "view": "polar"
+    },
+    {
+     "q": "E5C03",
+     "tab": "pt",
+     "view": "polar",
+     "r": 0,
+     "x": 80
+    },
+    {
+     "q": "E5C05",
+     "tab": "pt",
+     "view": "polar"
+    },
+    {
+     "q": "E5C08",
+     "tab": "pt",
+     "view": "polar"
+    },
+    {
+     "q": "E5C04",
+     "tab": "resp",
+     "scale": "log"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E5C10",
+   "wrong": "Point 2",
+   "why": "Right distance, but up. A capacitor always goes down."
+  },
+  {
+   "q": "E5C11",
+   "wrong": "Point 1",
+   "why": "Point 1 is the capacitor answer. An inductor goes up."
+  },
+  {
+   "q": "E5C12",
+   "wrong": "Point 7",
+   "why": "Point 7 is on the negative resistance side. R always goes right."
+  },
+  {
+   "q": "E5C01",
+   "wrong": "0 + j100",
+   "why": "Plus j is inductive. Capacitive is minus j."
+  },
+  {
+   "q": "E5C06",
+   "wrong": "50 ohms resistance in series with 25 ohms inductive reactance",
+   "why": "The minus sign makes it capacitive."
+  },
+  {
+   "q": "E5C02",
+   "wrong": "By real and imaginary parts",
+   "why": "That is rectangular. Polar is magnitude and angle."
+  }
+ ],
+ "questions": [
+  "E5C01",
+  "E5C02",
+  "E5C03",
+  "E5C04",
+  "E5C05",
+  "E5C06",
+  "E5C07",
+  "E5C08",
+  "E5C09",
+  "E5C10",
+  "E5C11",
+  "E5C12"
+ ]
+}

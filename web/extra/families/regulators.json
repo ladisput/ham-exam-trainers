@@ -1,0 +1,126 @@
+{
+ "id": "regulators",
+ "exam": "extra",
+ "title": "Voltage regulators",
+ "idea": "A series regulator is a valve in the pipe. A shunt regulator is a drain beside it. A switcher opens and shuts the valve fast.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Type",
+    "How it holds the voltage"
+   ],
+   [
+    "Linear (series)",
+    "Varies how much Q1 conducts"
+   ],
+   [
+    "Shunt",
+    "Loads the source, soaks up the extra"
+   ],
+   [
+    "Switchmode",
+    "Varies the duty cycle into a filter"
+   ],
+   [
+    "Heat, series type",
+    "(Vin - Vout) x output current"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-regulators",
+  "config": {
+   "presets": [
+    {
+     "q": "E7D08",
+     "tab": "lin"
+    },
+    {
+     "q": "E7D06",
+     "tab": "lin",
+     "look": "q1"
+    },
+    {
+     "q": "E7D07",
+     "tab": "lin",
+     "look": "c2"
+    },
+    {
+     "q": "E7D04",
+     "tab": "lin",
+     "look": "three"
+    },
+    {
+     "q": "E7D01",
+     "tab": "lin"
+    },
+    {
+     "q": "E7D12",
+     "tab": "lin",
+     "vin": 13
+    },
+    {
+     "q": "E7D13",
+     "tab": "lin",
+     "vin": 25,
+     "i": 2
+    },
+    {
+     "q": "E7D05",
+     "tab": "shunt",
+     "il": 0.4
+    },
+    {
+     "q": "E7D02",
+     "tab": "sw",
+     "vin": 24,
+     "duty": 50
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7D13",
+   "wrong": "Output voltage multiplied by output current",
+   "why": "That is the power the load gets. The regulator burns the part in between."
+  },
+  {
+   "q": "E7D07",
+   "wrong": "It is a brute force filter for the output",
+   "why": "C2 is on the Zener, not on the output."
+  },
+  {
+   "q": "E7D06",
+   "wrong": "It provides regulation by switching or “chopping” the input DC voltage",
+   "why": "Nothing in Figure E7-2 switches. Q1 is always partly on."
+  },
+  {
+   "q": "E7D12",
+   "wrong": "Maximum that the output voltage may decrease at rated load",
+   "why": "Dropout is about the gap between input and output, not the output alone."
+  },
+  {
+   "q": "E7D04",
+   "wrong": "A shunt regulator",
+   "why": "The current flows through the chip from in to out, so it is in series."
+  },
+  {
+   "q": "E7D02",
+   "wrong": "By varying the conductivity of a pass element",
+   "why": "That is the linear kind."
+  }
+ ],
+ "questions": [
+  "E7D01",
+  "E7D02",
+  "E7D04",
+  "E7D05",
+  "E7D06",
+  "E7D07",
+  "E7D08",
+  "E7D12",
+  "E7D13"
+ ]
+}

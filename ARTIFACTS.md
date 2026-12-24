@@ -27,5 +27,7 @@ updates the site in about a minute; every other branch gets a preview link (show
 |---|---|
 | Hub | https://ham-trainers.pages.dev/ |
 | Technician | https://ham-trainers.pages.dev/technician/ |
+| General | https://ham-trainers.pages.dev/general/ |
+| Extra | https://ham-trainers.pages.dev/extra/ |
 
 Cloudflare project name: `ham-trainers`. A branch's preview is at `https://<branch>.ham-trainers.pages.dev/`.

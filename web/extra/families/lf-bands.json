@@ -1,0 +1,108 @@
+{
+ "id": "lf-bands",
+ "exam": "extra",
+ "title": "The 2200 and 630 meter bands",
+ "idea": "Two very low bands shared with power companies. The power limits are tiny, and you tell the UTC before your first transmission.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "",
+    "2200 m",
+    "630 m"
+   ],
+   [
+    "Maximum power",
+    "1 W EIRP",
+    "5 W EIRP"
+   ],
+   [
+    "Notify the UTC",
+    "Yes",
+    "Yes"
+   ],
+   [
+    "Then wait",
+    "30 days",
+    "30 days"
+   ],
+   [
+    "Phone",
+    "(not tested)",
+    "The entire band"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-lf-bands",
+  "config": {
+   "presets": [
+    {
+     "q": "E1A07",
+     "tab": "pw",
+     "b": "2200",
+     "w": 100,
+     "g": -20
+    },
+    {
+     "q": "E1A09",
+     "tab": "pw",
+     "b": "630",
+     "w": 50,
+     "g": -10
+    },
+    {
+     "q": "E1C07",
+     "tab": "utc",
+     "sent": true,
+     "day": 0
+    },
+    {
+     "q": "E1C03",
+     "tab": "utc",
+     "sent": true,
+     "day": 30,
+     "km": 3
+    },
+    {
+     "q": "E1C12",
+     "tab": "ph"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E1A07",
+   "wrong": "5 watts EIRP (equivalent isotropic radiated power)",
+   "why": "That is 630 m. The bigger band number gets the smaller power."
+  },
+  {
+   "q": "E1A09",
+   "wrong": "1 watt EIRP (equivalent isotropic radiated power)",
+   "why": "That is 2200 m."
+  },
+  {
+   "q": "E1A09",
+   "wrong": "100 watts PEP (peak envelope power)",
+   "why": "These two bands are measured in EIRP, not PEP."
+  },
+  {
+   "q": "E1C03",
+   "wrong": "Operators must not operate until approval is received",
+   "why": "No approval comes. Thirty days without an objection is enough."
+  },
+  {
+   "q": "E1C12",
+   "wrong": "Only the top 3 kHz",
+   "why": "There is no special corner for phone on 630 m."
+  }
+ ],
+ "questions": [
+  "E1A07",
+  "E1A09",
+  "E1C03",
+  "E1C07",
+  "E1C12"
+ ]
+}

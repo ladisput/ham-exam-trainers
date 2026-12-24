@@ -1,0 +1,106 @@
+{
+ "id": "dsp-filters",
+ "exam": "extra",
+ "title": "DSP filters and the FFT",
+ "idea": "A DSP filter is delays, multiplies and one big sum. An FFT turns a picture of time into a picture of frequency.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Clue",
+    "Answer"
+   ],
+   [
+    "Taps",
+    "Incremental signal delays"
+   ],
+   [
+    "Sharper filter",
+    "More taps"
+   ],
+   [
+    "FIR filter",
+    "Can delay all frequencies equally"
+   ],
+   [
+    "FFT",
+    "Time domain to frequency domain"
+   ],
+   [
+    "Time domain",
+    "Amplitude at different times"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-dsp-filters",
+  "config": {
+   "presets": [
+    {
+     "q": "E7F14",
+     "tab": "taps",
+     "n": 81
+    },
+    {
+     "q": "E7F13",
+     "tab": "line",
+     "st": 2
+    },
+    {
+     "q": "E7F12",
+     "tab": "delay",
+     "kind": "fir"
+    },
+    {
+     "q": "E7F07",
+     "tab": "fft",
+     "view": "freq"
+    },
+    {
+     "q": "E8A03",
+     "tab": "fft",
+     "view": "time"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7F07",
+   "wrong": "Converting signals from the frequency domain to the time domain",
+   "why": "Backwards. That is the inverse FFT."
+  },
+  {
+   "q": "E7F07",
+   "wrong": "Converting analog signals to digital form",
+   "why": "That is the analog-to-digital converter. The FFT works on samples already taken."
+  },
+  {
+   "q": "E7F14",
+   "wrong": "Higher data rate",
+   "why": "Sharpness comes from more taps."
+  },
+  {
+   "q": "E7F13",
+   "wrong": "Provide access for debugging software",
+   "why": "A tap is a point along a chain of delays."
+  },
+  {
+   "q": "E8A03",
+   "wrong": "Frequency at different times",
+   "why": "The time domain shows amplitude against time."
+  },
+  {
+   "q": "E7F12",
+   "wrong": "FIR filters can respond faster to impulses",
+   "why": "What FIR offers is equal delay, not speed."
+  }
+ ],
+ "questions": [
+  "E7F07",
+  "E7F12",
+  "E7F13",
+  "E7F14",
+  "E8A03"
+ ]
+}
