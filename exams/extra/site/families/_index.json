@@ -2,6 +2,20 @@
  "exam": "extra",
  "families": [
   {
+   "id": "adc-bits",
+   "title": "Bits, dither and converters",
+   "questions": [
+    "E7F06",
+    "E7F11",
+    "E8A02",
+    "E8A04",
+    "E8A08",
+    "E8A09",
+    "E8A10",
+    "E8A11"
+   ]
+  },
+  {
    "id": "admittance",
    "title": "Admittance and susceptance: flip it over",
    "questions": [
@@ -21,6 +35,29 @@
     "E2D08",
     "E2D10",
     "E2D11"
+   ]
+  },
+  {
+   "id": "constellations",
+   "title": "QAM, symbols and data rate",
+   "questions": [
+    "E8C01",
+    "E8C02",
+    "E8C10",
+    "E8C11",
+    "E8C13",
+    "E2B07"
+   ]
+  },
+  {
+   "id": "dsp-filters",
+   "title": "DSP filters and the FFT",
+   "questions": [
+    "E7F07",
+    "E7F12",
+    "E7F13",
+    "E7F14",
+    "E8A03"
    ]
   },
   {
@@ -61,6 +98,19 @@
    ]
   },
   {
+   "id": "multiplexing",
+   "title": "OFDM, FDM, TDM and spread spectrum",
+   "questions": [
+    "E8B07",
+    "E8B08",
+    "E8B10",
+    "E8B11",
+    "E8D01",
+    "E8D02",
+    "E8D03"
+   ]
+  },
+  {
    "id": "phase-angle",
    "title": "Phase angle: who leads whom",
    "questions": [
@@ -96,6 +146,18 @@
     "E5A07",
     "E5A08",
     "E5A10"
+   ]
+  },
+  {
+   "id": "sampling",
+   "title": "Sampling rate, aliasing and decimation",
+   "questions": [
+    "E7F01",
+    "E7F05",
+    "E7F08",
+    "E7F09",
+    "E7F10",
+    "E4A06"
    ]
   },
   {

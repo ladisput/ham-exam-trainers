@@ -1,0 +1,99 @@
+{
+ "id": "sampling",
+ "exam": "extra",
+ "title": "Sampling rate, aliasing and decimation",
+ "idea": "Sample at least twice as fast as the highest frequency. Any slower and high frequencies come back disguised as low ones.",
+ "core": {
+  "type": "formula",
+  "text": "Sample rate ≥ 2 x highest frequency",
+  "lines": [
+   "Bandwidth of a direct-sampling SDR = sample rate / 2",
+   "Decimation: drop samples, after an anti-aliasing filter"
+  ]
+ },
+ "widget": {
+  "type": "x-sampling",
+  "config": {
+   "presets": [
+    {
+     "q": "E7F05",
+     "tab": "smp",
+     "f": 5,
+     "fs": 10
+    },
+    {
+     "q": "E4A06",
+     "tab": "smp",
+     "f": 9,
+     "fs": 10
+    },
+    {
+     "q": "E7F08",
+     "tab": "dec",
+     "M": 2,
+     "aa": true
+    },
+    {
+     "q": "E7F09",
+     "tab": "dec",
+     "M": 4
+    },
+    {
+     "q": "E7F01",
+     "tab": "sdr",
+     "how": "dir"
+    },
+    {
+     "q": "E7F10",
+     "tab": "sdr",
+     "rate": 60
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Sample rate",
+   "how": "How wide: the highest frequency you can receive."
+  },
+  {
+   "term": "Bits per sample",
+   "how": "How fine: the weakest signal you can detect."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E7F05",
+   "wrong": "At least half the rate of the highest frequency component of the signal",
+   "why": "Upside down. The rate has to be twice the frequency."
+  },
+  {
+   "q": "E7F10",
+   "wrong": "Sample width in bits",
+   "why": "Bits set how weak a signal you can detect. The rate sets how wide you can hear."
+  },
+  {
+   "q": "E7F08",
+   "wrong": "Removing unnecessary significant digits",
+   "why": "Decimation throws away whole samples, not digits."
+  },
+  {
+   "q": "E7F09",
+   "wrong": "It removes low-frequency signal components to eliminate the need for DC restoration",
+   "why": "It is the high frequencies that would fold down."
+  },
+  {
+   "q": "E7F01",
+   "wrong": "A switching mixer is used to generate I and Q signals directly from the RF input",
+   "why": "A mixer is exactly what direct sampling leaves out."
+  }
+ ],
+ "questions": [
+  "E7F01",
+  "E7F05",
+  "E7F08",
+  "E7F09",
+  "E7F10",
+  "E4A06"
+ ]
+}
