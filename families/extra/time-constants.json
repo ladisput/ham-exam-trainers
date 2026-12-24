@@ -1,0 +1,72 @@
+{
+ "id": "time-constants",
+ "exam": "extra",
+ "title": "Time constants: charging a capacitor",
+ "idea": "A capacitor charges to 63.2% in one time constant, which is just R times C. The same slow fill explains the parts around a high-voltage supply's filter capacitors.",
+ "core": {
+  "type": "formula",
+  "text": "T = R x C",
+  "lines": [
+   "Charging: 63.2% after one time constant",
+   "Discharging: 36.8% left after one time constant"
+  ]
+ },
+ "widget": {
+  "type": "x-time-constants",
+  "config": {
+   "presets": [
+    {
+     "q": "E5B01",
+     "tab": "rc",
+     "t": 1
+    },
+    {
+     "q": "E5B04",
+     "tab": "rc",
+     "n": "2",
+     "C": 220,
+     "R": 1,
+     "t": 1
+    },
+    {
+     "q": "E7D14",
+     "tab": "eq",
+     "eqr": true
+    },
+    {
+     "q": "E7D15",
+     "tab": "step",
+     "ss": true
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E5B04",
+   "wrong": "440 seconds",
+   "why": "That adds the capacitors but forgets that two resistors in parallel halve."
+  },
+  {
+   "q": "E5B04",
+   "wrong": "110 seconds",
+   "why": "That halves the resistors but not doubles the capacitors."
+  },
+  {
+   "q": "E5B01",
+   "wrong": "One exponential period",
+   "why": "Made up. The term is one time constant."
+  },
+  {
+   "q": "E7D15",
+   "wrong": "To prevent arcing across the input power switch or relay contacts",
+   "why": "Its job is the capacitors: letting them charge gradually."
+  }
+ ],
+ "questions": [
+  "E5B01",
+  "E5B04",
+  "E7D14",
+  "E7D15"
+ ]
+}
