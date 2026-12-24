@@ -1,0 +1,84 @@
+{
+ "id": "blocks",
+ "minutes": 7,
+ "recap": [
+  "Sensitivity: how faint a signal the receiver can detect. Selectivity: how well it separates signals.",
+  "An oscillator makes a signal at a specific frequency.",
+  "A mixer changes a signal from one frequency to another.",
+  "A transverter moves a whole radio, send and receive, to another band."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Find the faint one",
+   "p": [
+    "You want the small station in the middle. It has loud neighbors."
+   ],
+   "scene": "pickout",
+   "goal": "Set both sliders so you hear only the middle station.",
+   "after": "Two different skills. **Sensitivity** hears faint signals. **Selectivity** separates one signal from its neighbors. A good receiver needs both."
+  },
+  {
+   "t": "pool",
+   "q": "T7A01",
+   "why": "Can it detect the signal at all? That's sensitivity."
+  },
+  {
+   "t": "pool",
+   "q": "T7A04",
+   "why": "Think of it as being selective: this one, not those."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "You can hear a station, but two others talk over it. Which quality does your receiver need more of?",
+   "a": [
+    "Sensitivity",
+    "Selectivity"
+   ],
+   "c": 1,
+   "why": "It already detects the signal. The trouble is telling signals apart."
+  },
+  {
+   "t": "say",
+   "h": "Where signals are born",
+   "p": [
+    "Every radio needs a circuit that makes a steady signal at one exact frequency. That is an **oscillator**.",
+    "When you turned the VFO in unit 1, you were adjusting one. The O stands for oscillator."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7A05",
+   "why": "It oscillates, or swings back and forth, at a set frequency."
+  },
+  {
+   "t": "play",
+   "h": "Move a signal to another band",
+   "p": [
+    "Your radio only works on 28 MHz. You'd like to use the 2 meter band."
+   ],
+   "scene": "mixer",
+   "goal": "Turn the oscillator until the output is 144 MHz.",
+   "after": "Feed two frequencies into a **mixer** and out come their sum and their difference. Keep the one you want."
+  },
+  {
+   "t": "pool",
+   "q": "T7A03",
+   "why": "Mixer: one frequency in, another out."
+  },
+  {
+   "t": "say",
+   "h": "In a box of its own",
+   "p": [
+    "Put a mixer and an oscillator in a box between your radio and the antenna, have it work for sending and receiving, and you have a **transverter**.",
+    "It gives an old radio a whole new band."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7A06",
+   "why": "A transmitter and converter in one. A filter only removes things, so it can't move you to another band."
+  }
+ ]
+}

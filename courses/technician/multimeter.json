@@ -1,0 +1,94 @@
+{
+ "id": "multimeter",
+ "minutes": 8,
+ "recap": [
+  "A multimeter measures voltage, current and resistance.",
+  "Switch the circuit off before you measure resistance. Measuring a live voltage on the ohms setting can ruin the meter.",
+  "An ohmmeter sends out a small current and measures the voltage that results.",
+  "For high voltage, use a meter and leads rated for it."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "One meter for everything",
+   "p": [
+    "Nobody carries three meters. A **multimeter** does volts, amps and ohms, and you choose with a dial. A decent one costs about as much as a pizza.",
+    "A **meter**, in general, is anything that shows an electrical amount as a number."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7D07",
+   "why": "Volts and ohms. It can't do signal strength or impedance."
+  },
+  {
+   "t": "pool",
+   "q": "T6D04",
+   "why": "It displays a value. The others are parts inside a circuit."
+  },
+  {
+   "t": "play",
+   "h": "Measure this resistor",
+   "p": [
+    "It is soldered into a circuit, and the circuit is switched on."
+   ],
+   "scene": "multi",
+   "goal": "Get an ohms reading without hurting the meter.",
+   "after": "Power off, **then** ohms. Make it a habit."
+  },
+  {
+   "t": "say",
+   "h": "Why ohms are different",
+   "p": [
+    "For volts, the meter only listens. For ohms, it has to do something: it sends a **small current** through the part and measures the **voltage** that causes.",
+    "Then it does Ohm's law for you. If the circuit is adding its own voltage, that math is wrong and the meter may burn."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7D05",
+   "why": "Small current out, voltage measured. R = E ÷ I, done by the meter."
+  },
+  {
+   "t": "pool",
+   "q": "T7D11",
+   "why": "No power in the circuit."
+  },
+  {
+   "t": "pool",
+   "q": "T7D06",
+   "why": "Volts into the ohms setting is the classic way to kill a meter."
+  },
+  {
+   "t": "play",
+   "h": "A reading that climbs",
+   "p": [
+    "A **capacitor** stores a little electricity. This one is empty."
+   ],
+   "scene": "capohm",
+   "goal": "Touch the probes to the capacitor and watch.",
+   "after": "If the ohms keep climbing on their own, you've found a big capacitor filling up."
+  },
+  {
+   "t": "pool",
+   "q": "T7D10",
+   "why": "It climbs as the capacitor charges."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Inside some radio amplifiers there are 3,000 volts. Your meter says 600 V MAX. Can you measure a tiny part of it quickly?",
+   "a": [
+    "Yes, if you're quick",
+    "No"
+   ],
+   "c": 1,
+   "why": "Electricity would jump right through the meter or its wires, and into your hand."
+  },
+  {
+   "t": "pool",
+   "q": "T0A12",
+   "why": "The meter **and** its leads both need the rating."
+  }
+ ]
+}

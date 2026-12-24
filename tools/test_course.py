@@ -56,6 +56,11 @@ async def solve(g,st):
   elif sc=='units': await tap(f'[data-u="{C["goal"]}"]')
   elif sc=='tri':
     for k in (C['left'],C['right'],C['top']): await tap(f'[data-v="{k}"]')
+  elif sc=='ohm': await setr(g,'v',C['win'][0]);await setr(g,'r',C['win'][1])
+  elif sc=='probe':
+    for k in ('i','a') if C['want']=='v' else ('a','i'): await tap(f'[data-v={k}]');await g.wait_for_timeout(200)
+  elif sc=='dbsteps':
+    for i in C['win']: await tap(f'[data-x="{i}"]')
   elif sc=='offset': await setr(g,'o',C['off'])
   else:
     for m in MOVES[sc]:

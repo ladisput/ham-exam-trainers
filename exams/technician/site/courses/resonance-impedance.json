@@ -1,0 +1,68 @@
+{
+ "id": "resonance-impedance",
+ "minutes": 6,
+ "recap": [
+  "An inductor and a capacitor together make a resonant, or tuned, circuit.",
+  "A tuned circuit responds best at one frequency. That's how a radio picks a station.",
+  "Impedance is opposition to AC. Like resistance, it's measured in ohms."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You push a child on a swing. What makes the swing go highest?",
+   "a": [
+    "Pushing as fast as you can",
+    "Pushing in time with the swing"
+   ],
+   "c": 1,
+   "why": "Everything that swings has its own favorite rhythm. Match it and small pushes add up. That's **resonance**, and circuits have it too."
+  },
+  {
+   "t": "play",
+   "h": "Tune the circuit",
+   "p": [
+    "Connect a coil to a capacitor and energy sloshes back and forth between them, like a swing. It has a favorite frequency."
+   ],
+   "scene": "lctune",
+   "goal": "Turn the capacitor until your friend comes through.",
+   "after": "That is how a radio picks one station out of the air. Old radios really did have a big capacitor behind the tuning knob."
+  },
+  {
+   "t": "say",
+   "h": "The recipe",
+   "p": [
+    "One **inductor** plus one **capacitor**. Side by side or end to end, in parallel or in series, it works either way.",
+    "It is called a **resonant circuit** or a **tuned circuit**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6D08",
+   "why": "Coil plus capacitor. A resistor would only waste the energy."
+  },
+  {
+   "t": "pool",
+   "q": "T6D11",
+   "why": "Inductor and capacitor, series or parallel."
+  },
+  {
+   "t": "say",
+   "h": "Resistance has a big brother",
+   "p": [
+    "Coils and capacitors push back on AC, but not in the simple way a resistor does. How much depends on the frequency.",
+    "Add up everything that opposes AC and you have **impedance**. It is still counted in **ohms**. You'll see \"50 ohm\" on every piece of coax you buy."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5C12",
+   "why": "Opposition to **AC**. That's the extra word compared with resistance."
+  },
+  {
+   "t": "pool",
+   "q": "T5C05",
+   "why": "Ohms again."
+  }
+ ]
+}

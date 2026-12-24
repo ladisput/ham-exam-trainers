@@ -2,7 +2,7 @@
  "id": "technician-course",
  "exam": "technician",
  "title": "Technician course",
- "preview": "Units 1 to 4 are ready. The rest of the map shows what is coming.",
+ "preview": "Units 1 to 7 are ready. The rest of the map shows what is coming.",
  "units": [
   {
    "id": "waves",
@@ -381,7 +381,9 @@
       "T5A09",
       "T5A11"
      ],
-     "page": "units"
+     "page": "units",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "ohms-law",
@@ -394,7 +396,9 @@
       "T5D11",
       "T5D12"
      ],
-     "page": "ohms-law"
+     "page": "ohms-law",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "ohms-law-2",
@@ -407,7 +411,9 @@
       "T5D08",
       "T5D09"
      ],
-     "page": "ohms-law"
+     "page": "ohms-law",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "power",
@@ -420,7 +426,9 @@
       "T5C10",
       "T5C11"
      ],
-     "page": "power-and-batteries"
+     "page": "power-and-batteries",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "small-units",
@@ -433,7 +441,9 @@
       "T5B06",
       "T5B08"
      ],
-     "page": "metric-prefixes"
+     "page": "metric-prefixes",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "series-parallel",
@@ -446,7 +456,9 @@
       "T7D03",
       "T7D04"
      ],
-     "page": "series-vs-parallel"
+     "page": "series-vs-parallel",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "multimeter",
@@ -460,7 +472,9 @@
       "T0A12",
       "T6D04"
      ],
-     "page": "units"
+     "page": "units",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "decibels",
@@ -470,7 +484,9 @@
       "T5B10",
       "T5B11"
      ],
-     "page": "decibels"
+     "page": "decibels",
+     "built": true,
+     "minutes": 6
     }
    ]
   },
@@ -489,7 +505,9 @@
       "T6A08",
       "T6D02"
      ],
-     "page": "component-jobs"
+     "page": "component-jobs",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "capacitors-inductors",
@@ -504,7 +522,9 @@
       "T6A06",
       "T6A07"
      ],
-     "page": "capacitor-vs-inductor"
+     "page": "capacitor-vs-inductor",
+     "built": true,
+     "minutes": 9
     },
     {
      "id": "resonance-impedance",
@@ -515,7 +535,9 @@
       "T5C05",
       "T5C12"
      ],
-     "page": "resistance-vs-impedance"
+     "page": "resistance-vs-impedance",
+     "built": true,
+     "minutes": 6
     },
     {
      "id": "diodes",
@@ -528,7 +550,9 @@
       "T6B09",
       "T6D07"
      ],
-     "page": "lead-names"
+     "page": "lead-names",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "transistors",
@@ -543,7 +567,9 @@
       "T6B12",
       "T6D09"
      ],
-     "page": "lead-names"
+     "page": "lead-names",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "power-supply",
@@ -554,7 +580,9 @@
       "T6D06",
       "T6D03"
      ],
-     "page": "component-jobs"
+     "page": "component-jobs",
+     "built": true,
+     "minutes": 6
     },
     {
      "id": "schematic-1",
@@ -568,7 +596,9 @@
       "T6C12",
       "T6D10"
      ],
-     "page": "schematic-symbols"
+     "page": "schematic-symbols",
+     "built": true,
+     "minutes": 6
     },
     {
      "id": "schematic-2",
@@ -582,7 +612,9 @@
       "T6C10",
       "T6C11"
      ],
-     "page": "schematic-symbols"
+     "page": "schematic-symbols",
+     "built": true,
+     "minutes": 6
     }
    ]
   },
@@ -601,7 +633,9 @@
       "T7A05",
       "T7A06"
      ],
-     "page": "radio-building-blocks"
+     "page": "radio-building-blocks",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "voice-modes",
@@ -613,7 +647,9 @@
       "T8A04",
       "T8A06",
       "T8A12"
-     ]
+     ],
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "bandwidth",
@@ -627,7 +663,9 @@
       "T8A11",
       "T8D04"
      ],
-     "page": "bandwidth-ladder"
+     "page": "bandwidth-ladder",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "ssb-knobs",
@@ -640,7 +678,9 @@
       "T7A09",
       "T7A10"
      ],
-     "page": "you-sound-bad"
+     "page": "you-sound-bad",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "digital-modes",
@@ -652,7 +692,9 @@
       "T8D08",
       "T8D10",
       "T8D11"
-     ]
+     ],
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "morse-aprs-mesh",
@@ -663,7 +705,9 @@
       "T8D09",
       "T8D12",
       "T4A12"
-     ]
+     ],
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "computer-hookup",
@@ -672,7 +716,9 @@
       "T4A04",
       "T4A06",
       "T4A07"
-     ]
+     ],
+     "built": true,
+     "minutes": 5
     }
    ]
   },

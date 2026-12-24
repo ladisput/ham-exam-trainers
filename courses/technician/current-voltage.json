@@ -1,0 +1,93 @@
+{
+ "id": "current-voltage",
+ "minutes": 8,
+ "recap": [
+  "Current is the flow of electrons, measured in amperes (amps).",
+  "Voltage is the push that makes them flow.",
+  "Metals conduct well because they have many free electrons. Glass is an insulator.",
+  "AC switches between positive and negative directions. DC goes one way. Resistance opposes both."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Get the electrons moving",
+   "p": [
+    "The blue dots are electrons, tiny charged bits that live in every wire. Moving them is all electricity is."
+   ],
+   "scene": "flow",
+   "goal": "Light the lamp. You'll have to change two things.",
+   "after": "It took a push **and** a path. The push is **voltage**. The path is a **conductor**, a material that lets electrons through."
+  },
+  {
+   "t": "say",
+   "h": "Two words to keep apart",
+   "p": [
+    "**Voltage** is the push. **Current** is how much is flowing.",
+    "Think of a garden hose. The water pressure is there even with your thumb over the end. That is voltage. Lift your thumb and the water moves. That is current."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5A05",
+   "why": "The push comes from a difference in voltage."
+  },
+  {
+   "t": "pool",
+   "q": "T5A03",
+   "why": "The flow itself is the current. Amperes is only the unit it's counted in."
+  },
+  {
+   "t": "pool",
+   "q": "T5A01",
+   "why": "Current goes with amperes, or amps for short. Volts are for voltage."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Why do we make wires out of copper and not glass?",
+   "a": [
+    "Copper is heavier",
+    "Copper has electrons that are free to move",
+    "Copper is naturally magnetic"
+   ],
+   "c": 1,
+   "why": "In a metal, some electrons belong to no atom in particular. They drift the moment something pushes them. In glass, every electron is held tight."
+  },
+  {
+   "t": "pool",
+   "q": "T5A07",
+   "why": "Free **electrons**. Protons never leave home."
+  },
+  {
+   "t": "pool",
+   "q": "T5A08",
+   "why": "Sea water, steel and graphite (the \"lead\" in a pencil) all conduct. Glass is the insulator."
+  },
+  {
+   "t": "play",
+   "h": "Two kinds of flow",
+   "p": [],
+   "scene": "acdc",
+   "goal": "Compare the battery with the wall outlet.",
+   "after": "A battery pushes one way: **direct current**, DC. The wall pushes one way, then the other, 60 times a second: **alternating current**, AC."
+  },
+  {
+   "t": "pool",
+   "q": "T5A09",
+   "why": "It goes from positive to negative and back, not from positive to zero."
+  },
+  {
+   "t": "say",
+   "h": "Something in the way",
+   "p": [
+    "Nothing conducts perfectly. Whatever slows the flow is called **resistance**.",
+    "It doesn't care what kind of current it is. DC, AC, or the very fast AC in your antenna, which hams call RF: resistance opposes them all."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5A11",
+   "why": "Every kind of current is opposed by resistance."
+  }
+ ]
+}

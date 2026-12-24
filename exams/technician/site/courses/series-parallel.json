@@ -1,0 +1,88 @@
+{
+ "id": "series-parallel",
+ "minutes": 7,
+ "recap": [
+  "In series there is one path, so the current is the same everywhere.",
+  "In parallel every branch gets the same voltage.",
+  "A voltmeter goes in parallel, across the part.",
+  "An ammeter goes in series, so the current flows through it."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Two ways to wire two lamps",
+   "p": [],
+   "scene": "lamps",
+   "goal": "Unscrew the second lamp in each kind of circuit.",
+   "after": "One path or two. That is the whole difference. Your house is wired in parallel, which is why the fridge stays on when a bulb burns out."
+  },
+  {
+   "t": "say",
+   "h": "What stays the same?",
+   "p": [
+    "In **series**, everything sits on one path, like beads on a string. Whatever flows through one part has to flow through the next. **Same current.**",
+    "In **parallel**, each part connects across the same two points. **Same voltage.**"
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5D13",
+   "why": "One path, one current: series."
+  },
+  {
+   "t": "pool",
+   "q": "T5D14",
+   "why": "Same two points, same voltage: parallel."
+  },
+  {
+   "t": "say",
+   "h": "Two kinds of meter",
+   "p": [
+    "To measure voltage, use a **voltmeter**. The exam also calls voltage **electric potential**.",
+    "To measure current, use an **ammeter**. Amps, ammeter."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7D01",
+   "why": "Electric potential is another name for voltage. A potentiometer is a volume knob."
+  },
+  {
+   "t": "pool",
+   "q": "T7D04",
+   "why": "Amps are measured with an ammeter."
+  },
+  {
+   "t": "play",
+   "h": "Measure the voltage",
+   "p": [],
+   "scene": "probe",
+   "goal": "Connect the voltmeter so it reads the lamp's voltage.",
+   "after": "Voltage is a **difference** between two points. So a voltmeter touches both sides at once, in parallel.",
+   "cfg": {
+    "want": "v"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T7D02",
+   "why": "Across the part, which is another way to say in parallel."
+  },
+  {
+   "t": "play",
+   "h": "Measure the current",
+   "p": [],
+   "scene": "probe",
+   "goal": "Connect the ammeter so it reads the lamp's current.",
+   "after": "Current has to pass **through** the meter to be counted. So you open the circuit and put the meter in the gap, in series.",
+   "cfg": {
+    "want": "i"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T7D03",
+   "why": "Series, so all of the current goes through the meter."
+  }
+ ]
+}
