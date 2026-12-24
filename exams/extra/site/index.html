@@ -5585,6 +5585,49 @@ WIDGETS['x-antenna-basics']=(el,c)=>{
       eq:{_:`${f<1?'900 MHz':f+' GHz'}: radius <em>${fmt(r,2)} m</em>`},say:[['E9A08',`The first Fresnel zone is the football of space a signal needs clear, not just the straight line. Higher frequency, smaller zone, so of these bands <b>5.8 GHz</b> has the smallest.`],['','Path length swells every band alike. For the exam, look for the highest frequency.']]};
   }});
 };
+/* x-antenna-matching: gamma, hairpin, stub and quarter-wave Q-section matches with live SWR, and a Wilkinson divider.
+   presets: tab gam|hp|stub|q|wil, on yagi|tower, tp tap %, xc ohms, el element length % vs. half wave, xl hairpin ohms, d/l stub position and length in wavelengths, zl load ohms, z section ohms, w watts, bad */
+WIDGETS['x-antenna-matching']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,ind,cap,gnd}=XG,swr=(r,x)=>{const d=(r+50)**2+x*x,g=Math.sqrt(((r-50)**2+x*x)/d);return Math.min(99,(1+g)/(1-Math.min(.98,g)))},S=v=>v<1.05?'1:1':v>20?'over 20:1':fmt(v,2)+':1';
+  lab(el,c,{title:'Bring the SWR down',lead:'Pick a matching method, then adjust it until the meter reads close to 1:1 on 50 ohm coax.',
+  tabs:{gam:'Gamma',hp:'Hairpin',stub:'Stub',q:'Q-section',wil:'Wilkinson'},D:{on:'yagi',tp:4,xc:0,el:0,xl:100,d:.05,l:.05,zl:100,z:50,w:100,bad:false},h:s=>s.tab==='q'?150:190,
+  ui:[{k:'on',opts:{yagi:'Yagi element',tower:'Grounded tower'},tab:'gam'},{k:'tp',t:'Tap distance from the center',min:1,max:20,tab:'gam',u:v=>v+'% of the element'},{k:'xc',t:'Series capacitor',min:0,max:150,step:2,tab:'gam',u:v=>'-j'+v+' Ω'},
+    {k:'el',t:'Driven element, against 1/2 wavelength resonance',min:-5,max:3,step:.1,tab:'hp',u:v=>v===0?'resonant':fmt(Math.abs(v),2)+'% '+(v<0?'shorter':'longer')},{k:'xl',t:'Hairpin reactance',min:15,max:200,tab:'hp',u:v=>'+j'+v+' Ω'},
+    {k:'d',t:'Stub position, from the antenna',min:0,max:.25,step:.002,tab:'stub',u:v=>fmt(v,2)+' wavelength'},{k:'l',t:'Stub length (shorted)',min:.02,max:.24,step:.002,tab:'stub',u:v=>fmt(v,2)+' wavelength'},
+    {k:'zl',t:'Antenna impedance',min:25,max:200,step:5,tab:'q',u:v=>v+' Ω'},{k:'z',opts:{50:'50 Ω',62:'62 Ω',75:'75 Ω',90:'90 Ω'},tab:'q'},{k:'w',t:'Power in',min:10,max:200,step:10,tab:'wil',u:v=>v+' W'},{k:'bad',tog:'Load 2 goes bad',tab:'wil'}],
+  draw(s){
+    const meter=(v,x,y,w)=>{const k=Math.min(1,Math.log(v)/Math.log(8));return R(x,y,w,12,'line',3)+R(x,y,Math.max(4,w*k),12,v<1.5?'ok':v<2.5?'amber':'red',3)+T(x+w/2,y+28,'SWR '+S(v),'middle',v<1.5?'ok':'red',14)};
+    if(s.tab==='gam'){
+      const tw=s.on==='tower',r=25*(1+s.tp*.1),X=6*s.tp-s.xc,v=swr(r,X);let g='';
+      if(tw){const top=28+Math.max(6,96-s.tp*4.5);g=P('M84 146 L92 14 L100 146 M86 118 L98 96 M98 118 L86 96 M88 78 L96 56 M96 78 L88 56','ink',2)+gnd(92,146)+L(97,top,130,top,'blue',3)+L(130,top,130,138,'blue',3)+cap(152,138,44,0,'red')+L(174,138,196,138,'ink',2)+T(200,142,'coax center','start','ink')+T(76,80,'tower','end','ink',12)+T(138,74,'gamma rod','start','blue',12)+T(137,122,'capacitor','start','red',11)}
+      else{const t=130+s.tp*6;g=L(20,30,240,30,'ink',5)+R(124,24,12,12,'mute',1)+T(130,16,'boom, center')+L(t,30,t,54,'blue',3)+L(152,54,t+8,54,'blue',3)+cap(146,54,24,0,'red')+P('M134 54 H130 V96','ink',2)+P('M124 36 V96','ink',2,'4 3')+T(112,84,'shield','end','ink')+T(136,84,'center conductor','start','ink')+T(t>225?236:Math.max(180,t+14),t>225?70:58,'gamma rod','start','blue',12)+T(146,72,'capacitor','start','red',11)}
+      g+=meter(v,70,158,160)+T(284,112,`${fmt(r,3)} ${X<0?'-':'+'} j${Math.abs(X)} Ω`,'end','ink',13);
+      return{g,alt:'Gamma match',eq:{_:`${fmt(r,3)} ${X<0?'-':'+'} j${Math.abs(X)} Ω: SWR <em>${S(v)}</em>`,E9E04:`+j${6*s.tp} rod, -j${s.xc} capacitor`},ok:v<1.2?'Matched.':'',no:v<1.2?'':'Move the tap for resistance, then the capacitor for reactance.',say:[
+        tw?['E9E09','A grounded tower cannot be split at the base for a feed point. A <b>gamma match</b> feeds it from the side, part way up, with the base still grounded. A hairpin would need it insulated.']:['E9E02','A <b>gamma match</b> takes plain coax: <b>shield to the center of the antenna, conductor a fraction of a wavelength to one side</b>. The element stays in one piece and can be bolted to the boom.'],
+        ['E9E04',`The rod is a length of wire, so it adds ${6*s.tp} ohms of inductive reactance. The series capacitor is there <b>to cancel unwanted inductive reactance</b>.`]]};
+    }
+    if(s.tab==='hp'){
+      const X=13*s.el,R0=25,d=R0*R0+X*X,G=R0/d,B=-X/d-1/s.xl,m=G*G+B*B,r=G/m,x=-B/m,v=swr(r,x),k=s.el*2;
+      let g=L(20-k,34,142,34,'ink',5)+L(158,34,280+k,34,'ink',5)+R(136,28,28,12,'amber',3,.8)+T(150,20,'insulator','middle','ink',11)+P(`M142 36 V${50+s.xl*.18} a8 8 0 0 0 16 0 V36`,'blue',3)+T(172,64,'hairpin','start','blue',12)+T(172,79,`+j${s.xl} Ω`,'start','blue',12)+T(20,62,`element: 25 ${X<0?'-':'+'} j${fmt(Math.abs(X),2)} Ω`,'start',X<0?'ok':'red',12)+T(20,78,X<-.5?'capacitive':X>.5?'inductive':'resistive','start',X<0?'ok':'red',12)+T(150,126,`together: ${fmt(r,3)} ${x<0?'-':'+'} j${Math.abs(x)<.05?0:fmt(Math.abs(x),2)} Ω`,'middle','ink',13)+meter(v,70,142,160);
+      return{g,alt:'Hairpin match',eq:`SWR <em>${S(v)}</em>`,ok:v<1.2?'Matched: the capacitive element and the hairpin cancel.':'',no:v<1.2?'':X>=0?'A longer element is inductive, like the hairpin, so they can never cancel.':'Trim the element and the hairpin together.',say:[
+        ['E9E05','The hairpin is an inductor, so the element has to supply the opposite: <b>capacitive, with the driven element electrically shorter than 1/2 wavelength</b>.'],
+        ['E9E01','The hairpin bridges the two halves, so the driven element is split and must be insulated from the boom. That is the <b>beta or hairpin</b> match; gamma and T-matches leave the element whole.']]};
+    }
+    if(s.tab==='stub'){
+      const t=Math.tan(2*Math.PI*s.d),yl=.5,den=1+yl*yl*t*t,G=yl*(1+t*t)/den,B=t*(1-yl*yl)/den-1/Math.tan(2*Math.PI*s.l),m=G*G+B*B,v=swr(50*G/m,-50*B/m),X=250-s.d*640;
+      let g=P('M20 40 H250 M20 56 H250','ink',2.5)+R(250,30,14,36,'red',2)+T(257,24,'antenna','middle','red',12)+T(257,82,'100 Ω','middle','red',12)+P(`M${X-5} 40 V${64+s.l*220} H${X+5} V56`,'blue',2.5)+C(X-5,40,3,'blue')+C(X+5,56,3,'blue')+T(X-14,80,'stub','end','blue',12)+T(22,30,'50 Ω line to the radio','start','ink',12)+meter(v,70,146,160);
+      return{g,alt:'Stub match',eq:`SWR <em>${S(v)}</em>`,ok:v<1.2?'Everything left of the stub is matched.':'',no:v<1.2?'':'Set the position first, then the length. Try about 0.15 for each.',say:[
+        ['E9E03','A <b>stub match</b> is a short length of transmission line connected in parallel with the feed line at or near the feed point. No coil, no capacitor: the stub acts as one.'],['','Slide it to where the line shows the right resistance, then set its length to cancel the reactance left over.']]};
+    }
+    if(s.tab==='q'){
+      const zi=s.z*s.z/s.zl,v=swr(zi,0),id=Math.sqrt(50*s.zl);return{g:L(16,40,84,40,'ink',5)+L(84,40,216,40,'blue',10)+R(216,24,30,32,'red',3)+T(50,28,'50 Ω line','middle','ink',12)+T(150,26,'quarter-wave section','middle','blue',12)+T(150,64,s.z+' Ω line','middle','blue',13)+T(231,72,s.zl+' Ω','middle','red',12)+T(50,64,`sees ${fmt(zi,3)} Ω`,'middle','ink',12)+meter(v,70,96,160),alt:'Quarter-wave matching section',
+        eq:{_:`${s.z}² / ${s.zl} = ${fmt(zi,3)} Ω: SWR <em>${S(v)}</em>`,E9E06:'√(50 x 100) = 70.7, so <em>75 ohms</em>'},ok:v<1.2?'Close enough to 50 ohms.':'',no:v<1.2?'':`The ideal section here is ${fmt(id,3)} Ω.`,say:[
+        ['E9E06',`The section should be the square root of the two impedances multiplied: √(50 x ${s.zl}) = ${fmt(id,3)} Ω. For a 100 ohm antenna that is 70.7, and the closest standard line is <b>75 ohms</b>.`],['','Try all four choices and read the SWR for each.']]};
+    }
+    const h=s.w/2;return{g:P('M16 88 H70','ink',3)+P('M70 88 C90 40 110 40 140 40 H206 M70 88 C90 136 110 136 140 136 H206','blue',4)+res(160,88,60,1,'amber')+P('M160 40 V58 M160 118 V136','ink',2)+R(206,28,24,24,'ok',3)+R(206,124,24,24,s.bad?'red':'ok',3)+T(16,78,s.w+' W','start','ink',14)+T(16,108,'50 Ω in','start','ink',12)+T(238,38,h+' W','start','ink',14)+T(238,53,'load 1','start')+T(238,134,s.bad?'bad load':h+' W','start',s.bad?'red':'ink',s.bad?12:14)+T(238,149,'load 2','start')+T(100,34,'1/4 wave','middle','blue')+T(100,152,'1/4 wave','middle','blue')+T(150,180,'the resistor keeps the two loads from affecting each other'),alt:'Wilkinson divider',
+      eq:`${s.w} W in, <em>${h} W</em> to each load`,ok:s.bad?`Load 1 still gets its ${h} W.`:'',say:[['E9E08','A Wilkinson divider is used <b>to divide power equally between two 50-ohm loads while maintaining 50-ohm input impedance</b>. It divides power, never frequency.'],['','Wire two 50 ohm loads straight in parallel and the radio would see 25 ohms. The quarter-wave arms fix that.']]};
+  }});
+};
 /* x-antenna-modeling: a half-wave wire cut into segments (current steps, computed impedance), and a pattern worked out at a chosen distance from the antenna.
    presets: tab mom|far, n segments per half wavelength, d distance in wavelengths */
 WIDGETS['x-antenna-modeling']=(el,c)=>{
@@ -6485,6 +6528,54 @@ WIDGETS['x-lf-bands']=(el,c)=>{
       eq:'Phone on <em>the entire band</em>',ok:'Legal here, and anywhere else you slide it.',say:[['E1C12','Phone emissions are permitted in <b>the entire band</b>. There is no 3 kHz corner set aside for voice at the top or the bottom.']]};
   }});
 };
+/* x-line-stubs: a line shorted or open at the far end; slide its length, see the standing wave, the input impedance and the part it acts like.
+   presets: end short|open, l wavelengths */
+WIDGETS['x-line-stubs']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,ind,cap}=XG;
+  lab(el,c,{title:'What does the generator see?',lead:'Short the far end or leave it open, then change the length. The same wire turns from a short into a coil, an open or a capacitor.',
+  D:{end:'short',l:.06},h:226,ui:[{k:'end',opts:{short:'Shorted at the far end',open:'Open at the far end'}},{k:'l',t:'Line length',min:.005,max:.5,step:.005,u:v=>({.125:'1/8 ',.25:'1/4 ',.375:'3/8 ',.5:'1/2 '})[v]?({.125:'1/8 wavelength',.25:'1/4 wavelength',.375:'3/8 wavelength',.5:'1/2 wavelength'})[v]:fmt(v,2)+' wavelength'}],
+  draw(s){
+    const sh=s.end==='short',a=2*Math.PI*s.l,X=sh?50*Math.tan(a):-50/Math.tan(a),big=Math.abs(X)>1000,sm=Math.abs(X)<4,kind=big?'open':sm?'short':X>0?'L':'C',x1=270,x0=270-s.l*400,V=x=>{const q=2*Math.PI*(x1-x)/400;return Math.abs(sh?Math.sin(q):Math.cos(q))};
+    let g=P(plot(x=>62-40*V(x),x0,x1),'red')+L(x0,64,x1,64,'ink',2.5)+L(x0,78,x1,78,'ink',2.5)+(sh?L(x1,64,x1,78,'ink',4):C(x1,64,3,'card','ink')+C(x1,78,3,'card','ink'))+C(x0-12,71,10,'card','ink')+T(x0-12,75,'~','middle','ink',14)+T(284,96,sh?'shorted end':'open end','end','ink',12)+T(284,14,'red: voltage along the line','end','red',11);
+    const Y=v=>160-Math.max(-34,Math.min(34,v*.17)),f=q=>sh?50*Math.tan(2*Math.PI*q):-50/Math.tan(2*Math.PI*q),px=q=>120+q*320;let d='',pen=0,last=0;g+=R(120,122,160,76,'face',3,1,'line',1)+L(120,160,280,160,'line',1);
+    for(let i=1;i<200;i++){const q=i/400,v=f(q);if(Math.abs(v)>215||(pen&&Math.sign(v)!==Math.sign(last)&&Math.abs(v)>60)){pen=0;continue}d+=(pen?'L':'M')+px(q).toFixed(1)+' '+Y(v).toFixed(1);pen=1;last=v}
+    g+=P(d,'blue',2)+L(px(.25),122,px(.25),198,'mute',1,'3 3')+C(px(s.l),Y(X),5.5,'red','card')+T(276,134,'coil','end','mute',10)+T(276,194,'capacitor','end','mute',10)+[['1/8',.125],['1/4',.25],['3/8',.375],['1/2',.5]].map(([t,q])=>T(px(q),212,t)).join('');
+    g+=T(60,124,'acts like','middle','mute',11);g+=kind==='L'?ind(60,150,60,0,'blue')+T(60,184,'an inductor','middle','blue',13):kind==='C'?cap(60,150,60,0,'blue')+T(60,184,'a capacitor','middle','blue',13):kind==='open'?L(30,150,50,150,'blue',2)+L(70,150,90,150,'blue',2)+C(50,150,3,'card','blue')+C(70,150,3,'card','blue')+T(60,184,'an open circuit','middle','blue',13):L(30,150,90,150,'blue',3)+T(60,184,'a short circuit','middle','blue',13);
+    const at=q=>Math.abs(s.l-q)<.0026,z=big?'very high':sm?'very low':`${X>0?'+':'-'}j${fmt(Math.abs(X),3)} Ω`;
+    return{g,alt:`${s.l} wavelength line, ${s.end}`,eq:big?'<em>Very high impedance</em>':sm?'<em>Very low impedance</em>':X>0?`+j${fmt(X,3)} Ω: <em>inductive</em>`:`-j${fmt(-X,3)} Ω: <em>capacitive</em>`,say:[
+      sh&&at(.5)&&['E9F04','A half-wave line repeats whatever is at the far end. Shorted there, so the generator sees a <b>very low impedance</b>.'],
+      sh&&at(.25)&&['E9F09','A quarter-wave line flips the far end over. Shorted there means a <b>very high impedance</b> here: no voltage at the short, full voltage at the generator.'],
+      sh&&at(.125)&&['E9F10','Shorted and shorter than a quarter wave: <b>an inductive reactance</b>. Think of the loop of wire from one side round to the other: one turn of a coil.'],
+      !sh&&at(.125)&&['E9F11','Open and shorter than a quarter wave: <b>a capacitive reactance</b>. Two wires side by side that never touch are the plates of a capacitor.'],
+      !sh&&at(.25)&&['E9F12','A quarter-wave line flips the far end over. Open there means a <b>very low impedance</b> here.'],
+      ['','1/4 wave inverts, 1/2 wave repeats. In between, start from the end: a short grows into a coil, an open grows into a capacitor.']]};
+  }});
+};
+/* x-loaded-whips: an 8 ft whip below its resonant frequency with a loading coil you move, coil Q and a top hat; radiation resistance, efficiency and bandwidth worked live.
+   presets: f MHz, p coil height %, Q coil reactance/resistance, hat, coil */
+WIDGETS['x-loaded-whips']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,ind}=XG,Z0=350,Rg=5;
+  const W=(f,p,Q,hat,coil)=>{const th=Math.min(1.5706,2*Math.PI*f*2.44/299.8*1.03),full=36.5*((1-Math.cos(th))/Math.sin(th))**2,k=coil?(hat?.92:(1+p)/2)/.5:hat?1.84:1,Rr=Math.min(36.5,full*(1+(k*k-1)*Math.max(0,Math.cos(th)))),Xa=Z0/Math.tan(th)/(hat?3:1),XL=coil?Xa/(hat?1:1-p):0,Rc=XL/Q,Rt=Rr+Rc+Rg;return{th,Rr,Xa,XL,Rc,Rt,eff:Rr/Rt,bw:coil?f*1000*Rt/Math.max(60,XL+Xa)*1.0:0}};
+  lab(el,c,{title:'Load the short whip',lead:'An 8 ft whip is a full quarter wave near 30 MHz. Tune lower and it gets electrically short. Now make it work: move the coil, improve it, add a hat.',
+  D:{f:7,p:0,Q:200,coil:true,hat:false},h:216,ui:[{k:'f',t:'Frequency',min:3.5,max:29,log:1,u:v=>fmt(v,3)+' MHz'},{k:'coil',tog:'Loading coil'},{k:'p',t:'Coil position',min:0,max:80,step:5,tab:s=>s.coil&&!s.hat,u:v=>v===0?'at the base':v+'% of the way up'},{k:'Q',t:'Coil reactance / resistance',min:50,max:600,step:10,tab:s=>s.coil,u:v=>v},{k:'hat',tog:'Top loading (capacitance hat)'}],
+  draw(s){
+    const p=s.hat?0:s.p/100,w=W(s.f,p,s.Q,s.hat,s.coil),x=70,b=176,H=140,y=q=>b-H*q;
+    let d=`M${x} ${b}`;for(let i=0;i<=40;i++){const q=i/40,I=s.hat?1-.16*q:s.coil&&p>0?(q<=p?1-.05*q:(1-.05*p)*(1-q)/(1-p)):1-q;d+=` L${(x+34*I).toFixed(1)} ${y(q).toFixed(1)}`}
+    let g=P(d+` L${x} ${y(1)} Z`,'red',1.2,'','badbg')+L(x,b,x,y(1),'ink',4)+L(20,b,140,b,'#b48a5a',4);if(s.coil){const cy=Math.min(b-14,y(p));g+=R(x-6,cy-12,12,24,'card',0)+ind(x,cy,30,1,'blue')+T(x-14,cy+4,'coil','end','blue',12)}
+    if(s.hat)g+=L(x-28,y(1),x+28,y(1),'ink',3.5)+T(x+34,y(1)+4,'hat','start','ink',12);g+=T(x+10,b+18,'pink: current along the whip','middle','red',11);
+    const rows=[['radiation resistance',w.Rr/36.5,fmt(w.Rr,2)+' Ω','red'],['coil loss',Math.min(1,w.Rc/36.5),s.coil?fmt(w.Rc,2)+' Ω':'none','mute'],['efficiency',w.eff,fmt(w.eff*100,2)+'%','ok']];
+    rows.forEach(([t,v,u,k],i)=>{const Y=22+i*42;g+=T(150,Y,t,'start','ink',11)+R(150,Y+6,142,13,'line',2)+R(150,Y+6,Math.max(1,142*v),13,k,2)+T(292,Y,u,'end','ink',11)});
+    const res=Math.abs(w.th-1.5706)<.03;g+=T(156,152,'whip alone','start','ink',12)+T(286,152,res?'resonant':`-j${fmt(w.Xa,2)} Ω`,'end','blue',12)+T(156,170,'coil adds','start','ink',12)+T(286,170,s.coil?`+j${fmt(w.XL,2)} Ω`:'nothing','end','blue',12)+T(156,190,s.coil||res?'resonant':'not resonant','start',s.coil||res?'ok':'red',13)+T(150,211,`ground loss held at ${Rg} Ω; numbers are estimates`,'middle','mute',10);
+    const best=[0,10,20,30,40,50,60,70,80].reduce((a,q)=>W(s.f,q/100,s.Q,false,true).eff>W(s.f,a/100,s.Q,false,true).eff?q:a,0),fullBw=s.f*1000*41.5/275,base=W(s.f,0,s.Q,false,true);
+    return{g,alt:'Loaded whip',eq:{_:s.coil||res?`<em>${fmt(w.eff*100,2)}%</em> efficient at ${fmt(s.f,3)} MHz`:'Not resonant: it looks like a <em>capacitor</em>',E9D06:`About ${fmt(w.bw,2)} kHz wide; full size, ${fmt(fullBw,2)} kHz`,E9D10:`Radiation resistance: <em>${fmt(w.Rr,2)} Ω</em>, down from 36`,E9D09:`-j${fmt(w.Xa,2)} + j${fmt(w.XL,2)}: <em>cancelled</em>`},say:[
+      ['E9D09','A short whip looks like a small capacitor. The coil is there <b>to resonate the antenna by cancelling the capacitive reactance</b>. It does not lower losses; it adds some.'],
+      ['E9D10','Below its resonant frequency the whip is a smaller and smaller piece of a wavelength, so its <b>radiation resistance decreases</b>. Slide the frequency down and watch the red bar vanish.'],
+      s.coil&&['E9D03',`Current is strong below the coil and tapers off above it. Higher up means more current in the whip, but also a bigger, lossier coil. The best trade is <b>near the center of the vertical radiator</b>; here the peak is at ${best}%.`],
+      s.coil&&['E9D04','The coil needs a fixed reactance. A high ratio of reactance to resistance means less loss resistance for the same job: <b>to maximize efficiency</b>.'],
+      s.coil&&['E9D06','A loaded short antenna stores a lot of energy and radiates little, so it is sharply tuned: its <b>SWR bandwidth is decreased</b>, wherever the coil sits.'],
+      s.hat&&['E9D07',`A hat gives the current somewhere to go at the top, so it stays strong all the way up, and the coil shrinks. The advantage is <b>improved radiation efficiency</b>: ${fmt(w.eff*100,2)}% here against ${fmt(base.eff*100,2)}% with only a base coil.`]]};
+  }});
+};
 /* x-matching-networks: Pi, T and Pi-L with their response, and a two-step match on the impedance plane.
    presets: tab net|match, k pi|t|pil, f frequency relative to cutoff, r ohms, x ohms, can (cancel reactance), tr (transform resistance) */
 WIDGETS['x-matching-networks']=(el,c)=>{
@@ -7007,6 +7098,50 @@ WIDGETS['x-reading-patterns']=(el,c)=>{
       s.e==='fb'&&['E9B04','Compare the peak on the right with the small lobe straight behind, on the left. It just clears the -30 ring, about -28, so front-to-back is <b>28 dB</b>.']]};
   }});
 };
+/* x-receiving-antennas: a direction-finding loop with shield and sense antenna, a terminated Beverage, a terminated loop (pennant), directivity against loss in noise, and loop output voltage.
+   presets: tab df|bev|pen|rdf|vol, a loop heading 0-360, sh shield, se sense, len wavelengths, rt ohms, rp ohms, dir 0-10, loss dB, n turns, ar square feet */
+WIDGETS['x-receiving-antennas']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,rad=Math.PI/180,pol=(f,x,y,K,rot=0,mx=0)=>{const o=[];for(let a=0;a<360;a+=2)o.push(f(a*rad));const m=mx||Math.max(...o);return o.map((v,i)=>(i?'L':'M')+(x+K*v/m*Math.cos((i*2+rot)*rad)).toFixed(1)+' '+(y-K*v/m*Math.sin((i*2+rot)*rad)).toFixed(1)).join('')+'Z'};
+  lab(el,c,{title:'Hear less, find more',lead:'Receiving antennas win by what they leave out. Turn the loop until the station disappears: the null points at it.',
+  tabs:{df:'Direction finding',bev:'Beverage',pen:'Pennant',rdf:'Noise',vol:'Loop output'},D:{a:0,sh:true,se:false,len:.5,rt:150,rp:3000,dir:3,loss:10,n:4,ar:4},h:s=>({df:206,bev:206,pen:186,rdf:166,vol:166})[s.tab],
+  ui:[{k:'a',t:'Turn the antenna',min:0,max:355,step:5,tab:'df',u:v=>v+'°'},{k:'sh',tog:'Electrostatic shield',tab:'df'},{k:'se',tog:'Sense antenna',tab:'df'},{k:'len',t:'Beverage length',min:.25,max:3,step:.25,tab:'bev',u:v=>v+' wavelength'+(v>1?'s':'')},{k:'rt',t:'Terminating resistor',min:100,max:2000,log:1,tab:'bev',u:v=>fmt(v,2)+' Ω'},{k:'rp',t:'Terminating resistor',min:100,max:9000,log:1,tab:'pen',u:v=>fmt(v,2)+' Ω'},
+    {k:'dir',t:'Directivity',min:0,max:12,tab:'rdf',u:v=>v===0?'hears every direction alike':v+' dB RDF'},{k:'loss',t:'Antenna loss',min:0,max:40,tab:'rdf',u:v=>v+' dB'},{k:'n',t:'Turns',min:1,max:20,tab:'vol',u:v=>v},{k:'ar',t:'Loop area',min:1,max:25,tab:'vol',u:v=>v+' square feet'}],
+  draw(s){
+    if(s.tab==='df'){
+      const lk=s.sh?.02:.3,f=t=>s.se?Math.max(lk*.5,(1-Math.cos(t))/2):Math.hypot(Math.sin(t),lk),cx=106,cy=100,K=78,lv=f((40-s.a)*rad),sx=cx+90*Math.cos(40*rad),sy=cy-90*Math.sin(40*rad);
+      let g=C(cx,cy,K,'face','line',1)+P(pol(f,cx,cy,K,s.a,1.05),'red',2,'','badbg');const nl=(q,k)=>L(cx,cy,cx+84*Math.cos(q*rad),cy-84*Math.sin(q*rad),k,1.8,'5 3');g+=nl(s.a,'blue')+(s.se?'':nl(s.a+180,'blue'))+C(cx,cy,4,'ink')+C(sx,sy,7,'ok','card')+T(cx,198,'dashed blue: null','middle','blue',12);
+      const db=20*Math.log10(lv);g+=T(248,44,'transmitter:')+T(248,58,'green dot','middle','ok',12)+R(236,72,24,84,'line',3)+R(236,156-84*Math.max(.02,1+db/40),24,84*Math.max(.02,1+db/40),db<-20?'blue':'red',3)+T(248,172,fmt(db,2)+' dB','middle','ink',13)+T(248,188,'signal');
+      const hit=Math.abs(((s.a-40+540)%360)-180)<4,hit2=!s.se&&Math.abs(((s.a+180-40+540)%360)-180)<4;
+      return{g,alt:'Loop direction finding',eq:{_:s.se?'<em>One</em> null: no doubt':'<em>Two</em> nulls: which way?'},ok:hit&&s.se?'The null points at the transmitter, and only one way.':hit||hit2?'You found the line. Is it ahead or behind? Turn on the sense antenna.':'',say:[
+        !s.se&&['E9H05','A small loop\'s problem: <b>it has a bidirectional null pattern</b>. The null is clear, but there are two, half a turn apart.'],
+        s.se&&['E9H08','The sense antenna\'s signal adds on one side and cancels on the other. <b>It modifies the pattern of a DF antenna to provide a null in only one direction</b>.'],
+        s.se&&['E9H11','This heart shape is a cardioid. What makes it useful for direction finding is <b>a single null</b>. The peak is far too broad to point with.'],
+        ['E9H04','The electrostatic shield <b>eliminates unbalanced capacitive coupling to the antenna\'s surroundings, improving the depth of its nulls</b>. Switch it off and the null fills in.']]};
+    }
+    if(s.tab==='bev'){
+      const G=Math.abs(s.rt-450)/(s.rt+450),W=t=>{const u=Math.PI*s.len*(1-Math.cos(t));return(Math.abs(u)<1e-6?1:Math.abs(Math.sin(u)/u))*(.25+.75*Math.abs(Math.cos(t)))},f=t=>Math.hypot(W(t),G*W(Math.PI-t)),cx=96,cy=88,ok=s.len>=1,m=G<.12,fb=-20*Math.log10(Math.max(.01,f(Math.PI)/f(0)));
+      let g=C(cx,cy,74,'face','line',1)+P(pol(f,cx,cy,74),'red',2,'','badbg')+L(cx-30,cy,cx+30,cy,'ink',3)+R(cx+30,cy-5,12,10,'amber',1,1,'ink')+T(cx,182,'long, low wire; resistor at the far end')+R(192,30,92,70,'face',3,1,'line',1)+P(plot(x=>{const q=(x-192)/92*4*Math.PI;return 88-46*G*(1+Math.sin(q)*.95)},192,284,100),'blue',2.2)+T(238,22,'SWR across the band','middle','blue',11)+T(238,116,m?'nearly flat':'swings up and down','middle',m?'ok':'red',12)+T(238,146,`front-to-back ${fmt(fb,2)} dB`,'middle','ink',12)+T(238,164,ok?'long enough':'too short','middle',ok?'ok':'red',12);
+      return{g,alt:'Beverage antenna pattern',eq:{_:ok&&m?'<em>One direction</em>, quiet behind':!ok?'Too short to be directional':'Still hearing from behind',E9H06:m?'SWR barely moves: <em>right value</em>':'SWR swings: wrong value'},say:[
+        ['E9H01','A Beverage is a long wire near the ground that builds up signal as the wave runs along it. For good performance <b>it should be at least one wavelength long</b>. It is mounted low, not high.'],
+        ['E9H07','Signals from behind run to the far end of the wire and would bounce back to the receiver. The termination resistor is there to <b>absorb signals from the reverse direction</b>.'],
+        ['E9H06','You know the resistance is right when there is <b>minimum variation in SWR over the desired frequency range</b>. A wrong value reflects, and the reflection makes ripples.']]};
+    }
+    if(s.tab==='pen'){
+      const k=Math.min(s.rp/900,900/s.rp),q=s.rp<900,f=t=>q?Math.abs(1+k*Math.cos(t)):Math.abs(k+Math.cos(t)),cd=k>.88,cx=96,cy=92;
+      return{g:C(cx,cy,76,'face','line',1)+P(pol(f,cx,cy,76),'red',2,'','badbg')+C(cx,cy,3,'ink')+P('M276 92 L200 56 V128 Z','ink',3)+R(192,84,16,16,'amber',2,1,'ink')+C(276,92,5,'blue','card')+T(274,114,'feed','middle','blue',12)+T(200,148,'resistor','middle','ink',12)+T(234,40,'pennant, one turn','middle','ink',12)+T(cx,182,'seen from above'),alt:'Terminated loop pattern',eq:cd?'<em>Cardioid</em>: one null, at the back':q?'Resistor too small: hears all round':'Resistor too large: hears front and back',ok:cd?'Terminated correctly.':'',say:[
+        ['E9H09','A single-turn, terminated loop such as a pennant makes a <b>cardioid</b> pattern. The resistor balances the loop\'s two ways of picking up signal, so they cancel off the back.'],['','Take the resistor far from its value (about 900 Ω) and you lose the null.']]};
+    }
+    if(s.tab==='rdf'){
+      const S0=60-s.loss,No=56-s.loss-s.dir,Nr=6,N=10*Math.log10(10**(No/10)+10**(Nr/10)),snr=S0-N,X=v=>92+Math.max(1,v)*2.7;
+      return{g:T(86,34,'signal','end','ink',12)+R(92,22,X(S0)-92,16,'ok',2)+T(86,62,'band noise','end','ink',12)+R(92,50,X(No)-92,16,'red',2)+T(86,90,'receiver noise','end','ink',12)+R(92,78,X(Nr)-92,16,'mute',2)+T(150,126,`signal over noise: ${fmt(snr,2)} dB`,'middle',snr>8?'ok':'ink',15)+T(150,146,'bars in dB above the receiver\'s own floor','middle'),alt:'Signal and noise at the receiver',eq:`${s.dir} dB of RDF, ${s.loss} dB of loss: <em>${fmt(snr,2)} dB</em> SNR`,say:[
+        ['E9H02','Add loss: signal and band noise shrink together, and nothing changes until you reach the receiver\'s own noise. Add directivity: only the noise shrinks. On 160 and 80 meters <b>atmospheric noise is so high that directivity is much more important than losses</b>.'],
+        ['E9H03','The number to compare is RDF: <b>peak antenna gain compared to average gain over the hemisphere around and above the antenna</b>. Noise comes from that whole hemisphere; your signal comes from the peak.']]};
+    }
+    const m2=s.ar*.0929,uv=2*Math.PI*s.n*m2*100/83,sd=14+Math.sqrt(s.ar)*17;let g='';for(let i=0;i<Math.min(s.n,20);i++){const o=i*1.6;g+=R(70-sd/2+o*.7,84-sd/2-o*.4,sd,sd,'none',2,1,'red',1.3)}
+    const bar=Math.min(110,uv*.4);g+=R(222,30,30,112,'line',3)+R(222,142-bar,30,bar,'ok',3)+T(237,158,fmt(uv,2)+' µV','middle','ink',14)+T(237,22,'output')+T(80,158,`${s.n} turn${s.n>1?'s':''}, ${s.ar} square feet`,'middle','ink',12);
+    return{g,alt:'Receiving loop output',eq:`${s.n} x ${s.ar}: <em>${fmt(uv,2)} µV</em>`,say:[['E9H10','The output voltage goes up <b>by increasing the number of turns and/or the area enclosed by the loop</b>. Double either one and the voltage doubles. Shield material and wire type are decoys.'],['','Worked for a 100 µV per meter signal on 80 meters.']]};
+  }});
+};
 /* x-regulators: Figure E7-2 on the bench, a shunt regulator, and a switchmode one.
    presets: tab lin|shunt|sw, look all|q1|c2|three, vin volts, i amps, c2 (fitted), il amps, duty percent */
 WIDGETS['x-regulators']=(el,c)=>{
@@ -7246,6 +7381,52 @@ WIDGETS['x-ships-abroad']=(el,c)=>{
     const ok=s.msg!=='biz',m={radio:'My new antenna is a Yagi',chat:'We went hiking on Sunday',biz:'Buy my company\'s widgets'}[s.msg];
     return{g:R(14,30,60,26,'card',4,1,'line')+T(44,47,'you','middle','ink',12)+R(214,30,74,26,'card',4,1,'line')+T(251,47,'DX station','middle','ink',12)+A(80,43,208,43,ok?'ok':'red')+R(40,74,220,38,ok?'okbg':'badbg',8,1,ok?'ok':'red')+T(150,98,`“${m}”`,'middle',ok?'ok':'red',14)+T(150,136,{radio:'amateur radio talk',chat:'a remark of a personal nature',biz:'business'}[s.msg]),
       eq:ok?'<em>Fine</em> to send abroad':'<em>Not allowed</em>',ok:ok?'This is what contacts abroad are for.':'',no:ok?'':'Neither about amateur radio nor personal.',say:[['E1C02','With amateur stations in foreign countries, <b>communications must be limited to those incidental to the purpose of the amateur service and remarks of a personal nature</b>.'],['','Any language is fine. English is not required.']]};
+  }});
+};
+/* x-smith-chart: a live Smith chart. Place an impedance (r circle, x arc, prime center you can reassign), walk along a line at constant SWR, match with a stub, name the parts.
+   presets: tab z|line|stub|part, r, x ohms, z0 ohms, l wavelengths, d, s stub position and length, pt out|str|cir|arc|mid */
+let XSM=0;
+WIDGETS['x-smith-chart']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,cx=150,cy=130,K=116,id='xsm'+(++XSM),rc=(r,k,w,o=1)=>`<circle cx="${cx+K*r/(r+1)}" cy="${cy}" r="${K/(r+1)}" style="fill:none;stroke:${XG.col(k)};stroke-width:${w};opacity:${o}"/>`,xa=(x,k,w)=>`<circle cx="${cx+K}" cy="${cy-K/x}" r="${K/Math.abs(x)}" clip-path="url(#${id})" style="fill:none;stroke:${XG.col(k)};stroke-width:${w}"/>`;
+  const gam=(r,x)=>{const d=(r+1)**2+x*x;return[(r*r+x*x-1)/d,2*x/d]},imp=([a,b])=>{const d=(1-a)**2+b*b;return[(1-a*a-b*b)/d,2*b/d]},rot=([a,b],l)=>{const t=-4*Math.PI*l,q=Math.cos(t),s=Math.sin(t);return[a*q-b*s,a*s+b*q]},pt=g=>[cx+K*g[0],cy-K*g[1]];
+  const grid=(hr,hx)=>`<defs><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${K}"/></clipPath></defs>`+C(cx,cy,K,'face')+[.2,.5,1,2,5].map(r=>rc(r,hr,hr==='line'?1.1:1.8)).join('')+[.2,.5,1,2,5].map(x=>xa(x,hx,hx==='line'?1.1:1.8)+xa(-x,hx,hx==='line'?1.1:1.8)).join('')+C(cx,cy,K,'none','mute',1.5)+L(cx-K,cy,cx+K,cy,'mute',1.3);
+  const nm=(r,x)=>`${fmt(r,3)} ${x<0?'-':'+'} j${fmt(Math.abs(x),3)}`,sw=g=>{const m=Math.min(.985,Math.hypot(...g));return(1+m)/(1-m)};
+  lab(el,c,{title:'Walk around the Smith chart',lead:'Every impedance is one point: where a resistance circle crosses a reactance arc. Place one, then slide along the line and watch it circle.',
+  tabs:{z:'Place a point',line:'Along a line',stub:'Match with a stub',part:'Name the parts'},D:{r:100,x:50,z0:50,l:0,d:0,s:0,pt:'out'},h:266,
+  ui:[{k:'r',t:'Resistance',min:0,max:300,step:5,tab:'z|line',u:v=>v+' Ω'},{k:'x',t:'Reactance',min:-300,max:300,step:5,tab:'z|line',u:v=>(v<0?'-j':'+j')+Math.abs(v)+' Ω'},{k:'z0',opts:{50:'Center = 50 Ω',75:'Center = 75 Ω',300:'Center = 300 Ω'},tab:'z'},{k:'l',t:'Move back along the line',min:0,max:.5,step:.005,tab:'line',u:v=>fmt(v,3)+' wavelength'},
+    {k:'d',t:'Stub position, from the antenna',min:0,max:.25,step:.002,tab:'stub',u:v=>fmt(v,2)+' wavelength'},{k:'s',t:'Stub length',min:0,max:.2,step:.002,tab:'stub',u:v=>fmt(v,2)+' wavelength'},{k:'pt',opts:{out:'Outer circle',str:'Straight line',cir:'Circles',arc:'Arcs',mid:'Center'},tab:'part'}],
+  draw(s){
+    if(s.tab==='part'){
+      const p=s.pt;let g=grid(p==='cir'?'blue':'line',p==='arc'?'red':'line');if(p==='out')g+=C(cx,cy,K,'none','red',5);if(p==='str')g+=L(cx-K,cy,cx+K,cy,'blue',5);if(p==='mid')g+=C(cx,cy,7,'ok','card');
+      const n={out:['the reactance axis','red'],str:['the resistance axis','blue'],cir:['points of constant resistance','blue'],arc:['points of constant reactance','red'],mid:['the prime center','ok']}[p];g+=T(150,262,n[0],'middle',n[1],13);
+      return{g,alt:'Smith chart part: '+n[0],eq:{out:'Outer circle: <em>reactance axis</em>',str:'Straight line: <em>resistance axis</em>',cir:'Full circles: <em>resistance</em>',arc:'Arcs: <em>reactance</em>',mid:'Center: <em>prime center</em>'}[p],say:[
+        p==='out'&&['E9G06','In Figure E9-3 every reactance arc ends on the big outer circle, and its values are printed there. So the outer circle is the <b>reactance axis</b>.'],
+        p==='str'&&['E9G07','There is only one straight line, left to right through the middle. Along it the reactance is zero, so it reads pure resistance: <b>the resistance axis</b>.'],
+        ['E9G02','The coordinates are <b>resistance circles and reactance arcs</b>. No voltage and no current anywhere on it.'],
+        p==='mid'&&['','A perfect match lands here: SWR 1:1.'],p==='arc'&&['','Above the line is inductive, below is capacitive.']]};
+    }
+    if(s.tab==='stub'){
+      const g0=gam(2,0),g1=rot(g0,s.d),z1=imp(g1),xs=Math.tan(2*Math.PI*s.s),z2=[z1[0],z1[1]+xs],g2=gam(...z2),v=sw(g2),a=pt(g0),b=pt(g1),e=pt(g2);
+      let g=grid('line','line')+rc(1,'ok',2.5)+`<circle cx="${cx}" cy="${cy}" r="${K/3}" style="fill:none;stroke:var(--red);stroke-width:1.5;stroke-dasharray:4 3"/>`+C(...a,4.5,'mute','card')+C(...b,5.5,'blue','card')+(s.s>0?C(...e,6.5,v<1.2?'ok':'red','card'):'')+T(8,14,'antenna: 100 Ω','start','ink',11)+T(292,14,'line: 50 Ω','end','ink',11)+T(150,262,'gray: antenna; blue: at the stub; red: with the stub','middle','ink',11);
+      const on=Math.abs(z1[0]-1)<.04;return{g,alt:'Matching with a stub',eq:`SWR <em>${v<1.05?'1:1':fmt(v,2)+':1'}</em>`,ok:v<1.15?`Stub ${fmt(s.d,2)} wavelength back, ${fmt(s.s,2)} long. Matched.`:'',no:v<1.15?'':on?'On the green circle. Now lengthen the stub to slide to the center.':'First move back until the blue point sits on the green circle.',say:[
+        ['E9G05','This is the classic job: <b>determine the length and position of an impedance matching stub</b>. Position gets you onto the green circle; length slides you along it to the center.'],['','This stub is in series with the line. A parallel stub works the same way on the chart turned half way round.']]};
+    }
+    const n=s.tab==='z'?s.z0:50,r=s.r/n,x=s.x/n,g0=gam(r,x),v=sw(g0),a=pt(g0);
+    if(s.tab==='z'){
+      let g=grid('line','line')+rc(r,'blue',2.5)+(Math.abs(x)>.01?xa(x,'red',2.5):L(cx-K,cy,cx+K,cy,'red',2.5))+C(...a,6.5,'ink','card')+C(cx,cy,3,'ok')+T(6,14,`blue: r = ${fmt(r,3)}`,'start','blue',12)+T(294,14,`red: x = ${fmt(x,3)}`,'end','red',12)+T(150,262,`divide by ${n} Ω`,'middle','ink',12);
+      return{g,alt:'Impedance on a Smith chart',eq:`(${s.r} ${x<0?'-':'+'} j${Math.abs(s.x)}) / ${n} = <em>${nm(r,x)}</em>`,say:[
+        ['E9G04','The point sits where one blue circle meets one red arc. The two families that make up the chart are <b>resistance and reactance</b>.'],
+        ['E9G10','Change only the resistance and the point slides along the red arc. So an arc is a set of <b>points with constant reactance</b>. A circle is constant resistance.'],
+        ['E9G08','To normalize the chart you <b>reassign the prime center\'s impedance value</b>. Call the center 50, 75 or 300 ohms and divide everything by it. The point moves; the chart does not.']]};
+    }
+    const gl=rot(g0,s.l),z=imp(gl),b=pt(gl),m=Math.hypot(...g0)*K,big=z[0]>40||Math.abs(z[1])>40;let arc='';for(let i=0;i<=60;i++){const p=pt(rot(g0,s.l*i/60));arc+=(i?'L':'M')+p.map(q=>q.toFixed(1)).join(' ')}
+    let g=grid('line','line')+`<circle cx="${cx}" cy="${cy}" r="${m}" style="fill:none;stroke:var(--ok);stroke-width:1.8;stroke-dasharray:4 3"/>`+(s.l>0?P(arc,'red',3):'')+C(...a,5,'mute','card')+C(...b,6.5,'red','card');
+    for(let i=0;i<10;i++){const t=Math.PI-i*2*Math.PI/10,q=[cx+K*Math.cos(t),cy-K*Math.sin(t)],o=[cx+(K+5)*Math.cos(t),cy-(K+5)*Math.sin(t)];g+=L(...q,...o,'ink',1.5)}g+=T(6,14,'gray: antenna','start','ink',12)+T(294,14,'red: here','end','red',12)+T(150,262,'green: constant SWR; each tick is 0.05 wavelength','middle','ink',11);
+    return{g,alt:'Moving along a line on a Smith chart',eq:{_:big?'Here: a very high impedance':`Here: <em>${fmt(z[0]*50,3)} ${z[1]<0?'-':'+'} j${fmt(Math.abs(z[1]*50),3)} Ω</em>`,E9G03:`SWR <em>${fmt(v,3)}:1</em> all along the line`,E9G09:'The green one: <em>constant SWR</em>'},say:[
+      ['E9G01','Slide back along the line and read a new impedance at every step. That is what the chart calculates: <b>impedance along transmission lines</b>. It knows nothing about patterns or propagation.'],
+      ['E9G03',`Both numbers come off the same picture: <b>impedance and SWR values in transmission lines</b>. The size of the green circle is the SWR, ${fmt(v,3)}:1 here.`],
+      ['E9G09','The third family often added for matching work is <b>constant-SWR circles</b>, centered on the prime center. Moving along a lossless line keeps you on one.'],
+      ['E9G11','The scale round the rim reads <b>fractions of transmission line electrical wavelength</b>. Once around is only half a wavelength, because everything on a line repeats every half wave.']]};
   }});
 };
 /* x-space-telecommand: who sends what between ground and space (telemetry down, telecommand up), one-way stations, and telecommand near the ground.
@@ -7689,6 +7870,42 @@ WIDGETS['x-ve-exams']=(el,c)=>{
       eq:s.honest?(ok?'<em>Reimbursed</em>':'<em>Your own cost</em>'):'You lose <em>both licenses</em>',ok:ok?'It went into giving the exam.':'',no:s.honest?(ok?'':'Teaching and study material are not exam costs.'):'The penalty for a fraudulent exam.',say:s.honest?[
       ['E1E01','VEs and VECs may be reimbursed for <b>preparing, processing, administering, and coordinating an examination for an amateur radio operator license</b>.']]
       :[['E1E09','Fraudulently giving or certifying an exam can bring <b>revocation of the VE\'s amateur station license grant and the suspension of the VE\'s amateur operator license grant</b>.'],['','The $1,000 fine and the year in prison are decoys.']]};
+  }});
+};
+/* x-velocity-factor: two pulses racing in air and in cable, physical length for an electrical length, line types compared, a microstrip cross-section.
+   presets: tab race|len|cmp|ms, die air|foam|solid, t 0-100 %, f MHz, fr fraction of a wavelength, k lad|foam|solid, w trace width mm */
+WIDGETS['x-velocity-factor']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,VF={air:1,foam:.82,solid:.66},NM={air:'air-insulated line',foam:'foam coax',solid:'solid plastic coax'};
+  lab(el,c,{title:'Race a pulse down the line',lead:'Send a pulse through open air and another through the line, then change what the line is filled with.',
+  tabs:{race:'Race',len:'Cut to length',cmp:'Compare lines',ms:'Microstrip'},D:{die:'solid',t:60,m:30,f:14.1,fr:.5,k:'foam',w:3},h:s=>s.tab==='cmp'?166:s.tab==='ms'?150:160,
+  ui:[{k:'die',opts:{air:'Air',foam:'Foam',solid:'Solid plastic'},tab:'race|len'},{k:'t',t:'Time',min:0,max:100,step:2,tab:'race',u:(v,s)=>fmt(v/100*s.m/.2998,3)+' ns'},{k:'m',t:'Line length',min:5,max:100,step:5,tab:'race',u:v=>v+' m'},
+    {k:'f',t:'Frequency',min:1.8,max:150,log:1,tab:'len',u:v=>fmt(v,4)+' MHz'},{k:'fr',opts:{'0.25':'1/4 wave','0.5':'1/2 wave'},tab:'len'},{k:'k',opts:{lad:'Parallel conductor',foam:'Foam coax',solid:'Solid coax'},tab:'cmp'},{k:'w',t:'Trace width',min:.5,max:6,step:.1,tab:'ms',u:v=>fmt(v,2)+' mm'}],
+  draw(s){
+    const v=VF[s.die];
+    if(s.tab==='race'){
+      const X=q=>24+q*250,a=s.t/100,b=a*v,pu=(x,y,k)=>P(plot(z=>y-26*Math.exp(-(((z-x)/7)**2)),24,274,250),k,2.5);
+      return{g:T(24,22,'in a vacuum (air is nearly the same)','start','ink',12)+pu(X(a),62,'red')+L(274,34,274,64,'ink',2)+T(24,92,'in the '+NM[s.die],'start','ink',12)+R(24,122,250,10,{air:'card',foam:'tint',solid:'line'}[s.die],2,1,'mute')+pu(X(b),120,'blue')+L(274,98,274,132,'ink',2)+T(24,152,'start','start')+T(274,152,s.m+' m','end'),alt:'Two pulses racing',
+        eq:{_:`${s.die==='air'?300:fmt(v*300,3)} / 300 = velocity factor <em>${v===1?'about 1':v}</em>`,E9F02:'It is the <em>insulation</em>',E9F03:'Slower inside, so <em>electrically longer</em>'},say:[
+        ['E9F01','Velocity factor is <b>the velocity of a wave in the transmission line divided by the velocity of light in a vacuum</b>. Slower than light, so it is always below 1. If you multiplied, the number would be enormous.'],
+        ['E9F02','Change the line length: both pulses keep the same ratio. Change the filling: the ratio moves. What matters is <b>the insulating dielectric material</b>.'],
+        ['E9F03',`<b>Electromagnetic waves move more slowly in a coaxial cable than in air</b>, so more wavelengths fit in the same piece. ${s.m} m of this line acts like ${fmt(s.m/v,3)} m electrically.`]]};
+    }
+    if(s.tab==='len'){
+      const full=300/s.f*s.fr,ph=full*v,n={'0.25':'1/4','0.5':'1/2'}[s.fr],w=250*v;
+      return{g:T(24,24,`${n} wavelength in air: ${fmt(full,3)} m`,'start','ink',12)+L(24,40,274,40,'mute',5)+T(24,78,`${n} wavelength of ${NM[s.die]}: ${fmt(ph,3)} m`,'start','blue',12)+L(24,94,24+w,94,'blue',9)+(v<1?L(24+w,82,24+w,108,'red',2)+T(Math.min(274,24+w),124,'cut here','middle','red',12):T(274,124,'full length','end','ok',12))+T(150,150,'physical length = velocity factor x length in air'),alt:'Cutting a line to electrical length',
+        eq:`300 / ${fmt(s.f,4)} x ${n}${v<1?' x '+v:''} = <em>${fmt(ph,3)} meters</em>`,say:[['E9F06',`A half wave in meters is 150 / f. 150 / 14.10 = <b>10.6 meters</b>. Air-insulated line has a velocity factor of about 1, so there is nothing more to multiply by.`],['','Now switch to solid plastic: the 7.0 meters among the answers is what you would get for coax.']]};
+    }
+    if(s.tab==='cmp'){
+      const D={lad:[.08,.95,.97],foam:[.45,.82,.6],solid:[.62,.66,.92]},K=[['loss per 100 ft at 14 MHz',0,v=>fmt(v,2)+' dB',.7],['velocity factor',1,v=>fmt(v,2),1]];let g='';const ks=['lad','foam','solid'],nm=['parallel','foam coax','solid coax'];
+      K.forEach(([t,j,u,mx],r)=>{const Y=14+r*54;g+=T(16,Y,t,'start','ink',12);ks.forEach((k,i)=>{const y=Y+5+i*13,W=130*D[k][j]/mx;g+=T(84,y+10,nm[i],'end',s.k===k?'ink':'mute',11)+R(90,y,W,11,s.k===k?(j?'blue':'red'):'line',2)+T(95+W,y+10,u(D[k][j]),'start',s.k===k?'ink':'mute',11)})});
+      g+=T(16,122,'safe operating voltage, same size coax','start','ink',12);[['foam','lower'],['solid','higher']].forEach(([k,t],i)=>g+=T(84,137+i*14,k+' coax','end',s.k===k?'ink':'mute',11)+R(90,127+i*14,i?130:86,11,s.k===k?'ok':'line',2)+T(i?226:182,137+i*14,t,'start',s.k===k?'ink':'mute',11));
+      return{g,alt:'Line types compared',eq:{lad:'Parallel conductor: <em>lower loss</em>',foam:'Foam: <em>faster, lower loss, less voltage</em>',solid:'Solid plastic: slower, lossier, tougher'}[s.k],say:[
+        ['E9F07','Parallel conductor line is mostly air, and air wastes almost nothing. Compared with plastic-dielectric coax it has <b>lower loss</b>, and a <i>higher</i> velocity factor.'],
+        ['E9F08','Foam is plastic full of air bubbles. That gives it <b>lower safe maximum operating voltage</b>, <b>lower loss per unit of length</b> and <b>higher velocity factor</b>. All these choices are correct.'],['','Typical values for lines of similar size.']]};
+    }
+    const h=1.6,er=4.4,u=s.w/h,ee=(er+1)/2+(er-1)/2/Math.sqrt(1+12/u),z=u<=1?60/Math.sqrt(ee)*Math.log(8/u+u/4):120*Math.PI/Math.sqrt(ee)/(u+1.393+.667*Math.log(u+1.444)),W=s.w*14;
+    let g=R(30,62,240,36,'ok',0,.25)+R(30,98,240,7,'amber',0)+R(150-W/2,54,W,8,'amber',1);for(let i=-2;i<=2;i++)g+=L(150+i*W*.2,63,150+i*W*.28,97,'red',1.2);g+=T(150,44,'printed conductor','middle','ink',12)+T(36,84,'circuit board','start','ink',11)+T(150,122,'ground plane','middle','ink',12)+T(150,142,`${fmt(z,3)} Ω, the same all along the trace`,'middle','blue',13);
+    return{g,alt:'Microstrip cross-section',eq:`${fmt(s.w,2)} mm wide: <em>${fmt(z,3)} Ω</em>`,say:[['E9F05','Microstrip is <b>precision printed circuit conductors above a ground plane that provide constant impedance interconnects at microwave frequencies</b>. No coax involved: the board itself is the line.'],['','The width sets the impedance. About 3 mm gives 50 ohms on this common 1.6 mm board.']]};
   }});
 };
 /* x-vna: S parameters by port, calibration, a load on a line, and what an antenna analyzer reads.
