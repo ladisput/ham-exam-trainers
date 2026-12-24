@@ -1,0 +1,118 @@
+{
+ "id": "satellite-bands",
+ "exam": "extra",
+ "title": "Satellite bands and mode letters",
+ "idea": "A satellite listens on one band and talks on another. Its mode letters name the two, uplink first.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Letter",
+    "Band"
+   ],
+   [
+    "V",
+    "2 m"
+   ],
+   [
+    "U",
+    "70 cm"
+   ],
+   [
+    "L",
+    "23 cm"
+   ],
+   [
+    "S",
+    "13 cm"
+   ],
+   [
+    "HF for space stations",
+    "40, 20, 15 and 10 m"
+   ],
+   [
+    "VHF",
+    "2 m only"
+   ],
+   [
+    "UHF",
+    "70 cm and 13 cm"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-satellite-bands",
+  "config": {
+   "presets": [
+    {
+     "q": "E2A04",
+     "tab": "md",
+     "up": "U",
+     "dn": "V"
+    },
+    {
+     "q": "E2A05",
+     "tab": "md",
+     "up": "V",
+     "dn": "U"
+    },
+    {
+     "q": "E2A09",
+     "tab": "md",
+     "up": "L",
+     "dn": "S"
+    },
+    {
+     "q": "E1D07",
+     "tab": "al",
+     "rg": "hf"
+    },
+    {
+     "q": "E1D08",
+     "tab": "al",
+     "rg": "vhf"
+    },
+    {
+     "q": "E1D09",
+     "tab": "al",
+     "rg": "uhf"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E2A04",
+   "wrong": "Whether the satellite is in a low earth or geostationary orbit",
+   "why": "That is its orbit. Mode is the pair of bands."
+  },
+  {
+   "q": "E2A05",
+   "wrong": "The polarization of uplink and downlink signals",
+   "why": "The letters are frequency ranges."
+  },
+  {
+   "q": "E1D07",
+   "wrong": "30 meters, 17 meters, and 10 meters",
+   "why": "30 m has no space station allocation. That sinks this answer."
+  },
+  {
+   "q": "E1D08",
+   "wrong": "6 meters and 2 meters",
+   "why": "6 m has no space station allocation."
+  },
+  {
+   "q": "E1D09",
+   "wrong": "70 centimeters and 33 centimeters",
+   "why": "33 cm is out. The second band is 13 cm."
+  }
+ ],
+ "questions": [
+  "E1D07",
+  "E1D08",
+  "E1D09",
+  "E2A04",
+  "E2A05",
+  "E2A09"
+ ]
+}

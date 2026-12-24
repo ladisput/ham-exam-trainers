@@ -13,6 +13,20 @@
    ]
   },
   {
+   "id": "allowed-or-not",
+   "title": "Allowed or prohibited?",
+   "questions": [
+    "E1B09",
+    "E1B10",
+    "E1D02",
+    "E1F01",
+    "E1F06",
+    "E1F07",
+    "E1F08",
+    "E1F09"
+   ]
+  },
+  {
    "id": "aprs",
    "title": "APRS and packet paths",
    "questions": [
@@ -21,6 +35,31 @@
     "E2D08",
     "E2D10",
     "E2D11"
+   ]
+  },
+  {
+   "id": "band-edges",
+   "title": "Band edges: where the sideband lands",
+   "questions": [
+    "E1A01",
+    "E1A02",
+    "E1A03",
+    "E1A04",
+    "E1A06",
+    "E1B02",
+    "E1C01"
+   ]
+  },
+  {
+   "id": "control-links",
+   "title": "Automatic and remote control",
+   "questions": [
+    "E1A08",
+    "E1C05",
+    "E1C08",
+    "E1F10",
+    "E2C01",
+    "E2C12"
    ]
   },
   {
@@ -70,6 +109,17 @@
     "E3A08",
     "E3A09",
     "E2D06"
+   ]
+  },
+  {
+   "id": "emission-limits",
+   "title": "Spurious emissions and amplifier certification",
+   "questions": [
+    "E1B01",
+    "E1C09",
+    "E1C10",
+    "E1F03",
+    "E1F11"
    ]
   },
   {
@@ -149,6 +199,17 @@
     "E5C10",
     "E5C11",
     "E5C12"
+   ]
+  },
+  {
+   "id": "lf-bands",
+   "title": "The 2200 and 630 meter bands",
+   "questions": [
+    "E1A07",
+    "E1A09",
+    "E1C03",
+    "E1C07",
+    "E1C12"
    ]
   },
   {
@@ -267,6 +328,60 @@
    ]
   },
   {
+   "id": "rf-safety",
+   "title": "RF exposure: whose job, and which limit",
+   "questions": [
+    "E0A02",
+    "E0A03",
+    "E0A04",
+    "E0A05",
+    "E0A06",
+    "E0A08",
+    "E0A09",
+    "E0A10"
+   ]
+  },
+  {
+   "id": "satellite-bands",
+   "title": "Satellite bands and mode letters",
+   "questions": [
+    "E1D07",
+    "E1D08",
+    "E1D09",
+    "E2A04",
+    "E2A05",
+    "E2A09"
+   ]
+  },
+  {
+   "id": "ships-abroad",
+   "title": "Ships, planes and operating abroad",
+   "questions": [
+    "E1A05",
+    "E1A10",
+    "E1A11",
+    "E1C02",
+    "E1C04",
+    "E1C06",
+    "E1C11",
+    "E1F02"
+   ]
+  },
+  {
+   "id": "space-telecommand",
+   "title": "Telemetry, telecommand and Earth stations",
+   "questions": [
+    "E1D01",
+    "E1D03",
+    "E1D04",
+    "E1D05",
+    "E1D06",
+    "E1D10",
+    "E1D11",
+    "E1D12"
+   ]
+  },
+  {
    "id": "space-weather",
    "title": "Reading space weather",
    "questions": [
@@ -279,6 +394,21 @@
     "E3C09",
     "E3C10",
     "E3C12"
+   ]
+  },
+  {
+   "id": "special-places",
+   "title": "Places with special rules",
+   "questions": [
+    "E1B03",
+    "E1B04",
+    "E1B05",
+    "E1B06",
+    "E1B07",
+    "E1B08",
+    "E1B11",
+    "E1F04",
+    "E1F05"
    ]
   },
   {
@@ -325,6 +455,35 @@
     "E5B04",
     "E7D14",
     "E7D15"
+   ]
+  },
+  {
+   "id": "tower-ground",
+   "title": "Tower climbing, grounding and lightning",
+   "questions": [
+    "E0A01",
+    "E0A07",
+    "E0A11",
+    "E0A12",
+    "E4E13",
+    "E4E14"
+   ]
+  },
+  {
+   "id": "ve-exams",
+   "title": "Running an exam session as a VE",
+   "questions": [
+    "E1E01",
+    "E1E02",
+    "E1E03",
+    "E1E04",
+    "E1E05",
+    "E1E06",
+    "E1E07",
+    "E1E08",
+    "E1E09",
+    "E1E10",
+    "E1E11"
    ]
   },
   {
