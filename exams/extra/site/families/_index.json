@@ -13,6 +13,102 @@
    ]
   },
   {
+   "id": "db-chains",
+   "title": "ERP, EIRP and link margin",
+   "questions": [
+    "E4D12",
+    "E4D13",
+    "E9A02",
+    "E9A03",
+    "E9A06",
+    "E9A07",
+    "E9A12"
+   ]
+  },
+  {
+   "id": "flip-flops",
+   "title": "Flip-flops, counters and multivibrators",
+   "questions": [
+    "E7A01",
+    "E7A02",
+    "E7A03",
+    "E7A04",
+    "E7A05",
+    "E7A06"
+   ]
+  },
+  {
+   "id": "gates",
+   "title": "Logic gates and truth tables",
+   "questions": [
+    "E7A07",
+    "E7A08",
+    "E7A09",
+    "E7A10",
+    "E7A11"
+   ]
+  },
+  {
+   "id": "impedance-plane",
+   "title": "Plotting impedance: rectangular and polar",
+   "questions": [
+    "E5C01",
+    "E5C02",
+    "E5C03",
+    "E5C04",
+    "E5C05",
+    "E5C06",
+    "E5C07",
+    "E5C08",
+    "E5C09",
+    "E5C10",
+    "E5C11",
+    "E5C12"
+   ]
+  },
+  {
+   "id": "mod-index",
+   "title": "Modulation index and deviation ratio",
+   "questions": [
+    "E8B01",
+    "E8B02",
+    "E8B03",
+    "E8B04",
+    "E8B05",
+    "E8B06",
+    "E8B09"
+   ]
+  },
+  {
+   "id": "op-amps",
+   "title": "Op-amps: gain set by two resistors",
+   "questions": [
+    "E7G01",
+    "E7G02",
+    "E7G03",
+    "E7G04",
+    "E7G05",
+    "E7G06",
+    "E7G07",
+    "E7G08",
+    "E7G09",
+    "E7G10",
+    "E7G11",
+    "E7G12"
+   ]
+  },
+  {
+   "id": "oscilloscope",
+   "title": "Using an oscilloscope",
+   "questions": [
+    "E4A01",
+    "E4A04",
+    "E4A06",
+    "E4A09",
+    "E4A10"
+   ]
+  },
+  {
    "id": "phase-angle",
    "title": "Phase angle: who leads whom",
    "questions": [
@@ -37,6 +133,16 @@
    ]
   },
   {
+   "id": "reactive-power",
+   "title": "Real power vs. reactive power",
+   "questions": [
+    "E5D03",
+    "E5D09",
+    "E5D11",
+    "E5D12"
+   ]
+  },
+  {
    "id": "resonance",
    "title": "Resonance in series and parallel circuits",
    "questions": [
@@ -51,6 +157,32 @@
    ]
   },
   {
+   "id": "rf-parts",
+   "title": "What parts really do at RF",
+   "questions": [
+    "E5D01",
+    "E5D02",
+    "E5D04",
+    "E5D05",
+    "E5D06",
+    "E5D07",
+    "E5D08",
+    "E5D10"
+   ]
+  },
+  {
+   "id": "spectrum-counters",
+   "title": "Spectrum analyzers, counters and meters",
+   "questions": [
+    "E4A02",
+    "E4A03",
+    "E4A05",
+    "E4B01",
+    "E4B02",
+    "E4B10"
+   ]
+  },
+  {
    "id": "time-constants",
    "title": "Time constants: charging a capacitor",
    "questions": [
@@ -58,6 +190,33 @@
     "E5B04",
     "E7D14",
     "E7D15"
+   ]
+  },
+  {
+   "id": "vna",
+   "title": "Antenna analyzers and S parameters",
+   "questions": [
+    "E4A07",
+    "E4A08",
+    "E4A11",
+    "E4B03",
+    "E4B04",
+    "E4B05",
+    "E4B06",
+    "E4B07",
+    "E4B09",
+    "E4B11",
+    "E9E07"
+   ]
+  },
+  {
+   "id": "waveforms",
+   "title": "Square waves, true RMS and PEP",
+   "questions": [
+    "E8A01",
+    "E8A05",
+    "E8A06",
+    "E8A07"
    ]
   }
  ]

@@ -5396,6 +5396,203 @@ WIDGETS['x-admittance']=(el,c)=>{
       Math.abs(s.a)===90?['E5B05','This is pure reactance. Turned into susceptance, its magnitude <b>is replaced by its reciprocal</b>.']:['','Set the angle to 90° or -90° for pure reactance.']]};
   }});
 };
+/* x-db-chains: dB staircase for ERP/EIRP and for a receiver's link margin; dBi vs. dBd.
+   presets: tab erp|link|ref, w watts, l1 feed line, l2 duplexer, l3 circulator (dB), g gain, u dBd|dBi; tx dBm, ga antenna gains, cl cable loss, pl path loss, mds dBm, snr dB; gi dBi */
+WIDGETS['x-db-chains']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,sg=v=>v===0?'0':(v>0?'+':'')+fmt(v,4);
+  lab(el,c,{title:'Add up the dB',lead:'Gains step up, losses step down. Turn the answer into watts only once, at the end.',
+  tabs:{erp:'Radiated power',link:'Link margin',ref:'dBi or dBd'},D:{w:100,l1:2,l2:2,l3:0,g:6,u:'dBd',tx:40,ga:10,cl:3,pl:130,mds:-103,snr:6,gi:6},h:s=>s.tab==='ref'?130:178,
+  ui:[{k:'w',t:'Transmitter',min:10,max:500,step:10,tab:'erp',u:v=>v+' W'},{k:'l1',t:'Feed line loss',min:0,max:6,step:.1,tab:'erp',u:v=>fmt(v,2)+' dB'},{k:'l2',t:'Duplexer loss',min:0,max:6,step:.1,tab:'erp',u:v=>fmt(v,2)+' dB'},{k:'l3',t:'Circulator loss',min:0,max:3,step:.1,tab:'erp',u:v=>fmt(v,2)+' dB'},{k:'g',t:'Antenna gain',min:0,max:15,step:.5,tab:'erp',u:(v,s)=>v+' '+s.u},{k:'u',opts:{dBd:'Gain in dBd',dBi:'Gain in dBi'},tab:'erp'},
+    {k:'tx',t:'Transmit power',min:20,max:62,step:1,tab:'link',u:v=>`+${v} dBm (${fmt(10**(v/10)/1000,3)} W)`},{k:'ga',t:'Antenna gains, total',min:0,max:30,tab:'link',u:v=>v+' dBi'},{k:'cl',t:'Cable loss',min:0,max:10,tab:'link',u:v=>v+' dB'},{k:'pl',t:'Path loss',min:80,max:160,tab:'link',u:v=>v+' dB'},{k:'mds',t:'Receiver MDS',min:-130,max:-80,tab:'link',u:v=>v+' dBm'},{k:'snr',t:'Required signal-to-noise',min:0,max:20,tab:'link',u:v=>v+' dB'},
+    {k:'gi',t:'Gain over isotropic',min:0,max:15,step:.5,tab:'ref',u:v=>fmt(v,3)+' dBi'}],
+  draw(s){
+    const stairs=(st,lo,hi,h)=>{const Y=v=>14+h*(hi-v)/(hi-lo),bw=272/st.length;let v=0,g='';st.forEach(([n,d,abs],i)=>{const a=abs?d:v,b=abs?d:v+d,x=16+i*bw;if(!abs){g+=R(x+5,Math.min(Y(a),Y(b)),bw-10,Math.max(2,Math.abs(Y(a)-Y(b))),d>=0?'blue':'red',2)}else g+=L(x+4,Y(b),x+bw-4,Y(b),'ink',4);if(i<st.length-1)g+=L(x+bw-5,Y(b),x+bw+5,Y(b),'mute',1.5);g+=T(x+bw/2,h+34,n,'middle','mute',10)+T(x+bw/2,h+48,abs?fmt(d,4):sg(d),'middle',abs?'ink':d>=0?'blue':'red',13);v=b});return[g,v,Y]};
+    if(s.tab==='erp'){
+      const net=s.g-s.l1-s.l2-s.l3,W=s.w*10**(net/10),hi=Math.max(2,s.g-0),lo=-(s.l1+s.l2+s.l3)-1,nm=s.u==='dBd'?'ERP':'EIRP';
+      const[g,,Y]=stairs([['feed line',-s.l1],['duplexer',-s.l2],['circulator',-s.l3],['antenna',s.g]].filter(x=>x[1]||x[0]==='antenna'),lo,Math.max(hi,net+1),104);
+      return{g:L(16,Y(0),288,Y(0),'mute',1,'4 3')+T(18,Y(0)-5,`transmitter, ${s.w} W`,'start')+g+T(150,172,`net ${sg(net)} dB`,'middle','ink',14),
+        eq:{_:`${nm} = <em>${fmt(W,3)} watts</em>`,E9A03:'<em>Effective radiated power</em>'},say:[
+        ['E9A02|E9A06|E9A07',`Add the dB first: ${fmt(s.g,3)} - ${fmt(s.l1,2)} - ${fmt(s.l2,2)}${s.l3?` - ${fmt(s.l3,2)}`:''} = ${sg(net)} dB. Then ${s.w} W x 10^(${fmt(net,3)}/10) = ${s.w} x ${fmt(10**(net/10),3)} = <b>${fmt(W,3)} watts</b> ${nm}.`],
+        ['E9A03','<b>Effective radiated power</b> is the figure that takes into account all gains and losses.'],
+        ['','Gain in dBd (over a dipole) gives ERP. Gain in dBi (over isotropic) gives EIRP. The arithmetic is the same.']]};
+    }
+    if(s.tab==='link'){
+      const rx=s.tx+s.ga-s.cl-s.pl,need=s.mds+s.snr,m=rx-need,lo=Math.min(rx,s.mds)-8;
+      const[g,,Y]=stairs([['transmit',s.tx,1],['antennas',s.ga],['cable',-s.cl],['path',-s.pl],['received',rx,1]],lo,s.tx+s.ga+4,104);
+      return{g:R(16,Y(need),272,Math.max(0,118-Y(need)),'red',0,.13)+L(16,Y(need),288,Y(need),'red',1.5,'4 3')+T(20,Y(need)-4,`needed: ${need} dBm`,'start','red',11)+g+T(150,172,`margin ${sg(m)} dB`,'middle',m>=0?'ok':'red',14),
+        eq:{_:`Margin: <em>${sg(m)} dB</em>`,E4D13:`Received: <em>${fmt(rx,4)} dBm</em>`},ok:m>=0?'The signal clears the bar.':'',no:m<0?'Not enough signal to work with.':'',say:[
+        ['E4D13',`Received = ${s.tx} + ${s.ga}${s.cl?` - ${s.cl}`:''} - ${s.pl} = <b>${rx} dBm</b>. Both antennas count, one at each end.`],
+        ['E4D12',`Needed = MDS plus the required signal-to-noise = ${s.mds} + ${s.snr} = ${need} dBm. Link margin = ${rx} - (${need}) = <b>${sg(m)} dB</b>.`]]};
+    }
+    const X=v=>30+14*v,dd=s.gi-2.15;
+    return{g:L(20,60,290,60,'mute',2)+C(X(0),60,5,'mute')+T(X(0),80,'isotropic')+C(X(2.15),60,5,'blue')+T(X(2.15)+4,48,'dipole 2.15','middle','blue')+C(X(s.gi),60,7,'red','card')+T(X(s.gi),28,`antenna ${s.gi} dBi`,s.gi>12?'end':s.gi<3?'start':'middle','red',13)+(Math.abs(dd)>.4?A(X(2.15),98,X(s.gi),98,'red',2):'')+T(150,122,`${fmt(dd,3)} dB over the dipole`,'middle','ink',14),
+      eq:`${s.gi} - 2.15 = <em>${fmt(dd,3)} dB</em>`,say:[['E9A12',`A dipole already has 2.15 dB over isotropic. So ${s.gi} dBi is only ${s.gi} - 2.15 = <b>${fmt(dd,3)} dB</b> over a dipole.`],['','Compared to a dipole the number is always the smaller one.']]};
+  }});
+};
+/* x-flip-flops: a divider chain, a decade counter and the three multivibrators. presets: tab div|dec|mv, n flip-flops 1-4, p pulses, k bi|mono|astable */
+WIDGETS['x-flip-flops']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG;
+  const sq=(y,per,n,w,k,x0=70)=>{let d=`M${x0} ${y+12}`;for(let i=0;i*per<w-.01;i++)d+=` H${x0+i*per} V${y} H${x0+i*per+per/2} V${y+12}`;return P(d+` H${x0+w}`,k,2)};
+  lab(el,c,{title:'Count the pulses',lead:'Each flip-flop passes on one pulse for every two it gets.',
+  tabs:{div:'Divide by 2',dec:'Decade counter',mv:'Multivibrators'},D:{n:2,p:12,k:'bi'},h:s=>s.tab==='div'?172:150,
+  ui:[{k:'n',t:'Flip-flops in a row',min:1,max:4,tab:'div'},{k:'p',t:'Input pulses',min:0,max:30,tab:'dec'},{k:'k',opts:{bi:'Bistable (flip-flop)',mono:'Monostable',astable:'Astable'},tab:'mv'}],
+  draw(s){
+    if(s.tab==='div'){let g=sq(8,13.5,16,216,'mute')+T(64,20,'input','end','mute',12);for(let i=1;i<=4;i++){const on=i<=s.n;if(on)g+=sq(8+i*30,13.5*2**i,16/2**i,216,i===s.n?'red':'blue')+T(64,20+i*30,`FF${i}  ÷${2**i}`,'end',i===s.n?'red':'blue',12)}
+      return{g:g+T(178,164,`16 pulses in, ${16/2**s.n} out`,'middle','ink',13),eq:`2^${s.n} = <em>divide by ${2**s.n}</em>`,say:[['E7A03','<b>A flip-flop</b> changes state once per input pulse, so it takes two pulses to make one full output cycle: it divides the frequency by 2.'],['E7A04',`To divide by 16 you need 2 x 2 x 2 x 2: <b>4</b> flip-flops.${s.n<4?` You have ${s.n}, which divides by ${2**s.n}.`:''}`]]}}
+    if(s.tab==='dec'){const o=Math.floor(s.p/10);let g=T(14,22,'input','start','mute',12)+T(14,112,'output','start','red',12);for(let i=0;i<30;i++){const x=62+(i%30)*7.6;g+=R(x,12,4,14,i<s.p?'blue':'line',1);}for(let i=0;i<3;i++)g+=R(62+(i*10+9)*7.6,102,4,14,i<o?'red':'line',1)+L(62+(i*10+9)*7.6+2,30,62+(i*10+9)*7.6+2,98,i<o?'red':'line',1,'3 3');
+      g+=T(170,72,s.p%10,'middle','ink',34)+T(150,142,`${s.p} in, ${o} out`,'middle','ink',13);return{g,eq:`${s.p} in, <em>${o} out</em>`,say:[['E7A02','A decade counter <b>produces one output pulse for every 10 input pulses</b>. It divides by ten.'],['','It counts. Showing the digit on a display is a decoder\'s job.']]}}
+    const tr=[80,150,220],k=s.k;let g=T(64,30,'trigger','end','mute',12)+T(64,92,'output','end','ink',12)+L(70,34,286,34,'line',1.5);if(k!=='astable')tr.forEach(x=>g+=A(x,12,x,32,'mute',2));
+    const d=k==='bi'?'M70 100 H80 V64 H150 V100 H220 V64 H286':k==='mono'?'M70 100 H80 V64 H112 V100 H150 V64 H182 V100 H220 V64 H252 V100 H286':'M70 100 H84 V64 H106 V100 H128 V64 H150 V100 H172 V64 H194 V100 H216 V64 H238 V100 H260 V64 H282 V100 H286';
+    return{g:g+P(d,'red',3)+T(178,130,{bi:'each trigger flips it, and it stays',mono:'each trigger makes one timed pulse',astable:'no trigger needed'}[k],'middle','ink',12),eq:{bi:'<em>Two</em> stable states',mono:'<em>One</em> stable state',astable:'<em>No</em> stable state'}[k],say:[
+      k==='bi'&&['E7A01','Bistable means two states it will happily stay in: <b>a flip-flop</b>.'],k==='mono'&&['E7A06','A monostable multivibrator <b>switches temporarily to an alternate state for a set time</b>, then falls back. A one-shot.'],k==='astable'&&['E7A05','An <b>astable multivibrator</b> continuously alternates between two states without an external clock signal.'],
+      ['','The prefix counts the stable states: bi is two, mono is one, a- is none.']]};
+  }});
+};
+/* x-gates: one two-input gate with switches, voltages, lamp and truth table. presets: k nand|or|xnor, a, b */
+WIDGETS['x-gates']=(el,c)=>{
+  const{T,L,R,C,P}=XG,F={nand:(a,b)=>!(a&&b),or:(a,b)=>a||b,xnor:(a,b)=>a===b},N={nand:'NAND',or:'OR',xnor:'XNOR'};
+  lab(el,c,{title:'Flip the inputs',lead:'Switch A and B and watch the lamp. The table keeps score of all four combinations.',
+  D:{k:'nand',a:true,b:true},h:214,
+  ui:[{k:'k',opts:{nand:'NAND',or:'OR',xnor:'Exclusive NOR'}},{k:'a',tog:'Input A'},{k:'b',tog:'Input B'}],
+  draw(s){
+    const o=F[s.k](s.a,s.b),v=x=>x?'5 V = 1':'0 V = 0',W=x=>x?'blue':'mute',inv=s.k!=='or';
+    let g=L(66,36,122,36,W(s.a),3)+L(66,72,122,72,W(s.b),3)+T(60,40,'A  '+v(s.a),'end',W(s.a),13)+T(60,76,'B  '+v(s.b),'end',W(s.b),13);
+    g+=s.k==='nand'?P('M116 18 H146 A36 36 0 0 1 146 90 H116 Z','ink',2.5,'','card'):P('M112 18 Q132 54 112 90 Q160 90 184 54 Q160 18 112 18 Z','ink',2.5,'','card')+(s.k==='xnor'?P('M103 18 Q123 54 103 90','ink',2.5):'');
+    const ex=s.k==='nand'?182:184;g+=(inv?C(ex+6,54,5.5,'card','ink',2.5):'')+L(ex+(inv?12:0),54,232,54,W(o),3)+C(250,54,17,o?'#f2b33d':'tint','ink',2)+T(250,88,v(o),'middle',o?'ink':'mute',13);
+    [[0,0],[0,1],[1,0],[1,1]].forEach(([a,b],i)=>{const y=126+i*20,on=a==s.a&&b==s.b;if(on)g+=R(80,y-1,140,20,'blue',4,.16);const q=+F[s.k](!!a,!!b);[a,b,q].forEach((z,j)=>g+=T(105+j*45,y+14,z,'middle',on?'blue':j===2?'ink':'mute',14))});
+    g+=T(105,120,'A')+T(150,120,'B')+T(195,120,'Out');
+    return{g,alt:`${N[s.k]} gate, output ${+o}`,eq:`${+s.a} ${N[s.k]} ${+s.b} = <em>${+o}</em>`,say:[
+      s.k==='nand'&&['E7A07','A NAND gate <b>produces a 0 at its output only if all inputs are 1</b>. The small circle on the symbol means the output is flipped.'],
+      s.k==='or'&&['E7A08','An OR gate <b>produces a 1 at its output if any input is 1</b>.'],
+      s.k==='xnor'&&['E7A09','An exclusive NOR gate <b>produces a 0 at its output if one and only one of its inputs is 1</b>. When they match, it gives 1.'],
+      ['E7A10','The grid is a truth table: <b>a list of inputs and corresponding outputs for a digital device</b>.'],
+      ['E7A11','Positive logic: <b>high voltage represents a 1, low voltage a 0</b>. Read the volts beside each wire.']]};
+  }});
+};
+/* x-impedance-plane: an impedance dropped on the R-X plane, from parts (with the points of Figure E5-1) or from R and X, rectangular or polar;
+   and linear vs. logarithmic response graphs. presets: tab parts|pt|resp, R, part L|C, uH, pF, f MHz; r, x (pt tab), view rect|polar; scale lin|log */
+WIDGETS['x-impedance-plane']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,PT=[[300,-400],[400,300],[300,400],[400,-300],[-400,-300],[400,-10],[-300,-400],[300,30]];
+  const n=v=>fmt(Math.abs(v)<1e-9?0:v,3);
+  lab(el,c,{title:'Drop a point on the plane',lead:'Right is resistance. Up is inductive, down is capacitive. Change a part and watch the point move.',
+  tabs:{parts:'From parts',pt:'From R and X',resp:'Graph scale'},D:{R:300,part:'L',uH:10,pF:50,f:7,r:60,x:45,view:'rect',scale:'log'},h:s=>s.tab==='resp'?170:262,
+  ui:[{k:'part',opts:{L:'R + inductor',C:'R + capacitor'},tab:'parts'},{k:'R',t:'Resistor',min:0,max:600,step:10,tab:'parts',u:v=>v+' Ω'},{k:'uH',t:'Inductor',min:1,max:30,step:.5,tab:s=>s.tab==='parts'&&s.part==='L',u:v=>v+' µH'},{k:'pF',t:'Capacitor',min:10,max:200,step:1,tab:s=>s.tab==='parts'&&s.part==='C',u:v=>v+' pF'},{k:'f',t:'Frequency',min:1,max:30,step:.005,tab:'parts',u:v=>fmt(v,4)+' MHz'},
+    {k:'view',opts:{rect:'Rectangular',polar:'Polar'},tab:'pt'},{k:'r',t:'Resistance',min:0,max:100,step:5,tab:'pt',u:v=>v+' Ω'},{k:'x',t:'Reactance',min:-100,max:100,step:5,tab:'pt',u:v=>v>0?`${v} Ω inductive`:v<0?`${-v} Ω capacitive`:'0'},
+    {k:'scale',opts:{lin:'Linear Y axis',log:'Logarithmic Y axis'},tab:'resp'}],
+  draw(s){
+    if(s.tab==='resp'){
+      const h=x=>{const f=Math.pow(10,-1+2*(x-44)/236),q=20*(f-1/f);return 1/Math.sqrt(1+q*q)},log=s.scale==='log';
+      const y=x=>log?20+120*Math.min(1,-20*Math.log10(h(x))/60):140-120*h(x);
+      return{g:R(44,20,236,120,'face',4,1,'line',1)+[0,1,2,3].map(i=>L(44,20+40*i,280,20+40*i,'line',1)+T(40,24+40*i,log?(i?`-${20*i} dB`:'0 dB'):['1','0.67','0.33','0'][i],'end')).join('')+P(plot(y,44,280,300))+T(162,158,'frequency'),
+        eq:log?'<em>Logarithmic</em>: the skirts show up':'Linear: only the tip shows',say:[['E5C04','Circuit frequency response is most often graphed with a <b>logarithmic</b> Y axis (dB). A signal a thousand times weaker still shows; on a linear axis it lies flat on the bottom.']]};
+    }
+    const fp=s.tab==='parts',M=fp?600:100,k=110/M,ox=fp?150:150,oy=126,rr=fp?s.R:s.r,x=fp?(s.part==='L'?2*Math.PI*s.f*s.uH:-1e6/(2*Math.PI*s.f*s.pF)):s.x,xx=Math.max(-M,Math.min(M,x));
+    const mag=Math.hypot(rr,x),ang=Math.atan2(x,rr)*180/Math.PI,px=ox+rr*k,py=oy-xx*k,polar=!fp&&s.view==='polar';let g='';
+    if(polar)g+=[.33,.67,1].map(q=>C(ox,oy,110*q,'none','line',1)).join('')+[30,60].map(a=>[-a,a].map(b=>L(ox,oy,ox+110*Math.cos(b*Math.PI/180),oy-110*Math.sin(b*Math.PI/180),'line',1)).join('')).join('');
+    else for(let i=-3;i<=3;i++)g+=L(ox+i*36.67,16,ox+i*36.67,236,'line',1)+L(40,oy+i*36.67,260,oy+i*36.67,'line',1);
+    g+=L(40,oy,264,oy,'mute',1.5)+L(ox,12,ox,240,'mute',1.5)+T(268,oy+4,'R','start','ink',12)+T(ox,254,'- capacitive (-j)','middle','mute',11)+T(ox+6,10,'+ inductive (+j)','start','mute',11);
+    if(fp){g+=PT.map(([a,b],i)=>C(ox+a*k,oy-b*k,3,'mute')+T(ox+a*k+(i===2||i===0?-6:7),oy-b*k+(i===7?-5:i===5?12:4),i+1,i===2||i===0?'end':'start','mute',11)).join('')}
+    else g+=T(ox+110,oy+14,'100','end','mute',10);
+    if(polar){g+=A(ox,oy,px,py,'blue',3);if(Math.abs(ang)>1){const e=ang*Math.PI/180;g+=P(`M${ox+34} ${oy} A34 34 0 0 ${ang>0?0:1} ${ox+34*Math.cos(e)} ${oy-34*Math.sin(e)}`,'red',2)}}
+    else g+=L(ox,oy,px,oy,'blue',3)+L(px,oy,px,py,x>=0?'blue':'red',3)+C(px,py,6,'red','card');
+    const rect=`${n(rr)} ${x<0?'-':'+'} j${n(Math.abs(x))}`,pol=`${n(mag)} Ω at ${n(ang)}°`;
+    if(fp){const hit=PT.findIndex(([a,b])=>Math.hypot(a-rr,b-x)<14);
+      return{g,alt:'Impedance '+rect,eq:hit>=0?`${rect} = <em>point ${hit+1}</em>`:`<em>${rect} Ω</em>`,say:[
+        s.part==='L'?['E5C11',`XL = 2π f L = 2π x ${fmt(s.f,4)} MHz x ${s.uH} µH = ${n(x)} Ω. An inductor goes <b>up</b>: right ${rr}, up ${n(x)}.${hit>=0?` That is <b>Point ${hit+1}</b> on Figure E5-1.`:''}`]
+        :['E5C10|E5C12',`XC = 1 / (2π f C) = 1 / (2π x ${fmt(s.f,4)} MHz x ${s.pF} pF) = ${n(-x)} Ω. A capacitor goes <b>down</b>: right ${rr}, down ${n(-x)}.${hit>=0?` That is <b>Point ${hit+1}</b> on Figure E5-1.`:''}`],
+        ['','The numbered dots are the points on the exam figure. Points 5 and 7 are on the negative side, where no real resistor can put you.']]}}
+    const pure=rr===0&&x!==0;
+    return{g,alt:'Impedance '+rect,eq:polar?`<em>${pol}</em>`:`<em>${rect} Ω</em>`,say:polar?[
+        ['E5C02',`Polar coordinates describe an impedance <b>by magnitude and phase angle</b>: ${pol}.`],
+        ['E5C08','<b>Polar coordinates</b> are often used to display the phase angle of a circuit.'],
+        ['E5C05','Arrows like this one, drawn together at one frequency, make a <b>phasor diagram</b>: it shows the phase relationship between impedances.'],
+        ['E5C03',pure&&x>0?'Pure inductive reactance points straight up: <b>a positive 90 degree phase angle</b>.':pure?'Pure capacitive reactance points straight down: a negative 90 degree phase angle.':'Set R to 0 and the arrow points straight up (inductive) or straight down (capacitive).']]
+      :[['E5C09','<b>The X axis represents the resistive component and the Y axis represents the reactive component.</b>'],
+        x===0?['E5C07','Pure resistance has no up or down, so it is plotted <b>on the horizontal axis</b>.']:pure?['E5C01',`No resistance, and ${n(Math.abs(x))} ohms of ${x<0?'capacitive':'inductive'} reactance: written <b>${rect}</b>.`]:['E5C06',`${rect} means <b>${n(rr)} ohms resistance in series with ${n(Math.abs(x))} ohms ${x<0?'capacitive':'inductive'} reactance</b>. The sign of j tells you which.`]]};
+  }});
+};
+/* x-mod-index: FM carrier swinging with the audio, index worked live; PM index against carrier frequency. presets: tab fm|pm, dev, af kHz, fc MHz, peak (true: the question says 'deviation ratio') */
+WIDGETS['x-mod-index']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG;
+  lab(el,c,{title:'Swing the carrier',lead:'Deviation is how far the frequency swings each way. The index compares that swing with how fast the audio wiggles.',
+  tabs:{fm:'FM index',pm:'PM and carrier'},D:{dev:5,af:2,fc:14},h:190,
+  ui:[{k:'dev',t:'Deviation, each side of the carrier',min:.5,max:10,step:.5,tab:'fm',u:v=>`±${fmt(v,2)} kHz`},{k:'af',t:'Highest audio frequency',min:.5,max:5,step:.5,tab:'fm',u:v=>fmt(v,2)+' kHz'},{k:'fc',t:'RF carrier frequency',min:1.8,max:450,log:1,tab:'pm',u:v=>fmt(v,3)+' MHz'}],
+  draw(s){
+    const pm=s.tab==='pm',b=pm?2:s.dev/s.af,cy=pm?2:s.af,w=2*Math.PI*cy/272,N=pm?6+22*Math.log(s.fc/1.8)/Math.log(250):22,dv=pm?24:s.dev/10*42;
+    let g=T(14,14,'frequency','start','mute')+R(14,20,272,96,'face',4,1,'line',1)+R(14,68-dv,272,2*dv,'red',0,.1)+L(14,68,286,68,'mute',1,'4 3')+P(plot(x=>68-dv*Math.sin((x-14)*w),14,286,300),'red')+T(286,14,pm?'phase swing: same at any carrier':`swings ±${fmt(s.dev,2)} kHz`,'end','red',12);
+    g+=R(14,124,272,46,'#0d1420',4)+P(plot(x=>147-17*Math.cos(2*Math.PI*N*(x-14)/272-(pm?2:Math.min(4,s.dev*.8/s.af))*Math.cos((x-14)*w)),14,286,900),'#7be08f',1.5)+T(150,186,'the RF wave: bunched up, then stretched');
+    return{g,eq:pm?`Index: <em>no change</em> at ${fmt(s.fc,3)} MHz`:`${fmt(s.dev,3)} / ${fmt(s.af,3)} = <em>${fmt(b,3)}</em>`,say:pm?[
+      ['E8B02','The modulation index of a phase-modulated signal <b>does not depend on the RF carrier frequency</b>. The carrier gets faster, the phase swing stays put.']]:[
+      ['E8B03|E8B04',`Index = deviation / audio frequency = ${fmt(s.dev,3)} kHz / ${fmt(s.af,3)} kHz = <b>${fmt(b,3)}</b>. Use the swing to one side, not both added up.`],
+      ['E8B01','Modulation index is <b>the ratio of frequency deviation to modulating signal frequency</b>.'],
+      ['E8B05|E8B06|E8B09',`Deviation ratio is the same sum done with the extremes: <b>the ratio of the maximum carrier frequency deviation to the highest audio modulating frequency</b>. Here ${fmt(s.dev,3)} / ${fmt(s.af,3)} = <b>${fmt(b,3)}</b>.`]]};
+  }});
+};
+/* x-op-amps: the inverting amplifier of Figure E7-3, gain against frequency, ringing in a filter, and the chip itself.
+   presets: tab amp|resp|ring|chip, r1, rf ohms, vin; kind cap|open|ideal; gq (gain and Q setting 1-10); off mV */
+WIDGETS['x-op-amps']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,cap,gnd}=XG,oh=v=>v>=1000?fmt(v/1000,3)+' kΩ':fmt(v,3)+' Ω';
+  const tri=(x,y,z=1)=>P(`M${x} ${y-32*z} L${x+54*z} ${y} L${x} ${y+32*z} Z`,'ink',2.5,'','card')+T(x+10*z,y-12*z,'−','middle','ink',15)+T(x+10*z,y+21*z,'+','middle','ink',15);
+  lab(el,c,{title:'Two resistors set the gain',lead:'An op-amp has far more gain than you want. The feedback resistor hands some back, and the ratio decides what is left.',
+  tabs:{amp:'Gain',resp:'Frequency',ring:'Ringing',chip:'The chip'},D:{r1:1000,rf:10000,vin:.2,kind:'cap',gq:3,off:2},h:176,
+  ui:[{k:'rf',t:'RF (feedback)',min:100,max:100000,log:1,tab:'amp',u:oh},{k:'r1',t:'R1 (input)',min:10,max:10000,log:1,tab:'amp',u:oh},{k:'vin',t:'Input voltage',min:-.5,max:.5,step:.01,tab:'amp',u:v=>fmt(v,3)+' V'},
+    {k:'kind',opts:{cap:'Capacitor across RF',open:'Open loop, real chip',ideal:'Ideal op-amp'},tab:'resp'},{k:'gq',t:'Filter gain and Q',min:1,max:10,step:1,tab:'ring',u:v=>v<5?'modest':v<8?'high':'very high'},{k:'off',t:'Voltage between the inputs',min:-5,max:5,step:.5,tab:'chip',u:v=>fmt(v,2)+' mV'}],
+  draw(s){
+    if(s.tab==='amp'){
+      const G=s.rf/s.r1,vo=-G*s.vin,cl=Math.abs(vo)>12,g=P('M20 88 H30 M90 88 H126 M108 88 V34 H124 M184 34 H214 V100 M180 100 H270 M126 112 H108 V132','ink',2)+res(60,88,60)+res(154,34,60)+tri(126,100)+gnd(108,132)+C(16,88,4,'card','ink')+C(274,100,4,'card','ink')+C(108,88,3)+C(214,100,3);
+      return{g:g+T(60,72,'R1 '+oh(s.r1),'middle','ink',12)+T(154,20,'RF '+oh(s.rf),'middle','ink',12)+T(16,112,fmt(s.vin,3)+' V','start','blue',14)+T(290,126,(cl?(vo>0?'+12':'-12'):fmt(vo,3))+' V out','end','red',16)+T(290,144,cl?'(hits the supply)':'','end')+T(20,168,'Same circuit as Figure E7-3','start'),
+        eq:{_:`${fmt(vo,3)} V out`,...Object.fromEntries(['E7G07','E7G10','E7G11'].map(q=>[q,`RF / R1 = <em>${Math.round(G)}</em>`]))},say:[
+        ['E7G07|E7G10|E7G11',`Voltage gain = RF / R1 = ${fmt(s.rf,5)} / ${fmt(s.r1,5)} = ${fmt(G,3)}, so about <b>${G>=10?Math.round(G):fmt(G,3)}</b>.`],
+        ['E7G09',`The signal enters at the minus input, so the output is upside down: -${fmt(G,3)} x ${fmt(s.vin,3)} V = <b>${fmt(vo,3)} volts</b>.${cl?' A real chip stops at its supply voltage.':''}`]]};
+    }
+    if(s.tab==='resp'){
+      const X=d=>44+236*d/7,Y=db=>Math.min(144,140-db*1.1),k=s.kind,f=x=>7*(x-44)/236,gn=k==='cap'?x=>20-10*Math.log10(1+10**(2*(f(x)-3.5))):k==='open'?x=>Math.max(-4,100-10*Math.log10(1+10**(2*(f(x)-1)))):()=>100;
+      let g=R(44,18,236,126,'face',4,1,'line',1)+['1 Hz','100','10 k','1 M'].map((t,i)=>T(X(i*2),158,t)).join('')+T(40,Y(100)+4,'100k','end')+T(40,Y(0)+4,'1','end')+T(40,Y(50)+4,'gain','end','ink',12)+P(plot(x=>Y(gn(x)),44,280,300))+T(162,172,'frequency');
+      if(k==='open')g+=L(44,Y(0),X(6),Y(0),'red',1.5,'4 3')+C(X(6),Y(0),5,'red')+T(50,Y(0)-8,'gain = 1 at 1 MHz','start','red',12);
+      return{g,eq:k==='cap'?'<em>Low-pass filter</em>':k==='open'?'Gain-bandwidth: <em>1 MHz</em> here':'<em>Flat</em> at every frequency',say:[
+        k==='cap'&&['E7G02','At high frequencies the capacitor becomes an easy path around RF. Less feedback resistance is less gain, so the highs drop off: a <b>low-pass filter</b>.'],
+        k==='open'&&['E7G06','Gain-bandwidth is <b>the frequency at which the open-loop gain of the amplifier equals one</b>: where the curve crosses the bottom line.'],
+        k==='ideal'&&['E7G08','The gain of an ideal op-amp <b>does not vary with frequency</b>. Real ones roll off.']]};
+    }
+    if(s.tab==='ring'){
+      const z=.9/s.gq**1.05,bad=s.gq>=6,w=.18,wd=w*Math.sqrt(Math.max(.02,1-z*z)),y=x=>{const t=x-70;if(t<0)return 120;return 120-60*(1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t)))};
+      return{g:R(14,10,272,130,'face',4,1,'line',1)+P('M14 126 H70 V66 H286','mute',1.5,'4 3')+P(plot(x=>y(x)+6,14,286,400),bad?'red':'blue')+T(150,158,'dashed: input step. solid: filter output'),
+        eq:bad?'It <em>rings</em>':'Clean',ok:bad?'':'Settles without ringing.',no:bad?'A click goes in, a ping comes out.':'',say:[['E7G05','To prevent unwanted ringing and audio instability in an op-amp audio filter, <b>restrict both gain and Q</b>. Either one too high and it rings.']]};
+    }
+    const o=(s.off-1.5)*20,vo=Math.max(-10,Math.min(10,o));
+    return{g:P('M40 72 H110 M40 104 H110 M191 88 H262','ink',2)+tri(110,88,1.5)+T(66,64,'very high Ω in','middle','blue',12)+T(234,78,'very low Ω out','middle','red',12)+T(26,92,`${fmt(s.off,2)} mV apart`,'start','ink',12)+T(262,110,`${fmt(vo,2)} V`,'end','ink',16)+(vo===0?T(262,130,'zeroed','end','ok',13):''),
+      eq:{_:vo===0?'Output at <em>zero</em>':`Output ${fmt(vo,2)} V`,E7G01:'Output impedance: <em>very low</em>',E7G03:'Input impedance: <em>very high</em>'},say:[
+      ['E7G12','An op-amp is <b>a high-gain, direct-coupled differential amplifier with very high input impedance and very low output impedance</b>.'],
+      ['E7G03','Input impedance: <b>very high</b>. It listens without loading the circuit in front.'],['E7G01','Output impedance: <b>very low</b>. It can drive what comes next.'],
+      ['E7G04','Real chips aren\'t perfectly balanced. The input offset voltage is <b>the differential input voltage needed to bring the open loop output voltage to zero</b>: 1.5 mV for this one. Find it with the slider.']]};
+  }});
+};
+/* x-oscilloscope: probe compensation and ground lead, sampling and aliasing, trigger choice for ripple.
+   presets: tab probe|samp|trig, trim -5..5, long (ground lead), f MHz, fs MS/s, mode line|edge|single */
+WIDGETS['x-oscilloscope']=(el,c)=>{
+  const{T,L,R,C,P,plot}=XG,G='#7be08f';
+  const scr=()=>{let g=R(14,8,272,130,'#0d1420',6);for(let i=1;i<8;i++)g+=L(14+34*i,8,14+34*i,138,'#26364a',1);for(let i=1;i<4;i++)g+=L(14,8+32.5*i,286,8+32.5*i,'#26364a',1);return g};
+  lab(el,c,{title:'Drive the scope',lead:'Trim the probe, choose a sample rate and pick a trigger. The screen shows what you would see.',
+  tabs:{probe:'Probe',samp:'Sampling',trig:'Trigger'},D:{trim:3,long:false,f:4,fs:50,mode:'edge'},h:160,
+  ui:[{k:'trim',t:'Probe trimmer',min:-5,max:5,tab:'probe',u:v=>v===0?'compensated':v>0?'over':'under'},{k:'long',tog:'Long ground lead',tab:'probe'},{k:'f',t:'Signal',min:1,max:24,step:.5,tab:'samp',u:v=>v+' MHz'},{k:'fs',t:'Sampling rate',min:5,max:100,step:1,tab:'samp',u:v=>v+' million a second'},{k:'mode',opts:{line:'Line',edge:'Edge',single:'Single-shot'},tab:'trig'}],
+  draw(s){
+    if(s.tab==='probe'){
+      const y=x=>{const t=(x-14)%136,hi=t<68,u=hi?t:t-68,sg=hi?1:-1,ring=s.long?12*Math.exp(-u/14)*Math.cos(u*.9):0;return 73-sg*(38+s.trim*5*Math.exp(-u/13)+ring)};
+      const flat=s.trim===0;return{g:scr()+P(plot(y,14,286,900),G,2)+T(150,154,'square wave from the calibrator'),eq:flat?(s.long?'Flat, but it <em>rings</em>':'<em>Flat tops</em>'):s.trim>0?'Corners overshoot':'Corners rounded',ok:flat&&!s.long?'Compensated.':'',no:flat&&!s.long?'':flat?'The long ground lead adds inductance.':'Keep adjusting.',say:[
+        ['E4A04','To compensate a probe, <b>a square wave is displayed, and the probe is adjusted until the horizontal portions of the displayed wave are as nearly flat as possible</b>.'],
+        ['E4A09','Good practice: <b>minimize the length of the probe\'s ground connection</b>. A long one adds inductance, and sharp edges ring.']]};
+    }
+    if(s.tab==='samp'){
+      const W=1.2,X=t=>14+272*t/W,Y=t=>73-42*Math.sin(2*Math.PI*s.f*t+.4),bad=s.f>=s.fs/2,al=Math.abs(s.f-Math.round(s.f/s.fs)*s.fs);let d='',dots='';for(let i=0;i/s.fs<=W;i++){const t=i/s.fs;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(t).toFixed(1);dots+=C(X(t),Y(t),2.6,'#ffd84a')}
+      return{g:scr()+P(plot(x=>Y((x-14)/272*W),14,286,900),'#4a5f7a',1.2)+P(d,G,2)+dots+T(150,154,'grey: real signal. dots: samples. green: what is drawn'),eq:bad?`Shows about <em>${fmt(al,3)} MHz</em>: false`:`Shows <em>${s.f} MHz</em>: right`,ok:bad?'':`Good up to half the sampling rate: ${s.fs/2} MHz.`,no:bad?`Too slow. ${s.f} MHz is above half the sampling rate (${s.fs/2} MHz).`:'',say:[
+        ['E4A01','The highest frequency a digital oscilloscope can display accurately is limited by the <b>sampling rate of the analog-to-digital converter</b>.'],
+        ['E4A06','Sample too slowly and you get aliasing: <b>a false, jittery low-frequency version of the waveform is displayed</b>.']]};
+    }
+    const rp=(x,o)=>{const t=((x-14+o)%68+68)%68;return t<20?100-50*Math.sin(t/20*Math.PI/2):50+50*(t-20)/48},ok=s.mode==='line';
+    return{g:scr()+(ok?[0]:s.mode==='edge'?[0,9,17,31]:[0]).map((o,i)=>P(plot(x=>rp(x,o)+(s.mode==='edge'?i*3-4:0),14,s.mode==='single'?100:286,400),G,ok?2:1.4,'','none',ok?1:.55)).join('')+T(150,154,'supply ripple, magnified'),eq:ok?'Locked: <em>Line</em>':s.mode==='edge'?'It slips around':'One quick look, then nothing',ok:ok?'The picture stands still.':'',no:ok?'':s.mode==='edge'?'Small, noisy ripple gives the trigger no clean edge to hold on to.':'A single sweep is for one-time events.',say:[
+      ['E4A10','A linear supply\'s ripple comes from the AC power line, so it keeps step with it. The <b>line</b> trigger mode starts every sweep at the same point of the power line cycle.']]};
+  }});
+};
 /* x-phase-angle: voltage and current waves of a series circuit beside the R-X triangle.
    presets: part rlc|c|l (a lone capacitor or inductor), R, XL, XC ohms */
 WIDGETS['x-phase-angle']=(el,c)=>{
@@ -5453,6 +5650,24 @@ WIDGETS['x-q-bandwidth']=(el,c)=>{
       eq:`SWR under 2:1 across <em>${fmt(70.7/s.Q,2)}%</em> of the frequency`,say:[['E9D08',`As an antenna's Q goes up, its <b>SWR bandwidth decreases</b>: it matches on one spot and gets away from you as you tune.`],['','Same rule as any tuned circuit. High Q is sharp, low Q is broad.']]};
   }});
 };
+/* x-reactive-power: voltage, current and power over time for R in series with X. presets: R, X ohms, I amps RMS */
+WIDGETS['x-reactive-power']=(el,c)=>{
+  const{T,L,R,C,P,plot}=XG;
+  lab(el,c,{title:'Where does the power go?',lead:'Blue shading is power used up. Red shading is power handed back to the source. Take the resistance away and watch them balance.',
+  D:{R:100,X:0,I:1},h:206,
+  ui:[{k:'R',t:'Resistance',min:0,max:200,step:10,u:v=>v+' Ω'},{k:'X',t:'Inductive reactance',min:0,max:200,step:10,u:v=>v+' Ω'},{k:'I',t:'Current',min:.5,max:2,step:.5,u:v=>v+' A'}],
+  draw(s){
+    const Z=Math.hypot(s.R,s.X),a=s.R||s.X?Math.atan2(s.X,s.R):0,w=2*Math.PI/136,Pr=s.I**2*s.R,Q=s.I**2*s.X,S=s.I**2*Z,none=Z===0;
+    const v=x=>none?0:Math.cos((x-14)*w+a),i=x=>Math.cos((x-14)*w),m=140,pw=x=>none?0:v(x)*i(x)*Math.min(1,.75+S/3000)*56,cl=(x,up)=>m-(up?Math.max(0,pw(x)):Math.min(0,pw(x)));
+    let g=R(14,8,272,66,'face',4,1,'line',1)+L(14,41,286,41,'line',1)+P(plot(x=>41-28*v(x),14,286),'blue')+P(plot(x=>41-22*i(x),14,286),'red')+T(14,88,'blue: voltage','start','blue')+T(100,88,'red: current','start','red')+T(286,88,`${fmt(a*180/Math.PI,3)}° apart`,'end','ink',12);
+    g+=P(plot(x=>cl(x,1),14,286)+` L286 ${m} L14 ${m} Z`,'blue',1,'','blue',.45)+P(plot(x=>cl(x,0),14,286)+` L286 ${m} L14 ${m} Z`,'red',1,'','red',.45)+L(14,m,286,m,'ink',1.5)+T(14,204,'power at each instant: used (above), given back (below)','start');
+    return{g,eq:{_:s.R?`${fmt(Pr,3)} W real, ${fmt(Q,3)} VAR reactive`:`<em>0 W</em> real power`,E5D11:`I² x R = <em>${fmt(Pr,3)} watts</em>`},say:[
+      ['E5D11',`Only the resistor uses power: P = I² x R = ${s.I}² x ${s.R} = <b>${fmt(Pr,3)} watts</b>. The ${s.X}-ohm reactance adds nothing.`],
+      ['E5D03',`For purely reactive power, current and voltage <b>are 90 degrees out of phase</b>.${s.R?' Set R to 0 to see it.':' Half of each swing is above the line and half below, so it averages to zero.'}`],
+      ['E5D12','Reactive power is <b>wattless, nonproductive power</b>: it sloshes back and forth and does no work.'],
+      ['E5D09','In ideal inductors and capacitors, <b>energy is stored in magnetic or electric fields, but power is not dissipated</b>. It comes back every half cycle.']]};
+  }});
+};
 /* x-resonance: a series or parallel RLC circuit on a frequency sweep, with the voltages (series) or currents (parallel) as bars.
    presets: tab ser|par, R ohms, L uH, C pF, r = frequency / resonant frequency (1 = tuned) */
 WIDGETS['x-resonance']=(el,c)=>{
@@ -5486,6 +5701,72 @@ WIDGETS['x-resonance']=(el,c)=>{
         :[['',(s.r<1)===ser?`Off resonance the capacitor wins (${ser?'XC is larger':'its branch carries more current'}).`:`Off resonance the inductor wins (${ser?'XL is larger':'its branch carries more current'}).`],['','Slide the frequency back to the red line.']])]};
   }});
 };
+/* x-rf-parts: parasitics against frequency. presets: tab skin|lead|part|thick, f MHz, len mm, part ele|film|coil, d mm (element diameter) */
+WIDGETS['x-rf-parts']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,hz=f=>f>=1000?fmt(f/1000,3)+' GHz':f>=1?fmt(f,3)+' MHz':fmt(f*1000,3)+' kHz';
+  const PR={ele:{n:'Electrolytic capacitor',C:10e-6,L:20e-9},film:{n:'Film capacitor',C:10e-9,L:8e-9},coil:{n:'Coil',L:10e-6,C:2e-12}};
+  lab(el,c,{title:'Turn up the frequency',lead:'At DC a wire is a wire. Raise the frequency and hidden parts show up.',
+  tabs:{skin:'Skin effect',lead:'Leads',part:'Self-resonance',thick:'Thickness'},D:{f:.01,len:20,part:'coil',d:2},h:s=>s.tab==='part'?186:160,
+  ui:[{k:'part',opts:{ele:'Electrolytic',film:'Film',coil:'Coil'},tab:'part'},{k:'f',t:'Frequency',min:.001,max:10000,log:1,tab:s=>s.tab!=='thick',u:hz},{k:'len',t:'Lead length',min:1,max:50,tab:'lead',u:v=>v+' mm'},{k:'d',t:'Element diameter',min:1,max:100,log:1,tab:'thick',u:v=>fmt(v,2)+' mm'}],
+  draw(s){
+    if(s.tab==='skin'){
+      const a=1,d=.066/Math.sqrt(s.f),dd=Math.min(a,d),ar=1-(1-dd)**2,x=Math.max(1.2,56*dd);
+      return{g:C(80,76,56,'#c47a2c')+(dd<1?C(80,76,56-x,'face','none'):'')+T(16,150,'a wire, cut across','start')+T(160,40,'copper in use','start','mute',12)+R(160,48,120,14,'tint',3)+R(160,48,Math.max(1.5,120*ar),14,'#c47a2c',3)+T(160,90,'RF resistance','start','mute',12)+T(160,112,`${fmt(1/ar,2)} x the DC value`,'start','ink',16),
+        eq:`Current goes ${dd<1?`<em>${fmt(d*1000,2)} µm</em> deep`:'all the way through'}`,say:[
+        ['E5D01','Skin effect: <b>resistance increases as frequency increases because RF current flows closer to the surface</b>. The middle of the wire stops helping.'],
+        ['E5D08','The thin metal in a film capacitor suffers the same way: <b>skin effect</b> is the primary cause of its loss at RF.']]};
+    }
+    if(s.tab==='lead'){
+      const nh=s.len*.8,X=2*Math.PI*s.f*nh/1000,ph=360*s.len/(299792/s.f),l=20+s.len*2.6;
+      return{g:R(20,44,40,30,'tint',4,1,'ink')+L(60,59,60+l,59,'#c47a2c',4)+C(60+l,59,5,'ink')+T(40,92,'part')+T(66,48,s.len+' mm of lead','start')+T(20,122,'reactance','start')+R(90,112,190,12,'tint',3)+R(90,112,Math.min(190,X/200*190),12,X>50?'red':'blue',3)+T(20,146,'phase shift','start')+R(90,136,190,12,'tint',3)+R(90,136,Math.min(190,ph/180*190),12,ph>20?'red':'blue',3),
+        eq:`${X<.1?'under 0.1':fmt(X,3)} Ω, ${ph<.1?'under 0.1':fmt(ph,3)}° of phase`,say:[
+        ['E5D02',`Every lead is a small coil, about ${fmt(nh,2)} nH here. At VHF and above keep leads short <b>to minimize inductive reactance</b>.`],
+        ['E5D04','At microwave frequencies even millimeters are a real part of a wavelength. Short connections are used <b>to reduce phase shift along the connection</b>.']]};
+    }
+    if(s.tab==='thick'){
+      const lam=20000,k=1/(1-.2257/(Math.log(lam/s.d)-1)),w=Math.max(2,2+6*Math.log10(s.d)),W=200;
+      return{g:R(50,40-w/2,W,w,'#c47a2c',w/2)+T(150,18,'same physical length, 10 m')+L(50,62,50,112,'line',1)+L(250,62,250,112,'line',1)+T(150,88,'electrical length','middle','ink',12)+R(50,96,W+(k-1)*W*3.2,12,'blue',2)+T(150,134,`acts ${fmt((k-1)*100,2)}% longer than it measures`,'middle','red',13)+T(150,152,'(extra drawn larger than life)'),
+        eq:`Electrically <em>${fmt((k-1)*100,2)}% longer</em>`,say:[['E5D10','As a conductor gets thicker, its electrical length <b>increases</b>. So a fat antenna element has to be cut a little shorter than a thin one.']]};
+    }
+    const p=PR[s.part],coil=s.part==='coil',Z=f=>{const w=2*Math.PI*f*1e6,xl=w*p.L,xc=1/(w*p.C);return coil?1/Math.hypot(1/(xl*60),1/xl-1/xc):Math.hypot(Math.max(xl,.02)*.05+.02,xl-xc)};
+    const f0=1/(2*Math.PI*Math.sqrt(p.L*p.C))/1e6,X=f=>44+236*(Math.log10(f)+3)/7,F=x=>10**(-3+7*(x-44)/236),lo=coil?-1:-2,sp=coil?6:6,Y=z=>140-118*Math.max(0,Math.min(1,(Math.log10(z)-lo)/sp)),like=(s.f<f0)===coil?'an inductor':'a capacitor';
+    return{g:R(44,22,236,118,'face',4,1,'line',1)+[.001,.1,10,1000].map(f=>L(X(f),22,X(f),140,'line',1)+T(X(f),154,f<1?f*1000+' kHz':f>=1000?'1 GHz':f+' MHz')).join('')+P(plot(x=>Y(Z(F(x))),44,280,400))+L(X(f0),22,X(f0),140,'red',1.5,'4 3')+T(X(f0),16,'self-resonance '+hz(+f0.toPrecision(2)),X(f0)>200?'end':'middle','red')+C(X(s.f),Y(Z(s.f)),6,'red','card')+T(38,82,'Z','end','ink',13)+T(162,174,`${p.n} acts like ${like}`,'middle','ink',12),
+      eq:`Acts like <em>${like}</em>`,say:[
+      ['E5D07','Self-resonance comes from <b>the component\'s nominal and parasitic reactance</b> combining: the value on the label, and the one nobody ordered.'],
+      coil&&['E5D06','A coil\'s neighbouring turns form tiny capacitors. That <b>inter-turn capacitance</b> creates its self-resonance; above it the coil acts like a capacitor.'],
+      s.part==='ele'&&['E5D05','An electrolytic capacitor is a long rolled-up strip, so it has a lot of <b>inductance</b>. That makes it unsuitable for use at RF.']]};
+  }});
+};
+/* x-spectrum-counters: two-tone test on a spectrum analyzer, a counter with prescaler and time base error, voltmeter loading.
+   presets: tab sa|cnt|vm, drive 0-10, two (AF tones on), f MHz, pre, ppm, opv kohms per volt, fs volts */
+WIDGETS['x-spectrum-counters']=(el,c)=>{
+  const{T,L,R,C,P,plot,res,gnd}=XG;
+  lab(el,c,{title:'The test bench',lead:'Three instruments, and the one thing that limits each.',
+  tabs:{sa:'Spectrum analyzer',cnt:'Counter',vm:'Voltmeter'},D:{drive:3,two:true,f:50,pre:false,ppm:1,opv:20,fs:10},h:s=>s.tab==='vm'?150:172,
+  ui:[{k:'two',tog:'Two audio tones into the microphone jack',tab:'sa'},{k:'drive',t:'Transmitter drive',min:1,max:10,tab:'sa',u:v=>v<6?v+' (clean)':v+' (too much)'},{k:'f',t:'Input signal',min:10,max:900,log:1,tab:'cnt',u:v=>fmt(v,3)+' MHz'},{k:'pre',tog:'Prescaler, divide by 10',tab:'cnt'},{k:'ppm',t:'Time base error',min:0,max:20,step:.5,tab:'cnt',u:v=>v+' parts per million'},{k:'opv',t:'Sensitivity',min:1,max:100,log:1,tab:'vm',u:v=>fmt(v,2)+' kΩ per volt'},{k:'fs',t:'Full scale range',min:10,max:50,step:10,tab:'vm',u:v=>v+' V'}],
+  draw(s){
+    if(s.tab==='sa'){
+      let g=R(34,10,252,120,'#0d1420',6);const pk=(x,h,k)=>`<path d="M${x-5} 122 L${x} ${122-h} L${x+5} 122" style="fill:none;stroke:${k};stroke-width:2"/>`,imd=Math.max(0,(s.drive-3)*13);
+      if(s.two){g+=pk(140,92,'#7be08f')+pk(180,92,'#7be08f');[[100,1],[220,1],[60,.65],[260,.65]].forEach(([x,m])=>{if(imd*m>3)g+=pk(x,Math.min(80,imd*m),'#ff8a70')})}
+      g+=L(38,122,282,122,'#4a5f7a',1);return{g:g+T(160,148,'frequency →','middle','ink',12)+`<g transform="translate(22 76) rotate(-90)">${T(0,0,'amplitude →','middle','ink',12)}</g>`+T(160,166,s.two?(imd>3?'red: distortion products beside the two tones':'just the two tones'):'no audio, no output'),
+        eq:{_:s.two?(imd>3?'<em>Intermodulation</em> showing':'Clean'):'Nothing to test',E4A02:'Amplitude <em>and frequency</em>',E4A03:'<em>Spectrum analyzer</em>'},say:[
+        ['E4A02','A spectrum analyzer displays <b>signal amplitude</b> (up) <b>and frequency</b> (across). A scope would show time across.'],
+        ['E4A03','Spurious signals and intermodulation products are extra frequencies, so the instrument that shows them is the <b>spectrum analyzer</b>.'],
+        ['E4B10','To measure intermodulation in an SSB transmitter: <b>modulate the transmitter using two AF signals having non-harmonically related frequencies and observe the RF output with a spectrum analyzer</b>. AF means audio: they go in the microphone jack.']]};
+    }
+    if(s.tab==='cnt'){
+      const fi=s.pre?s.f/10:s.f,over=fi>100,rd=s.f*(1+s.ppm/1e6),X=v=>30+240*Math.log10(v/1)/3;
+      return{g:R(20,10,260,56,'#0d1420',8)+`<text x="268" y="50" style="font:700 30px 'Barlow Condensed',sans-serif;fill:${over?'#ff8a70':'#7be08f'};text-anchor:end">${over?'OVER RANGE':rd.toFixed(6)+' MHz'}</text>`+L(30,110,270,110,'mute',2)+R(30,100,X(100)-30,20,'ok',3,.25)+T(32,94,'counter works to 100 MHz','start','ok')+[1,10,100,1000].map(v=>T(X(v),136,v)).join('')+C(X(fi),110,7,over?'red':'blue','card')+(s.pre?C(X(s.f),110,4,'mute')+T(X(s.f),154,'signal','middle')+T(X(fi),154,'counter sees','middle','blue'):T(X(fi),154,'counter sees','middle',over?'red':'blue')),
+        eq:{_:over?'Too fast to count':`Off by <em>${fmt(Math.abs(rd-s.f)*1e6,3)} Hz</em>`,E4B01:`Off by <em>${fmt(Math.abs(rd-s.f)*1e6,3)} Hz</em>`},no:over?'Switch the prescaler on.':'',say:[
+        ['E4A05','A prescaler divides the input, to <b>reduce the signal frequency to within the counter\'s operating range</b>. The display multiplies it back.'],
+        ['E4B01','A counter counts cycles during a gate it times itself. If that clock is off, so is every reading: <b>time base accuracy</b> matters most.']]};
+    }
+    const Rm=s.opv*s.fs,p=100*Rm/(100+Rm),v=10*p/(100+p);
+    return{g:P('M30 20 H110 V28 M110 68 V76 M110 116 V126 H30 M110 72 H210 V52 M210 100 V126 H110','ink',2)+res(110,48,40,1)+res(110,96,40,1)+C(210,76,24,'card','red',2.5)+T(210,82,fmt(v,3)+' V','middle','red',14)+T(96,52,'100 kΩ','end')+T(96,100,'100 kΩ','end')+T(24,24,'10 V','end','ink',11)+T(286,38,`meter ${fmt(Rm,3)} kΩ`,'end','ink',12)+T(286,144,'true voltage here: 5 V','end'),
+      eq:{_:`Reads ${fmt(v,3)} V, true 5 V`,E4B02:`${s.fs} V x ${fmt(s.opv,2)} kΩ/V = <em>${fmt(Rm,3)} kΩ</em>`},say:[
+      ['E4B02',`<b>The full scale reading of the voltmeter multiplied by its ohms per volt rating is the input impedance of the voltmeter</b>: ${s.fs} V x ${fmt(s.opv,2)} kΩ/V = ${fmt(Rm,3)} kΩ.`],['','A low-impedance meter steals current and pulls the voltage down. More ohms per volt disturbs the circuit less.']]};
+  }});
+};
 /* x-time-constants: RC charge/discharge curve against time, parts combined, series filter capacitors with equalizing resistors, step-start.
    presets: tab rc|eq|step, n = capacitors and resistors in parallel 1|2, C uF, R megohms, t in time constants, dir up|down, eqr, ss */
 WIDGETS['x-time-constants']=(el,c)=>{
@@ -5516,6 +5797,72 @@ WIDGETS['x-time-constants']=(el,c)=>{
     return{g:R(40,16,240,130,'face',4,1,'line',1)+P(plot(x=>140-100*V((x-40)/240),40,280,300))+P(plot(x=>140-118*I((x-40)/240),40,280,300),'red')+T(276,34,'capacitor voltage','end','blue',12)+T(s.ss?110:52,s.ss?108:60,'inrush current','start','red',12)+T(160,162,'the first moments after switch-on'),
       eq:s.ss?'Capacitors charge <em>gradually</em>':'Full inrush at switch-on',ok:s.ss?'The current stays small.':'',no:s.ss?'':'An empty capacitor looks like a short circuit, so the current spikes.',say:[
       ['E7D15','In a high-voltage supply, a step-start circuit is there <b>to allow the filter capacitors to charge gradually</b>. It feeds them through a resistance first, then switches to full voltage.']]};
+  }});
+};
+/* x-vna: S parameters by port, calibration, a load on a line, and what an antenna analyzer reads.
+   presets: tab s|cal|load|an, sp S11|S21|S12|S22, ks/ko/k5 (calibration loads done), r load ohms, fw watts, m swr|cable|vf|lc */
+WIDGETS['x-vna']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,gnd}=XG;
+  lab(el,c,{title:'Two ports and a question',lead:'An analyzer sends a signal in and measures what comes back or gets through.',
+  tabs:{s:'S parameters',cal:'Calibrate',load:'Reflections',an:'Antenna analyzer'},D:{sp:'S11',ks:false,ko:false,k5:false,r:75,fw:100,m:'swr'},h:178,
+  ui:[{k:'sp',opts:{S11:'S11',S21:'S21',S12:'S12',S22:'S22'},tab:'s'},{k:'ks',tog:'Measure a short circuit',tab:'cal'},{k:'ko',tog:'Measure an open circuit',tab:'cal'},{k:'k5',tog:'Measure a 50-ohm load',tab:'cal'},{k:'r',t:'Load',min:10,max:300,step:5,tab:'load',u:v=>v+' Ω on a 50 Ω line'},{k:'fw',t:'Forward power',min:10,max:200,step:10,tab:'load',u:v=>v+' W'},{k:'m',opts:{swr:'Antenna',cable:'Cable length',vf:'Velocity factor',lc:'Tuned circuit'},tab:'an'}],
+  draw(s){
+    const box=(x,t,k)=>R(x,22,44,40,'card',6,1,k||'ink',2)+T(x+22,46,t,'middle',k||'ink',12);
+    const H=x=>1/(1+((x-160)/26)**6);
+    if(s.tab==='s'){
+      const o=+s.sp[1],i=+s.sp[2],xs={1:62,2:238},same=o===i,k=same?'red':'blue';let g=box(18,'Port 1',i===1||o===1?k:0)+box(238,'Port 2',i===2||o===2?k:0)+R(118,18,64,48,'tint',6,1,'ink',2)+T(150,40,'filter','middle','ink',12)+T(150,56,'under test');
+      if(same){const a=i===1?66:234,b=i===1?114:186;g+=A(a,32,b,32,k)+A(b,52,a,52,k)}else g+=A(xs[i]+(i===1?4:-4),42,i===1?114:186,42,k)+A(i===1?186:114,42,xs[o]+(i===1?48:-48)-(i===1?52:-52),42,k);
+      const f=same?x=>92+58*H(x):x=>92+58*(1-H(x));g+=R(34,86,252,70,'face',4,1,'line',1)+P(plot(f,34,286,240),k)+T(160,172,'frequency')+T(30,96,'0 dB','end','mute',10);
+      const nm={S11:'reflected back at the input port',S21:'forward gain, through the filter',S12:'backward, from output to input',S22:'reflected back at the output port'}[s.sp];
+      return{g,eq:`${s.sp}: <em>${{S11:'input reflection',S21:'forward gain',S12:'reverse gain',S22:'output reflection'}[s.sp]}</em>`,say:[
+        ['E4B07',`The subscripts are <b>the port or ports at which measurements are made</b>. Read them backwards: ${s.sp} is out at ${o}, from a signal into ${i}.`],
+        s.sp==='S21'&&['E4B03','Forward gain goes in at 1 and comes out at 2: <b>S21</b>.'],s.sp==='S11'&&['E4B04','In at 1 and back out at 1: <b>S11</b> is the input port return loss or reflection coefficient (equivalent to VSWR).'],
+        ['E4B09','With two ports you can send a signal through a device, so a two-port analyzer measures <b>filter frequency response</b>. That curve is drawn above.'],
+        ['E4B11','A vector network analyzer measures <b>input impedance, output impedance and reflection coefficient</b>. All these choices are correct.']]};
+    }
+    if(s.tab==='cal'){
+      const all=s.ks&&s.ko&&s.k5,n=s.ks+s.ko+s.k5,J=all?0:(3-n)*4;let g='';
+      [['short',s.ks],['open',s.ko],['50 Ω',s.k5]].forEach(([t,on],i)=>{const x=60+i*90;g+=L(x-20,20,x-4,20,on?'ok':'mute',2.5)+L(x-20,52,x-4,52,on?'ok':'mute',2.5)+(i===0?L(x-4,20,x-4,52,on?'ok':'mute',2.5):i===2?P(`M${x-4} 20 v6 l-5 3 l10 4 l-10 4 l10 4 l-5 3 V52`,on?'ok':'mute',2.5):'')+T(x+14,40,t,'start',on?'ok':'mute',13)});
+      return{g:g+R(34,76,252,74,'face',4,1,'line',1)+P(plot(x=>98+J*Math.sin(x*.16)+J*.7*Math.sin(x*.41+1),34,286,300),all?'ok':'red')+L(34,98,286,98,'mute',1,'4 3')+T(160,168,'a perfect load should read as a flat line'),eq:all?'<em>Calibrated</em>':`${n} of 3 loads measured`,ok:all?'The analyzer now knows its own cables and can subtract them.':'',say:[
+        ['E4B05','The three test loads that calibrate a vector network analyzer are a <b>short circuit, an open circuit, and 50 ohms</b>.']]};
+    }
+    if(s.tab==='load'){
+      const G=(s.r-50)/(s.r+50),rf=s.fw*G*G,ab=s.fw-rf,sw=(1+Math.abs(G))/(1-Math.abs(G)),w=v=>4+v/200*18;
+      return{g:R(14,30,56,70,'card',6,1,'ink',2)+T(42,69,'radio','middle','ink',12)+R(230,30,56,70,'card',6,1,'ink',2)+T(258,62,'load','middle','ink',12)+T(258,80,s.r+' Ω','middle','ink',12)+A(78,50,222,50,'blue',Math.max(2,w(s.fw)/2.4))+(rf>.05?A(222,86,78,86,'red',Math.max(1.5,w(rf)/2.4)):'')+T(150,36,`forward ${s.fw} W`,'middle','blue',13)+T(150,112,`reflected ${fmt(rf,3)} W`,'middle','red',13)+T(150,142,`absorbed ${fmt(ab,3)} W`,'middle','ok',16)+T(150,166,`reflection coefficient ${fmt(G,2)}, SWR ${fmt(sw,3)}`,'middle','ink',12),
+        eq:{_:`${s.fw} - ${fmt(rf,3)} = <em>${fmt(ab,3)} watts</em>`,E9E07:`Reflection coefficient <em>${fmt(G,2)}</em>`},say:[
+        ['E4B06',`Power absorbed by the load = forward minus reflected = ${s.fw} - ${fmt(rf,3)} = <b>${fmt(ab,3)} watts</b>.`],
+        ['E9E07','The <b>reflection coefficient</b> describes the interaction of a load and transmission line: how much of the wave bounces. At 50 Ω it is zero.']]};
+    }
+    const M={swr:['SWR 1.4, 52 Ω',x=>94-58*Math.min(1,(Math.abs(x-150)/80)**1.4),'antenna: dip where it matches'],cable:['41 ft',x=>65+22*Math.sin(x*.12),'cable: ripples give its length'],vf:['VF 0.66',x=>65+22*Math.sin(x*.12+1),'known length + ripples = velocity factor'],lc:['7.05 MHz',x=>90-50*Math.exp(-(((x-190)/9)**2)),'tuned circuit: peak at resonance']}[s.m];
+    return{g:R(44,14,212,144,'#2b2f2d',12)+R(58,26,184,84,'#0d1420',4)+P(plot(x=>M[1](x)+4,60,240,300),'#7be08f',2)+`<text x="150" y="140" style="font:700 20px 'Barlow Condensed',sans-serif;fill:#ffd84a;text-anchor:middle">${M[0]}</text>`+T(150,174,M[2]),eq:`Reads <em>${M[0]}</em>`,say:[
+      ['E4A07','The advantage over an SWR bridge: <b>antenna analyzers compute SWR and impedance automatically</b>. They measure. They don\'t tune anything.'],
+      ['E4A11','It can measure <b>velocity factor</b>, <b>cable length</b> and the <b>resonant frequency of a tuned circuit</b>. All these choices are correct.'],
+      ['E4A08','SWR can be measured with a <b>directional wattmeter</b>, a <b>vector network analyzer</b> or an <b>antenna analyzer</b>. All these choices are correct.']]};
+  }});
+};
+/* x-waveforms: a square wave built from odd harmonics, true RMS against an average-reading meter, and SSB peak against average power.
+   presets: tab four|rms|pep, n = how many sine waves (1-12), w sine|square|tri|pulse, v voice|punchy|tone, gain 1-10 */
+WIDGETS['x-waveforms']=(el,c)=>{
+  const{T,L,R,C,P,plot}=XG,B=x=>Math.max(.02,Math.abs(Math.sin(x*.045)*.55+Math.sin(x*.113+1)*.3+Math.sin(x*.021+2)*.25)/.98);
+  const env={};[['voice',2.5],['punchy',4]].forEach(([k,r])=>{let m=0;for(let x=0;x<272;x++)m=Math.max(m,B(x));let a=.05,b=6;for(let i=0;i<30;i++){const p=(a+b)/2;let s=0;for(let x=0;x<272;x++)s+=(B(x)/m)**(2*p);s/272>1/r?a=p:b=p}env[k]=x=>(B(x)/m)**a});env.tone=()=>1;
+  const SH={sine:[t=>Math.sin(2*Math.PI*t),.7071,.6366],square:[t=>t%1<.5?1:-1,1,1],tri:[t=>{t%=1;return t<.25?4*t:t<.75?2-4*t:4*t-4},.5774,.5],pulse:[t=>{t%=1;return t<.1?1:t>=.5&&t<.6?-1:0},.4472,.2]};
+  lab(el,c,{title:'Look inside the wave',lead:'Stack sine waves into a square, compare two meters, and see how peaky a voice is.',
+  tabs:{four:'Build a square',rms:'True RMS',pep:'Voice peaks'},D:{n:2,w:'square',v:'voice',gain:5},h:186,
+  ui:[{k:'n',t:'Sine waves added',min:1,max:12,tab:'four',u:v=>v===1?'just the fundamental':`${v} (up to the ${2*v-1}${{3:'rd',23:'rd',21:'st'}[2*v-1]||'th'} harmonic)`},{k:'w',opts:{sine:'Sine',square:'Square',tri:'Triangle',pulse:'Pulses'},tab:'rms'},{k:'v',opts:{voice:'Typical voice',punchy:'Peakier voice',tone:'Steady tone'},tab:'pep'},{k:'gain',t:'Amplifier gain',min:2,max:10,tab:'pep',u:v=>v+' of 10'}],
+  draw(s){
+    if(s.tab==='four'){
+      const f=x=>{let y=0;for(let k=0;k<s.n;k++){const h=2*k+1;y+=Math.sin(2*Math.PI*h*(x-14)/136)/h}return 60-34*y*4/Math.PI};let g=R(14,8,272,104,'face',4,1,'line',1)+P('M14 26 H82 V94 H150 V26 H218 V94 H286','mute',1.2,'4 3')+P(plot(f,14,286,600));
+      for(let k=0;k<12;k++){const h=2*k+1,on=k<s.n,x=24+k*22;g+=R(x,164-46/h,12,46/h,on?'blue':'line',1)+T(x+6,178,h,'middle',on?'blue':'mute',10)}
+      return{g:g+T(286,130,'harmonics used, and how strong each is','end'),eq:s.n>7?'Nearly <em>square</em>':'Only <em>odd</em> harmonics',say:[['E8A01','<b>Fourier analysis</b> shows that a square wave is made up of a sine wave and its odd harmonics: 1, 3, 5, 7 and so on, each one weaker.'],['','Add more and the corners sharpen.']]};
+    }
+    if(s.tab==='rms'){
+      const[f,r,a]=SH[s.w],m=a*1.1107,ok=Math.abs(m-r)<.003;
+      return{g:R(14,8,272,90,'face',4,1,'line',1)+L(14,53,286,53,'line',1)+P(plot(x=>53-36*f((x-14)/136),14,286,800))+[['true-RMS meter',r,'ok'],['average-reading meter',m,ok?'ok':'red']].map(([n,v,k],i)=>T(14,122+36*i,n,'start','ink',12)+R(14,128+36*i,200,12,'tint',3)+R(14,128+36*i,200*v/1.2,12,k,3)+T(286,139+36*i,fmt(v,3)+' V','end',k,15)).join(''),
+        eq:ok?'Both meters <em>agree</em>':`Off by <em>${fmt(Math.abs(m/r-1)*100,2)}%</em>`,say:[['E8A05','With a true-RMS calculating meter, <b>RMS is measured for both sinusoidal and non-sinusoidal signals</b>.'],['','An ordinary meter averages the wave and assumes it is a sine. For any other shape its number is wrong.']]};
+    }
+    const e=env[s.v],rt={voice:2.5,punchy:4,tone:1}[s.v],A=42*Math.sqrt(s.gain/10);let d='M14 60',b='';for(let x=0;x<=272;x+=1.5)d+=` L${(14+x).toFixed(1)} ${(60-A*e(x)).toFixed(1)}`;for(let x=272;x>=0;x-=1.5)b+=` L${(14+x).toFixed(1)} ${(60+A*e(x)).toFixed(1)}`;
+    const W=s.gain*100;return{g:R(14,8,272,104,'face',4,1,'line',1)+P(d+b+' Z','blue',1,'','blue',.8)+[['PEP',W,'red'],['average',W/rt,'blue']].map(([n,v,k],i)=>T(62,136+26*i,n,'end','ink',12)+R(70,126+26*i,150*v/1000,13,k,2)+T(286,137+26*i,fmt(v,3)+' W','end',k,14)).join(''),
+      eq:`PEP to average: <em>${rt} to 1</em>`,say:[['E8A06','An unprocessed single-sideband voice has peaks about <b>2.5 to 1</b> over its average power.'],['E8A07','What sets the ratio is <b>speech characteristics</b>: how peaky the voice is. Move the gain and both bars change together, but the ratio stays.']]};
   }});
 };
 const REFS={};
