@@ -41,6 +41,18 @@
    ]
   },
   {
+   "id": "amp-circuits",
+   "title": "Amplifier circuits part by part",
+   "questions": [
+    "E7B05",
+    "E7B06",
+    "E7B09",
+    "E7B10",
+    "E7B11",
+    "E7B12"
+   ]
+  },
+  {
    "id": "antenna-basics",
    "title": "Isotropic radiators, efficiency and ground",
    "questions": [
@@ -195,6 +207,18 @@
    ]
   },
   {
+   "id": "extra-amp-classes",
+   "title": "Amplifier classes: A, AB, C and D",
+   "questions": [
+    "E7B01",
+    "E7B02",
+    "E7B03",
+    "E7B04",
+    "E7B07",
+    "E7B08"
+   ]
+  },
+  {
    "id": "fast-scan-tv",
    "title": "Fast-scan and digital TV",
    "questions": [
@@ -208,6 +232,17 @@
    ]
   },
   {
+   "id": "filter-types",
+   "title": "Filter types and shape factor",
+   "questions": [
+    "E7C05",
+    "E7C06",
+    "E7C08",
+    "E7C10",
+    "E7C11"
+   ]
+  },
+  {
    "id": "flip-flops",
    "title": "Flip-flops, counters and multivibrators",
    "questions": [
@@ -217,6 +252,17 @@
     "E7A04",
     "E7A05",
     "E7A06"
+   ]
+  },
+  {
+   "id": "fm-circuits",
+   "title": "FM circuits: modulator to discriminator",
+   "questions": [
+    "E7E01",
+    "E7E02",
+    "E7E03",
+    "E7E05",
+    "E7E06"
    ]
   },
   {
@@ -285,6 +331,17 @@
    ]
   },
   {
+   "id": "matching-networks",
+   "title": "Pi, T and Pi-L networks",
+   "questions": [
+    "E7C01",
+    "E7C02",
+    "E7C03",
+    "E7C04",
+    "E7C07"
+   ]
+  },
+  {
    "id": "mesh",
    "title": "Mesh networks",
    "questions": [
@@ -293,6 +350,20 @@
     "E2C09",
     "E8C14",
     "E8C15"
+   ]
+  },
+  {
+   "id": "mixers-detectors",
+   "title": "Mixers, SSB and detectors",
+   "questions": [
+    "E7E04",
+    "E7E07",
+    "E7E08",
+    "E7E09",
+    "E7E10",
+    "E7E11",
+    "E7F03",
+    "E7F04"
    ]
   },
   {
@@ -340,6 +411,20 @@
    ]
   },
   {
+   "id": "oscillators",
+   "title": "Oscillators and drift",
+   "questions": [
+    "E7H01",
+    "E7H02",
+    "E7H04",
+    "E7H05",
+    "E7H07",
+    "E7H08",
+    "E7H12",
+    "E7H13"
+   ]
+  },
+  {
    "id": "oscilloscope",
    "title": "Using an oscilloscope",
    "questions": [
@@ -369,6 +454,26 @@
     "E9C02",
     "E9C03",
     "E9E11"
+   ]
+  },
+  {
+   "id": "pll-dds",
+   "title": "PLL and direct digital synthesis",
+   "questions": [
+    "E7H03",
+    "E7H06",
+    "E7H09",
+    "E7H10",
+    "E7H11"
+   ]
+  },
+  {
+   "id": "power-conversion",
+   "title": "Batteries, inverters and switching supplies",
+   "questions": [
+    "E7D09",
+    "E7D10",
+    "E7D11"
    ]
   },
   {
@@ -404,6 +509,21 @@
     "E9B04",
     "E9B05",
     "E9B06"
+   ]
+  },
+  {
+   "id": "regulators",
+   "title": "Voltage regulators",
+   "questions": [
+    "E7D01",
+    "E7D02",
+    "E7D04",
+    "E7D05",
+    "E7D06",
+    "E7D07",
+    "E7D08",
+    "E7D12",
+    "E7D13"
    ]
   },
   {

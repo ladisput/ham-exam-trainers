@@ -1,0 +1,22 @@
+/* x-pll-dds: a loop that hunts for lock, and a phase wheel stepping through a sine table.
+   presets: tab pll|dds, use synth|fm, n divider, hl none|parts, m phase step, bits, view wave|spec, filt */
+WIDGETS['x-pll-dds']=(el,c)=>{
+  const{T,L,R,C,P,A,plot}=XG,N=64;
+  lab(el,c,{title:'Two ways to make a frequency',lead:'A loop that chases a reference, and a list of numbers read out in a circle.',
+  tabs:{pll:'Phase-locked loop',dds:'Direct digital'},D:{use:'synth',n:145,m:3,bits:4,view:'wave',filt:false},h:s=>s.tab==='pll'?204:190,
+  ui:[{k:'use',opts:{synth:'Make a frequency',fm:'Receive FM'},tab:'pll'},{k:'n',t:'Divide by',min:140,max:150,tab:s=>s.tab==='pll'&&s.use==='synth'},{k:'m',t:'Steps per tick',min:1,max:12,tab:'dds'},{k:'bits',t:'Table precision',min:2,max:10,tab:'dds',u:v=>v+' bits'},{k:'view',opts:{wave:'Wave',spec:'Spectrum'},tab:'dds'},{k:'filt',tog:'Low-pass anti-alias filter',tab:s=>s.tab==='dds'&&s.view==='wave'}],
+  draw(s){
+    if(s.tab==='pll'){
+      const sy=s.use==='synth',bx=(x,y,w,a,b,k)=>R(x,y,w,34,'card',5,1,k||'ink',2)+T(x+w/2,y+15,a,'middle',k||'ink')+T(x+w/2,y+28,b,'middle',k||'ink');
+      let g=bx(4,10,62,sy?'reference':'FM signal',sy?'1 MHz':'in')+A(66,27,82,27,'mute',2)+bx(84,10,56,'phase','detector')+A(140,27,154,27,'mute',2)+bx(156,10,54,'low-pass','filter',sy?0:'red')+A(210,27,224,27,'mute',2)+bx(226,10,64,'VCO','oscillator')+P('M258 44 V74 H'+(sy?'172':'112')+' V74','ink',2)+(sy?R(112,60,60,28,'card',5,1,'blue',2)+T(142,78,'÷ '+s.n,'middle','blue',14)+P('M112 74 H98','ink',2)+A(98,74,98,46,'mute',2)+L(98,74,112,74):P('M112 74 H112','ink',2)+A(112,74,112,46,'mute',2));
+      g+=R(14,104,272,72,'face',3,1,'line',1);if(sy){const Y=f=>140-(f-145)*5.4;g+=L(14,Y(s.n),286,Y(s.n),'ok',1.5,'4 3')+P(plot(x=>{const t=(x-14)/272*9;return Y(s.n+(138-s.n)*Math.exp(-t*.75)*Math.cos(t*2.4))},14,286,300).replace(/ (\d+\.?\d*)/g,(m,y)=>' '+Math.max(106,Math.min(174,+y))),'blue')+T(280,170,'locked','end','ok',12)+T(150,194,'output frequency while it hunts for lock')}
+      else g+=P(plot(x=>140-24*(Math.sin((x-14)/90*2*Math.PI)*.7+.3*Math.sin((x-14)/30*2*Math.PI)),14,286,300),'red')+T(150,194,'control voltage after the filter: your audio');
+      return{g,eq:sy?`${s.n} x 1 MHz = <em>${s.n} MHz</em>`:'Control voltage = <em>audio</em>',say:[['E7H03','A phase-locked loop is <b>an electronic servo loop consisting of a phase detector, a low-pass filter, a voltage-controlled oscillator, and a stable reference oscillator</b>.'],['E7H06','It can do <b>frequency synthesis and FM demodulation</b>. Change the divider and the oscillator is pulled to a new frequency. Feed it FM and the voltage that follows it is the audio.']]};
+    }
+    const q=2**(s.bits-1)-1||1,tb=i=>Math.round(Math.sin(2*Math.PI*i/N)*q)/q,sq=[...Array(N)].map((_,i)=>tb(i*s.m%N));
+    let g=C(58,58,46,'face','ink',2);for(let i=0;i<N;i+=s.m){const t=2*Math.PI*i/N;g+=C(58+46*Math.cos(t),58-46*Math.sin(t),i?2.6:5,i?'blue':'red')}g+=T(58,55,'phase','middle','ink')+T(58,68,'accumulator')+A(110,58,126,58,'mute',2)+T(208,14,'lookup table: amplitude values');for(let i=0;i<32;i++){const v=tb(i*2);g+=R(132+i*4.8,58-(v>0?v*36:0),3.6,Math.max(1,Math.abs(v)*36),i*2%s.m===0?'blue':'line')}
+    g+=R(14,112,272,60,'#0d1420',4);if(s.view==='wave'){let d='';sq.concat(sq.slice(0,1)).slice(0,49).forEach((v,i)=>{const x=14+i*272/48,y=(142-v*24).toFixed(1);d+=i?` H${x.toFixed(1)} V${y}`:`M14 ${y}`});g+=P(d,s.filt?'#4a5f7a':'#ffd84a',1.6)+(s.filt?P(plot(x=>142-24*Math.sin(2*Math.PI*s.m/N*((x-14)/272*48-.5)),14,286,400),'#7be08f',2.2):'')+T(150,186,s.filt?'after the filter: smooth':'straight from the converter: stair steps')}
+    else{const mag=[];for(let k=0;k<=32;k++){let a=0,b=0;sq.forEach((v,i)=>{a+=v*Math.cos(2*Math.PI*k*i/N);b+=v*Math.sin(2*Math.PI*k*i/N)});mag.push(Math.hypot(a,b)/32)}mag.forEach((v,k)=>{const h=Math.max(0,54+20*Math.log10(v+1e-9)*.9);if(h>1)g+=L(20+k*8.1,170,20+k*8.1,170-h,k===s.m?'#7be08f':'#ff8a70',3)});g+=T(150,186,'green: wanted. red: spurs at exact frequencies')}
+    return{g,eq:{_:`${s.m}/64 of the clock frequency`,E7H11:'<em>Spurs</em>, not noise'},say:[['E7H09','Phase accumulator, lookup table, digital-to-analog converter, low-pass anti-alias filter: <b>a direct digital synthesizer</b>.'],['E7H10','The lookup table holds <b>amplitude values that represent the desired waveform</b>. Bigger steps go around faster, so the frequency is higher.'],['E7H11','Rounding the table values makes <b>spurious signals at discrete frequencies</b>. Use fewer bits and they grow.']]};
+  }});
+};

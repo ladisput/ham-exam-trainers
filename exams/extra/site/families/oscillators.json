@@ -1,0 +1,118 @@
+{
+ "id": "oscillators",
+ "exam": "extra",
+ "title": "Oscillators and drift",
+ "idea": "To name an oscillator, find how the feedback gets back: capacitors, a tapped coil or a crystal.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Oscillator",
+    "Feedback through"
+   ],
+   [
+    "Colpitts",
+    "Capacitive divider"
+   ],
+   [
+    "Hartley",
+    "Tapped coil"
+   ],
+   [
+    "Pierce",
+    "Quartz crystal"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-oscillators",
+  "config": {
+   "presets": [
+    {
+     "q": "E7H04",
+     "tab": "fb",
+     "k": "colpitts"
+    },
+    {
+     "q": "E7H05",
+     "tab": "fb",
+     "k": "pierce"
+    },
+    {
+     "q": "E7H01",
+     "tab": "fb",
+     "k": "hartley"
+    },
+    {
+     "q": "E7H02",
+     "tab": "drift",
+     "shake": true
+    },
+    {
+     "q": "E7H07",
+     "tab": "drift",
+     "shake": true,
+     "iso": true
+    },
+    {
+     "q": "E7H08",
+     "tab": "drift",
+     "temp": 50,
+     "np0": true
+    },
+    {
+     "q": "E7H12",
+     "tab": "load",
+     "cl": 20
+    },
+    {
+     "q": "E7H13",
+     "tab": "ref",
+     "src": "gps"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7H04",
+   "wrong": "Through a tapped coil",
+   "why": "That is Hartley. Colpitts and capacitor share a C."
+  },
+  {
+   "q": "E7H01",
+   "wrong": "Taft, Hartley, and Pierce",
+   "why": "There is no Taft oscillator. Two real names make it look good."
+  },
+  {
+   "q": "E7H02",
+   "wrong": "Distortion caused by RF pickup on the microphone cable",
+   "why": "The word misleads. It means a circuit acting like a microphone when you tap it."
+  },
+  {
+   "q": "E7H07",
+   "wrong": "Use NP0 capacitors",
+   "why": "Those cure drift from heat, not from vibration."
+  },
+  {
+   "q": "E7H08",
+   "wrong": "Toroidal inductors",
+   "why": "Drift from heat is cured with NP0 capacitors."
+  },
+  {
+   "q": "E7H12",
+   "wrong": "Provide the crystal with a specified parallel inductance",
+   "why": "One word off. It is capacitance."
+  }
+ ],
+ "questions": [
+  "E7H01",
+  "E7H02",
+  "E7H04",
+  "E7H05",
+  "E7H07",
+  "E7H08",
+  "E7H12",
+  "E7H13"
+ ]
+}
