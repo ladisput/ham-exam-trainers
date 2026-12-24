@@ -1,0 +1,157 @@
+{
+ "id": "ve-exams",
+ "exam": "extra",
+ "title": "Running an exam session as a VE",
+ "idea": "A VEC is an organization, a VE is a person. Three VEs share the responsibility for every session.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "When",
+    "Do this"
+   ],
+   [
+    "Examinee fails",
+    "Return the application to them"
+   ],
+   [
+    "Examinee passes",
+    "Three VEs certify, then send it to the VEC"
+   ],
+   [
+    "Someone ignores instructions",
+    "End that exam at once"
+   ],
+   [
+    "A relative wants to test",
+    "You may not examine them"
+   ],
+   [
+    "A VE cheats",
+    "Station license revoked, operator license suspended"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-ve-exams",
+  "config": {
+   "presets": [
+    {
+     "q": "E1E08",
+     "tab": "room",
+     "cand": "rel"
+    },
+    {
+     "q": "E1E07",
+     "tab": "room",
+     "brk": true,
+     "act": "stop"
+    },
+    {
+     "q": "E1E06",
+     "tab": "room"
+    },
+    {
+     "q": "E1E11",
+     "tab": "res",
+     "n": "3"
+    },
+    {
+     "q": "E1E10",
+     "tab": "res",
+     "n": "3"
+    },
+    {
+     "q": "E1E05",
+     "tab": "res",
+     "pass": false
+    },
+    {
+     "q": "E1E03",
+     "tab": "org",
+     "r": "vec"
+    },
+    {
+     "q": "E1E02",
+     "tab": "org",
+     "r": "vec"
+    },
+    {
+     "q": "E1E04",
+     "tab": "org",
+     "r": "ve"
+    },
+    {
+     "q": "E1E01",
+     "tab": "own",
+     "cost": "exam"
+    },
+    {
+     "q": "E1E09",
+     "tab": "own",
+     "honest": false
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "VE",
+   "how": "A person who gives the exam."
+  },
+  {
+   "term": "VEC",
+   "how": "The organization that coordinates exams and keeps the question pools."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E1E02",
+   "wrong": "The FCC",
+   "why": "The VECs keep the question pools."
+  },
+  {
+   "q": "E1E03",
+   "wrong": "A person who has volunteered to administer amateur operator license examinations",
+   "why": "That is a VE. The C is for coordinator, an organization."
+  },
+  {
+   "q": "E1E04",
+   "wrong": "The prospective VE must obtain accreditation from the FCC",
+   "why": "Accreditation comes from a VEC."
+  },
+  {
+   "q": "E1E05",
+   "wrong": "Destroy the application form",
+   "why": "It goes back to the examinee."
+  },
+  {
+   "q": "E1E06",
+   "wrong": "Only the VE session manager",
+   "why": "Every administering VE is responsible."
+  },
+  {
+   "q": "E1E07",
+   "wrong": "Warn the candidate that continued failure to comply will result in termination of the examination",
+   "why": "No warning step. End it immediately."
+  },
+  {
+   "q": "E1E10",
+   "wrong": "They must collect and send the documents directly to the FCC",
+   "why": "They go to the coordinating VEC."
+  }
+ ],
+ "questions": [
+  "E1E01",
+  "E1E02",
+  "E1E03",
+  "E1E04",
+  "E1E05",
+  "E1E06",
+  "E1E07",
+  "E1E08",
+  "E1E09",
+  "E1E10",
+  "E1E11"
+ ]
+}
