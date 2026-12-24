@@ -2,7 +2,7 @@
  "id": "technician-course",
  "exam": "technician",
  "title": "Technician course",
- "preview": "Units 1 to 4 are ready. The rest of the map shows what is coming.",
+ "preview": "Units 1 to 7 are ready. The rest of the map shows what is coming.",
  "units": [
   {
    "id": "waves",

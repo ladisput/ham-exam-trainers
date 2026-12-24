@@ -1,0 +1,84 @@
+{
+ "id": "digital-modes",
+ "minutes": 8,
+ "recap": [
+  "Packet, FT8 and Wi-Fi (IEEE 802.11) are all digital modes.",
+  "FT8 works when signals are far too weak for a voice.",
+  "ARQ: the receiver spots an error and asks for the data again.",
+  "PSK is phase shift keying. WSJT-X covers moonbounce, meteor scatter and weak-signal beacons."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Buried in noise",
+   "p": [
+    "The same weak signal, three ways to send it."
+   ],
+   "scene": "weak",
+   "goal": "Raise the noise until only FT8 gets through.",
+   "after": "FT8 sends a tiny message very slowly, again and again in a pattern a computer knows how to look for. People cross oceans with it on a few watts."
+  },
+  {
+   "t": "pool",
+   "q": "T8D02",
+   "why": "Low signal-to-noise means the signal is barely above the noise, or even under it. That's FT8's specialty."
+  },
+  {
+   "t": "say",
+   "h": "The software behind it",
+   "p": [
+    "FT8 comes in a free program called **WSJT-X**. One of its authors, Joe Taylor, has a Nobel Prize in physics.",
+    "It has other modes for even odder jobs: bouncing signals off the **moon** (Earth-Moon-Earth), off **meteor trails**, and sending weak-signal **beacons**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8D10",
+   "why": "All three."
+  },
+  {
+   "t": "play",
+   "h": "Never lose a word",
+   "p": [
+    "**Packet radio** cuts a message into pieces and sends them one by one."
+   ],
+   "scene": "arq",
+   "goal": "Send the message and watch the second packet.",
+   "after": "The receiver noticed the damage and asked again. That is **ARQ**, for automatic repeat request."
+  },
+  {
+   "t": "pool",
+   "q": "T8D11",
+   "why": "The receiver detects the error and requests it again."
+  },
+  {
+   "t": "say",
+   "h": "What's in a packet?",
+   "p": [
+    "More than the message. There is a **header** with the call sign it's going to, and a **checksum**, a number worked out from the data. If the number doesn't match at the far end, something got damaged."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8D08",
+   "why": "Header, checksum and automatic repeats. All three."
+  },
+  {
+   "t": "say",
+   "h": "Shifting the phase",
+   "p": [
+    "Computers can send ones and zeros by nudging a wave's timing, called its **phase**. Shift it for one, leave it for the other. That's **PSK**, phase shift keying."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8D06",
+   "why": "Phase shift keying."
+  },
+  {
+   "t": "pool",
+   "q": "T8D01",
+   "why": "IEEE 802.11 is the formal name for Wi-Fi, and that's digital too."
+  }
+ ]
+}

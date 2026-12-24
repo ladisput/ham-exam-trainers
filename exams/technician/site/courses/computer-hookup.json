@@ -1,0 +1,83 @@
+{
+ "id": "computer-hookup",
+ "minutes": 5,
+ "recap": [
+  "A digital-mode hookup carries three signals: receive audio, transmit audio and transmitter keying.",
+  "The radio's speaker output goes to the computer's line in.",
+  "For FT8, the radio's audio connects to a computer running the software."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "FT8 sounds like someone whistling. Knowing that, how does the computer read it?",
+   "a": [
+    "Through a special FT8 antenna",
+    "By listening to the radio's audio",
+    "Through the power cable"
+   ],
+   "c": 1,
+   "why": "To the computer, a digital mode is just sound. It listens to the radio, and whistles back."
+  },
+  {
+   "t": "play",
+   "h": "Connect the two",
+   "p": [
+    "Three connections make a digital station."
+   ],
+   "scene": "wires",
+   "goal": "Join each radio connection to the right one on the computer.",
+   "after": "Out goes to in, both ways. The third wire presses the transmit button for you.",
+   "cfg": {
+    "heads": [
+     "Radio",
+     "Computer"
+    ],
+    "shuffle": [
+     2,
+     0,
+     1
+    ],
+    "pairs": [
+     [
+      "Speaker out",
+      "Line in",
+      "The computer can hear now."
+     ],
+     [
+      "Microphone in",
+      "Line out",
+      "The computer can whistle back."
+     ],
+     [
+      "Push to talk",
+      "Keying signal",
+      "The computer can press the button."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T4A07",
+   "why": "Speaker **out** to line **in**. An output always feeds an input."
+  },
+  {
+   "t": "pool",
+   "q": "T4A06",
+   "why": "Hear, speak, press the button: receive audio, transmit audio, keying."
+  },
+  {
+   "t": "say",
+   "h": "One cable these days",
+   "p": [
+    "Many newer radios have a USB socket that carries all three at once. Inside that one cable, the same three signals are at work."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T4A04",
+   "why": "The radio's audio goes to a computer running FT8 software. No website and no special box."
+  }
+ ]
+}

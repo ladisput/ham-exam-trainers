@@ -1,0 +1,103 @@
+{
+ "id": "ohms-law",
+ "minutes": 8,
+ "recap": [
+  "More voltage, more current. More resistance, less current.",
+  "E is voltage, I is current, R is resistance (in ohms, Ω).",
+  "E = I × R, I = E ÷ R, R = E ÷ I. Cover the letter you want in the triangle."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Push against squeeze",
+   "p": [
+    "Voltage pushes. Resistance squeezes. The current is whatever gets through."
+   ],
+   "scene": "ohm",
+   "goal": "Make exactly 2 amps flow.",
+   "after": "There are many right answers. 12 volts with 6 ohms, 20 with 10, 4 with 2. Each time, the volts divided by the ohms is 2.",
+   "cfg": {
+    "v": 12,
+    "r": 20,
+    "goal": 2,
+    "win": [
+     12,
+     6
+    ]
+   }
+  },
+  {
+   "t": "say",
+   "h": "You just discovered Ohm's law",
+   "p": [
+    "**Current = voltage ÷ resistance.** That's the whole thing.",
+    "Engineers use one letter each. **E** is voltage, for electromotive force. **I** is current, for intensity. **R** is resistance, and it's measured in ohms. The symbol for ohms is Ω."
+   ],
+   "formula": "I = E ÷ R"
+  },
+  {
+   "t": "pool",
+   "q": "T5D01",
+   "why": "Current is the push divided by the squeeze."
+  },
+  {
+   "t": "say",
+   "h": "One picture, three formulas",
+   "p": [
+    "You don't have to memorize three formulas. Remember one triangle with **E on top**, and I and R side by side below.",
+    "Cover the one you want. If the two left over are side by side, multiply. If one sits above the other, divide."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Use the triangle",
+   "p": [],
+   "scene": "tri",
+   "goal": "Cover each letter once.",
+   "after": "E on top. That is the only thing to remember.",
+   "cfg": {
+    "top": "E",
+    "left": "I",
+    "right": "R",
+    "names": {
+     "E": "Voltage (E)",
+     "I": "Current (I)",
+     "R": "Resistance (R)"
+    }
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T5D02",
+   "why": "Cover E: I and R are side by side, so multiply."
+  },
+  {
+   "t": "pool",
+   "q": "T5D03",
+   "why": "Cover R: E is above I, so divide."
+  },
+  {
+   "t": "say",
+   "h": "Now with numbers",
+   "p": [
+    "How much voltage is there across a 2 ohm resistor carrying half an amp?",
+    "You want E. Cover it. That leaves I × R, which is 0.5 × 2 = **1 volt**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5D10",
+   "why": "0.5 × 2 = 1."
+  },
+  {
+   "t": "pool",
+   "q": "T5D11",
+   "why": "1 × 10 = 10."
+  },
+  {
+   "t": "pool",
+   "q": "T5D12",
+   "why": "2 × 10 = 20. Double the current and you double the voltage."
+  }
+ ]
+}

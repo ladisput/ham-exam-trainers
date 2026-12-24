@@ -116,10 +116,10 @@ SCENES.wires=(el,done,{cfg:C})=>{
   addEventListener('resize',draw);return()=>removeEventListener('resize',draw);
 };
 
-/* find: tap the named part of an exam figure. cfg {fig, find:[[x%,y%,name,how to spot it]]} */
+/* find: tap the named part of an exam figure. cfg {fig, view:[centre x%, centre y%, zoom], find:[[x%,y%,name,how to spot it,number]]} */
 SCENES.find=(el,done,{cfg:C})=>{
-  let i=0;const F=C.find;
-  el.innerHTML=`<p class="cfind"></p><div class="fig cfig"><img src="fig/${C.fig}" alt="Exam figure ${C.fig.slice(0,3).toUpperCase()}">${F.map((f,k)=>`<button data-s="${k}" style="left:${f[0]}%;top:${f[1]}%" aria-label="Part ${f[4]}"></button>`).join('')}</div><p class="csay" aria-live="polite"></p>`;
+  let i=0;const F=C.find,V=C.view;
+  el.innerHTML=`<p class="cfind"></p><div class="fig cfig"><div style="width:${V[2]*100}%;height:${V[2]*100}%;left:${50-V[0]*V[2]}%;top:${50-V[1]*V[2]}%"><img src="fig/${C.fig}" alt="Exam figure ${C.fig.slice(0,3).toUpperCase()}">${F.map((f,k)=>`<button data-s="${k}" style="left:${f[0]}%;top:${f[1]}%" aria-label="Part ${f[4]}"></button>`).join('')}</div></div><p class="csay" aria-live="polite"></p>`;
   const say=el.querySelector('.csay'),show=()=>{el.querySelector('.cfind').innerHTML=i<F.length?`Tap the <b>${F[i][2]}</b><span>${F[i][3]}</span>`:'<b>Found them all</b><span>You can read this drawing.</span>'};
   el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(i>=F.length)return;const k=+b.dataset.s;if(k===i){b.classList.add('ok');b.disabled=true;say.textContent=`Number ${F[k][4]} is the ${F[k][2]}.`;i++;show();if(i===F.length)done()}else{say.textContent=`That one is the ${F[k][2]}.`;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});show();
 };
