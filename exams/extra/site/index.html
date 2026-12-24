@@ -5396,6 +5396,74 @@ WIDGETS['x-admittance']=(el,c)=>{
       Math.abs(s.a)===90?['E5B05','This is pure reactance. Turned into susceptance, its magnitude <b>is replaced by its reciprocal</b>.']:['','Set the angle to 90° or -90° for pure reactance.']]};
   }});
 };
+/* x-antenna-basics: gain vs. an isotropic radiator, efficiency from two resistances, a ground-mounted vertical's radials and soil,
+   a dipole's height (feed impedance and ground reflection), and the first Fresnel zone.
+   presets: tab iso|eff|rad|hgt|fr, g dBi, Rr, Rl ohms, n radials, soil poor|avg|good, h wavelengths, b GHz, km */
+WIDGETS['x-antenna-basics']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res}=XG,rad=Math.PI/180;
+  const Q=(f,a,b,n=160)=>{let s=0,h=(b-a)/n;for(let i=0;i<n;i++)s+=f(a+(i+.5)*h);return s*h},Ci=x=>.5772157+Math.log(x)+Q(t=>(Math.cos(t)-1)/t,0,x,60+Math.ceil(x*8));
+  const Rd=h=>{const d=2*h,q=Math.hypot(d,.5),p=2*Math.PI;return 73.1-30*(2*Ci(p*d)-Ci(p*(q+.5))-Ci(p*(q-.5)))},curve=Array.from({length:61},(_,i)=>{const h=.05+i*.0325;return[h,Rd(h)]});
+  lab(el,c,{title:'Where does the power go?',lead:'An antenna can only aim the power it is given, or waste it. Slide the gain, the losses and the ground.',
+  tabs:{iso:'Gain',eff:'Efficiency',rad:'Radials',hgt:'Height',fr:'Fresnel zone'},D:{g:9,Rr:36,Rl:12,n:4,soil:'avg',h:.5,b:2.4,km:10},h:s=>({iso:190,eff:130,rad:176,hgt:190,fr:150})[s.tab],
+  ui:[{k:'g',t:'Antenna gain',min:0,max:12,step:.5,tab:'iso',u:v=>v===0?'0 dBi (isotropic)':fmt(v,3)+' dBi'},{k:'Rr',t:'Radiation resistance',min:1,max:100,tab:'eff',u:v=>v+' Ω'},{k:'Rl',t:'Loss resistance',min:0,max:100,tab:'eff',u:v=>v+' Ω'},
+    {k:'n',t:'Ground radials',min:0,max:60,tab:'rad',u:v=>v},{k:'soil',opts:{poor:'Rocky, dry soil',avg:'Average soil',good:'Wet, conductive soil'},tab:'rad'},{k:'h',t:'Antenna height',min:.05,max:2,step:.05,tab:'hgt',u:v=>fmt(v,3)+' wavelength'},
+    {k:'b',opts:{'0.9':'900 MHz','2.4':'2.4 GHz','3.4':'3.4 GHz','5.8':'5.8 GHz'},tab:'fr'},{k:'km',t:'Path length',min:1,max:20,tab:'fr',u:v=>v+' km'}],
+  draw(s){
+    if(s.tab==='iso'){
+      const G=10**(s.g/10),cx=s.g>3?104:120,cy=92,k=25,rr=t=>k*Math.sqrt(G*((1+Math.cos(t))/2)**(G-1));let d='';for(let i=0;i<=180;i++){const t=(i*2-180)*rad,r=rr(t);d+=(i?'L':'M')+(cx+r*Math.cos(t)).toFixed(1)+' '+(cy-r*Math.sin(t)).toFixed(1)}
+      return{g:P(d+'Z','red',2.5,'','badbg')+`<circle cx="${cx}" cy="${cy}" r="${k}" style="fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:5 3"/>`+C(cx,cy,3,'ink')+T(16,20,'dashed: isotropic, 0 dBi','start','blue',12)+T(16,36,'red: this antenna','start','red',12)+T(16,166,'power in: 100 W each','start','ink',12)+T(16,182,'power radiated: 100 W each','start','ok',12),alt:'Pattern of an antenna against an isotropic radiator',
+        eq:{_:`${fmt(s.g,3)} dBi: ${fmt(G,3)} times as strong straight ahead`,E9B07:'Total radiated power: <em>the same</em>',E9A01:'Isotropic: <em>equal in all directions</em>'},say:[
+        ['E9A01','The dashed ball is an isotropic radiator: <b>a hypothetical, lossless antenna having equal radiation intensity in all directions, used as a reference for antenna gain</b>. Nobody can build one. The i in dBi is for isotropic.'],
+        ['E9B07','Give both 100 W and both radiate 100 W: <b>they are the same</b>. Gain only squeezes the power into one direction by taking it from the others, like a lamp with a reflector.']]};
+    }
+    if(s.tab==='eff'){
+      const t=s.Rr+s.Rl,e=s.Rr/t,w=260;return{g:R(20,34,w*e,40,'red')+R(20+w*e,34,w*(1-e),40,'mute',0,.6)+T(20,24,`radiated ${fmt(100*e,3)} W`,'start','red',13)+T(280,24,`heat ${fmt(100*(1-e),3)} W`,'end','mute',13)+T(20,94,`radiation ${s.Rr} Ω`,'start','ink',12)+T(280,94,`loss ${s.Rl} Ω`,'end','ink',12)+T(150,118,'100 W delivered to the antenna'),alt:'Power split between radiation and heat',
+        eq:`${s.Rr} / (${s.Rr} + ${s.Rl}) = <em>${fmt(100*e,3)}%</em>`,say:[['E9A09','Antenna efficiency is <b>radiation resistance divided by total resistance</b>. Total means radiation plus loss, so it can never come out above 100%.'],['','Both resistances carry the same current, so the power splits in the ratio of the ohms.']]};
+    }
+    if(s.tab==='rad'){
+      const k={poor:2.2,avg:1,good:.45}[s.soil],lo=1+k*28/(1+s.n/6),e=36/(36+lo),cx=108,cy=104;
+      let g=`<ellipse cx="${cx}" cy="${cy}" rx="96" ry="34" style="fill:#b48a5a;opacity:${{poor:.25,avg:.42,good:.65}[s.soil]}"/>`;for(let i=0;i<s.n;i++){const a=2*Math.PI*i/s.n;g+=L(cx,cy,cx+88*Math.cos(a),cy+30*Math.sin(a),'blue',s.n>30?.9:1.4)}
+      g+=L(cx,cy,cx,20,'red',4)+C(cx,cy,4,'ink');const y=e*110;g+=R(236,20,28,110,'line',2)+R(236,130-y,28,y,'ok',2)+T(250,148,fmt(e*100,2)+'%','middle','ink',14)+T(250,164,'efficiency')+T(cx,160,s.n?`${s.n} radials on ${{poor:'poor',avg:'average',good:'conductive'}[s.soil]} soil`:'no radials: soil carries it all','middle','ink',12);
+      return{g,alt:'Ground-mounted vertical with radials',eq:{_:`Ground loss about ${fmt(lo,2)} Ω, <em>${fmt(e*100,2)}%</em> efficient`,E9A11:'It comes down to the <em>soil</em>'},say:[
+        ['E9A10','A quarter-wave vertical is half an antenna. The return current flows in the ground, so <b>installing a ground radial system</b> gives it copper to travel in instead of dirt.'],
+        ['E9A11','What the current meets in the dirt depends on <b>soil conductivity</b>, and that determines the ground losses. Switch soils with no radials, then with 60: radials make the soil matter less.'],['','Loss ohms here are typical values for illustration.']]};
+    }
+    if(s.tab==='hgt'){
+      const X=h=>44+(h-.05)*121,Y=r=>172-r*.92,r=Rd(s.h),gy=172,hy=0;let g=R(44,72,236,100,'face',3,1,'line',1)+L(44,Y(73),280,Y(73),'mute',1,'4 3')+P(curve.map(([h,v],i)=>(i?'L':'M')+X(h).toFixed(1)+' '+Y(v).toFixed(1)).join(''))+C(X(s.h),Y(r),6,'red','card')+[0,50,100].map(v=>T(40,Y(v)+4,v,'end')).join('')+T(278,Y(73)+13,'73 Ω in free space','end','mute',10)+[.5,1,1.5,2].map(h=>T(X(h),186,h+' λ')).join('');
+      const y=50-Math.min(1.2,s.h)*30;g+=R(44,54,236,6,'#b48a5a',0,.5)+L(70,y,110,y,'red',3.5);const gx=92+(54-y)/.35,rx=Math.min(250,92+(y-4)/.35),bx=Math.min(262,gx+143);g+=A(92,y,rx,y-(rx-92)*.35,'red',1.6)+L(92,y,gx,54,'blue',1.6)+A(gx,54,bx,54-(bx-gx)*.35,'blue',1.6)+T(284,69,'ground reflection','end','blue',10);
+      return{g,alt:'Dipole over ground: feed impedance against height',eq:{_:`${fmt(s.h,3)} λ up: <em>${fmt(r,3)} Ω</em>`,E9A05:'Direct plus reflected: <em>ground gain</em>'},say:[
+        ['E9A04','<b>Antenna height</b> changes the feed point impedance, because the wave that bounces off the ground comes back and hits the antenna. Your feed line, tuner and power level cannot change what the antenna itself is.'],
+        ['E9A05','Ground gain is <b>an increase in signal strength from ground reflections in the environment of the antenna</b>. Where the blue ray lands in step with the red one, they add. It has nothing to do with a ground wire.'],['','A half-wave dipole over perfect ground.']]};
+    }
+    const f=+s.b,r=8.656*Math.sqrt(s.km/f),y=r*1.9,bh=62;
+    return{g:`<ellipse cx="150" cy="${bh}" rx="118" ry="${Math.max(2,y)}" style="fill:var(--blue);opacity:.2"/><ellipse cx="150" cy="${bh}" rx="118" ry="${Math.max(2,y)}" style="fill:none;stroke:var(--blue);stroke-width:1.5"/>`+L(32,bh,268,bh,'red',1.5,'5 3')+L(32,bh,32,126,'ink',3)+L(268,bh,268,126,'ink',3)+L(14,126,286,126,'#7a9a6a',4)+T(150,144,`widest point: ${fmt(2*r,2)} m across`,'middle','ink',12),alt:'First Fresnel zone',
+      eq:{_:`${f<1?'900 MHz':f+' GHz'}: radius <em>${fmt(r,2)} m</em>`},say:[['E9A08',`The first Fresnel zone is the football of space a signal needs clear, not just the straight line. Higher frequency, smaller zone, so of these bands <b>5.8 GHz</b> has the smallest.`],['','Path length swells every band alike. For the exam, look for the highest frequency.']]};
+  }});
+};
+/* x-antenna-modeling: a half-wave wire cut into segments (current steps, computed impedance), and a pattern worked out at a chosen distance from the antenna.
+   presets: tab mom|far, n segments per half wavelength, d distance in wavelengths */
+WIDGETS['x-antenna-modeling']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,rad=Math.PI/180,N=9;
+  const pat=d=>{const o=[];for(let a=0;a<360;a+=3){let x=0,y=0;const px=d*Math.cos(a*rad),py=d*Math.sin(a*rad);for(let i=0;i<N;i++){const q=(i-(N-1)/2)*.5,r=Math.max(.25,Math.hypot(px,py-q)),k=2*Math.PI*r;x+=Math.cos(k)*d/r;y+=Math.sin(k)*d/r}o.push(Math.hypot(x,y))}const m=Math.max(...o);return o.map(v=>v/m)},ref=pat(4000);
+  lab(el,c,{title:'Inside the modeling program',lead:'Antenna software chops the wire into pieces and adds up what each piece radiates. Change the number of pieces, then the distance you look from.',
+  tabs:{mom:'Cut the wire',far:'Step back'},D:{n:6,d:2},h:s=>s.tab==='mom'?170:200,
+  ui:[{k:'n',t:'Segments per half wavelength',min:2,max:40,tab:'mom',u:v=>v},{k:'d',t:'Distance from the antenna',min:2,max:300,log:1,tab:'far',u:v=>fmt(v,2)+' wavelengths'}],
+  draw(s){
+    if(s.tab==='mom'){
+      const n=s.n,w=240/n,I=x=>Math.sin(Math.PI*(x-30)/240),ok=n>=10,z=73*(1+(n%2?1:-1)*2.6/(n*n)*(n<10?2.2:1));let g='';
+      for(let i=0;i<n;i++){const x=30+i*w,h=88*I(x+w/2);g+=R(x,104-h,w,h,'blue',0,.35,'blue',1)+R(x+.6,112,Math.max(1,w-1.2),7,'ink')}
+      g+=P(plot(x=>104-88*I(x),30,270),'red',2,'5 3')+T(30,136,'the wire, in segments','start','ink',12)+T(270,136,'red: true current','end','red',12)+T(150,160,`feed point impedance (illustration): ${ok?'about ':''}${fmt(z,3)} Ω`,'middle',ok?'ok':'red',13);
+      return{g,alt:n+' segments',eq:{_:`${n} segments: <em>${ok?'good enough':'too coarse'}</em>`,E9B09:'<em>Method of Moments</em>'},ok:ok?'The steps follow the true current closely.':'',no:ok?'':'Fewer than 10 per half wavelength: do not trust the impedance.',say:[
+        ['E9B10','Each blue block is flat on top. That is the principle: <b>a wire is modeled as a series of segments, each having a uniform value of current</b>. Current, not voltage.'],
+        ['E9B09','The usual analysis for modeling antennas is the <b>Method of Moments</b>. NEC, the engine inside most antenna programs, works this way.'],
+        ['E9B11','Below 10 segments per half wavelength the steps get so crude that <b>the computed feed point impedance may be incorrect</b>. The numbers shown illustrate the effect; a free-space dipole is about 73 Ω.']]};
+    }
+    const p=pat(s.d),err=Math.sqrt(p.reduce((q,v,i)=>q+(v-ref[i])**2,0)/p.length),far=s.d>=32,cx=110,cy=100,K=86,path=o=>o.map((v,i)=>(i?'L':'M')+(cx+K*v*Math.cos(i*3*rad)).toFixed(1)+' '+(cy-K*v*Math.sin(i*3*rad)).toFixed(1)).join('')+'Z';
+    return{g:C(cx,cy,K,'face','line',1)+P(path(ref),'mute',1.8,'4 3')+P(path(p),'red')+L(cx,cy-7,cx,cy+7,'ink',4)+T(206,66,'red: shape','start','red',12)+T(206,82,'at this distance','start','red',12)+T(206,110,'dashed: final','start','mute',12)+T(206,126,'shape','start','mute',12)+T(206,160,far?'far field':'too close','start',far?'ok':'red',14),alt:'Pattern shape at a distance',
+      eq:far?'<em>Far field</em>: the shape has settled':'Still changing shape',ok:far?'Go farther and nothing changes but strength.':'',no:far?'':'Move away and watch the red line shift.',say:[
+      ['E9B08','The far field is <b>the region where the shape of the radiation pattern no longer varies with distance</b>. The signal still gets weaker out there, but the lobes stay put.'],['','This is an array 4 wavelengths long. Up close, its near and far ends are at different distances from you, so the parts do not add up the same way.']]};
+  }});
+};
 /* x-aprs: a packet hopping between digipeaters while the path counts down, a beacon frame against a connected exchange, and a balloon whose reach grows with height.
    presets: tab path|frame|bal, n hops asked 1-3, h hops used 0-3, fr ui|con, alt thousands of feet */
 WIDGETS['x-aprs']=(el,c)=>{
@@ -5429,6 +5497,38 @@ WIDGETS['x-aprs']=(el,c)=>{
     [-420,-250,-90,120,290,400].forEach(v=>{const on=Math.abs(v)<=mi,px=x(v),py=132+Math.pow((px-150)/150,2)*13;g+=L(px,py,px,py-14,on?'ok':'line',2.5)+C(px,py-16,3.5,on?'ok':'line')});
     g+=C(150,y,10,'red')+L(150,y+10,150,y+18,'ink',1)+R(146,y+16,8,6,'ink',1)+T(168,y+4,`${fmt(ft)} ft`,'start','ink',12)+T(150,164,`heard about ${fmt(mi,2)} miles away in every direction`);
     return{g,eq:'Tracked live with <em>APRS</em>',say:[['E2D04','Balloons carrying amateur radio transmitters are tracked in real time with <b>APRS</b>: every minute or so the balloon sends its GPS position, and every station in range puts it on a map.'],['','Slide the balloon up. Height is reach, so a tiny transmitter covers several states. (Green towers hear it.)']]};
+  }});
+};
+/* x-dish-yagi: parabolic dish gain against frequency, two Yagis fed with a phase difference, and a two-element Yagi whose parasitic element you cut (worked from mutual impedance).
+   presets: tab dish|cir|ygi, f GHz, D meters, arr cross|par, ph degrees, pct = parasitic length against resonance, sp spacing, mhz */
+WIDGETS['x-dish-yagi']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,rad=Math.PI/180;
+  const Q=(f,a,b,n)=>{let s=0,h=(b-a)/n;for(let i=0;i<n;i++)s+=f(a+(i+.5)*h);return s*h},Ci=x=>.5772157+Math.log(x)+Q(t=>(Math.cos(t)-1)/t,0,x,90),Si=x=>Q(t=>Math.sin(t)/t,0,x,90),M=d=>{const p=2*Math.PI,q=Math.hypot(d,.5),u=[p*d,p*(q+.5),p*(q-.5)];return[30*(2*Ci(u[0])-Ci(u[1])-Ci(u[2])),-30*(2*Si(u[0])-Si(u[1])-Si(u[2]))]};
+  const two=(d,pct)=>{const X=pct*13,[r,x]=M(d),D=73*73+X*X,a=-(r*73+x*X)/D,b=-(x*73-r*X)/D,Pw=73*(1+a*a+b*b)+2*r*a;return{ph:Math.atan2(b,a)/rad,g:t=>{const w=2*Math.PI*d*Math.cos(t),k=Math.cos(w),q=Math.sin(w);return 73*((1+a*k-b*q)**2+(a*q+b*k)**2)/Pw}}},dB=v=>10*Math.log10(v);
+  lab(el,c,{title:'Dish, twist, trim',lead:'Double a dish\'s frequency, feed two crossed Yagis out of step, or trim a Yagi element and watch the beam swing.',
+  tabs:{dish:'Dish',cir:'Crossed Yagis',ygi:'Yagi elements'},D:{f:2,D:1,arr:'cross',ph:90,pct:3,sp:.2,mhz:14.2},h:s=>s.tab==='ygi'?226:176,
+  ui:[{k:'f',t:'Frequency',min:1,max:12,log:1,tab:'dish',u:v=>fmt(v,3)+' GHz'},{k:'D',t:'Dish diameter',min:.5,max:3,step:.1,tab:'dish',u:v=>fmt(v,2)+' m'},{k:'arr',opts:{cross:'Crossed, same boom',par:'Parallel'},tab:'cir'},{k:'ph',t:'Phase between the two feeds',min:0,max:90,step:5,tab:'cir',u:v=>v+'°'},
+    {k:'pct',t:'Second element, against resonant length',min:-8,max:8,step:.5,tab:'ygi',u:v=>v===0?'resonant':`${Math.abs(v)}% ${v>0?'longer':'shorter'}`},{k:'sp',t:'Element spacing',min:.1,max:.25,step:.01,tab:'ygi',u:v=>fmt(v,2)+' wavelength'},{k:'mhz',t:'Frequency',min:14,max:150,log:1,tab:'ygi',u:v=>fmt(v,3)+' MHz'}],
+  draw(s){
+    if(s.tab==='dish'){
+      const G=f=>20*Math.log10(Math.PI*s.D*f/.299792),g1=G(s.f),bw=f=>70*.299792/f/s.D,beam=(cy,f,cl)=>{const w=Math.min(60,bw(f))/2*rad,n=Math.log(.5)/Math.log(Math.cos(w));let d='M62 '+cy;for(let i=-60;i<=60;i++){const a=i/60*Math.min(1.5,w*2.6),r=150*Math.cos(a)**(n/1);d+=`L${(62+r*Math.cos(a)).toFixed(1)} ${(cy-r*Math.sin(a)).toFixed(1)}`}return P(`M46 ${cy-26} Q74 ${cy} 46 ${cy+26}`,'ink',4)+P(d+'Z',cl,2)};
+      return{g:beam(46,s.f,'blue')+beam(130,2*s.f,'red')+T(286,18,`${fmt(s.f,3)} GHz: ${fmt(g1,3)} dBi`,'end','blue',12)+T(286,102,`${fmt(2*s.f,3)} GHz: ${fmt(g1+6.02,3)} dBi`,'end','red',12)+T(286,168,'same dish, double the frequency','end'),alt:'Dish beam at two frequencies',eq:'Double the frequency: <em>+6 dB</em>',say:[
+        ['E9D01','Gain follows the dish\'s area measured in square wavelengths. Halve the wavelength and the dish is twice as wide and twice as tall: 4 times the area, which is <b>6 dB</b>.'],['','Move either slider. The two gains change, the gap between them never does.']]};
+    }
+    if(s.tab==='cir'){
+      const x=s.arr==='cross',cx=218,cy=78,K=52,y=(X,Y,r)=>L(X-r,Y,X+r,Y,'red',3.5);let g=x?L(38,78,122,78,'red',4)+L(80,36,80,120,'blue',4)+C(80,78,5,'ink'):L(38,52,122,52,'red',4)+L(38,104,122,104,'blue',4)+C(80,52,4,'ink')+C(80,104,4,'ink');g+=T(80,142,'looking down the boom')+C(cx,cy,K+6,'face','line',1);
+      let d='';for(let a=0;a<=360;a+=5){const u=x?K*Math.cos(a*rad):K*Math.cos(a*rad)*.5+K*Math.cos((a-s.ph)*rad)*.5,v=x?K*Math.cos((a-s.ph)*rad):0;d+=(d?'L':'M')+(cx+u).toFixed(1)+' '+(cy-v).toFixed(1)}g+=P(d,'red',3)+T(cx,150,'path of the electric field');
+      const ok=x&&s.ph===90;return{g,alt:'Two Yagis and the field they make',eq:ok?'The field turns: <em>circular</em>':x?(s.ph===0?'Linear, tilted 45°':'Elliptical'):'Still <em>linear</em>',ok:ok?'Equal strength, at right angles, 90 degrees apart in time.':'',no:x?'':'Parallel elements can only make a field in one line, whatever the phase.',say:[
+        ['E9D02','For circular polarization, <b>arrange two Yagis on the same axis and perpendicular to each other, with the driven elements at the same point on the boom, and feed them 90 degrees out of phase</b>. You need both 90s: one in space, one in time.'],['','Take away either one: slide the phase to 0, or make the Yagis parallel.']]};
+    }
+    const Y=two(s.sp,s.pct),fw=dB(Y.g(0)),bk=dB(Y.g(Math.PI)),dir=s.pct<0,cx=150,cy=74,K=62;let g=C(cx,cy,K*1.02,'face','line',1),d='';const mx=Math.max(Y.g(0),Y.g(Math.PI),1.64);for(let a=0;a<360;a+=3){const t=a*rad,r=K*Math.sqrt(Y.g(t)/mx)*Math.abs(Math.cos(Math.PI/2*Math.sin(t))/(Math.abs(Math.cos(t))<.01?1e9:Math.cos(t)));d+=(d?'L':'M')+(cx+r*Math.cos(t)).toFixed(1)+' '+(cy-r*Math.sin(t)).toFixed(1)}
+    const e=s.sp*100,l=24;g+=P(d+'Z','red',2.2,'','badbg')+L(cx,cy-l,cx,cy+l,'ink',4)+L(cx+e,cy-l*(1+s.pct/25),cx+e,cy+l*(1+s.pct/25),'blue',4)+T(18,20,'driven','start','ink',12)+T(282,20,'second element','end','blue',12)+T(18,152,`${fw>=bk?'→':'←'} best ${fmt(Math.max(fw,bk),2)} dB over a dipole`,'start','red',12)+T(282,152,s.pct>0?'a reflector':s.pct<0?'a director':'','end','blue',12);
+    const bestR=Math.max(...[1,2,3,4,5,6].map(p=>dB(two(s.sp,p*.5).g(Math.PI)))),bestD=Math.max(...[1,2,3,4,5,6,7,8].map(p=>dB(two(s.sp,-p).g(0))));
+    [['best reflector',bestR,'ink'],['best director',bestD,'mute']].forEach(([t,v,k],i)=>g+=T(112,180+i*20,t,'end','ink',12)+R(118,170+i*20,v*24,13,k==='ink'?'ok':'mute',2)+T(124+v*24,181+i*20,fmt(v,2)+' dB','start','ink',12));g+=T(150,220,`at ${fmt(s.sp,2)} wavelength spacing`);
+    return{g,alt:'Two-element Yagi',eq:{_:s.pct>0?'Longer: <em>pushes the beam away</em>':s.pct<0?'Shorter: <em>pulls the beam its way</em>':'Resonant element',E9D05:`Driven element: <em>1/2 wavelength</em>`,E9D11:'Reflector: <em>higher gain</em>',E9D12:`Phase of its current: <em>${Math.round(Y.ph)}°</em>`},say:[
+      ['E9D12',`Trimming the element changes the phase of the current induced in it, now ${Math.round(Y.ph)}°. Cutting parasitic elements longer or shorter than resonance is <b>control of phase shift</b>, and phase decides which way the signals add.`],
+      ['E9D11',`Compare the two bars. At normal spacing (about 0.15 to 0.2 wavelength) the best reflector beats the best director, so two-element Yagis use a reflector: <b>higher gain</b>.`],
+      ['E9D05',`The driven element is about <b>1/2 wavelength</b>: near ${fmt(468/s.mhz,3)} ft at ${fmt(s.mhz,3)} MHz. A quarter wave is a vertical, and 234 / f is the quarter-wave formula.`]]};
   }});
 };
 /* x-ducts-aurora: a microwave duct under a temperature inversion, the auroral oval against the K index, and geographic vs. radio horizon.
@@ -5759,6 +5859,27 @@ WIDGETS['x-phase-angle']=(el,c)=>{
       rlc&&['','Two steps, in order. First the winner: XL bigger means voltage leads, XC bigger means it lags. Then the size, with the arctangent.']]};
   }});
 };
+/* x-phased-verticals: two quarter-wave verticals seen from above, spacing and phase sliders, live pattern.
+   presets: sp spacing in wavelengths, ph phase degrees */
+WIDGETS['x-phased-verticals']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,rad=Math.PI/180;
+  lab(el,c,{title:'Steer it with a delay',lead:'Two identical verticals, seen from above. Change how far apart they stand and how late the second one is fed.',
+  D:{sp:.5,ph:45},h:244,ui:[{k:'sp',t:'Spacing',min:.125,max:1,step:.125,u:v=>({.25:'1/4',.5:'1/2',.75:'3/4',.125:'1/8',.375:'3/8',.625:'5/8',.875:'7/8',1:'1'})[v]+' wavelength'},{k:'ph',t:'Phase of the second antenna',min:0,max:180,step:15,u:v=>v?v+'° behind':'in phase'}],
+  draw(s){
+    const F=a=>Math.abs(Math.cos((2*Math.PI*s.sp*Math.cos(a*rad)-s.ph*rad)/2)),cx=150,cy=112,K=92,o=[];for(let a=0;a<360;a+=2)o.push(F(a));const m=Math.max(...o);
+    let g=C(cx,cy,K,'face','line',1)+L(40,cy,260,cy,'mute',1.2,'4 4')+P(o.map((v,i)=>(i?'L':'M')+(cx+K*v/m*Math.cos(i*2*rad)).toFixed(1)+' '+(cy-K*v/m*Math.sin(i*2*rad)).toFixed(1)).join('')+'Z','red',2.5,'','badbg');
+    const q=s.sp*42;g+=C(cx-q,cy,6,'ink','card')+C(cx+q,cy,6,'blue','card')+T(cx-q,cy+20,'1','middle','ink',12)+T(cx+q,cy+20,'2','middle','blue',12)+T(263,cy+4,'axis','start')+T(150,14,'broadside')+T(150,222,'broadside')+T(150,239,'relative strength in each direction');
+    const f0=F(0)/m,f1=F(180)/m,b=F(90)/m,ax=Math.min(f0,f1);
+    const kind=s.sp===.5&&s.ph===0?'bs':s.sp===.5&&s.ph===180?'ef':s.sp===.25&&s.ph===90?'cd':Math.abs(f0-f1)>.75?'one':ax<.2&&b>.9?'bs':b<.2&&ax>.9?'ef':Math.min(...o)/m>.7?'om':'';
+    const nm={bs:'<em>Figure-eight, broadside</em>',ef:'<em>Figure-eight along the axis</em>',cd:'<em>Cardioid</em>: one direction',one:'Mostly one direction',om:'Close to omni-directional','':'Something in between'}[kind];
+    return{g,alt:'Pattern of two phased verticals',eq:{_:nm,E9E11:'Phasing <em>controls the pattern</em>'},say:[
+      kind==='ef'&&['E9C01','1/2 wavelength apart, 180 degrees out of phase. Along the line, half a wave of travel undoes the half-cycle delay, so the two add: <b>a figure-eight oriented along the axis of the array</b>. Broadside they arrive together but opposite, and cancel.'],
+      kind==='cd'&&['E9C02','1/4 wavelength apart, 90 degrees out of phase. One way the delay and the travel cancel out and the signals add; the other way they pile up to 180 degrees and vanish. The heart shape is a <b>cardioid</b>.'],
+      kind==='bs'&&['E9C03','1/2 wavelength apart, in phase. Broadside, both are the same distance away and add. Along the line, one is half a wave late and cancels: <b>a figure-eight broadside to the axis of the array</b>.'],
+      ['E9E11','That is why an array has several driven elements connected through phasing lines: <b>to control the antenna\'s radiation pattern</b>. No tower rotates; only the delay changes.'],
+      !kind&&['','Find the three exam patterns: 1/2 wave in phase, 1/2 wave at 180°, 1/4 wave at 90°.']]};
+  }});
+};
 /* x-q-bandwidth: response curve with half-power points; Q from the bandwidth, from R and X (series and parallel), and an antenna's SWR curve.
    presets: tab bw|rx|ant, f MHz, Q, kind ser|par, R, X ohms */
 WIDGETS['x-q-bandwidth']=(el,c)=>{
@@ -5792,6 +5913,45 @@ WIDGETS['x-q-bandwidth']=(el,c)=>{
     const wx=Math.min(120,half),Y=v=>140-(v-1)*24;
     return{g:R(40,14,240,128,'face',4,1,'line',1)+R(160-wx,14,2*wx,128,'ok',0,.12)+P(plot(x=>Y(sw(x)),40,280,300))+L(40,Y(2),280,Y(2),'mute',1,'4 3')+[1,2,3,5].map(v=>T(35,Y(v)+4,v+':1','end')).join('')+T(40,160,'frequency, 5% either side','start')+T(280,160,'green: SWR below 2:1','end','ok',12),
       eq:`SWR under 2:1 across <em>${fmt(70.7/s.Q,2)}%</em> of the frequency`,say:[['E9D08',`As an antenna's Q goes up, its <b>SWR bandwidth decreases</b>: it matches on one spot and gets away from you as you tune.`],['','Same rule as any tuned circuit. High Q is sharp, low Q is broad.']]};
+  }});
+};
+/* x-reading-patterns: the pool's Figures E9-1 and E9-2 redrawn from their curves, with a movable cursor and measuring tools.
+   presets: tab az|el, a = cursor angle, m = cur|bw|fb|fs (E9-1), e = cur|pk|fb (E9-2) */
+WIDGETS['x-reading-patterns']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,rad=Math.PI/180;
+  const AZ=[.995,.99,.97,.93,.885,.84,.77,.7,.62,.54,.44,.36,.29,.3,.34,.38,.41,.435,.442,.435,.4,.36,.31,.27,.24,.23,.27,.3,.32,.335,.345,.35,.35,.35,.35,.35,.35];
+  const EL=[.02,.38,.92,1,.85,.55,.43,.6,.88,.9,.78,.51,.42,.54,.72,.78,.77,.68,.48,.37,.34,.35,.43,.48,.51,.5,.48,.46,.43,.39,.36,.32,.29,.24,.21,.18,.15,.14,.12,.12,.12,.13,.15,.17,.19,.2,.18,.16,.14,.14,.16,.17,.16,.15,.13,.14,.19,.24,.23,.13,.02];
+  const at=(t,st,a)=>{const i=Math.min(t.length-1.0001,a/st),k=Math.floor(i);const u=i-k,p=t[k],q=t[k+1],a0=t[Math.max(0,k-1)],b0=t[Math.min(t.length-1,k+2)];return Math.max(.01,Math.min(1,.5*(2*p+(q-a0)*u+(2*a0-5*p+4*q-b0)*u*u+(3*p-a0-3*q+b0)*u*u*u)))},az=a=>{a=Math.abs(((a+180)%360+360)%360-180);return at(AZ,5,a)},ele=a=>at(EL,3,a);
+  const dA=r=>2*Math.log(r)/Math.log(.89),dE=r=>10*Math.log(r)/Math.log(.6);
+  lab(el,c,{title:'Read the pattern',lead:'Slide the cursor around the curve and read how far it is below the peak. The buttons take the measurement the exam asks for.',
+  tabs:{az:'Figure E9-1',el:'Figure E9-2'},D:{a:0,m:'cur',e:'cur',ae:45},h:s=>s.tab==='az'?238:176,
+  ui:[{k:'m',opts:{cur:'Cursor',bw:'3 dB beamwidth',fb:'Front-to-back',fs:'Front-to-side'},tab:'az'},{k:'e',opts:{cur:'Cursor',pk:'Peak angle',fb:'Front-to-back'},tab:'el'},{k:'a',t:'Cursor angle',min:-180,max:180,step:5,tab:s=>s.tab==='az'&&s.m==='cur',u:v=>v+'°'},{k:'ae',t:'Cursor angle',min:0,max:180,step:1.5,tab:s=>s.tab==='el'&&s.e==='cur',u:v=>v+'°'}],
+  draw(s){
+    if(s.tab==='az'){
+      const cx=150,cy=119,K=100,pt=(r,a)=>[cx+K*r*Math.cos(a*rad),cy-K*r*Math.sin(a*rad)],ring=d=>K*.89**(d/2);let g=C(cx,cy,K,'face','mute',1);
+      if(s.m==='bw'){const p=pt(1,25),q=pt(1,-25);g+=P(`M${cx} ${cy} L${p.join(' ')} A${K} ${K} 0 0 1 ${q.join(' ')} Z`,'none',0,'','okbg')}
+      [3,6,12,24].forEach(d=>g+=`<circle cx="${cx}" cy="${cy}" r="${ring(d)}" style="fill:none;stroke:var(--${d===3&&s.m==='bw'?'ok':'line'});stroke-width:${d===3&&s.m==='bw'?2.5:1.2}"/>`);
+      for(let a=0;a<360;a+=30)g+=L(cx,cy,...pt(1,a),'line',.8);
+      let d='';for(let a=-180;a<=180;a+=5)d+=(d?'L':'M')+pt(az(a),a).map(v=>v.toFixed(1)).join(' ');g+=P(d+'Z','ink',3);
+      [3,6,12,24].forEach(v=>{const y=cy+ring(v);g+=R(cx-11,y+2,22,11,'face',2,.9)+T(cx,y+11.5,'-'+v,'middle','blue',11)});
+      g+=T(256,cy+4,'0','start')+T(cx,14,'90')+T(44,cy+4,'180','end')+T(cx,234,'-90');
+      const mark=(a,l)=>{const p=pt(az(a),a);return L(cx,cy,...p,'red',2.5)+C(...p,5.5,'red','card')};
+      if(s.m==='bw')g+=mark(25)+mark(-25);if(s.m==='fb')g+=mark(0)+mark(180);if(s.m==='fs')g+=mark(0)+mark(90);if(s.m==='cur')g+=mark(s.a);
+      const db=dA(az(s.a));return{g,alt:'Antenna pattern from Figure E9-1',eq:s.m==='bw'?'25 + 25 = <em>50 degrees</em>':s.m==='fb'?'0 dB down to -18 dB: <em>18 dB</em>':s.m==='fs'?'0 dB down to -14 dB: <em>14 dB</em>':`At ${s.a}°: <em>${db<.3?'0 dB, the peak':'-'+Math.round(db)+' dB'}</em>`,say:[
+        s.m==='bw'&&['E9B01','Find where the main lobe crosses the -3 ring: 25 degrees on each side. Beamwidth covers both sides, so <b>50 degrees</b>. The 25 is offered as a wrong answer.'],
+        s.m==='fb'&&['E9B02','Peak at 0 degrees touches the outer ring, 0 dB. Straight back at 180 the curve sits halfway between the -12 and -24 rings, about -18. The difference is <b>18 dB</b>.'],
+        s.m==='fs'&&['E9B03','Same peak, now read 90 degrees, straight to the side. The bump sits just inside the -12 ring, about -14. The difference is <b>14 dB</b>.'],
+        s.m==='cur'&&['','The outer ring is the peak, 0 dB. Each ring inward is that many dB weaker.'],s.m==='cur'&&['','Try 25°, 90° and 180°: those three readings answer three exam questions.']]};
+    }
+    const cx=150,cy=142,K=118,pt=(r,a)=>[cx+K*r*Math.cos(a*rad),cy-K*r*Math.sin(a*rad)],arc=r=>`M${cx-K*r} ${cy} A${K*r} ${K*r} 0 0 1 ${cx+K*r} ${cy}`;
+    let g=P(arc(1)+'Z','mute',1,'','face')+[.6,.36,.216,.13].map(r=>P(arc(r),'line',1.2)).join('');for(let a=15;a<180;a+=15)g+=L(cx,cy,...pt(1,a),'line',.8);
+    let d='';for(let a=0;a<=180;a+=1.5)d+=(d?'L':'M')+pt(ele(a),a).map(v=>v.toFixed(1)).join(' ');g+=P(d,'ink',2.8)+L(20,cy,280,cy,'#7a9a6a',3);
+    [['-10',.6],['-20',.36],['-30',.216]].forEach(([t,r])=>g+=T(cx+K*r,cy+15,t,'middle','blue',10));g+=T(272,cy+15,'0°','start')+T(24,cy+15,'180°')+T(cx,18,'90°')+T(258,72,'30°','start')+T(150,172,'the flat line is the ground');
+    const mark=a=>{const p=pt(ele(a),a);return L(cx,cy,...p,'red',2.5)+C(...p,5.5,'red','card')};if(s.e==='pk')g+=mark(7.5);if(s.e==='fb')g+=mark(7.5)+mark(172.5);if(s.e==='cur')g+=mark(s.ae);
+    const db=dE(ele(s.ae));return{g,alt:'Elevation pattern from Figure E9-2',eq:{_:s.e==='pk'?'Peak response: <em>7.5 degrees</em>':s.e==='fb'?'0 dB down to -28 dB: <em>28 dB</em>':`At ${s.ae}°: <em>${db<.4?'0 dB, the peak':db>40?'below -40 dB':'-'+Math.round(db)+' dB'}</em>`,E9B05:'Half circle over ground: <em>elevation</em>'},say:[
+      ['E9B05','Half a circle from 0 to 180 degrees with the ground along the bottom: this is a side view, an <b>elevation</b> pattern. An azimuth pattern looks down from above and goes all the way round.'],
+      s.e==='pk'&&['E9B06','The only lobe that touches the outer ring is the lowest one, halfway to the first 15 degree line: <b>7.5 degrees</b>. The lobes near 25 and 45 degrees are real but weaker.'],
+      s.e==='fb'&&['E9B04','Compare the peak on the right with the small lobe straight behind, on the left. It just clears the -30 ring, about -28, so front-to-back is <b>28 dB</b>.']]};
   }});
 };
 /* x-resonance: a series or parallel RLC circuit on a frequency sweep, with the voltages (series) or currents (parallel) as bars.
@@ -5927,6 +6087,33 @@ WIDGETS['x-sstv']=(el,c)=>{
     else{const r=s.tab==='pic'?Math.min(NR-1,Math.floor((s.t-1)/3)):4;for(let j=0;j<3;j++){o.frequency.setValueAtTime(1200,t);t+=.03;for(let z=0;z<3;z++)for(let i=0;i<NC;i++){o.frequency.setValueAtTime(1500+800*px(i,r)[CI[z]],t);t+=.012}}}
     o.start(t0);o.stop(t)};
 };
+/* x-takeoff-angle: elevation patterns of a horizontal antenna against height and ground slope, and of a vertical over soil or seawater.
+   presets: tab hgt|slp|sea, h wavelengths, sl slope degrees, g soil|sea */
+WIDGETS['x-takeoff-angle']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,rad=Math.PI/180,H=h=>e=>Math.abs(Math.sin(2*Math.PI*h*Math.sin(e)))*1,pk=h=>h<=.25?90:Math.asin(1/(4*h))/rad;
+  const cs=(a,b)=>{const r=Math.hypot(a,b),t=Math.atan2(b,a)/2;return[Math.sqrt(r)*Math.cos(t),Math.sqrt(r)*Math.sin(t)]},V=(er,sg)=>e=>{const x=60*sg*21.4,S=Math.sin(e),K=Math.cos(e),[a,b]=cs(er-K*K,-x),n=[er*S-a,-x*S-b],d=[er*S+a,-x*S+b],m=d[0]*d[0]+d[1]*d[1],g=[(n[0]*d[0]+n[1]*d[1])/m,(n[1]*d[0]-n[0]*d[1])/m];return Math.hypot(1+g[0],g[1])/2*(K<.01?0:Math.cos(Math.PI/2*S)/K)},soil=V(13,.005),sea=V(81,5);
+  lab(el,c,{title:'Aim low without moving the beam',lead:'Low angles go far. Height, a slope and salt water all push the signal down toward the horizon.',
+  tabs:{hgt:'Height',slp:'Slope',sea:'Seawater'},D:{h:.5,sl:10,g:'soil'},h:178,
+  ui:[{k:'h',t:'Height of the horizontal antenna',min:.25,max:2,step:.05,tab:'hgt|slp',u:v=>fmt(v,3)+' wavelength'},{k:'sl',t:'Slope of the ground',min:0,max:20,tab:'slp',u:v=>v+'°'},{k:'g',opts:{soil:'Over soil',sea:'Over seawater'},tab:'sea'}],
+  draw(s){
+    const half=(f,cx,cy,K,rot=0)=>{let d='';for(let a=0;a<=180;a+=1){const e=(a<=90?a:180-a)*rad,r=K*f(e),t=(a-rot)*rad;d+=(d?'L':'M')+(cx+r*Math.cos(t)).toFixed(1)+' '+(cy-r*Math.sin(t)).toFixed(1)}return d};
+    if(s.tab==='sea'){
+      const f=s.g==='sea'?sea:soil,cx=150,cy=136,K=122;let g=R(14,136,272,16,s.g==='sea'?'blue':'#b48a5a',0,.5)+P(half(s.g==='sea'?soil:sea,cx,cy,K),'mute',1.8,'4 3')+P(half(f,cx,cy,K),'red')+L(cx,cy,cx,cy-30,'ink',4)+[10,30].map(a=>L(cx,cy,cx+130*Math.cos(a*rad),cy-130*Math.sin(a*rad),'line',1)+T(cx+136*Math.cos(a*rad),cy-136*Math.sin(a*rad)+4,a+'°','start')).join('')+T(150,169,`dashed: the same antenna over ${s.g==='sea'?'soil':'seawater'}`);
+      const e10=f(10*rad)/sea(10*rad);
+      return{g,alt:'Vertical over '+(s.g==='sea'?'seawater':'soil'),eq:s.g==='sea'?'Low angles: <em>much stronger</em>':'Low angles: soaked up by the soil',say:[
+        ['E9C11',`Seawater is a far better mirror than soil for a vertically polarized antenna, so <b>radiation at low angles increases</b>. At 10 degrees the sea is worth about ${fmt(20*Math.log10(sea(10*rad)/soil(10*rad)),2)} dB here.`],['','Worked out for a quarter-wave vertical on 20 meters. No new lobes appear; the same lobe fills in near the horizon.']]};
+    }
+    const p=pk(s.h),f=H(s.h);
+    if(s.tab==='hgt'){
+      const cx=150,cy=142,K=124;let g=R(14,142,272,10,'#b48a5a',0,.5)+P(`M${cx-K} ${cy} A${K} ${K} 0 0 1 ${cx+K} ${cy}`,'line',1)+P(half(f,cx,cy,K),'red')+L(cx,cy,cx+134*Math.cos(p*rad),cy-Math.min(134,134)*Math.sin(p*rad),'blue',1.6,'5 3')+C(cx,cy-s.h*22,4,'ink');
+      g+=T(18,18,`lowest lobe: ${Math.round(p)}°`,'start','blue',14)+T(150,170,'side view; dot: the antenna');
+      return{g,alt:'Elevation pattern',eq:`${fmt(s.h,3)} λ up: takeoff angle <em>${Math.round(p)}°</em>`,say:[['E9C13','Raise a horizontally polarized antenna and <b>the takeoff angle of the lowest elevation lobe decreases</b>. Extra lobes grow above it, but the lowest one keeps dropping, and that is the one for DX.'],['','Try 1/4, 1/2 and 1 wavelength: straight up, 30°, then about 14°.']]};
+    }
+    const cx=150,cy=100,sl=s.sl,t=Math.tan(sl*rad),dn=p-sl,K=88,x2=cx+96;let g=P(`M14 ${cy-136*t} L286 ${cy+136*t} L286 158 L14 158 Z`,'none',0,'','line')+L(14,cy-136*t,286,cy+136*t,'#b48a5a',3)+L(cx,cy,280,cy,'mute',1,'3 3');
+    g+=P(half(f,cx,cy,K,sl),'red')+L(cx,cy,cx+120*Math.cos(dn*rad),cy-120*Math.sin(dn*rad),'blue',2,'5 3')+T(22,134,`downhill: ${Math.round(dn)}° above the horizon`,'start','blue',12)+T(22,150,`flat ground: ${Math.round(p)}°`,'start','ink',12)+T(150,173,'dotted: the horizon');
+    return{g,alt:'Pattern over a slope',eq:`Downhill takeoff: ${Math.round(p)} - ${sl} = <em>${Math.round(dn)}°</em>`,say:[['E9C14','The pattern is built by the ground in front of the antenna, so it tilts with the slope. <b>The main lobe takeoff angle decreases in the downhill direction</b>, by about the angle of the slope.'],['','Uphill it is the reverse: the lobe is tipped up. Only the vertical angle shifts, not the horizontal beamwidth.']]};
+  }});
+};
 /* x-tep-es-chordal: transequatorial path on a globe, a month-by-hour sporadic-E map, and chordal hops against ground-bounce hops.
    presets: tab tep|es|hop, d miles, dir degrees to the geomagnetic equator, hr local hour, mo month 1-12, way multi|chord, n hops */
 WIDGETS['x-tep-es-chordal']=(el,c)=>{
@@ -6038,6 +6225,52 @@ WIDGETS['x-weak-signal-modes']=(el,c)=>{
     let g=T(20,14,'to','start')+T(110,14,'from','start')+T(196,14,'then','start');Q.forEach((q,i)=>{const y=22+i*36,h=i>=1&&(s.con?i<3:i>1);g+=R(12,y,276,30,i%2?'tint':'face',5,1,'line',1)+T(20,y+20,q[0],'start','ink',14)+T(110,y+20,q[1],'start','ink',14)+T(196,y+20,q[2],'start',h?'red':'ink',14)});
     return{g,eq:s.con?'Exchange: <em>grid square</em>':'Exchange: signal report in dB',say:[
       s.con&&['E2D02','In a VHF contest the <b>grid square</b> replaces the signal-to-noise ratio in the message. Location is what scores points there.'],!s.con&&['','An ordinary contact trades signal-to-noise reports such as -11. Switch on the contest exchange and watch what takes their place.']]};
+  }});
+};
+/* x-wire-antennas: long wire with lobes and a terminating resistor, plain vs. folded dipole, feed point position and its impedance on four bands,
+   length of a center-fed wire, and the parts of a G5RV.
+   presets: tab long|feed|len|fold|g5, w long-wire length, term, x feed position % from the end, l center-fed length, fold, pt wire|line|bal|coax */
+WIDGETS['x-wire-antennas']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,rad=Math.PI/180,pol=(f,cx,cy,K,n=2)=>{const o=[];for(let a=0;a<360;a+=n)o.push(f((a+.01)*rad));const m=Math.max(...o);return{d:o.map((v,i)=>(i?'L':'M')+(cx+K*v/m*Math.cos(i*n*rad)).toFixed(1)+' '+(cy-K*v/m*Math.sin(i*n*rad)).toFixed(1)).join('')+'Z',o,m}};
+  const CF=l=>t=>Math.abs((Math.cos(Math.PI*l*Math.cos(t))-Math.cos(Math.PI*l))/Math.sin(t)),gain=l=>{const f=CF(l);let s=0;for(let i=0;i<400;i++){const t=(i+.5)*Math.PI/400;s+=f(t)**2*Math.sin(t)*Math.PI/400}return 10*Math.log10(2*f(Math.PI/2)**2/s)-2.15};
+  lab(el,c,{title:'One wire, many names',lead:'Lengthen it, fold it, move the feed point. Each change has a name on the exam.',
+  tabs:{long:'Long wire',feed:'Feed point',len:'Center-fed length',fold:'Folded',g5:'G5RV'},D:{w:2,term:false,x:50,l:.5,fold:true,pt:'line'},h:s=>({long:212,feed:176,len:176,fold:140,g5:170})[s.tab],
+  ui:[{k:'w',t:'Wire length',min:.5,max:8,step:.5,tab:'long',u:v=>v+' wavelength'+(v>1?'s':'')},{k:'term',tog:'Terminating resistor at the far end',tab:'long'},{k:'x',t:'Feed point, measured from one end',min:0,max:50,tab:'feed',u:v=>v===50?'50% (center)':v===0?'0% (the end)':v+'%'},
+    {k:'l',t:'Overall length',min:.5,max:1.5,step:.05,tab:'len',u:v=>fmt(v,3)+' wavelength'},{k:'fold',tog:'Second wire joining the two ends',tab:'fold'},{k:'pt',opts:{wire:'Wire',line:'Open-wire line',bal:'Balun',coax:'Coax'},tab:'g5'}],
+  draw(s){
+    if(s.tab==='long'){
+      const w=s.w,cx=150,cy=102,odd=(w*2)%2===1,f=s.term?t=>Math.abs(Math.sin(t)/(1-Math.cos(t))*Math.sin(Math.PI*w*(1-Math.cos(t)))):t=>Math.abs((odd?Math.cos:Math.sin)(Math.PI*w*Math.cos(t))/Math.sin(t)),q=pol(f,cx,cy,88,1);
+      let best=0,bv=0;for(let a=1;a<=90;a++){const v=f(a*rad);if(v>bv*1.001){bv=v;best=a}}const n=Math.round(w*2)*2;
+      let g=C(cx,cy,90,'face','line',1)+P(q.d,'red',2,'','badbg')+L(62,cy,238,cy,'ink',3);g+=s.term?R(238,cy-7,20,14,'amber',2,1,'ink')+T(248,cy+22,'resistor','middle','ink'):'';g+=C(62,cy,5,'blue','card')+T(48,cy-10,'feed','middle','blue',12)+T(150,207,`strongest lobe ${best}° from the wire`,'middle','ink',12);
+      return{g,alt:'Long wire pattern',eq:{_:s.term?'Terminated: <em>one direction</em>':`${n} lobes, both ways`,E9C04:'Longer: <em>more lobes, closer to the wire</em>'},say:[
+        ['E9C04','Lengthen the unterminated wire: <b>additional lobes form, with major lobes increasingly aligned with the axis of the antenna</b>. At half a wavelength the signal goes out sideways; at 8 it hugs the wire.'],
+        ['E9C06','Without a resistor the wave bounces off the far end and radiates backward too. The terminating resistor soaks it up, which <b>changes the radiation pattern from bidirectional to unidirectional</b>, on a long wire or a rhombic.']]};
+    }
+    if(s.tab==='feed'){
+      const x=Math.max(.004,s.x/100),Rr=[73,94,114,135],nm=['80 m','40 m','20 m','10 m'],Z=[1,2,4,8].map((n,i)=>Math.min(5000,Rr[i]/Math.max(.0001,Math.sin(Math.PI*x*n)**2))),X=30+240*s.x/100,end=s.x===0,ocf=s.x>=30&&s.x<=36,b=v=>150*Math.log(v/40)/Math.log(125);
+      let g=L(30,24,270,24,'ink',4)+C(X,24,6,'red','card')+L(X,30,X,46,'red',2.5)+T(X<50?44:X,60,'feed','middle','red',12)+T(270,14,'half wavelength on 80 m','end');
+      Z.forEach((z,i)=>{const y=76+i*22;g+=T(52,y+11,nm[i],'end','ink',12)+R(58,y,Math.max(2,b(z)),14,z<400?'ok':'red',2)+T(64+b(z),y+11,z>=4999?'thousands Ω':Math.round(z)+' Ω','start','ink',12)});g+=T(150,172,'estimated feed point resistance by band');
+      return{g,alt:'Feed point resistance on four bands',eq:{_:end?'End-fed half wave: a <em>Zepp</em>':ocf?'Off center: <em>similar on every band</em>':s.x===50?'Center-fed: easy on 80 m only':'The bands disagree'},ok:ocf?'One transformer can match all four bands.':'',say:[
+        ['E9C05','Feed it about a third of the way along and the resistance comes out close on all these bands. That is the purpose of the off-center feed: <b>to create a similar feed point impedance on multiple bands</b>.'],
+        ['E9C10','Slide the feed all the way to the end and it is a Zepp: <b>an end-fed half-wavelength dipole</b>. The end is a high-voltage point, so the impedance is very high.'],['','Slide between 50%, 33% and 0% and compare the four bars.']]};
+    }
+    if(s.tab==='len'){
+      const l=s.l,G=gain(l),ez=Math.abs(l-1.25)<.001,q=pol(CF(l),84,88,68),k=G-gain(.5);let g=C(84,88,70,'face','line',1)+P(q.d,'red',2.2,'','badbg')+L(84-28*l,88,84+28*l,88,'ink',3)+C(84,88,4,'blue','card')+T(84,174,'wire left to right');
+      const X=v=>178+(v-.5)*106,Y=v=>128-(v+.5)*24;g+=R(178,30,106,98,'face',2,1,'line',1)+P(plot(x=>Math.min(128,Y(gain(.5+(x-178)/106))),178,284,50))+C(X(l),Math.min(126,Y(G)),5.5,'red','card')+T(231,22,'gain broadside','middle','blue',12)+T(178,144,'0.5','start')+T(231,144,'1.0')+T(284,144,'1.5 λ','end');
+      return{g,alt:'Center-fed wire '+l+' wavelengths long',eq:ez?`1.25 wavelengths: <em>+${fmt(k,2)} dB</em>, the most broadside`:`${fmt(l,3)} wavelength: ${k>=0?'+':''}${fmt(k,2)} dB over a dipole`,ok:ez?'This is the extended double Zepp.':'',say:[
+        ['E9C12','Broadside gain climbs with length, peaks at 1.25 wavelengths, then the side lobes steal it. That sweet spot is the extended double Zepp: <b>a center-fed 1.25-wavelength dipole antenna</b>.'],['','Go on to 1.5 and see the main lobe collapse. That is why 1.5 is a wrong answer.']]};
+    }
+    if(s.tab==='fold'){
+      const f=s.fold;let g=P(f?'M144 40 H30 Q18 40 18 52 Q18 64 30 64 H270 Q282 64 282 52 Q282 40 270 40 H156':'M144 40 H18 M156 40 H282','ink',4)+L(144,40,144,22,'blue',2)+L(156,40,156,22,'blue',2)+T(150,16,'feed point','middle','blue',12);
+      const a=f?10:20;[60,240].forEach(x=>{g+=A(x-a,f?52:54,x+a,f?52:54,'red',2.5);if(f)g+=A(x-a,76,x+a,76,'red',2.5)});g+=T(150,102,f?'the current splits between two wires':'one wire carries all the current','middle','red',12)+T(150,126,f?'half the current, 4 times the impedance':'about 72 Ω','middle','ink',13);
+      return{g,alt:f?'Folded dipole':'Plain dipole',eq:f?'4 x 72 = <em>about 300 ohms</em>':'<em>72 ohms</em>, plain dipole',say:[
+        ['E9C08','A folded dipole is <b>a half-wave dipole with an additional parallel wire connecting its two ends</b>. Nothing hangs down and it is still half a wavelength long.'],
+        ['E9C07','Same power, but each wire carries half the current. Half the current at the feed point means four times the impedance: 4 x 72 is 288, or <b>approximately 300 ohms</b>.']]};
+    }
+    const p=s.pt,on=k=>p===k?'red':'ink',tx={wire:'One wire fed in the exact center, 102 ft long in the common version.',line:'A specific length of open-wire line. It is part of the antenna system: it transforms the impedance on each band.',bal:'The balun joins balanced line to unbalanced coax.',coax:'Ordinary coax the rest of the way to the shack.'}[p];
+    let g=L(20,26,145,26,on('wire'),4)+L(155,26,280,26,on('wire'),4)+L(145,26,145,92,on('line'),2)+L(155,26,155,92,on('line'),2);for(let y=34;y<90;y+=9)g+=L(145,y,155,y,on('line'),1.2);g+=R(134,92,32,20,p==='bal'?'red':'mute',3)+L(150,112,150,138,on('coax'),5)+R(126,138,48,22,'card',3,1,'ink')+T(150,153,'radio','middle','ink',12);
+    g+=T(36,18,'wire','start',on('wire'),12)+T(166,64,'open-wire line','start',on('line'),12)+T(174,106,'balun','start',on('bal'),12)+T(162,130,'coax','start',on('coax'),12);
+    return{g,alt:'Parts of a G5RV',eq:'<em>G5RV</em>: wire, open-wire line, balun, coax',say:[['E9C09','Read it top to bottom: <b>a wire antenna center-fed through a specific length of open-wire line connected to a balun and coaxial feed line</b>. No traps, no loops.'],['',tx]]};
   }});
 };
 const REFS={};
