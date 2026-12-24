@@ -1,0 +1,129 @@
+{
+ "id": "mixers-detectors",
+ "exam": "extra",
+ "title": "Mixers, SSB and detectors",
+ "idea": "A mixer gives sum and difference. A balanced modulator is a mixer that hides the carrier. A product detector is a mixer that gives the audio back.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "You have",
+    "You get"
+   ],
+   [
+    "Mixer",
+    "Both inputs, sum and difference"
+   ],
+   [
+    "Balanced modulator + filter",
+    "SSB"
+   ],
+   [
+    "Two paths 90 degrees apart",
+    "SSB, done digitally"
+   ],
+   [
+    "Diode + filter",
+    "AM detected (envelope)"
+   ],
+   [
+    "Product detector",
+    "SSB detected"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-mixers-detectors",
+  "config": {
+   "presets": [
+    {
+     "q": "E7E08",
+     "tab": "mix",
+     "f1": 14,
+     "f2": 5
+    },
+    {
+     "q": "E7E09",
+     "tab": "mix",
+     "lvl": 10
+    },
+    {
+     "q": "E7E07",
+     "tab": "ssb",
+     "step": 1
+    },
+    {
+     "q": "E7E04",
+     "tab": "ssb",
+     "step": 3
+    },
+    {
+     "q": "E7F03",
+     "tab": "ssb",
+     "how": "dsp",
+     "ph": 90
+    },
+    {
+     "q": "E7F04",
+     "tab": "ssb",
+     "how": "dsp",
+     "ph": 90
+    },
+    {
+     "q": "E7E10",
+     "tab": "det",
+     "sig": "am",
+     "d": "env"
+    },
+    {
+     "q": "E7E11",
+     "tab": "det",
+     "sig": "ssb",
+     "d": "prod"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7E08",
+   "wrong": "Two and four times the input frequency",
+   "why": "Those are harmonics. A mixer adds and subtracts."
+  },
+  {
+   "q": "E7E04",
+   "wrong": "Use a reactance modulator followed by a mixer",
+   "why": "Reactance means FM. Sideband starts with a balanced modulator."
+  },
+  {
+   "q": "E7E11",
+   "wrong": "Discriminator",
+   "why": "That is for FM."
+  },
+  {
+   "q": "E7E07",
+   "wrong": "The lowest frequency band that the transmitter or receiver covers",
+   "why": "Base means before modulation, not the bottom band."
+  },
+  {
+   "q": "E7F03",
+   "wrong": "A notch filter",
+   "why": "A notch removes one tone. SSB needs the 90 degree shift of a Hilbert transform."
+  },
+  {
+   "q": "E7E09",
+   "wrong": "Automatic limiting occurs",
+   "why": "Nothing protects the mixer. It makes spurious products."
+  }
+ ],
+ "questions": [
+  "E7E04",
+  "E7E07",
+  "E7E08",
+  "E7E09",
+  "E7E10",
+  "E7E11",
+  "E7F03",
+  "E7F04"
+ ]
+}
