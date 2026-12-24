@@ -13,6 +13,54 @@
    ]
   },
   {
+   "id": "aprs",
+   "title": "APRS and packet paths",
+   "questions": [
+    "E2D04",
+    "E2D07",
+    "E2D08",
+    "E2D10",
+    "E2D11"
+   ]
+  },
+  {
+   "id": "fast-scan-tv",
+   "title": "Fast-scan and digital TV",
+   "questions": [
+    "E2B01",
+    "E2B02",
+    "E2B03",
+    "E2B05",
+    "E2B06",
+    "E2B07",
+    "E2B08"
+   ]
+  },
+  {
+   "id": "hf-digital",
+   "title": "HF digital modes side by side",
+   "questions": [
+    "E2E01",
+    "E2E08",
+    "E2E09",
+    "E2E10",
+    "E2E11",
+    "E2E12",
+    "E2E13"
+   ]
+  },
+  {
+   "id": "mesh",
+   "title": "Mesh networks",
+   "questions": [
+    "E1F09",
+    "E2C04",
+    "E2C09",
+    "E8C14",
+    "E8C15"
+   ]
+  },
+  {
    "id": "phase-angle",
    "title": "Phase angle: who leads whom",
    "questions": [
@@ -51,6 +99,17 @@
    ]
   },
   {
+   "id": "sstv",
+   "title": "Slow-scan TV",
+   "questions": [
+    "E2B04",
+    "E2B09",
+    "E2B10",
+    "E2B11",
+    "E2B12"
+   ]
+  },
+  {
    "id": "time-constants",
    "title": "Time constants: charging a capacitor",
    "questions": [
@@ -58,6 +117,24 @@
     "E5B04",
     "E7D14",
     "E7D15"
+   ]
+  },
+  {
+   "id": "weak-signal-modes",
+   "title": "WSJT-X modes: pick the right one",
+   "questions": [
+    "E2D01",
+    "E2D02",
+    "E2D03",
+    "E2D05",
+    "E2D06",
+    "E2D09",
+    "E2E02",
+    "E2E03",
+    "E2E04",
+    "E2E05",
+    "E2E06",
+    "E2E07"
    ]
   }
  ]
