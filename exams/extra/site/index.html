@@ -5380,6 +5380,53 @@ function lab(el,c,o){
   };
   return kit(el,{...c,presets},D,draw,el.querySelector('.tabs')||sv);
 }
+/* x-adc-bits: a wave turned into steps (bits, reference voltage), dither against distortion with a computed spectrum, successive approximation vs. flash, and the filter after a DAC.
+   presets: tab step|dith|adc|dac, n bits 1-14, vr reference volts, dn bits 2-6, di dither, kind sar|flash, v input 0-15, st step 0-4, lp low-pass filter */
+WIDGETS['x-adc-bits']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,memo={};
+  const spec=(n,di)=>memo[n+'|'+di]||(memo[n+'|'+di]=(()=>{const N=512,F=5,q=2/2**n,r=seeded(11),A=Array(17).fill(0),B=Array(17).fill(0),K=di?80:1;for(let z=0;z<K;z++){const y=[];for(let i=0;i<N;i++){const x=.8*Math.sin(2*Math.PI*F*i/N+.3)+(di?(r()+r()-1)*q:0);y.push((Math.floor(x/q)+.5)*q)}
+      for(let h=1;h<=16;h++){let a=0,b=0;for(let i=0;i<N;i++){const p=2*Math.PI*F*h*i/N;a+=y[i]*Math.cos(p);b+=y[i]*Math.sin(p)}A[h]+=a;B[h]+=b}}return A.map((a,h)=>Math.hypot(a,B[h])*2/N/K)})());
+  const mv=v=>v>=1?fmt(v,3)+' V':v>=.0001?fmt(v*1000,3)+' mV':fmt(v*1e6,3)+' µV';
+  lab(el,c,{title:'Count the steps',lead:'A converter can only say certain values. More bits means more, smaller steps.',
+  tabs:{step:'Bits',dith:'Dither',adc:'ADC',dac:'DAC'},D:{n:3,vr:1,dn:3,di:false,kind:'sar',v:10.4,st:4,lp:false},h:172,
+  ui:[{k:'n',t:'Bits',min:1,max:14,tab:'step',u:v=>`${v} (${fmt(2**v)} levels)`},{k:'vr',t:'Reference voltage (full range)',min:.5,max:5,step:.5,tab:'step',u:v=>v+' V'},
+    {k:'dn',t:'Bits',min:2,max:6,tab:'dith',u:v=>v},{k:'di',tog:'Add dither',tab:'dith'},
+    {k:'kind',opts:{sar:'Successive approximation',flash:'Flash'},tab:'adc'},{k:'v',t:'Input voltage',min:0,max:15.9,step:.1,tab:'adc',u:v=>v.toFixed(1)+' of 16'},{k:'st',t:'Steps done',min:0,max:4,tab:s=>s.tab==='adc'&&s.kind==='sar',u:v=>v},
+    {k:'lp',tog:'Low-pass filter on the output',tab:'dac'}],
+  draw(s){
+    const w=x=>.5+.46*Math.sin((x-36)/248*4*Math.PI);
+    if(s.tab==='step'){
+      const N=2**s.n,q=s.vr/N,Y=v=>136-118*v;let g=R(36,16,248,122,'face',4,1,'line',1);
+      if(s.n<=5)for(let i=0;i<=N;i++)g+=L(36,Y(i/N),284,Y(i/N),'line',.7);
+      g+=P(plot(x=>Y(w(x)),36,284,200),'mute',1.5,'3 3')+P(plot(x=>Y((Math.floor(w(x)*N)+.5)/N),36,284,500),'blue',2.5)+T(32,24,s.vr+' V','end')+T(32,138,'0','end')+T(150,158,`smallest step: ${mv(q)}`,'middle','red',14);
+      return{g,eq:{_:`2<sup>${s.n}</sup> = <em>${fmt(N)}</em> levels`,E7F06:`<em>10 bits</em>: 1 V / 1024 = ${mv(q)}`},say:[
+        ['E7F06',`1 volt in 1 millivolt steps needs 1000 steps. 9 bits gives 512, too few. <b>10 bits</b> gives 1024, just enough.${s.n===10?'':' Try it: set 10 bits and 1 V.'}`],
+        s.n===8&&['E8A09','8 bits: 2 x 2 x 2 x 2 x 2 x 2 x 2 x 2 = <b>256</b> levels. Each extra bit doubles the count.'],
+        ['E7F11','With no outside noise, the weakest signal a direct-sampling receiver can detect is one step. So the <b>reference voltage level and sample width in bits</b> set the limit. Move either slider and the smallest step changes.']]};
+    }
+    if(s.tab==='dith'){
+      const a=spec(s.dn,s.di),db=h=>20*Math.log10(a[h]/a[1]+1e-9),q=2/2**s.dn,r=seeded(5),Y=v=>36-24*v,thd=100*Math.sqrt(a.slice(2).reduce((t,x)=>t+x*x,0))/a[1];
+      let g=P(plot(x=>{const v=.8*Math.sin((x-20)/264*4*Math.PI)+(s.di?(r()+r()-1)*q:0);return Y((Math.floor(v/q)+.5)*q)},20,284,264),'blue',1.6)+L(28,142,284,142,'mute',1.5)+T(24,86,'0','end')+T(24,146,'-60','end');
+      for(let h=1;h<=16;h++){const y=82-Math.max(-60,db(h));g+=R(20+h*15.6,y,9,142-y,h===1?'blue':'red',1)}
+      if(s.di)g+=R(36,136,248,6,'amber',0,.6);g+=T(36,157,'signal','start','blue',12)+T(284,157,s.di?'orange: a soft, even hiss':'false tones the steps add','end',s.di?'ink':'red',12);
+      return{g,eq:{_:`Distortion: <em>${fmt(thd,2)}%</em>`,E8A04:s.di?'Rounding error becomes a soft hiss':'No dither yet'},say:[
+        ['E8A04','Dither is <b>a small amount of noise added to the input signal to reduce quantization noise</b>. It sounds backwards, but random wobble breaks up the staircase pattern, so the false tones fade into a soft hiss.'],
+        ['E8A11','The red bars are harmonics the converter invents. Added together they are the <b>total harmonic distortion</b>, a measure of a converter\'s quality. More bits lowers it too.'],['','Switch dither on and off and watch the red bars.']]};
+    }
+    if(s.tab==='adc'){
+      const f=s.kind==='flash',Y=v=>152-v*8.6,V=s.v;let g=R(56,14,30,138,'face',3,1,'line',1)+T(52,18,'16','end')+T(52,154,'0','end')+L(48,Y(V),288,Y(V),'red',2);let lo=0,hi=16;const bits=[];
+      if(f){for(let i=1;i<16;i++){const on=V>=i;g+=R(120,Y(i)-3.2,100,6.4,on?'ok':'line',2)}g+=T(254,Y(V)<90?130:40,`${Math.floor(V)}`,'middle','ink',26)+T(254,Y(V)<90?146:56,'all at once')}
+      else{for(let i=0;i<s.st;i++){const m=(lo+hi)/2,on=V>=m;bits.push(on?1:0);g+=R(100+i*34,Y(hi),28,Y(lo)-Y(hi),'tint')+L(100+i*34,Y(m),128+i*34,Y(m),'blue',3);if(on)lo=m;else hi=m;g+=T(114+i*34,167,bits[i],'middle','ink',14)}g+=R(57,Y(hi),28,Y(lo)-Y(hi),'blue',0,.5)+T(262,167,s.st===4?`= ${lo}`:'','middle','ink',14)}
+      g+=T(262,Y(V)-5,'input','middle','red',12);
+      return{g,eq:f?'<em>One step</em>, 15 comparators':`Step ${s.st} of 4: ${s.st?bits.join(''):'start'}`,say:[
+        !f&&['E8A02','<b>Successive approximation</b> is a type of analog-to-digital conversion. It plays higher or lower: test the middle, keep the half with the signal in it, repeat. One bit per step.'],
+        f&&['E8A08','A flash converter compares the input with every level at the same time. That <b>very high speed allows digitizing high frequencies</b>, so it suits a software defined radio.'],['',f?'The price: 4 bits needs 15 comparators, 8 bits needs 255.':'Slide the steps from 0 to 4 and watch the guess close in.']]};
+    }
+    const N=22,Y=v=>132-112*v,st=x=>w(36+Math.floor((x-36)/248*N+1e-6)*248/N);
+    return{g:R(36,16,248,122,'face',4,1,'line',1)+P(plot(x=>Y(st(x)),36,284,500),s.lp?'line':'red',s.lp?1.5:2.5)+(s.lp?P(plot(x=>Y(w(x-248/N/2)),36,284,200),'blue',3):'')+T(160,158,s.lp?'smooth again':'straight out of the converter: sharp corners','middle',s.lp?'blue':'red',13),
+      eq:s.lp?'Artifacts <em>removed</em>':'Steps still in the signal',say:[['E8A10','A digital-to-analog converter puts out stairs. Those sharp corners are high frequencies that were never in the signal. The low-pass filter is there to <b>remove spurious sampling artifacts from the output signal</b>.'],['',s.lp?'Switch the filter off to see the raw steps.':'Switch the filter on.']]};
+  }});
+};
 /* x-admittance: an impedance arrow and its admittance arrow side by side. presets: m = magnitude in ohms, a = angle in degrees */
 WIDGETS['x-admittance']=(el,c)=>{
   const{T,L,R,C,P,A}=XG;
@@ -5521,6 +5568,40 @@ WIDGETS['x-band-edges']=(el,c)=>{
       ['E1A06','On a 60 m channel a CW signal goes <b>at the center frequency of the channel</b>. Being somewhere inside it is not enough.']]};
   }});
 };
+/* x-constellations: QPSK/QAM points stepped symbol by symbol with noise, two carriers 90 degrees apart being added, and symbol rate against data rate.
+   presets: tab con|iq|rate, m qpsk|q16|q64, i symbol number, nz noise 0-1, I Q carrier levels -1 to 1, bd symbols per second, b bits per symbol 1|2|4|6 */
+WIDGETS['x-constellations']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,S={qpsk:2,q16:4,q64:8},W=2*Math.PI;
+  lab(el,c,{title:'Every dot is a message',lead:'A digital signal jumps between a few exact states. Each one is a dot: distance is amplitude, direction is phase.',
+  tabs:{con:'Dots',iq:'Two carriers',rate:'Data rate'},D:{m:'q16',i:6,nz:0,I:.8,Q:.4,bd:1200,b:2},h:176,
+  ui:[{k:'m',opts:{qpsk:'QPSK',q16:'16-QAM',q64:'64-QAM'},tab:'con'},{k:'i',t:'Symbol being sent',min:0,max:63,tab:'con',u:(v,s)=>`number ${v%(S[s.m]**2)+1} of ${S[s.m]**2}`},{k:'nz',t:'Noise',min:0,max:1,step:.02,tab:'con',u:v=>Math.round(v*100)+'%'},
+    {k:'I',t:'Carrier 1 amplitude (I)',min:-1,max:1,step:.1,tab:'iq',u:v=>fmt(v,2)},{k:'Q',t:'Carrier 2 amplitude (Q), 90° apart',min:-1,max:1,step:.1,tab:'iq',u:v=>fmt(v,2)},
+    {k:'bd',t:'Symbol rate',min:300,max:2400,step:100,tab:'rate',u:v=>`${v} symbols per second = ${v} baud`},{k:'b',opts:{1:'1 bit each',2:'2 bits',4:'4 bits',6:'6 bits'},tab:'rate'}],
+  draw(s){
+    if(s.tab==='con'){
+      const n=S[s.m],N=n*n,cur=s.i%N,pos=j=>n===2?j*2-1:-1+2*j/(n-1),X=v=>84+v*56,Y=v=>84-v*56,r=seeded(3);let g=L(14,84,154,84,'line',1)+L(84,14,84,154,'line',1),bad=0,tot=0;
+      const cx=cur%n,cy=Math.floor(cur/n),I=pos(cx),Q=pos(cy),am=Math.hypot(I,Q)/Math.SQRT2,ph=(Math.atan2(Q,I)*180/Math.PI+360)%360,gap=1/(n-1);
+      for(let a=0;a<n;a++)for(let b=0;b<n;b++){g+=C(X(pos(a)),Y(pos(b)),n===8?2.5:4,'ink');if(s.nz)for(let z=0;z<(n===8?2:n===4?5:12);z++){const u=Math.sqrt(-2*Math.log(r()+1e-6))*.3*s.nz,t=W*r(),dx=u*Math.cos(t),dy=u*Math.sin(t),e=Math.abs(dx)>gap||Math.abs(dy)>gap;tot++;if(e)bad++;g+=C(Math.max(8,Math.min(160,X(pos(a)+dx))),Math.max(8,Math.min(160,Y(pos(b)+dy))),1.5,e?'red':'mute')}}
+      g+=L(84,84,X(I),Y(Q),'red',2)+C(X(I),Y(Q),n===8?5:7,'none','red',2.5);
+      g+=T(232,22,'on the air','middle','mute',11)+P(plot(x=>62-30*am*Math.cos((x-176)/112*W*3+ph*Math.PI/180),176,288,200),'red',2.5)+L(176,62,288,62,'line',1)+T(176,118,`amplitude ${Math.round(am*100)}%`,'start','ink',13)+T(176,136,`phase ${Math.round(ph)}°`,'start','ink',13)+T(84,172,`${N} dots = ${Math.log2(N)} bits per symbol`);
+      const e=tot?Math.round(100*bad/tot):0;
+      return{g,eq:{_:s.nz?`${e}% of symbols misread`:`Amplitude ${Math.round(am*100)}%, phase ${Math.round(ph)}°`,E2B07:'<em>QAM and QPSK</em>'},say:[
+        ['E8C13','A constellation diagram shows <b>the possible phase and amplitude states for each symbol</b>. Slide through the symbols and watch the wave change to match its dot.'],
+        ['E2B07','DVB-T digital television uses <b>QAM and QPSK</b>: strong path, more dots; weak path, just four.'],['','Add noise: crowded dots get confused first (red).']]};
+    }
+    if(s.tab==='iq'){
+      const F=(y,fn,k,w)=>L(60,y,284,y,'line',1)+P(plot(x=>y-fn((x-60)/224*W*3),60,284,300),k,w),am=Math.hypot(s.I,s.Q),ph=(Math.atan2(s.Q,s.I)*180/Math.PI+360)%360;
+      const g=F(28,t=>18*s.I*Math.cos(t),'blue',2)+F(74,t=>-18*s.Q*Math.sin(t),'ok',2)+F(130,t=>22*(s.I*Math.cos(t)-s.Q*Math.sin(t)),'red',2.8)+T(12,32,'I','start','blue',14)+T(12,78,'Q','start','ok',14)+T(12,134,'I + Q','start','red',14)+T(172,172,'same frequency, a quarter cycle apart');
+      return{g,eq:am<.05?'Nothing sent':`Sum: ${fmt(am,2)} at <em>${Math.round(ph)}°</em>`,say:[['E8C01','QAM is the <b>transmission of data by modulating the amplitude of two carriers of the same frequency but 90 degrees out of phase</b>. Only two volume knobs, yet the sum can have any amplitude and any phase.'],['','Move the sliders. Every position is a different dot on the constellation.']]};
+    }
+    const b=+s.b,lv=2**b,r=seeded(9),n=Math.round(s.bd/150),w=264/n,rate=s.bd*b;let d='';for(let i=0;i<n;i++){const y=66-46*Math.floor(r()*lv)/(lv-1);d+=`${i?'L':'M'}${(18+i*w).toFixed(1)} ${y.toFixed(1)} H${(18+(i+1)*w).toFixed(1)}`}
+    const g=P(d,'blue',2)+T(150,86,`${n} symbols drawn, ${lv} possible states each`)+T(18,110,'bandwidth','start','ink',12)+R(96,99,190*s.bd/2400,14,'mute',3)+T(18,136,'data rate','start','ink',12)+R(96,125,Math.max(3,190*rate/14400),14,'red',3)+T(150,164,`${fmt(s.bd)} x ${b} = ${rate.toLocaleString('en-US')} bits per second`,'middle','ink',14);
+    return{g,eq:{_:`${s.bd} baud, <em>${rate.toLocaleString('en-US')}</em> bits per second`,E8C11:'Symbol rate = baud'},say:[
+      ['E8C02','Symbol rate is <b>the rate at which the waveform changes to convey information</b>. Count the steps in the drawing.'],
+      ['E8C11','Symbol rate and baud: <b>they are the same</b>.'],
+      ['E8C10','To raise the data rate without increasing bandwidth, keep the symbol rate and pack more bits in each symbol, <b>using a more efficient digital code</b>. The gray bar stays put, the red one grows.']]};
+  }});
+};
 /* x-control-links: remote control (latency, link failure, call sign), message forwarding, and who or what is allowed.
    presets: tab lat|fail|fwd|who, ms, min minutes on the air after the link fails, src 1-4 (where the message began), w id|auto|aux, m rtty|data|ssb|cw, cl n|t|g|e, suf none|st|r */
 WIDGETS['x-control-links']=(el,c)=>{
@@ -5590,6 +5671,40 @@ WIDGETS['x-db-chains']=(el,c)=>{
     const X=v=>30+14*v,dd=s.gi-2.15;
     return{g:L(20,60,290,60,'mute',2)+C(X(0),60,5,'mute')+T(X(0),80,'isotropic')+C(X(2.15),60,5,'blue')+T(X(2.15)+4,48,'dipole 2.15','middle','blue')+C(X(s.gi),60,7,'red','card')+T(X(s.gi),28,`antenna ${s.gi} dBi`,s.gi>12?'end':s.gi<3?'start':'middle','red',13)+(Math.abs(dd)>.4?A(X(2.15),98,X(s.gi),98,'red',2):'')+T(150,122,`${fmt(dd,3)} dB over the dipole`,'middle','ink',14),
       eq:`${s.gi} - 2.15 = <em>${fmt(dd,3)} dB</em>`,say:[['E9A12',`A dipole already has 2.15 dB over isotropic. So ${s.gi} dBi is only ${s.gi} - 2.15 = <b>${fmt(dd,3)} dB</b> over a dipole.`],['','Compared to a dipole the number is always the smaller one.']]};
+  }});
+};
+/* x-dsp-filters: a low-pass FIR filter's response computed from its number of taps, the tapped delay line stepping a sample along, equal delay (FIR) vs. unequal, and an FFT view.
+   presets: tab taps|line|delay|fft, n taps 5-161, st step 0-6, kind fir|other, a b c tone levels 0-1, view time|freq */
+WIDGETS['x-dsp-filters']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,memo={},FC=.2;
+  const taps=n=>memo[n]||(memo[n]=(()=>{const m=(n-1)/2,h=[];for(let i=0;i<n;i++){const k=i-m;h.push((k?Math.sin(2*Math.PI*FC*k)/(Math.PI*k):2*FC)*(.54+.46*Math.cos(Math.PI*k/(m+1))))}const s=h.reduce((a,b)=>a+b);return h.map(x=>x/s)})());
+  const mag=(n,f)=>{const h=taps(n),m=(n-1)/2;let a=0;for(let i=0;i<n;i++)a+=h[i]*Math.cos(2*Math.PI*f*(i-m));return Math.abs(a)};
+  lab(el,c,{title:'A filter made of math',lead:'No coils or capacitors here. A DSP filter delays the samples, multiplies them and adds them up.',
+  tabs:{taps:'Sharpness',line:'Taps',delay:'Delay',fft:'FFT'},D:{n:15,st:2,kind:'fir',a:1,b:.6,c:.3,view:'time'},h:170,
+  ui:[{k:'n',t:'Number of taps',min:5,max:161,step:2,tab:'taps',u:v=>v},{k:'st',t:'Clock steps',min:0,max:6,tab:'line',u:v=>v},{k:'kind',opts:{fir:'FIR filter',other:'Analog-style filter'},tab:'delay'},
+    {k:'view',opts:{time:'Time view',freq:'Frequency view (FFT)'},tab:'fft'},{k:'a',t:'1 kHz tone',min:0,max:1,step:.05,tab:'fft',u:v=>Math.round(v*100)+'%'},{k:'b',t:'3 kHz tone',min:0,max:1,step:.05,tab:'fft',u:v=>Math.round(v*100)+'%'},{k:'c',t:'7 kHz tone',min:0,max:1,step:.05,tab:'fft',u:v=>Math.round(v*100)+'%'}],
+  draw(s){
+    if(s.tab==='taps'){
+      const X=f=>30+f*504,Y=v=>132-108*v,k=(()=>{let a=0,b=0;for(let f=.1;f<.5;f+=.001){const m=mag(s.n,f);if(!a&&m<.9)a=f;if(!b&&m<.1){b=f;break}}return[a,b||.5]})(),hz=Math.round((k[1]-k[0])*12000),q=mag(s.n,.25);
+      const g=R(30,16,252,116,'face',4,1,'line',1)+R(X(k[0]),16,X(k[1])-X(k[0]),116,'red',0,.13)+P(plot(x=>Y(mag(s.n,(x-30)/504)),30,282,126),'blue',3)+L(X(.1),132,X(.1),36,'ok',4)+L(X(.25),132,X(.25),Y(.9*Math.max(q,.01)),'red',4)+T(X(.1),148,'wanted','middle','ok',12)+T(X(.25),148,'neighbor','middle','red',12)+T(156,166,`the slope is ${fmt(hz,2)} Hz wide`,'middle','ink',12);
+      return{g,alt:`${s.n} taps`,eq:`${s.n} taps: <em>${s.n>60?'sharp':s.n>25?'fair':'soft'}</em>`,ok:q<.1?'The neighbor is gone.':'',no:q<.1?'':`${Math.round(q*100)}% of the neighbor still gets through.`,say:[['E7F14','Want a sharper filter response? Use <b>more taps</b>. Each one gives the math one more sample to work with, and the slope gets steeper.'],['','This curve is calculated from the taps, not drawn by hand.']]};
+    }
+    if(s.tab==='line'){
+      const sig=[0,0,0,0,1,.3,-.6,-1,-.2,.7,.4],w=[.1,.2,.4,.2,.1],now=[0,1,2,3,4].map(i=>sig[4+s.st-i]);let g=T(12,22,'samples in','start');
+      now.forEach((v,i)=>{const x=22+i*56,me=s.st===i;g+=(i?A(x-20,46,x-3,46,'mute',2):'')+R(x,30,34,32,me?'red':'card',5,1,me?'red':'ink',2)+T(x+17,51,v.toFixed(1),'middle',me?'card':'ink',13)+L(x+17,62,x+17,76,'mute',1.5)+C(x+17,88,12,'tint','line',1)+T(x+17,92,'×'+w[i],'middle','ink',9)+L(x+17,100,x+17,114,'mute',1.5)+T(x+17,24,i?`tap ${i+1}`:'','middle','mute',10)});
+      const o=now.reduce((a,v,i)=>a+v*w[i],0);g+=R(22,114,258,24,'tint',5)+T(151,131,'add them all','middle','ink',12)+T(151,160,`output = ${o.toFixed(2)}`,'middle','blue',15);
+      return{g,eq:`Step ${s.st}: output <em>${o.toFixed(2)}</em>`,say:[['E7F13','Each box holds the sample one clock tick longer than the box before. That is what taps are for: they <b>provide incremental signal delays for filter algorithms</b>.'],['','Slide the clock and follow the red sample from tap to tap.']]};
+    }
+    if(s.tab==='delay'){
+      const f=s.kind==='fir',W=(x,d1,d2)=>-Math.sin((x-d1)/62*2*Math.PI)*15-Math.sin((x-d2)/62*6*Math.PI)*8;
+      const g=T(16,14,'in: a low tone plus a high one','start','ink',12)+P(plot(x=>48+W(x,16,16),16,284,300),'blue',2.5)+T(16,96,'out','start','ink',12)+P(plot(x=>126+W(x,f?46:58,f?46:23),16,284,300),f?'ok':'red',2.5)+T(150,164,f?'same shape, just later':'the low tone came out later than the high one','middle',f?'ok':'red',12);
+      return{g,eq:f?'Every frequency <em>equally late</em>':'Different delays: <em>shape ruined</em>',say:[f&&['E7F12','<b>FIR filters can delay all frequency components of the signal by the same amount</b>. The waveform keeps its shape, which matters a lot for data.'],['',f?'Switch to the other filter and compare.':'Both tones are still there at full strength. Only their timing changed.']]};
+    }
+    const t=s.view==='time',X=k=>30+k*28,lv=[[1,s.a],[3,s.b],[7,s.c]];let g=R(30,14,252,120,'face',4,1,'line',1);
+    if(t)g+=P(plot(x=>74-30*lv.reduce((z,[k,v])=>z+v*Math.sin((x-30)/252*2*Math.PI*2*k),0)*.62,30,282,500),'blue',2)+T(156,150,'time →','middle','ink',12)+T(18,78,'amplitude','middle','ink',11).replace('<text ','<text transform="rotate(-90 18 74)" ');
+    else g+=lv.map(([k,v])=>R(X(k)-6,134-112*v,12,112*v,'red',2)+T(X(k),148,k)).join('')+T(156,166,'frequency, kHz →','middle','ink',12)+T(18,78,'amplitude','middle','ink',11).replace('<text ','<text transform="rotate(-90 18 74)" ');
+    return{g,eq:{_:t?'Time domain':'Frequency domain',E7F07:'FFT: <em>time → frequency</em>'},say:[['E7F07','A Fast Fourier Transform is good at <b>converting signals from the time domain to the frequency domain</b>. The tangle turns into three clean bars. That is how a waterfall display is made.'],
+      ['E8A03','In the time domain you see <b>amplitude at different times</b>, like an oscilloscope. In the frequency domain you see amplitude at each frequency.'],['','Change the tones, then flip the view.']]};
   }});
 };
 /* x-ducts-aurora: a microwave duct under a temperature inversion, the auroral oval against the K index, and geographic vs. radio horizon.
@@ -6069,6 +6184,47 @@ WIDGETS['x-mod-index']=(el,c)=>{
       ['E8B05|E8B06|E8B09',`Deviation ratio is the same sum done with the extremes: <b>the ratio of the maximum carrier frequency deviation to the highest audio modulating frequency</b>. Here ${fmt(s.dev,3)} / ${fmt(s.af,3)} = <b>${fmt(b,3)}</b>.`]]};
   }});
 };
+/* x-multiplexing: a time-frequency grid shared by FDM or TDM, OFDM subcarriers with adjustable spacing, frequency hopping past an interfering signal, direct sequence spreading and despreading.
+   presets: tab share|ofdm|fh|ds, m fdm|tdm, k streams 2-4, sp spacing 0.6-1.4, key right|wrong, cp chips per bit 1-16, code receiver applies the code */
+WIDGETS['x-multiplexing']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,K=['blue','red','ok','amber'],HOP=[4,1,6,2,7,0,5,3,6,1,4,7,2,5,0,3],WR=[2,5,1,7,3,6,0,4,1,3,7,0,5,2,6,4],CHIP=[1,-1,-1,1,1,1,-1,1,-1,-1,1,-1,1,1,-1,-1];
+  lab(el,c,{title:'Sharing the air',lead:'Several streams, one channel. Slice it by frequency, by time, or spread everything out.',
+  tabs:{share:'Share',ofdm:'OFDM',fh:'Hopping',ds:'Direct'},D:{m:'fdm',k:3,sp:1,key:'right',cp:8,code:true},h:176,
+  ui:[{k:'m',opts:{fdm:'By frequency (FDM)',tdm:'By time (TDM)'},tab:'share'},{k:'k',t:'Data streams',min:2,max:4,tab:'share',u:v=>v},
+    {k:'sp',t:'Subcarrier spacing',min:.6,max:1.4,step:.05,tab:'ofdm',u:v=>Math.abs(v-1)<.01?'exactly right':v<1?'too close':'off'},
+    {k:'key',opts:{right:'Receiver knows the sequence',wrong:'Wrong sequence'},tab:'fh'},
+    {k:'cp',t:'Code bits per data bit',min:1,max:16,tab:'ds',u:v=>v},{k:'code',tog:'Receiver applies the code',tab:'ds'}],
+  draw(s){
+    const grid=(nx,ny,fn)=>{let g='';const w=248/nx,h=124/ny;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const q=fn(i,j);g+=R(36+i*w+.7,10+j*h+.7,w-1.4,h-1.4,q?q[0]:'face',2,q?q[1]||1:1)}return g+T(160,152,'time →','middle','ink',12)+T(24,76,'frequency →','middle','ink',12).replace('<text ','<text transform="rotate(-90 24 72)" ')};
+    if(s.tab==='share'){
+      const f=s.m==='fdm',k=s.k;
+      return{g:grid(12,12,(i,j)=>f?(j%(12/k)<12/k-(k===4?.9:1)||true)&&[K[Math.floor(j*k/12)]]:[K[i%k]])+T(160,170,f?`${k} narrow bands, all day long`:`${k} streams taking turns`),
+        eq:f?'Everyone gets a <em>band</em>':'Everyone gets a <em>turn</em>',say:[
+        f&&['E8B10','Frequency division multiplexing is <b>dividing the transmitted signal into separate frequency bands that each carry a different data stream</b>. Each color runs the whole time.'],
+        !f&&['E8B11','In digital time division multiplexing, <b>two or more signals are arranged to share discrete time slots of a data transmission</b>. Each color gets the whole width, briefly.'],
+        ['','Flip between the two: the stripes turn sideways.']]};
+    }
+    if(s.tab==='ofdm'){
+      const sinc=x=>Math.abs(x)<1e-6?1:Math.sin(Math.PI*x)/(Math.PI*x),W=30,X=i=>160+(i-2)*W*s.sp,leak=[0,1,3,4].reduce((a,i)=>a+Math.abs(sinc((2-i)*s.sp)),0),ok=leak<.02;
+      let g=L(24,118,296,118,'mute',1);for(let i=0;i<5;i++)g+=P(plot(x=>118-88*sinc((x-X(i))/W),24,296,300),i===2?'red':'blue',i===2?2.8:1.5,'','none',i===2?1:.75);
+      g+=L(X(2),20,X(2),126,'red',1.2,'3 3')+T(160,14,'at this peak, every other signal should be zero','middle','red',11)+T(160,156,ok?'the others cross zero right here':`${Math.round(leak*100)}% of junk from the neighbors`,'middle',ok?'ok':'red',13);
+      return{g,eq:ok?'Neighbors read <em>zero</em>':'Subcarriers <em>interfere</em>',ok:ok?'They overlap, yet each can be read cleanly.':'',no:ok?'':'Slide the spacing back until the other curves cross zero at the dashed line.',say:[
+        ['E8B08','OFDM is <b>a digital modulation technique using subcarriers at frequencies chosen to avoid intersymbol interference</b>. The spacing is the whole trick.'],['E8B07','Amateurs use OFDM for <b>digital modes</b>. Many slow subcarriers together carry a lot of data.']]};
+    }
+    if(s.tab==='fh'){
+      const ok=s.key==='right';let hit=0;const g=grid(16,8,(i,j)=>{const jam=j===3,h=HOP[i]===j,l=(ok?HOP:WR)[i]===j;if(h&&l&&!jam)hit++;return h?[l&&!jam?'ok':l?'red':'blue']:jam?['amber',.75]:l?['line']:null});
+      return{g:g+T(36,170,'orange: a station parked on one frequency','start','ink',11),eq:ok?`<em>${hit} of 16</em> hops heard`:`${hit} of 16 hops heard`,ok:ok?'The parked station spoils only the hops that land on it.':'',no:ok?'':'Without the same sequence you are almost never on the right frequency.',say:[
+        ['E8D03','Frequency hopping is <b>rapidly varying the frequency of a transmitted signal according to a pseudorandom sequence</b>. It looks random, but both ends know the list.']]};
+    }
+    const cp=s.cp,D2=[1,-1],w=264/(2*cp),on=s.code;let d1='',d2='';
+    for(let b=0;b<2;b++){d1+=`${b?'L':'M'}${18+b*132} ${D2[b]>0?14:32} H${150+b*132}`;for(let i=0;i<cp;i++){const v=D2[b]*(cp===1?1:CHIP[i]);d2+=`${b+i?'L':'M'}${(18+(b*cp+i)*w).toFixed(1)} ${v>0?44:62} H${(18+(b*cp+i+1)*w).toFixed(1)}`}}
+    const S=(x0,wd,h,k,o=1)=>P(plot(x=>158-h*Math.exp(-Math.pow((x-x0)/wd,2)),18,282,264),k,2,'',k,o),wide=5+cp*4.2,low=64/Math.pow(cp,.6);
+    const g=P(d1,'ink',2)+P(d2,'blue',1.8)+T(18,80,'your data on top, what is sent below','start')+L(18,158,282,158,'mute',1.5)+(on?S(170,wide,low,'amber',.55)+S(130,5,64,'blue',.7):S(130,wide,low,'blue',.55)+S(170,3,64,'amber',.75))+T(110,100,on?'yours':'','end','blue',12)+T(190,100,on?'':'interference','start','ink',12)+T(on?200:18,on?132:112,on?'interference':'yours','start',on?'ink':'blue',12)+T(150,173,'frequency →');
+    return{g,eq:on?'Your signal <em>pops out</em>':`Spread ${cp} times wider`,ok:on&&cp>=4?'The interference is the one that gets smeared out.':'',no:on&&cp<4?'With so few code bits there is hardly any spreading. Add more.':'',say:[
+      ['E8D02','<b>Direct sequence</b> uses a high-speed binary bit stream to shift the phase of the carrier. The fast code spreads a narrow signal over a wide one.'],
+      ['E8D01','In the receiver, the same code squeezes your signal back together. <b>Signals not using the spread spectrum algorithm are suppressed in the receiver</b>. Switch the code on and off to see it.']]};
+  }});
+};
 /* x-op-amps: the inverting amplifier of Figure E7-3, gain against frequency, ringing in a filter, and the chip itself.
    presets: tab amp|resp|ring|chip, r1, rf ohms, vin; kind cap|open|ideal; gq (gain and Q setting 1-10); off mV */
 WIDGETS['x-op-amps']=(el,c)=>{
@@ -6317,6 +6473,50 @@ WIDGETS['x-rf-safety']=(el,c)=>{
     return{g:(ht?R(130,34,26,62,'card',4,1,'ink',2)+L(136,34,136,10,'ink',3)+R(134,42,18,14,'tint',1,1,'ink',1):s.rig==='hf'?P('M60 24 H240 M150 24 V70','ink',2)+R(120,70,60,28,'card',3,1,'ink',2)+T(150,88,'80 m','middle','ink',12):P('M130 26 Q168 58 130 90 M130 58 H152 M140 82 V98','ink',3))+T(150,118,ht?'sold before May 3, 2021':`${fmt(s.w,3)} W`,'middle','ink',13),
       eq:ht?'<em>Exempt</em>':'<em>Evaluate it</em>',ok:ht?'The one exemption in the list.':'',no:ht?'':'Low power, CW or a small antenna doesn\'t get you out of it.',say:[
       ht?['E0A09','Exempt from RF exposure evaluations: <b>hand-held transceivers sold before May 3, 2021</b>.']:['E0A10','On 80 meters, and everywhere else, <b>an evaluation must always be performed</b>. Slide the power down: the answer stays the same.']]};
+  }});
+};
+/* x-sampling: a wave with sample dots and the false wave they trace when the rate is too low; a decimator folding high signals down; how much a direct-sampling SDR can see.
+   presets: tab smp|dec|sdr, f kHz 1-10, fs kHz 2-40, M decimate by 1-4, aa anti-alias filter, rate Msps, how dir|mix, bits 8|16 */
+WIDGETS['x-sampling']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,fold=(f,s)=>Math.abs(f-s*Math.round(f/s));
+  lab(el,c,{title:'Connect the dots',lead:'A digital receiver only keeps the dots. Take too few of them and they draw a wave that was never there.',
+  tabs:{smp:'Sample it',dec:'Decimator',sdr:'SDR'},D:{f:5,fs:30,M:1,aa:false,rate:60,how:'dir',bits:16},h:176,
+  ui:[{k:'fs',t:'Sample rate',min:2,max:40,step:.5,tab:'smp',u:v=>v+' thousand per second'},{k:'f',t:'Signal frequency',min:1,max:10,step:.5,tab:'smp',u:v=>v+' kHz'},
+    {k:'M',opts:{1:'Keep all',2:'Every 2nd',3:'Every 3rd',4:'Every 4th'},tab:'dec'},{k:'aa',tog:'Anti-aliasing filter',tab:'dec'},
+    {k:'rate',t:'Sample rate',min:2,max:125,log:1,tab:'sdr',u:v=>fmt(v,3)+' million per second'},{k:'bits',opts:{8:'8 bits',16:'16 bits'},tab:'sdr'},{k:'how',opts:{dir:'Direct sampling',mix:'Mix down first'},tab:'sdr'}],
+  draw(s){
+    if(s.tab==='smp'){
+      const ms=1.6,X=t=>16+268*t/ms,Y=v=>78-52*v,ok=s.fs>=2*s.f,k=Math.round(s.f/s.fs),fa=s.f-k*s.fs,W=f=>plot(x=>Y(Math.sin(2*Math.PI*f*(x-16)/268*ms+.6)),16,284,400);
+      let g=R(16,16,268,124,'face',4,1,'line',1)+P(W(s.f),ok?'blue':'line',ok?2.5:1.5)+(ok?'':P(W(fa),'red',2.5));
+      for(let i=0;i<=s.fs*ms+1e-9;i++){const t=i/s.fs;g+=L(X(t),78,X(t),Y(Math.sin(2*Math.PI*s.f*t+.6)),'mute',1)+C(X(t),Y(Math.sin(2*Math.PI*s.f*t+.6)),3.6,ok?'ink':'red','card',1)}
+      g+=T(16,158,ok?'blue: the real wave':'gray: the real wave','start',ok?'blue':'mute',12)+(ok?'':T(284,158,'red: what the dots draw','end','red',12));
+      return{g,alt:ok?'Samples follow the wave':`False wave at ${fmt(Math.abs(fa),3)} kHz`,eq:{_:ok?`${fmt(s.fs/s.f,3)} samples per cycle: <em>good copy</em>`:`False signal at <em>${fmt(Math.abs(fa),3)} kHz</em>`,E7F05:'At least <em>twice</em> the highest frequency'},ok:ok?`${s.fs} is at least 2 x ${s.f} = ${2*s.f}.`:'',no:ok?'':`${s.fs} is less than 2 x ${s.f} = ${2*s.f}. The dots can't keep up.`,say:[
+        ['E7F05','To reproduce a signal accurately, sample <b>at least twice the rate of the highest frequency component of the signal</b>.'],
+        !ok&&['E4A06','This is aliasing. On a digital oscilloscope <b>a false, jittery low-frequency version of the waveform is displayed</b>. Raise the sample rate and the true wave returns.'],
+        ['',ok?'Now slide the sample rate down until it goes wrong.':'The false wave passes through every dot, so the software can\'t tell.']]};
+    }
+    if(s.tab==='dec'){
+      const M=+s.M,fs=48/M,ny=fs/2,X=f=>24+f*10.5,hi=fold(17,fs),bad=17>ny&&!s.aa;let g=T(24,14,'samples kept','start');
+      for(let i=0;i<24;i++){const on=i%M===0,v=Math.sin(i*.42)*9;g+=C(29+i*10.7,34-v,on?4:2.5,on?'blue':'line')}
+      g+=L(24,130,284,130,'mute',1.5)+R(X(0),62,X(ny)-X(0),68,'okbg')+R(X(ny),62,X(24)-X(ny),68,'face')+L(X(ny),58,X(ny),130,'ok',2,'4 3');
+      if(s.aa&&M>1)g+=P(`M${X(0)} 70 H${X(ny*.8)} L${X(ny)} 128`,'amber',2.5);
+      g+=L(X(3),130,X(3),76,'blue',5)+T(X(3),146,'3','middle','blue',12);
+      if(17<=ny)g+=L(X(17),130,X(17),76,'ink',5)+T(X(17),146,'17','middle','ink',12);
+      else{g+=L(X(17),130,X(17),s.aa?122:76,'mute',3,'3 3')+T(X(17),146,'17','middle','mute',12)+(s.aa?'':L(X(hi),130,X(hi),76,'red',5)+P(`M${X(17)} 72 Q${(X(17)+X(hi))/2} 44 ${X(hi)+3} 72`,'red',1.5,'4 3')+(Math.abs(hi-3)>1.9?T(X(hi),146,`${hi}`,'middle','red',12):''))}
+      g+=T(X(ny)+(M===1?-4:4),170,`kHz. Limit: ${ny} (half the new rate)`,M===1?'end':'middle','ok',12);
+      return{g,eq:{_:M===1?'48 thousand samples per second':`48 / ${M} = <em>${fs} thousand</em> per second`,E7F09:'Filter first, <em>then</em> drop samples'},ok:M>1&&!bad?(s.aa?'The 17 kHz signal is gone before it can fold.':'17 kHz still fits under the limit.'):'',no:bad?`17 kHz no longer fits, so it reappears as a false ${hi} kHz signal.`:'',say:[
+        ['E7F08','Decimation is <b>reducing the effective sample rate by removing samples</b>. Less data to process, but a lower frequency limit.'],
+        ['E7F09',`The anti-aliasing filter has to come first: <b>it removes high-frequency signal components that would otherwise be reproduced as lower frequency components</b>.`]]};
+    }
+    const d=s.how==='dir',top=s.rate/2,X=f=>20+f*4.05,B=(x,w,t,u,k)=>R(x,20,w,38,'card',6,1,k||'ink',k?3:2)+T(x+w/2,37,t,'middle','ink',12)+T(x+w/2,51,u);
+    let g=P('M16 40 V14 M9 6 L16 14 L23 6','ink',2);
+    g+=d?A(16,40,58,40,'red')+B(62,86,'ADC',s.bits+' bits','red')+A(148,40,190,40,'blue')+B(194,90,'Software','all the rest'):A(16,40,30,40,'red')+B(34,62,'Mixer','')+A(65,82,65,62,'mute',2)+T(65,95,'local oscillator')+A(96,40,112,40,'red')+B(116,70,'ADC',s.bits+' bits')+A(186,40,202,40,'blue')+B(206,80,'Software','');
+    g+=R(X(0),112,X(Math.min(65,top))-X(0),26,d?'okbg':'tint',3,1,d?'ok':'mute')+L(20,138,284,138,'mute',1.5);
+    [[3.5,'80'],[7,'40'],[14,'20'],[21,'15'],[28,'10'],[50,'6 m']].forEach(([f,n])=>{const on=d&&f<=top;g+=L(X(f),138,X(f),120,on?'blue':'line',4)+T(X(f)-(n==='80'?4:0)+(n==='40'?4:0),152,n,'middle',on?'blue':'mute',12)});
+    g+=T(150,170,d?`receives up to ${fmt(top,3)} MHz at once`:`window ${fmt(top,3)} MHz wide, moved by the oscillator`,'middle','ink',12);
+    return{g,eq:d?`${fmt(s.rate,3)} / 2 = <em>${fmt(top,3)} MHz</em> of bandwidth`:'One extra step: a mixer',say:[
+      d&&['E7F01','Direct sampling means the <b>incoming RF is digitized by an analog-to-digital converter without being mixed with a local oscillator signal</b>. Antenna, converter, software.'],
+      ['E7F10','The <b>sample rate</b> sets the maximum receive bandwidth: half the rate, no more. Switch the bits and the width doesn\'t budge.'],!d&&['','A mixer and a local oscillator bring the signal down before the converter. Direct sampling skips both.']]};
   }});
 };
 /* x-satellite-bands: tap a band to see whether space stations may use it; build a mode designator from uplink and downlink.
