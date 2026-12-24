@@ -27,6 +27,15 @@
    ]
   },
   {
+   "id": "afsk-imd",
+   "title": "Overdriven AFSK and IMD",
+   "questions": [
+    "E8D07",
+    "E8D08",
+    "E8D09"
+   ]
+  },
+  {
    "id": "allowed-or-not",
    "title": "Allowed or prohibited?",
    "questions": [
@@ -38,6 +47,18 @@
     "E1F07",
     "E1F08",
     "E1F09"
+   ]
+  },
+  {
+   "id": "amp-circuits",
+   "title": "Amplifier circuits part by part",
+   "questions": [
+    "E7B05",
+    "E7B06",
+    "E7B09",
+    "E7B10",
+    "E7B11",
+    "E7B12"
    ]
   },
   {
@@ -100,6 +121,17 @@
     "E1A06",
     "E1B02",
     "E1C01"
+   ]
+  },
+  {
+   "id": "codes-errors",
+   "title": "Gray code, parity, ARQ, Baudot and ASCII",
+   "questions": [
+    "E8C08",
+    "E8C09",
+    "E8D06",
+    "E8D10",
+    "E8D11"
    ]
   },
   {
@@ -174,6 +206,21 @@
    ]
   },
   {
+   "id": "dynamic-range",
+   "title": "Dynamic range and intermodulation",
+   "questions": [
+    "E4D01",
+    "E4D02",
+    "E4D03",
+    "E4D04",
+    "E4D06",
+    "E4D07",
+    "E4D08",
+    "E4D10",
+    "E4D11"
+   ]
+  },
+  {
    "id": "em-waves",
    "title": "Electromagnetic waves and polarization",
    "questions": [
@@ -209,6 +256,18 @@
    ]
   },
   {
+   "id": "extra-amp-classes",
+   "title": "Amplifier classes: A, AB, C and D",
+   "questions": [
+    "E7B01",
+    "E7B02",
+    "E7B03",
+    "E7B04",
+    "E7B07",
+    "E7B08"
+   ]
+  },
+  {
    "id": "fast-scan-tv",
    "title": "Fast-scan and digital TV",
    "questions": [
@@ -222,6 +281,17 @@
    ]
   },
   {
+   "id": "filter-types",
+   "title": "Filter types and shape factor",
+   "questions": [
+    "E7C05",
+    "E7C06",
+    "E7C08",
+    "E7C10",
+    "E7C11"
+   ]
+  },
+  {
    "id": "flip-flops",
    "title": "Flip-flops, counters and multivibrators",
    "questions": [
@@ -231,6 +301,17 @@
     "E7A04",
     "E7A05",
     "E7A06"
+   ]
+  },
+  {
+   "id": "fm-circuits",
+   "title": "FM circuits: modulator to discriminator",
+   "questions": [
+    "E7E01",
+    "E7E02",
+    "E7E03",
+    "E7E05",
+    "E7E06"
    ]
   },
   {
@@ -288,6 +369,20 @@
    ]
   },
   {
+   "id": "keying-bandwidth",
+   "title": "Bandwidth of CW and data, and key clicks",
+   "questions": [
+    "E8C03",
+    "E8C04",
+    "E8C05",
+    "E8C06",
+    "E8C07",
+    "E8C12",
+    "E8D04",
+    "E8D05"
+   ]
+  },
+  {
    "id": "lf-bands",
    "title": "The 2200 and 630 meter bands",
    "questions": [
@@ -322,6 +417,17 @@
    ]
   },
   {
+   "id": "matching-networks",
+   "title": "Pi, T and Pi-L networks",
+   "questions": [
+    "E7C01",
+    "E7C02",
+    "E7C03",
+    "E7C04",
+    "E7C07"
+   ]
+  },
+  {
    "id": "mesh",
    "title": "Mesh networks",
    "questions": [
@@ -330,6 +436,20 @@
     "E2C09",
     "E8C14",
     "E8C15"
+   ]
+  },
+  {
+   "id": "mixers-detectors",
+   "title": "Mixers, SSB and detectors",
+   "questions": [
+    "E7E04",
+    "E7E07",
+    "E7E08",
+    "E7E09",
+    "E7E10",
+    "E7E11",
+    "E7F03",
+    "E7F04"
    ]
   },
   {
@@ -359,6 +479,44 @@
    ]
   },
   {
+   "id": "noise-floor",
+   "title": "Noise floor, noise figure and MDS",
+   "questions": [
+    "E4C04",
+    "E4C05",
+    "E4C06",
+    "E4C07",
+    "E4C10",
+    "E4C11",
+    "E4D14"
+   ]
+  },
+  {
+   "id": "noise-hunt",
+   "title": "Finding the source of interference",
+   "questions": [
+    "E4E04",
+    "E4E05",
+    "E4E06",
+    "E4E07",
+    "E4E08",
+    "E4E10",
+    "E4E11",
+    "E4E12"
+   ]
+  },
+  {
+   "id": "noise-tools",
+   "title": "Blankers, notch filters and noise reduction",
+   "questions": [
+    "E4E01",
+    "E4E02",
+    "E4E03",
+    "E4E09",
+    "E7F02"
+   ]
+  },
+  {
    "id": "op-amps",
    "title": "Op-amps: gain set by two resistors",
    "questions": [
@@ -374,6 +532,20 @@
     "E7G10",
     "E7G11",
     "E7G12"
+   ]
+  },
+  {
+   "id": "oscillators",
+   "title": "Oscillators and drift",
+   "questions": [
+    "E7H01",
+    "E7H02",
+    "E7H04",
+    "E7H05",
+    "E7H07",
+    "E7H08",
+    "E7H12",
+    "E7H13"
    ]
   },
   {
@@ -406,6 +578,26 @@
     "E9C02",
     "E9C03",
     "E9E11"
+   ]
+  },
+  {
+   "id": "pll-dds",
+   "title": "PLL and direct digital synthesis",
+   "questions": [
+    "E7H03",
+    "E7H06",
+    "E7H09",
+    "E7H10",
+    "E7H11"
+   ]
+  },
+  {
+   "id": "power-conversion",
+   "title": "Batteries, inverters and switching supplies",
+   "questions": [
+    "E7D09",
+    "E7D10",
+    "E7D11"
    ]
   },
   {
@@ -458,6 +650,21 @@
     "E9H09",
     "E9H10",
     "E9H11"
+   ]
+  },
+  {
+   "id": "regulators",
+   "title": "Voltage regulators",
+   "questions": [
+    "E7D01",
+    "E7D02",
+    "E7D04",
+    "E7D05",
+    "E7D06",
+    "E7D07",
+    "E7D08",
+    "E7D12",
+    "E7D13"
    ]
   },
   {
@@ -622,6 +829,21 @@
     "E2B10",
     "E2B11",
     "E2B12"
+   ]
+  },
+  {
+   "id": "strong-signals",
+   "title": "Phase noise, roofing filters and preselectors",
+   "questions": [
+    "E4C01",
+    "E4C02",
+    "E4C03",
+    "E4C08",
+    "E4C09",
+    "E4C12",
+    "E4C13",
+    "E4C14",
+    "E4D09"
    ]
   },
   {
