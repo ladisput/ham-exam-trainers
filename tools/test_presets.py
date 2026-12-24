@@ -2,7 +2,7 @@
 For every pool-question chip: the widget lights up the line for that question, that result says what the pool's correct
 answer says (every number, and most of the words), nothing shows NaN/undefined, and no drawing label runs off the
 drawing or over another label. Then every button and slider end is tried. Questions without a chip are listed.
-Usage: CHROME=... python3 tools/test_presets.py <exam> [family ...]   SHOT=<dir> saves a picture of every chip's state.
+Usage: CHROME=... python3 tools/test_presets.py <exam> [family ...]   SHOT=<dir> saves pictures of every chip's state.
 Exits 1 on any problem."""
 import asyncio, http.server, functools, json, os, re, sys, threading
 from playwright.async_api import async_playwright
@@ -43,12 +43,15 @@ async def main():
                 pg.on("pageerror", lambda e: errs.append(str(e)))
                 await pg.goto(f"{url}#family-{fid}"); await pg.wait_for_selector("#fdrill"); n += 1
                 if not await pg.locator("#widget").count(): say("widget card missing (it threw while building)"); return
+                async def shot(name):  # the whole card, and the drawing alone (d-...)
+                    await pg.locator("#widget").screenshot(path=f"{SHOT}/{fid}-{name}.png")
+                    await pg.locator("#widget svg.circ").screenshot(path=f"{SHOT}/d-{fid}-{name}.png")
                 async def state(tag):
                     t = await pg.inner_text("#widget"); h = await pg.inner_html("#widget svg.circ")
                     if re.search(r"NaN|undefined|Infinity|\[object", t + h): say(f"{tag}: NaN/undefined on the page")
                     for x in await pg.evaluate(LABELS): say(f"{tag}: {x}")
                 await state("start")
-                if SHOT: await pg.locator("#widget").screenshot(path=f"{SHOT}/{fid}-0.png")
+                if SHOT: await shot("0")
                 pres = doc["widget"]["config"].get("presets", [])
                 for i, pr in enumerate(pres):
                     q = POOL[pr["q"]]; ans = q["a"][q["c"]]; tag = pr["q"]
@@ -59,7 +62,7 @@ async def main():
                     if "choices are correct" in ans: ans = " ".join(a for k, a in enumerate(q["a"]) if k != q["c"])
                     W = words(ans); miss = W - words(res); nm = nums(ans) - nums(res)
                     if (W and len(miss) / len(W) > .4) or nm: say(f"{tag}: result doesn't say the answer '{ans}' (missing {sorted(miss)} {sorted(nm)})")
-                    if SHOT: await pg.locator("#widget").screenshot(path=f"{SHOT}/{fid}-{i+1}-{tag}.png")
+                    if SHOT: await shot(f"{i+1}-{tag}")
                 left = [x for x in doc["questions"] if x not in {pr["q"] for pr in pres}]
                 for k in range(await pg.locator("#widget button[data-k]").count()):
                     bt = pg.locator("#widget button[data-k]").nth(k)

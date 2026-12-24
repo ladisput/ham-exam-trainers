@@ -2,6 +2,20 @@
  "exam": "extra",
  "families": [
   {
+   "id": "adc-bits",
+   "title": "Bits, dither and converters",
+   "questions": [
+    "E7F06",
+    "E7F11",
+    "E8A02",
+    "E8A04",
+    "E8A08",
+    "E8A09",
+    "E8A10",
+    "E8A11"
+   ]
+  },
+  {
    "id": "admittance",
    "title": "Admittance and susceptance: flip it over",
    "questions": [
@@ -10,6 +24,20 @@
     "E5B05",
     "E5B06",
     "E5B12"
+   ]
+  },
+  {
+   "id": "allowed-or-not",
+   "title": "Allowed or prohibited?",
+   "questions": [
+    "E1B09",
+    "E1B10",
+    "E1D02",
+    "E1F01",
+    "E1F06",
+    "E1F07",
+    "E1F08",
+    "E1F09"
    ]
   },
   {
@@ -48,6 +76,56 @@
    ]
   },
   {
+   "id": "band-edges",
+   "title": "Band edges: where the sideband lands",
+   "questions": [
+    "E1A01",
+    "E1A02",
+    "E1A03",
+    "E1A04",
+    "E1A06",
+    "E1B02",
+    "E1C01"
+   ]
+  },
+  {
+   "id": "constellations",
+   "title": "QAM, symbols and data rate",
+   "questions": [
+    "E8C01",
+    "E8C02",
+    "E8C10",
+    "E8C11",
+    "E8C13",
+    "E2B07"
+   ]
+  },
+  {
+   "id": "control-links",
+   "title": "Automatic and remote control",
+   "questions": [
+    "E1A08",
+    "E1C05",
+    "E1C08",
+    "E1F10",
+    "E2C01",
+    "E2C12"
+   ]
+  },
+  {
+   "id": "db-chains",
+   "title": "ERP, EIRP and link margin",
+   "questions": [
+    "E4D12",
+    "E4D13",
+    "E9A02",
+    "E9A03",
+    "E9A06",
+    "E9A07",
+    "E9A12"
+   ]
+  },
+  {
    "id": "dish-yagi",
    "title": "Dishes, crossed Yagis and parasitic elements",
    "questions": [
@@ -56,6 +134,17 @@
     "E9D05",
     "E9D11",
     "E9D12"
+   ]
+  },
+  {
+   "id": "dsp-filters",
+   "title": "DSP filters and the FFT",
+   "questions": [
+    "E7F07",
+    "E7F12",
+    "E7F13",
+    "E7F14",
+    "E8A03"
    ]
   },
   {
@@ -95,6 +184,17 @@
    ]
   },
   {
+   "id": "emission-limits",
+   "title": "Spurious emissions and amplifier certification",
+   "questions": [
+    "E1B01",
+    "E1C09",
+    "E1C10",
+    "E1F03",
+    "E1F11"
+   ]
+  },
+  {
    "id": "fast-scan-tv",
    "title": "Fast-scan and digital TV",
    "questions": [
@@ -105,6 +205,29 @@
     "E2B06",
     "E2B07",
     "E2B08"
+   ]
+  },
+  {
+   "id": "flip-flops",
+   "title": "Flip-flops, counters and multivibrators",
+   "questions": [
+    "E7A01",
+    "E7A02",
+    "E7A03",
+    "E7A04",
+    "E7A05",
+    "E7A06"
+   ]
+  },
+  {
+   "id": "gates",
+   "title": "Logic gates and truth tables",
+   "questions": [
+    "E7A07",
+    "E7A08",
+    "E7A09",
+    "E7A10",
+    "E7A11"
    ]
   },
   {
@@ -133,6 +256,35 @@
    ]
   },
   {
+   "id": "impedance-plane",
+   "title": "Plotting impedance: rectangular and polar",
+   "questions": [
+    "E5C01",
+    "E5C02",
+    "E5C03",
+    "E5C04",
+    "E5C05",
+    "E5C06",
+    "E5C07",
+    "E5C08",
+    "E5C09",
+    "E5C10",
+    "E5C11",
+    "E5C12"
+   ]
+  },
+  {
+   "id": "lf-bands",
+   "title": "The 2200 and 630 meter bands",
+   "questions": [
+    "E1A07",
+    "E1A09",
+    "E1C03",
+    "E1C07",
+    "E1C12"
+   ]
+  },
+  {
    "id": "mesh",
    "title": "Mesh networks",
    "questions": [
@@ -141,6 +293,61 @@
     "E2C09",
     "E8C14",
     "E8C15"
+   ]
+  },
+  {
+   "id": "mod-index",
+   "title": "Modulation index and deviation ratio",
+   "questions": [
+    "E8B01",
+    "E8B02",
+    "E8B03",
+    "E8B04",
+    "E8B05",
+    "E8B06",
+    "E8B09"
+   ]
+  },
+  {
+   "id": "multiplexing",
+   "title": "OFDM, FDM, TDM and spread spectrum",
+   "questions": [
+    "E8B07",
+    "E8B08",
+    "E8B10",
+    "E8B11",
+    "E8D01",
+    "E8D02",
+    "E8D03"
+   ]
+  },
+  {
+   "id": "op-amps",
+   "title": "Op-amps: gain set by two resistors",
+   "questions": [
+    "E7G01",
+    "E7G02",
+    "E7G03",
+    "E7G04",
+    "E7G05",
+    "E7G06",
+    "E7G07",
+    "E7G08",
+    "E7G09",
+    "E7G10",
+    "E7G11",
+    "E7G12"
+   ]
+  },
+  {
+   "id": "oscilloscope",
+   "title": "Using an oscilloscope",
+   "questions": [
+    "E4A01",
+    "E4A04",
+    "E4A06",
+    "E4A09",
+    "E4A10"
    ]
   },
   {
@@ -178,6 +385,16 @@
    ]
   },
   {
+   "id": "reactive-power",
+   "title": "Real power vs. reactive power",
+   "questions": [
+    "E5D03",
+    "E5D09",
+    "E5D11",
+    "E5D12"
+   ]
+  },
+  {
    "id": "reading-patterns",
    "title": "Reading antenna patterns (Figures E9-1, E9-2)",
    "questions": [
@@ -204,6 +421,86 @@
    ]
   },
   {
+   "id": "rf-parts",
+   "title": "What parts really do at RF",
+   "questions": [
+    "E5D01",
+    "E5D02",
+    "E5D04",
+    "E5D05",
+    "E5D06",
+    "E5D07",
+    "E5D08",
+    "E5D10"
+   ]
+  },
+  {
+   "id": "rf-safety",
+   "title": "RF exposure: whose job, and which limit",
+   "questions": [
+    "E0A02",
+    "E0A03",
+    "E0A04",
+    "E0A05",
+    "E0A06",
+    "E0A08",
+    "E0A09",
+    "E0A10"
+   ]
+  },
+  {
+   "id": "sampling",
+   "title": "Sampling rate, aliasing and decimation",
+   "questions": [
+    "E7F01",
+    "E7F05",
+    "E7F08",
+    "E7F09",
+    "E7F10",
+    "E4A06"
+   ]
+  },
+  {
+   "id": "satellite-bands",
+   "title": "Satellite bands and mode letters",
+   "questions": [
+    "E1D07",
+    "E1D08",
+    "E1D09",
+    "E2A04",
+    "E2A05",
+    "E2A09"
+   ]
+  },
+  {
+   "id": "ships-abroad",
+   "title": "Ships, planes and operating abroad",
+   "questions": [
+    "E1A05",
+    "E1A10",
+    "E1A11",
+    "E1C02",
+    "E1C04",
+    "E1C06",
+    "E1C11",
+    "E1F02"
+   ]
+  },
+  {
+   "id": "space-telecommand",
+   "title": "Telemetry, telecommand and Earth stations",
+   "questions": [
+    "E1D01",
+    "E1D03",
+    "E1D04",
+    "E1D05",
+    "E1D06",
+    "E1D10",
+    "E1D11",
+    "E1D12"
+   ]
+  },
+  {
    "id": "space-weather",
    "title": "Reading space weather",
    "questions": [
@@ -216,6 +513,33 @@
     "E3C09",
     "E3C10",
     "E3C12"
+   ]
+  },
+  {
+   "id": "special-places",
+   "title": "Places with special rules",
+   "questions": [
+    "E1B03",
+    "E1B04",
+    "E1B05",
+    "E1B06",
+    "E1B07",
+    "E1B08",
+    "E1B11",
+    "E1F04",
+    "E1F05"
+   ]
+  },
+  {
+   "id": "spectrum-counters",
+   "title": "Spectrum analyzers, counters and meters",
+   "questions": [
+    "E4A02",
+    "E4A03",
+    "E4A05",
+    "E4B01",
+    "E4B02",
+    "E4B10"
    ]
   },
   {
@@ -259,6 +583,62 @@
     "E5B04",
     "E7D14",
     "E7D15"
+   ]
+  },
+  {
+   "id": "tower-ground",
+   "title": "Tower climbing, grounding and lightning",
+   "questions": [
+    "E0A01",
+    "E0A07",
+    "E0A11",
+    "E0A12",
+    "E4E13",
+    "E4E14"
+   ]
+  },
+  {
+   "id": "ve-exams",
+   "title": "Running an exam session as a VE",
+   "questions": [
+    "E1E01",
+    "E1E02",
+    "E1E03",
+    "E1E04",
+    "E1E05",
+    "E1E06",
+    "E1E07",
+    "E1E08",
+    "E1E09",
+    "E1E10",
+    "E1E11"
+   ]
+  },
+  {
+   "id": "vna",
+   "title": "Antenna analyzers and S parameters",
+   "questions": [
+    "E4A07",
+    "E4A08",
+    "E4A11",
+    "E4B03",
+    "E4B04",
+    "E4B05",
+    "E4B06",
+    "E4B07",
+    "E4B09",
+    "E4B11",
+    "E9E07"
+   ]
+  },
+  {
+   "id": "waveforms",
+   "title": "Square waves, true RMS and PEP",
+   "questions": [
+    "E8A01",
+    "E8A05",
+    "E8A06",
+    "E8A07"
    ]
   },
   {

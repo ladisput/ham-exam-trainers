@@ -1,0 +1,109 @@
+{
+ "id": "spectrum-counters",
+ "exam": "extra",
+ "title": "Spectrum analyzers, counters and meters",
+ "idea": "A spectrum analyzer spreads a signal out by frequency. A counter gives one number, as good as its clock. A voltmeter loads whatever it touches.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Instrument",
+    "Remember"
+   ],
+   [
+    "Spectrum analyzer",
+    "Amplitude against frequency"
+   ],
+   [
+    "Oscilloscope",
+    "Amplitude against time"
+   ],
+   [
+    "Frequency counter",
+    "Time base sets the accuracy"
+   ],
+   [
+    "Prescaler",
+    "Divides the input down"
+   ],
+   [
+    "Voltmeter",
+    "Full scale x ohms per volt = input impedance"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-spectrum-counters",
+  "config": {
+   "presets": [
+    {
+     "q": "E4A02",
+     "tab": "sa"
+    },
+    {
+     "q": "E4A03",
+     "tab": "sa",
+     "drive": 8
+    },
+    {
+     "q": "E4B10",
+     "tab": "sa",
+     "drive": 8
+    },
+    {
+     "q": "E4A05",
+     "tab": "cnt",
+     "f": 440,
+     "pre": true
+    },
+    {
+     "q": "E4B01",
+     "tab": "cnt",
+     "f": 50,
+     "ppm": 10
+    },
+    {
+     "q": "E4B02",
+     "tab": "vm",
+     "opv": 20,
+     "fs": 10
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E4A02",
+   "wrong": "Signal amplitude and time",
+   "why": "That is an oscilloscope."
+  },
+  {
+   "q": "E4B10",
+   "wrong": "Modulate the transmitter using two RF signals having non-harmonically related frequencies and observe the RF output with a spectrum analyzer",
+   "why": "Almost word for word right, but the tones are audio (AF). They go in the microphone jack."
+  },
+  {
+   "q": "E4A05",
+   "wrong": "Multiply a higher frequency signal so a low-frequency counter can display the operating frequency",
+   "why": "Backwards. A prescaler divides."
+  },
+  {
+   "q": "E4B01",
+   "wrong": "Decade divider accuracy",
+   "why": "Dividers count exactly. The clock they count against is what drifts."
+  },
+  {
+   "q": "E4A03",
+   "wrong": "Network analyzer",
+   "why": "That measures how a device passes or reflects a signal, not what a transmitter puts out."
+  }
+ ],
+ "questions": [
+  "E4A02",
+  "E4A03",
+  "E4A05",
+  "E4B01",
+  "E4B02",
+  "E4B10"
+ ]
+}

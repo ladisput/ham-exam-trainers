@@ -2718,6 +2718,8 @@ WIDGETS['amp-class']=(el,c)=>{
    Changing anything but 'focus' clears the focus highlight. Presets replace the state. Returns {st, sync}. */
 function kit(el,c,D,draw,before){
   let st=D();
+  /* a log slider works in 0-1000 steps; without these the browser's default 0-100 range clips it */
+  el.querySelectorAll('input[data-log]').forEach(i=>{i.min=0;i.max=1000;i.step=1});
   const sync=()=>{
     el.querySelectorAll('button[data-k]').forEach(b=>{const k=b.dataset.k,v=b.dataset.v,on=v==='!'?!!st[k]:String(st[k])===v;b.classList.toggle('pri',on);b.setAttribute('aria-pressed',on)});
     el.querySelectorAll('input[data-k]').forEach(i=>{const k=i.dataset.k,l=i.dataset.log;i.value=l?LOGI(...l.split(',').map(Number),st[k]):st[k]});
@@ -5378,6 +5380,53 @@ function lab(el,c,o){
   };
   return kit(el,{...c,presets},D,draw,el.querySelector('.tabs')||sv);
 }
+/* x-adc-bits: a wave turned into steps (bits, reference voltage), dither against distortion with a computed spectrum, successive approximation vs. flash, and the filter after a DAC.
+   presets: tab step|dith|adc|dac, n bits 1-14, vr reference volts, dn bits 2-6, di dither, kind sar|flash, v input 0-15, st step 0-4, lp low-pass filter */
+WIDGETS['x-adc-bits']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,memo={};
+  const spec=(n,di)=>memo[n+'|'+di]||(memo[n+'|'+di]=(()=>{const N=512,F=5,q=2/2**n,r=seeded(11),A=Array(17).fill(0),B=Array(17).fill(0),K=di?80:1;for(let z=0;z<K;z++){const y=[];for(let i=0;i<N;i++){const x=.8*Math.sin(2*Math.PI*F*i/N+.3)+(di?(r()+r()-1)*q:0);y.push((Math.floor(x/q)+.5)*q)}
+      for(let h=1;h<=16;h++){let a=0,b=0;for(let i=0;i<N;i++){const p=2*Math.PI*F*h*i/N;a+=y[i]*Math.cos(p);b+=y[i]*Math.sin(p)}A[h]+=a;B[h]+=b}}return A.map((a,h)=>Math.hypot(a,B[h])*2/N/K)})());
+  const mv=v=>v>=1?fmt(v,3)+' V':v>=.0001?fmt(v*1000,3)+' mV':fmt(v*1e6,3)+' µV';
+  lab(el,c,{title:'Count the steps',lead:'A converter can only say certain values. More bits means more, smaller steps.',
+  tabs:{step:'Bits',dith:'Dither',adc:'ADC',dac:'DAC'},D:{n:3,vr:1,dn:3,di:false,kind:'sar',v:10.4,st:4,lp:false},h:172,
+  ui:[{k:'n',t:'Bits',min:1,max:14,tab:'step',u:v=>`${v} (${fmt(2**v)} levels)`},{k:'vr',t:'Reference voltage (full range)',min:.5,max:5,step:.5,tab:'step',u:v=>v+' V'},
+    {k:'dn',t:'Bits',min:2,max:6,tab:'dith',u:v=>v},{k:'di',tog:'Add dither',tab:'dith'},
+    {k:'kind',opts:{sar:'Successive approximation',flash:'Flash'},tab:'adc'},{k:'v',t:'Input voltage',min:0,max:15.9,step:.1,tab:'adc',u:v=>v.toFixed(1)+' of 16'},{k:'st',t:'Steps done',min:0,max:4,tab:s=>s.tab==='adc'&&s.kind==='sar',u:v=>v},
+    {k:'lp',tog:'Low-pass filter on the output',tab:'dac'}],
+  draw(s){
+    const w=x=>.5+.46*Math.sin((x-36)/248*4*Math.PI);
+    if(s.tab==='step'){
+      const N=2**s.n,q=s.vr/N,Y=v=>136-118*v;let g=R(36,16,248,122,'face',4,1,'line',1);
+      if(s.n<=5)for(let i=0;i<=N;i++)g+=L(36,Y(i/N),284,Y(i/N),'line',.7);
+      g+=P(plot(x=>Y(w(x)),36,284,200),'mute',1.5,'3 3')+P(plot(x=>Y((Math.floor(w(x)*N)+.5)/N),36,284,500),'blue',2.5)+T(32,24,s.vr+' V','end')+T(32,138,'0','end')+T(150,158,`smallest step: ${mv(q)}`,'middle','red',14);
+      return{g,eq:{_:`2<sup>${s.n}</sup> = <em>${fmt(N)}</em> levels`,E7F06:`<em>10 bits</em>: 1 V / 1024 = ${mv(q)}`},say:[
+        ['E7F06',`1 volt in 1 millivolt steps needs 1000 steps. 9 bits gives 512, too few. <b>10 bits</b> gives 1024, just enough.${s.n===10?'':' Try it: set 10 bits and 1 V.'}`],
+        s.n===8&&['E8A09','8 bits: 2 x 2 x 2 x 2 x 2 x 2 x 2 x 2 = <b>256</b> levels. Each extra bit doubles the count.'],
+        ['E7F11','With no outside noise, the weakest signal a direct-sampling receiver can detect is one step. So the <b>reference voltage level and sample width in bits</b> set the limit. Move either slider and the smallest step changes.']]};
+    }
+    if(s.tab==='dith'){
+      const a=spec(s.dn,s.di),db=h=>20*Math.log10(a[h]/a[1]+1e-9),q=2/2**s.dn,r=seeded(5),Y=v=>36-24*v,thd=100*Math.sqrt(a.slice(2).reduce((t,x)=>t+x*x,0))/a[1];
+      let g=P(plot(x=>{const v=.8*Math.sin((x-20)/264*4*Math.PI)+(s.di?(r()+r()-1)*q:0);return Y((Math.floor(v/q)+.5)*q)},20,284,264),'blue',1.6)+L(28,142,284,142,'mute',1.5)+T(24,86,'0','end')+T(24,146,'-60','end');
+      for(let h=1;h<=16;h++){const y=82-Math.max(-60,db(h));g+=R(20+h*15.6,y,9,142-y,h===1?'blue':'red',1)}
+      if(s.di)g+=R(36,136,248,6,'amber',0,.6);g+=T(36,157,'signal','start','blue',12)+T(284,157,s.di?'orange: a soft, even hiss':'false tones the steps add','end',s.di?'ink':'red',12);
+      return{g,eq:{_:`Distortion: <em>${fmt(thd,2)}%</em>`,E8A04:s.di?'Rounding error becomes a soft hiss':'No dither yet'},say:[
+        ['E8A04','Dither is <b>a small amount of noise added to the input signal to reduce quantization noise</b>. It sounds backwards, but random wobble breaks up the staircase pattern, so the false tones fade into a soft hiss.'],
+        ['E8A11','The red bars are harmonics the converter invents. Added together they are the <b>total harmonic distortion</b>, a measure of a converter\'s quality. More bits lowers it too.'],['','Switch dither on and off and watch the red bars.']]};
+    }
+    if(s.tab==='adc'){
+      const f=s.kind==='flash',Y=v=>152-v*8.6,V=s.v;let g=R(56,14,30,138,'face',3,1,'line',1)+T(52,18,'16','end')+T(52,154,'0','end')+L(48,Y(V),288,Y(V),'red',2);let lo=0,hi=16;const bits=[];
+      if(f){for(let i=1;i<16;i++){const on=V>=i;g+=R(120,Y(i)-3.2,100,6.4,on?'ok':'line',2)}g+=T(254,Y(V)<90?130:40,`${Math.floor(V)}`,'middle','ink',26)+T(254,Y(V)<90?146:56,'all at once')}
+      else{for(let i=0;i<s.st;i++){const m=(lo+hi)/2,on=V>=m;bits.push(on?1:0);g+=R(100+i*34,Y(hi),28,Y(lo)-Y(hi),'tint')+L(100+i*34,Y(m),128+i*34,Y(m),'blue',3);if(on)lo=m;else hi=m;g+=T(114+i*34,167,bits[i],'middle','ink',14)}g+=R(57,Y(hi),28,Y(lo)-Y(hi),'blue',0,.5)+T(262,167,s.st===4?`= ${lo}`:'','middle','ink',14)}
+      g+=T(262,Y(V)-5,'input','middle','red',12);
+      return{g,eq:f?'<em>One step</em>, 15 comparators':`Step ${s.st} of 4: ${s.st?bits.join(''):'start'}`,say:[
+        !f&&['E8A02','<b>Successive approximation</b> is a type of analog-to-digital conversion. It plays higher or lower: test the middle, keep the half with the signal in it, repeat. One bit per step.'],
+        f&&['E8A08','A flash converter compares the input with every level at the same time. That <b>very high speed allows digitizing high frequencies</b>, so it suits a software defined radio.'],['',f?'The price: 4 bits needs 15 comparators, 8 bits needs 255.':'Slide the steps from 0 to 4 and watch the guess close in.']]};
+    }
+    const N=22,Y=v=>132-112*v,st=x=>w(36+Math.floor((x-36)/248*N+1e-6)*248/N);
+    return{g:R(36,16,248,122,'face',4,1,'line',1)+P(plot(x=>Y(st(x)),36,284,500),s.lp?'line':'red',s.lp?1.5:2.5)+(s.lp?P(plot(x=>Y(w(x-248/N/2)),36,284,200),'blue',3):'')+T(160,158,s.lp?'smooth again':'straight out of the converter: sharp corners','middle',s.lp?'blue':'red',13),
+      eq:s.lp?'Artifacts <em>removed</em>':'Steps still in the signal',say:[['E8A10','A digital-to-analog converter puts out stairs. Those sharp corners are high frequencies that were never in the signal. The low-pass filter is there to <b>remove spurious sampling artifacts from the output signal</b>.'],['',s.lp?'Switch the filter off to see the raw steps.':'Switch the filter on.']]};
+  }});
+};
 /* x-admittance: an impedance arrow and its admittance arrow side by side. presets: m = magnitude in ohms, a = angle in degrees */
 WIDGETS['x-admittance']=(el,c)=>{
   const{T,L,R,C,P,A}=XG;
@@ -5394,6 +5443,50 @@ WIDGETS['x-admittance']=(el,c)=>{
       ['E5B12','Admittance (Y) is <b>the inverse of impedance</b>: how easily current flows instead of how hard it is.'],
       ['E5B02|E5B06',`Impedance is R and X. Admittance is G (conductance) and <b>B, susceptance: the imaginary part of admittance</b>, the up-and-down part of the red arrow. Here Z = ${n(rx)} ${x<0?'-':'+'} j${n(Math.abs(x))} Ω and Y = ${n(G)} ${B<0?'-':'+'} j${n(Math.abs(B))} mS.`],
       Math.abs(s.a)===90?['E5B05','This is pure reactance. Turned into susceptance, its magnitude <b>is replaced by its reciprocal</b>.']:['','Set the angle to 90° or -90° for pure reactance.']]};
+  }});
+};
+/* x-allowed-or-not: pick a transmission and change its conditions; the verdict lamp turns legal or not.
+   presets: tab ss|enc|msg|rac|sta, f MHz (spread spectrum), to sat|rpt|aux|mesh, enc, what email|third|secret (mesh traffic), pay, gain (pecuniary interest), topic biz|pol|rel|lang, cert, rf own|gov, why exp|call|ve|upg */
+WIDGETS['x-allowed-or-not']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,bd=[[28,29.7,'10 m'],[50,54,'6 m'],[144,148,'2 m'],[222,225,'1.25 m'],[420,450,'70 cm'],[902,928,'33 cm'],[1240,1300,'23 cm']];
+  const lamp=(ok,t)=>C(262,34,15,ok?'ok':'red','card')+T(262,64,ok?'legal':'not legal','middle',ok?'ok':'red',12);
+  lab(el,c,{title:'Legal or not?',lead:'Change one condition at a time and watch the lamp.',
+  tabs:{ss:'Spread spectrum',enc:'Codes',msg:'Messages',rac:'RACES',sta:'STA'},D:{f:146,to:'mesh',enc:true,pay:false,gain:false,topic:'biz',cert:false,rf:'own',why:'upg'},h:s=>s.tab==='ss'?104:s.tab==='enc'?120:112,
+  ui:[{k:'f',t:'Frequency',min:28,max:1300,log:1,tab:'ss',u:v=>fmt(v,3)+' MHz'},
+    {k:'to',opts:{sat:'Commands to a satellite',rpt:'Commands to a repeater',aux:'Repeater audio link',mesh:'Mesh network'},tab:'enc'},{k:'enc',tog:'Hide the meaning',tab:'enc'},
+    {k:'topic',opts:{biz:'To a business',pol:'Politics',rel:'Religion',lang:'In Spanish'},tab:'msg'},{k:'gain',tog:'You or your employer stand to gain money',tab:s=>s.tab==='msg'&&s.topic==='biz'},{k:'pay',tog:'You are paid to send it',tab:'msg'},
+    {k:'cert',tog:'Certified by the civil defense organization',tab:'rac'},{k:'rf',opts:{own:'My license\'s frequencies',gov:'Local government channel'},tab:'rac'},
+    {k:'why',opts:{exp:'Experimental communications',call:'Special event call',ve:'Two-person VE team',upg:'Waiting for an upgrade'},tab:'sta'}],
+  draw(s){
+    if(s.tab==='ss'){
+      const x=f=>16+268*Math.log(f/28)/Math.log(1300/28),B=bd.find(b=>s.f>=b[0]*.995&&s.f<=b[1]*1.005),ok=s.f>=222;
+      let g=R(x(28),34,x(222)-x(28),30,'badbg')+R(x(222),34,284-x(222),30,'okbg')+bd.map(([a,b,n],i)=>R(x(a),38,Math.max(5,x(b)-x(a)),22,a>=222?'ok':'red',1,.75)+T(x((a+b)/2),i%2?90:78,n,'middle','mute',10)).join('')+L(x(222),22,x(222),68,'ink',2)+T(x(222),16,'222 MHz','middle','ink',12);
+      return{g:g+L(x(s.f),28,x(s.f),68,'blue',4),eq:`${fmt(s.f,3)} MHz: <em>${!ok?'not allowed':B?'allowed':'no ham band here'}</em>`,ok:ok&&B?`Spread spectrum is fine on ${B[2]}.`:'',no:ok?'':'Too low for spread spectrum.',say:[['E1F01','Spread spectrum is permitted <b>only on amateur frequencies above 222 MHz</b>. The 1.25 m band is where it starts.']]};
+    }
+    if(s.tab==='enc'){
+      const sat=s.to==='sat',ok=!s.enc||sat,n={sat:'satellite',rpt:'repeater',aux:'repeater site',mesh:'mesh node'}[s.to];
+      return{g:R(16,38,70,34,'card',4,1,'line')+T(51,59,s.to==='mesh'?'mesh node':s.to==='aux'?'repeater':'control','middle','ink',12)+A(90,55,128,55,ok?'ok':'red')+R(134,38,84,34,'card',4,1,'line')+T(176,59,n,'middle','ink',12)+T(108,98,s.enc?'x7#Qp!v9':{sat:'“beacon off”',rpt:'“repeater off”',aux:'“CQ CQ”',mesh:'“email, third-party traffic”'}[s.to],'middle',ok?'ok':'red',15)+lamp(ok),
+        eq:ok?(s.enc?'Encryption <em>allowed</em>':'<em>In the clear</em>: fine'):'Encryption <em>prohibited</em>',ok:ok?(s.enc?'The one place it is allowed: nobody should be able to hijack a satellite.':'Anyone can read it.'):'',no:ok?'':'Its meaning is hidden, and this is not a satellite command.',say:[
+        ['E1D02','Encrypted messages may be sent only as <b>telecommand signals from a space telecommand station</b>. Commands to a repeater on the ground don\'t qualify.'],
+        ['E1F09','A mesh network can\'t carry <b>messages encoded to obscure their meaning</b>. Email and third-party traffic are fine.']]};
+    }
+    if(s.tab==='msg'){
+      const biz=s.topic==='biz',ok=!s.pay&&!(biz&&s.gain),m={biz:'“Is your store open?”',pol:'“Vote on Tuesday”',rel:'“See you at church”',lang:'“Hola, ¿qué tal?”'}[s.topic];
+      return{g:R(16,24,196,36,ok?'okbg':'badbg',8,1,ok?'ok':'red')+T(114,47,m,'middle',ok?'ok':'red',15)+(s.pay?T(114,84,'$ paid to send it','middle','red',13):biz&&s.gain?T(114,84,'$ money interest','middle','red',13):T(114,84,'no money involved','middle','ok',13))+lamp(ok),
+        eq:ok?'<em>Go ahead</em>':'<em>Prohibited</em>',ok:ok?(biz?'Even a business can be called when nobody profits.':'The subject and the language are not the problem.'):'',no:ok?'':'Follow the money: that is what makes it illegal.',say:[
+        ['E1F07','You may message a business <b>when neither the amateur nor their employer has a pecuniary interest in the communications</b>. Not $25, not $50: none.'],
+        ['E1F08','Prohibited: <b>communications transmitted for hire or material compensation, except as otherwise provided in the rules</b>.'],['','Political content, religious content and other languages are all allowed.']]};
+    }
+    if(s.tab==='rac'){
+      const ok=s.cert&&s.rf==='own';
+      return{g:R(16,24,196,26,s.cert?'okbg':'badbg',4,1,s.cert?'ok':'red')+T(114,41,s.cert?'certified by civil defense':'not certified','middle',s.cert?'ok':'red',12)+R(16,60,196,26,s.rf==='own'?'okbg':'badbg',4,1,s.rf==='own'?'ok':'red')+T(114,77,s.rf==='own'?'on amateur frequencies':'on a government channel','middle',s.rf==='own'?'ok':'red',12)+lamp(ok),
+        eq:ok?'<em>RACES station</em>':'<em>Not yet</em>',ok:ok?'Any class of license can do this.':'',no:ok?'':!s.cert?'The local civil defense organization has to certify the station.':'RACES gives you no extra channels.',say:[
+        ['E1B09','RACES stations are <b>any FCC-licensed amateur station certified by the responsible civil defense organization for the area served</b>. Technicians too.'],
+        ['E1B10','Under RACES you may use <b>all amateur service frequencies authorized to the control operator</b>. Nothing added, nothing taken away.']]};
+    }
+    const ok=s.why==='exp';
+    return{g:R(24,18,178,76,'card',4,1,'line')+T(113,38,'Special Temporary Authority','middle','ink',12)+T(113,60,{exp:'to run an experiment',call:'for a special call sign',ve:'to test with two VEs',upg:'to use new privileges early'}[s.why],'middle','mute',12)+T(113,84,ok?'GRANTED':'NOT FOR THIS','middle',ok?'ok':'red',16)+lamp(ok).replace(/not legal|legal/,ok?'yes':'no'),
+      eq:ok?'<em>That is what an STA is for</em>':'<em>Not an STA</em>',ok:ok?'It lets you try something the normal rules do not cover.':'',no:ok?'':'There is no STA for this.',say:[['E1F06','The FCC may issue a Special Temporary Authority <b>to provide for experimental amateur communications</b>.'],['','Special event calls, short-handed exam teams and early upgrades are the decoys.']]};
   }});
 };
 /* x-antenna-basics: gain vs. an isotropic radiator, efficiency from two resistances, a ground-mounted vertical's radials and soil,
@@ -5499,6 +5592,155 @@ WIDGETS['x-aprs']=(el,c)=>{
     return{g,eq:'Tracked live with <em>APRS</em>',say:[['E2D04','Balloons carrying amateur radio transmitters are tracked in real time with <b>APRS</b>: every minute or so the balloon sends its GPS position, and every station in range puts it on a map.'],['','Slide the balloon up. Height is reach, so a tiny transmitter covers several states. (Green towers hear it.)']]};
   }});
 };
+/* x-band-edges: a carrier with its sideband against a band edge, how wide a signal may be, and a 60 m channel.
+   presets: tab sb|wd|ch, e 20t|20d|75 (which edge), off kHz from the edge, bw kHz, sb usb|lsb, k hf|60 (width limit), w kHz, cw kHz from the bottom of the channel */
+WIDGETS['x-band-edges']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,E={'20t':[14350,0,'top of 20 m'],'20d':[14150,0,'top of the 20 m data segment'],75:[3600,1,'bottom of 75 m phone']};
+  const M=k=>(k/1000).toFixed(4).replace(/0$/,'')+' MHz',near=(a,b)=>Math.abs(a-b)<.011;
+  lab(el,c,{title:'Keep the whole signal inside',lead:'The dial shows the carrier, but the signal spreads out to one side of it. Every bit of it has to stay in the band.',
+  tabs:{sb:'Sideband',wd:'Signal width',ch:'60 m channel'},D:{e:'20t',off:-5,bw:3,sb:'usb',k:'hf',w:6,cw:.4},h:s=>s.tab==='sb'?158:140,
+  ui:[{k:'e',opts:{'20t':'20 m top edge','20d':'20 m data edge',75:'75 m phone edge'},tab:'sb'},{k:'sb',opts:{usb:'USB',lsb:'LSB'},tab:'sb'},
+    {k:'off',t:'Carrier',min:-6,max:6,step:.1,tab:'sb',u:(v,s)=>M(E[s.e][0]+v)},{k:'bw',t:'Signal bandwidth',min:.5,max:4,step:.1,tab:'sb',u:v=>fmt(v,3)+' kHz'},
+    {k:'k',opts:{hf:'Digital voice or SSTV on HF',60:'Data on 60 m'},tab:'wd'},{k:'w',t:'Signal bandwidth',min:.2,max:20,step:.2,tab:'wd',u:v=>fmt(v,3)+' kHz'},
+    {k:'cw',t:'CW signal',min:0,max:2.8,step:.1,tab:'ch',u:v=>near(v,1.4)?'center of the channel':fmt(v,2)+' kHz above the channel\'s lower edge'}],
+  draw(s){
+    if(s.tab==='sb'){
+      const[ed,low,nm]=E[s.e],f=ed+s.off,lo=s.sb==='usb'?f:f-s.bw,hi=lo+s.bw,x=k=>150+(k-ed)*13.5,X0=16,X1=284;
+      const out=low?Math.max(0,Math.min(s.bw,ed-lo)):Math.max(0,Math.min(s.bw,hi-ed)),ok=out<.001,cl=v=>Math.max(X0,Math.min(X1,v));
+      let g=R(X0,42,X1-X0,78,'badbg')+R(low?150:X0,42,134,78,'okbg')+T(low?280:20,136,low?'phone allowed':'inside',low?'end':'start','ok',12)+T(low?20:280,136,'outside',low?'start':'end','red',12);
+      const blk=(a,b,col)=>b>a?R(cl(x(a)),66,cl(x(b))-cl(x(a)),54,col,2):'';
+      g+=low?blk(lo,Math.min(hi,ed),'red')+blk(Math.max(lo,ed),hi,'blue'):blk(Math.max(lo,ed),hi,'red')+blk(lo,Math.min(hi,ed),'blue');
+      g+=L(150,36,150,124,'ink',2.5)+T(150,152,`${(ed/1000).toFixed(3)} MHz, ${nm}`,'middle','ink',12);
+      g+=L(x(f),30,x(f),120,'amber',3)+T(Math.max(60,Math.min(240,x(f))),14,`carrier ${M(f)}`,'middle','ink',12);
+      g+=A(x(f),56,x(s.sb==='usb'?f+2.2:f-2.2),56,'amber',2);
+      const far=s.sb==='usb'?hi:lo;
+      return{g,alt:`Carrier at ${M(f)}, signal from ${M(lo)} to ${M(hi)}`,eq:{_:`Signal covers ${M(lo).replace(' MHz','')} to <em>${M(hi)}</em>`,E1A03:`14.150 - 0.0028 = <em>${M(f)}</em>`,E1A02:`Lowest LSB carrier: edge + <em>${fmt(s.off,2)} kHz</em>`},
+        ok:ok?'The whole signal is inside.':'',no:ok?'':`${out>=s.bw-.001?'The whole signal is':`The ${low?'lower':'upper'} ${fmt(out,2)} kHz of the signal is`} outside.`,
+        say:(s.e==='20t'?[['E1A01',s.sb==='usb'?`USB spreads upward: ${M(f)} + ${fmt(s.bw,2)} kHz = ${M(far)}. The band ends at 14.350 MHz${ok?', so this fits.':`, so <b>the upper ${fmt(out,2)} kHz of the signal is outside the 20-meter band</b>, even though the dial reads inside it.`}`:'LSB spreads down, away from this edge. But phone on 20 m is USB, so the top edge is the one to watch.']]
+          :s.e==='20d'?[['E1A03',`The 20 m data segment stops at 14.150 MHz. USB spreads up by its full width, so back the carrier off by that much: <b>${M(ed-s.bw)}</b> is the highest one.`]]
+          :[['E1A02',`LSB spreads downward, so the carrier must sit one full bandwidth <b>above the lower band edge</b>. For a normal 3 kHz signal that is <b>3 kHz</b>.`],
+            ['E1A04',ok?'Extra phone starts at 3.600 MHz. This carrier is far enough up.':`<b>No, you can't answer there: the sideband components extend beyond the edge of the phone band segment</b> at 3.600 MHz, down to ${M(lo)}.`]])
+          .concat([['',s.sb==='usb'?'USB: watch the top edge.':'LSB: watch the bottom edge.']])};
+    }
+    if(s.tab==='wd'){
+      const lim=String(s.k)==='60'?2.8:3,ok=s.w<=lim+1e-9,x=k=>150+k*12.5,w=s.w/2;
+      let g=R(16,26,268,74,'face',4,1,'line',1)+R(x(-lim/2),26,lim*12.5,74,'okbg')+R(x(-w),50,s.w*12.5,50,ok?'blue':'red',2,.85);
+      g+=L(x(-lim/2),20,x(-lim/2),100,'ok',2,'4 3')+L(x(lim/2),20,x(lim/2),100,'ok',2,'4 3')+T(150,14,`limit ${lim} kHz`,'middle','ok',12)+L(x(-w),110,x(w),110,'ink',2)+T(150,128,`your signal ${fmt(s.w,3)} kHz`,'middle','ink',12);
+      return{g,eq:ok?`<em>${fmt(s.w,3)} kHz</em> fits`:`${fmt(s.w,3)} kHz is <em>too wide</em>`,ok:ok?'Within the limit.':'',no:ok?'':`Over the ${lim} kHz limit.`,say:[
+        lim===3?['E1B02','Digital voice and slow-scan TV on HF get the same room as an ordinary SSB voice signal: <b>3 kHz</b>.']:['E1C01','A data emission on 60 meters may be at most <b>2.8 kHz</b> wide.'],
+        ['',lim===3?'The 10, 15 and 20 kHz answers would cover several voice signals.':'Do not mix it up with 3 kHz: the 60 m number is a little smaller.']]};
+    }
+    const x=k=>45+k*75,ok=near(s.cw,1.4);
+    return{g:R(45,24,210,76,'okbg')+L(45,18,45,106,'ink',2)+L(255,18,255,106,'ink',2)+L(150,24,150,100,'mute',1.5,'4 3')+T(150,16,'center','middle','mute',12)+R(x(s.cw)-3,38,6,62,ok?'blue':'red',2)+L(45,116,255,116,'mute',1.5)+T(150,132,'one 60 m channel, 2.8 kHz wide'),
+      eq:ok?'On the <em>center frequency</em>':'Off center',ok:ok?'That is where CW goes.':'',no:ok?'':'Inside the channel, but not where the rule puts CW.',say:[
+      ['E1A06','On a 60 m channel a CW signal goes <b>at the center frequency of the channel</b>. Being somewhere inside it is not enough.']]};
+  }});
+};
+/* x-constellations: QPSK/QAM points stepped symbol by symbol with noise, two carriers 90 degrees apart being added, and symbol rate against data rate.
+   presets: tab con|iq|rate, m qpsk|q16|q64, i symbol number, nz noise 0-1, I Q carrier levels -1 to 1, bd symbols per second, b bits per symbol 1|2|4|6 */
+WIDGETS['x-constellations']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,S={qpsk:2,q16:4,q64:8},W=2*Math.PI;
+  lab(el,c,{title:'Every dot is a message',lead:'A digital signal jumps between a few exact states. Each one is a dot: distance is amplitude, direction is phase.',
+  tabs:{con:'Dots',iq:'Two carriers',rate:'Data rate'},D:{m:'q16',i:6,nz:0,I:.8,Q:.4,bd:1200,b:2},h:176,
+  ui:[{k:'m',opts:{qpsk:'QPSK',q16:'16-QAM',q64:'64-QAM'},tab:'con'},{k:'i',t:'Symbol being sent',min:0,max:63,tab:'con',u:(v,s)=>`number ${v%(S[s.m]**2)+1} of ${S[s.m]**2}`},{k:'nz',t:'Noise',min:0,max:1,step:.02,tab:'con',u:v=>Math.round(v*100)+'%'},
+    {k:'I',t:'Carrier 1 amplitude (I)',min:-1,max:1,step:.1,tab:'iq',u:v=>fmt(v,2)},{k:'Q',t:'Carrier 2 amplitude (Q), 90° apart',min:-1,max:1,step:.1,tab:'iq',u:v=>fmt(v,2)},
+    {k:'bd',t:'Symbol rate',min:300,max:2400,step:100,tab:'rate',u:v=>`${v} symbols per second = ${v} baud`},{k:'b',opts:{1:'1 bit each',2:'2 bits',4:'4 bits',6:'6 bits'},tab:'rate'}],
+  draw(s){
+    if(s.tab==='con'){
+      const n=S[s.m],N=n*n,cur=s.i%N,pos=j=>n===2?j*2-1:-1+2*j/(n-1),X=v=>84+v*56,Y=v=>84-v*56,r=seeded(3);let g=L(14,84,154,84,'line',1)+L(84,14,84,154,'line',1),bad=0,tot=0;
+      const cx=cur%n,cy=Math.floor(cur/n),I=pos(cx),Q=pos(cy),am=Math.hypot(I,Q)/Math.SQRT2,ph=(Math.atan2(Q,I)*180/Math.PI+360)%360,gap=1/(n-1);
+      for(let a=0;a<n;a++)for(let b=0;b<n;b++){g+=C(X(pos(a)),Y(pos(b)),n===8?2.5:4,'ink');if(s.nz)for(let z=0;z<(n===8?2:n===4?5:12);z++){const u=Math.sqrt(-2*Math.log(r()+1e-6))*.3*s.nz,t=W*r(),dx=u*Math.cos(t),dy=u*Math.sin(t),e=Math.abs(dx)>gap||Math.abs(dy)>gap;tot++;if(e)bad++;g+=C(Math.max(8,Math.min(160,X(pos(a)+dx))),Math.max(8,Math.min(160,Y(pos(b)+dy))),1.5,e?'red':'mute')}}
+      g+=L(84,84,X(I),Y(Q),'red',2)+C(X(I),Y(Q),n===8?5:7,'none','red',2.5);
+      g+=T(232,22,'on the air','middle','mute',11)+P(plot(x=>62-30*am*Math.cos((x-176)/112*W*3+ph*Math.PI/180),176,288,200),'red',2.5)+L(176,62,288,62,'line',1)+T(176,118,`amplitude ${Math.round(am*100)}%`,'start','ink',13)+T(176,136,`phase ${Math.round(ph)}°`,'start','ink',13)+T(84,172,`${N} dots = ${Math.log2(N)} bits per symbol`);
+      const e=tot?Math.round(100*bad/tot):0;
+      return{g,eq:{_:s.nz?`${e}% of symbols misread`:`Amplitude ${Math.round(am*100)}%, phase ${Math.round(ph)}°`,E2B07:'<em>QAM and QPSK</em>'},say:[
+        ['E8C13','A constellation diagram shows <b>the possible phase and amplitude states for each symbol</b>. Slide through the symbols and watch the wave change to match its dot.'],
+        ['E2B07','DVB-T digital television uses <b>QAM and QPSK</b>: strong path, more dots; weak path, just four.'],['','Add noise: crowded dots get confused first (red).']]};
+    }
+    if(s.tab==='iq'){
+      const F=(y,fn,k,w)=>L(60,y,284,y,'line',1)+P(plot(x=>y-fn((x-60)/224*W*3),60,284,300),k,w),am=Math.hypot(s.I,s.Q),ph=(Math.atan2(s.Q,s.I)*180/Math.PI+360)%360;
+      const g=F(28,t=>18*s.I*Math.cos(t),'blue',2)+F(74,t=>-18*s.Q*Math.sin(t),'ok',2)+F(130,t=>22*(s.I*Math.cos(t)-s.Q*Math.sin(t)),'red',2.8)+T(12,32,'I','start','blue',14)+T(12,78,'Q','start','ok',14)+T(12,134,'I + Q','start','red',14)+T(172,172,'same frequency, a quarter cycle apart');
+      return{g,eq:am<.05?'Nothing sent':`Sum: ${fmt(am,2)} at <em>${Math.round(ph)}°</em>`,say:[['E8C01','QAM is the <b>transmission of data by modulating the amplitude of two carriers of the same frequency but 90 degrees out of phase</b>. Only two volume knobs, yet the sum can have any amplitude and any phase.'],['','Move the sliders. Every position is a different dot on the constellation.']]};
+    }
+    const b=+s.b,lv=2**b,r=seeded(9),n=Math.round(s.bd/150),w=264/n,rate=s.bd*b;let d='';for(let i=0;i<n;i++){const y=66-46*Math.floor(r()*lv)/(lv-1);d+=`${i?'L':'M'}${(18+i*w).toFixed(1)} ${y.toFixed(1)} H${(18+(i+1)*w).toFixed(1)}`}
+    const g=P(d,'blue',2)+T(150,86,`${n} symbols drawn, ${lv} possible states each`)+T(18,110,'bandwidth','start','ink',12)+R(96,99,190*s.bd/2400,14,'mute',3)+T(18,136,'data rate','start','ink',12)+R(96,125,Math.max(3,190*rate/14400),14,'red',3)+T(150,164,`${fmt(s.bd)} x ${b} = ${rate.toLocaleString('en-US')} bits per second`,'middle','ink',14);
+    return{g,eq:{_:`${s.bd} baud, <em>${rate.toLocaleString('en-US')}</em> bits per second`,E8C11:'Symbol rate = baud'},say:[
+      ['E8C02','Symbol rate is <b>the rate at which the waveform changes to convey information</b>. Count the steps in the drawing.'],
+      ['E8C11','Symbol rate and baud: <b>they are the same</b>.'],
+      ['E8C10','To raise the data rate without increasing bandwidth, keep the symbol rate and pack more bits in each symbol, <b>using a more efficient digital code</b>. The gray bar stays put, the red one grows.']]};
+  }});
+};
+/* x-control-links: remote control (latency, link failure, call sign), message forwarding, and who or what is allowed.
+   presets: tab lat|fail|fwd|who, ms, min minutes on the air after the link fails, src 1-4 (where the message began), w id|auto|aux, m rtty|data|ssb|cw, cl n|t|g|e, suf none|st|r */
+WIDGETS['x-control-links']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,ant=(x,y,col)=>P(`M${x} ${y} V${y-30} M${x-9} ${y-38} L${x} ${y-28} L${x+9} ${y-38}`,col||'ink',2.5);
+  lab(el,c,{title:'Run a station you are not sitting at',lead:'Work the link, break it, pass a bad message along, and see what the rules say each time.',
+  tabs:{lat:'Delay',fail:'Link fails',fwd:'Forwarding',who:'Who and what'},D:{ms:150,min:1,src:1,w:'id',m:'ssb',cl:'t',suf:'none'},h:s=>s.tab==='lat'?120:s.tab==='fail'?130:s.tab==='fwd'?120:110,
+  ui:[{k:'ms',t:'Link delay',min:0,max:1000,step:50,tab:'lat',u:v=>v+' ms'},{k:'min',t:'Still transmitting after the link failed',min:0,max:10,step:.5,tab:'fail',u:v=>fmt(v,3)+(v===1?' minute':' minutes')},
+    {k:'src',opts:{1:'From A',2:'From B',3:'From C',4:'From D'},tab:'fwd'},
+    {k:'w',opts:{id:'Remote call sign',auto:'Third-party traffic',aux:'Auxiliary station'},tab:'who'},
+    {k:'suf',opts:{none:'K1ABC',st:'K1ABC/CA',r:'K1ABC/R6'},tab:s=>s.tab==='who'&&s.w==='id'},{k:'m',opts:{rtty:'RTTY',data:'Data',ssb:'SSB',cw:'CW'},tab:s=>s.tab==='who'&&s.w==='auto'},
+    {k:'cl',opts:{t:'Technician',g:'General',a:'Advanced',e:'Extra',n:'Novice'},tab:s=>s.tab==='who'&&s.w==='aux'}],
+  draw(s){
+    if(s.tab==='lat'){
+      const x0=70,k=.13,d=s.ms*k,on=(y,sh,col)=>[[0,34],[46,12],[70,34]].map(([a,w])=>R(x0+a+sh,y,w,18,col,2)).join('');
+      return{g:T(62,37,'your key','end','ink',12)+L(x0,42,285,42,'line',1)+on(24,0,'mute')+T(62,79,'on the air','end','ink',12)+L(x0,84,285,84,'line',1)+on(66,d,'blue')+(d>1?L(x0,50,x0,96,'red',1.5,'3 3')+L(x0+d,58,x0+d,96,'red',1.5,'3 3')+L(x0,100,x0+d,100,'red',3):'')+T(Math.max(x0+d/2,x0+36),116,`latency ${s.ms} ms`,'middle','red',12),
+        eq:`Latency: <em>${s.ms} ms</em>`,say:[['E2C12','The delay between what the operator does and the change in the transmitted signal is <b>latency</b>.'],['','Jitter is latency that keeps changing. Hang time and anti-VOX belong to other circuits.']]};
+    }
+    if(s.tab==='fail'){
+      const ok=s.min<=3,x=m=>30+m*24;
+      return{g:R(20,14,62,24,'card',4,1,'line')+T(51,30,'operator','middle','ink',12)+L(86,26,136,26,'red',2.5,'5 5')+L(104,18,118,34,'red',3)+L(118,18,104,34,'red',3)+R(140,14,76,24,'card',4,1,'line')+T(178,30,'transmitter','middle','ink',12)+ant(240,42,s.min?'red':'mute')
+        +R(30,66,72,16,'okbg')+R(102,66,168,16,'badbg')+R(30,69,s.min*24,10,ok?'blue':'red',2)+L(102,58,102,90,'ink',2)+T(102,104,'3 min','middle','ink',12)+T(30,104,'0')+T(270,104,'10 min')+T(150,124,'time since the control link was lost'),
+        eq:`${fmt(s.min,3)} of <em>3 minutes</em>`,ok:ok?'Within the limit. The station has to shut itself off by 3 minutes.':'',no:ok?'':'Too long. It should have stopped at 3 minutes.',say:[['E1C08','If the control link malfunctions, a remotely controlled station may keep transmitting for <b>3 minutes</b> at most.'],['','So the far end needs a timer: with the link gone, you can\'t switch it off yourself.']]};
+    }
+    if(s.tab==='fwd'){
+      let g='';['A','B','C','D'].forEach((n,i)=>{const x=40+i*73,on=i+1===+s.src,later=i+1>+s.src;if(i)g+=A(x-48,60,x-25,60,i>=+s.src?'blue':'line',2);g+=R(x-20,42,40,36,on?'badbg':'card',5,1,on?'red':'line',on?3:1.5)+T(x,66,n,'middle',on?'red':'ink',17)+T(x,96,on?'originates':later?'forwards':'',undefined,on?'red':'mute',11)});
+      return{g:g+T(150,20,'an illegal message moves down the line','middle','ink',12),eq:`Station <em>${'ABCD'[s.src-1]}</em> is accountable`,say:[['E1A08',`Whoever put the message on the air first answers for it: <b>the control operator of the originating station</b> is primarily accountable. ${s.src<4?'The stations that only passed it along are not.':''}`],['','Move the starting point and the responsibility moves with it.']]};
+    }
+    if(s.w==='id'){const ok=s.suf==='none',id={none:'K1ABC',st:'K1ABC/CA',r:'K1ABC/R6'}[s.suf];
+      return{g:R(16,34,70,30,'card',4,1,'line')+T(51,53,'you, Maine','middle','ink',12)+L(90,49,164,49,'blue',2,'5 4')+T(127,40,'internet','middle','blue',11)+R(168,34,84,30,'card',4,1,'line')+T(210,53,'rig, California','middle','ink',12)+ant(270,64)+T(150,94,`“CQ CQ de ${id}”`,'middle',ok?'ok':'mute',17),
+        eq:ok?'<em>K1ABC</em>, nothing added':`${id}: not needed`,ok:ok?'Just your call sign.':'',say:[['E2C01','US operator, transmitter in the US: <b>no additional indicator is required</b>, even if the rig is across the country.'],['','State letters, a district number and an ARRL section are all invented extras here.']]};}
+    if(s.w==='auto'){const ok=s.m==='rtty'||s.m==='data',n={rtty:'RTTY',data:'Data',ssb:'SSB',cw:'CW'}[s.m];
+      return{g:R(16,34,92,30,'card',4,1,'line')+T(62,53,'no one at the key','middle','ink',11)+A(112,49,150,49,'mute')+R(154,34,72,30,ok?'okbg':'badbg',4,1,ok?'ok':'red')+T(190,54,n,'middle',ok?'ok':'red',15)+ant(256,64,ok?'ok':'red')+T(150,94,'message for a third party, automatic control'),
+        eq:`${n}: <em>${ok?'allowed':'not allowed'}</em>`,ok:ok?'Third-party messages can go through on their own.':'',no:ok?'':'Automatic control plus third-party traffic needs RTTY or data.',say:[['E1C05','A station under automatic control may send third-party communications <b>only when transmitting RTTY or data emissions</b>.']]};}
+    const ok=s.cl!=='n';
+    return{g:['Novice','Technician','General','Advanced','Extra'].map((n,i)=>{const on={n:0,t:1,g:2,a:3,e:4}[s.cl]===i;return R(12+i*56,30,52,34,i?'okbg':'badbg',4,1,on?(i?'ok':'red'):'none',3)+T(38+i*56,51,n,'middle',i?'ok':'red',9.5)}).join('')+T(150,88,'control operator of an auxiliary station'),
+      eq:ok?'<em>Allowed</em>':'<em>Not allowed</em>',ok:ok?'This class may run an auxiliary station.':'',no:ok?'':'Novice is the one class left out.',say:[['E1F10','<b>Only Technician, General, Advanced, or Amateur Extra class operators</b> may be the control operator of an auxiliary station.'],['','“Any licensed amateur” is the trap: a few people still hold Novice licenses.']]};
+  }});
+};
+/* x-db-chains: dB staircase for ERP/EIRP and for a receiver's link margin; dBi vs. dBd.
+   presets: tab erp|link|ref, w watts, l1 feed line, l2 duplexer, l3 circulator (dB), g gain, u dBd|dBi; tx dBm, ga antenna gains, cl cable loss, pl path loss, mds dBm, snr dB; gi dBi */
+WIDGETS['x-db-chains']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,sg=v=>v===0?'0':(v>0?'+':'')+fmt(v,4);
+  lab(el,c,{title:'Add up the dB',lead:'Gains step up, losses step down. Turn the answer into watts only once, at the end.',
+  tabs:{erp:'Radiated power',link:'Link margin',ref:'dBi or dBd'},D:{w:100,l1:2,l2:2,l3:0,g:6,u:'dBd',tx:40,ga:10,cl:3,pl:130,mds:-103,snr:6,gi:6},h:s=>s.tab==='ref'?130:178,
+  ui:[{k:'w',t:'Transmitter',min:10,max:500,step:10,tab:'erp',u:v=>v+' W'},{k:'l1',t:'Feed line loss',min:0,max:6,step:.1,tab:'erp',u:v=>fmt(v,2)+' dB'},{k:'l2',t:'Duplexer loss',min:0,max:6,step:.1,tab:'erp',u:v=>fmt(v,2)+' dB'},{k:'l3',t:'Circulator loss',min:0,max:3,step:.1,tab:'erp',u:v=>fmt(v,2)+' dB'},{k:'g',t:'Antenna gain',min:0,max:15,step:.5,tab:'erp',u:(v,s)=>v+' '+s.u},{k:'u',opts:{dBd:'Gain in dBd',dBi:'Gain in dBi'},tab:'erp'},
+    {k:'tx',t:'Transmit power',min:20,max:62,step:1,tab:'link',u:v=>`+${v} dBm (${fmt(10**(v/10)/1000,3)} W)`},{k:'ga',t:'Antenna gains, total',min:0,max:30,tab:'link',u:v=>v+' dBi'},{k:'cl',t:'Cable loss',min:0,max:10,tab:'link',u:v=>v+' dB'},{k:'pl',t:'Path loss',min:80,max:160,tab:'link',u:v=>v+' dB'},{k:'mds',t:'Receiver MDS',min:-130,max:-80,tab:'link',u:v=>v+' dBm'},{k:'snr',t:'Required signal-to-noise',min:0,max:20,tab:'link',u:v=>v+' dB'},
+    {k:'gi',t:'Gain over isotropic',min:0,max:15,step:.5,tab:'ref',u:v=>fmt(v,3)+' dBi'}],
+  draw(s){
+    const stairs=(st,lo,hi,h)=>{const Y=v=>14+h*(hi-v)/(hi-lo),bw=272/st.length;let v=0,g='';st.forEach(([n,d,abs],i)=>{const a=abs?d:v,b=abs?d:v+d,x=16+i*bw;if(!abs){g+=R(x+5,Math.min(Y(a),Y(b)),bw-10,Math.max(2,Math.abs(Y(a)-Y(b))),d>=0?'blue':'red',2)}else g+=L(x+4,Y(b),x+bw-4,Y(b),'ink',4);if(i<st.length-1)g+=L(x+bw-5,Y(b),x+bw+5,Y(b),'mute',1.5);g+=T(x+bw/2,h+34,n,'middle','mute',10)+T(x+bw/2,h+48,abs?fmt(d,4):sg(d),'middle',abs?'ink':d>=0?'blue':'red',13);v=b});return[g,v,Y]};
+    if(s.tab==='erp'){
+      const net=s.g-s.l1-s.l2-s.l3,W=s.w*10**(net/10),hi=Math.max(2,s.g-0),lo=-(s.l1+s.l2+s.l3)-1,nm=s.u==='dBd'?'ERP':'EIRP';
+      const[g,,Y]=stairs([['feed line',-s.l1],['duplexer',-s.l2],['circulator',-s.l3],['antenna',s.g]].filter(x=>x[1]||x[0]==='antenna'),lo,Math.max(hi,net+1),104);
+      return{g:L(16,Y(0),288,Y(0),'mute',1,'4 3')+T(18,Y(0)-5,`transmitter, ${s.w} W`,'start')+g+T(150,172,`net ${sg(net)} dB`,'middle','ink',14),
+        eq:{_:`${nm} = <em>${fmt(W,3)} watts</em>`,E9A03:'<em>Effective radiated power</em>'},say:[
+        ['E9A02|E9A06|E9A07',`Add the dB first: ${fmt(s.g,3)} - ${fmt(s.l1,2)} - ${fmt(s.l2,2)}${s.l3?` - ${fmt(s.l3,2)}`:''} = ${sg(net)} dB. Then ${s.w} W x 10^(${fmt(net,3)}/10) = ${s.w} x ${fmt(10**(net/10),3)} = <b>${fmt(W,3)} watts</b> ${nm}.`],
+        ['E9A03','<b>Effective radiated power</b> is the figure that takes into account all gains and losses.'],
+        ['','Gain in dBd (over a dipole) gives ERP. Gain in dBi (over isotropic) gives EIRP. The arithmetic is the same.']]};
+    }
+    if(s.tab==='link'){
+      const rx=s.tx+s.ga-s.cl-s.pl,need=s.mds+s.snr,m=rx-need,lo=Math.min(rx,s.mds)-8;
+      const[g,,Y]=stairs([['transmit',s.tx,1],['antennas',s.ga],['cable',-s.cl],['path',-s.pl],['received',rx,1]],lo,s.tx+s.ga+4,104);
+      return{g:R(16,Y(need),272,Math.max(0,118-Y(need)),'red',0,.13)+L(16,Y(need),288,Y(need),'red',1.5,'4 3')+T(20,Y(need)-4,`needed: ${need} dBm`,'start','red',11)+g+T(150,172,`margin ${sg(m)} dB`,'middle',m>=0?'ok':'red',14),
+        eq:{_:`Margin: <em>${sg(m)} dB</em>`,E4D13:`Received: <em>${fmt(rx,4)} dBm</em>`},ok:m>=0?'The signal clears the bar.':'',no:m<0?'Not enough signal to work with.':'',say:[
+        ['E4D13',`Received = ${s.tx} + ${s.ga}${s.cl?` - ${s.cl}`:''} - ${s.pl} = <b>${rx} dBm</b>. Both antennas count, one at each end.`],
+        ['E4D12',`Needed = MDS plus the required signal-to-noise = ${s.mds} + ${s.snr} = ${need} dBm. Link margin = ${rx} - (${need}) = <b>${sg(m)} dB</b>.`]]};
+    }
+    const X=v=>30+14*v,dd=s.gi-2.15;
+    return{g:L(20,60,290,60,'mute',2)+C(X(0),60,5,'mute')+T(X(0),80,'isotropic')+C(X(2.15),60,5,'blue')+T(X(2.15)+4,48,'dipole 2.15','middle','blue')+C(X(s.gi),60,7,'red','card')+T(X(s.gi),28,`antenna ${s.gi} dBi`,s.gi>12?'end':s.gi<3?'start':'middle','red',13)+(Math.abs(dd)>.4?A(X(2.15),98,X(s.gi),98,'red',2):'')+T(150,122,`${fmt(dd,3)} dB over the dipole`,'middle','ink',14),
+      eq:`${s.gi} - 2.15 = <em>${fmt(dd,3)} dB</em>`,say:[['E9A12',`A dipole already has 2.15 dB over isotropic. So ${s.gi} dBi is only ${s.gi} - 2.15 = <b>${fmt(dd,3)} dB</b> over a dipole.`],['','Compared to a dipole the number is always the smaller one.']]};
+  }});
+};
 /* x-dish-yagi: parabolic dish gain against frequency, two Yagis fed with a phase difference, and a two-element Yagi whose parasitic element you cut (worked from mutual impedance).
    presets: tab dish|cir|ygi, f GHz, D meters, arr cross|par, ph degrees, pct = parasitic length against resonance, sp spacing, mhz */
 WIDGETS['x-dish-yagi']=(el,c)=>{
@@ -5529,6 +5771,40 @@ WIDGETS['x-dish-yagi']=(el,c)=>{
       ['E9D12',`Trimming the element changes the phase of the current induced in it, now ${Math.round(Y.ph)}°. Cutting parasitic elements longer or shorter than resonance is <b>control of phase shift</b>, and phase decides which way the signals add.`],
       ['E9D11',`Compare the two bars. At normal spacing (about 0.15 to 0.2 wavelength) the best reflector beats the best director, so two-element Yagis use a reflector: <b>higher gain</b>.`],
       ['E9D05',`The driven element is about <b>1/2 wavelength</b>: near ${fmt(468/s.mhz,3)} ft at ${fmt(s.mhz,3)} MHz. A quarter wave is a vertical, and 234 / f is the quarter-wave formula.`]]};
+  }});
+};
+/* x-dsp-filters: a low-pass FIR filter's response computed from its number of taps, the tapped delay line stepping a sample along, equal delay (FIR) vs. unequal, and an FFT view.
+   presets: tab taps|line|delay|fft, n taps 5-161, st step 0-6, kind fir|other, a b c tone levels 0-1, view time|freq */
+WIDGETS['x-dsp-filters']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,memo={},FC=.2;
+  const taps=n=>memo[n]||(memo[n]=(()=>{const m=(n-1)/2,h=[];for(let i=0;i<n;i++){const k=i-m;h.push((k?Math.sin(2*Math.PI*FC*k)/(Math.PI*k):2*FC)*(.54+.46*Math.cos(Math.PI*k/(m+1))))}const s=h.reduce((a,b)=>a+b);return h.map(x=>x/s)})());
+  const mag=(n,f)=>{const h=taps(n),m=(n-1)/2;let a=0;for(let i=0;i<n;i++)a+=h[i]*Math.cos(2*Math.PI*f*(i-m));return Math.abs(a)};
+  lab(el,c,{title:'A filter made of math',lead:'No coils or capacitors here. A DSP filter delays the samples, multiplies them and adds them up.',
+  tabs:{taps:'Sharpness',line:'Taps',delay:'Delay',fft:'FFT'},D:{n:15,st:2,kind:'fir',a:1,b:.6,c:.3,view:'time'},h:170,
+  ui:[{k:'n',t:'Number of taps',min:5,max:161,step:2,tab:'taps',u:v=>v},{k:'st',t:'Clock steps',min:0,max:6,tab:'line',u:v=>v},{k:'kind',opts:{fir:'FIR filter',other:'Analog-style filter'},tab:'delay'},
+    {k:'view',opts:{time:'Time view',freq:'Frequency view (FFT)'},tab:'fft'},{k:'a',t:'1 kHz tone',min:0,max:1,step:.05,tab:'fft',u:v=>Math.round(v*100)+'%'},{k:'b',t:'3 kHz tone',min:0,max:1,step:.05,tab:'fft',u:v=>Math.round(v*100)+'%'},{k:'c',t:'7 kHz tone',min:0,max:1,step:.05,tab:'fft',u:v=>Math.round(v*100)+'%'}],
+  draw(s){
+    if(s.tab==='taps'){
+      const X=f=>30+f*504,Y=v=>132-108*v,k=(()=>{let a=0,b=0;for(let f=.1;f<.5;f+=.001){const m=mag(s.n,f);if(!a&&m<.9)a=f;if(!b&&m<.1){b=f;break}}return[a,b||.5]})(),hz=Math.round((k[1]-k[0])*12000),q=mag(s.n,.25);
+      const g=R(30,16,252,116,'face',4,1,'line',1)+R(X(k[0]),16,X(k[1])-X(k[0]),116,'red',0,.13)+P(plot(x=>Y(mag(s.n,(x-30)/504)),30,282,126),'blue',3)+L(X(.1),132,X(.1),36,'ok',4)+L(X(.25),132,X(.25),Y(.9*Math.max(q,.01)),'red',4)+T(X(.1),148,'wanted','middle','ok',12)+T(X(.25),148,'neighbor','middle','red',12)+T(156,166,`the slope is ${fmt(hz,2)} Hz wide`,'middle','ink',12);
+      return{g,alt:`${s.n} taps`,eq:`${s.n} taps: <em>${s.n>60?'sharp':s.n>25?'fair':'soft'}</em>`,ok:q<.1?'The neighbor is gone.':'',no:q<.1?'':`${Math.round(q*100)}% of the neighbor still gets through.`,say:[['E7F14','Want a sharper filter response? Use <b>more taps</b>. Each one gives the math one more sample to work with, and the slope gets steeper.'],['','This curve is calculated from the taps, not drawn by hand.']]};
+    }
+    if(s.tab==='line'){
+      const sig=[0,0,0,0,1,.3,-.6,-1,-.2,.7,.4],w=[.1,.2,.4,.2,.1],now=[0,1,2,3,4].map(i=>sig[4+s.st-i]);let g=T(12,22,'samples in','start');
+      now.forEach((v,i)=>{const x=22+i*56,me=s.st===i;g+=(i?A(x-20,46,x-3,46,'mute',2):'')+R(x,30,34,32,me?'red':'card',5,1,me?'red':'ink',2)+T(x+17,51,v.toFixed(1),'middle',me?'card':'ink',13)+L(x+17,62,x+17,76,'mute',1.5)+C(x+17,88,12,'tint','line',1)+T(x+17,92,'×'+w[i],'middle','ink',9)+L(x+17,100,x+17,114,'mute',1.5)+T(x+17,24,i?`tap ${i+1}`:'','middle','mute',10)});
+      const o=now.reduce((a,v,i)=>a+v*w[i],0);g+=R(22,114,258,24,'tint',5)+T(151,131,'add them all','middle','ink',12)+T(151,160,`output = ${o.toFixed(2)}`,'middle','blue',15);
+      return{g,eq:`Step ${s.st}: output <em>${o.toFixed(2)}</em>`,say:[['E7F13','Each box holds the sample one clock tick longer than the box before. That is what taps are for: they <b>provide incremental signal delays for filter algorithms</b>.'],['','Slide the clock and follow the red sample from tap to tap.']]};
+    }
+    if(s.tab==='delay'){
+      const f=s.kind==='fir',W=(x,d1,d2)=>-Math.sin((x-d1)/62*2*Math.PI)*15-Math.sin((x-d2)/62*6*Math.PI)*8;
+      const g=T(16,14,'in: a low tone plus a high one','start','ink',12)+P(plot(x=>48+W(x,16,16),16,284,300),'blue',2.5)+T(16,96,'out','start','ink',12)+P(plot(x=>126+W(x,f?46:58,f?46:23),16,284,300),f?'ok':'red',2.5)+T(150,164,f?'same shape, just later':'the low tone came out later than the high one','middle',f?'ok':'red',12);
+      return{g,eq:f?'Every frequency <em>equally late</em>':'Different delays: <em>shape ruined</em>',say:[f&&['E7F12','<b>FIR filters can delay all frequency components of the signal by the same amount</b>. The waveform keeps its shape, which matters a lot for data.'],['',f?'Switch to the other filter and compare.':'Both tones are still there at full strength. Only their timing changed.']]};
+    }
+    const t=s.view==='time',X=k=>30+k*28,lv=[[1,s.a],[3,s.b],[7,s.c]];let g=R(30,14,252,120,'face',4,1,'line',1);
+    if(t)g+=P(plot(x=>74-30*lv.reduce((z,[k,v])=>z+v*Math.sin((x-30)/252*2*Math.PI*2*k),0)*.62,30,282,500),'blue',2)+T(156,150,'time →','middle','ink',12)+T(18,78,'amplitude','middle','ink',11).replace('<text ','<text transform="rotate(-90 18 74)" ');
+    else g+=lv.map(([k,v])=>R(X(k)-6,134-112*v,12,112*v,'red',2)+T(X(k),148,k)).join('')+T(156,166,'frequency, kHz →','middle','ink',12)+T(18,78,'amplitude','middle','ink',11).replace('<text ','<text transform="rotate(-90 18 74)" ');
+    return{g,eq:{_:t?'Time domain':'Frequency domain',E7F07:'FFT: <em>time → frequency</em>'},say:[['E7F07','A Fast Fourier Transform is good at <b>converting signals from the time domain to the frequency domain</b>. The tangle turns into three clean bars. That is how a waterfall display is made.'],
+      ['E8A03','In the time domain you see <b>amplitude at different times</b>, like an oscilloscope. In the frequency domain you see amplitude at each frequency.'],['','Change the tones, then flip the view.']]};
   }});
 };
 /* x-ducts-aurora: a microwave duct under a temperature inversion, the auroral oval against the K index, and geographic vs. radio horizon.
@@ -5670,6 +5946,45 @@ WIDGETS['x-eme-meteor']=(el,c)=>{
       ['','Slide time forward and watch the trail spread out and vanish. It goes sooner at higher frequencies.']]};
   }});
 };
+/* x-emission-limits: a spurious signal against the -43 dB line, FM modulation index below 29 MHz, and the external amplifier rules.
+   presets: tab sp|fm|am, lv dB, wh in|out, dev kHz, af kHz, cert, ham, full watts, part sell|test */
+WIDGETS['x-emission-limits']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,pw=w=>w>=1?fmt(w,3)+' W':w>=.001?fmt(w*1e3,3)+' mW':fmt(w*1e6,3)+' µW';
+  lab(el,c,{title:'Keep it clean',lead:'Push a spur up to the limit, widen an FM signal, and put an amplifier through the rules.',
+  tabs:{sp:'Spurs',fm:'FM below 29 MHz',am:'Amplifiers'},D:{lv:-30,wh:'out',dev:5,af:3,part:'sell',cert:false,ham:false,full:1000},h:s=>s.tab==='sp'?170:s.tab==='fm'?140:150,
+  ui:[{k:'wh',opts:{out:'Tap: the harmonic',in:'Tap: the voice sidebands'},tab:'sp'},{k:'lv',t:'Harmonic level',min:-70,max:-10,step:1,tab:'sp',u:v=>`${v} dB (${pw(100*Math.pow(10,v/10))} from a 100 W signal)`},
+    {k:'dev',t:'Peak deviation',min:.5,max:9,step:.5,tab:'fm',u:v=>fmt(v,3)+' kHz'},{k:'af',t:'Highest audio frequency',min:1.5,max:4,step:.5,tab:'fm',u:v=>fmt(v,3)+' kHz'},
+    {k:'part',opts:{sell:'May a dealer sell it?',test:'Certification test'},tab:'am'},{k:'cert',tog:'Has FCC certification',tab:s=>s.tab==='am'&&s.part==='sell'},{k:'ham',tog:'Built or modified by a ham, for an amateur station',tab:s=>s.tab==='am'&&s.part==='sell'},
+    {k:'full',t:'Full output power',min:200,max:2500,step:100,tab:s=>s.tab==='am'&&s.part==='test',u:v=>v+' W'}],
+  draw(s){
+    if(s.tab==='sp'){
+      const y=d=>28-d*1.6,ok=s.lv<=-43,o=s.wh==='out';
+      let g=R(44,20,240,124,'face',4,1,'line',1)+[0,-20,-40,-60].map(d=>T(40,y(d)+4,d,'end')+(d?L(44,y(d),284,y(d),'line',1):'')).join('')+T(40,14,'dB','end');
+      g+=R(76,y(0),20,144-y(0),'blue',2,o?.55:1)+(o?'':R(72,24,28,122,'none',3,1,'red',2))+T(108,40,'your signal','start','ink',12)+R(222,y(s.lv),12,Math.max(0,144-y(s.lv)),ok?'ok':'red',2)+(o?R(217,y(s.lv)-4,22,Math.max(0,148-y(s.lv)),'none',3,1,'red',2):'');
+      g+=L(44,y(-43),284,y(-43),'amber',2.5,'6 4')+T(106,y(-43)-5,'-43 dB limit','start','ink',12)+T(86,158,'7.2 MHz')+T(228,158,'14.4 MHz harmonic');
+      return{g,eq:o?{_:`${s.lv} dB: <em>${ok?'clean enough':'too strong'}</em>`,E1B01:'Outside, and <em>not needed</em>'}:'Not spurious: <em>it is your voice</em>',ok:ok?'At least 43 dB below the fundamental.':'',no:ok?'':`${43+s.lv} dB over the limit. Filter it.`,say:[
+        o?['E1B01','A spurious emission is <b>an emission outside the signal\'s necessary bandwidth that can be reduced or eliminated without affecting the information transmitted</b>. Remove this harmonic and nobody misses a word.']:['','The sidebands are inside the necessary bandwidth. Take them away and the message is gone, so they are not spurious.'],
+        ['E1C10','Below 30 MHz, the mean power of a spur may be at most <b>-43 dB</b> relative to the fundamental. From 100 watts that is 5 milliwatts.']]};
+    }
+    if(s.tab==='fm'){
+      const m=s.dev/s.af,ok=m<=1.0001,w=s.dev+s.af,x=k=>150+k*10;
+      return{g:R(16,16,268,64,'face',4,1,'line',1)+R(x(-w),30,w*20,50,ok?'blue':'red',3,.25)+R(x(-s.dev),42,s.dev*20,38,ok?'blue':'red',3,.7)+L(150,22,150,80,'ink',2.5)
+        +A(150,94,x(s.dev),94,'red',2)+T(146,98,`deviation ${fmt(s.dev,3)} kHz`,'end','red',12)+A(150,114,x(s.af),114,'blue',2)+T(146,118,`audio ${fmt(s.af,3)} kHz`,'end','blue',12)+T(150,136,'shaded: roughly the space it takes up'),
+        eq:`${fmt(s.dev,3)} / ${fmt(s.af,3)} = <em>${m.toFixed(2)}</em>`,ok:ok?'Index is 1.0 or less: legal below 29.0 MHz.':'',no:ok?'':'Index is over 1.0: too wide below 29.0 MHz.',say:[
+        ['E1C09','Modulation index is deviation divided by the modulating frequency. Below 29.0 MHz the highest allowed at the highest modulation frequency is <b>1.0</b>, so deviation can\'t exceed the top audio frequency.'],['','That keeps FM on 10 m narrow. Wide FM belongs above 29 MHz.']]};
+    }
+    const amp=(lab)=>R(100,30,100,56,'card',5,1,'ink',2)+P('M136 42 L136 74 L164 58 Z','ink',2)+L(100,58,136,58)+L(164,58,200,58)+T(150,24,lab,'middle','ink',12);
+    if(s.part==='sell'){
+      const ok=s.cert||s.ham;
+      return{g:amp('covers bands below 144 MHz')+T(94,62,'drive','end')+T(206,62,'antenna','start')+R(40,100,104,24,s.cert?'okbg':'tint',4,1,s.cert?'ok':'line')+T(92,116,s.cert?'FCC certified':'not certified','middle',s.cert?'ok':'mute',12)+R(156,100,104,24,s.ham?'okbg':'tint',4,1,s.ham?'ok':'line')+T(208,116,s.ham?'ham-built':'factory-built','middle',s.ham?'ok':'mute',12),
+        eq:ok?'A dealer <em>may sell it</em>':'<em>No sale</em>',ok:ok?(s.cert?'Certified amplifiers are fine.':'The one exception for an uncertified amplifier.'):'',no:ok?'':'Uncertified, and not ham-made.',say:[
+        ['E1F03','Without FCC certification, a dealer may sell it only if <b>the amplifier is constructed or modified by an amateur radio operator for use at an amateur station</b>.'],['','A kit the dealer put together, or foreign paperwork, does not count.']]};
+    }
+    const t=Math.min(1500,s.full),x=w=>30+w*.096;
+    return{g:T(30,20,`full output ${s.full} W`,'start','ink',12)+R(30,28,x(s.full)-30,20,'mute',3,.55)+L(x(1500),14,x(1500),108,'amber',2.5,'5 4')+T(x(1500),124,'1500 W','middle','ink',12)+T(30,70,`test it at ${t} W`,'start','red',13)+R(30,78,x(t)-30,20,'red',3)+T(150,144,'the lesser of the two'),
+      eq:`Tested at <em>${t} W</em>`,say:[['E1F11','To be certified, an amplifier <b>must satisfy the FCC\'s spurious emission standards when operated at the lesser of 1500 watts or its full output power</b>.'],['',s.full>1500?'This one can do more than the legal limit, so it is tested at 1500 W.':'This one never reaches 1500 W, so it is tested flat out.']]};
+  }});
+};
 /* x-fast-scan-tv: an interlaced raster drawn line by line, a vestigial sideband spectrum, digital TV coding rate and symbols, and a cable-ready TV on 70 cm.
    presets: tab scan|vsb|dig|chan, n lines drawn 0-525, lo MHz of lower sideband kept 0-4.2, rate 1/2|2/3|3/4|5/6|7/8, mod qpsk|q16|q64, tuner cable|air, ch 55-63 */
 WIDGETS['x-fast-scan-tv']=(el,c)=>{
@@ -5721,6 +6036,46 @@ WIDGETS['x-fast-scan-tv']=(el,c)=>{
     g+=R(X(438),108,X(444)-X(438),16,'red',2)+T(X(441),120,'ATV','middle','card',10)+(cab&&s.ch<63?R(X(f0),134,X(f0+6)-X(f0),16,'none',3,1,'red',2):'')+T(150,168,cab?'cable channel numbers, 6 MHz each':'over-the-air UHF starts up at 470 MHz: off this chart');
     return{g,eq:on?'Picture on <em>cable channel 60</em>':'Snow',ok:on?'An ordinary cable-ready analog TV is the receiver.':'',no:on?'':cab?'The ham station is on 439.25 MHz. Slide the TV to its channel.':'On the antenna setting the TV skips 420 to 450 MHz completely.',say:[
       ['E2B08','Cable TV put channels where the 70 cm band is. By <b>transmitting on channels shared with cable TV</b>, hams can be watched on a commercial analog TV with no extra gear.'],['','Cable channels 57 to 61 fall inside the 70 cm band.']]};
+  }});
+};
+/* x-flip-flops: a divider chain, a decade counter and the three multivibrators. presets: tab div|dec|mv, n flip-flops 1-4, p pulses, k bi|mono|astable */
+WIDGETS['x-flip-flops']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG;
+  const sq=(y,per,n,w,k,x0=70)=>{let d=`M${x0} ${y+12}`;for(let i=0;i*per<w-.01;i++)d+=` H${x0+i*per} V${y} H${x0+i*per+per/2} V${y+12}`;return P(d+` H${x0+w}`,k,2)};
+  lab(el,c,{title:'Count the pulses',lead:'Each flip-flop passes on one pulse for every two it gets.',
+  tabs:{div:'Divide by 2',dec:'Decade counter',mv:'Multivibrators'},D:{n:2,p:12,k:'bi'},h:s=>s.tab==='div'?172:150,
+  ui:[{k:'n',t:'Flip-flops in a row',min:1,max:4,tab:'div'},{k:'p',t:'Input pulses',min:0,max:30,tab:'dec'},{k:'k',opts:{bi:'Bistable (flip-flop)',mono:'Monostable',astable:'Astable'},tab:'mv'}],
+  draw(s){
+    if(s.tab==='div'){let g=sq(8,13.5,16,216,'mute')+T(64,20,'input','end','mute',12);for(let i=1;i<=4;i++){const on=i<=s.n;if(on)g+=sq(8+i*30,13.5*2**i,16/2**i,216,i===s.n?'red':'blue')+T(64,20+i*30,`FF${i}  ÷${2**i}`,'end',i===s.n?'red':'blue',12)}
+      return{g:g+T(178,164,`16 pulses in, ${16/2**s.n} out`,'middle','ink',13),eq:`2^${s.n} = <em>divide by ${2**s.n}</em>`,say:[['E7A03','<b>A flip-flop</b> changes state once per input pulse, so it takes two pulses to make one full output cycle: it divides the frequency by 2.'],['E7A04',`To divide by 16 you need 2 x 2 x 2 x 2: <b>4</b> flip-flops.${s.n<4?` You have ${s.n}, which divides by ${2**s.n}.`:''}`]]}}
+    if(s.tab==='dec'){const o=Math.floor(s.p/10);let g=T(14,22,'input','start','mute',12)+T(14,112,'output','start','red',12);for(let i=0;i<30;i++){const x=62+(i%30)*7.6;g+=R(x,12,4,14,i<s.p?'blue':'line',1);}for(let i=0;i<3;i++)g+=R(62+(i*10+9)*7.6,102,4,14,i<o?'red':'line',1)+L(62+(i*10+9)*7.6+2,30,62+(i*10+9)*7.6+2,98,i<o?'red':'line',1,'3 3');
+      g+=T(170,72,s.p%10,'middle','ink',34)+T(150,142,`${s.p} in, ${o} out`,'middle','ink',13);return{g,eq:`${s.p} in, <em>${o} out</em>`,say:[['E7A02','A decade counter <b>produces one output pulse for every 10 input pulses</b>. It divides by ten.'],['','It counts. Showing the digit on a display is a decoder\'s job.']]}}
+    const tr=[80,150,220],k=s.k;let g=T(64,30,'trigger','end','mute',12)+T(64,92,'output','end','ink',12)+L(70,34,286,34,'line',1.5);if(k!=='astable')tr.forEach(x=>g+=A(x,12,x,32,'mute',2));
+    const d=k==='bi'?'M70 100 H80 V64 H150 V100 H220 V64 H286':k==='mono'?'M70 100 H80 V64 H112 V100 H150 V64 H182 V100 H220 V64 H252 V100 H286':'M70 100 H84 V64 H106 V100 H128 V64 H150 V100 H172 V64 H194 V100 H216 V64 H238 V100 H260 V64 H282 V100 H286';
+    return{g:g+P(d,'red',3)+T(178,130,{bi:'each trigger flips it, and it stays',mono:'each trigger makes one timed pulse',astable:'no trigger needed'}[k],'middle','ink',12),eq:{bi:'<em>Two</em> stable states',mono:'<em>One</em> stable state',astable:'<em>No</em> stable state'}[k],say:[
+      k==='bi'&&['E7A01','Bistable means two states it will happily stay in: <b>a flip-flop</b>.'],k==='mono'&&['E7A06','A monostable multivibrator <b>switches temporarily to an alternate state for a set time</b>, then falls back. A one-shot.'],k==='astable'&&['E7A05','An <b>astable multivibrator</b> continuously alternates between two states without an external clock signal.'],
+      ['','The prefix counts the stable states: bi is two, mono is one, a- is none.']]};
+  }});
+};
+/* x-gates: one two-input gate with switches, voltages, lamp and truth table. presets: k nand|or|xnor, a, b */
+WIDGETS['x-gates']=(el,c)=>{
+  const{T,L,R,C,P}=XG,F={nand:(a,b)=>!(a&&b),or:(a,b)=>a||b,xnor:(a,b)=>a===b},N={nand:'NAND',or:'OR',xnor:'XNOR'};
+  lab(el,c,{title:'Flip the inputs',lead:'Switch A and B and watch the lamp. The table keeps score of all four combinations.',
+  D:{k:'nand',a:true,b:true},h:214,
+  ui:[{k:'k',opts:{nand:'NAND',or:'OR',xnor:'Exclusive NOR'}},{k:'a',tog:'Input A'},{k:'b',tog:'Input B'}],
+  draw(s){
+    const o=F[s.k](s.a,s.b),v=x=>x?'5 V = 1':'0 V = 0',W=x=>x?'blue':'mute',inv=s.k!=='or';
+    let g=L(66,36,122,36,W(s.a),3)+L(66,72,122,72,W(s.b),3)+T(60,40,'A  '+v(s.a),'end',W(s.a),13)+T(60,76,'B  '+v(s.b),'end',W(s.b),13);
+    g+=s.k==='nand'?P('M116 18 H146 A36 36 0 0 1 146 90 H116 Z','ink',2.5,'','card'):P('M112 18 Q132 54 112 90 Q160 90 184 54 Q160 18 112 18 Z','ink',2.5,'','card')+(s.k==='xnor'?P('M103 18 Q123 54 103 90','ink',2.5):'');
+    const ex=s.k==='nand'?182:184;g+=(inv?C(ex+6,54,5.5,'card','ink',2.5):'')+L(ex+(inv?12:0),54,232,54,W(o),3)+C(250,54,17,o?'#f2b33d':'tint','ink',2)+T(250,88,v(o),'middle',o?'ink':'mute',13);
+    [[0,0],[0,1],[1,0],[1,1]].forEach(([a,b],i)=>{const y=126+i*20,on=a==s.a&&b==s.b;if(on)g+=R(80,y-1,140,20,'blue',4,.16);const q=+F[s.k](!!a,!!b);[a,b,q].forEach((z,j)=>g+=T(105+j*45,y+14,z,'middle',on?'blue':j===2?'ink':'mute',14))});
+    g+=T(105,120,'A')+T(150,120,'B')+T(195,120,'Out');
+    return{g,alt:`${N[s.k]} gate, output ${+o}`,eq:`${+s.a} ${N[s.k]} ${+s.b} = <em>${+o}</em>`,say:[
+      s.k==='nand'&&['E7A07','A NAND gate <b>produces a 0 at its output only if all inputs are 1</b>. The small circle on the symbol means the output is flipped.'],
+      s.k==='or'&&['E7A08','An OR gate <b>produces a 1 at its output if any input is 1</b>.'],
+      s.k==='xnor'&&['E7A09','An exclusive NOR gate <b>produces a 0 at its output if one and only one of its inputs is 1</b>. When they match, it gives 1.'],
+      ['E7A10','The grid is a truth table: <b>a list of inputs and corresponding outputs for a digital device</b>.'],
+      ['E7A11','Positive logic: <b>high voltage represents a 1, low voltage a 0</b>. Read the volts beside each wire.']]};
   }});
 };
 /* x-hf-digital: four HF modes compared by width and by time to send a message, PSK31's variable-length letters, direct vs. audio FSK, and an ALE radio scanning.
@@ -5805,6 +6160,81 @@ WIDGETS['x-hf-paths']=(el,c)=>{
       ['E3B08','The ground soaks up higher frequencies faster, so as frequency increases the maximum ground-wave range <b>decreases</b>. There is no peak along the way.'],['',`About ${fmt(rg(s.f),2)} miles here, as an illustration. Soil and salt water change the number, not the direction.`]]};
   }});
 };
+/* x-impedance-plane: an impedance dropped on the R-X plane, from parts (with the points of Figure E5-1) or from R and X, rectangular or polar;
+   and linear vs. logarithmic response graphs. presets: tab parts|pt|resp, R, part L|C, uH, pF, f MHz; r, x (pt tab), view rect|polar; scale lin|log */
+WIDGETS['x-impedance-plane']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,PT=[[300,-400],[400,300],[300,400],[400,-300],[-400,-300],[400,-10],[-300,-400],[300,30]];
+  const n=v=>fmt(Math.abs(v)<1e-9?0:v,3);
+  lab(el,c,{title:'Drop a point on the plane',lead:'Right is resistance. Up is inductive, down is capacitive. Change a part and watch the point move.',
+  tabs:{parts:'From parts',pt:'From R and X',resp:'Graph scale'},D:{R:300,part:'L',uH:10,pF:50,f:7,r:60,x:45,view:'rect',scale:'log'},h:s=>s.tab==='resp'?170:262,
+  ui:[{k:'part',opts:{L:'R + inductor',C:'R + capacitor'},tab:'parts'},{k:'R',t:'Resistor',min:0,max:600,step:10,tab:'parts',u:v=>v+' Ω'},{k:'uH',t:'Inductor',min:1,max:30,step:.5,tab:s=>s.tab==='parts'&&s.part==='L',u:v=>v+' µH'},{k:'pF',t:'Capacitor',min:10,max:200,step:1,tab:s=>s.tab==='parts'&&s.part==='C',u:v=>v+' pF'},{k:'f',t:'Frequency',min:1,max:30,step:.005,tab:'parts',u:v=>fmt(v,4)+' MHz'},
+    {k:'view',opts:{rect:'Rectangular',polar:'Polar'},tab:'pt'},{k:'r',t:'Resistance',min:0,max:100,step:5,tab:'pt',u:v=>v+' Ω'},{k:'x',t:'Reactance',min:-100,max:100,step:5,tab:'pt',u:v=>v>0?`${v} Ω inductive`:v<0?`${-v} Ω capacitive`:'0'},
+    {k:'scale',opts:{lin:'Linear Y axis',log:'Logarithmic Y axis'},tab:'resp'}],
+  draw(s){
+    if(s.tab==='resp'){
+      const h=x=>{const f=Math.pow(10,-1+2*(x-44)/236),q=20*(f-1/f);return 1/Math.sqrt(1+q*q)},log=s.scale==='log';
+      const y=x=>log?20+120*Math.min(1,-20*Math.log10(h(x))/60):140-120*h(x);
+      return{g:R(44,20,236,120,'face',4,1,'line',1)+[0,1,2,3].map(i=>L(44,20+40*i,280,20+40*i,'line',1)+T(40,24+40*i,log?(i?`-${20*i} dB`:'0 dB'):['1','0.67','0.33','0'][i],'end')).join('')+P(plot(y,44,280,300))+T(162,158,'frequency'),
+        eq:log?'<em>Logarithmic</em>: the skirts show up':'Linear: only the tip shows',say:[['E5C04','Circuit frequency response is most often graphed with a <b>logarithmic</b> Y axis (dB). A signal a thousand times weaker still shows; on a linear axis it lies flat on the bottom.']]};
+    }
+    const fp=s.tab==='parts',M=fp?600:100,k=110/M,ox=fp?150:150,oy=126,rr=fp?s.R:s.r,x=fp?(s.part==='L'?2*Math.PI*s.f*s.uH:-1e6/(2*Math.PI*s.f*s.pF)):s.x,xx=Math.max(-M,Math.min(M,x));
+    const mag=Math.hypot(rr,x),ang=Math.atan2(x,rr)*180/Math.PI,px=ox+rr*k,py=oy-xx*k,polar=!fp&&s.view==='polar';let g='';
+    if(polar)g+=[.33,.67,1].map(q=>C(ox,oy,110*q,'none','line',1)).join('')+[30,60].map(a=>[-a,a].map(b=>L(ox,oy,ox+110*Math.cos(b*Math.PI/180),oy-110*Math.sin(b*Math.PI/180),'line',1)).join('')).join('');
+    else for(let i=-3;i<=3;i++)g+=L(ox+i*36.67,16,ox+i*36.67,236,'line',1)+L(40,oy+i*36.67,260,oy+i*36.67,'line',1);
+    g+=L(40,oy,264,oy,'mute',1.5)+L(ox,12,ox,240,'mute',1.5)+T(268,oy+4,'R','start','ink',12)+T(ox,254,'- capacitive (-j)','middle','mute',11)+T(ox+6,10,'+ inductive (+j)','start','mute',11);
+    if(fp){g+=PT.map(([a,b],i)=>C(ox+a*k,oy-b*k,3,'mute')+T(ox+a*k+(i===2||i===0?-6:7),oy-b*k+(i===7?-5:i===5?12:4),i+1,i===2||i===0?'end':'start','mute',11)).join('')}
+    else g+=T(ox+110,oy+14,'100','end','mute',10);
+    if(polar){g+=A(ox,oy,px,py,'blue',3);if(Math.abs(ang)>1){const e=ang*Math.PI/180;g+=P(`M${ox+34} ${oy} A34 34 0 0 ${ang>0?0:1} ${ox+34*Math.cos(e)} ${oy-34*Math.sin(e)}`,'red',2)}}
+    else g+=L(ox,oy,px,oy,'blue',3)+L(px,oy,px,py,x>=0?'blue':'red',3)+C(px,py,6,'red','card');
+    const rect=`${n(rr)} ${x<0?'-':'+'} j${n(Math.abs(x))}`,pol=`${n(mag)} Ω at ${n(ang)}°`;
+    if(fp){const hit=PT.findIndex(([a,b])=>Math.hypot(a-rr,b-x)<14);
+      return{g,alt:'Impedance '+rect,eq:hit>=0?`${rect} = <em>point ${hit+1}</em>`:`<em>${rect} Ω</em>`,say:[
+        s.part==='L'?['E5C11',`XL = 2π f L = 2π x ${fmt(s.f,4)} MHz x ${s.uH} µH = ${n(x)} Ω. An inductor goes <b>up</b>: right ${rr}, up ${n(x)}.${hit>=0?` That is <b>Point ${hit+1}</b> on Figure E5-1.`:''}`]
+        :['E5C10|E5C12',`XC = 1 / (2π f C) = 1 / (2π x ${fmt(s.f,4)} MHz x ${s.pF} pF) = ${n(-x)} Ω. A capacitor goes <b>down</b>: right ${rr}, down ${n(-x)}.${hit>=0?` That is <b>Point ${hit+1}</b> on Figure E5-1.`:''}`],
+        ['','The numbered dots are the points on the exam figure. Points 5 and 7 are on the negative side, where no real resistor can put you.']]}}
+    const pure=rr===0&&x!==0;
+    return{g,alt:'Impedance '+rect,eq:polar?`<em>${pol}</em>`:`<em>${rect} Ω</em>`,say:polar?[
+        ['E5C02',`Polar coordinates describe an impedance <b>by magnitude and phase angle</b>: ${pol}.`],
+        ['E5C08','<b>Polar coordinates</b> are often used to display the phase angle of a circuit.'],
+        ['E5C05','Arrows like this one, drawn together at one frequency, make a <b>phasor diagram</b>: it shows the phase relationship between impedances.'],
+        ['E5C03',pure&&x>0?'Pure inductive reactance points straight up: <b>a positive 90 degree phase angle</b>.':pure?'Pure capacitive reactance points straight down: a negative 90 degree phase angle.':'Set R to 0 and the arrow points straight up (inductive) or straight down (capacitive).']]
+      :[['E5C09','<b>The X axis represents the resistive component and the Y axis represents the reactive component.</b>'],
+        x===0?['E5C07','Pure resistance has no up or down, so it is plotted <b>on the horizontal axis</b>.']:pure?['E5C01',`No resistance, and ${n(Math.abs(x))} ohms of ${x<0?'capacitive':'inductive'} reactance: written <b>${rect}</b>.`]:['E5C06',`${rect} means <b>${n(rr)} ohms resistance in series with ${n(Math.abs(x))} ohms ${x<0?'capacitive':'inductive'} reactance</b>. The sign of j tells you which.`]]};
+  }});
+};
+/* x-lf-bands: 2200 m and 630 m. EIRP against each band's limit, the UTC notice with its 30-day wait, phone across 630 m.
+   presets: tab pw|utc|ph, b 2200|630, w transmitter watts, g antenna gain dBi, sent, day, km to power line system, f kHz */
+WIDGETS['x-lf-bands']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG;
+  lab(el,c,{title:'Get on 2200 and 630 meters',lead:'Tiny power limits, measured as EIRP, and a notice to file before your first transmission.',
+  tabs:{pw:'Power',utc:'Before you transmit',ph:'Phone on 630 m'},D:{b:'630',w:100,g:-10,sent:false,day:0,km:5,f:475},h:s=>s.tab==='pw'?150:s.tab==='utc'?160:110,
+  ui:[{k:'b',opts:{2200:'2200 m',630:'630 m'},tab:'pw'},{k:'w',t:'Transmitter power',min:1,max:500,log:1,tab:'pw',u:v=>fmt(v,3)+' W'},{k:'g',t:'Antenna gain',min:-30,max:0,step:1,tab:'pw',u:v=>v+' dBi'},
+    {k:'sent',tog:'Notify the UTC: call sign and coordinates',tab:'utc'},{k:'day',t:'Days since the notice',min:0,max:45,step:1,tab:'utc',u:(v,s)=>s.sent?v:'not sent yet'},{k:'km',t:'Nearest power line (PLC) system',min:.2,max:5,step:.1,tab:'utc',u:v=>fmt(v,2)+' km'},
+    {k:'f',t:'Your phone signal',min:473.5,max:477.5,step:.1,tab:'ph',u:v=>'centered on '+fmt(v,4)+' kHz'}],
+  draw(s){
+    if(s.tab==='pw'){
+      const big=String(s.b)==='2200',lim=big?1:5,e=s.w*Math.pow(10,s.g/10),ok=e<=lim*1.003,x=v=>40+230*Math.max(0,Math.min(1,Math.log10(v/.01)/4.7));
+      let g=T(40,14,'transmitter','start','mute',12)+R(40,20,x(s.w)-40,18,'mute',3,.55)+T(40,58,`after ${s.g} dBi of antenna: EIRP`,'start','ink',12)+R(40,64,Math.max(2,x(e)-40),22,ok?'blue':'red',3);
+      g+=L(x(lim),50+12,x(lim),98,'ok',2.5)+T(x(lim),114,`limit ${lim} W EIRP`,'middle','ok',13)+[.01,.1,1,10,100].map(v=>L(x(v),122,x(v),127,'mute',1.5)+T(x(v),140,v+' W','middle','mute',10)).join('')+L(40,122,270,122,'mute',1.5);
+      return{g,alt:`EIRP ${fmt(e,3)} watts, limit ${lim}`,eq:`<em>${fmt(e,3)} W EIRP</em> of ${lim} W allowed`,ok:ok?'Legal.':'',no:ok?'':'Too much. Turn down the transmitter.',say:[
+        big?['E1A07','On 2200 m the maximum is <b>1 watt EIRP (equivalent isotropic radiated power)</b>. Big band number, small power.']:['E1A09','On 630 m the maximum is <b>5 watts EIRP (equivalent isotropic radiated power)</b>, except in some parts of Alaska. Smaller band number, bigger power.'],
+        ['','EIRP counts what leaves the antenna, not what the transmitter makes. An answer in PEP is wrong for both bands.']]};
+    }
+    if(s.tab==='utc'){
+      const near=s.km<=1,ok=s.sent&&s.day>=30&&!near,x=d=>30+d*5.33;
+      let g=R(30,20,160,16,'badbg',3)+R(190,20,80,16,'okbg',3)+L(190,14,190,42,'ink',2)+T(110,12,'wait')+T(230,12,'may operate')+T(190,54,'day 30','middle','ink',12);
+      g+=s.sent?C(x(s.day),28,8,'blue','card'):T(110,32,'no notice sent','middle','red',12);
+      const X=60+s.km*42;g+=R(60,86,42,34,'badbg')+T(81,82,'1 km','middle','red',12)+L(30,120,280,120,'line',2)+P('M60 120 V84 M50 90 H70 M52 97 H68','ink',2)+T(60,136,'PLC system')+P(`M${X} 120 V92 M${X-7} 86 L${X} 94 L${X+7} 86`,near?'red':'blue',3)+T(Math.max(138,Math.min(X,268)),152,near?'you: too close':'you','middle',near?'red':'blue',12);
+      return{g,alt:'Notice timeline and distance to a power line system',eq:ok?'You <em>may operate</em>':!s.sent?'<em>Notify the UTC</em> first':near?'The UTC tells you <em>no</em>':`Wait <em>${30-s.day} more day${s.day===29?'':'s'}</em>`,
+        ok:ok?'30 days have passed and nobody objected.':'',no:ok?'':'Do not transmit yet.',say:[
+        ['E1C07','Before using 630 or 2200 m, <b>operators must inform the Utilities Technology Council (UTC) of their call sign and the coordinates of the station</b>. Not the FCC, not the FAA.'],
+        ['E1C03','You <b>may operate after 30 days, providing you have not been told that your station is within 1 kilometer of PLC systems using those frequencies</b>. Silence means yes; there is no approval letter to wait for.']]};
+    }
+    const x=k=>30+(k-472)*34.3;
+    return{g:R(30,34,240,40,'okbg')+R(x(s.f-1.5),44,103,30,'blue',3)+T(x(s.f),64,'phone','middle','card',13)+T(30,92,'472 kHz','start')+T(270,92,'479 kHz','end')+T(150,24,'630 m: phone allowed everywhere','middle','ok',13),
+      eq:'Phone on <em>the entire band</em>',ok:'Legal here, and anywhere else you slide it.',say:[['E1C12','Phone emissions are permitted in <b>the entire band</b>. There is no 3 kHz corner set aside for voice at the top or the bottom.']]};
+  }});
+};
 /* x-mesh: a hillside mesh where nodes switch on and off and the route re-forms, the gear and frequency that make a node, and what may be sent.
    presets: tab net|gear|msg, B C D (node on), eq router|vhf|echo|uhf, f hf|m60|catv|wifi, msg email|third|hide */
 WIDGETS['x-mesh']=(el,c)=>{
@@ -5835,6 +6265,129 @@ WIDGETS['x-mesh']=(el,c)=>{
     return{g,alt:path.length?'Route '+path.join(' to '):'No route',eq:path.length?`Route: <em>${path.join(' → ')}</em>`:'No path to E',ok:path.length?(up.length<7?'A node is gone and the network simply re-formed.':''):'',no:path.length?'':'A can\'t reach E until some node in between is on.',say:[
       ['E8C15','Nobody draws this map. Each node uses <b>discovery and link establishment protocols</b>: it calls out, hears its neighbors, and links up by itself.'],
       ['E8C14','Every node has an <b>Internet Protocol (IP)</b> address, because this is a computer network that happens to use ham radio.']]};
+  }});
+};
+/* x-mod-index: FM carrier swinging with the audio, index worked live; PM index against carrier frequency. presets: tab fm|pm, dev, af kHz, fc MHz, peak (true: the question says 'deviation ratio') */
+WIDGETS['x-mod-index']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG;
+  lab(el,c,{title:'Swing the carrier',lead:'Deviation is how far the frequency swings each way. The index compares that swing with how fast the audio wiggles.',
+  tabs:{fm:'FM index',pm:'PM and carrier'},D:{dev:5,af:2,fc:14},h:190,
+  ui:[{k:'dev',t:'Deviation, each side of the carrier',min:.5,max:10,step:.5,tab:'fm',u:v=>`±${fmt(v,2)} kHz`},{k:'af',t:'Highest audio frequency',min:.5,max:5,step:.5,tab:'fm',u:v=>fmt(v,2)+' kHz'},{k:'fc',t:'RF carrier frequency',min:1.8,max:450,log:1,tab:'pm',u:v=>fmt(v,3)+' MHz'}],
+  draw(s){
+    const pm=s.tab==='pm',b=pm?2:s.dev/s.af,cy=pm?2:s.af,w=2*Math.PI*cy/272,N=pm?6+22*Math.log(s.fc/1.8)/Math.log(250):22,dv=pm?24:s.dev/10*42;
+    let g=T(14,14,'frequency','start','mute')+R(14,20,272,96,'face',4,1,'line',1)+R(14,68-dv,272,2*dv,'red',0,.1)+L(14,68,286,68,'mute',1,'4 3')+P(plot(x=>68-dv*Math.sin((x-14)*w),14,286,300),'red')+T(286,14,pm?'phase swing: same at any carrier':`swings ±${fmt(s.dev,2)} kHz`,'end','red',12);
+    g+=R(14,124,272,46,'#0d1420',4)+P(plot(x=>147-17*Math.cos(2*Math.PI*N*(x-14)/272-(pm?2:Math.min(4,s.dev*.8/s.af))*Math.cos((x-14)*w)),14,286,900),'#7be08f',1.5)+T(150,186,'the RF wave: bunched up, then stretched');
+    return{g,eq:pm?`Index: <em>no change</em> at ${fmt(s.fc,3)} MHz`:`${fmt(s.dev,3)} / ${fmt(s.af,3)} = <em>${fmt(b,3)}</em>`,say:pm?[
+      ['E8B02','The modulation index of a phase-modulated signal <b>does not depend on the RF carrier frequency</b>. The carrier gets faster, the phase swing stays put.']]:[
+      ['E8B03|E8B04',`Index = deviation / audio frequency = ${fmt(s.dev,3)} kHz / ${fmt(s.af,3)} kHz = <b>${fmt(b,3)}</b>. Use the swing to one side, not both added up.`],
+      ['E8B01','Modulation index is <b>the ratio of frequency deviation to modulating signal frequency</b>.'],
+      ['E8B05|E8B06|E8B09',`Deviation ratio is the same sum done with the extremes: <b>the ratio of the maximum carrier frequency deviation to the highest audio modulating frequency</b>. Here ${fmt(s.dev,3)} / ${fmt(s.af,3)} = <b>${fmt(b,3)}</b>.`]]};
+  }});
+};
+/* x-multiplexing: a time-frequency grid shared by FDM or TDM, OFDM subcarriers with adjustable spacing, frequency hopping past an interfering signal, direct sequence spreading and despreading.
+   presets: tab share|ofdm|fh|ds, m fdm|tdm, k streams 2-4, sp spacing 0.6-1.4, key right|wrong, cp chips per bit 1-16, code receiver applies the code */
+WIDGETS['x-multiplexing']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,K=['blue','red','ok','amber'],HOP=[4,1,6,2,7,0,5,3,6,1,4,7,2,5,0,3],WR=[2,5,1,7,3,6,0,4,1,3,7,0,5,2,6,4],CHIP=[1,-1,-1,1,1,1,-1,1,-1,-1,1,-1,1,1,-1,-1];
+  lab(el,c,{title:'Sharing the air',lead:'Several streams, one channel. Slice it by frequency, by time, or spread everything out.',
+  tabs:{share:'Share',ofdm:'OFDM',fh:'Hopping',ds:'Direct'},D:{m:'fdm',k:3,sp:1,key:'right',cp:8,code:true},h:176,
+  ui:[{k:'m',opts:{fdm:'By frequency (FDM)',tdm:'By time (TDM)'},tab:'share'},{k:'k',t:'Data streams',min:2,max:4,tab:'share',u:v=>v},
+    {k:'sp',t:'Subcarrier spacing',min:.6,max:1.4,step:.05,tab:'ofdm',u:v=>Math.abs(v-1)<.01?'exactly right':v<1?'too close':'off'},
+    {k:'key',opts:{right:'Receiver knows the sequence',wrong:'Wrong sequence'},tab:'fh'},
+    {k:'cp',t:'Code bits per data bit',min:1,max:16,tab:'ds',u:v=>v},{k:'code',tog:'Receiver applies the code',tab:'ds'}],
+  draw(s){
+    const grid=(nx,ny,fn)=>{let g='';const w=248/nx,h=124/ny;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const q=fn(i,j);g+=R(36+i*w+.7,10+j*h+.7,w-1.4,h-1.4,q?q[0]:'face',2,q?q[1]||1:1)}return g+T(160,152,'time →','middle','ink',12)+T(24,76,'frequency →','middle','ink',12).replace('<text ','<text transform="rotate(-90 24 72)" ')};
+    if(s.tab==='share'){
+      const f=s.m==='fdm',k=s.k;
+      return{g:grid(12,12,(i,j)=>f?(j%(12/k)<12/k-(k===4?.9:1)||true)&&[K[Math.floor(j*k/12)]]:[K[i%k]])+T(160,170,f?`${k} narrow bands, all day long`:`${k} streams taking turns`),
+        eq:f?'Everyone gets a <em>band</em>':'Everyone gets a <em>turn</em>',say:[
+        f&&['E8B10','Frequency division multiplexing is <b>dividing the transmitted signal into separate frequency bands that each carry a different data stream</b>. Each color runs the whole time.'],
+        !f&&['E8B11','In digital time division multiplexing, <b>two or more signals are arranged to share discrete time slots of a data transmission</b>. Each color gets the whole width, briefly.'],
+        ['','Flip between the two: the stripes turn sideways.']]};
+    }
+    if(s.tab==='ofdm'){
+      const sinc=x=>Math.abs(x)<1e-6?1:Math.sin(Math.PI*x)/(Math.PI*x),W=30,X=i=>160+(i-2)*W*s.sp,leak=[0,1,3,4].reduce((a,i)=>a+Math.abs(sinc((2-i)*s.sp)),0),ok=leak<.02;
+      let g=L(24,118,296,118,'mute',1);for(let i=0;i<5;i++)g+=P(plot(x=>118-88*sinc((x-X(i))/W),24,296,300),i===2?'red':'blue',i===2?2.8:1.5,'','none',i===2?1:.75);
+      g+=L(X(2),20,X(2),126,'red',1.2,'3 3')+T(160,14,'at this peak, every other signal should be zero','middle','red',11)+T(160,156,ok?'the others cross zero right here':`${Math.round(leak*100)}% of junk from the neighbors`,'middle',ok?'ok':'red',13);
+      return{g,eq:ok?'Neighbors read <em>zero</em>':'Subcarriers <em>interfere</em>',ok:ok?'They overlap, yet each can be read cleanly.':'',no:ok?'':'Slide the spacing back until the other curves cross zero at the dashed line.',say:[
+        ['E8B08','OFDM is <b>a digital modulation technique using subcarriers at frequencies chosen to avoid intersymbol interference</b>. The spacing is the whole trick.'],['E8B07','Amateurs use OFDM for <b>digital modes</b>. Many slow subcarriers together carry a lot of data.']]};
+    }
+    if(s.tab==='fh'){
+      const ok=s.key==='right';let hit=0;const g=grid(16,8,(i,j)=>{const jam=j===3,h=HOP[i]===j,l=(ok?HOP:WR)[i]===j;if(h&&l&&!jam)hit++;return h?[l&&!jam?'ok':l?'red':'blue']:jam?['amber',.75]:l?['line']:null});
+      return{g:g+T(36,170,'orange: a station parked on one frequency','start','ink',11),eq:ok?`<em>${hit} of 16</em> hops heard`:`${hit} of 16 hops heard`,ok:ok?'The parked station spoils only the hops that land on it.':'',no:ok?'':'Without the same sequence you are almost never on the right frequency.',say:[
+        ['E8D03','Frequency hopping is <b>rapidly varying the frequency of a transmitted signal according to a pseudorandom sequence</b>. It looks random, but both ends know the list.']]};
+    }
+    const cp=s.cp,D2=[1,-1],w=264/(2*cp),on=s.code;let d1='',d2='';
+    for(let b=0;b<2;b++){d1+=`${b?'L':'M'}${18+b*132} ${D2[b]>0?14:32} H${150+b*132}`;for(let i=0;i<cp;i++){const v=D2[b]*(cp===1?1:CHIP[i]);d2+=`${b+i?'L':'M'}${(18+(b*cp+i)*w).toFixed(1)} ${v>0?44:62} H${(18+(b*cp+i+1)*w).toFixed(1)}`}}
+    const S=(x0,wd,h,k,o=1)=>P(plot(x=>158-h*Math.exp(-Math.pow((x-x0)/wd,2)),18,282,264),k,2,'',k,o),wide=5+cp*4.2,low=64/Math.pow(cp,.6);
+    const g=P(d1,'ink',2)+P(d2,'blue',1.8)+T(18,80,'your data on top, what is sent below','start')+L(18,158,282,158,'mute',1.5)+(on?S(170,wide,low,'amber',.55)+S(130,5,64,'blue',.7):S(130,wide,low,'blue',.55)+S(170,3,64,'amber',.75))+T(110,100,on?'yours':'','end','blue',12)+T(190,100,on?'':'interference','start','ink',12)+T(on?200:18,on?132:112,on?'interference':'yours','start',on?'ink':'blue',12)+T(150,173,'frequency →');
+    return{g,eq:on?'Your signal <em>pops out</em>':`Spread ${cp} times wider`,ok:on&&cp>=4?'The interference is the one that gets smeared out.':'',no:on&&cp<4?'With so few code bits there is hardly any spreading. Add more.':'',say:[
+      ['E8D02','<b>Direct sequence</b> uses a high-speed binary bit stream to shift the phase of the carrier. The fast code spreads a narrow signal over a wide one.'],
+      ['E8D01','In the receiver, the same code squeezes your signal back together. <b>Signals not using the spread spectrum algorithm are suppressed in the receiver</b>. Switch the code on and off to see it.']]};
+  }});
+};
+/* x-op-amps: the inverting amplifier of Figure E7-3, gain against frequency, ringing in a filter, and the chip itself.
+   presets: tab amp|resp|ring|chip, r1, rf ohms, vin; kind cap|open|ideal; gq (gain and Q setting 1-10); off mV */
+WIDGETS['x-op-amps']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,cap,gnd}=XG,oh=v=>v>=1000?fmt(v/1000,3)+' kΩ':fmt(v,3)+' Ω';
+  const tri=(x,y,z=1)=>P(`M${x} ${y-32*z} L${x+54*z} ${y} L${x} ${y+32*z} Z`,'ink',2.5,'','card')+T(x+10*z,y-12*z,'−','middle','ink',15)+T(x+10*z,y+21*z,'+','middle','ink',15);
+  lab(el,c,{title:'Two resistors set the gain',lead:'An op-amp has far more gain than you want. The feedback resistor hands some back, and the ratio decides what is left.',
+  tabs:{amp:'Gain',resp:'Frequency',ring:'Ringing',chip:'The chip'},D:{r1:1000,rf:10000,vin:.2,kind:'cap',gq:3,off:2},h:176,
+  ui:[{k:'rf',t:'RF (feedback)',min:100,max:100000,log:1,tab:'amp',u:oh},{k:'r1',t:'R1 (input)',min:10,max:10000,log:1,tab:'amp',u:oh},{k:'vin',t:'Input voltage',min:-.5,max:.5,step:.01,tab:'amp',u:v=>fmt(v,3)+' V'},
+    {k:'kind',opts:{cap:'Capacitor across RF',open:'Open loop, real chip',ideal:'Ideal op-amp'},tab:'resp'},{k:'gq',t:'Filter gain and Q',min:1,max:10,step:1,tab:'ring',u:v=>v<5?'modest':v<8?'high':'very high'},{k:'off',t:'Voltage between the inputs',min:-5,max:5,step:.5,tab:'chip',u:v=>fmt(v,2)+' mV'}],
+  draw(s){
+    if(s.tab==='amp'){
+      const G=s.rf/s.r1,vo=-G*s.vin,cl=Math.abs(vo)>12,g=P('M20 88 H30 M90 88 H126 M108 88 V34 H124 M184 34 H214 V100 M180 100 H270 M126 112 H108 V132','ink',2)+res(60,88,60)+res(154,34,60)+tri(126,100)+gnd(108,132)+C(16,88,4,'card','ink')+C(274,100,4,'card','ink')+C(108,88,3)+C(214,100,3);
+      return{g:g+T(60,72,'R1 '+oh(s.r1),'middle','ink',12)+T(154,20,'RF '+oh(s.rf),'middle','ink',12)+T(16,112,fmt(s.vin,3)+' V','start','blue',14)+T(290,126,(cl?(vo>0?'+12':'-12'):fmt(vo,3))+' V out','end','red',16)+T(290,144,cl?'(hits the supply)':'','end')+T(20,168,'Same circuit as Figure E7-3','start'),
+        eq:{_:`${fmt(vo,3)} V out`,...Object.fromEntries(['E7G07','E7G10','E7G11'].map(q=>[q,`RF / R1 = <em>${Math.round(G)}</em>`]))},say:[
+        ['E7G07|E7G10|E7G11',`Voltage gain = RF / R1 = ${fmt(s.rf,5)} / ${fmt(s.r1,5)} = ${fmt(G,3)}, so about <b>${G>=10?Math.round(G):fmt(G,3)}</b>.`],
+        ['E7G09',`The signal enters at the minus input, so the output is upside down: -${fmt(G,3)} x ${fmt(s.vin,3)} V = <b>${fmt(vo,3)} volts</b>.${cl?' A real chip stops at its supply voltage.':''}`]]};
+    }
+    if(s.tab==='resp'){
+      const X=d=>44+236*d/7,Y=db=>Math.min(144,140-db*1.1),k=s.kind,f=x=>7*(x-44)/236,gn=k==='cap'?x=>20-10*Math.log10(1+10**(2*(f(x)-3.5))):k==='open'?x=>Math.max(-4,100-10*Math.log10(1+10**(2*(f(x)-1)))):()=>100;
+      let g=R(44,18,236,126,'face',4,1,'line',1)+['1 Hz','100','10 k','1 M'].map((t,i)=>T(X(i*2),158,t)).join('')+T(40,Y(100)+4,'100k','end')+T(40,Y(0)+4,'1','end')+T(40,Y(50)+4,'gain','end','ink',12)+P(plot(x=>Y(gn(x)),44,280,300))+T(162,172,'frequency');
+      if(k==='open')g+=L(44,Y(0),X(6),Y(0),'red',1.5,'4 3')+C(X(6),Y(0),5,'red')+T(50,Y(0)-8,'gain = 1 at 1 MHz','start','red',12);
+      return{g,eq:k==='cap'?'<em>Low-pass filter</em>':k==='open'?'Gain-bandwidth: <em>1 MHz</em> here':'<em>Flat</em> at every frequency',say:[
+        k==='cap'&&['E7G02','At high frequencies the capacitor becomes an easy path around RF. Less feedback resistance is less gain, so the highs drop off: a <b>low-pass filter</b>.'],
+        k==='open'&&['E7G06','Gain-bandwidth is <b>the frequency at which the open-loop gain of the amplifier equals one</b>: where the curve crosses the bottom line.'],
+        k==='ideal'&&['E7G08','The gain of an ideal op-amp <b>does not vary with frequency</b>. Real ones roll off.']]};
+    }
+    if(s.tab==='ring'){
+      const z=.9/s.gq**1.05,bad=s.gq>=6,w=.18,wd=w*Math.sqrt(Math.max(.02,1-z*z)),y=x=>{const t=x-70;if(t<0)return 120;return 120-60*(1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t)))};
+      return{g:R(14,10,272,130,'face',4,1,'line',1)+P('M14 126 H70 V66 H286','mute',1.5,'4 3')+P(plot(x=>y(x)+6,14,286,400),bad?'red':'blue')+T(150,158,'dashed: input step. solid: filter output'),
+        eq:bad?'It <em>rings</em>':'Clean',ok:bad?'':'Settles without ringing.',no:bad?'A click goes in, a ping comes out.':'',say:[['E7G05','To prevent unwanted ringing and audio instability in an op-amp audio filter, <b>restrict both gain and Q</b>. Either one too high and it rings.']]};
+    }
+    const o=(s.off-1.5)*20,vo=Math.max(-10,Math.min(10,o));
+    return{g:P('M40 72 H110 M40 104 H110 M191 88 H262','ink',2)+tri(110,88,1.5)+T(66,64,'very high Ω in','middle','blue',12)+T(234,78,'very low Ω out','middle','red',12)+T(26,92,`${fmt(s.off,2)} mV apart`,'start','ink',12)+T(262,110,`${fmt(vo,2)} V`,'end','ink',16)+(vo===0?T(262,130,'zeroed','end','ok',13):''),
+      eq:{_:vo===0?'Output at <em>zero</em>':`Output ${fmt(vo,2)} V`,E7G01:'Output impedance: <em>very low</em>',E7G03:'Input impedance: <em>very high</em>'},say:[
+      ['E7G12','An op-amp is <b>a high-gain, direct-coupled differential amplifier with very high input impedance and very low output impedance</b>.'],
+      ['E7G03','Input impedance: <b>very high</b>. It listens without loading the circuit in front.'],['E7G01','Output impedance: <b>very low</b>. It can drive what comes next.'],
+      ['E7G04','Real chips aren\'t perfectly balanced. The input offset voltage is <b>the differential input voltage needed to bring the open loop output voltage to zero</b>: 1.5 mV for this one. Find it with the slider.']]};
+  }});
+};
+/* x-oscilloscope: probe compensation and ground lead, sampling and aliasing, trigger choice for ripple.
+   presets: tab probe|samp|trig, trim -5..5, long (ground lead), f MHz, fs MS/s, mode line|edge|single */
+WIDGETS['x-oscilloscope']=(el,c)=>{
+  const{T,L,R,C,P,plot}=XG,G='#7be08f';
+  const scr=()=>{let g=R(14,8,272,130,'#0d1420',6);for(let i=1;i<8;i++)g+=L(14+34*i,8,14+34*i,138,'#26364a',1);for(let i=1;i<4;i++)g+=L(14,8+32.5*i,286,8+32.5*i,'#26364a',1);return g};
+  lab(el,c,{title:'Drive the scope',lead:'Trim the probe, choose a sample rate and pick a trigger. The screen shows what you would see.',
+  tabs:{probe:'Probe',samp:'Sampling',trig:'Trigger'},D:{trim:3,long:false,f:4,fs:50,mode:'edge'},h:160,
+  ui:[{k:'trim',t:'Probe trimmer',min:-5,max:5,tab:'probe',u:v=>v===0?'compensated':v>0?'over':'under'},{k:'long',tog:'Long ground lead',tab:'probe'},{k:'f',t:'Signal',min:1,max:24,step:.5,tab:'samp',u:v=>v+' MHz'},{k:'fs',t:'Sampling rate',min:5,max:100,step:1,tab:'samp',u:v=>v+' million a second'},{k:'mode',opts:{line:'Line',edge:'Edge',single:'Single-shot'},tab:'trig'}],
+  draw(s){
+    if(s.tab==='probe'){
+      const y=x=>{const t=(x-14)%136,hi=t<68,u=hi?t:t-68,sg=hi?1:-1,ring=s.long?12*Math.exp(-u/14)*Math.cos(u*.9):0;return 73-sg*(38+s.trim*5*Math.exp(-u/13)+ring)};
+      const flat=s.trim===0;return{g:scr()+P(plot(y,14,286,900),G,2)+T(150,154,'square wave from the calibrator'),eq:flat?(s.long?'Flat, but it <em>rings</em>':'<em>Flat tops</em>'):s.trim>0?'Corners overshoot':'Corners rounded',ok:flat&&!s.long?'Compensated.':'',no:flat&&!s.long?'':flat?'The long ground lead adds inductance.':'Keep adjusting.',say:[
+        ['E4A04','To compensate a probe, <b>a square wave is displayed, and the probe is adjusted until the horizontal portions of the displayed wave are as nearly flat as possible</b>.'],
+        ['E4A09','Good practice: <b>minimize the length of the probe\'s ground connection</b>. A long one adds inductance, and sharp edges ring.']]};
+    }
+    if(s.tab==='samp'){
+      const W=1.2,X=t=>14+272*t/W,Y=t=>73-42*Math.sin(2*Math.PI*s.f*t+.4),bad=s.f>=s.fs/2,al=Math.abs(s.f-Math.round(s.f/s.fs)*s.fs);let d='',dots='';for(let i=0;i/s.fs<=W;i++){const t=i/s.fs;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(t).toFixed(1);dots+=C(X(t),Y(t),2.6,'#ffd84a')}
+      return{g:scr()+P(plot(x=>Y((x-14)/272*W),14,286,900),'#4a5f7a',1.2)+P(d,G,2)+dots+T(150,154,'grey: real signal. dots: samples. green: what is drawn'),eq:bad?`Shows about <em>${fmt(al,3)} MHz</em>: false`:`Shows <em>${s.f} MHz</em>: right`,ok:bad?'':`Good up to half the sampling rate: ${s.fs/2} MHz.`,no:bad?`Too slow. ${s.f} MHz is above half the sampling rate (${s.fs/2} MHz).`:'',say:[
+        ['E4A01','The highest frequency a digital oscilloscope can display accurately is limited by the <b>sampling rate of the analog-to-digital converter</b>.'],
+        ['E4A06','Sample too slowly and you get aliasing: <b>a false, jittery low-frequency version of the waveform is displayed</b>.']]};
+    }
+    const rp=(x,o)=>{const t=((x-14+o)%68+68)%68;return t<20?100-50*Math.sin(t/20*Math.PI/2):50+50*(t-20)/48},ok=s.mode==='line';
+    return{g:scr()+(ok?[0]:s.mode==='edge'?[0,9,17,31]:[0]).map((o,i)=>P(plot(x=>rp(x,o)+(s.mode==='edge'?i*3-4:0),14,s.mode==='single'?100:286,400),G,ok?2:1.4,'','none',ok?1:.55)).join('')+T(150,154,'supply ripple, magnified'),eq:ok?'Locked: <em>Line</em>':s.mode==='edge'?'It slips around':'One quick look, then nothing',ok:ok?'The picture stands still.':'',no:ok?'':s.mode==='edge'?'Small, noisy ripple gives the trigger no clean edge to hold on to.':'A single sweep is for one-time events.',say:[
+      ['E4A10','A linear supply\'s ripple comes from the AC power line, so it keeps step with it. The <b>line</b> trigger mode starts every sweep at the same point of the power line cycle.']]};
   }});
 };
 /* x-phase-angle: voltage and current waves of a series circuit beside the R-X triangle.
@@ -5915,6 +6468,24 @@ WIDGETS['x-q-bandwidth']=(el,c)=>{
       eq:`SWR under 2:1 across <em>${fmt(70.7/s.Q,2)}%</em> of the frequency`,say:[['E9D08',`As an antenna's Q goes up, its <b>SWR bandwidth decreases</b>: it matches on one spot and gets away from you as you tune.`],['','Same rule as any tuned circuit. High Q is sharp, low Q is broad.']]};
   }});
 };
+/* x-reactive-power: voltage, current and power over time for R in series with X. presets: R, X ohms, I amps RMS */
+WIDGETS['x-reactive-power']=(el,c)=>{
+  const{T,L,R,C,P,plot}=XG;
+  lab(el,c,{title:'Where does the power go?',lead:'Blue shading is power used up. Red shading is power handed back to the source. Take the resistance away and watch them balance.',
+  D:{R:100,X:0,I:1},h:206,
+  ui:[{k:'R',t:'Resistance',min:0,max:200,step:10,u:v=>v+' Ω'},{k:'X',t:'Inductive reactance',min:0,max:200,step:10,u:v=>v+' Ω'},{k:'I',t:'Current',min:.5,max:2,step:.5,u:v=>v+' A'}],
+  draw(s){
+    const Z=Math.hypot(s.R,s.X),a=s.R||s.X?Math.atan2(s.X,s.R):0,w=2*Math.PI/136,Pr=s.I**2*s.R,Q=s.I**2*s.X,S=s.I**2*Z,none=Z===0;
+    const v=x=>none?0:Math.cos((x-14)*w+a),i=x=>Math.cos((x-14)*w),m=140,pw=x=>none?0:v(x)*i(x)*Math.min(1,.75+S/3000)*56,cl=(x,up)=>m-(up?Math.max(0,pw(x)):Math.min(0,pw(x)));
+    let g=R(14,8,272,66,'face',4,1,'line',1)+L(14,41,286,41,'line',1)+P(plot(x=>41-28*v(x),14,286),'blue')+P(plot(x=>41-22*i(x),14,286),'red')+T(14,88,'blue: voltage','start','blue')+T(100,88,'red: current','start','red')+T(286,88,`${fmt(a*180/Math.PI,3)}° apart`,'end','ink',12);
+    g+=P(plot(x=>cl(x,1),14,286)+` L286 ${m} L14 ${m} Z`,'blue',1,'','blue',.45)+P(plot(x=>cl(x,0),14,286)+` L286 ${m} L14 ${m} Z`,'red',1,'','red',.45)+L(14,m,286,m,'ink',1.5)+T(14,204,'power at each instant: used (above), given back (below)','start');
+    return{g,eq:{_:s.R?`${fmt(Pr,3)} W real, ${fmt(Q,3)} VAR reactive`:`<em>0 W</em> real power`,E5D11:`I² x R = <em>${fmt(Pr,3)} watts</em>`},say:[
+      ['E5D11',`Only the resistor uses power: P = I² x R = ${s.I}² x ${s.R} = <b>${fmt(Pr,3)} watts</b>. The ${s.X}-ohm reactance adds nothing.`],
+      ['E5D03',`For purely reactive power, current and voltage <b>are 90 degrees out of phase</b>.${s.R?' Set R to 0 to see it.':' Half of each swing is above the line and half below, so it averages to zero.'}`],
+      ['E5D12','Reactive power is <b>wattless, nonproductive power</b>: it sloshes back and forth and does no work.'],
+      ['E5D09','In ideal inductors and capacitors, <b>energy is stored in magnetic or electric fields, but power is not dissipated</b>. It comes back every half cycle.']]};
+  }});
+};
 /* x-reading-patterns: the pool's Figures E9-1 and E9-2 redrawn from their curves, with a movable cursor and measuring tools.
    presets: tab az|el, a = cursor angle, m = cur|bw|fb|fs (E9-1), e = cur|pk|fb (E9-2) */
 WIDGETS['x-reading-patterns']=(el,c)=>{
@@ -5987,6 +6558,222 @@ WIDGETS['x-resonance']=(el,c)=>{
         :[['',(s.r<1)===ser?`Off resonance the capacitor wins (${ser?'XC is larger':'its branch carries more current'}).`:`Off resonance the inductor wins (${ser?'XL is larger':'its branch carries more current'}).`],['','Slide the frequency back to the red line.']])]};
   }});
 };
+/* x-rf-parts: parasitics against frequency. presets: tab skin|lead|part|thick, f MHz, len mm, part ele|film|coil, d mm (element diameter) */
+WIDGETS['x-rf-parts']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,hz=f=>f>=1000?fmt(f/1000,3)+' GHz':f>=1?fmt(f,3)+' MHz':fmt(f*1000,3)+' kHz';
+  const PR={ele:{n:'Electrolytic capacitor',C:10e-6,L:20e-9},film:{n:'Film capacitor',C:10e-9,L:8e-9},coil:{n:'Coil',L:10e-6,C:2e-12}};
+  lab(el,c,{title:'Turn up the frequency',lead:'At DC a wire is a wire. Raise the frequency and hidden parts show up.',
+  tabs:{skin:'Skin effect',lead:'Leads',part:'Self-resonance',thick:'Thickness'},D:{f:.01,len:20,part:'coil',d:2},h:s=>s.tab==='part'?186:160,
+  ui:[{k:'part',opts:{ele:'Electrolytic',film:'Film',coil:'Coil'},tab:'part'},{k:'f',t:'Frequency',min:.001,max:10000,log:1,tab:s=>s.tab!=='thick',u:hz},{k:'len',t:'Lead length',min:1,max:50,tab:'lead',u:v=>v+' mm'},{k:'d',t:'Element diameter',min:1,max:100,log:1,tab:'thick',u:v=>fmt(v,2)+' mm'}],
+  draw(s){
+    if(s.tab==='skin'){
+      const a=1,d=.066/Math.sqrt(s.f),dd=Math.min(a,d),ar=1-(1-dd)**2,x=Math.max(1.2,56*dd);
+      return{g:C(80,76,56,'#c47a2c')+(dd<1?C(80,76,56-x,'face','none'):'')+T(16,150,'a wire, cut across','start')+T(160,40,'copper in use','start','mute',12)+R(160,48,120,14,'tint',3)+R(160,48,Math.max(1.5,120*ar),14,'#c47a2c',3)+T(160,90,'RF resistance','start','mute',12)+T(160,112,`${fmt(1/ar,2)} x the DC value`,'start','ink',16),
+        eq:`Current goes ${dd<1?`<em>${fmt(d*1000,2)} µm</em> deep`:'all the way through'}`,say:[
+        ['E5D01','Skin effect: <b>resistance increases as frequency increases because RF current flows closer to the surface</b>. The middle of the wire stops helping.'],
+        ['E5D08','The thin metal in a film capacitor suffers the same way: <b>skin effect</b> is the primary cause of its loss at RF.']]};
+    }
+    if(s.tab==='lead'){
+      const nh=s.len*.8,X=2*Math.PI*s.f*nh/1000,ph=360*s.len/(299792/s.f),l=20+s.len*2.6;
+      return{g:R(20,44,40,30,'tint',4,1,'ink')+L(60,59,60+l,59,'#c47a2c',4)+C(60+l,59,5,'ink')+T(40,92,'part')+T(66,48,s.len+' mm of lead','start')+T(20,122,'reactance','start')+R(90,112,190,12,'tint',3)+R(90,112,Math.min(190,X/200*190),12,X>50?'red':'blue',3)+T(20,146,'phase shift','start')+R(90,136,190,12,'tint',3)+R(90,136,Math.min(190,ph/180*190),12,ph>20?'red':'blue',3),
+        eq:`${X<.1?'under 0.1':fmt(X,3)} Ω, ${ph<.1?'under 0.1':fmt(ph,3)}° of phase`,say:[
+        ['E5D02',`Every lead is a small coil, about ${fmt(nh,2)} nH here. At VHF and above keep leads short <b>to minimize inductive reactance</b>.`],
+        ['E5D04','At microwave frequencies even millimeters are a real part of a wavelength. Short connections are used <b>to reduce phase shift along the connection</b>.']]};
+    }
+    if(s.tab==='thick'){
+      const lam=20000,k=1/(1-.2257/(Math.log(lam/s.d)-1)),w=Math.max(2,2+6*Math.log10(s.d)),W=200;
+      return{g:R(50,40-w/2,W,w,'#c47a2c',w/2)+T(150,18,'same physical length, 10 m')+L(50,62,50,112,'line',1)+L(250,62,250,112,'line',1)+T(150,88,'electrical length','middle','ink',12)+R(50,96,W+(k-1)*W*3.2,12,'blue',2)+T(150,134,`acts ${fmt((k-1)*100,2)}% longer than it measures`,'middle','red',13)+T(150,152,'(extra drawn larger than life)'),
+        eq:`Electrically <em>${fmt((k-1)*100,2)}% longer</em>`,say:[['E5D10','As a conductor gets thicker, its electrical length <b>increases</b>. So a fat antenna element has to be cut a little shorter than a thin one.']]};
+    }
+    const p=PR[s.part],coil=s.part==='coil',Z=f=>{const w=2*Math.PI*f*1e6,xl=w*p.L,xc=1/(w*p.C);return coil?1/Math.hypot(1/(xl*60),1/xl-1/xc):Math.hypot(Math.max(xl,.02)*.05+.02,xl-xc)};
+    const f0=1/(2*Math.PI*Math.sqrt(p.L*p.C))/1e6,X=f=>44+236*(Math.log10(f)+3)/7,F=x=>10**(-3+7*(x-44)/236),lo=coil?-1:-2,sp=coil?6:6,Y=z=>140-118*Math.max(0,Math.min(1,(Math.log10(z)-lo)/sp)),like=(s.f<f0)===coil?'an inductor':'a capacitor';
+    return{g:R(44,22,236,118,'face',4,1,'line',1)+[.001,.1,10,1000].map(f=>L(X(f),22,X(f),140,'line',1)+T(X(f),154,f<1?f*1000+' kHz':f>=1000?'1 GHz':f+' MHz')).join('')+P(plot(x=>Y(Z(F(x))),44,280,400))+L(X(f0),22,X(f0),140,'red',1.5,'4 3')+T(X(f0),16,'self-resonance '+hz(+f0.toPrecision(2)),X(f0)>200?'end':'middle','red')+C(X(s.f),Y(Z(s.f)),6,'red','card')+T(38,82,'Z','end','ink',13)+T(162,174,`${p.n} acts like ${like}`,'middle','ink',12),
+      eq:`Acts like <em>${like}</em>`,say:[
+      ['E5D07','Self-resonance comes from <b>the component\'s nominal and parasitic reactance</b> combining: the value on the label, and the one nobody ordered.'],
+      coil&&['E5D06','A coil\'s neighbouring turns form tiny capacitors. That <b>inter-turn capacitance</b> creates its self-resonance; above it the coil acts like a capacitor.'],
+      s.part==='ele'&&['E5D05','An electrolytic capacitor is a long rolled-up strip, so it has a lot of <b>inductance</b>. That makes it unsuitable for use at RF.']]};
+  }});
+};
+/* x-rf-safety: MPE limit against frequency (controlled and uncontrolled), a shared site with the 5 percent rule, dish gain and E/H fields, evaluation rules.
+   Limits are the FCC's power-density MPE (47 CFR 1.1310). presets: tab lim|site|beam|ev, f MHz, who nb|you, a b c percent of MPE from three transmitters, g dBi, bd near|sar, rig, w watts */
+WIDGETS['x-rf-safety']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,lim=(f,u)=>u?(f<1.34?100:f<30?180/f/f:f<300?.2:f<1500?f/1500:1):(f<3?100:f<30?900/f/f:f<300?1:f<1500?f/300:5);
+  lab(el,c,{title:'How much is too much?',lead:'Slide through the spectrum, share a hilltop with other stations, and point a dish.',
+  tabs:{lim:'The limit',site:'Shared site',beam:'Dish and fields',ev:'Do I evaluate?'},D:{f:7,who:'you',a:70,b:36,c:3,part:'dish',g:10,rig:'hf',w:100},h:s=>s.tab==='lim'?176:s.tab==='site'?150:s.tab==='beam'?150:124,
+  ui:[{k:'f',t:'Frequency',min:.5,max:3000,log:1,tab:'lim',u:v=>v>=1000?fmt(v/1000,3)+' GHz':fmt(v,3)+' MHz'},{k:'who',opts:{you:'You (controlled)',nb:'Neighbor (uncontrolled)'},tab:'lim'},
+    {k:'a',t:'Transmitter A, % of its MPE limit',min:0,max:100,step:1,tab:'site',u:v=>v+'%'},{k:'b',t:'Transmitter B',min:0,max:100,step:1,tab:'site',u:v=>v+'%'},{k:'c',t:'Transmitter C',min:0,max:100,step:1,tab:'site',u:v=>v+'%'},
+    {k:'part',opts:{dish:'Microwave dish',eh:'E and H fields',sar:'SAR'},tab:'beam'},{k:'g',t:'Antenna gain',min:0,max:30,step:1,tab:s=>s.tab==='beam'&&s.part==='dish',u:v=>v+' dBi'},
+    {k:'rig',opts:{hf:'80 m station',ht:'Handheld sold before May 3, 2021',dish:'Small dish'},tab:'ev'},{k:'w',t:'Power',min:1,max:1500,log:1,tab:s=>s.tab==='ev'&&s.rig!=='ht',u:v=>fmt(v,3)+' W'}],
+  draw(s){
+    if(s.tab==='lim'){
+      const X=f=>40+240*Math.log10(f/.5)/Math.log10(6000),Y=v=>132-Math.log10(v/.1)*36,F=x=>.5*Math.pow(6000,(x-40)/240),u=s.who==='nb',m=lim(s.f,u),low=s.f>=30&&s.f<=300;
+      let g=R(40,16,240,120,'face',4,1,'line',1)+R(X(30),16,X(300)-X(30),120,'badbg')+[1,3,30,300,3000].map(f=>L(X(f),136,X(f),140,'mute',1)+T(X(f),152,f>=1000?'3 GHz':f)).join('')+T(150,168,'frequency, MHz')+T((X(30)+X(300))/2,30,'strictest','middle','red',12);
+      g+=P(plot(x=>Y(lim(F(x),false)),40,280),u?'line':'blue',u?2:3)+P(plot(x=>Y(lim(F(x),true)),40,280),u?'red':'line',u?3:2)+T(277,60,'controlled','end',u?'mute':'blue',11)+T(277,131,'uncontrolled','end',u?'red':'mute',11)+C(X(s.f),Y(m),6,u?'red':'blue','card')+T(36,24,'more','end','mute',10)+T(36,136,'less','end','mute',10);
+      return{g,alt:'Exposure limit against frequency',eq:`Limit here: <em>${fmt(m,2)} mW/cm²</em>`,no:low?'The tightest part of the curve.':'',say:[
+        ['E0A03','The limits are most restrictive from <b>30 - 300 MHz</b>. A human body is a good antenna at those wavelengths, so it soaks up the most.'],
+        ['E0A02',`At a neighbor's home, <b>ensure signals from your station are less than the uncontrolled maximum permissible exposure (MPE) limits</b>. Neighbors haven't agreed to anything, so they get the lower line. And the E in MPE is exposure, not emission.`]]};
+    }
+    if(s.tab==='site'){
+      const v=[s.a,s.b,s.c],t=v[0]+v[1]+v[2],over=t>100,x=p=>30+p*.8,cl=['blue','amber','mute'];let at=30,g='';
+      v.forEach((p,i)=>{g+=R(at,34,p*.8,24,cl[i],0,.85);at+=p*.8});g+=L(x(100),24,x(100),68,'red',2.5)+T(x(100),18,'100% of the limit','middle','red',12);
+      v.forEach((p,i)=>{const r=over&&p>=5;g+=R(24+i*88,84,76,46,r?'badbg':'card',4,1,r?'red':'line',r?2.5:1.5)+T(62+i*88,102,`${'ABC'[i]}: ${p}%`,'middle','ink',13)+T(62+i*88,120,!over?'fine':r?'must act':'under 5%','middle',r?'red':'mute',12)});
+      const who=v.map((p,i)=>p>=5?'ABC'[i]:'').filter(Boolean);
+      return{g,eq:over?`Total ${t}%: <em>${who.join(' and ')} must fix it</em>`:`Total ${t}%: <em>under the limit</em>`,ok:over?'':'Nobody has to do anything.',no:over?'The spot is over the limit when you add them up.':'',say:[
+        ['E0A04','Responsible for fixing it: <b>each transmitter that produces 5 percent or more of its MPE limit in areas where the total MPE limit is exceeded</b>. Duty cycle isn\'t the test, and being the smaller one is no excuse.']]};
+    }
+    if(s.tab==='beam'){
+      if(s.part==='dish'){const w=62-s.g*1.85,k=Math.pow(10,s.g/10);return{g:P(`M64 75 L270 ${75-w} L270 ${75+w} Z`,'red',1,'','red',.12+s.g*.016)+P('M58 46 Q82 75 58 104','ink',4)+L(58,75,76,75,'ink',2)+C(222,56,8,'ink')+P('M210 100 Q210 68 222 68 Q234 68 234 100 Z','ink',1,'','ink')+T(292,142,'same power, same distance','end')+T(58,124,'antenna'),
+        eq:`<em>${fmt(k,2)}x</em> the exposure in the beam`,say:[['E0A05','At microwave frequencies <b>the high gain antennas commonly used can result in high exposure levels</b>. The power is squeezed into a narrow beam.'],['','Microwaves are not ionizing radiation. The danger is concentration.']]};}
+      if(s.part==='eh'){const e=x=>Math.abs(Math.cos((x-40)/38)),h=x=>Math.abs(Math.sin((x-40)/38));return{g:L(40,112,280,112,'mute',1.5)+P(plot(x=>112-78*e(x),40,280),'blue')+P(plot(x=>112-78*h(x),40,280),'red')+T(40,22,'E field','start','blue',13)+T(100,22,'H field','middle','red',13)+T(160,132,'distance from a reflecting surface'),
+        eq:'Two fields, <em>two limits</em>',say:[['E0A06','Below 300 MHz they are checked separately because <b>the body reacts to electromagnetic radiation from both the E and H fields</b>, <b>ground reflections and scattering cause the field strength to vary with location</b>, and <b>E and H field radiation intensity peaks can occur at different locations</b>. All these choices are correct.'],['','In the drawing one field peaks right where the other vanishes. Measure only one and you can miss it.']]};}
+      return{g:C(150,36,13,'badbg','red')+P('M124 126 Q120 56 150 54 Q180 56 176 126 Z','red',2,'','badbg')+[62,82,102].map(y=>A(40,y,112,y,'blue',2)).join('')+T(66,50,'RF energy','middle','blue',12)+T(192,86,'absorbed:','start','red',13)+T(192,102,'watts per kilogram','start','red',12),
+        eq:'SAR: <em>absorption rate</em>',say:[['E0A08','SAR, the specific absorption rate, measures <b>the rate at which RF energy is absorbed by the body</b>.'],['','It has nothing to do with signal loss or reflections.']]};
+    }
+    const ht=s.rig==='ht';
+    return{g:(ht?R(130,34,26,62,'card',4,1,'ink',2)+L(136,34,136,10,'ink',3)+R(134,42,18,14,'tint',1,1,'ink',1):s.rig==='hf'?P('M60 24 H240 M150 24 V70','ink',2)+R(120,70,60,28,'card',3,1,'ink',2)+T(150,88,'80 m','middle','ink',12):P('M130 26 Q168 58 130 90 M130 58 H152 M140 82 V98','ink',3))+T(150,118,ht?'sold before May 3, 2021':`${fmt(s.w,3)} W`,'middle','ink',13),
+      eq:ht?'<em>Exempt</em>':'<em>Evaluate it</em>',ok:ht?'The one exemption in the list.':'',no:ht?'':'Low power, CW or a small antenna doesn\'t get you out of it.',say:[
+      ht?['E0A09','Exempt from RF exposure evaluations: <b>hand-held transceivers sold before May 3, 2021</b>.']:['E0A10','On 80 meters, and everywhere else, <b>an evaluation must always be performed</b>. Slide the power down: the answer stays the same.']]};
+  }});
+};
+/* x-sampling: a wave with sample dots and the false wave they trace when the rate is too low; a decimator folding high signals down; how much a direct-sampling SDR can see.
+   presets: tab smp|dec|sdr, f kHz 1-10, fs kHz 2-40, M decimate by 1-4, aa anti-alias filter, rate Msps, how dir|mix, bits 8|16 */
+WIDGETS['x-sampling']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,fold=(f,s)=>Math.abs(f-s*Math.round(f/s));
+  lab(el,c,{title:'Connect the dots',lead:'A digital receiver only keeps the dots. Take too few of them and they draw a wave that was never there.',
+  tabs:{smp:'Sample it',dec:'Decimator',sdr:'SDR'},D:{f:5,fs:30,M:1,aa:false,rate:60,how:'dir',bits:16},h:176,
+  ui:[{k:'fs',t:'Sample rate',min:2,max:40,step:.5,tab:'smp',u:v=>v+' thousand per second'},{k:'f',t:'Signal frequency',min:1,max:10,step:.5,tab:'smp',u:v=>v+' kHz'},
+    {k:'M',opts:{1:'Keep all',2:'Every 2nd',3:'Every 3rd',4:'Every 4th'},tab:'dec'},{k:'aa',tog:'Anti-aliasing filter',tab:'dec'},
+    {k:'rate',t:'Sample rate',min:2,max:125,log:1,tab:'sdr',u:v=>fmt(v,3)+' million per second'},{k:'bits',opts:{8:'8 bits',16:'16 bits'},tab:'sdr'},{k:'how',opts:{dir:'Direct sampling',mix:'Mix down first'},tab:'sdr'}],
+  draw(s){
+    if(s.tab==='smp'){
+      const ms=1.6,X=t=>16+268*t/ms,Y=v=>78-52*v,ok=s.fs>=2*s.f,k=Math.round(s.f/s.fs),fa=s.f-k*s.fs,W=f=>plot(x=>Y(Math.sin(2*Math.PI*f*(x-16)/268*ms+.6)),16,284,400);
+      let g=R(16,16,268,124,'face',4,1,'line',1)+P(W(s.f),ok?'blue':'line',ok?2.5:1.5)+(ok?'':P(W(fa),'red',2.5));
+      for(let i=0;i<=s.fs*ms+1e-9;i++){const t=i/s.fs;g+=L(X(t),78,X(t),Y(Math.sin(2*Math.PI*s.f*t+.6)),'mute',1)+C(X(t),Y(Math.sin(2*Math.PI*s.f*t+.6)),3.6,ok?'ink':'red','card',1)}
+      g+=T(16,158,ok?'blue: the real wave':'gray: the real wave','start',ok?'blue':'mute',12)+(ok?'':T(284,158,'red: what the dots draw','end','red',12));
+      return{g,alt:ok?'Samples follow the wave':`False wave at ${fmt(Math.abs(fa),3)} kHz`,eq:{_:ok?`${fmt(s.fs/s.f,3)} samples per cycle: <em>good copy</em>`:`False signal at <em>${fmt(Math.abs(fa),3)} kHz</em>`,E7F05:'At least <em>twice</em> the highest frequency'},ok:ok?`${s.fs} is at least 2 x ${s.f} = ${2*s.f}.`:'',no:ok?'':`${s.fs} is less than 2 x ${s.f} = ${2*s.f}. The dots can't keep up.`,say:[
+        ['E7F05','To reproduce a signal accurately, sample <b>at least twice the rate of the highest frequency component of the signal</b>.'],
+        !ok&&['E4A06','This is aliasing. On a digital oscilloscope <b>a false, jittery low-frequency version of the waveform is displayed</b>. Raise the sample rate and the true wave returns.'],
+        ['',ok?'Now slide the sample rate down until it goes wrong.':'The false wave passes through every dot, so the software can\'t tell.']]};
+    }
+    if(s.tab==='dec'){
+      const M=+s.M,fs=48/M,ny=fs/2,X=f=>24+f*10.5,hi=fold(17,fs),bad=17>ny&&!s.aa;let g=T(24,14,'samples kept','start');
+      for(let i=0;i<24;i++){const on=i%M===0,v=Math.sin(i*.42)*9;g+=C(29+i*10.7,34-v,on?4:2.5,on?'blue':'line')}
+      g+=L(24,130,284,130,'mute',1.5)+R(X(0),62,X(ny)-X(0),68,'okbg')+R(X(ny),62,X(24)-X(ny),68,'face')+L(X(ny),58,X(ny),130,'ok',2,'4 3');
+      if(s.aa&&M>1)g+=P(`M${X(0)} 70 H${X(ny*.8)} L${X(ny)} 128`,'amber',2.5);
+      g+=L(X(3),130,X(3),76,'blue',5)+T(X(3),146,'3','middle','blue',12);
+      if(17<=ny)g+=L(X(17),130,X(17),76,'ink',5)+T(X(17),146,'17','middle','ink',12);
+      else{g+=L(X(17),130,X(17),s.aa?122:76,'mute',3,'3 3')+T(X(17),146,'17','middle','mute',12)+(s.aa?'':L(X(hi),130,X(hi),76,'red',5)+P(`M${X(17)} 72 Q${(X(17)+X(hi))/2} 44 ${X(hi)+3} 72`,'red',1.5,'4 3')+(Math.abs(hi-3)>1.9?T(X(hi),146,`${hi}`,'middle','red',12):''))}
+      g+=T(X(ny)+(M===1?-4:4),170,`kHz. Limit: ${ny} (half the new rate)`,M===1?'end':'middle','ok',12);
+      return{g,eq:{_:M===1?'48 thousand samples per second':`48 / ${M} = <em>${fs} thousand</em> per second`,E7F09:'Filter first, <em>then</em> drop samples'},ok:M>1&&!bad?(s.aa?'The 17 kHz signal is gone before it can fold.':'17 kHz still fits under the limit.'):'',no:bad?`17 kHz no longer fits, so it reappears as a false ${hi} kHz signal.`:'',say:[
+        ['E7F08','Decimation is <b>reducing the effective sample rate by removing samples</b>. Less data to process, but a lower frequency limit.'],
+        ['E7F09',`The anti-aliasing filter has to come first: <b>it removes high-frequency signal components that would otherwise be reproduced as lower frequency components</b>.`]]};
+    }
+    const d=s.how==='dir',top=s.rate/2,X=f=>20+f*4.05,B=(x,w,t,u,k)=>R(x,20,w,38,'card',6,1,k||'ink',k?3:2)+T(x+w/2,37,t,'middle','ink',12)+T(x+w/2,51,u);
+    let g=P('M16 40 V14 M9 6 L16 14 L23 6','ink',2);
+    g+=d?A(16,40,58,40,'red')+B(62,86,'ADC',s.bits+' bits','red')+A(148,40,190,40,'blue')+B(194,90,'Software','all the rest'):A(16,40,30,40,'red')+B(34,62,'Mixer','')+A(65,82,65,62,'mute',2)+T(65,95,'local oscillator')+A(96,40,112,40,'red')+B(116,70,'ADC',s.bits+' bits')+A(186,40,202,40,'blue')+B(206,80,'Software','');
+    g+=R(X(0),112,X(Math.min(65,top))-X(0),26,d?'okbg':'tint',3,1,d?'ok':'mute')+L(20,138,284,138,'mute',1.5);
+    [[3.5,'80'],[7,'40'],[14,'20'],[21,'15'],[28,'10'],[50,'6 m']].forEach(([f,n])=>{const on=d&&f<=top;g+=L(X(f),138,X(f),120,on?'blue':'line',4)+T(X(f)-(n==='80'?4:0)+(n==='40'?4:0),152,n,'middle',on?'blue':'mute',12)});
+    g+=T(150,170,d?`receives up to ${fmt(top,3)} MHz at once`:`window ${fmt(top,3)} MHz wide, moved by the oscillator`,'middle','ink',12);
+    return{g,eq:d?`${fmt(s.rate,3)} / 2 = <em>${fmt(top,3)} MHz</em> of bandwidth`:'One extra step: a mixer',say:[
+      d&&['E7F01','Direct sampling means the <b>incoming RF is digitized by an analog-to-digital converter without being mixed with a local oscillator signal</b>. Antenna, converter, software.'],
+      ['E7F10','The <b>sample rate</b> sets the maximum receive bandwidth: half the rate, no more. Switch the bits and the width doesn\'t budge.'],!d&&['','A mixer and a local oscillator bring the signal down before the converter. Direct sampling skips both.']]};
+  }});
+};
+/* x-satellite-bands: tap a band to see whether space stations may use it; build a mode designator from uplink and downlink.
+   presets: tab al|md, rg hf|vhf|uhf, b band key, up V|U|L|S, dn V|U|L|S */
+WIDGETS['x-satellite-bands']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,G={hf:[['80',0],['40',1],['30',0],['20',1],['17',2],['15',1],['12',2],['10',1]],vhf:[['6',0],['2',1],['1.25',0]],uhf:[['70',1],['33',0],['23',0],['13',1]]},M={V:['2 m','145 MHz'],U:['70 cm','435 MHz'],L:['23 cm','1.2 GHz'],S:['13 cm','2.4 GHz']};
+  const all=o=>Object.fromEntries(o.map(k=>[k,`${k} = ${M[k][0]}`])),sat=(x,y)=>R(x-9,y-8,18,16,'card',2,1,'ink',2)+R(x-36,y-6,24,12,'tint',1,1,'ink',1.5)+R(x+12,y-6,24,12,'tint',1,1,'ink',1.5);
+  lab(el,c,{title:'Up on one band, down on another',lead:'Build a satellite\'s mode letters, then see which bands have room for space stations.',
+  tabs:{md:'Mode letters',al:'Which bands'},D:{up:'U',dn:'V',rg:'hf'},h:s=>s.tab==='md'?166:128,
+  ui:[{k:'up',t:'Uplink',opts:Object.fromEntries(['V','U','L','S'].map(k=>[k,`Up ${k}`])),tab:'md'},{k:'dn',t:'Downlink',opts:Object.fromEntries(['V','U','L','S'].map(k=>[k,`Down ${k}`])),tab:'md'},
+    {k:'rg',opts:{hf:'HF',vhf:'VHF',uhf:'UHF'},tab:'al'}],
+  draw(s){
+    if(s.tab==='md'){
+      const u=M[s.up],d=M[s.dn],same=s.up===s.dn,LS=/[LS]/.test(s.up)||/[LS]/.test(s.dn);
+      return{g:sat(150,26)+A(66,128,128,46,'red',3)+A(172,46,234,128,'blue',3)+T(78,78,`${s.up}: ${u[0]}`,'end','red',15)+T(78,94,u[1],'end','red',11)+T(222,78,`${s.dn}: ${d[0]}`,'start','blue',15)+T(222,94,d[1],'start','blue',11)+T(56,146,'you transmit','middle','ink',12)+T(244,146,'you receive','middle','ink',12)+L(20,152,280,152,'line',2)+T(150,130,`${s.up}/${s.dn}`,'middle','ink',30),
+        eq:`Mode <em>${s.up}/${s.dn}</em>`,no:same?'Up and down on the same band: the satellite would deafen itself.':'',say:[
+        ['E2A04','A satellite\'s mode is <b>the satellite\'s uplink and downlink frequency bands</b>. It has nothing to do with the orbit.'],
+        ['E2A05',`The letters specify <b>the uplink and downlink frequency ranges</b>, uplink first: ${s.up} up is ${u[0]}, ${s.dn} down is ${d[0]}.`],
+        ['E2A09','L band and S band are <b>the 23- and 13-centimeter bands</b>. L comes before S, and 23 cm is the lower frequency.']]};
+    }
+    const B=G[s.rg],w=268/B.length,un=s.rg==='uhf'?' cm':' m';
+    const nm={hf:['E1D07','40, 20, 15, 10 m','On HF, space stations have <b>40 meters, 20 meters, 15 meters, and 10 meters</b>. 30 m has no space station allocation, so an answer with it is wrong. (17 and 12 m are open too, but no answer lists them with these four.)'],vhf:['E1D08','2 m only','On VHF it is <b>2 meters</b> alone. Not 6 m and not 1.25 m.'],uhf:['E1D09','70 cm and 13 cm','On UHF the answer is <b>70 centimeters and 13 centimeters</b>. 33 cm is the decoy.']}[s.rg];
+    return{g:T(150,16,'space stations allowed','middle','ok',12)+B.filter(b=>b[0]!=='23').map(([n,on],i,X)=>{const w=268/X.length,x=16+i*w;return R(x+2,on===1?28:52,w-4,on===1?66:42,on?'okbg':'tint',3,1,on===1?'ok':'line')+T(x+w/2,on===1?66:78,n,'middle',on?'ok':'mute',s.rg==='hf'?15:20)}).join('')+T(150,116,s.rg==='uhf'?'centimeter bands in the question':'meter bands in the question'),
+      eq:`${s.rg.toUpperCase()}: <em>${nm[1]}</em>`,say:[[nm[0],nm[2]]]};
+  }});
+};
+/* x-ships-abroad: who may operate aboard a ship or plane and who must approve, which paper for which part of the world, and what you may talk about.
+   Map outlines simplified from Natural Earth (public domain).
+   presets: tab ship|abr|talk, cap (master approves), op fcc|rec|mar|rtp, sea port|intl, craft ship|plane, to eu|am|us, doc none|cept|iarp, msg radio|chat|biz|ngo */
+WIDGETS['x-ships-abroad']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,US='M12 45L60 45L71 47L81 52L81 59L95 53L100 53L104 48L107 49L108 53L103 55L101 57L103 59L96 60L100 60L96 60L94 64L93 63L93 67L92 63L91 65L93 70L83 77L85 88L79 80L75 79L69 79L70 81L61 81L56 84L56 87L50 81L45 81L40 76L33 77L22 75L16 71L10 61L9 47L13 49ZM-19 8L-19 25L-13 28L-9 26L0 33L-1 35L-7 29L-17 26L-29 24L-37 27L-35 23L-49 33L-60 35L-49 31L-46 28L-55 28L-56 26L-61 25L-61 22L-53 19L-53 17L-60 18L-65 15L-54 15L-63 11L-62 10L-46 5Z',CA='M12 45L4 42L-1 36L0 33L-9 26L-13 28L-19 25L-19 8L-11 10L3 7L36 12L37 10L41 10L49 12L55 10L58 12L61 9L57 7L60 4L64 5L68 10L72 10L73 13L76 8L81 8L84 9L83 13L76 14L61 24L61 27L63 28L65 31L82 34L82 38L86 41L88 39L86 35L92 32L88 28L90 26L89 21L96 21L104 24L104 27L107 29L112 25L117 32L125 35L127 40L120 43L109 43L101 49L111 45L113 46L111 47L112 50L117 51L119 49L120 51L111 55L109 54L112 52L108 52L107 49L104 48L100 53L95 53L82 59L81 52L71 47L60 45ZM86 3L85 1L92 3ZM128 41L125 44L131 45L132 50L130 48L128 49L121 48L125 42ZM79 16L86 19L73 19L76 15ZM88 3L105 7L108 9L105 10L117 13L113 17L106 14L112 19L111 21L105 19L109 22L95 17L90 18L88 17L89 16L96 16L98 12L97 11L88 7L71 7L68 4L76 1L74 2L76 3L82 1L84 4ZM61 0L68 1L59 4L58 1ZM15 0L25 1L12 6L7 4L10 1L9 0ZM40 2L44 6L50 8L47 8L47 10L29 10L22 8L30 7L21 7L24 5L18 5L25 2L34 2L37 5L37 2ZM51 3L49 2L51 1L56 1L55 2L57 3L54 5L47 3ZM40 1L44 1L42 3ZM58 9L58 10L52 9Z',AM='M105 228L111 232L105 232ZM124 188L123 196L126 200L121 203L116 203L115 207L111 208L114 210L107 216L110 219L104 225L106 228L100 227L97 222L101 214L99 210L106 178L109 173L112 175L115 173L124 179L122 182L127 183L130 180L131 182ZM105 228L105 232L108 232L106 234L95 229L101 231ZM104 165L108 175L102 190L103 195L99 210L101 214L97 222L100 227L105 228L100 231L94 228L93 221L96 218L93 218L98 210L95 211L97 200L100 192ZM100 98L100 101L95 101L99 100L97 98ZM100 101L100 98L106 100ZM22 75L33 77L40 76L45 81L49 80L53 86L56 87L55 93L58 100L66 100L68 96L74 95L72 101L67 102L68 105L66 105L65 107L62 105L57 105L45 101L29 77L26 76L26 79L35 92L34 93L26 84L27 82ZM124 188L131 191L131 196L123 195ZM131 194L131 191L124 188L131 181L127 174L124 173L123 163L120 163L119 158L111 154L111 151L102 153L102 151L99 152L96 147L98 143L103 141L103 131L107 130L110 132L114 130L112 126L115 127L119 124L122 131L127 129L132 130L135 126L137 130L136 134L146 136L146 138L154 139L162 143L163 147L157 157L153 173L141 178L139 185ZM104 153L111 151L111 154L119 158L120 163L123 163L124 170L117 169L115 174L112 175L109 173L107 175L104 165L105 156ZM103 141L98 143L96 147L99 152L102 151L102 153L105 156L105 163L102 167L93 160L83 142L85 140L85 142L88 142L94 134L98 138L103 139ZM108 131L103 131L103 141L103 139L98 138L94 134L88 131L91 127L90 118L94 114L101 112L97 117L99 121L107 123L107 129ZM90 118L89 121L87 117L84 121L81 119L81 117ZM81 116L81 119L76 114L79 114ZM79 114L76 114L73 110L80 107ZM80 107L73 110L70 108L72 105ZM70 108L72 110L68 109ZM65 107L66 105L68 105L67 102L70 102L70 105L72 105L70 108ZM119 124L115 127L112 126L114 130L109 132L107 129L107 123L99 121L98 115L101 112L99 116L101 117L100 114L103 112L106 115L117 114L116 116L120 119L118 123ZM126 130L121 130L120 125L118 123L120 119L125 123L123 126ZM129 129L126 130L124 128L125 123L130 123ZM94 134L88 142L85 142L86 132L88 131ZM82 92L96 97L90 98L91 97L88 95L83 93L77 94ZM123 170L124 173L127 174L128 177L130 177L127 183L122 182L124 179L115 174L117 169Z',EU='M233 45L237 45L233 49L236 55L226 57L220 55L221 51L215 46L220 46L220 44L227 42ZM210 67L212 59L207 58L207 56L209 55L228 57L219 68L214 69ZM207 58L212 59L209 67L208 67L207 64ZM247 37L249 42L244 43L246 46L245 48L236 48L237 45L233 43L235 37L240 35ZM241 49L247 50L247 52L244 52L244 54L254 61L252 61L250 65L249 62L240 55L235 54L235 51ZM248 65L249 65L249 68L244 66ZM263 37L264 42L262 45L251 43L247 38L253 35ZM252 47L248 50L239 49L245 48L246 46ZM261 46L262 47L259 50L254 51L251 49L252 47ZM271 52L274 52L272 55L262 55L258 51L263 47L268 47ZM262 54L272 55L271 58L262 59ZM262 59L268 59L262 61L264 66L262 65L261 68L257 62ZM249 42L255 45L247 46L244 43ZM262 45L253 48L252 46L255 45ZM233 42L233 44L227 42ZM235 37L233 42L229 41L231 38ZM240 35L237 35L237 32L241 30ZM276 8L272 9L273 8L270 7L265 10L259 9L254 10L244 18L244 25L242 28L233 28L231 22L256 8L271 5L277 7L274 7ZM242 28L245 23L243 20L252 11L258 9L263 11L264 15L253 21L252 23L255 25L252 28L250 33L245 34ZM272 9L274 12L273 13L276 21L271 25L262 26L259 24L260 20L266 16L263 14L263 11L258 9L265 10L270 7L273 8ZM212 37L211 40L206 40L206 37L210 34L210 36ZM239 48L240 50L233 50L234 48ZM251 50L256 52L250 53L254 57L246 52ZM247 50L251 50L249 52L246 52ZM271 27L270 30L265 30L263 27ZM270 30L271 32L268 33L259 33L261 30ZM268 33L263 37L259 33ZM277 40L281 39L283 43L292 44L291 47L283 51L277 50L272 52L272 50L274 50L272 47L261 46L264 43L263 41ZM268 47L272 47L274 50L271 52ZM255 51L262 53L262 57L256 55ZM271 32L276 34L279 38L277 38L277 40L263 41L263 37ZM198 14L200 16L191 19L184 18L186 18L182 17L185 16L181 16ZM218 37L212 31L214 28L218 28L216 30L219 30L218 33L226 39L224 42L214 44L217 41L214 40L216 39L215 37ZM255 57L250 52L256 53ZM261 57L262 59L258 60Z';
+  lab(el,c,{title:'Take your station somewhere else',lead:'Board a ship, cross a border, or bring a Canadian here. Check the paper before you transmit.',
+  tabs:{ship:'Ship or plane',abr:'Another country',talk:'What to say'},D:{cap:false,op:'fcc',sea:'port',craft:'ship',to:'eu',doc:'none',msg:'radio'},h:s=>s.tab==='abr'?238:150,
+  ui:[{k:'craft',opts:{ship:'US ship',plane:'US plane'},tab:'ship'},{k:'sea',opts:{port:'US waters',intl:'International waters'},tab:s=>s.tab==='ship'&&s.craft==='ship'},{k:'op',opts:{fcc:'Any FCC amateur license',rec:'Reciprocal visitor',mar:'Marine radio license only',rtp:'Radiotelephone permit only'},tab:'ship'},{k:'cap',tog:'The captain approves',tab:'ship'},
+    {k:'to',opts:{eu:'US ham to Europe',am:'US ham to the Americas',us:'Canadian to the US'},tab:'abr'},{k:'doc',opts:{none:'US license only',cept:'+ DA 16-1048',iarp:'+ IARP'},tab:s=>s.tab==='abr'&&s.to!=='us'},
+    {k:'msg',opts:{radio:'My antenna',chat:'My weekend',biz:'My sales pitch'},tab:'talk'}],
+  draw(s){
+    if(s.tab==='ship'){
+      const lic=s.op==='fcc'||s.op==='rec',ok=lic&&s.cap,pl=s.craft==='plane';
+      let g=pl?P('M50 84 Q60 66 96 66 H214 Q252 68 262 84 Q250 92 214 92 H96 Q64 92 50 84 Z','ink',2,'','card')+P('M140 92 L112 122 H136 L184 92 Z','ink',2,'','tint')+P('M60 72 L50 42 H70 L90 66 Z','ink',2,'','tint')
+        :P('M20 116 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0','blue',2)+P('M52 84 H256 L236 114 H76 Z','ink',2,'','card')+P('M100 84 V58 H190 V84 M190 84 V68 H220 V84','ink',2,'','tint');
+      g+=P(pl?'M176 66 V44 M168 36 L176 46 L184 36':'M144 58 V32 M135 22 L144 34 L153 22',ok?'ok':'mute',2.5);
+      g+=T(pl?160:145,pl?83:76,'amateur station','middle','ink',11)+T(290,pl?40:44,s.cap?'captain: “Approved”':'captain not asked','end',s.cap?'ok':'red',12)+T(150,142,pl?'US-registered aircraft':`US-registered vessel, ${s.sea==='intl'?'international waters':'US waters'}`);
+      return{g,eq:ok?'<em>On the air</em>':'<em>Not yet</em>',ok:ok?'Right operator, and the captain said yes.':'',no:ok?'':!lic?'That license is for other radio services. An amateur station needs an amateur.':pl?'Ask the pilot in command first.':'Ask the master of the ship first.',say:[
+        ['E1A10',`An installed amateur station needs <b>its operation approved by the master of the ship or the pilot in command of the aircraft</b>. The class of license makes no difference to that.`],
+        ['E1A05','Physical control belongs to <b>any person holding an FCC issued amateur license or who is authorized for alien reciprocal operation</b>.'],
+        ['E1A11','In international waters aboard a US-registered vessel, <b>any FCC-issued amateur license</b> will do. No endorsement, no minimum class.']]};
+    }
+    if(s.tab==='abr'){
+      const E=s.to==='eu',U=s.to==='us',ok=U||(E?s.doc==='cept':s.doc==='iarp'),land=(d,on)=>P(d,on?(ok?'ok':'red'):'line',1,'',on?(ok?'okbg':'badbg'):'tint');
+      let g=land(US,U)+land(CA,false)+land(AM,s.to==='am')+land(EU,E);
+      g+=E?A(104,52,202,58,ok?'ok':'red',2.5):U?A(84,24,72,48,'ok',2.5):A(84,70,112,150,ok?'ok':'red',2.5);
+      g+=T(56,62,'US','middle','ink',12)+T(244,92,'CEPT: Europe','middle',E?'ink':'mute',12)+T(174,150,'IARP:','start',s.to==='am'?'ink':'mute',12)+T(174,164,'the Americas','start',s.to==='am'?'ink':'mute',12);
+      return{g,alt:'Map of the Americas and Europe',eq:U?'Canadian license, <em>honored here</em>':ok?(E?'Covered by <em>CEPT</em>':'Covered by an <em>IARP</em>'):'<em>Wrong paper</em>',ok:ok&&!U?'You may operate where the arrangement is accepted.':'',no:ok?'':E?(s.doc==='iarp'?'An IARP is for the Americas.':'Bring the FCC public notice too.'):(s.doc==='cept'?'CEPT is the European arrangement.':'Get the permit first.'),say:[
+        ...(U?[['E1F02','A Canadian amateur may operate here under <b>the operating terms and conditions of the Canadian amateur service license, not to exceed US Amateur Extra class license privileges</b>.'],['','They keep what they have at home, with our Extra class as the ceiling. No US license needed.']]
+        :E?[['E1C06','To operate under CEPT rules <b>you must have a copy of FCC Public Notice DA 16-1048</b> with you.'],['E1C11','<b>CEPT</b> works both ways: US citizens with an FCC license in many European countries, and their amateurs here.'],['','You don\'t add “/CEPT” to your call sign.']]
+        :[['E1C04','An IARP is <b>a permit that allows US amateurs to operate in certain countries of the Americas</b>.'],['','Americas: IARP. Europe: CEPT.']])]};
+    }
+    const ok=s.msg!=='biz',m={radio:'My new antenna is a Yagi',chat:'We went hiking on Sunday',biz:'Buy my company\'s widgets'}[s.msg];
+    return{g:R(14,30,60,26,'card',4,1,'line')+T(44,47,'you','middle','ink',12)+R(214,30,74,26,'card',4,1,'line')+T(251,47,'DX station','middle','ink',12)+A(80,43,208,43,ok?'ok':'red')+R(40,74,220,38,ok?'okbg':'badbg',8,1,ok?'ok':'red')+T(150,98,`“${m}”`,'middle',ok?'ok':'red',14)+T(150,136,{radio:'amateur radio talk',chat:'a remark of a personal nature',biz:'business'}[s.msg]),
+      eq:ok?'<em>Fine</em> to send abroad':'<em>Not allowed</em>',ok:ok?'This is what contacts abroad are for.':'',no:ok?'':'Neither about amateur radio nor personal.',say:[['E1C02','With amateur stations in foreign countries, <b>communications must be limited to those incidental to the purpose of the amateur service and remarks of a personal nature</b>.'],['','Any language is fine. English is not required.']]};
+  }});
+};
+/* x-space-telecommand: who sends what between ground and space (telemetry down, telecommand up), one-way stations, and telecommand near the ground.
+   presets: tab dir|one|low, way tm|tc|es, who space|beacon|tcs|rpt|fwd, low bal|sta|craft, w watts, lic, own, op (posted papers) */
+WIDGETS['x-space-telecommand']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,dish=(x,y,col)=>P(`M${x-14} ${y-26} Q${x-4} ${y-6} ${x+16} ${y-14} M${x} ${y-12} V${y} M${x} ${y-14} L${x+8} ${y-28}`,col||'ink',2.5),sat=(x,y,col)=>R(x-9,y-8,18,16,'card',2,1,col||'ink',2)+R(x-36,y-6,24,12,'tint',1,1,col||'ink',1.5)+R(x+12,y-6,24,12,'tint',1,1,col||'ink',1.5);
+  lab(el,c,{title:'Up is a command, down is a reading',lead:'Choose who is transmitting and watch which way the signal goes.',
+  tabs:{dir:'Satellite',one:'One-way?',low:'Balloon and model'},D:{way:'es',who:'rpt',low:'bal',w:5,lic:true,own:false,op:false},h:s=>s.tab==='dir'?172:s.tab==='one'?120:140,
+  ui:[{k:'way',opts:{tm:'Telemetry',tc:'Telecommand',es:'Ordinary contact'},tab:'dir'},
+    {k:'who',opts:{space:'Space station',beacon:'Beacon',tcs:'Telecommand station',rpt:'Repeater',fwd:'Message forwarding'},tab:'one'},
+    {k:'low',opts:{bal:'Balloon telemetry',sta:'Station run by telecommand',craft:'Model craft'},tab:'low'},
+    {k:'w',t:'Transmitter power',min:.1,max:10,log:1,tab:s=>s.tab==='low'&&s.low==='craft',u:v=>fmt(v,2)+' W'},
+    {k:'lic',tog:'Copy of the station license',tab:s=>s.tab==='low'&&s.low==='sta'},{k:'own',tog:'Licensee: name, address, phone',tab:s=>s.tab==='low'&&s.low==='sta'},{k:'op',tog:'Control operator: name, address, phone',tab:s=>s.tab==='low'&&s.low==='sta'}],
+  draw(s){
+    if(s.tab==='dir'){
+      const w=s.way;let g=P('M0 160 Q150 128 300 160','ink',2,'','tint')+sat(150,30,w==='tm'?'blue':w==='tc'?'red':'ink');
+      g+=w==='es'?dish(70,146,'blue')+dish(230,146,'blue')+A(84,112,132,48,'blue')+A(168,48,216,112,'blue')+T(62,168,'Earth station','middle','ink',12)+T(238,168,'Earth station','middle','ink',12):dish(150,140,w==='tc'?'red':'blue')+(w==='tm'?A(150,46,150,104,'blue',3)+T(162,72,'battery 7.4 V','start','blue',13)+T(162,88,'temperature 12 C','start','blue',13)+T(150,164,'listening on the ground','middle','ink',12):A(150,104,150,46,'red',3)+T(162,80,'“transponder on”','start','red',13)+T(150,164,'space telecommand station','middle','ink',12));
+      const S={tm:['Telemetry: <em>measurements down</em>',[['E1D01','Telemetry is <b>one-way transmission of measurements at a distance from the measuring instrument</b>. Tele-metry, like a meter you read from far away.'],['','If it controls something, it is telecommand.']]],
+        tc:['Telecommand: <em>orders up</em>',[['E1D03','A space telecommand station is <b>an amateur station that transmits communications to initiate, modify, or terminate functions of a space station</b>.'],['E1D10','Which stations may do it? <b>Any amateur station so designated by the space station licensee</b>. The owner of the satellite picks, not AMSAT or the ITU.']]],
+        es:['Two <em>Earth stations</em>',[['E1D11','<b>Any amateur station, subject to the privileges of the class of operator license held by the control operator</b>, may be an Earth station. No course and no Extra ticket needed.'],['','It just talks through the satellite. It does not control it.']]]}[w];
+      return{g,eq:S[0],say:S[1]};
+    }
+    if(s.tab==='one'){
+      const ok=['space','beacon','tcs'].includes(s.who),n={space:'space station',beacon:'beacon',tcs:'telecommand',rpt:'repeater',fwd:'forwarding'}[s.who];
+      return{g:R(20,38,96,34,ok?'okbg':'card',4,1,ok?'ok':'line')+T(68,59,n,'middle','ink',13)+A(122,48,196,48,'blue',3)+(ok?T(159,88,'nobody answers','middle','mute',12):A(196,64,122,64,'blue',3))+R(202,38,78,34,'card',4,1,'line')+T(241,59,ok?'anyone':'stations','middle','ink',13)+T(150,106,ok?'one-way':'two-way','middle',ok?'ok':'mute',13),
+        eq:ok?'One-way: <em>allowed</em>':'<em>Two-way</em> by nature',ok:ok?'This station may transmit without a conversation.':'',no:ok?'':'It relays traffic between stations. It is not on the one-way list.',say:[['E1D12','One-way communications may come from <b>a space station, beacon station, or telecommand station</b>.']]};
+    }
+    if(s.low==='bal')return{g:P('M150 74 L138 58 Q118 14 150 10 Q182 14 162 58 Z','blue',2.5,'','tint')+L(150,74,150,92,'ink',2)+R(138,92,24,16,'card',2,1,'ink',2)+[0,1].map(i=>P(`M${172+i*12} 92 q8 8 0 16`,'blue',2.5)).join('')+T(208,104,'“K1ABC”','start','ok',15)+T(40,96,'balloon','start')+T(40,110,'telemetry','start'),
+      eq:'Identify with the <em>call sign</em>',say:[['E1D04','A balloon-borne telemetry station has to send its <b>call sign</b> in its identification. Power and grid locator are optional extras.']]};
+    if(s.low==='craft'){const ok=s.w<=1.001;return{g:P('M60 84 H128 L152 74 L128 64 H60 L50 46 H40 L46 74 L40 84 Z M84 74 L104 104 H92 L70 74 M88 64 L104 40 H94 L74 64','ink',2,'','tint')+R(200,56,60,40,'card',5,1,'ink',2)+C(216,76,6,'none','ink')+C(244,76,6,'none','ink')+L(230,56,230,24,'ink',2)+[0,1].map(i=>P(`M${190-i*12} 62 q-8 10 0 20`,ok?'blue':'red',2.5)).join('')+T(230,114,'transmitter')+T(150,134,`${fmt(s.w,2)} W of 1 W allowed`,'middle',ok?'ok':'red',13),
+      eq:`${fmt(s.w,2)} W: <em>${ok?'legal':'too much'}</em>`,ok:ok?'Plenty for something you can see.':'',no:ok?'':'Over the model craft limit.',say:[['E1D06','Telecommand of a model craft is limited to <b>1 watt</b> of transmitter output.']]};}
+    const n=[s.lic,s.own,s.op].filter(Boolean).length,ok=n===3;
+    return{g:R(16,14,268,96,'tint',4,1,'line')+[['license copy',s.lic],['licensee',s.own],['control op',s.op]].map(([t,on],i)=>R(26+i*86,26,76,70,on?'card':'none',2,1,on?'ok':'line',on?2:1.5)+T(64+i*86,on?50:65,on?t:'missing','middle',on?'ink':'red',12)+(on?(i?T(64+i*86,68,'name, address')+T(64+i*86,82,'telephone'):T(64,72,'K1ABC','middle','mute',14)):'')).join('')+T(150,130,'posted at the station'),
+      eq:`<em>${n} of 3</em> posted`,ok:ok?'All three are up.':'',no:ok?'':'All of them are required.',say:[['E1D05','A station operated by telecommand on or within 50 km of the Earth\'s surface must post <b>a photocopy of the station license</b>, plus <b>a label with the name, address, and telephone number of the station licensee</b> and <b>of the control operator</b>. All these choices are correct.']]};
+  }});
+};
 /* x-space-weather: flare class with HF absorption and noise; Bz and the solar wind driving K and the G scale; 304A against solar flux; reporting networks.
    presets: tab fl|bz|uv|net, x = flare level 0-5 (A B C M X), t minutes after the flare, bz nT, v km/s, u = 304A level, m ft8|cw|ssb */
 WIDGETS['x-space-weather']=(el,c)=>{
@@ -6036,6 +6823,84 @@ WIDGETS['x-space-weather']=(el,c)=>{
     g+=T(166,140,ok?`${s.m==='cw'?'CW':'FT8'} decoded by 5 stations and posted to the map`:'no automatic decode, so nothing is posted','middle','ink',11);
     return{g,alt:'Receivers reporting a signal',eq:ok?'Heard, decoded, <em>reported</em>':'Voice: not reported',say:[
       ['E3C09','Amateur propagation reporting networks collect what automatic receivers can decode: <b>digital-mode and CW signals</b>, with who heard whom and how strong.'],['','They report real signals, not solar flux or field strength. Call CQ and see where you land.']]};
+  }});
+};
+/* x-special-places: monitoring-station distance, Line A and 420-430 MHz, the National Radio Quiet Zone on a map, towers (airport, zoning, HOA), interference duties.
+   US outline simplified from Natural Earth (public domain).
+   presets: tab mon|la|qz|tw|ri, mi miles, n north|south of Line A, f MHz, z gb|md|nm|fl, by air|city|hoa, ask any|fair|ban, v radar|bc */
+WIDGETS['x-special-places']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,US='M23 18L153 18L153 16L154 16L155 19L157 20L169 23L173 22L180 24L185 22L201 31L202 33L205 33L206 35L208 36L207 37L212 40L214 50L209 59L211 62L229 55L228 51L230 50L239 50L241 48L248 42L264 42L265 40L268 39L271 32L275 27L276 29L279 28L282 30L282 38L285 43L271 50L267 55L267 58L269 61L271 61L270 59L272 60L271 62L258 64L254 66L261 65L262 66L255 68L252 68L253 67L251 69L253 69L252 73L248 78L248 77L245 75L247 81L243 88L244 84L242 82L241 77L240 79L241 83L238 82L242 84L242 90L243 90L244 98L241 103L236 105L233 108L231 108L229 111L228 113L223 117L218 123L217 127L218 131L224 150L222 160L221 161L219 160L218 158L216 156L211 144L212 140L207 132L205 131L200 134L194 129L189 130L185 129L179 131L181 136L180 137L178 136L176 137L173 137L169 133L165 134L162 133L155 135L143 145L142 151L143 156L142 156L135 153L132 146L125 135L122 133L118 133L115 138L111 136L109 134L106 128L99 121L91 121L91 124L78 124L60 116L61 115L49 116L49 113L46 110L43 109L43 107L33 104L32 101L28 95L24 85L18 78L18 73L15 70L16 60L15 55L16 50L18 39L17 31L14 23L14 22L21 24L24 29L25 28Z',tower=(x,y,h,col)=>P(`M${x-7} ${y} L${x} ${y-h} L${x+7} ${y} M${x-5} ${y-h*.3} H${x+5} M${x-3} ${y-h*.6} H${x+3} M${x-12} ${y-h} H${x+12}`,col||'ink',2);
+  const Z={gb:[225,81,'Green Bank, WV'],md:[239,77,'Laurel, MD'],nm:[100,117,'White Sands, NM'],fl:[221,141,'Cape Canaveral, FL']};
+  lab(el,c,{title:'Location, location',lead:'Some places come with their own rules. Move the station and see what changes.',
+  tabs:{mon:'Monitoring station',la:'Line A',qz:'Quiet Zone',tw:'Towers',ri:'Interference'},D:{mi:5,n:'south',f:440,z:'fl',by:'air',ask:'any',v:'radar',fix:false},h:s=>s.tab==='la'||s.tab==='qz'?s.tab==='la'?212:176:150,
+  ui:[{k:'mi',t:'Distance to the FCC monitoring facility',min:.2,max:20,log:1,tab:'mon',u:v=>fmt(v,2)+(fmt(v,2)==='1'?' mile':' miles')},
+    {k:'n',opts:{south:'South of Line A',north:'North of Line A'},tab:'la'},{k:'f',t:'Frequency',min:420,max:450,step:.5,tab:'la',u:v=>fmt(v,4)+' MHz'},
+    {k:'z',opts:{gb:'West Virginia',md:'Maryland',nm:'New Mexico',fl:'Florida'},tab:'qz'},
+    {k:'by',opts:{air:'Airport nearby',city:'City zoning',hoa:'Homeowners association'},tab:'tw'},{k:'ask',opts:{any:'No limits at all',fair:'Reasonable antenna',ban:'City bans it'},tab:s=>s.tab==='tw'&&s.by==='city'},
+    {k:'v',opts:{radar:'70 cm repeater vs. radar',bc:'HF station vs. broadcast'},tab:'ri'},{k:'fix',tog:'Repeater changed or shut down',tab:s=>s.tab==='ri'&&s.v==='radar'}],
+  draw(s){
+    if(s.tab==='mon'){
+      const x=60+Math.log10(s.mi/.2)*105,x1=60+Math.log10(5)*105,near=s.mi<=1.005;
+      return{g:R(60,40,x1-60,72,'badbg')+R(x1,40,280-x1,72,'okbg')+L(x1,34,x1,112,'red',2,'5 4')+P('M44 112 V78 M30 66 Q44 88 58 66 M44 77 L44 62','ink',2.5)+L(20,112,284,112,'line',2)+tower(x,112,42,near?'red':'blue')+T(x1,28,'1 mile','middle','red',13)+T(44,130,'FCC monitor','middle','ink',11)+T(Math.max(108,Math.min(262,x)),130,'you','middle',near?'red':'blue',12)+T(280,146,'not to scale','end','mute',10),
+        eq:near?'<em>Inside 1 mile</em>: protect it':`${fmt(s.mi,2)} miles: <em>outside</em>`,no:near?'You must keep harmful interference away from it.':'',ok:near?'':'Beyond the special distance.',say:[['E1B03','An amateur station must protect an FCC monitoring facility from harmful interference if it is within <b>1 mile</b>.'],['','The 3, 10 and 30 mile answers are decoys.']]};
+    }
+    if(s.tab==='la'){
+      const N=s.n==='north',bad=N&&s.f<430,x=f=>30+(f-420)*8;
+      const la='M14 27 L145 27 Q176 32 196 40 L212 53 L230 58 L248 50 L268 46 L284 46';
+      return{g:P(US,'line',1.5,'','tint')+P(la,'red',2.5,'6 4')+T(110,42,'Line A','middle','red',13)+T(110,11,'Canada')+C(74,N?22.5:90,5,bad?'red':'blue','card')+T(84,N?22.5+3:94,N?'':'you','start','blue',12)
+        +R(x(420),180,80,14,N?'badbg':'okbg')+R(x(430),180,160,14,'okbg')+L(x(s.f),174,x(s.f),200,bad?'red':'blue',3)+T(x(420),210,'420','middle')+T(x(430),210,'430','middle')+T(x(450),210,'450 MHz','middle')+(N?T(x(425),170,'closed','middle','red',11):''),
+        eq:`${fmt(s.f,4)} MHz: <em>${bad?'not here':'allowed'}</em>`,ok:bad?'':N?'Above 430 MHz, Line A does not matter.':'South of the line the whole 70 cm band is open.',no:bad?'North of Line A, 420 to 430 MHz is off limits.':'',say:[
+        ['E1F05','In the contiguous 48 states and north of Line A, amateurs may not transmit on <b>420 MHz - 430 MHz</b>.'],['E1F04','Line A is <b>a line roughly parallel to and south of the border between the US and Canada</b>.']]};
+    }
+    if(s.tab==='qz'){
+      const[x,y,n]=Z[s.z],ok=s.z==='gb';
+      return{g:P(US,'line',1.5,'','tint')+Object.entries(Z).map(([k,[a,b]])=>k===s.z?'':C(a,b,3.5,'mute')).join('')+(ok?R(x-13,y-13,26,26,'okbg',2,1,'ok',2):'')+C(x,y,5,ok?'ok':'red','card')+T(s.z==='nm'?100:170,s.z==='nm'?106:s.z==='fl'?146:s.z==='gb'?100:64,n,s.z==='nm'?'middle':'middle',ok?'ok':'red',12),
+        eq:ok?'<em>The Quiet Zone</em>':'Not this one',ok:ok?'Radio telescopes listen here, so transmitters keep quiet.':'',no:ok?'':{md:'Laurel has an FCC facility, but not the Quiet Zone.',nm:'White Sands is a missile range.',fl:'Cape Canaveral launches rockets.'}[s.z],say:[['E1B05','The National Radio Quiet Zone is <b>an area surrounding the National Radio Astronomy Observatory</b> at Green Bank, West Virginia.']]};
+    }
+    if(s.tab==='tw'){
+      const b=s.by,ok=b==='city'?s.ask==='fair':null;let g=L(16,124,284,124,'line',2)+tower(84,124,b==='city'&&s.ask==='any'?104:70,b==='city'&&s.ask==='ban'?'mute':'blue');
+      g+=b==='air'?L(170,121,276,121,'mute',5)+P('M188 76 Q186 71 192 69 L246 52 Q254 50 252 56 L196 77 Z M216 66 L200 46 H208 L230 60 Z M222 66 L226 88 L233 85 L236 60 Z M194 70 L186 58 L193 57 L203 67 Z','ink',1.5,'','ink')+T(223,140,'public use airport')+T(84,140,'your tower'):b==='city'?R(200,78,56,46,'card',0,1,'ink',2)+P('M194 78 L228 54 L262 78 Z','ink',2,'','card')+T(228,104,'CITY','middle','ink',13)+T(228,140,'zoning board')+T(84,140,'your tower'):[180,216,252].map(x=>P(`M${x-14} 124 V102 L${x} 90 L${x+14} 102 V124 Z`,'ink',2,'','card')).join('')+T(216,140,'private covenants')+T(84,140,'your tower');
+      const S={air:['Check with the <em>FAA</em> and <em>FCC</em>',[['E1B06','At or near a public use airport <b>you may have to notify the Federal Aviation Administration and register the structure with the FCC as required by Part 17 of the FCC rules</b>.'],['','Part 17 is the tower part. There is no environmental filing and no airport construction permit.']]],
+        city:[{any:'Unlimited? <em>No</em>',fair:'<em>Reasonable accommodation</em>',ban:'A flat ban? <em>No</em>'}[s.ask],[['E1B11','PRB-1 says <b>reasonable accommodations of amateur radio must be made</b>. The city can still set some limits, but it can\'t simply say no.'],['E1B07','PRB-1 applies to <b>state and local zoning</b>.']]],
+        hoa:['PRB-1 <em>does not reach here</em>',[['','A homeowners association works by private agreement. PRB-1 covers only state and local zoning.']]]}[b];
+      return{g,eq:S[0],ok:ok===true?'Both sides give a little.':'',no:ok===false?(s.ask==='any'?'PRB-1 does not give you any size you like.':'The city has to make room for a reasonable antenna.'):'',say:S[1]};
+    }
+    if(s.v==='radar'){
+      const ok=s.fix;return{g:L(16,124,284,124,'line',2)+tower(70,124,64,ok?'mute':'blue')+P('M230 124 V92 M208 70 Q222 100 252 92 M228 84 L240 66','ink',2.5)+(ok?T(150,80,'clear','middle','ok',14):[0,1,2].map(i=>P(`M${104+i*28} 62 q12 14 0 28`,'red',2.5)).join(''))+T(70,142,'70 cm repeater')+T(230,142,'radiolocation (radar)'),
+        eq:ok?'<em>Problem solved</em>':'Your repeater has to <em>give way</em>',ok:ok?'The radar has its frequency back.':'',no:ok?'':'Radiolocation comes first on 70 cm.',say:[['E1B04','If a radiolocation system gets interference from your 70 cm repeater, you must <b>cease operation or make changes to the repeater that mitigate the interference</b>.'],['','Hams are secondary there, so lowering the antenna alone is not the rule, and no FAA notice helps.']]};
+    }
+    return{g:R(30,60,240,26,'okbg',3)+R(190,60,60,26,'badbg',0,1,'red',2)+T(220,77,'quiet','middle','red',13)+T(110,77,'may transmit','middle','ok',13)+T(30,102,'midnight','start')+T(150,102,'noon')+T(270,102,'midnight','end')+T(150,44,'the frequency that causes the trouble','middle','ink',12)+T(150,130,'example hours'),
+      eq:'<em>Quiet hours</em>, not a shutdown',say:[['E1B08','If well-designed receivers still pick up interference to domestic broadcasts, the FCC may say <b>the amateur station must avoid transmitting during certain hours on frequencies that cause the interference</b>.'],['','Other hours and other frequencies stay open to you. A poor receiver is not your problem.']]};
+  }});
+};
+/* x-spectrum-counters: two-tone test on a spectrum analyzer, a counter with prescaler and time base error, voltmeter loading.
+   presets: tab sa|cnt|vm, drive 0-10, two (AF tones on), f MHz, pre, ppm, opv kohms per volt, fs volts */
+WIDGETS['x-spectrum-counters']=(el,c)=>{
+  const{T,L,R,C,P,plot,res,gnd}=XG;
+  lab(el,c,{title:'The test bench',lead:'Three instruments, and the one thing that limits each.',
+  tabs:{sa:'Spectrum analyzer',cnt:'Counter',vm:'Voltmeter'},D:{drive:3,two:true,f:50,pre:false,ppm:1,opv:20,fs:10},h:s=>s.tab==='vm'?150:172,
+  ui:[{k:'two',tog:'Two audio tones into the microphone jack',tab:'sa'},{k:'drive',t:'Transmitter drive',min:1,max:10,tab:'sa',u:v=>v<6?v+' (clean)':v+' (too much)'},{k:'f',t:'Input signal',min:10,max:900,log:1,tab:'cnt',u:v=>fmt(v,3)+' MHz'},{k:'pre',tog:'Prescaler, divide by 10',tab:'cnt'},{k:'ppm',t:'Time base error',min:0,max:20,step:.5,tab:'cnt',u:v=>v+' parts per million'},{k:'opv',t:'Sensitivity',min:1,max:100,log:1,tab:'vm',u:v=>fmt(v,2)+' kΩ per volt'},{k:'fs',t:'Full scale range',min:10,max:50,step:10,tab:'vm',u:v=>v+' V'}],
+  draw(s){
+    if(s.tab==='sa'){
+      let g=R(34,10,252,120,'#0d1420',6);const pk=(x,h,k)=>`<path d="M${x-5} 122 L${x} ${122-h} L${x+5} 122" style="fill:none;stroke:${k};stroke-width:2"/>`,imd=Math.max(0,(s.drive-3)*13);
+      if(s.two){g+=pk(140,92,'#7be08f')+pk(180,92,'#7be08f');[[100,1],[220,1],[60,.65],[260,.65]].forEach(([x,m])=>{if(imd*m>3)g+=pk(x,Math.min(80,imd*m),'#ff8a70')})}
+      g+=L(38,122,282,122,'#4a5f7a',1);return{g:g+T(160,148,'frequency →','middle','ink',12)+`<g transform="translate(22 76) rotate(-90)">${T(0,0,'amplitude →','middle','ink',12)}</g>`+T(160,166,s.two?(imd>3?'red: distortion products beside the two tones':'just the two tones'):'no audio, no output'),
+        eq:{_:s.two?(imd>3?'<em>Intermodulation</em> showing':'Clean'):'Nothing to test',E4A02:'Amplitude <em>and frequency</em>',E4A03:'<em>Spectrum analyzer</em>'},say:[
+        ['E4A02','A spectrum analyzer displays <b>signal amplitude</b> (up) <b>and frequency</b> (across). A scope would show time across.'],
+        ['E4A03','Spurious signals and intermodulation products are extra frequencies, so the instrument that shows them is the <b>spectrum analyzer</b>.'],
+        ['E4B10','To measure intermodulation in an SSB transmitter: <b>modulate the transmitter using two AF signals having non-harmonically related frequencies and observe the RF output with a spectrum analyzer</b>. AF means audio: they go in the microphone jack.']]};
+    }
+    if(s.tab==='cnt'){
+      const fi=s.pre?s.f/10:s.f,over=fi>100,rd=s.f*(1+s.ppm/1e6),X=v=>30+240*Math.log10(v/1)/3;
+      return{g:R(20,10,260,56,'#0d1420',8)+`<text x="268" y="50" style="font:700 30px 'Barlow Condensed',sans-serif;fill:${over?'#ff8a70':'#7be08f'};text-anchor:end">${over?'OVER RANGE':rd.toFixed(6)+' MHz'}</text>`+L(30,110,270,110,'mute',2)+R(30,100,X(100)-30,20,'ok',3,.25)+T(32,94,'counter works to 100 MHz','start','ok')+[1,10,100,1000].map(v=>T(X(v),136,v)).join('')+C(X(fi),110,7,over?'red':'blue','card')+(s.pre?C(X(s.f),110,4,'mute')+T(X(s.f),154,'signal','middle')+T(X(fi),154,'counter sees','middle','blue'):T(X(fi),154,'counter sees','middle',over?'red':'blue')),
+        eq:{_:over?'Too fast to count':`Off by <em>${fmt(Math.abs(rd-s.f)*1e6,3)} Hz</em>`,E4B01:`Off by <em>${fmt(Math.abs(rd-s.f)*1e6,3)} Hz</em>`},no:over?'Switch the prescaler on.':'',say:[
+        ['E4A05','A prescaler divides the input, to <b>reduce the signal frequency to within the counter\'s operating range</b>. The display multiplies it back.'],
+        ['E4B01','A counter counts cycles during a gate it times itself. If that clock is off, so is every reading: <b>time base accuracy</b> matters most.']]};
+    }
+    const Rm=s.opv*s.fs,p=100*Rm/(100+Rm),v=10*p/(100+p);
+    return{g:P('M30 20 H110 V28 M110 68 V76 M110 116 V126 H30 M110 72 H210 V52 M210 100 V126 H110','ink',2)+res(110,48,40,1)+res(110,96,40,1)+C(210,76,24,'card','red',2.5)+T(210,82,fmt(v,3)+' V','middle','red',14)+T(96,52,'100 kΩ','end')+T(96,100,'100 kΩ','end')+T(24,24,'10 V','end','ink',11)+T(286,38,`meter ${fmt(Rm,3)} kΩ`,'end','ink',12)+T(286,144,'true voltage here: 5 V','end'),
+      eq:{_:`Reads ${fmt(v,3)} V, true 5 V`,E4B02:`${s.fs} V x ${fmt(s.opv,2)} kΩ/V = <em>${fmt(Rm,3)} kΩ</em>`},say:[
+      ['E4B02',`<b>The full scale reading of the voltmeter multiplied by its ohms per volt rating is the input impedance of the voltmeter</b>: ${s.fs} V x ${fmt(s.opv,2)} kΩ/V = ${fmt(Rm,3)} kΩ.`],['','A low-impedance meter steals current and pulls the voltage down. More ohms per volt disturbs the circuit less.']]};
   }});
 };
 /* x-sstv: a tone slider that paints brightness, a colour picture arriving line by line (VIS code, sync, one color at a time), and which receiver decodes digital (DRM) SSTV.
@@ -6184,6 +7049,156 @@ WIDGETS['x-time-constants']=(el,c)=>{
     return{g:R(40,16,240,130,'face',4,1,'line',1)+P(plot(x=>140-100*V((x-40)/240),40,280,300))+P(plot(x=>140-118*I((x-40)/240),40,280,300),'red')+T(276,34,'capacitor voltage','end','blue',12)+T(s.ss?110:52,s.ss?108:60,'inrush current','start','red',12)+T(160,162,'the first moments after switch-on'),
       eq:s.ss?'Capacitors charge <em>gradually</em>':'Full inrush at switch-on',ok:s.ss?'The current stays small.':'',no:s.ss?'':'An empty capacitor looks like a short circuit, so the current spikes.',say:[
       ['E7D15','In a high-voltage supply, a step-start circuit is there <b>to allow the filter capacitors to charge gradually</b>. It feeds them through a resistance first, then switches to full voltage.']]};
+  }});
+};
+/* x-tower-ground: climb a tower moving two lanyards one at a time; lanyard anchor points; lightning, the ground rod and the single point ground panel.
+   presets: tab climb|clip|gnd, step 0-8, at legs|rung|mast|guy, hgt head|waist|feet, spg (single point ground panel), ac panel|outlet|spg|rod */
+WIDGETS['x-tower-ground']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,twr=(x,y0,y1,w=34)=>{let g=L(x-w/2,y0,x-w/2,y1,'ink',4)+L(x+w/2,y0,x+w/2,y1,'ink',4);for(let y=y1+14;y<y0;y+=22)g+=L(x-w/2,y,x+w/2,y,'mute',2);return g};
+  const man=(x,y)=>C(x,y-20,7,'blue')+L(x,y-13,x,y+10,'blue',5)+P(`M${x} ${y+10} L${x-8} ${y+28} M${x} ${y+10} L${x+7} ${y+26} M${x} ${y-8} L${x-12} ${y-2}`,'blue',3.5);
+  lab(el,c,{title:'Up the tower, down to earth',lead:'Climb with two lanyards, choose where to clip, then let lightning hit the antenna.',
+  tabs:{climb:'Climb',clip:'Where to clip',gnd:'Lightning'},D:{step:0,both:false,at:'rung',hgt:'waist',spg:false,ac:'outlet'},h:s=>s.tab==='gnd'?186:200,
+  ui:[{k:'step',t:'Climb',min:0,max:8,step:1,tab:'climb',u:v=>['both clipped','moving lanyard 1','both clipped','moving lanyard 2','both clipped, one step higher','moving lanyard 1','both clipped','moving lanyard 2','both clipped at the top'][v]},{k:'both',tog:'Shortcut: unclip both',tab:'climb'},
+    {k:'at',opts:{legs:'Tower legs',rung:'Rungs',mast:'Mast',guy:'Guy brackets'},tab:'clip'},{k:'hgt',opts:{head:'Above your head',waist:'At your waist',feet:'Below you'},tab:'clip'},
+    {k:'spg',tog:'Single point ground panel',tab:'gnd'},{k:'ac',opts:{panel:'AC service panel',outlet:'AC outlet',spg:'Ground panel',rod:'Ground rod'},t:'AC surge protector on',tab:'gnd'}],
+  draw(s){
+    if(s.tab==='climb'){
+      const k=s.step,lift=Math.floor(k/4)*34,y=132-lift,a1=y-44-(k%4>=2?34:0),a2=y-44,m1=k%4===1,m2=k%4===3,ends=[[m1||s.both,a1,87,'1'],[m2||s.both,a2-(k%4===0?10:0),121,'2']],on=ends.filter(e=>!e[0]).length;
+      let g=L(20,190,280,190,'line',2)+twr(104,190,8)+man(136,y);
+      ends.forEach(([off,yy,x,n])=>{g+=off?P(`M132 ${y} Q${152+(n==='2'?14:0)} ${y+24} ${168+(n==='2'?10:0)} ${y+(n==='2'?22:34)}`,'red',2.5):L(132,y-2,x,Math.max(14,yy),'ok',2.5)+C(x,Math.max(14,yy),4.5,'ok','card')});
+      g+=T(214,60,`${on} of 2`,'start',on?'ok':'red',20)+T(214,76,'attached','start',on?'ok':'red',13);
+      return{g,alt:`${on} lanyards attached`,eq:on?`<em>${on===2?'Both':'One'}</em> attached`:'<em>Nothing</em> holding you',ok:on?'Tied off 100% of the time.':'',no:on?'':'One slip here is a fall to the ground.',say:[['E0A07','100% tie-off means <b>at least one lanyard attached to the tower at all times</b>. That is why climbers carry two: one holds while the other moves up.'],['','It is about you, not about tools, ropes or circuit breakers.']]};
+    }
+    if(s.tab==='clip'){
+      const y=126,ya={head:62,waist:122,feet:166}[s.hgt],pt={legs:[87,ya],rung:[104,{head:66,waist:110,feet:154}[s.hgt]],mast:[104,12],guy:[121,40]}[s.at],fall={head:'short',waist:'longer',feet:'longest'}[s.hgt],len={head:16,waist:38,feet:60}[s.hgt];
+      const okA=s.at==='legs',okH=s.hgt==='head',ok=okA&&okH,ap=s.at==='mast'||s.at==='guy';
+      return{g:L(20,190,280,190,'line',2)+twr(104,190,30)+L(104,30,104,4,'mute',4)+L(121,40,270,120,'mute',1.5)+L(87,40,20,100,'mute',1.5)+R(118,36,10,8,'mute')+man(136,y)+L(132,y-2,pt[0],pt[1],ok?'ok':'red',2.5)+C(pt[0],pt[1],5,ok?'ok':'red','card')+(ap?'':A(196,y,196,y+len,okH?'ok':'red',3)+T(204,y+len/2+4,`${fall} fall`,'start',okH?'ok':'red',13)),
+        eq:ok?'<em>Good clip</em>':'<em>Move it</em>',ok:ok?'Strong point, short fall.':'',no:ok?'':!okA?'That part is not built to catch a falling person.':'The lower the clip, the farther you drop before it catches.',say:[
+        ['E0A11','While climbing, attach lanyards to the <b>tower legs</b>, the strongest members. Rungs, mast and guy brackets are the decoys.'],
+        ['E0A12','A shock-absorbing lanyard goes on the tower <b>above the climber\'s head level</b>.']]};
+    }
+    const ok=s.spg&&s.ac==='spg',col=ok?'ok':'red';
+    let g=L(0,150,300,150,'ink',2)+P('M34 150 V58 M22 48 L34 60 L46 48','ink',3)+P('M52 2 L38 24 H50 L38 46','amber',3.5)+L(34,110,96,110,'ink',2)+R(150,44,132,106,'none',0,1,'line',2)+T(276,58,'station','end','mute',11)+R(206,84,60,28,'card',3,1,'ink',2)+T(236,102,'radio','middle','ink',12)+T(276,142,'AC line','end','mute',11);
+    g+=s.spg?R(96,92,30,44,'tint',2,1,'blue',2)+R(102,98,18,10,s.ac==='spg'?'ok':'amber',1)+R(102,114,18,10,'amber',1)+T(118,84,'ground panel','middle','blue',11)+L(126,104,206,104,'ink',2)+L(126,120,282,120,'mute',2):L(96,110,206,104,'ink',2)+L(200,120,282,120,'mute',2);
+    g+=L(111,s.spg?136:112,111,150,'ink',3)+L(111,150,111,176,'ok',5)+T(120,176,'ground rod','start','ok',12);
+    g+=A(34,118,34,144,'amber',2)+(ok?'':A(166,107,200,104,'red',3))+(s.ac==='spg'?(s.spg?'':T(170,80,'no panel yet','middle','red',11)):R({panel:270,outlet:226,rod:106}[s.ac],{panel:115,outlet:115,rod:155}[s.ac],10,10,'red',1));
+    return{g,alt:'Lightning path from the antenna to the ground rod',eq:ok?'Everything <em>acts together</em>':'Surge gets <em>into the station</em>',ok:ok?'One panel, one ground, all the protectors firing at once.':'',no:ok?'':s.spg?'The AC protector is somewhere else, so it sees a different ground.':'With no common panel, each part sits at a different voltage during the strike.',say:[
+      ['E0A01','The main job of an external earth connection or ground rod is <b>lightning charge dissipation</b>.'],
+      ['E4E13','Put the station AC surge protector <b>on the single point ground panel</b>, next to the antenna-line protectors.'],
+      ['E4E14','A single point ground panel is there to <b>ensure all lightning protectors activate at the same time</b>.']]};
+  }});
+};
+/* x-ve-exams: walk an exam session (who may be tested, what to do in the room, pass or fail paperwork), who does what, and the VE's money and penalties.
+   presets: tab room|res|org|own, cand rel|friend|emp|other, act warn|stop|close|none, pass, n VEs signing, r vec|ve|fcc|arrl, cost exam|class|book, honest */
+WIDGETS['x-ve-exams']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,man=(x,y,col)=>C(x,y,8,col)+P(`M${x-13} ${y+30} Q${x-13} ${y+12} ${x} ${y+12} Q${x+13} ${y+12} ${x+13} ${y+30} Z`,col,1,'',col);
+  lab(el,c,{title:'You are one of three examiners',lead:'Run the session: decide who sits down, what to do about trouble, and where the paper goes.',
+  tabs:{room:'In the room',res:'After the test',org:'Who does what',own:'Money and honesty'},D:{cand:'other',brk:false,act:'none',pass:true,n:'3',r:'vec',cost:'exam',honest:true},h:s=>s.tab==='org'?124:138,
+  ui:[{k:'cand',opts:{other:'Stranger',friend:'Friend',emp:'Employee',rel:'Relative'},tab:'room'},{k:'brk',tog:'Candidate ignores instructions',tab:s=>s.tab==='room'&&s.cand!=='rel'},{k:'act',opts:{none:'Do nothing',warn:'Warn',stop:'End that exam',close:'End every exam'},tab:s=>s.tab==='room'&&s.cand!=='rel'&&s.brk},
+    {k:'pass',tog:'The candidate passed',tab:'res'},{k:'n',opts:{1:'1 VE signs',2:'2 VEs sign',3:'3 VEs sign'},tab:s=>s.tab==='res'&&s.pass},
+    {k:'r',opts:{vec:'VEC',ve:'VE',fcc:'FCC'},tab:'org'},
+    {k:'cost',opts:{exam:'Exam room and copies',class:'Teaching a class',book:'Study books'},tab:s=>s.tab==='own'&&s.honest},{k:'honest',tog:'Honest session',tab:'own'}],
+  draw(s){
+    const ves=(col)=>[0,1,2].map(i=>man(28+i*32,36,col||'blue')).join('')+T(60,86,'VEs: all three','middle','ink',12)+T(60,100,'are responsible','middle','ink',12);
+    if(s.tab==='room'){
+      const rel=s.cand==='rel',ok=!rel&&(!s.brk||s.act==='stop'),out=rel||s.brk&&(s.act==='stop'||s.act==='close'),all=s.brk&&!rel&&s.act==='close';
+      const n={other:'stranger',friend:'friend',emp:'employee',rel:'relative'}[s.cand];
+      return{g:ves()+man(180,36,out?'red':'ink')+man(228,36,all?'red':'mute')+man(270,36,all?'red':'mute')+R(160,68,122,8,'mute',1,.5)+T(180,92,n,'middle',out?'red':'ink',12)+T(249,92,'others')+(s.brk&&!rel?T(180,16,s.act==='stop'?'exam ended':'“no, I won\'t”','middle','red',12):'')+T(150,130,rel?'may not be examined by this VE':'','middle','red',12),
+        eq:rel?'<em>Step aside</em>':s.brk?(s.act==='stop'?'<em>Ended at once</em>':{none:'<em>You must act</em>',warn:'<em>No warnings</em>',close:'<em>Too much</em>'}[s.act]):'<em>You may examine them</em>',
+        ok:ok?(s.brk?'Only that candidate is out. The rest carry on.':'Friends, employees and strangers are all fine.'):'',no:ok?'':rel?'A VE may not test their own family.':{none:'Every administering VE has to keep the session proper.',warn:'The rule does not ask for a warning first.',close:'The other candidates did nothing wrong.'}[s.act],say:[
+        ['E1E08','A VE may not administer an examination to <b>relatives of the VE as listed in the FCC rules</b>.'],
+        ['E1E07','When a candidate fails to follow the examiner\'s instructions, <b>immediately terminate the candidate\'s examination</b>.'],
+        ['E1E06','Responsibility for the session falls on <b>each administering VE</b>, not just a manager and not the VEC.']]};
+    }
+    if(s.tab==='res'){
+      const three=+s.n===3,ok=!s.pass||three;
+      const g=R(20,22,84,84,'card',2,1,s.pass?'ok':'red',2)+T(62,44,'application','middle','ink',12)+T(62,64,s.pass?'PASS':'FAIL','middle',s.pass?'ok':'red',17)+(s.pass?[0,1,2].map(i=>P(`M${32+i*22} 90 q4 -10 8 0 q4 6 8 -4`,i<+s.n?'blue':'line',2)).join(''):'')+T(62,122,s.pass?`${s.n} of 3 signatures`:'')+(s.pass?A(112,62,186,62,three?'ok':'line',3)+R(194,42,84,40,'card',4,1,three?'ok':'line',2)+T(236,67,'VEC','middle',three?'ok':'mute',17):A(112,62,186,62,'red',3)+man(236,44,'ink')+T(236,96,'the examinee','middle','ink',12));
+      return{g,eq:!s.pass?'Give it <em>back</em>':three?'Off to the <em>VEC</em>':'Needs <em>three VEs</em>',ok:s.pass&&ok?'Certified by all three.':'',no:ok?'':'Not enough signatures yet.',say:s.pass?[
+        ['E1E11','<b>Three VEs must certify that the examinee is qualified for the license grant and that they have complied with the administering VE requirements</b>. The VEs don\'t hand out licenses.'],
+        ['E1E10','Then <b>submit the application document to the coordinating VEC according to the coordinating VEC instructions</b>. Not straight to the FCC, and the VEC is not there to grade it.']]
+        :[['E1E05','No pass: <b>return the application document to the examinee</b>. Don\'t file it, forward it or destroy it.'],['','Press the switch to see what happens after a pass.']]};
+    }
+    if(s.tab==='org'){
+      const on=k=>s.r===k,bx=(x,k,t)=>R(x,36,72,40,on(k)?'okbg':'card',5,1,on(k)?'ok':'line',on(k)?3:1.5)+T(x+36,61,t,'middle',on(k)?'ok':'ink',17);
+      return{g:bx(16,'fcc','FCC')+bx(114,'vec','VEC')+bx(212,'ve','VE')+L(90,56,112,56,'mute',2)+A(188,56,210,56,'mute',2)+T(101,28,'agreement')+T(199,28,'accredits')+T(150,104,{vec:'an organization',ve:'a person',fcc:'the government'}[s.r],'middle','ink',14),
+        eq:{vec:'VEC: an <em>organization</em>',ve:'VE: a <em>person</em>',fcc:'The FCC <em>stands back</em>'}[s.r],say:s.r==='vec'?[
+        ['E1E03','A Volunteer Examiner Coordinator is <b>an organization that has entered into an agreement with the FCC to coordinate, prepare, and administer amateur operator license examinations</b>.'],
+        ['E1E02','Keeping up the pools of questions for all US amateur exams is the job of <b>the VECs</b>, not the FCC or the ARRL.']]
+        :s.r==='ve'?[['E1E04','To be accredited, <b>a VEC must confirm that the VE applicant meets FCC requirements to serve as an examiner</b>. It is not automatic, and the FCC gives no VE test.']]
+        :[['','The FCC signs agreements with the VECs and grants the licenses. It doesn\'t write the question pools, accredit the VEs or run the sessions.']]};
+    }
+    const ok=s.honest&&s.cost==='exam';
+    return{g:s.honest?R(30,34,104,60,'card',3,1,'line')+T(82,56,'receipt','middle','mute',12)+T(82,78,{exam:'room, copies',class:'class time',book:'books'}[s.cost],'middle','ink',14)+A(144,64,184,64,ok?'ok':'red',3)+T(236,60,ok?'paid back':'not paid','middle',ok?'ok':'red',16)+T(236,78,ok?'exam expense':'not an exam expense'):
+      R(24,30,116,64,'badbg',3,1,'red')+T(82,54,'station license','middle','ink',12)+T(82,76,'REVOKED','middle','red',17)+R(160,30,116,64,'badbg',3,1,'red')+T(218,54,'operator license','middle','ink',12)+T(218,76,'SUSPENDED','middle','red',17),
+      eq:s.honest?(ok?'<em>Reimbursed</em>':'<em>Your own cost</em>'):'You lose <em>both licenses</em>',ok:ok?'It went into giving the exam.':'',no:s.honest?(ok?'':'Teaching and study material are not exam costs.'):'The penalty for a fraudulent exam.',say:s.honest?[
+      ['E1E01','VEs and VECs may be reimbursed for <b>preparing, processing, administering, and coordinating an examination for an amateur radio operator license</b>.']]
+      :[['E1E09','Fraudulently giving or certifying an exam can bring <b>revocation of the VE\'s amateur station license grant and the suspension of the VE\'s amateur operator license grant</b>.'],['','The $1,000 fine and the year in prison are decoys.']]};
+  }});
+};
+/* x-vna: S parameters by port, calibration, a load on a line, and what an antenna analyzer reads.
+   presets: tab s|cal|load|an, sp S11|S21|S12|S22, ks/ko/k5 (calibration loads done), r load ohms, fw watts, m swr|cable|vf|lc */
+WIDGETS['x-vna']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,gnd}=XG;
+  lab(el,c,{title:'Two ports and a question',lead:'An analyzer sends a signal in and measures what comes back or gets through.',
+  tabs:{s:'S parameters',cal:'Calibrate',load:'Reflections',an:'Antenna analyzer'},D:{sp:'S11',ks:false,ko:false,k5:false,r:75,fw:100,m:'swr'},h:178,
+  ui:[{k:'sp',opts:{S11:'S11',S21:'S21',S12:'S12',S22:'S22'},tab:'s'},{k:'ks',tog:'Measure a short circuit',tab:'cal'},{k:'ko',tog:'Measure an open circuit',tab:'cal'},{k:'k5',tog:'Measure a 50-ohm load',tab:'cal'},{k:'r',t:'Load',min:10,max:300,step:5,tab:'load',u:v=>v+' Ω on a 50 Ω line'},{k:'fw',t:'Forward power',min:10,max:200,step:10,tab:'load',u:v=>v+' W'},{k:'m',opts:{swr:'Antenna',cable:'Cable length',vf:'Velocity factor',lc:'Tuned circuit'},tab:'an'}],
+  draw(s){
+    const box=(x,t,k)=>R(x,22,44,40,'card',6,1,k||'ink',2)+T(x+22,46,t,'middle',k||'ink',12);
+    const H=x=>1/(1+((x-160)/26)**6);
+    if(s.tab==='s'){
+      const o=+s.sp[1],i=+s.sp[2],xs={1:62,2:238},same=o===i,k=same?'red':'blue';let g=box(18,'Port 1',i===1||o===1?k:0)+box(238,'Port 2',i===2||o===2?k:0)+R(118,18,64,48,'tint',6,1,'ink',2)+T(150,40,'filter','middle','ink',12)+T(150,56,'under test');
+      if(same){const a=i===1?66:234,b=i===1?114:186;g+=A(a,32,b,32,k)+A(b,52,a,52,k)}else g+=A(xs[i]+(i===1?4:-4),42,i===1?114:186,42,k)+A(i===1?186:114,42,xs[o]+(i===1?48:-48)-(i===1?52:-52),42,k);
+      const f=same?x=>92+58*H(x):x=>92+58*(1-H(x));g+=R(34,86,252,70,'face',4,1,'line',1)+P(plot(f,34,286,240),k)+T(160,172,'frequency')+T(30,96,'0 dB','end','mute',10);
+      const nm={S11:'reflected back at the input port',S21:'forward gain, through the filter',S12:'backward, from output to input',S22:'reflected back at the output port'}[s.sp];
+      return{g,eq:`${s.sp}: <em>${{S11:'input reflection',S21:'forward gain',S12:'reverse gain',S22:'output reflection'}[s.sp]}</em>`,say:[
+        ['E4B07',`The subscripts are <b>the port or ports at which measurements are made</b>. Read them backwards: ${s.sp} is out at ${o}, from a signal into ${i}.`],
+        s.sp==='S21'&&['E4B03','Forward gain goes in at 1 and comes out at 2: <b>S21</b>.'],s.sp==='S11'&&['E4B04','In at 1 and back out at 1: <b>S11</b> is the input port return loss or reflection coefficient (equivalent to VSWR).'],
+        ['E4B09','With two ports you can send a signal through a device, so a two-port analyzer measures <b>filter frequency response</b>. That curve is drawn above.'],
+        ['E4B11','A vector network analyzer measures <b>input impedance, output impedance and reflection coefficient</b>. All these choices are correct.']]};
+    }
+    if(s.tab==='cal'){
+      const all=s.ks&&s.ko&&s.k5,n=s.ks+s.ko+s.k5,J=all?0:(3-n)*4;let g='';
+      [['short',s.ks],['open',s.ko],['50 Ω',s.k5]].forEach(([t,on],i)=>{const x=60+i*90;g+=L(x-20,20,x-4,20,on?'ok':'mute',2.5)+L(x-20,52,x-4,52,on?'ok':'mute',2.5)+(i===0?L(x-4,20,x-4,52,on?'ok':'mute',2.5):i===2?P(`M${x-4} 20 v6 l-5 3 l10 4 l-10 4 l10 4 l-5 3 V52`,on?'ok':'mute',2.5):'')+T(x+14,40,t,'start',on?'ok':'mute',13)});
+      return{g:g+R(34,76,252,74,'face',4,1,'line',1)+P(plot(x=>98+J*Math.sin(x*.16)+J*.7*Math.sin(x*.41+1),34,286,300),all?'ok':'red')+L(34,98,286,98,'mute',1,'4 3')+T(160,168,'a perfect load should read as a flat line'),eq:all?'<em>Calibrated</em>':`${n} of 3 loads measured`,ok:all?'The analyzer now knows its own cables and can subtract them.':'',say:[
+        ['E4B05','The three test loads that calibrate a vector network analyzer are a <b>short circuit, an open circuit, and 50 ohms</b>.']]};
+    }
+    if(s.tab==='load'){
+      const G=(s.r-50)/(s.r+50),rf=s.fw*G*G,ab=s.fw-rf,sw=(1+Math.abs(G))/(1-Math.abs(G)),w=v=>4+v/200*18;
+      return{g:R(14,30,56,70,'card',6,1,'ink',2)+T(42,69,'radio','middle','ink',12)+R(230,30,56,70,'card',6,1,'ink',2)+T(258,62,'load','middle','ink',12)+T(258,80,s.r+' Ω','middle','ink',12)+A(78,50,222,50,'blue',Math.max(2,w(s.fw)/2.4))+(rf>.05?A(222,86,78,86,'red',Math.max(1.5,w(rf)/2.4)):'')+T(150,36,`forward ${s.fw} W`,'middle','blue',13)+T(150,112,`reflected ${fmt(rf,3)} W`,'middle','red',13)+T(150,142,`absorbed ${fmt(ab,3)} W`,'middle','ok',16)+T(150,166,`reflection coefficient ${fmt(G,2)}, SWR ${fmt(sw,3)}`,'middle','ink',12),
+        eq:{_:`${s.fw} - ${fmt(rf,3)} = <em>${fmt(ab,3)} watts</em>`,E9E07:`Reflection coefficient <em>${fmt(G,2)}</em>`},say:[
+        ['E4B06',`Power absorbed by the load = forward minus reflected = ${s.fw} - ${fmt(rf,3)} = <b>${fmt(ab,3)} watts</b>.`],
+        ['E9E07','The <b>reflection coefficient</b> describes the interaction of a load and transmission line: how much of the wave bounces. At 50 Ω it is zero.']]};
+    }
+    const M={swr:['SWR 1.4, 52 Ω',x=>94-58*Math.min(1,(Math.abs(x-150)/80)**1.4),'antenna: dip where it matches'],cable:['41 ft',x=>65+22*Math.sin(x*.12),'cable: ripples give its length'],vf:['VF 0.66',x=>65+22*Math.sin(x*.12+1),'known length + ripples = velocity factor'],lc:['7.05 MHz',x=>90-50*Math.exp(-(((x-190)/9)**2)),'tuned circuit: peak at resonance']}[s.m];
+    return{g:R(44,14,212,144,'#2b2f2d',12)+R(58,26,184,84,'#0d1420',4)+P(plot(x=>M[1](x)+4,60,240,300),'#7be08f',2)+`<text x="150" y="140" style="font:700 20px 'Barlow Condensed',sans-serif;fill:#ffd84a;text-anchor:middle">${M[0]}</text>`+T(150,174,M[2]),eq:`Reads <em>${M[0]}</em>`,say:[
+      ['E4A07','The advantage over an SWR bridge: <b>antenna analyzers compute SWR and impedance automatically</b>. They measure. They don\'t tune anything.'],
+      ['E4A11','It can measure <b>velocity factor</b>, <b>cable length</b> and the <b>resonant frequency of a tuned circuit</b>. All these choices are correct.'],
+      ['E4A08','SWR can be measured with a <b>directional wattmeter</b>, a <b>vector network analyzer</b> or an <b>antenna analyzer</b>. All these choices are correct.']]};
+  }});
+};
+/* x-waveforms: a square wave built from odd harmonics, true RMS against an average-reading meter, and SSB peak against average power.
+   presets: tab four|rms|pep, n = how many sine waves (1-12), w sine|square|tri|pulse, v voice|punchy|tone, gain 1-10 */
+WIDGETS['x-waveforms']=(el,c)=>{
+  const{T,L,R,C,P,plot}=XG,B=x=>Math.max(.02,Math.abs(Math.sin(x*.045)*.55+Math.sin(x*.113+1)*.3+Math.sin(x*.021+2)*.25)/.98);
+  const env={};[['voice',2.5],['punchy',4]].forEach(([k,r])=>{let m=0;for(let x=0;x<272;x++)m=Math.max(m,B(x));let a=.05,b=6;for(let i=0;i<30;i++){const p=(a+b)/2;let s=0;for(let x=0;x<272;x++)s+=(B(x)/m)**(2*p);s/272>1/r?a=p:b=p}env[k]=x=>(B(x)/m)**a});env.tone=()=>1;
+  const SH={sine:[t=>Math.sin(2*Math.PI*t),.7071,.6366],square:[t=>t%1<.5?1:-1,1,1],tri:[t=>{t%=1;return t<.25?4*t:t<.75?2-4*t:4*t-4},.5774,.5],pulse:[t=>{t%=1;return t<.1?1:t>=.5&&t<.6?-1:0},.4472,.2]};
+  lab(el,c,{title:'Look inside the wave',lead:'Stack sine waves into a square, compare two meters, and see how peaky a voice is.',
+  tabs:{four:'Build a square',rms:'True RMS',pep:'Voice peaks'},D:{n:2,w:'square',v:'voice',gain:5},h:186,
+  ui:[{k:'n',t:'Sine waves added',min:1,max:12,tab:'four',u:v=>v===1?'just the fundamental':`${v} (up to the ${2*v-1}${{3:'rd',23:'rd',21:'st'}[2*v-1]||'th'} harmonic)`},{k:'w',opts:{sine:'Sine',square:'Square',tri:'Triangle',pulse:'Pulses'},tab:'rms'},{k:'v',opts:{voice:'Typical voice',punchy:'Peakier voice',tone:'Steady tone'},tab:'pep'},{k:'gain',t:'Amplifier gain',min:2,max:10,tab:'pep',u:v=>v+' of 10'}],
+  draw(s){
+    if(s.tab==='four'){
+      const f=x=>{let y=0;for(let k=0;k<s.n;k++){const h=2*k+1;y+=Math.sin(2*Math.PI*h*(x-14)/136)/h}return 60-34*y*4/Math.PI};let g=R(14,8,272,104,'face',4,1,'line',1)+P('M14 26 H82 V94 H150 V26 H218 V94 H286','mute',1.2,'4 3')+P(plot(f,14,286,600));
+      for(let k=0;k<12;k++){const h=2*k+1,on=k<s.n,x=24+k*22;g+=R(x,164-46/h,12,46/h,on?'blue':'line',1)+T(x+6,178,h,'middle',on?'blue':'mute',10)}
+      return{g:g+T(286,130,'harmonics used, and how strong each is','end'),eq:s.n>7?'Nearly <em>square</em>':'Only <em>odd</em> harmonics',say:[['E8A01','<b>Fourier analysis</b> shows that a square wave is made up of a sine wave and its odd harmonics: 1, 3, 5, 7 and so on, each one weaker.'],['','Add more and the corners sharpen.']]};
+    }
+    if(s.tab==='rms'){
+      const[f,r,a]=SH[s.w],m=a*1.1107,ok=Math.abs(m-r)<.003;
+      return{g:R(14,8,272,90,'face',4,1,'line',1)+L(14,53,286,53,'line',1)+P(plot(x=>53-36*f((x-14)/136),14,286,800))+[['true-RMS meter',r,'ok'],['average-reading meter',m,ok?'ok':'red']].map(([n,v,k],i)=>T(14,122+36*i,n,'start','ink',12)+R(14,128+36*i,200,12,'tint',3)+R(14,128+36*i,200*v/1.2,12,k,3)+T(286,139+36*i,fmt(v,3)+' V','end',k,15)).join(''),
+        eq:ok?'Both meters <em>agree</em>':`Off by <em>${fmt(Math.abs(m/r-1)*100,2)}%</em>`,say:[['E8A05','With a true-RMS calculating meter, <b>RMS is measured for both sinusoidal and non-sinusoidal signals</b>.'],['','An ordinary meter averages the wave and assumes it is a sine. For any other shape its number is wrong.']]};
+    }
+    const e=env[s.v],rt={voice:2.5,punchy:4,tone:1}[s.v],A=42*Math.sqrt(s.gain/10);let d='M14 60',b='';for(let x=0;x<=272;x+=1.5)d+=` L${(14+x).toFixed(1)} ${(60-A*e(x)).toFixed(1)}`;for(let x=272;x>=0;x-=1.5)b+=` L${(14+x).toFixed(1)} ${(60+A*e(x)).toFixed(1)}`;
+    const W=s.gain*100;return{g:R(14,8,272,104,'face',4,1,'line',1)+P(d+b+' Z','blue',1,'','blue',.8)+[['PEP',W,'red'],['average',W/rt,'blue']].map(([n,v,k],i)=>T(62,136+26*i,n,'end','ink',12)+R(70,126+26*i,150*v/1000,13,k,2)+T(286,137+26*i,fmt(v,3)+' W','end',k,14)).join(''),
+      eq:`PEP to average: <em>${rt} to 1</em>`,say:[['E8A06','An unprocessed single-sideband voice has peaks about <b>2.5 to 1</b> over its average power.'],['E8A07','What sets the ratio is <b>speech characteristics</b>: how peaky the voice is. Move the gain and both bars change together, but the ratio stays.']]};
   }});
 };
 /* x-weak-signal-modes: how weak a signal each WSJT-X mode decodes, with its tones and purpose; timed transmit slots with a clock error; the FT8/FT4 VHF contest exchange.

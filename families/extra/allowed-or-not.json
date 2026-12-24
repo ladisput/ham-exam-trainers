@@ -1,0 +1,127 @@
+{
+ "id": "allowed-or-not",
+ "exam": "extra",
+ "title": "Allowed or prohibited?",
+ "idea": "Most of these come down to one condition. Money, hidden meaning, or the wrong frequency turns a legal transmission into a prohibited one.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Transmission",
+    "Legal when"
+   ],
+   [
+    "Spread spectrum",
+    "Above 222 MHz"
+   ],
+   [
+    "Encrypted",
+    "Commanding a space station"
+   ],
+   [
+    "To a business",
+    "No money interest for you or your employer"
+   ],
+   [
+    "RACES",
+    "Certified by civil defense, on your own frequencies"
+   ],
+   [
+    "Under an STA",
+    "It is experimental"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-allowed-or-not",
+  "config": {
+   "presets": [
+    {
+     "q": "E1F01",
+     "tab": "ss",
+     "f": 223
+    },
+    {
+     "q": "E1D02",
+     "tab": "enc",
+     "to": "sat",
+     "enc": true
+    },
+    {
+     "q": "E1F09",
+     "tab": "enc",
+     "to": "mesh",
+     "enc": true
+    },
+    {
+     "q": "E1F07",
+     "tab": "msg",
+     "topic": "biz"
+    },
+    {
+     "q": "E1F08",
+     "tab": "msg",
+     "topic": "biz",
+     "pay": true
+    },
+    {
+     "q": "E1B09",
+     "tab": "rac",
+     "cert": true
+    },
+    {
+     "q": "E1B10",
+     "tab": "rac",
+     "cert": true
+    },
+    {
+     "q": "E1F06",
+     "tab": "sta",
+     "why": "exp"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E1F01",
+   "wrong": "Only on amateur frequencies above 50 MHz",
+   "why": "It starts at the 1.25 m band, 222 MHz."
+  },
+  {
+   "q": "E1D02",
+   "wrong": "Telecommand signals to terrestrial repeaters",
+   "why": "Terrestrial is the giveaway. Only space station commands may be encrypted."
+  },
+  {
+   "q": "E1F07",
+   "wrong": "When the pecuniary interest of the amateur or his or her employer is less than $50",
+   "why": "No amount is small enough. It has to be zero."
+  },
+  {
+   "q": "E1F08",
+   "wrong": "Communications that have political content, except as allowed by the Fairness Doctrine",
+   "why": "Subject matter is not restricted. Being paid is."
+  },
+  {
+   "q": "E1F09",
+   "wrong": "Third party traffic",
+   "why": "Fine on a mesh network. Hiding the meaning is not."
+  },
+  {
+   "q": "E1B10",
+   "wrong": "Specific local government channels",
+   "why": "You stay on the amateur frequencies your license allows."
+  }
+ ],
+ "questions": [
+  "E1B09",
+  "E1B10",
+  "E1D02",
+  "E1F01",
+  "E1F06",
+  "E1F07",
+  "E1F08",
+  "E1F09"
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "id": "space-telecommand",
+ "exam": "extra",
+ "title": "Telemetry, telecommand and Earth stations",
+ "idea": "Telemetry is readings coming from a distance. Telecommand is orders going out to a distance.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Word",
+    "Which way, and what"
+   ],
+   [
+    "Telemetry",
+    "One-way measurements from the instrument"
+   ],
+   [
+    "Telecommand",
+    "Orders that start, change or stop functions"
+   ],
+   [
+    "Earth station",
+    "Any amateur station talking through a satellite"
+   ],
+   [
+    "Model craft",
+    "1 watt at most"
+   ],
+   [
+    "Balloon telemetry",
+    "Identify with the call sign"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-space-telecommand",
+  "config": {
+   "presets": [
+    {
+     "q": "E1D01",
+     "tab": "dir",
+     "way": "tm"
+    },
+    {
+     "q": "E1D03",
+     "tab": "dir",
+     "way": "tc"
+    },
+    {
+     "q": "E1D10",
+     "tab": "dir",
+     "way": "tc"
+    },
+    {
+     "q": "E1D11",
+     "tab": "dir",
+     "way": "es"
+    },
+    {
+     "q": "E1D12",
+     "tab": "one",
+     "who": "beacon"
+    },
+    {
+     "q": "E1D04",
+     "tab": "low",
+     "low": "bal"
+    },
+    {
+     "q": "E1D05",
+     "tab": "low",
+     "low": "sta",
+     "own": true,
+     "op": true
+    },
+    {
+     "q": "E1D06",
+     "tab": "low",
+     "low": "craft",
+     "w": 1
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Telemetry",
+   "how": "Comes from the device. Like reading a meter."
+  },
+  {
+   "term": "Telecommand",
+   "how": "Goes to the device. Like pressing its buttons."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E1D01",
+   "wrong": "One-way transmission that initiates, modifies, or terminates the functions of a device at a distance",
+   "why": "That is telecommand. Telemetry only reports."
+  },
+  {
+   "q": "E1D03",
+   "wrong": "An amateur station that receives telemetry from a satellite or balloon more than 50 kilometers above the surface of the Earth",
+   "why": "A telecommand station sends orders. Listening is something else."
+  },
+  {
+   "q": "E1D10",
+   "wrong": "Any amateur station approved by AMSAT",
+   "why": "The space station licensee chooses."
+  },
+  {
+   "q": "E1D11",
+   "wrong": "Only those of Amateur Extra class operators",
+   "why": "Any class, within its own privileges."
+  },
+  {
+   "q": "E1D12",
+   "wrong": "A local repeater or linked repeater station",
+   "why": "Repeaters carry two-way contacts."
+  },
+  {
+   "q": "E1D06",
+   "wrong": "5 watts",
+   "why": "Model craft get 1 watt."
+  }
+ ],
+ "questions": [
+  "E1D01",
+  "E1D03",
+  "E1D04",
+  "E1D05",
+  "E1D06",
+  "E1D10",
+  "E1D11",
+  "E1D12"
+ ]
+}
