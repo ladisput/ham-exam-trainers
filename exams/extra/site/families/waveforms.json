@@ -1,0 +1,82 @@
+{
+ "id": "waveforms",
+ "exam": "extra",
+ "title": "Square waves, true RMS and PEP",
+ "idea": "Any wave is a stack of sine waves, and any wave has a peak, an average and an RMS. Shape decides how they compare.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Wave fact",
+    "Number to know"
+   ],
+   [
+    "Square wave",
+    "Sine plus its odd harmonics"
+   ],
+   [
+    "Unprocessed SSB voice",
+    "PEP is about 2.5 times the average"
+   ],
+   [
+    "True-RMS meter",
+    "Right for any wave shape"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-waveforms",
+  "config": {
+   "presets": [
+    {
+     "q": "E8A01",
+     "tab": "four",
+     "n": 6
+    },
+    {
+     "q": "E8A05",
+     "tab": "rms",
+     "w": "pulse"
+    },
+    {
+     "q": "E8A06",
+     "tab": "pep",
+     "v": "voice"
+    },
+    {
+     "q": "E8A07",
+     "tab": "pep",
+     "v": "punchy"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E8A06",
+   "wrong": "25 to 1",
+   "why": "Ten times too big. Voice peaks are about 2.5 times the average."
+  },
+  {
+   "q": "E8A06",
+   "wrong": "1 to 1",
+   "why": "That is a steady tone. A voice has gaps and peaks."
+  },
+  {
+   "q": "E8A07",
+   "wrong": "Amplifier gain",
+   "why": "Gain raises peak and average together, so the ratio stays put."
+  },
+  {
+   "q": "E8A01",
+   "wrong": "Vector analysis",
+   "why": "Vectors are for phase. Splitting a wave into sines is Fourier."
+  }
+ ],
+ "questions": [
+  "E8A01",
+  "E8A05",
+  "E8A06",
+  "E8A07"
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "id": "vna",
+ "exam": "extra",
+ "title": "Antenna analyzers and S parameters",
+ "idea": "Send a signal into one port and see what bounces back or comes out the other. The two numbers after S say where: out first, then in.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Parameter",
+    "Out at",
+    "In at",
+    "Meaning"
+   ],
+   [
+    "S11",
+    "1",
+    "1",
+    "Input reflection (SWR)"
+   ],
+   [
+    "S21",
+    "2",
+    "1",
+    "Forward gain"
+   ],
+   [
+    "S12",
+    "1",
+    "2",
+    "Reverse"
+   ],
+   [
+    "S22",
+    "2",
+    "2",
+    "Output reflection"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-vna",
+  "config": {
+   "presets": [
+    {
+     "q": "E4B03",
+     "tab": "s",
+     "sp": "S21"
+    },
+    {
+     "q": "E4B04",
+     "tab": "s",
+     "sp": "S11"
+    },
+    {
+     "q": "E4B07",
+     "tab": "s",
+     "sp": "S21"
+    },
+    {
+     "q": "E4B09",
+     "tab": "s",
+     "sp": "S21"
+    },
+    {
+     "q": "E4B11",
+     "tab": "s",
+     "sp": "S11"
+    },
+    {
+     "q": "E4B05",
+     "tab": "cal",
+     "ks": true,
+     "ko": true,
+     "k5": true
+    },
+    {
+     "q": "E4B06",
+     "tab": "load",
+     "r": 150,
+     "fw": 100
+    },
+    {
+     "q": "E9E07",
+     "tab": "load",
+     "r": 100
+    },
+    {
+     "q": "E4A07",
+     "tab": "an",
+     "m": "swr"
+    },
+    {
+     "q": "E4A08",
+     "tab": "an",
+     "m": "swr"
+    },
+    {
+     "q": "E4A11",
+     "tab": "an",
+     "m": "cable"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "S11",
+   "how": "What comes back. Equivalent to SWR."
+  },
+  {
+   "term": "S21",
+   "how": "What gets through. Forward gain."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E4B03",
+   "wrong": "S12",
+   "why": "S12 is backwards: out at 1 from in at 2. Forward is to 2, from 1."
+  },
+  {
+   "q": "E4B05",
+   "wrong": "Short circuit, open circuit, and resonant circuit",
+   "why": "Two right, one wrong. The third is a plain 50-ohm load."
+  },
+  {
+   "q": "E4B06",
+   "wrong": "125 watts",
+   "why": "Subtract the reflected power, don't add it."
+  },
+  {
+   "q": "E4A07",
+   "wrong": "Antenna analyzers automatically tune your antenna for resonance",
+   "why": "It only measures. You do the tuning."
+  },
+  {
+   "q": "E9E07",
+   "wrong": "Characteristic impedance",
+   "why": "That belongs to the line alone. The interaction is the reflection coefficient."
+  }
+ ],
+ "questions": [
+  "E4A07",
+  "E4A08",
+  "E4A11",
+  "E4B03",
+  "E4B04",
+  "E4B05",
+  "E4B06",
+  "E4B07",
+  "E4B09",
+  "E4B11",
+  "E9E07"
+ ]
+}

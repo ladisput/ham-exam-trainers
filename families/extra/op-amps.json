@@ -1,0 +1,145 @@
+{
+ "id": "op-amps",
+ "exam": "extra",
+ "title": "Op-amps: gain set by two resistors",
+ "idea": "An op-amp has enormous gain. Two resistors tame it: the gain is the feedback resistor over the input resistor, and the minus input flips the signal.",
+ "core": {
+  "type": "formula",
+  "text": "Voltage gain = RF / R1",
+  "lines": [
+   "Output = -(RF / R1) x input",
+   "Input impedance very high, output impedance very low"
+  ]
+ },
+ "widget": {
+  "type": "x-op-amps",
+  "config": {
+   "presets": [
+    {
+     "q": "E7G07",
+     "tab": "amp",
+     "r1": 10,
+     "rf": 470,
+     "vin": 0.02
+    },
+    {
+     "q": "E7G10",
+     "tab": "amp",
+     "r1": 1800,
+     "rf": 68000,
+     "vin": 0.1
+    },
+    {
+     "q": "E7G11",
+     "tab": "amp",
+     "r1": 3300,
+     "rf": 47000,
+     "vin": 0.1
+    },
+    {
+     "q": "E7G09",
+     "tab": "amp",
+     "r1": 1000,
+     "rf": 10000,
+     "vin": 0.23
+    },
+    {
+     "q": "E7G02",
+     "tab": "resp",
+     "kind": "cap"
+    },
+    {
+     "q": "E7G06",
+     "tab": "resp",
+     "kind": "open"
+    },
+    {
+     "q": "E7G08",
+     "tab": "resp",
+     "kind": "ideal"
+    },
+    {
+     "q": "E7G05",
+     "tab": "ring",
+     "gq": 2
+    },
+    {
+     "q": "E7G12",
+     "tab": "chip",
+     "off": 1.5
+    },
+    {
+     "q": "E7G03",
+     "tab": "chip",
+     "off": 1.5
+    },
+    {
+     "q": "E7G01",
+     "tab": "chip",
+     "off": 1.5
+    },
+    {
+     "q": "E7G04",
+     "tab": "chip",
+     "off": 1.5
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Input impedance",
+   "how": "Very high"
+  },
+  {
+   "term": "Output impedance",
+   "how": "Very low"
+  }
+ ],
+ "traps": [
+  {
+   "q": "E7G09",
+   "wrong": "2.3 volts",
+   "why": "Right size, wrong sign. The minus input flips it."
+  },
+  {
+   "q": "E7G07",
+   "wrong": "4700",
+   "why": "That multiplies the resistors. Divide them."
+  },
+  {
+   "q": "E7G10",
+   "wrong": "0.03",
+   "why": "Upside down: R1 over RF."
+  },
+  {
+   "q": "E7G01",
+   "wrong": "Very high",
+   "why": "That is the input. The output is very low."
+  },
+  {
+   "q": "E7G02",
+   "wrong": "High-pass filter",
+   "why": "The capacitor cuts the gain at high frequencies, so the lows pass."
+  },
+  {
+   "q": "E7G06",
+   "wrong": "The gain of the amplifier at a filter’s cutoff frequency",
+   "why": "Gain-bandwidth is a frequency: where open-loop gain falls to one."
+  }
+ ],
+ "questions": [
+  "E7G01",
+  "E7G02",
+  "E7G03",
+  "E7G04",
+  "E7G05",
+  "E7G06",
+  "E7G07",
+  "E7G08",
+  "E7G09",
+  "E7G10",
+  "E7G11",
+  "E7G12"
+ ]
+}
