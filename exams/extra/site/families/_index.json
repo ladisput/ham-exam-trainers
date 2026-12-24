@@ -41,6 +41,30 @@
    ]
   },
   {
+   "id": "antenna-basics",
+   "title": "Isotropic radiators, efficiency and ground",
+   "questions": [
+    "E9A01",
+    "E9A04",
+    "E9A05",
+    "E9A08",
+    "E9A09",
+    "E9A10",
+    "E9A11",
+    "E9B07"
+   ]
+  },
+  {
+   "id": "antenna-modeling",
+   "title": "Antenna modeling and the far field",
+   "questions": [
+    "E9B08",
+    "E9B09",
+    "E9B10",
+    "E9B11"
+   ]
+  },
+  {
    "id": "aprs",
    "title": "APRS and packet paths",
    "questions": [
@@ -99,6 +123,17 @@
     "E9A06",
     "E9A07",
     "E9A12"
+   ]
+  },
+  {
+   "id": "dish-yagi",
+   "title": "Dishes, crossed Yagis and parasitic elements",
+   "questions": [
+    "E9D01",
+    "E9D02",
+    "E9D05",
+    "E9D11",
+    "E9D12"
    ]
   },
   {
@@ -327,6 +362,16 @@
    ]
   },
   {
+   "id": "phased-verticals",
+   "title": "Phased verticals",
+   "questions": [
+    "E9C01",
+    "E9C02",
+    "E9C03",
+    "E9E11"
+   ]
+  },
+  {
    "id": "q-bandwidth",
    "title": "Q and bandwidth",
    "questions": [
@@ -347,6 +392,18 @@
     "E5D09",
     "E5D11",
     "E5D12"
+   ]
+  },
+  {
+   "id": "reading-patterns",
+   "title": "Reading antenna patterns (Figures E9-1, E9-2)",
+   "questions": [
+    "E9B01",
+    "E9B02",
+    "E9B03",
+    "E9B04",
+    "E9B05",
+    "E9B06"
    ]
   },
   {
@@ -497,6 +554,15 @@
    ]
   },
   {
+   "id": "takeoff-angle",
+   "title": "Takeoff angle: height, slope and seawater",
+   "questions": [
+    "E9C11",
+    "E9C13",
+    "E9C14"
+   ]
+  },
+  {
    "id": "tep-es-chordal",
    "title": "TEP, sporadic E and chordal hops",
    "questions": [
@@ -591,6 +657,20 @@
     "E2E05",
     "E2E06",
     "E2E07"
+   ]
+  },
+  {
+   "id": "wire-antennas",
+   "title": "Wire antennas by name",
+   "questions": [
+    "E9C04",
+    "E9C05",
+    "E9C06",
+    "E9C07",
+    "E9C08",
+    "E9C09",
+    "E9C10",
+    "E9C12"
    ]
   }
  ]
