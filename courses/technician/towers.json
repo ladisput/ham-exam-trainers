@@ -1,0 +1,83 @@
+{
+ "id": "towers",
+ "minutes": 7,
+ "recap": [
+  "If an antenna falls, no part may come within 10 feet of a power line.",
+  "Never climb without a helper, a harness, a tie-off and training.",
+  "Never climb a crank-up tower unless it's down or locked.",
+  "Never attach an antenna to a utility pole."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "If it falls",
+   "p": [
+    "Masts fall while people are putting them up. Watch where this one lands."
+   ],
+   "scene": "fall",
+   "goal": "Move the mast until it stays 10 feet clear of the line, even if it falls.",
+   "after": "The mast is 40 feet tall, so it needs 50 feet of space. This is the most important picture in the course. Antennas touching power lines kill people every year."
+  },
+  {
+   "t": "pool",
+   "q": "T0B06",
+   "why": "Fall distance plus 10 feet. No shortcuts with formulas."
+  },
+  {
+   "t": "pool",
+   "q": "T0B04",
+   "why": "Look up before you start. Then look again."
+  },
+  {
+   "t": "pool",
+   "q": "T0B09",
+   "why": "The pole is there to hold up high voltage lines. It's also not yours."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "It's a ten minute job, 15 feet up, nothing electrical. Can you climb alone?",
+   "a": [
+    "Yes, if it's quick",
+    "No"
+   ],
+   "c": 1,
+   "why": "If you slip, somebody has to be there to call for help."
+  },
+  {
+   "t": "pool",
+   "q": "T0B03",
+   "why": "Never means never."
+  },
+  {
+   "t": "say",
+   "h": "Dressed for it",
+   "p": [
+    "Before anyone climbs: **training** in how to do it, a proper **climbing harness**, and being **tied off** to the tower the whole time, even while moving."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T0B02",
+   "why": "All three."
+  },
+  {
+   "t": "say",
+   "h": "Two odd bits of hardware",
+   "p": [
+    "A **crank-up tower** slides into itself like a telescope. If the cable slips while you're on it, the sections come down like scissors. Climb it only fully lowered, or with safety locks in place.",
+    "A **turnbuckle** tightens the wires (guy lines) that hold a tower up. A loop of safety wire through it stops vibration from slowly unscrewing it."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T0B07",
+   "why": "Down, or locked."
+  },
+  {
+   "t": "pool",
+   "q": "T0B05",
+   "why": "It keeps vibration from loosening it. It wouldn't hold the guy line by itself."
+  }
+ ]
+}

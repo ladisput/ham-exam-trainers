@@ -1,0 +1,138 @@
+{
+ "id": "line-of-sight",
+ "minutes": 7,
+ "recap": [
+  "VHF and UHF travel mostly in straight lines. The radio horizon is a bit past the visual one, because the air bends the waves slightly.",
+  "Signals can bend over a sharp ridge (knife-edge diffraction) or bounce off buildings.",
+  "Leaves absorb UHF. Rain absorbs microwaves. Neither bothers 6 and 10 meters."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Raise the antenna",
+   "p": [
+    "VHF and UHF signals go nearly straight, and the Earth curves away beneath them."
+   ],
+   "scene": "horizon",
+   "goal": "Reach your friend, 20 miles away.",
+   "after": "Height is everything on VHF and UHF. That is why repeaters live on hills."
+  },
+  {
+   "t": "say",
+   "h": "A little farther than you can see",
+   "p": [
+    "Did you notice that the radio always reached a bit past the visual line? The air is thinner higher up, and that bends radio waves **slightly** downward.",
+    "So they follow the curve for a while. Bending like this is called **refraction**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3C11",
+   "why": "The atmosphere refracts them. Nothing travels faster than light."
+  },
+  {
+   "t": "say",
+   "h": "Past the ridge",
+   "p": [
+    "When a wave meets a sharp edge, such as a mountain ridge, a little of it bends down the far side. That's **knife-edge diffraction**. You may get a weak signal where there should be none."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3C05",
+   "why": "The sharp edge does the bending."
+  },
+  {
+   "t": "play",
+   "h": "The building is in the way",
+   "p": [
+    "You have a beam antenna, and a tall office block stands right in front of you."
+   ],
+   "scene": "path",
+   "goal": "Find a way to reach the repeater.",
+   "after": "A beam can be aimed at anything that reflects: a building, a water tower, a cliff.",
+   "cfg": {
+    "label": "Point your beam",
+    "btn": "Try it",
+    "routes": [
+     {
+      "name": "Straight at it",
+      "nodes": [
+       [
+        "ht",
+        "You"
+       ],
+       [
+        "house",
+        "Office|block"
+       ],
+       [
+        "tower",
+        "Repeater"
+       ]
+      ],
+      "stop": 1,
+      "note": "The building soaks it up."
+     },
+     {
+      "name": "Off the water tower",
+      "nodes": [
+       [
+        "ht",
+        "You"
+       ],
+       [
+        "tower",
+        "Water|tower"
+       ],
+       [
+        "tower",
+        "Repeater"
+       ]
+      ],
+      "note": "It bounces off the tank and gets there."
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T3A05",
+   "why": "Find a reflection. Raising your SWR never helped anyone."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You can always reach the repeater from your yard in winter. By July, it's scratchy. What changed?",
+   "a": [
+    "The summer heat",
+    "The leaves on the trees"
+   ],
+   "c": 1,
+   "why": "Leaves are full of water, and water absorbs UHF. In winter there's nothing between you and the hill but sticks."
+  },
+  {
+   "t": "pool",
+   "q": "T3A02",
+   "why": "Leaves absorb the signal."
+  },
+  {
+   "t": "say",
+   "h": "What about rain?",
+   "p": [
+    "At microwave frequencies the waves are about the size of raindrops, so **rain** and snow eat them up. Satellite TV cuts out in a storm for that reason.",
+    "On 10 and 6 meters, a wave is longer than a car. It doesn't notice a raindrop."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3A07",
+   "why": "Precipitation, meaning rain and snow."
+  },
+  {
+   "t": "pool",
+   "q": "T3A12",
+   "why": "Little effect."
+  }
+ ]
+}

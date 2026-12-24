@@ -1,0 +1,128 @@
+{
+ "id": "grounding",
+ "minutes": 8,
+ "recap": [
+  "Lightning grounds should be short, direct and without sharp bends.",
+  "The arrester goes on a grounded panel where the feed line enters the building.",
+  "Bond all ground rods together. A tower gets an eight foot rod at each leg.",
+  "For RF bonding, use flat copper strap. Local electrical codes set grounding rules."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Give lightning the easy way out",
+   "p": [
+    "A strike hits the mast. Where does it go?"
+   ],
+   "scene": "bolt",
+   "goal": "Find the ground wire that lightning will follow all the way down.",
+   "after": "Lightning is in such a hurry that it won't take corners. Give it a straight path or it makes its own."
+  },
+  {
+   "t": "pool",
+   "q": "T0B01",
+   "why": "Short and direct. A drip loop is good for rain and terrible for lightning."
+  },
+  {
+   "t": "pool",
+   "q": "T0B10",
+   "why": "No sharp bends, however tidy they look."
+  },
+  {
+   "t": "say",
+   "h": "It follows the coax, too",
+   "p": [
+    "Your feed line runs from the antenna straight into your house. So it needs a **lightning arrester**, a part that passes your signal but sends a big surge to ground."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Where should it go?",
+   "p": [],
+   "scene": "gap",
+   "goal": "Put the arrester in the right place.",
+   "after": "Stop it at the door, on a metal panel that is connected to the ground outside.",
+   "cfg": {
+    "nodes": [
+     [
+      "ant",
+      "Antenna"
+     ],
+     [
+      "house",
+      "Wall of|the house"
+     ],
+     [
+      "rig",
+      "Radio"
+     ]
+    ],
+    "part": "The arrester",
+    "gaps": [
+     "Right, just where the line comes in, on a grounded panel.",
+     "Too late. The surge is already inside with you."
+    ],
+    "right": 0
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T0A07",
+   "why": "A grounded panel, near where the lines enter."
+  },
+  {
+   "t": "say",
+   "h": "One ground, not several",
+   "p": [
+    "A house may have a ground rod for the power, one for the antenna and one for the phone line. In a strike, each could be at a different voltage, and the difference goes through your equipment.",
+    "So **bond** them: join them all with heavy wire or strap."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T0A09",
+   "why": "Bonded together, they all rise and fall as one."
+  },
+  {
+   "t": "say",
+   "h": "Grounding a tower",
+   "p": [
+    "One rod isn't enough. Each leg gets its own **eight foot rod**, and every rod is bonded to the tower and to the other rods."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T0B08",
+   "why": "One per leg, eight feet, all connected."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Who decides how your tower has to be grounded?",
+   "a": [
+    "The FCC",
+    "Your local electrical code",
+    "The company that made it"
+   ],
+   "c": 1,
+   "why": "The FCC cares about your signal. Your town cares about your wiring."
+  },
+  {
+   "t": "pool",
+   "q": "T0B11",
+   "why": "Local electrical codes."
+  },
+  {
+   "t": "say",
+   "h": "Why strap is flat",
+   "p": [
+    "Radio signals travel along the surface of a conductor. A **flat copper strap** has a lot of surface and very little inductance, so it works better than round wire for connecting equipment."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T4A08",
+   "why": "Flat copper strap."
+  }
+ ]
+}

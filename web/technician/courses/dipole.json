@@ -1,0 +1,79 @@
+{
+ "id": "dipole",
+ "minutes": 7,
+ "recap": [
+  "Shorter antenna, higher resonant frequency.",
+  "A quarter wave on 2 meters is about 19 inches.",
+  "A dipole sends best broadside, off the sides of the wire, not the ends.",
+  "Loading adds inductors to make a short antenna act longer."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The part that matters most",
+   "p": [
+    "Hams have a saying: put your money in the antenna. A good one beats a more expensive radio every time.",
+    "An antenna works best when its length fits the wave, the way a guitar string has one note it likes."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Cut it to fit",
+   "p": [
+    "The blue curve shows which frequency this antenna answers to."
+   ],
+   "scene": "antlen",
+   "goal": "Trim this whip until it's in tune with the 2 meter band.",
+   "after": "About 19 inches. That's a quarter of a 2 meter wave, which is why you see that length on so many cars."
+  },
+  {
+   "t": "pool",
+   "q": "T9A08",
+   "why": "A quarter of the wavelength, and in tune: resonant."
+  },
+  {
+   "t": "pool",
+   "q": "T9A05",
+   "why": "Shorter string, higher note. The others all make it act longer."
+  },
+  {
+   "t": "say",
+   "h": "The simplest antenna of all",
+   "p": [
+    "Take a wire half a wavelength long and feed it in the middle. That's a **half-wave dipole**. Hams have used them for a century, and you can make one in an afternoon.",
+    "But it matters which way you hang it."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Which way is it facing?",
+   "p": [
+    "You are looking down from above. The shaded shape shows where the signal goes."
+   ],
+   "scene": "aim",
+   "goal": "Turn the wire so your friend gets the strongest signal.",
+   "after": "The shape is a figure eight, coming off the **sides** of the wire. The word for that is **broadside**. The ends are nearly silent."
+  },
+  {
+   "t": "pool",
+   "q": "T9A10",
+   "why": "Off the sides. The ends are the weakest direction."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "A quarter wave on the 10 meter band is about 8 feet long. You want it on your car, but shorter. What can you do?",
+   "a": [
+    "Nothing, it won't work",
+    "Add a coil of wire partway up"
+   ],
+   "c": 1,
+   "why": "A coil in the antenna makes it act longer than it is. Look for the lump on short whips."
+  },
+  {
+   "t": "pool",
+   "q": "T9A02",
+   "why": "Loading means adding inductors, the coils from unit 6. It lengthens it **electrically**, not with a tape measure."
+  }
+ ]
+}

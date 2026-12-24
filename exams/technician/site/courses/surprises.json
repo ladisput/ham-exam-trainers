@@ -1,0 +1,124 @@
+{
+ "id": "surprises",
+ "minutes": 7,
+ "recap": [
+  "Sporadic E: sudden strong signals on 10, 6 and 2 meters from beyond the horizon.",
+  "Tropospheric ducting: VHF and UHF out to about 300 miles, caused by a temperature inversion.",
+  "Aurora: raspy, distorted signals. Meteor scatter: best on 6 meters."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "When the rules bend",
+   "p": [
+    "VHF stops at the horizon. Except on the days when it doesn't. These surprises are what keep some hams glued to 6 meters all summer."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Trap a signal",
+   "p": [],
+   "scene": "duct",
+   "goal": "Find the weather that carries your signal 300 miles.",
+   "after": "Usually the air gets colder as you climb. When a warm layer sits on top of cool air, that's a **temperature inversion**, and signals get trapped beneath it."
+  },
+  {
+   "t": "pool",
+   "q": "T3C08",
+   "why": "A temperature inversion, warm air over cool."
+  },
+  {
+   "t": "pool",
+   "q": "T3C06",
+   "why": "This happens in the **troposphere**, the air we live in. So: tropospheric ducting, about 300 miles."
+  },
+  {
+   "t": "say",
+   "h": "Clouds you can't see",
+   "p": [
+    "In summer, thin patches in a layer called the **E region** suddenly become strong mirrors. A station 1,000 miles away booms in on 6 meters, and an hour later it's gone.",
+    "Now and then, here and there. That is what sporadic means: **sporadic E**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3C04",
+   "why": "Occasional, strong, beyond the horizon: sporadic E."
+  },
+  {
+   "t": "say",
+   "h": "Off the northern lights",
+   "p": [
+    "When the aurora is out, VHF signals can bounce off that too. The moving curtain tears them up, so voices come back as a rasp. Morse works better."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3C03",
+   "why": "Raspy and distorted. You'd point your antenna north, not west."
+  },
+  {
+   "t": "say",
+   "h": "Off a shooting star",
+   "p": [
+    "A burning meteor leaves a trail of charged gas for a second or so. That's enough to bounce a signal off. **6 meters** works best."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3C07",
+   "why": "6 meters, the lowest of the choices."
+  },
+  {
+   "t": "play",
+   "h": "What are you hearing?",
+   "p": [],
+   "scene": "sort",
+   "goal": "Name the surprise from its clue.",
+   "after": "Learn the clue words. The exam uses the same ones.",
+   "cfg": {
+    "hint": "Raspy is the aurora. 300 miles on a regular basis is ducting. Sudden and strong is sporadic E.",
+    "bins": [
+     [
+      "d",
+      "Ducting"
+     ],
+     [
+      "e",
+      "Sporadic E"
+     ],
+     [
+      "a",
+      "Aurora"
+     ],
+     [
+      "m",
+      "Meteors"
+     ]
+    ],
+    "items": [
+     [
+      "A raspy, buzzing voice",
+      "a"
+     ],
+     [
+      "Warm air sitting on cool air",
+      "d"
+     ],
+     [
+      "Suddenly strong on 6 meters, then gone",
+      "e"
+     ],
+     [
+      "A burst that lasts one second",
+      "m"
+     ],
+     [
+      "Regular contacts 300 miles away",
+      "d"
+     ]
+    ]
+   }
+  }
+ ]
+}

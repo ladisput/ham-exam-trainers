@@ -206,13 +206,13 @@ changes the other exams' sites, and two people can build different pages without
 Older widgets: each is a function in the `WIDGETS` registry in `app/template.html`: `WIDGETS[type](el, config, family)` fills
 the card `el`. A page whose widget type isn't built yet shows no widget card.
 
-## The course (approved 2026-12-24; units go live as they are finished)
+## The course (approved 2026-12-24; all 11 units built the same day)
 
 A guided path for someone who knows nothing: units, short lessons that mix teaching with questions, unit checkpoints, then the
 existing mock exams. An exam has a course when `courses/<exam>/_course.json` exists; only then does `site.py build` add `app/course/`.
 
 - `_course.json` is the map: `units` of `lessons` (`id`, `title`, `questions`, optional `page` = the family page offered at the end).
-  Every pool question is in exactly one lesson; `site.py check` enforces it. `preview` is the note shown on the course home.
+  Every pool question is in exactly one lesson; `site.py check` enforces it. An optional `preview` is a "Being built" note on the course home.
 - `courses/<exam>/<lesson>.json` is a written lesson: `minutes`, `recap`, and `steps`, one idea per screen:
   `say` (`h`, `p`, optional `formula` or `table`), `play` (a hands-on `scene` with a `goal` and an `after`), `ask` (`kind` guess or
   check: our own question, labelled as not on the exam) and `pool` (a real exam question, `why` shown after answering).

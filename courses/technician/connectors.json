@@ -1,0 +1,135 @@
+{
+ "id": "connectors",
+ "minutes": 7,
+ "recap": [
+  "PL-259 is common on HF and VHF. Type N is the choice above 400 MHz.",
+  "None of them are waterproof outdoors. Tape them all.",
+  "Moisture is what kills coax. Sunlight cracks the jacket and lets it in.",
+  "Use rosin-core solder, never acid-core. A bad joint looks rough or lumpy."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Three connectors you'll meet",
+   "p": [],
+   "scene": "cards",
+   "goal": "Open all three.",
+   "after": "Each one screws or twists onto the end of a coax cable.",
+   "cfg": {
+    "cards": [
+     [
+      "PL-259",
+      "screws on",
+      "The everyday one",
+      "Fat and simple. Found on most HF and VHF radios. It gets lossy at higher frequencies."
+     ],
+     [
+      "BNC",
+      "push and twist",
+      "The quick one",
+      "Clicks on with a quarter turn. That twist is called a bayonet. Common on test gear and older handhelds."
+     ],
+     [
+      "Type N",
+      "screws on",
+      "The precise one",
+      "Built for higher frequencies. The one to choose above 400 MHz."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T9B07",
+   "why": "HF and VHF. It isn't watertight, and the bayonet type is the BNC."
+  },
+  {
+   "t": "pool",
+   "q": "T9B06",
+   "why": "Above 400 MHz: Type N."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "What ruins more coax than anything else?",
+   "a": [
+    "Too much power",
+    "Water",
+    "Squirrels"
+   ],
+   "c": 1,
+   "why": "Squirrels do try. But once water gets under the jacket, it creeps along the shield for yards and the cable is finished."
+  },
+  {
+   "t": "pool",
+   "q": "T7C09",
+   "why": "Moisture."
+  },
+  {
+   "t": "pool",
+   "q": "T9B01",
+   "why": "All of them, every time. Wrap the joint well past both ends."
+  },
+  {
+   "t": "say",
+   "h": "The sun does the opening",
+   "p": [
+    "Most outdoor coax is black for a reason. The black in the plastic blocks **ultraviolet light**. Without it, sunlight makes the jacket brittle, it cracks, and in comes the rain."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7C10",
+   "why": "UV cracks the jacket and water does the rest."
+  },
+  {
+   "t": "play",
+   "h": "Solder or not?",
+   "p": [],
+   "scene": "sort",
+   "goal": "Which of these are signs of a good job?",
+   "after": "Rosin helps the solder stick to metal and then sits there harmlessly. Acid keeps eating the wire for years.",
+   "cfg": {
+    "hint": "Good joints look smooth, and good solder doesn't eat the metal.",
+    "bins": [
+     [
+      "g",
+      "Good"
+     ],
+     [
+      "b",
+      "Bad"
+     ]
+    ],
+    "items": [
+     [
+      "Rosin-core solder",
+      "g"
+     ],
+     [
+      "A lumpy, dull joint",
+      "b"
+     ],
+     [
+      "Acid-core solder from the plumbing aisle",
+      "b"
+     ],
+     [
+      "A smooth, shiny joint",
+      "g"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T7D08",
+   "why": "Acid-core is for pipes."
+  },
+  {
+   "t": "pool",
+   "q": "T7D09",
+   "why": "Rough or lumpy. The solder never flowed properly. That's called a **cold joint**."
+  }
+ ]
+}

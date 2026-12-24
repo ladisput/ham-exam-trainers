@@ -136,7 +136,7 @@ async def main():
     async with async_playwright() as p:
       b=await p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'))
       pool={q['id']:q for q in json.load(open(ROOT+'/web/technician/pool.json'))['qs']}
-      gate=asyncio.Semaphore(4)
+      gate=asyncio.Semaphore(6)
       async def go(k,u):
         async with gate: await unit(b,u,only,pool,dark,k==0 and not only)
       await asyncio.gather(*[go(k,u) for k,(_,u) in enumerate(units)])

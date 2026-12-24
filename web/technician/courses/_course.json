@@ -2,7 +2,6 @@
  "id": "technician-course",
  "exam": "technician",
  "title": "Technician course",
- "preview": "Units 1 to 7 are ready. The rest of the map shows what is coming.",
  "units": [
   {
    "id": "waves",
@@ -736,7 +735,9 @@
       "T9A08",
       "T9A02"
      ],
-     "page": "antenna-length"
+     "page": "antenna-length",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "polarization",
@@ -748,7 +749,9 @@
       "T3A04",
       "T3A09"
      ],
-     "page": "polarization"
+     "page": "polarization",
+     "built": true,
+     "minutes": 6
     },
     {
      "id": "gain",
@@ -760,7 +763,9 @@
       "T9A07",
       "T9A09",
       "T9A11"
-     ]
+     ],
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "coax",
@@ -775,7 +780,9 @@
       "T7C07",
       "T7C11"
      ],
-     "page": "coax-connectors"
+     "page": "coax-connectors",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "swr",
@@ -789,7 +796,9 @@
       "T9B04",
       "T9B09"
      ],
-     "page": "swr"
+     "page": "swr",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "connectors",
@@ -803,7 +812,9 @@
       "T7D08",
       "T7D09"
      ],
-     "page": "coax-connectors"
+     "page": "coax-connectors",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "test-gear",
@@ -816,7 +827,9 @@
       "T4A02",
       "T4A05"
      ],
-     "page": "swr"
+     "page": "swr",
+     "built": true,
+     "minutes": 7
     }
    ]
   },
@@ -836,7 +849,9 @@
       "T3A07",
       "T3A12"
      ],
-     "page": "weather-terrain"
+     "page": "weather-terrain",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "multipath",
@@ -847,7 +862,9 @@
       "T3A08",
       "T3A10"
      ],
-     "page": "multipath-fading"
+     "page": "multipath-fading",
+     "built": true,
+     "minutes": 6
     },
     {
      "id": "ionosphere",
@@ -859,7 +876,9 @@
       "T3C09",
       "T3C10"
      ],
-     "page": "which-propagation"
+     "page": "which-propagation",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "surprises",
@@ -871,7 +890,9 @@
       "T3C07",
       "T3C08"
      ],
-     "page": "which-propagation"
+     "page": "which-propagation",
+     "built": true,
+     "minutes": 7
     }
    ]
   },
@@ -891,7 +912,9 @@
       "T6A10",
       "T6A11"
      ],
-     "page": "power-and-batteries"
+     "page": "power-and-batteries",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "electrical-safety",
@@ -906,7 +929,9 @@
       "T0A08",
       "T0A10",
       "T0A11"
-     ]
+     ],
+     "built": true,
+     "minutes": 9
     },
     {
      "id": "grounding",
@@ -920,7 +945,9 @@
       "T0B10",
       "T0B11"
      ],
-     "page": "grounding-lightning"
+     "page": "grounding-lightning",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "towers",
@@ -933,7 +960,9 @@
       "T0B06",
       "T0B07",
       "T0B09"
-     ]
+     ],
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "exposure-1",
@@ -946,7 +975,9 @@
       "T0C07",
       "T0C12"
      ],
-     "page": "rf-exposure"
+     "page": "rf-exposure",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "exposure-2",
@@ -960,7 +991,9 @@
       "T0C11",
       "T0C13"
      ],
-     "page": "rf-exposure"
+     "page": "rf-exposure",
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "interference",
@@ -974,7 +1007,9 @@
       "T7B08",
       "T7B09"
      ],
-     "page": "interference-whose-fix"
+     "page": "interference-whose-fix",
+     "built": true,
+     "minutes": 8
     }
    ]
   },
@@ -993,7 +1028,9 @@
       "T2C08",
       "T2C10",
       "T2C11"
-     ]
+     ],
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "emergencies",
@@ -1005,7 +1042,9 @@
       "T2C12",
       "T1A10"
      ],
-     "page": "races-vs-ares"
+     "page": "races-vs-ares",
+     "built": true,
+     "minutes": 6
     },
     {
      "id": "satellites-1",
@@ -1017,7 +1056,9 @@
       "T8B04",
       "T8B08",
       "T8B10"
-     ]
+     ],
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "satellites-2",
@@ -1032,7 +1073,9 @@
       "T8B09",
       "T8B11",
       "T8B12"
-     ]
+     ],
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "contests-hunts",
@@ -1043,7 +1086,9 @@
       "T8C03",
       "T8C04",
       "T8C05"
-     ]
+     ],
+     "built": true,
+     "minutes": 7
     }
    ]
   }

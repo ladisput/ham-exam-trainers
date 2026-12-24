@@ -1,0 +1,169 @@
+{
+ "id": "interference",
+ "minutes": 8,
+ "recap": [
+  "Overload, harmonics and spurious signals can all cause interference.",
+  "A nearby receiver may simply be unable to reject your strong signal. A filter at that receiver helps.",
+  "If a neighbor complains, first make sure your own station is clean.",
+  "A band-reject filter keeps a strong FM broadcast station out of your 2 meter radio."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A knock at the door",
+   "p": [
+    "It's Saturday evening. You were on the air."
+   ],
+   "scene": "talk",
+   "goal": "Keep the peace.",
+   "after": "Check your own station first, then help with theirs. Being kind about it solves more cases than any filter.",
+   "cfg": {
+    "freq": "Your front door",
+    "turns": [
+     {
+      "who": "Neighbor",
+      "hear": "Your radio is coming out of my TV!"
+     },
+     {
+      "pick": [
+       "\"That's your TV's fault.\"",
+       "\"I'm sorry. Let me see if it's on my TV too.\"",
+       "\"I'll call the FCC right away.\""
+      ],
+      "c": 1,
+      "no": [
+       "It might even be true. But you don't know yet, and now they're angry.",
+       "",
+       "No need. The FCC expects you to start by checking your own station."
+      ]
+     },
+     {
+      "who": "You, later",
+      "hear": "Your own TV is perfect, on the same channel."
+     },
+     {
+      "pick": [
+       "\"Mine is fine. Can I help find out why yours isn't?\"",
+       "\"Then it isn't my problem.\""
+      ],
+      "c": 0,
+      "no": [
+       "",
+       "Technically you may be right. You still live next door."
+      ]
+     },
+     {
+      "who": "Neighbor",
+      "hear": "Sure. Come in, it's this old antenna on the roof."
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T7B06",
+   "why": "First your own station and your own TV."
+  },
+  {
+   "t": "say",
+   "h": "Three ways to cause trouble",
+   "p": [
+    "**Fundamental overload**: your signal is clean but so strong nearby that it swamps another receiver.",
+    "**Harmonics**: extra signals at two, three or more times your frequency.",
+    "**Spurious emissions**: other junk your transmitter shouldn't be making."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7B03",
+   "why": "All three."
+  },
+  {
+   "t": "pool",
+   "q": "T7B02",
+   "why": "That's overload. The receiver can't keep a strong signal out, even one on another frequency."
+  },
+  {
+   "t": "play",
+   "h": "Where does the filter go?",
+   "p": [],
+   "scene": "gap",
+   "goal": "Protect this neighbor's radio from your signal.",
+   "after": "Your signal comes in through their antenna, so block it before it reaches the radio.",
+   "cfg": {
+    "nodes": [
+     [
+      "rig",
+      "Your radio"
+     ],
+     [
+      "ant",
+      "Your|antenna"
+     ],
+     [
+      "ant",
+      "Their|antenna"
+     ],
+     [
+      "tv",
+      "Their|receiver"
+     ]
+    ],
+    "part": "The filter",
+    "gaps": [
+     "That would block the signal you mean to send.",
+     "That's the open air. Nothing to attach it to.",
+     "Right. It keeps your signal out and lets theirs through."
+    ],
+    "right": 2
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T7B05",
+   "why": "At the receiver that's having trouble."
+  },
+  {
+   "t": "say",
+   "h": "Cable TV is different",
+   "p": [
+    "Cable signals travel inside a sealed coax. If yours gets in, there must be a leak. Usually it's a loose or badly fitted **connector**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7B09",
+   "why": "Check the connectors first. Filters come later."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Now the other way round. Your 2 meter radio is overwhelmed by a big FM music station down the road. What would help?",
+   "a": [
+    "A filter that blocks the FM broadcast band",
+    "A stronger amplifier",
+    "A longer antenna"
+   ],
+   "c": 0,
+   "why": "Take out the thing you don't want, and the radio can hear again."
+  },
+  {
+   "t": "pool",
+   "q": "T7B07",
+   "why": "Band-**reject**: it rejects that band. A preamplifier would make things worse."
+  },
+  {
+   "t": "say",
+   "h": "And if the noise comes from them?",
+   "p": [
+    "Plasma TVs, grow lights and cheap chargers can bury your radio in noise. FCC rules don't allow a device to cause harmful interference to you.",
+    "Mention that politely. First help them find out which device it is, and make sure your own station is in order."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7B08",
+   "why": "All of it: work together, be polite, keep your own station right."
+  }
+ ]
+}

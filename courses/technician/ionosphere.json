@@ -1,0 +1,74 @@
+{
+ "id": "ionosphere",
+ "minutes": 7,
+ "recap": [
+  "The ionosphere is a high layer that bends HF back to Earth. That's how signals cross oceans.",
+  "UHF and most VHF goes straight through, so it stops at the horizon.",
+  "10 and 6 meters can open up when there are many sunspots.",
+  "Best for 10 meters: dawn to shortly after sunset, in years of high sunspot activity."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Come back down",
+   "p": [
+    "Try the bands on a quiet day first."
+   ],
+   "scene": "sky",
+   "goal": "Get a 10 meter signal to come back to Earth.",
+   "after": "That needed sunspots. The sun charges up a layer of the high atmosphere, and the more active the sun is, the higher the frequency that layer can turn around."
+  },
+  {
+   "t": "say",
+   "h": "The mirror in the sky",
+   "p": [
+    "That layer is the **ionosphere**. It starts about 40 miles up, where sunlight knocks electrons loose from the air.",
+    "HF bends back down. UHF is too high in frequency, and flies right through."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3A11",
+   "why": "The **iono**sphere. The electrosphere is made up."
+  },
+  {
+   "t": "pool",
+   "q": "T3C01",
+   "why": "The ionosphere doesn't send UHF back. It has nothing to do with strength or law."
+  },
+  {
+   "t": "pool",
+   "q": "T3C02",
+   "why": "Long distance by ionosphere is HF's great trick. HF antennas are bigger and there is more static."
+  },
+  {
+   "t": "say",
+   "h": "The sun has seasons",
+   "p": [
+    "Sunspots come and go in a cycle of about **11 years**. Near the peak, there's a part of the ionosphere, called the **F region**, that can even turn 10 and 6 meters around.",
+    "In those years, a Technician with a small radio can talk with Europe on 10 meters."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3C10",
+   "why": "6 and 10 meters. The others are too high in frequency."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "The layer is charged by sunlight. When would 10 meters work best?",
+   "a": [
+    "The middle of the night",
+    "During the day"
+   ],
+   "c": 1,
+   "why": "Daytime, while the sun is charging it. It lasts a little while after sunset, then fades."
+  },
+  {
+   "t": "pool",
+   "q": "T3C09",
+   "why": "Daylight hours plus a bit, and lots of sunspots. Both halves have to be right."
+  }
+ ]
+}

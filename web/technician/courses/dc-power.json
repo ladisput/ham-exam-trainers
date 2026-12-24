@@ -1,0 +1,98 @@
+{
+ "id": "dc-power",
+ "minutes": 7,
+ "recap": [
+  "A 50 watt mobile radio needs 13.8 volts at about 12 amps.",
+  "Use short, heavy wire so the voltage doesn't sag when you transmit.",
+  "Battery hours = amp-hours ÷ average current.",
+  "In a car, the negative lead goes to the battery's chassis ground. Carbon-zinc batteries can't be recharged."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "A radio sends out 50 watts. How much power does it take in while doing that?",
+   "a": [
+    "Exactly 50 watts",
+    "About 160 watts",
+    "About 10 watts"
+   ],
+   "c": 1,
+   "why": "No radio turns everything into signal. The rest comes out as heat, which is why there are fins on the back."
+  },
+  {
+   "t": "say",
+   "h": "Do the math",
+   "p": [
+    "Most radios run on 13.8 volts, the voltage of a car with the engine running. 160 watts ÷ 13.8 volts is roughly **12 amps**.",
+    "So a supply that can only give 4 amps won't do."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T4A01",
+   "why": "13.8 volts, 12 amps. 24 volts would wreck it."
+  },
+  {
+   "t": "play",
+   "h": "Don't starve the radio",
+   "p": [
+    "Pick a wire and decide how long it is."
+   ],
+   "scene": "drop",
+   "goal": "Get at least 13.3 volts to the radio while it's transmitting.",
+   "after": "Every wire has a little resistance. At 12 amps, that little bit costs real voltage. **Short and thick** wins."
+  },
+  {
+   "t": "pool",
+   "q": "T4A03",
+   "why": "Less resistance, less voltage lost when the current is high."
+  },
+  {
+   "t": "say",
+   "h": "In a car",
+   "p": [
+    "The positive lead goes to the battery, through a fuse. The **negative** lead goes to the spot where the battery itself is grounded to the car's body.",
+    "Any other bolt might have paint or rust under it, and can bring engine noise into your radio."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T4A11",
+   "why": "The battery's own chassis ground. \"Any metal part\" is the trap."
+  },
+  {
+   "t": "play",
+   "h": "Will it last all day?",
+   "p": [
+    "Batteries are rated in amp-hours: how many amps, for how many hours."
+   ],
+   "scene": "batt",
+   "goal": "Find a setup that runs at least 10 hours without the giant battery.",
+   "after": "Amp-hours divided by amps gives hours. Use the **average** current, since you listen far more than you talk."
+  },
+  {
+   "t": "pool",
+   "q": "T4A09",
+   "why": "Amp-hours ÷ average current."
+  },
+  {
+   "t": "say",
+   "h": "Which ones can you refill?",
+   "p": [
+    "**Lead-acid** (in your car), **lithium-ion** (in your phone) and **nickel-metal hydride** all recharge. So does nickel-cadmium.",
+    "The cheap **carbon-zinc** cell in a TV remote doesn't. Never try."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6A10",
+   "why": "All three recharge."
+  },
+  {
+   "t": "pool",
+   "q": "T6A11",
+   "why": "Carbon-zinc is used once."
+  }
+ ]
+}
