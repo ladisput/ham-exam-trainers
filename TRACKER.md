@@ -71,6 +71,8 @@ Families already built on a calculator, ladder, triangle, circuit or band chart 
 | # | Exam | Page | Status |
 |---|---|---|---|
 | R1 | Technician | Abbreviations glossary (`references/technician/abbreviations.json`), plus the reusable reference-page type | done |
+| R2 | General | Abbreviations glossary (`references/general/abbreviations.json`) | done |
+| R3 | Extra | Abbreviations glossary (`references/extra/abbreviations.json`) | done |
 
 ## General
 
@@ -172,6 +174,7 @@ All 599 questions are in a family (none in more than two). Question lists and ea
 
 ## Log
 
+- 2026-12-24 (R2, R3): abbreviations glossaries for General and Extra (Brooke's ask; replaces the 2026-11-24 "Technician only"). Band buttons now count plurals, and a glossary group can take `only` (see SPEC.md). The template change does nothing on Technician. After merge: republish General and Extra with their new `references/` files.
 - 2026-12-24 (Extra family map): 88 families covering all 599 questions. Pool still current: 4th errata, Feb 4 2026. New widgets now live in their own files (`app/widgets/`, see SPEC.md) and go only into the exams that use them, so Extra batches leave the Technician and General sites unchanged. New check: `tools/test_presets.py`.
 - 2026-12-04 (General finished): PRs #19, #20, #21 and #22 merged in order. Republished from main: General v7 (all 53 family pages), Technician v17, Extra v11 (template changed). General is still not on the public website (Brooke's call, 2026-11-18).
 - 2026-12-04 (General batch 11, PR general-batch11, built on general-batch10): Mobile, battery and solar power; exams, VEs and upgrades; remote operation, third party and ITU regions. All 53 General families are now built. New widgets: `power-bench` (solar cells in series and parallel at 0.5 V each, sun, series diode, charge controller for LiFePO4; lead-acid 10.5 V floor and internal resistance vs. current; a car with battery/alternator/aux socket, heavy or thin wire, and noise sources), `ve-timeline` (CSCE and /AG along a day slider with the 365-day mark; expired license credit and the 2-year grace period; who can be a VE and what they may give), `whose-rules` (remote control across borders, third-party traffic, 10 m repeater relay and automatic digital stations, ITU regions). Remote and third party got a hands-on situation builder instead of the planned plain scenario. Every preset clicked headless in light and dark at 390 px.

@@ -1,0 +1,11 @@
+{
+ "exam": "general",
+ "references": [
+  {
+   "id": "abbreviations",
+   "title": "Abbreviations",
+   "kind": "glossary",
+   "idea": "Every abbreviation in the General pool, grouped with the ones it gets mixed up with."
+  }
+ ]
+}

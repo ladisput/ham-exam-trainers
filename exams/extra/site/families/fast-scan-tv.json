@@ -1,0 +1,118 @@
+{
+ "id": "fast-scan-tv",
+ "exam": "extra",
+ "title": "Fast-scan and digital TV",
+ "idea": "Fast-scan TV is a moving picture drawn line by line. Analog TV saves space with a trimmed sideband; digital TV spends some of its bits on error correction.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Clue in the question",
+    "Answer"
+   ],
+   [
+    "Lines in an NTSC frame",
+    "525"
+   ],
+   [
+    "Interlaced",
+    "Odd lines in one field, even lines in the next"
+   ],
+   [
+    "Vestigial sideband",
+    "One full sideband plus a piece of the other"
+   ],
+   [
+    "Coding rate 3/4",
+    "3 parts data, 1 part (25%) error correction"
+   ],
+   [
+    "DVB-T modulation",
+    "QAM and QPSK"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-fast-scan-tv",
+  "config": {
+   "presets": [
+    {
+     "q": "E2B03",
+     "tab": "scan",
+     "n": 350
+    },
+    {
+     "q": "E2B02",
+     "tab": "scan",
+     "n": 525
+    },
+    {
+     "q": "E2B06",
+     "tab": "vsb",
+     "lo": 0.75
+    },
+    {
+     "q": "E2B05",
+     "tab": "vsb",
+     "lo": 0.75
+    },
+    {
+     "q": "E2B01",
+     "tab": "dig",
+     "rate": "3/4"
+    },
+    {
+     "q": "E2B07",
+     "tab": "dig",
+     "mod": "q16"
+    },
+    {
+     "q": "E2B08",
+     "tab": "chan",
+     "ch": 60
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E2B03",
+   "wrong": "By scanning two fields simultaneously",
+   "why": "The two fields come one after the other: odd lines, then even."
+  },
+  {
+   "q": "E2B02",
+   "wrong": "60",
+   "why": "60 is roughly how many fields arrive each second. A frame has 525 lines."
+  },
+  {
+   "q": "E2B01",
+   "wrong": "Data compression reduces data rate by 3/4",
+   "why": "A coding rate is about error correction, not compression."
+  },
+  {
+   "q": "E2B05",
+   "wrong": "The vestigial sideband carries the audio information",
+   "why": "It is a leftover piece of the video sideband."
+  },
+  {
+   "q": "E2B06",
+   "wrong": "A type of modulation in which one sideband is inverted",
+   "why": "Nothing is inverted. Most of one sideband is filtered off."
+  },
+  {
+   "q": "E2B08",
+   "wrong": "Transmitting on the abandoned TV channel 2",
+   "why": "Channel 2 is near 55 MHz. The 70 cm band lines up with cable channels."
+  }
+ ],
+ "questions": [
+  "E2B01",
+  "E2B02",
+  "E2B03",
+  "E2B05",
+  "E2B06",
+  "E2B07",
+  "E2B08"
+ ]
+}
