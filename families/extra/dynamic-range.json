@@ -1,0 +1,144 @@
+{
+ "id": "dynamic-range",
+ "exam": "extra",
+ "title": "Dynamic range and intermodulation",
+ "idea": "Dynamic range is the room between the noise floor and overload. Run out of it and strong signals make false ones, or bury the weak ones.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Clue",
+    "Answer"
+   ],
+   [
+    "Noise floor up to 1 dB of compression",
+    "Blocking dynamic range"
+   ],
+   [
+    "Strong nearby signal lowers sensitivity",
+    "Desensitization"
+   ],
+   [
+    "Cure for desensitization",
+    "Attenuation before the first RF stage"
+   ],
+   [
+    "Where products equal the signals (in theory)",
+    "Third-order intercept"
+   ],
+   [
+    "What makes intermodulation",
+    "Nonlinear circuits"
+   ],
+   [
+    "Repeater intermodulation cure",
+    "Terminated circulator"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-dynamic-range",
+  "config": {
+   "presets": [
+    {
+     "q": "E4D10",
+     "tab": "ip3",
+     "p": 40,
+     "ip": 40
+    },
+    {
+     "q": "E4D01",
+     "tab": "block",
+     "big": -20
+    },
+    {
+     "q": "E4D06",
+     "tab": "block",
+     "big": -8
+    },
+    {
+     "q": "E4D07",
+     "tab": "block",
+     "big": -8,
+     "att": true
+    },
+    {
+     "q": "E4D02",
+     "tab": "block",
+     "big": 0
+    },
+    {
+     "q": "E4D11",
+     "tab": "odd"
+    },
+    {
+     "q": "E4D08",
+     "tab": "odd",
+     "lin": false
+    },
+    {
+     "q": "E4D03",
+     "tab": "rep"
+    },
+    {
+     "q": "E4D04",
+     "tab": "rep",
+     "circ": true
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Blocking",
+   "how": "One strong signal pushes the receiver down."
+  },
+  {
+   "term": "Intermodulation",
+   "how": "Two strong signals create new false ones."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E4D01",
+   "wrong": "The difference in dB between the noise floor and the third-order intercept point",
+   "why": "The top end of blocking is 1 dB of gain compression, not the intercept."
+  },
+  {
+   "q": "E4D07",
+   "wrong": "Increase the receiver’s front-end gain",
+   "why": "More gain makes the overload arrive sooner."
+  },
+  {
+   "q": "E4D10",
+   "wrong": "Signals less than 40 dBm will not generate audible third-order intermodulation products",
+   "why": "They will, long before that. The intercept is a point on a graph, not a safe limit."
+  },
+  {
+   "q": "E4D06",
+   "wrong": "Reciprocal mixing",
+   "why": "That is oscillator noise. A drop in sensitivity is desensitization."
+  },
+  {
+   "q": "E4D04",
+   "wrong": "Utilizing a Class C final amplifier",
+   "why": "Class C is even less linear, so it mixes better."
+  },
+  {
+   "q": "E4D11",
+   "wrong": "Odd-order products are an indication of poor image rejection",
+   "why": "Images are a separate problem. Odd-order products matter because they land in the band."
+  }
+ ],
+ "questions": [
+  "E4D01",
+  "E4D02",
+  "E4D03",
+  "E4D04",
+  "E4D06",
+  "E4D07",
+  "E4D08",
+  "E4D10",
+  "E4D11"
+ ]
+}
