@@ -1,0 +1,104 @@
+{
+ "id": "ducts-aurora",
+ "exam": "extra",
+ "title": "Ducts, aurora and the radio horizon",
+ "idea": "Warm air over water traps microwaves. A magnetic storm lights an aurora that VHF can bounce off. And ordinary air stretches every VHF horizon a little.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Path",
+    "Key fact"
+   ],
+   [
+    "Tropospheric duct",
+    "Over large bodies of water, 100 to 300 miles"
+   ],
+   [
+    "Aurora",
+    "Severe geomagnetic storms; use CW"
+   ],
+   [
+    "HF through the auroral oval",
+    "Heavily absorbed when A or K is up"
+   ],
+   [
+    "VHF/UHF radio horizon",
+    "About 15% past the geographic horizon"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-ducts-aurora",
+  "config": {
+   "presets": [
+    {
+     "q": "E3A07",
+     "tab": "duct",
+     "sur": "sea"
+    },
+    {
+     "q": "E3A11",
+     "tab": "duct",
+     "d": 300
+    },
+    {
+     "q": "E3A12",
+     "tab": "aur",
+     "K": 9
+    },
+    {
+     "q": "E3A13",
+     "tab": "aur",
+     "K": 8,
+     "m": "cw"
+    },
+    {
+     "q": "E3C03",
+     "tab": "aur",
+     "K": 7
+    },
+    {
+     "q": "E3C06",
+     "tab": "hor",
+     "h": 100
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E3A11",
+   "wrong": "1,200 miles",
+   "why": "Too far for a typical duct. Remember 100 to 300."
+  },
+  {
+   "q": "E3A12",
+   "wrong": "Quiet geomagnetic conditions",
+   "why": "Backwards. Quiet means no aurora."
+  },
+  {
+   "q": "E3A13",
+   "wrong": "SSB",
+   "why": "The aurora smears the signal, and voice turns to a whisper. CW survives."
+  },
+  {
+   "q": "E3A07",
+   "wrong": "Stratocumulus clouds",
+   "why": "The question asks for a geographic feature under the duct: water."
+  },
+  {
+   "q": "E3C06",
+   "wrong": "It is approximately 20 percent nearer",
+   "why": "The air bends signals down around the curve, which helps. It is farther."
+  }
+ ],
+ "questions": [
+  "E3A07",
+  "E3A11",
+  "E3A12",
+  "E3A13",
+  "E3C03",
+  "E3C06"
+ ]
+}

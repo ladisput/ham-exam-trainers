@@ -13,6 +13,54 @@
    ]
   },
   {
+   "id": "ducts-aurora",
+   "title": "Ducts, aurora and the radio horizon",
+   "questions": [
+    "E3A07",
+    "E3A11",
+    "E3A12",
+    "E3A13",
+    "E3C03",
+    "E3C06"
+   ]
+  },
+  {
+   "id": "em-waves",
+   "title": "Electromagnetic waves and polarization",
+   "questions": [
+    "E3A04",
+    "E3A05",
+    "E3A10",
+    "E3A14",
+    "E3B04",
+    "E3B13"
+   ]
+  },
+  {
+   "id": "eme-meteor",
+   "title": "Moonbounce and meteor scatter",
+   "questions": [
+    "E3A01",
+    "E3A02",
+    "E3A03",
+    "E3A08",
+    "E3A09",
+    "E2D06"
+   ]
+  },
+  {
+   "id": "hf-paths",
+   "title": "HF paths: hour, band and angle",
+   "questions": [
+    "E3A06",
+    "E3B05",
+    "E3B06",
+    "E3B07",
+    "E3B08",
+    "E3C11"
+   ]
+  },
+  {
    "id": "phase-angle",
    "title": "Phase angle: who leads whom",
    "questions": [
@@ -48,6 +96,34 @@
     "E5A07",
     "E5A08",
     "E5A10"
+   ]
+  },
+  {
+   "id": "space-weather",
+   "title": "Reading space weather",
+   "questions": [
+    "E3C01",
+    "E3C02",
+    "E3C04",
+    "E3C05",
+    "E3C07",
+    "E3C08",
+    "E3C09",
+    "E3C10",
+    "E3C12"
+   ]
+  },
+  {
+   "id": "tep-es-chordal",
+   "title": "TEP, sporadic E and chordal hops",
+   "questions": [
+    "E3B01",
+    "E3B02",
+    "E3B03",
+    "E3B09",
+    "E3B10",
+    "E3B11",
+    "E3B12"
    ]
   },
   {

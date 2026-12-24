@@ -5396,6 +5396,185 @@ WIDGETS['x-admittance']=(el,c)=>{
       Math.abs(s.a)===90?['E5B05','This is pure reactance. Turned into susceptance, its magnitude <b>is replaced by its reciprocal</b>.']:['','Set the angle to 90° or -90° for pure reactance.']]};
   }});
 };
+/* x-ducts-aurora: a microwave duct under a temperature inversion, the auroral oval against the K index, and geographic vs. radio horizon.
+   presets: tab duct|aur|hor, sur sea|mtn, inv 0-100, d miles, K 0-9, m cw|ssb|fm, h feet */
+WIDGETS['x-ducts-aurora']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG;
+  lab(el,c,{title:'Past the horizon',lead:'Three ways VHF, UHF and microwave signals get farther than you can see. Build a duct, stir up an aurora, raise an antenna.',
+  tabs:{duct:'Duct',aur:'Aurora',hor:'Radio horizon'},D:{sur:'sea',inv:70,d:200,K:2,m:'cw',h:100},h:s=>s.tab==='aur'?196:172,
+  ui:[{k:'sur',opts:{sea:'Large body of water',mtn:'Mountains'},tab:'duct'},{k:'inv',t:'Temperature inversion',min:0,max:100,tab:'duct',u:v=>v<40?'weak':v<75?'good':'strong'},{k:'d',t:'Distance to the other station',min:10,max:600,step:10,tab:'duct',u:v=>v+' miles'},
+    {k:'K',t:'K index',min:0,max:9,tab:'aur',u:v=>v+(v>=8?' (severe storm)':v>=5?' (storm)':' (quiet)')},{k:'m',opts:{cw:'CW',ssb:'SSB',fm:'FM'},tab:'aur'},
+    {k:'h',t:'Antenna height',min:10,max:2000,log:1,tab:'hor',u:v=>fmt(v,2)+' ft'}],
+  draw(s){
+    if(s.tab==='duct'){
+      const sea=s.sur==='sea',duct=sea&&s.inv>=40,near=s.d<=30,far=s.d>300,ok=near||(duct&&!far),X=d=>30+240*d/600,top=62,bot=122;
+      let g=sea?R(14,bot,272,20,'blue',0,.35):P('M14 142 L50 88 L78 118 L112 70 L150 120 L186 80 L222 120 L252 94 L286 142 Z','mute',1.5,'','line');
+      g+=R(14,38,272,24,'red',0,.05+s.inv/100*.3)+T(150,30,'warm air on top')+(sea?T(278,88,'cool air','end','blue'):'');
+      if(sea){const e=X(duct?Math.min(s.d,330):20),n=duct?2*Math.max(1,Math.round((e-30)/44)):2;let d=`M30 ${bot-1}`;if(duct)for(let i=1;i<=n;i++)d+=`L${30+(e-30)*i/n} ${i%2?top+1:bot-1}`;g+=P(d,'red',2.5,far&&duct?'5 3':'');if(!duct)g+=A(42,bot-20,130,14,'red',2)}else g+=A(30,86,64,18,'red',2);
+      g+=C(30,sea?bot:112,5,'ink')+C(X(s.d),sea?bot:112,6,ok?'ok':'card','ink')+[0,100,300,600].map(d=>T(X(d),158,d+(d===600?' mi':''))).join('')+R(X(100),163,X(300)-X(100),5,'ok',2);
+      return{g,alt:'Microwave signal over '+(sea?'water':'mountains'),eq:{_:ok?`${s.d} miles: <em>${near?'plain line of sight':'ducted'}</em>`:`${s.d} miles: no signal`,E3A11:'Typical duct: <em>100 to 300 miles</em>'},ok:ok&&!near?'Trapped between the water and the warm air.':'',no:ok?'':!sea?'Rough ground mixes the air, so no steady layer forms.':s.inv<40?'No duct: the signal leaves for space.':'Past the typical range of a duct.',say:[
+        ['E3A07','Microwave ducts often form over <b>large bodies of water</b>, where warm air slides over cool, damp air and traps the signal below it.'],
+        ['E3A11','A duct typically carries microwaves <b>100 miles to 300 miles</b>: far past the horizon, but not across an ocean.']]};
+    }
+    if(s.tab==='aur'){
+      const k=s.K,on=k>=5,cx=78,cy=88,ri=20+k*2.6,w=5+k*1.5;
+      let g=C(cx,cy,72,'tint','blue',1.5)+`<circle cx="${cx}" cy="${cy}" r="${ri}" style="fill:none;stroke:var(--ok);stroke-width:${w};opacity:${.25+k*.07}"/>`+C(cx,cy,2.5,'ink')+T(cx,cy-6,'N pole','middle','ink',10);
+      g+=L(26,72,130,112,on?'red':'ink',2.5,on?'4 4':'')+C(26,72,4.5,'ink')+C(130,112,4.5,'ink')+T(cx,176,'green: auroral oval','middle','ok',12)+T(cx,191,on?'HF path through it: absorbed':'HF path through it: fair','middle',on?'red':'mute',11);
+      const bw={cw:4,ssb:34,fm:52}[s.m],sm=on?7+k*1.1:0,x0=226,H=on?70*(s.m==='cw'?.75:s.m==='ssb'?.32:.2):0;
+      g+=R(166,26,120,92,'face',3,1,'line',1)+T(226,18,'VHF, off the aurora','middle','ink',11);
+      if(on){const noise=x=>4+3*Math.sin(x*2.3)*Math.sin(x*.9);g+=P(plot(x=>{const q=Math.max(0,Math.abs(x-x0)-bw/2)/sm;return 116-noise(x)-H*Math.exp(-q*q)*(1-.18*Math.abs(Math.sin(x*1.9)))},168,284,240),'red',2)}else g+=P(plot(x=>112+2*Math.sin(x*2.3),168,284,200),'mute',1.5);
+      g+=T(226,136,on?(s.m==='cw'?'raspy, but still a signal':s.m==='ssb'?'hoarse whisper':'just noise'):'nothing comes back','middle','ink',12)+T(226,152,on?'smeared in frequency':'','middle');
+      return{g,alt:'Auroral oval at K '+k,eq:{_:on?`K${k}: the aurora <em>reflects VHF</em>`:`K${k}: quiet, no auroral signals`,E3A13:'Best mode: <em>CW</em>',E3C03:'<em>Through the auroral oval</em>: absorbed'},ok:on&&s.m==='cw'?'CW gets through as a buzzing hiss you can copy.':'',no:on&&s.m!=='cw'?'The smearing ruins it. Try CW.':'',say:[
+        ['E3A12','Auroral propagation needs <b>severe geomagnetic storms</b>. Slide K up from quiet and the oval brightens and spreads.'],
+        ['E3A13','The moving curtain smears every signal over hundreds of hertz. A <b>CW</b> tone turns to a buzz but its on and off survive; voice does not.'],
+        ['E3C03','When the A or K index is up, HF paths <b>through the auroral oval</b> suffer the most absorption. The storm that helps VHF hurts HF.']]};
+    }
+    const g0=1.225*Math.sqrt(s.h),r0=1.415*Math.sqrt(s.h),k=140/63.3*1.02,hh=12+44*Math.log(s.h/10)/Math.log(200);
+    const xg=30+Math.min(200,60+140*Math.log(s.h/10)/Math.log(200)),xr=30+(xg-30)*1.155,E=x=>118+(x-30)*(x-30)*.0006;
+    const y0=E(30)-hh,yg=E(xg),yr=E(xr);
+    let g=P(plot(E,14,290)+' L290 160 L14 160 Z','ink',2,'','tint')+L(30,E(30),30,y0,'ink',3)+C(30,y0,4,'red')+L(30,y0,xg,yg,'mute',2,'5 3')+P(`M30 ${y0} Q${(30+xr)/2} ${(y0+yr)/2-13} ${xr} ${yr}`,'red')+C(xg,yg,5,'mute','card')+C(xr,yr,5,'red','card');
+    g+=T(286,22,`radio horizon ${fmt(r0,3)} miles`,'end','red',13)+T(286,40,`geographic horizon ${fmt(g0,3)} miles`,'end','mute',12)+T(150,154,'Earth, curve exaggerated');
+    return{g,alt:'Radio horizon beyond the geographic horizon',eq:`${fmt(r0,3)} / ${fmt(g0,3)} = <em>15% farther</em>`,say:[
+      ['E3C06','The air bends VHF and UHF slightly down around the curve, so the radio horizon is <b>approximately 15 percent farther</b> than the geographic one. Height changes both distances, never the 15 percent.'],['','Try 30 ft, then 1000 ft: both distances grow, and their ratio stays put.']]};
+  }});
+};
+/* x-em-waves: a wave in 3D (electric and magnetic fields, linear to circular), the same wave entering a denser medium,
+   the ionosphere's two-way split, and a ground wave with vertical or horizontal polarization.
+   presets: tab wave|slow|split|gnd, p = second field component 0-100 %, t = time 0-360 degrees, n = index of refraction, dep 0-100, pol v|h, d miles */
+WIDGETS['x-em-waves']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,rad=Math.PI/180;
+  lab(el,c,{title:'Watch a wave go by',lead:'Red is the electric field, blue is the magnetic field. Slide the wave from linear to circular, then let time run.',
+  tabs:{wave:'The wave',slow:'Slow it down',split:'Ionosphere',gnd:'Ground wave'},D:{p:0,t:40,n:1.5,dep:60,pol:'v',d:20},h:s=>s.tab==='wave'?220:172,
+  ui:[{k:'p',t:'Polarization',min:0,max:100,tab:'wave',u:v=>v===0?'linear':v===100?'circular':'elliptical'},{k:'t',t:'Time',min:0,max:360,step:5,tab:'wave',u:v=>fmt(v/360,2)+' of a cycle'},
+    {k:'n',t:'Index of refraction',min:1,max:3,step:.05,tab:'slow',u:v=>fmt(v,3)},{k:'dep',t:'Distance traveled in the ionosphere',min:0,max:100,tab:'split',u:v=>v+'%'},
+    {k:'pol',opts:{v:'Vertical',h:'Horizontal'},tab:'gnd'},{k:'d',t:'Distance along the ground',min:1,max:50,tab:'gnd',u:v=>v+' miles'}],
+  draw(s){
+    if(s.tab==='wave'){
+      const p=s.p/100,X=u=>24+u*212,y0=62,px=(u,v,h)=>[X(u)-h*.34,y0-v+h*.32],F=u=>{const a=(u*720-s.t)*rad;return[40*Math.cos(a),40*p*Math.sin(a)]};
+      let e='',m='';for(let i=0;i<=44;i++){const u=i/44,[v,h]=F(u),a=px(u,v,h),b=px(u,-h,v);e+=L(X(u),y0,a[0],a[1],'red',1.3);m+=L(X(u),y0,b[0],b[1],'blue',1.1)}
+      const pt=f=>Array.from({length:121},(_,i)=>f(i/120)).map((q,i)=>(i?'L':'M')+q.map(z=>z.toFixed(1)).join(' ')).join('');
+      let g=m+P(pt(u=>{const[v,h]=F(u);return px(u,-h,v)}),'blue',1.5)+e+P(pt(u=>{const[v,h]=F(u);return px(u,v,h)}),'red',2)+A(16,y0,284,y0,'ink',2)+T(286,50,'travel','end','ink',12);
+      const cx=70,cy=168,[v,h]=F(1);
+      g+=C(cx,cy,46,'face','line',1)+`<ellipse cx="${cx}" cy="${cy}" rx="${Math.max(.5,40*p)}" ry="40" style="fill:none;stroke:var(--red);stroke-width:1.2;stroke-dasharray:3 3"/>`+A(cx,cy,cx-h,cy-v,'red',3)+A(cx,cy,cx-v,cy+h,'blue',2.5);
+      g+=T(128,140,'Looking straight at the wave','start','ink',12)+T(128,158,'red: electric field','start','red',12)+T(128,174,'blue: magnetic field','start','blue',12)+T(128,194,'the arrows are always square','start')+T(128,208,'to each other','start');
+      return{g,alt:'Electric and magnetic fields at right angles, both across the direction of travel',eq:{_:p===0?'<em>Linear</em>: the field stays in one line':p===1?'<em>Circular</em>: both fields rotate':'<em>Elliptical</em>: rotating, but squashed',E3A04:'Travel is <em>across both fields</em>',E3A05:'E and H: <em>at right angles</em>'},say:[
+        ['E3A04','Follow the black arrow. The wave <b>travels at a right angle to the electric and magnetic fields</b>, both of them, whatever their phase.'],
+        ['E3A05','Compare the red and blue arrows in the circle. The two <b>fields are at right angles</b> to each other. They peak together, so they are not 90 degrees out of <i>phase</i>.'],
+        p>.99&&['E3A14','Circular polarization means <b>waves with rotating electric and magnetic fields</b>. Move the time slider: the arrows turn like clock hands. Nothing is bent into a circle.'],
+        p<=.99&&['','Slide polarization all the way over, then move time. The arrows stop swinging and start turning.']]};
+    }
+    if(s.tab==='slow'){
+      const w=2*Math.PI/44,f=x=>70-34*Math.sin(x<130?(x-130)*w:(x-130)*w*s.n);
+      return{g:R(130,14,156,112,'blue',0,Math.min(.45,.06+.16*(s.n-1)))+R(14,14,272,112,'none',3,1,'line',1)+P(plot(f,14,286,400),'red')+L(130,14,130,126,'ink',1.5)+T(72,28,'air, index 1')+T(208,28,`medium, index ${fmt(s.n,3)}`)+T(72,144,'300 million m/s','middle','ink',12)+T(208,144,`${fmt(300/s.n,3)} million m/s`,'middle','ink',12)+T(150,163,'same frequency, so a slower wave is a shorter one'),
+        eq:`Speed = c / ${fmt(s.n,3)} = <em>${fmt(100/s.n,3)}%</em> of light speed`,say:[
+        ['E3A10','The medium\'s <b>index of refraction</b> sets the speed: divide the speed of light by it. Raise the index and the wave crowds up because it is moving slower.'],['','Resistance and reactance belong to circuits, not to a wave\'s speed.']]};
+    }
+    if(s.tab==='split'){
+      const D=s.dep/100,o=u=>[90+150*u,96-62*u+14*u*u],x=u=>[90+150*u,96-34*u+30*u*u];
+      const ell=([a,b],cl,dir)=>`<g transform="translate(${a} ${b}) rotate(${dir*25})"><ellipse rx="8" ry="15" style="fill:none;stroke:var(--${cl});stroke-width:2"/>`+P(`M${-3*dir} -19 L${3*dir} -15 L${-3*dir} -11`,cl,2)+'</g>';
+      const path=f=>Array.from({length:31},(_,i)=>f(D*i/30));
+      let g=R(90,14,196,120,'tint',0)+T(188,152,'ionosphere')+A(16,126,90,96,'ink',2.5)+T(18,152,'one signal in','start','ink',12);
+      if(D>.02){g+=P('M'+path(o).map(q=>q.join(' ')).join('L'),'red')+P('M'+path(x).map(q=>q.join(' ')).join('L'),'blue');}
+      if(D>.3){g+=ell(o(D),'red',1)+ell(x(D),'blue',-1)}
+      if(D>.5)g+=T(110,36,'ordinary','start','red',12)+T(130,126,'extraordinary','start','blue',12);
+      return{g,eq:D>.3?'One signal in, <em>two waves</em> out':'One wave, just going in',say:[
+        ['E3B04','The ionosphere splits a signal in two: the ordinary and extraordinary waves are <b>independently propagating, elliptically polarized waves created in the ionosphere</b>. They turn opposite ways and take slightly different paths.'],
+        ['','"Extraordinary" does not mean rare or long-distance. Every signal that enters makes both.']]};
+    }
+    const v=s.pol==='v',st=v?Math.exp(-s.d/45):Math.exp(-s.d/1.6),X=d=>50+226*d/50;
+    let g=R(14,112,272,24,'#b48a5a',0,.35)+L(14,112,286,112,'ink',2)+L(40,112,40,50,'ink',3)+T(40,42,'transmitter','middle','ink');
+    for(let i=0;i<14;i++){const x=58+i*16.5,k=v?Math.exp(-(x-50)/203):Math.exp(-(x-50)/7.2),h=44*k;if(h>2)g+=v?L(x,106,x,106-h,'red',2.5):L(x-5,98,x+5,98,'red',Math.max(.6,3*k))}
+    g+=A(X(s.d),152,X(s.d),118,'blue',2)+T(Math.min(262,Math.max(46,X(s.d))),166,s.d+' mi','middle','blue',12)+T(286,26,`field left: ${st<.01?'almost none':fmt(st*100,2)+'%'}`,'end','ink',13);
+    return{g,eq:v?'<em>Vertical</em>: the ground wave keeps going':'Horizontal: shorted out by the ground',ok:v?'Supported.':'',no:v?'':'The field lies flat along the ground, and the ground shorts it out.',say:[
+      ['E3B13','Ground wave supports <b>vertical</b> polarization. A vertical field stands on the ground and slides along it. A horizontal one lies in the conductor and is shorted out.'],['','The numbers here are an illustration; real distance depends on the soil and the frequency.']]};
+  }});
+};
+/* x-eme-meteor: Earth-Moon-Earth geometry with station separation, Moon distance and libration; timed EME sequences; a meteor trail with frequency.
+   presets: tab eme|seq|met, sep miles, md thousand miles to the Moon, wob, off = seconds the other clock is off, f MHz, t seconds after the meteor */
+WIDGETS['x-eme-meteor']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,rad=Math.PI/180;
+  lab(el,c,{title:'Bounce it off something in the sky',lead:'Move the stations apart until one loses sight of the Moon. Then try a meteor.',
+  tabs:{eme:'Moon path',seq:'Taking turns',met:'Meteor trail'},D:{sep:6000,md:239,wob:false,off:0,f:50,t:0},h:s=>s.tab==='seq'?150:206,
+  ui:[{k:'sep',t:'Stations apart, along the ground',min:500,max:12400,step:100,tab:'eme',u:v=>v.toLocaleString('en-US')+' miles'},{k:'md',t:'Distance to the Moon',min:225,max:252,tab:'eme',u:v=>v+',000 miles'+(v<=227?' (perigee)':v>=251?' (apogee)':'')},{k:'wob',tog:'Moon wobbles (libration)',tab:'eme'},
+    {k:'off',t:'Their clock is off by',min:0,max:60,step:5,tab:'seq',u:v=>v+' s'},
+    {k:'f',t:'Frequency',min:1.8,max:450,log:1,tab:'met',u:v=>fmt(v,3)+' MHz'},{k:'t',t:'Time after the meteor',min:0,max:3,step:.1,tab:'met',u:v=>fmt(v,2)+' s'}],
+  draw(s){
+    if(s.tab==='eme'){
+      const h=s.sep/2/3959,see=s.sep/2<=6170,ex=58,ey=78,r=40,mx=218+(s.md-225)*1.9,my=78,pa=[ex+r*Math.cos(h),ey-r*Math.sin(h)],pb=[ex+r*Math.cos(h),ey+r*Math.sin(h)];
+      let g=C(ex,ey,r,'tint','blue')+T(ex-4,ey+4,'Earth','middle','ink',12)+C(mx,my,13,'line','mute')+T(Math.min(mx,262),my+30,'Moon','middle','ink',12);
+      [pa,pb].forEach(q=>g+=L(q[0],q[1],mx-12,my,see?'red':'mute',2,see?'':'3 4')+C(q[0],q[1],5,see?'red':'ink','card'));
+      g+=T(170,20,'(not to scale)','middle','mute',10);
+      const lvl=s.wob?x=>172-(16+11*Math.sin(x*.9)*Math.sin(x*.37+1)+7*Math.sin(x*1.7+2)):()=>172-20;
+      g+=R(80,142,206,40,'face',3,1,'line',1)+(see?P(plot(x=>Math.max(145,Math.min(180,lvl(x))),80,286,200),'red',2):'')+T(74,166,'echo','end','ink',12)+T(183,198,see?(s.wob?'fluttery, irregular':'steady'):'no echo','middle');
+      const db=40*Math.log10(s.md/225.7);
+      return{g,alt:'Two stations on Earth and the Moon',eq:{_:see?'Both can see the Moon: <em>path open</em>':'One station has lost the Moon',E3A02:'Fading: <em>fluttery and irregular</em>',E3A03:db<.1?'Perigee: <em>least path loss</em>':`${fmt(db,2)} dB more loss than at perigee`,E3A01:'Up to about <em>12,000 miles</em>'},
+        no:see?'':'Past about 12,000 miles the Moon is below the horizon for one of them.',say:[
+        ['E3A01','The only limit is that <b>the Moon is visible by both stations</b>. That works out to about <b>12,000 miles</b>, nearly halfway round the Earth. Perigee and apogee barely change it.'],
+        ['E3A03',`The signal makes the trip twice, so distance costs double. <b>When the Moon is at perigee</b> (closest) the loss is least; apogee costs about 2 dB more. ${db<.1?'You are there now.':`Right now: ${fmt(db,2)} dB more.`}`],
+        s.wob?['E3A02','The Moon rocks slightly, so the many little reflections off its rough face keep adding and cancelling. The result is <b>fluttery, irregular fading</b>.']:['','Turn on the wobble and watch the echo.']]};
+    }
+    if(s.tab==='seq'){
+      const X=t=>50+t*236/240;let g='',ov=Math.min(s.off,60);
+      for(let i=0;i<4;i++){g+=L(X(i*60),18,X(i*60),112,'line',1);const a=i%2===0;if(a)g+=R(X(i*60),26,59,26,'red',2);else{const x=X(i*60+s.off);g+=R(x,72,Math.min(59,286-x),26,'blue',2)}}
+      g+=L(286,18,286,112,'line',1)+T(44,43,'You','end','red',12)+T(44,89,'Them','end','blue',12);
+      if(ov>0)g+=R(X(120),20,ov*236/240,84,'amber',0,.35);
+      [0,1,2,3,4].forEach(i=>g+=T(X(i*60),126,i+' min',i===4?'end':'middle'));g+=T(168,144,ov?'yellow: both sending, nobody hears':'one sends while the other listens','middle',ov?'red':'mute',11);
+      return{g,eq:ov?`${ov} s of every turn is lost`:'<em>Synchronized</em>: every turn is heard',ok:ov?'':'The clocks agree, so there is always a listener.',no:ov?'You are both sending at once.':'',say:[
+        ['E2D06','Echoes are too weak to call and hope. EME stations use <b>time-synchronous transmissions alternating between stations</b>: fixed periods by the clock, one sends, the other listens.'],['',ov?'Slide the clock error back to zero.':'Give their clock an error and watch the turns collide.']]};
+    }
+    const good=s.f>=28&&s.f<=148,tau=.7*Math.pow(50/s.f,2),lv=s.f<28?0:Math.exp(-s.t/Math.max(.02,tau))*Math.min(1,Math.pow(148/s.f,2)),on=lv>.12;
+    const Y=k=>132-k*.32,bands=[['F2',300],['F1',200],['E',110],['D',75]];
+    let g=R(14,132,272,8,'#7a9a6a',0,.5);bands.forEach(([n,k])=>g+=R(44,Y(k)-5,242,10,n==='E'?'amber':'blue',2,n==='E'?.35:.1)+T(40,Y(k)+4,n,'end',n==='E'?'red':'mute',12));
+    g+=A(238,12,188,Y(128),'mute',1.5)+T(244,22,'meteor','start','ink')+L(188,Y(128),156,Y(95),'red',2+5*Math.max(.05,lv||.5*Math.exp(-s.t)));
+    if(on)g+=L(60,130,172,Y(110),'red',2)+A(172,Y(110),278,130,'red',2);else g+=L(60,130,172,Y(110),'mute',1.5,'3 4');
+    g+=C(60,132,4,'ink')+C(280,132,4,'ink');
+    const lx=f=>30+240*Math.log(f/1.8)/Math.log(250);g+=R(30,158,240,10,'line',2)+R(lx(28),158,lx(148)-lx(28),10,'ok',0)+C(lx(s.f),163,6,'red','card')+[1.8,10,28,148,450].map(f=>T(lx(f),184,f)).join('')+T(150,200,'MHz; green is the meteor-scatter range');
+    return{g,alt:'Meteor trail in the E region',eq:{_:good?`<em>${on?'Signal!':'The trail has faded'}</em> at ${fmt(s.f,3)} MHz`:s.f<28?'Too low for meteor scatter':'Too high: the echo is weak and brief',E3A08:'The trail forms in the <em>E region</em>'},ok:good&&on?'The trail reflects your signal.':'',no:good&&on?'':good?'Trails last seconds at most. Wait for the next one.':'',say:[
+      ['E3A08','A meteor burns up about 60 miles high and leaves a line of ionized gas. That height is <b>the E region</b>.'],
+      ['E3A09','<b>28 MHz to 148 MHz</b> suits meteor scatter best. Lower than that, normal skip and absorption take over; higher, the echo gets weaker and dies faster.'],
+      ['','Slide time forward and watch the trail spread out and vanish. It goes sooner at higher frequencies.']]};
+  }});
+};
+/* x-hf-paths: MUF and absorption over 24 hours against a band, hop length from takeoff angle (to scale), long path vs. short path, ground-wave range vs. frequency.
+   presets: tab muf|ang|lp|gw, hr 0-23, b meters, e degrees, d miles (short path), f MHz */
+WIDGETS['x-hf-paths']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,rad=Math.PI/180,clk=v=>{const h=Math.floor(v)%24;return(h%12||12)+(h<12?' am':' pm')},F={160:1.9,80:3.7,40:7.1,20:14.1,15:21.1,10:28.3};
+  const muf=h=>{const x=(h-14+24)%24,d=x>12?24-x:x;return 9.2+16*Math.exp(-d*d/26)},luf=h=>h<5.5||h>18.5?1.5:1.5+4.6*Math.sin(Math.PI*(h-5.5)/13)**.7;
+  const near=(h,k)=>['160','80','40','20','15','10'].filter(b=>F[b]<=muf(h)*.98&&F[b]>=luf(h));
+  lab(el,c,{title:'Pick the band for the hour',lead:'The path is open while your band sits between the two curves. Move the clock and watch bands open and close.',
+  tabs:{muf:'Hour and band',ang:'Takeoff angle',lp:'Long path',gw:'Ground wave'},D:{hr:14,b:20,e:10,d:7000,f:7},h:s=>s.tab==='muf'?196:s.tab==='ang'?130:s.tab==='gw'?160:190,
+  ui:[{k:'hr',t:'Time on the path',min:0,max:23,tab:'muf',u:clk},{k:'b',opts:{160:'160 m',80:'80 m',40:'40 m',20:'20 m',15:'15 m',10:'10 m'},tab:'muf|lp'},{k:'e',t:'Elevation angle',min:1,max:60,tab:'ang',u:v=>v+'°'},{k:'d',t:'Short path to the other station',min:2000,max:12000,step:100,tab:'lp',u:v=>v.toLocaleString('en-US')+' miles'},{k:'f',t:'Frequency',min:1.8,max:30,log:1,tab:'gw',u:v=>fmt(v,3)+' MHz'}],
+  draw(s){
+    if(s.tab==='muf'){
+      const X=h=>44+h*10,Y=f=>160-140*Math.log(f/1.2)/Math.log(28),f=F[s.b],hi=f>muf(s.hr)*.98,lo=f<luf(s.hr),dark=s.hr<6||s.hr>=19,ok=!hi&&!lo,op=near(s.hr);
+      const up=plot(x=>Y(muf((x-44)/10)),44,284),dn=plot(x=>Y(luf((x-44)/10)),284,44).replace('M','L');
+      let g=R(44,16,60,144,'ink',0,.13)+R(234,16,50,144,'ink',0,.13)+P(up+dn+'Z','none',0,'','okbg')+P(up,'red')+P(plot(x=>Y(luf((x-44)/10)),44,284),'blue');
+      g+=T(142,30,'MUF','middle','red',12)+T(164,154,'absorbed by day','middle','blue',11)+T(74,32,'night')+T(262,32,'night');
+      [160,80,40,20,15,10].forEach(b=>g+=L(44,Y(F[b]),284,Y(F[b]),+s.b===b?'ink':'line',+s.b===b?2:1,+s.b===b?'':'2 4')+T(40,Y(F[b])+4,b+' m','end',+s.b===b?'ink':'mute',+s.b===b?12:10));
+      g+=L(X(s.hr),16,X(s.hr),160,'red',1.2,'3 3')+C(X(s.hr),Y(f),6.5,ok?'ok':'red','card')+[0,6,12,18].map(h=>T(X(h),175,['12 am','6 am','noon','6 pm'][h/6])).join('')+T(164,191,'a typical path (illustration)');
+      return{g,alt:`${s.b} meters at ${clk(s.hr)}`,eq:{_:`${s.b} m at ${clk(s.hr)}: <em>${ok?'open':'closed'}</em>`,E3C11:'VOACAP models <em>HF propagation</em>',E3B05:'160 m: <em>darkness all the way</em>'},ok:ok?`Open now: ${op.join(', ')} m.`:'',no:ok?'':hi?`${fmt(f,3)} MHz is above the MUF, so it goes out to space. Open now: ${op.join(', ')} m.`:`Sunlight absorbs it on the way through. Open now: ${op.join(', ')} m.`,say:[
+        ['E3A06','As darkness falls the MUF drops below your frequency. To keep the contact going, <b>switch to a lower frequency HF band</b>, one that is under the curve again.'],
+        ['E3B05','160 meters is swallowed by the sunlit lower ionosphere. It goes far only over <b>a path entirely in darkness</b>. Slide to noon and it is gone.'],
+        ['E3C11','This chart is the kind of answer <b>VOACAP</b> gives: it is software that models <b>HF propagation</b>, hour by hour and band by band, for a path you name.']]};
+    }
+    if(s.tab==='ang'){
+      const Re=6371,h=300,hop=e=>{const a=e*rad;return Re*(Math.acos(Re*Math.cos(a)/(Re+h))-a)*2},D=hop(s.e),k=.0685,cx=150,R0=Re*k,cy=100+R0-19,th=D/2/Re,pt=(r,a)=>[cx+r*k*Math.sin(a),cy-r*k*Math.cos(a)],A0=.312;
+      const arc=r=>{const p=pt(r,-A0),q=pt(r,A0);return`M${p[0]} ${p[1]} A${r*k} ${r*k} 0 0 1 ${q[0]} ${q[1]}`},a=pt(Re,-th),b=pt(Re+h,0),z=pt(Re,th);
+      return{g:P(arc(Re),'ink',2.5)+P(arc(Re+h),'blue',5,'','none',.3)+L(...a,...b,'red',2.5)+A(...b,...z,'red',2.5)+C(...a,4.5,'ink')+C(...z,4.5,'ink')+T(150,44,'ionosphere, about 190 miles up','middle','blue')+T(150,122,'Earth, drawn to scale'),alt:'One hop',eq:`${s.e}° takeoff: one hop covers <em>${(Math.round(D/1.609/10)*10).toLocaleString('en-US')} miles</em>`,say:[
+        ['E3B07','Lower the angle and <b>the distance covered by each hop increases</b>. The signal meets the ionosphere farther out, so it lands farther out. Fewer hops for the same trip means less loss.'],['','The angle is the antenna\'s doing. It does not change the critical frequency; that belongs to the ionosphere.']]};
+    }
+    if(s.tab==='lp'){
+      const cx=92,cy=94,r=62,h=s.d/24900*Math.PI,LP=24900-s.d,good=+s.b===40||+s.b===20,pt=(rr,a)=>[cx+rr*Math.sin(a),cy-rr*Math.cos(a)],p=pt(r,-h),q=pt(r,h),o=[pt(r+12,-h),pt(r+12,h)];
+      let g=C(cx,cy,r,'tint','ink',1.5)+T(cx,cy+4,'Earth','middle','ink',12)+P(`M${o[0].join(' ')} A${r+12} ${r+12} 0 ${h>Math.PI/2?1:0} 1 ${o[1].join(' ')}`,'blue',3)+P(`M${o[0].join(' ')} A${r+12} ${r+12} 0 ${h>Math.PI/2?0:1} 0 ${o[1].join(' ')}`,'red',3)+C(...p,5,'ink','card')+C(...q,5,'ink','card');
+      g+=T(180,48,'short path','start','blue',13)+T(180,64,s.d.toLocaleString('en-US')+' miles','start','ink',12)+T(180,96,'long path','start','red',13)+T(180,112,LP.toLocaleString('en-US')+' miles','start','ink',12)+T(180,146,'most often on','start')+T(180,162,'40 m and 20 m','start','ok',13);
+      return{g,alt:'Short and long path round the Earth',eq:good?`${s.b} m: <em>a long-path band</em>`:`${s.b} m: long path is less common`,ok:good?'Turn the beam around and try the long way.':'',no:good?'':+s.b>40?'Low bands need darkness the whole way, and the long way round is rarely all dark.':'High bands need a high MUF the whole way, and the long way round usually crosses night.',say:[
+        ['E3B06','Long path goes the other way round the Earth. It is most frequent on <b>40 meters and 20 meters</b>: high enough to escape daytime absorption, low enough to stay under the MUF at night.'],['','Short path plus long path is always the whole way round, about 24,900 miles.']]};
+    }
+    const rg=f=>150/Math.pow(f,.85),X=f=>44+236*Math.log(f/1.8)/Math.log(30/1.8),Y=v=>126-1.15*v;
+    return{g:R(44,16,236,110,'face',3,1,'line',1)+P(plot(x=>Y(rg(1.8*Math.pow(30/1.8,(x-44)/236))),44,280))+L(X(s.f),Y(rg(s.f)),X(s.f),126,'red',1.5,'3 3')+C(X(s.f),Y(rg(s.f)),6,'red','card')+[1.8,3.5,7,14,30].map(f=>T(X(f),141,f)).join('')+T(162,156,'MHz')+T(40,26,'far','end')+T(40,126,'near','end'),alt:'Ground wave range falls with frequency',eq:'Frequency up, ground-wave range <em>down</em>',say:[
+      ['E3B08','The ground soaks up higher frequencies faster, so as frequency increases the maximum ground-wave range <b>decreases</b>. There is no peak along the way.'],['',`About ${fmt(rg(s.f),2)} miles here, as an illustration. Soil and salt water change the number, not the direction.`]]};
+  }});
+};
 /* x-phase-angle: voltage and current waves of a series circuit beside the R-X triangle.
    presets: part rlc|c|l (a lone capacitor or inductor), R, XL, XC ohms */
 WIDGETS['x-phase-angle']=(el,c)=>{
@@ -5484,6 +5663,97 @@ WIDGETS['x-resonance']=(el,c)=>{
           :[['E5A04','The L and C branch currents cancel, so the source sees only R: the impedance is <b>approximately equal to the circuit resistance</b>, the highest it gets.'],
           ['E5A06','Energy swings between L and C, so the <b>circulating current is at a maximum</b>.'],['E5A07','The source only has to feed R, so the current at the <b>input is at its minimum</b>.']])
         :[['',(s.r<1)===ser?`Off resonance the capacitor wins (${ser?'XC is larger':'its branch carries more current'}).`:`Off resonance the inductor wins (${ser?'XL is larger':'its branch carries more current'}).`],['','Slide the frequency back to the red line.']])]};
+  }});
+};
+/* x-space-weather: flare class with HF absorption and noise; Bz and the solar wind driving K and the G scale; 304A against solar flux; reporting networks.
+   presets: tab fl|bz|uv|net, x = flare level 0-5 (A B C M X), t minutes after the flare, bz nT, v km/s, u = 304A level, m ft8|cw|ssb */
+WIDGETS['x-space-weather']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,cls=x=>{const i=Math.min(4,Math.floor(x)),n=Math.pow(10,x-i);return'ABCMX'[i]+(n>=9.95?'10':n.toFixed(1))};
+  const Kf=(b,v)=>Math.max(0,Math.min(9,Math.round(b<0?1+(-b)*v/2400:1+(v-400)/400-b*.02)));
+  lab(el,c,{title:'Run the Sun',lead:'Set off a flare, or turn the magnetic field in the solar wind, and see what the Earth gets.',
+  tabs:{fl:'Flare',bz:'Solar wind',uv:'304A',net:'Reports'},D:{x:2.5,t:0,bz:5,v:450,u:150,m:'ft8'},h:s=>s.tab==='net'?160:s.tab==='fl'?232:190,
+  ui:[{k:'x',t:'Flare class',min:0,max:5,step:.05,tab:'fl',u:cls},{k:'t',t:'Time after the flare',min:0,max:120,step:5,tab:'fl',u:v=>v+' min'},
+    {k:'bz',t:'Bz',min:-30,max:30,tab:'bz',u:v=>v===0?'0':`${Math.abs(v)} nT ${v<0?'southward':'northward'}`},{k:'v',t:'Solar wind speed',min:300,max:900,step:10,tab:'bz',u:v=>v+' km/s'},
+    {k:'u',t:'304A reading',min:80,max:240,step:5,tab:'uv',u:v=>v},{k:'m',opts:{ft8:'FT8',cw:'CW',ssb:'Voice'},tab:'net'}],
+  draw(s){
+    if(s.tab==='fl'){
+      const sev=Math.max(0,s.x-3),dur=20+sev*45,now=Math.max(0,sev*Math.max(0,1-s.t/dur)),X=i=>40+i*48;let g='';
+      'ABCMX'.split('').forEach((l,i)=>g+=R(X(i),64-i*11,44,10+i*11,s.x>=i?(i===4?'red':i===3?'amber':'blue'):'line',2,s.x>=i?1:.6)+T(X(i)+22,90,l,'middle',Math.min(4,Math.floor(s.x))===i?'ink':'mute',14));
+      g+=T(40,18,'X-ray flare class','start')+T(40,110,'HF on the sunlit side','start');
+      [['3.5',1.6],['7',1.15],['14',.7],['21',.4],['28',.2]].forEach(([f,k],i)=>{const a=Math.min(1,now*k*1.1);g+=R(X(i),118,44,34,'okbg',2,1,'line',1)+R(X(i),118,44,34*a,'red',2)+T(X(i)+22,167,f)});
+      g+=T(160,184,'MHz; red: absorbed');
+      const nz=sev*Math.max(0,1-s.t/30),wn=x=>Math.sin(x*2.1)*Math.sin(x*.83+1);g+=R(40,194,236,18,'face',2,1,'line',1)+P(plot(x=>209-1.5*wn(x)-(nz?Math.min(13,5+5*nz)*(.8+.2*wn(x*1.3)):0),40,276,220),nz?'red':'mute',1.5)+T(160,227,nz?'background noise: up everywhere':'background noise across HF: normal','middle',nz?'red':'mute');const bo=now>.35;return{g,alt:'Flare '+cls(s.x),eq:{_:bo?`${cls(s.x)} flare: <em>radio blackout</em>`:`${cls(s.x)} flare: ${sev>0&&s.t>0?'the bands are back':'little effect on HF'}`,E3C07:'A, B, C, M, <em>X</em>',E3C12:'Noise jumps across HF: <em>the Sun did it</em>'},say:[
+        ['E3C07','The classes climb A, B, C, M, <b>X</b>, each ten times the one before. <b>Class X</b> is the greatest intensity. There is no class Z.'],
+        ['E3C01','Short-term radio blackouts are caused by <b>solar flares</b>. Their X-rays arrive at the speed of light, thicken the absorbing layer, and it all recovers in an hour or two. Slide the time and see.'],
+        ['E3C12','If background noise suddenly rises across a large part of HF, <b>a coronal mass ejection impact or a solar flare has occurred</b>. One noisy neighbor would not cover the whole spectrum.']]};
+    }
+    if(s.tab==='bz'){
+      const K=Kf(s.bz,s.v),G=K-4,so=s.bz<0,cx=196,cy=70;let g=T(38,16,'solar wind','middle');
+      for(let i=0;i<3;i++){const x=18+i*28,y=74,l=Math.max(3,Math.abs(s.bz)*1.3);g+=s.bz?A(x,y+(so?-l:l),x,y+(so?l:-l),so?'red':'blue',2.5):C(x,y,2,'mute')}
+      g+=A(98,70,128,70,'mute',2)+T(38,134,s.bz?(so?'Bz: south':'Bz: north'):'Bz: zero','middle',so?'red':'blue',12);
+      [1,1.6].forEach(k=>[-1,1].forEach(z=>g+=P(`M${cx} ${cy-14} C${cx+z*38*k} ${cy-44*k} ${cx+z*38*k} ${cy+44*k} ${cx} ${cy+14}`,'blue',1.5)));g+=C(cx,cy,15,'tint','ink')+T(cx,cy+4,'Earth','middle','ink',10);
+      if(so&&K>=4)for(let i=0;i<Math.min(6,K-2);i++){g+=L(134+i*5,44-i*3,cx-9,cy-17,'red',1.2)+L(134+i*5,96+i*3,cx-9,cy+17,'red',1.2)}
+      for(let i=0;i<=9;i++)g+=R(24+i*26,144,23,16,i<=K?(i>=8?'red':i>=5?'amber':'ok'):'line',2)+T(35.5+i*26,156,i,'middle',i<=K?'card':'mute',11);
+      g+=T(24,176,'K index','start','ink',12)+T(281,176,G>0?`storm level G${G}`:'no storm','end',G>0?'red':'mute',13);
+      return{g,alt:`K index ${K}`,eq:{_:G>0?`K${K}: <em>G${G} storm</em>`:`K${K}: no storm`,E3C04:`Bz = ${Math.abs(s.bz)} nT, <em>${so?'southward':'northward'}</em>`,E3C05:'<em>Southward</em> lets the storm in',E3C02:`K${K}: <em>more disturbed</em>`},say:[
+        ['E3C04','Bz is the <b>north-south strength of the interplanetary magnetic field</b>, the field that rides along in the solar wind.'],
+        ['E3C05','Earth\'s field points north out here. A <b>southward</b> Bz links up with it and opens the door, so charged particles get in. Flip it north at the same speed and the storm stops.'],
+        ['E3C02','A rising A-index or K-index means <b>increasing disturbance of the geomagnetic field</b>. High is bad: quiet conditions read low.'],
+        ['E3C08','Geomagnetic storms run G1 to G5, and <b>G5</b> is extreme. X5 and M9 look similar, but those are flares.'],['','K here is worked out from a simple model to show the direction, not a forecast.']]};
+    }
+    if(s.tab==='uv'){
+      const X=u=>44+(u-80)*1.475,sf=u=>60+u*.75,Y=v=>140-(v-110)*.88;
+      let g=R(44,16,236,124,'face',3,1,'line',1)+L(X(80),Y(sf(80)),X(240),Y(sf(240)),'blue',2.5);
+      for(let i=0;i<34;i++){const u=84+(i*47)%152,d=26*((Math.sin(i*127.1+3)*43758.5)%1);g+=C(X(u),Math.max(20,Math.min(137,Y(sf(u)+d))),2,'mute')}
+      g+=L(X(s.u),140,X(s.u),Y(sf(s.u)),'red',1.5,'3 3')+C(X(s.u),Y(sf(s.u)),6,'red','card')+T(162,160,'304A: ultraviolet at 304 angstroms')+T(50,30,'solar flux index','start','blue',12)+T(162,178,'(relationship sketched, not measured data)','middle','mute',10);
+      return{g,alt:'304A against solar flux',eq:'304A up, <em>solar flux up</em>',say:[
+        ['E3C10','304A measures <b>UV emissions at 304 angstroms, correlated to the solar flux index</b>. The A is for angstroms, a wavelength. It is not an angle and not gigahertz.'],['','More of this ultraviolet means a more strongly ionized upper ionosphere.']]};
+    }
+    const ok=s.m!=='ssb',pts=[[92,36],[136,96],[196,40],[236,104],[262,56]];let g=C(40,74,6,'red')+T(40,96,'you','middle','ink',12);
+    pts.forEach(([x,y])=>g+=L(46,74,x-6,y,ok?'red':'line',1.5,ok?'':'3 4')+R(x-6,y-6,12,12,ok?'ok':'card',2,1,'ink'));
+    g+=T(166,140,ok?`${s.m==='cw'?'CW':'FT8'} decoded by 5 stations and posted to the map`:'no automatic decode, so nothing is posted','middle','ink',11);
+    return{g,alt:'Receivers reporting a signal',eq:ok?'Heard, decoded, <em>reported</em>':'Voice: not reported',say:[
+      ['E3C09','Amateur propagation reporting networks collect what automatic receivers can decode: <b>digital-mode and CW signals</b>, with who heard whom and how strong.'],['','They report real signals, not solar flux or field strength. Call CQ and see where you land.']]};
+  }});
+};
+/* x-tep-es-chordal: transequatorial path on a globe, a month-by-hour sporadic-E map, and chordal hops against ground-bounce hops.
+   presets: tab tep|es|hop, d miles, dir degrees to the geomagnetic equator, hr local hour, mo month 1-12, way multi|chord, n hops */
+WIDGETS['x-tep-es-chordal']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,rad=Math.PI/180,clk=v=>{const h=Math.floor(v)%24;return(h%12||12)+(h<12?' am':' pm')},M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const sea=m=>{const g=(a,w)=>{let d=Math.abs(m-a);d=Math.min(d,12-d);return Math.exp(-d*d/w)};return Math.min(1,g(6.4,2.6)+.42*g(12.4,1.1))},day=h=>h<5.5||h>20.5?.05:.05+.95*Math.sin(Math.PI*(h-5.5)/15)**.6;
+  lab(el,c,{title:'Open the path',lead:'Each of these needs its own place, hour or season. Slide until the path opens.',
+  tabs:{tep:'Across the equator',es:'Sporadic E',hop:'Chordal hop'},D:{d:2500,dir:90,hr:12,mo:3,way:'multi',n:3},h:s=>s.tab==='hop'?170:190,
+  ui:[{k:'d',t:'Stations apart',min:500,max:7500,step:100,tab:'tep',u:v=>v.toLocaleString('en-US')+' miles'},{k:'dir',t:'Angle to the geomagnetic equator',min:0,max:90,step:5,tab:'tep',u:v=>v+'°'+(v===90?' (perpendicular)':v===0?' (along it)':'')},{k:'hr',t:'Local time',min:0,max:23,tab:'tep|es',u:clk},
+    {k:'mo',t:'Month (northern hemisphere)',min:1,max:12,tab:'es',u:v=>M[v-1]},{k:'way',opts:{multi:'Multi-hop',chord:'Chordal hop'},tab:'hop'},{k:'n',t:'Refractions',min:2,max:4,tab:'hop',u:v=>v}],
+  draw(s){
+    if(s.tab==='tep'){
+      const cx=92,cy=94,r=78,tilt=-10,a=(tilt-s.dir)*rad,q=r*Math.sin(s.d/2/3959),p1=[cx+q*Math.cos(a),cy+q*Math.sin(a)],p2=[cx-q*Math.cos(a),cy-q*Math.sin(a)],tm=s.hr>=14&&s.hr<=20,di=s.dir>=65,rg=s.d<=5000,sw=s.d>=2000&&s.d<=3000,big=s.d>=1800,ok=tm&&di&&rg&&big;
+      const ex=r*Math.cos(tilt*rad),ey=r*Math.sin(tilt*rad);
+      let g=C(cx,cy,r,'tint','blue',1.5)+L(cx-ex,cy-ey,cx+ex,cy+ey,'amber',2.5,'6 3')+L(p1[0],p1[1],p2[0],p2[1],ok?'red':'mute',ok?3.5:2,ok?'':'4 4')+C(...p1,5,'ink','card')+C(...p2,5,'ink','card');
+      g+=T(92,187,'dashed: geomagnetic equator','middle','amber',11);
+      [['Crosses it squarely',di],['Afternoon or evening',tm],['Within 5,000 miles',rg&&big]].forEach(([t,v],i)=>g+=T(188,52+i*34,v?'✓':'✗','start',v?'ok':'red',15)+T(204,52+i*34,t.split(' ').slice(0,t.startsWith('Within')?1:2).join(' '),'start','ink',12)+T(204,66+i*34,t.split(' ').slice(t.startsWith('Within')?1:2).join(' '),'start','ink',12));
+      return{g,alt:'Transequatorial path',eq:{_:ok?(sw?'TEP: <em>most likely</em>':'TEP: <em>possible</em>'):'No TEP',E3B02:'Maximum: about <em>5,000 miles</em>',E3B03:'<em>Afternoon or early evening</em>'},ok:ok?`Open${sw?', right in the usual range':''}.`:'',no:ok?'':!di?'The path has to cross the geomagnetic equator, not run along it.':!tm?'Wrong time of day.':!big?'Too close together.':'Past the maximum range.',say:[
+        ['E3B01','TEP is most likely <b>between points separated by 2,000 miles to 3,000 miles over a path perpendicular to the geomagnetic equator</b>: one station on each side, roughly north and south.'],
+        ['E3B02','The usual distance is 2,000 to 3,000 miles, but the <b>approximate maximum range is 5,000 miles</b>. Two different questions, two different numbers.'],
+        ['E3B03','The ionosphere on both sides of the equator is thickest in the <b>afternoon or early evening</b>, after a day of sun.']]};
+    }
+    if(s.tab==='es'){
+      const X=m=>44+(m-1)*20,Y=h=>16+h*5.8;let g='';
+      for(let m=1;m<=12;m++)for(let h=0;h<24;h+=2)g+=R(X(m),Y(h),20,11.8,'red',0,.04+.86*sea(m)*day(h+1));
+      g+=R(44,16,240,139.2,'none',0,1,'line',1)+[0,6,12,18].map(h=>T(40,Y(h)+(h?4:9),['12 am','6 am','noon','6 pm'][h/6],'end','mute',10)).join('')+'JFMAMJJASOND'.split('').map((t,i)=>T(X(i+1)+10,168,t,'middle',i+1===s.mo?'red':'mute',i+1===s.mo?13:11)).join('')+C(X(s.mo)+10,Y(s.hr)+3,7,'card','ink',3)+T(164,186,'darker red: more likely (illustration)');
+      const v=sea(s.mo)*day(s.hr);return{g,alt:'Sporadic E by month and hour',eq:{_:v>.6?'Sporadic E: <em>likely</em>':v>.2?'Sporadic E: a fair chance':'Sporadic E: unlikely',E3B09:'<em>Summer solstice</em> first, winter second',E3B11:'<em>Between sunrise and sunset</em>'},say:[
+        ['E3B09','Season: <b>around the solstices, especially the summer solstice</b>. Look at the big patch in June and the small one in December. The equinoxes are the gaps.'],
+        ['E3B11','Hour: <b>between sunrise and sunset</b>. The top and bottom of the chart, the night, stay pale.']]};
+    }
+    const n=s.n,ch=s.way==='chord',cx=150,cy=330,r=236,ri=282,A0=30*rad,pt=(rr,a)=>[cx+rr*Math.sin(a),cy-rr*Math.cos(a)],arc=(rr,a)=>{const p=pt(rr,-a),q=pt(rr,a);return`M${p[0]} ${p[1]} A${rr} ${rr} 0 0 1 ${q[0]} ${q[1]}`};
+    let g=P(arc(r,A0*1.12),'ink',2.5)+P(arc(ri,A0*1.0),'blue',12,'','none',.18)+T(150,30,'ionosphere','middle','blue',12)+T(150,126,'Earth','middle','ink',12),pts=[pt(r,-A0*.95)],W=A0*1.9;
+    if(ch)for(let i=0;i<n;i++)pts.push(pt(ri-3,-A0*.95+W*(.16+.68*i/(n-1))));else for(let i=0;i<n;i++){pts.push(pt(ri-3,-A0*.95+W*(i+.5)/n));if(i<n-1)pts.push(pt(r,-A0*.95+W*(i+1)/n))}
+    pts.push(pt(r,A0*.95));pts.slice(1).forEach((q,i)=>g+=L(...pts[i],...q,'red',ch?3:Math.max(1,3.2-Math.floor((i+1)/2)*.6)));
+    if(!ch)pts.forEach((q,i)=>{if(i&&i<pts.length-1&&i%2===0)g+=C(...q,6,'none','amber',2.5)});
+    g+=C(...pts[0],5,'ink')+C(...pts[pts.length-1],5,'ink')+T(150,152,ch?'ground bounces: 0':`ground bounces: ${n-1}`,'middle',ch?'ok':'red',13);
+    return{g,alt:ch?'Chordal hop':'Multi-hop',eq:ch?'<em>No ground bounce</em>, less loss':`${n-1} ground bounce${n>2?'s':''}, each one costs signal`,say:[
+      ['E3B12','A chordal hop is <b>successive ionospheric refractions without an intermediate reflection from the ground</b>. The signal skips along the inside of the ionosphere.'],
+      ['E3B10','The ground is a poor mirror, and each bounce means two more trips through the absorbing lower layers. So with chordal hops <b>the signal experiences less loss compared to multi-hop propagation, which uses Earth as a reflector</b>.']]};
   }});
 };
 /* x-time-constants: RC charge/discharge curve against time, parts combined, series filter capacitors with equalizing resistors, step-start.

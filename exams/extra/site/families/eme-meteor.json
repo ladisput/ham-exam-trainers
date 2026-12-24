@@ -1,0 +1,107 @@
+{
+ "id": "eme-meteor",
+ "exam": "extra",
+ "title": "Moonbounce and meteor scatter",
+ "idea": "The Moon is a mirror anyone who can see it may share. A meteor is a mirror that lasts a second.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "",
+    "Moonbounce (EME)",
+    "Meteor scatter"
+   ],
+   [
+    "Bounces off",
+    "The Moon",
+    "Ionized trail in the E region"
+   ],
+   [
+    "Works when",
+    "Both stations see the Moon",
+    "A meteor burns up between you"
+   ],
+   [
+    "Best",
+    "Moon at perigee (closest)",
+    "28 to 148 MHz"
+   ],
+   [
+    "Sounds like",
+    "Fluttery, irregular fading",
+    "A short burst"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-eme-meteor",
+  "config": {
+   "presets": [
+    {
+     "q": "E3A01",
+     "tab": "eme",
+     "sep": 12000
+    },
+    {
+     "q": "E3A03",
+     "tab": "eme",
+     "md": 225
+    },
+    {
+     "q": "E3A02",
+     "tab": "eme",
+     "wob": true
+    },
+    {
+     "q": "E2D06",
+     "tab": "seq"
+    },
+    {
+     "q": "E3A08",
+     "tab": "met",
+     "f": 50
+    },
+    {
+     "q": "E3A09",
+     "tab": "met",
+     "f": 50
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E3A01",
+   "wrong": "5,000 miles, if the moon is at perigee",
+   "why": "Perigee changes the loss, not who can see the Moon. The limit is about half the Earth around."
+  },
+  {
+   "q": "E3A03",
+   "wrong": "When the Moon is full",
+   "why": "Full is about sunlight. Radio cares about distance."
+  },
+  {
+   "q": "E3A03",
+   "wrong": "When the Moon is at apogee",
+   "why": "Apogee is Away: farthest, so most loss."
+  },
+  {
+   "q": "E3A08",
+   "wrong": "The F2 region",
+   "why": "Meteors burn up lower than that, about 60 miles up, in the E region."
+  },
+  {
+   "q": "E2D06",
+   "wrong": "High-speed CW identification to avoid fading",
+   "why": "What makes EME work is agreeing on turns by the clock."
+  }
+ ],
+ "questions": [
+  "E3A01",
+  "E3A02",
+  "E3A03",
+  "E3A08",
+  "E3A09",
+  "E2D06"
+ ]
+}
