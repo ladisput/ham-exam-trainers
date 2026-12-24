@@ -366,6 +366,9 @@ def check_course(exam, BY):
     bad, seen, lessons = [], {}, {}
     fams = {os.path.basename(p)[:-5] for p in family_files(exam)}
     for u in load(os.path.join(d, "_course.json"))["units"]:
+        own = {q for l in u["lessons"] for q in l["questions"]}
+        if not u.get("check") or set(u["check"]) - own:
+            bad.append(f"course unit {u['id']}: check needs at least one of the unit's own questions")
         for l in u["lessons"]:
             if l["id"] in lessons:
                 bad.append(f"course: lesson id {l['id']} is used twice")

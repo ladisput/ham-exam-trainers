@@ -367,7 +367,7 @@ function home(){
   <input class="call" id="call" placeholder="CALLSIGN" maxlength="10" aria-label="Your call sign" value="${esc(P.call)}"></div>
   ${installTip()}<div class="card meter">${meter(o.exp)}
   <div class="stats"><div><b>${o.exp.toFixed(1)}</b><span class="small mute">projected / ${EX}</span></div><div><b style="color:var(--red)">${PASS}</b><span class="small mute">to pass</span></div><div><b>${pct(o.pass)}</b><span class="small mute">pass odds</span></div></div>
-  <div class="row" style="margin-top:14px"><button class="pri" id="exam" style="flex:1">Mock exam (VE session)</button></div>
+  <div class="row" style="margin-top:14px"><button class="pri" id="exam" style="flex:1">${CFG.course?'Take a practice exam':'Mock exam (VE session)'}</button></div>
   ${lastEx?`<p class="small mute" style="margin:10px 0 0">Last mock exam: ${lastEx.s}/${EX} · ${lastEx.s>=PASS?'pass':'not yet'}</p>`:''}</div>
   <div class="sp"></div>
   <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h3>Bands</h3><span class="small mute">clear a band at 80%</span></div>
@@ -477,6 +477,7 @@ function debrief(d){
   :`<div class="card"><h3>Clean copy</h3><p class="mute">No misses. Nothing to study from this run.</p></div>`}`;
   $('#again').onclick=()=>b?startRun(b,bandQs(b),'Full run',true):fm?startFam(d.fam):startExam();
   $('#done').onclick=()=>b?band(b):fm?openFam(d.fam):home();
+  if(CFG.course)COURSE.after(d);
   scrollTo(0,0);
 }
 

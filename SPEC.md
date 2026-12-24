@@ -213,6 +213,11 @@ existing mock exams. An exam has a course when `courses/<exam>/_course.json` exi
 
 - `_course.json` is the map: `units` of `lessons` (`id`, `title`, `questions`, optional `page` = the family page offered at the end).
   Every pool question is in exactly one lesson; `site.py check` enforces it. An optional `preview` is a "Being built" note on the course home.
+  Each unit's `check` lists one or more of its own questions for the starting check.
+- **Where to start** (`#start`): shown instead of home until the person chooses (`P.course.hi`), and afterward from "Help me choose" on both sides.
+  It explains the two parts, then suggests one: new = lesson 1; knows some = a check of one question per unit that ends at the third miss and
+  starts them at the first unit missed (`P.course.from`), or at a practice exam with two or fewer misses; studied = a practice exam.
+  A failed exam links to the first lesson that teaches a missed question. `tools/test_start.py` plays all of this.
 - `courses/<exam>/<lesson>.json` is a written lesson: `minutes`, `recap`, and `steps`, one idea per screen:
   `say` (`h`, `p`, optional `formula` or `table`), `play` (a hands-on `scene` with a `goal` and an `after`), `ask` (`kind` guess or
   check: our own question, labelled as not on the exam) and `pool` (a real exam question, `why` shown after answering).
