@@ -1,0 +1,124 @@
+{
+ "id": "transistors",
+ "exam": "extra",
+ "title": "Transistor behaviour: beta, cutoff, depletion",
+ "idea": "A bipolar transistor is worked by a small current into its base. A FET is worked by voltage on its gate, which draws almost nothing.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Term",
+    "Meaning"
+   ],
+   [
+    "Beta",
+    "Change in collector current / change in base current"
+   ],
+   [
+    "Silicon NPN on",
+    "0.6 to 0.7 V, base to emitter"
+   ],
+   [
+    "Alpha cutoff",
+    "Grounded-base gain down to 0.7"
+   ],
+   [
+    "Depletion-mode FET",
+    "Conducts with no gate voltage"
+   ],
+   [
+    "FET input",
+    "Much higher impedance than bipolar"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-transistors",
+  "config": {
+   "presets": [
+    {
+     "q": "E6A07",
+     "tab": "bjt",
+     "v": 0.65
+    },
+    {
+     "q": "E6A06",
+     "tab": "bjt",
+     "v": 0.65,
+     "beta": 150
+    },
+    {
+     "q": "E6A08",
+     "tab": "al",
+     "f": 100
+    },
+    {
+     "q": "E6A09",
+     "tab": "fet",
+     "md": "dep",
+     "vg": 0
+    },
+    {
+     "q": "E6A05",
+     "tab": "zin",
+     "rs": 100
+    },
+    {
+     "q": "E6A12",
+     "tab": "esd",
+     "z": true
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Depletion mode",
+   "how": "On until the gate turns it off."
+  },
+  {
+   "term": "Enhancement mode",
+   "how": "Off until the gate turns it on."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E6A05",
+   "wrong": "They are both high impedance",
+   "why": "Only the FET. The bipolar base draws current."
+  },
+  {
+   "q": "E6A06",
+   "wrong": "The frequency at which the current gain is reduced to 0.707",
+   "why": "That is a cutoff frequency. Beta is a ratio of currents."
+  },
+  {
+   "q": "E6A07",
+   "wrong": "Base-to-emitter resistance of approximately 0.6 ohms to 0.7 ohms",
+   "why": "Right numbers, wrong unit. It is volts."
+  },
+  {
+   "q": "E6A08",
+   "wrong": "Beta cutoff frequency",
+   "why": "Grounded base goes with alpha."
+  },
+  {
+   "q": "E6A09",
+   "wrong": "An FET that has no current flow between source and drain when no gate voltage is applied",
+   "why": "That describes enhancement mode."
+  },
+  {
+   "q": "E6A12",
+   "wrong": "To provide a voltage reference for the correct amount of reverse-bias gate voltage",
+   "why": "That is a Zener's usual job, but here it is a static guard."
+  }
+ ],
+ "questions": [
+  "E6A05",
+  "E6A06",
+  "E6A07",
+  "E6A08",
+  "E6A09",
+  "E6A12"
+ ]
+}

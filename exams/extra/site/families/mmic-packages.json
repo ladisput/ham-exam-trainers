@@ -1,0 +1,144 @@
+{
+ "id": "mmic-packages",
+ "exam": "extra",
+ "title": "MMICs and chip packages",
+ "idea": "The higher the frequency, the more a bit of wire matters. That is why microwave parts have no legs and MMICs sit on microstrip.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "What",
+    "Remember"
+   ],
+   [
+    "DIP",
+    "Through-hole, two rows of pins, leads too long for UHF"
+   ],
+   [
+    "Surface mount",
+    "Least parasitic effects above HF"
+   ],
+   [
+    "MMIC impedance",
+    "50 ohms in and out"
+   ],
+   [
+    "MMIC power",
+    "Through a resistor or RF choke at the output lead"
+   ],
+   [
+    "Connections to an MMIC",
+    "Microstrip"
+   ],
+   [
+    "Good UHF preamp",
+    "0.5 dB noise figure"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-mmic-packages",
+  "config": {
+   "presets": [
+    {
+     "q": "E6E02",
+     "tab": "pk",
+     "p": "dip"
+    },
+    {
+     "q": "E6E11",
+     "tab": "pk",
+     "p": "dip"
+    },
+    {
+     "q": "E6E10",
+     "tab": "pk",
+     "p": "sot"
+    },
+    {
+     "q": "E6E12",
+     "tab": "ld",
+     "p": "dip",
+     "f": 450
+    },
+    {
+     "q": "E6E09",
+     "tab": "ld",
+     "p": "sot",
+     "f": 450
+    },
+    {
+     "q": "E6E04",
+     "tab": "rs",
+     "f": 1000
+    },
+    {
+     "q": "E6E06",
+     "tab": "rs",
+     "f": 1000
+    },
+    {
+     "q": "E6E08",
+     "tab": "hk",
+     "feed": "out",
+     "line": "ms"
+    },
+    {
+     "q": "E6E07",
+     "tab": "hk",
+     "feed": "out",
+     "line": "ms"
+    },
+    {
+     "q": "E6E05",
+     "tab": "nf",
+     "n": 0.5
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E6E02",
+   "wrong": "BGA",
+   "why": "Ball grid array: solder balls on the surface."
+  },
+  {
+   "q": "E6E04",
+   "wrong": "75 ohms",
+   "why": "That is cable TV. MMICs are 50 ohms."
+  },
+  {
+   "q": "E6E05",
+   "wrong": "-10 dB",
+   "why": "A noise figure cannot be negative."
+  },
+  {
+   "q": "E6E06",
+   "wrong": "Nearly infinite gain, very high input impedance, and very low output impedance",
+   "why": "That describes an ideal op amp."
+  },
+  {
+   "q": "E6E08",
+   "wrong": "Through a capacitor and RF choke connected to the amplifier input lead",
+   "why": "Wrong lead, and a capacitor would block the DC."
+  },
+  {
+   "q": "E6E11",
+   "wrong": "Two chips in each package (dual in package)",
+   "why": "Dual means two rows of pins."
+  }
+ ],
+ "questions": [
+  "E6E02",
+  "E6E04",
+  "E6E05",
+  "E6E06",
+  "E6E07",
+  "E6E08",
+  "E6E09",
+  "E6E10",
+  "E6E11",
+  "E6E12"
+ ]
+}
