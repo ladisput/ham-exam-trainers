@@ -5396,6 +5396,41 @@ WIDGETS['x-admittance']=(el,c)=>{
       Math.abs(s.a)===90?['E5B05','This is pure reactance. Turned into susceptance, its magnitude <b>is replaced by its reciprocal</b>.']:['','Set the angle to 90° or -90° for pure reactance.']]};
   }});
 };
+/* x-aprs: a packet hopping between digipeaters while the path counts down, a beacon frame against a connected exchange, and a balloon whose reach grows with height.
+   presets: tab path|frame|bal, n hops asked 1-3, h hops used 0-3, fr ui|con, alt thousands of feet */
+WIDGETS['x-aprs']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,tower=(x,y,k)=>P(`M${x-8} ${y} L${x} ${y-34} L${x+8} ${y} M${x-5} ${y-12} H${x+5} M${x-3} ${y-22} H${x+3}`,k,2);
+  lab(el,c,{title:'Follow the packet',lead:'APRS sends short position reports that anyone can hear. Ask for hops, then step the packet along.',
+  tabs:{path:'Packet path',frame:'The frame',bal:'Balloon'},D:{n:3,h:0,fr:'ui',alt:20},h:170,
+  ui:[{k:'n',opts:{1:'WIDE1',2:'WIDE2',3:'WIDE3'},t:'Hops requested',tab:'path'},{k:'h',t:'Digipeaters it has been through',min:0,max:3,tab:'path',u:(v,s)=>Math.min(v,s.n)},
+    {k:'fr',opts:{ui:'APRS beacon',con:'Connected packet'},tab:'frame'},{k:'alt',t:'Balloon height',min:1,max:100,tab:'bal',u:v=>fmt(v*1000)+' ft'}],
+  draw(s){
+    if(s.tab==='path'){
+      const n=+s.n,h=Math.min(s.h,n),left=n-h,X=[30,102,174,246];let g=P('M0 128 Q40 112 102 118 T246 116 T300 124 V140 H0 Z','none',0,'','tint');
+      g+=R(16,98,28,14,'ink',4)+C(23,113,4,'ink')+C(37,113,4,'ink')+L(30,98,30,80,'ink',2)+T(30,146,'you','middle','ink',12);
+      for(let i=1;i<=3;i++){g+=tower(X[i],116,i<=h?'red':i<=n?'ink':'line')+T(X[i],146,`digi ${i}`,'middle',i<=h?'red':'mute',12);if(i<=h)g+=P(`M${X[i-1]} ${i===1?78:80} Q${(X[i-1]+X[i])/2} 40 ${X[i]-3} 78`,'red',2.5)+P(`M${X[i]-3} 80 l-9 -4 l7 -5 z`,'red',1,'','red')}
+      if(h)g+=C(X[h],80,15,'none','red',1.5)+C(X[h],80,24,'none','red',1);
+      g+=T(150,26,`WIDE${n}-${left}`,'middle','ink',22)+T(150,164,left?`${left} more digipeater${left>1?'s':''} may repeat it`:'0 left: nobody repeats it again','middle','mute',12);
+      return{g,alt:`WIDE${n}-${left}`,eq:`WIDE${n}-${left}: <em>${n} requested, ${left} remaining</em>`,say:[
+        ['E2D10',`First number: hops asked for. Second number: hops left. WIDE${n}-${left} means <b>${['','one','two','three'][n]} digipeater hop${n>1?'s are':' is'} requested with ${['none','one','two','three'][left]} remaining</b>. Each digipeater takes one off the second number.`],
+        ['E2D11','The towers are how APRS stations relay data: <b>by packet digipeaters</b>. Each one hears the packet and sends it out again on the same frequency.']]};
+    }
+    if(s.tab==='frame'){
+      const ui=s.fr==='ui';let g=T(40,14,'sender','middle','ink',12)+T(258,14,ui?'everybody':'one station','middle','ink',12)+L(40,20,40,102,'line',2)+L(258,20,258,102,'line',2);
+      (ui?[['position report',1]]:[['connect?',1],['acknowledged',-1],['data',1],['acknowledged',-1]]).forEach(([t,d],i)=>{const y=ui?60:36+i*20;g+=d>0?A(44,y,252,y,'blue',2):A(254,y,46,y,'red',2);g+=T(149,y-4,t,'middle',d>0?'blue':'red',11)});
+      [['To',38],['From',44],['Path',50],[ui?'UI':'I',34],['Data',98]].reduce((x,[t,w],i)=>{g+=R(x,116,w-3,28,i===3?(ui?'red':'blue'):'face',4,1,'line',1)+T(x+w/2-1.5,135,t,'middle',i===3?'card':'ink',12);return x+w},20);
+      g+=T(150,162,ui?'AX.25 frame: UI = unnumbered information':'AX.25 frame: I = numbered information');
+      return{g,eq:{_:ui?'<em>Unnumbered Information</em> frame':'Connected: every frame confirmed',E2D07:'<em>AX.25</em>'},ok:ui?'Sent once. No connection, no answer expected.':'',no:ui?'':'Far too slow for hundreds of moving stations, and it only reaches one of them.',say:[
+        ui&&['E2D08','An APRS beacon travels in an <b>Unnumbered Information</b> (UI) frame. Nothing counts the frames, so nobody has to acknowledge them.'],
+        ['E2D07','Both kinds are <b>AX.25</b>, the amateur packet protocol that APRS uses.']]};
+    }
+    const ft=s.alt*1000,mi=1.415*Math.sqrt(ft),x=v=>150+v*.29,y=112-s.alt*.88;
+    let g=P('M0 146 Q150 118 300 146 V170 H0 Z','none',0,'','tint')+L(150,y+18,x(-mi),132+Math.pow((mi*.29)/150,2)*13,'line',1.5,'4 3')+L(150,y+18,x(mi),132+Math.pow((mi*.29)/150,2)*13,'line',1.5,'4 3');
+    [-420,-250,-90,120,290,400].forEach(v=>{const on=Math.abs(v)<=mi,px=x(v),py=132+Math.pow((px-150)/150,2)*13;g+=L(px,py,px,py-14,on?'ok':'line',2.5)+C(px,py-16,3.5,on?'ok':'line')});
+    g+=C(150,y,10,'red')+L(150,y+10,150,y+18,'ink',1)+R(146,y+16,8,6,'ink',1)+T(168,y+4,`${fmt(ft)} ft`,'start','ink',12)+T(150,164,`heard about ${fmt(mi,2)} miles away in every direction`);
+    return{g,eq:'Tracked live with <em>APRS</em>',say:[['E2D04','Balloons carrying amateur radio transmitters are tracked in real time with <b>APRS</b>: every minute or so the balloon sends its GPS position, and every station in range puts it on a map.'],['','Slide the balloon up. Height is reach, so a tiny transmitter covers several states. (Green towers hear it.)']]};
+  }});
+};
 /* x-ducts-aurora: a microwave duct under a temperature inversion, the auroral oval against the K index, and geographic vs. radio horizon.
    presets: tab duct|aur|hor, sur sea|mtn, inv 0-100, d miles, K 0-9, m cw|ssb|fm, h feet */
 WIDGETS['x-ducts-aurora']=(el,c)=>{
@@ -5535,6 +5570,101 @@ WIDGETS['x-eme-meteor']=(el,c)=>{
       ['','Slide time forward and watch the trail spread out and vanish. It goes sooner at higher frequencies.']]};
   }});
 };
+/* x-fast-scan-tv: an interlaced raster drawn line by line, a vestigial sideband spectrum, digital TV coding rate and symbols, and a cable-ready TV on 70 cm.
+   presets: tab scan|vsb|dig|chan, n lines drawn 0-525, lo MHz of lower sideband kept 0-4.2, rate 1/2|2/3|3/4|5/6|7/8, mod qpsk|q16|q64, tuner cable|air, ch 55-63 */
+WIDGETS['x-fast-scan-tv']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,rnd=seeded(7),snow=Array.from({length:330},()=>rnd());
+  const px=(u,v)=>Math.hypot((u-.76)*1.6,v-.26)<.15?'#ffd34d':v>.8-.28*Math.exp(-Math.pow((u-.3)/.2,2))?(v>.86?'#2f7d4f':'#4c9a62'):v<.35?'#5aa9e6':'#9ccdf2';
+  const line=(x,y,w,h,v)=>{let s='',a=0,k=px(0,v);for(let i=1;i<=44;i++){const q=i<44?px(i/44,v):null;if(q!==k){s+=R(x+w*a/44,y,w*(i-a)/44+.3,h,k);a=i;k=q}}return s};
+  lab(el,c,{title:'Inside a TV signal',lead:'Draw a picture one line at a time, trim its sideband, or send it as digital blocks.',
+  tabs:{scan:'Scan',vsb:'Sideband',dig:'Digital',chan:'70 cm'},D:{n:120,lo:.75,rate:'3/4',mod:'qpsk',tuner:'cable',ch:57},h:176,
+  ui:[{k:'n',t:'Lines drawn so far',min:0,max:525,step:5,tab:'scan',u:v=>`${v} of 525`},
+    {k:'lo',t:'Lower sideband kept',min:0,max:4.2,step:.05,tab:'vsb',u:v=>fmt(v,3)+' MHz'},
+    {k:'rate',opts:{'1/2':'1/2','2/3':'2/3','3/4':'3/4','5/6':'5/6','7/8':'7/8'},tab:'dig'},{k:'mod',opts:{qpsk:'QPSK',q16:'16-QAM',q64:'64-QAM'},tab:'dig'},
+    {k:'tuner',opts:{cable:'Tuner set to cable',air:'Set to antenna'},tab:'chan'},{k:'ch',t:'TV channel',min:55,max:63,tab:'chan',u:v=>v}],
+  draw(s){
+    if(s.tab==='scan'){
+      const N=21,h=6.4,y0=14,d=s.n/525*N,odd=11;let g=R(56,y0-4,188,N*h+8,'#15191d',5),cur=-1;
+      for(let i=0;i<N;i++){const r=i<odd?i*2:(i-odd)*2+1;if(i<d){const f=Math.min(1,d-i);g+=line(62,y0+r*h,176,h-.8,r/(N-1));if(f<1)g+=R(62+176*f,y0+r*h,176*(1-f),h-.8,'#15191d');if(i>=d-1&&d<N){cur=r;g+=C(62+176*f,y0+r*h+h/2,4,'card','red')}}}
+      const f1=s.n<=262;g+=T(150,170,s.n>=525?'both fields done: one frame':f1?'field 1: odd-numbered lines':'field 2: even lines fill the gaps','middle','ink',12);
+      return{g,alt:`${s.n} of 525 lines drawn`,eq:{_:s.n>=525?'2 fields = 1 frame = <em>525 lines</em>':f1?'Field 1: <em>odd lines</em>':'Field 2: <em>even lines</em>',E2B02:'<em>525</em> lines in a frame'},say:[
+        ['E2B03','Interlaced: the picture is built by <b>scanning odd-numbered lines in one field and even-numbered lines in the next</b>. Drag the slider and watch it come back to fill the gaps.'],
+        ['E2B02','A fast-scan (NTSC) frame has <b>525</b> horizontal lines. (Each stripe drawn here stands for 25 of them.)']]};
+    }
+    if(s.tab==='vsb'){
+      const X=f=>150+f*26,lo=s.lo,bw=lo+4.2,am=lo>4,ssb=lo<.3;
+      let g=L(16,120,284,120,'mute',1.5)+P(`M${X(-4.2)} 120 V52 H${X(4)} L${X(4.2)} 120 Z`,'line',1.5,'4 3')+P(`M${X(-lo-.12)} 120 L${X(-lo)} 52 H${X(4)} L${X(4.2)} 120 Z`,'blue',2,'','tint')+L(X(0),120,X(0),28,'red',3)+T(X(0),20,'carrier','middle','red',12);
+      g+=T(X(2.1),82,'complete upper','middle','ink',11)+T(X(2.1),96,'sideband','middle','ink',11)+(lo>1.9?T(X(-lo/2),90,am?'full lower':'part of lower','middle','ink',11):'');
+      g+=A(X(0),138,X(-lo),138)+A(X(0),138,X(4.2),138)+T(150,158,`${fmt(bw,3)} MHz wide`,'middle','red',13);
+      return{g,eq:am?`Plain AM: ${fmt(bw,3)} MHz`:ssb?`One sideband: ${fmt(bw,3)} MHz`:`One and a bit: <em>${fmt(bw,3)} MHz</em>`,
+        ok:!am&&!ssb?'Narrower than AM, and the low video frequencies survive.':'',no:am?'Both complete sidebands: twice the space for the same picture.':ssb?'The filter now cuts right at the carrier, where the low video frequencies (the big areas of the picture) sit.':'',say:[
+        ['E2B06','Vestigial sideband is <b>amplitude modulation in which one complete sideband and a portion of the other are transmitted</b>. The leftover portion is the vestige.'],
+        ['E2B05','Why keep a piece? <b>Vestigial sideband reduces the bandwidth while increasing the fidelity of low frequency video components</b>, which sit right beside the carrier.']]};
+    }
+    if(s.tab==='dig'){
+      const[a,b]=String(s.rate).split('/').map(Number),n=b*3,w=264/n,k={qpsk:2,q16:4,q64:8}[s.mod];let g=T(18,16,'One stretch of the data stream','start');
+      for(let i=0;i<n;i++)g+=R(18+i*w,24,w-2,28,i%b<a?'blue':'red',3);
+      g+=T(18,68,'blue: picture data','start','blue',12)+T(282,68,'red: error correction','end','red',12);
+      g+=L(60,122,140,122,'line',1)+L(100,82,100,162,'line',1);for(let i=0;i<k;i++)for(let j=0;j<k;j++)g+=C(100+(k===2?(i?26:-26):(i-(k-1)/2)*64/(k-1)),122+(k===2?(j?26:-26):(j-(k-1)/2)*64/(k-1)),k===8?2.5:4,'ink');
+      g+=T(160,112,`${k*k} different symbols`,'start','ink',12)+T(160,130,`${Math.log2(k*k)} bits in each`,'start','ink',12)+T(160,148,'phase and amplitude','start');
+      const p=Math.round(1000*(b-a)/b)/10;
+      return{g,eq:{_:`Rate ${a}/${b}: <em>${p}%</em> error correction`,E2B07:'<em>QAM and QPSK</em>'},say:[
+        ['E2B01',`Coding rate ${a}/${b} means ${a} of every ${b} bits are picture. The other <b>${p}% of the data sent is forward error correction data</b>, which lets the receiver repair damage without asking again.`],
+        ['E2B07','DVB-T digital television signals use <b>QAM and QPSK</b>. Each dot is one symbol the transmitter can send.'],
+        ['','Lower rate: tougher signal, less room for picture.']]};
+    }
+    const on=s.tuner==='cable'&&s.ch===60,cab=s.tuner==='cable',f0=cab?420+(s.ch-57)*6:0,X=f=>20+(f-408)*260/48;let g='';
+    g+=R(96,8,108,76,'#15191d',6);for(let i=0;i<11;i++)if(on)g+=line(102,14+i*5.8,96,6,i/10);else for(let j=0;j<16;j++){const q=Math.round(60+snow[i*16+j]*170);g+=R(102+j*6,14+i*5.8,6.2,6,`rgb(${q},${q},${q})`)}
+    g+=T(214,40,'TV on','start')+T(214,56,`channel ${s.ch}`,'start','ink',12);
+    g+=R(X(420),104,X(450)-X(420),24,'okbg',3,1,'ok')+T(X(435),99,'70 cm band, 420 to 450 MHz','middle','ok',11)+L(20,128,280,128,'mute',1.5);
+    for(let i=0;i<8;i++)g+=L(X(408+i*6),122,X(408+i*6),134,'mute',1)+T(X(411+i*6),146,55+i);
+    g+=R(X(438),108,X(444)-X(438),16,'red',2)+T(X(441),120,'ATV','middle','card',10)+(cab&&s.ch<63?R(X(f0),134,X(f0+6)-X(f0),16,'none',3,1,'red',2):'')+T(150,168,cab?'cable channel numbers, 6 MHz each':'over-the-air UHF starts up at 470 MHz: off this chart');
+    return{g,eq:on?'Picture on <em>cable channel 60</em>':'Snow',ok:on?'An ordinary cable-ready analog TV is the receiver.':'',no:on?'':cab?'The ham station is on 439.25 MHz. Slide the TV to its channel.':'On the antenna setting the TV skips 420 to 450 MHz completely.',say:[
+      ['E2B08','Cable TV put channels where the 70 cm band is. By <b>transmitting on channels shared with cable TV</b>, hams can be watched on a commercial analog TV with no extra gear.'],['','Cable channels 57 to 61 fall inside the 70 cm band.']]};
+  }});
+};
+/* x-hf-digital: four HF modes compared by width and by time to send a message, PSK31's variable-length letters, direct vs. audio FSK, and an ALE radio scanning.
+   presets: tab cmp|code|fsk|ale, ch characters, bin (binary file), l letter, how dir|aud, bit 0|1, t scan step 0-12, call me|other */
+WIDGETS['x-hf-digital']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,M=[['FT8',50,.43],['RTTY 170/45',250,6],['MFSK16',316,3.9],['PACTOR IV',2400,690]];
+  const V={e:'11',t:'101',a:'1011',h:'101011',z:'111010101',Q:'111011101'},F=['3.6','7.1','10.1','14.1','18.1'];
+  const tm=v=>v<1?'under 1 s':v<90?fmt(v,2)+' s':v<5400?fmt(v/60,2)+' min':fmt(v/3600,2)+' h';
+  lab(el,c,{title:'Pick a mode for the job',lead:'Same message, very different signals. Change its length and compare how wide each mode is and how long it takes.',
+  tabs:{cmp:'Compare',code:'Letters',fsk:'FSK',ale:'ALE'},D:{ch:200,bin:false,l:'e',how:'dir',bit:0,t:0,call:'me'},h:178,
+  ui:[{k:'ch',t:'Message length',min:10,max:5000,log:1,tab:'cmp',u:v=>Math.round(v)+' characters'},{k:'bin',tog:'It is a binary file',tab:'cmp'},
+    {k:'l',opts:{e:'e',t:'t',a:'a',h:'h',z:'z',Q:'Q'},tab:'code'},{k:'how',opts:{dir:'Direct FSK',aud:'Audio FSK'},tab:'fsk'},{k:'bit',opts:{1:'Send mark',0:'Send space'},tab:'fsk'},
+    {k:'t',t:'Scanning',min:0,max:12,tab:'ale',u:(v,s)=>`step ${v}`},{k:'call',opts:{me:'Calling you (W7QQ)',other:'Calling K5ZZ'},tab:'ale'}],
+  draw(s){
+    if(s.tab==='cmp'){
+      let g=T(90,12,'width, to scale','start')+T(292,12,'time to send','end');
+      M.forEach(([n,w,cps],i)=>{const y=24+i*32,no=s.bin&&i<3;g+=T(82,y+15,n,'end',no?'mute':'ink',12)+R(90,y,Math.max(3,w*.054),20,no?'line':i===3?'blue':'red',2)+T(i===3?160:96+w*.054,y+15,`${w} Hz`,i===3?'middle':'start',i===3?'card':'ink',11)+T(292,y+15,no?'can\'t':tm(s.ch/cps),'end',no?'red':'ink',12)});
+      g+=T(90,162,'0','middle')+T(90+1000*.054,162,'1 kHz')+T(90+2000*.054,162,'2 kHz')+L(90,148,226,148,'mute',1);
+      return{g,eq:{_:s.bin?'Binary file: <em>PACTOR</em>':`${Math.round(s.ch)} characters: <em>${tm(s.ch/690)}</em> to ${tm(s.ch/.43)}`,E2E10:'Narrowest here: <em>FT8</em>',E2E13:'Fastest here: <em>PACTOR IV</em>'},say:[
+        s.bin&&['E2E08','<b>PACTOR</b> can transfer binary files. It checks every block and repeats the bad ones, so the file arrives exactly as sent. RTTY, PSK31 and AMTOR just send typed characters.'],
+        ['E2E10','<b>FT8</b> is the narrowest of these, about 50 Hz. Dozens of them fit in one voice channel.'],
+        ['E2E13','<b>PACTOR IV</b> has the highest data throughput when conditions are clear. It fills a whole voice channel to do it.'],['','Speeds are typical figures.']]};
+    }
+    if(s.tab==='code'){
+      const b=V[s.l],r=BAUD(s.l.toUpperCase()),row=(y,bits,k)=>[...bits].map((x,i)=>R(24+i*28,y,25,28,x==='1'?k:'face',4,1,'line',1)+T(36.5+i*28,y+20,x,'middle',x==='1'?'card':'ink',14)).join('');
+      return{g:T(24,20,'PSK31','start','ink',13)+row(28,b,'blue')+T(24,72,`${b.length} bits`,'start','blue',12)+T(24,108,'RTTY','start','ink',13)+row(116,r,'red')+T(24,160,'5 bits, every time','start','red',12)+T(276,20,`letter ${s.l}`,'end','ink',16),
+        eq:`${s.l} in PSK31: <em>${b.length} bits</em>`,say:[['E2E09','<b>PSK31</b> uses variable-length character coding: common letters like e are short, rare ones like Q are long. Morse code works the same way.'],['','Tap through the letters. The PSK31 row stretches; the RTTY row never does.']]};
+    }
+    if(s.tab==='fsk'){
+      const d=s.how==='dir',m=+s.bit===1,B=(x,w,t,u,k)=>R(x,26,w,40,'card',6,1,k||'ink',k?3:2)+T(x+w/2,44,t,'middle','ink',12)+T(x+w/2,58,u);
+      let g=d?B(12,70,'Keyboard','1s and 0s')+A(84,46,112,46,'red')+B(116,76,'VFO','shifts itself','red')+A(194,46,210,46,'mute')+B(214,74,'Amplifier','')
+        :B(12,70,'Computer','two tones','red')+A(84,46,112,46,'red')+B(116,76,'SSB input','audio')+A(194,46,210,46,'mute')+B(214,74,'Transmitter','');
+      const x=m?172:128;g+=T(47,84,d?`bit ${m?1:0}`:`${m?2125:2295} Hz tone`,'middle','red',12);
+      g+=L(20,154,280,154,'mute',1.5)+P(plot(q=>154-46*Math.exp(-Math.pow((q-x)/5,2)),20,280,260),'blue',2.5,'','tint')+L(128,154,128,102,'line',1,'3 3')+L(172,154,172,102,'line',1,'3 3')+T(128,170,'space')+T(172,170,'mark')+T(284,120,'on the air:','end')+T(284,134,'170 Hz shift','end');
+      return{g,eq:{_:d?'The <em>VFO</em> moves':'The <em>audio tone</em> moves',E2E01:'<em>FSK</em>'},say:[
+        ['E2E11','The difference is where the shift happens. <b>Direct FSK modulates the transmitter VFO</b>. Audio FSK leaves the VFO alone and shifts the audio tone fed to an SSB transmitter. On the air they look the same.'],
+        ['E2E01','Either way the signal hops between two frequencies. <b>FSK</b> is the modulation used for data emissions below 30 MHz.']]};
+    }
+    const me=s.call==='me',hit=me&&s.t>=8,i=hit?3:s.t%5;let g=T(150,16,hit?'awake on 14.1 MHz':'speaker silent, scanning','middle',hit?'ok':'ink',14);
+    F.forEach((f,k)=>{const x=10+k*57;g+=R(x,54,52,38,k===i?(hit?'ok':'red'):'face',6,1,'line',1)+T(x+26,78,f,'middle',k===i?'card':'ink',14)});
+    g+=P(`M${36+i*57} 50 l-7 -11 h14 z`,'red',1,'','red')+(s.t>=6?A(207,146,207,98,me?'ok':'mute')+T(207,162,me?'W7QQ, W7QQ':'K5ZZ, K5ZZ','middle','ink',12):T(207,162,'(no call yet)'))+T(20,110,'MHz','start');
+    return{g,eq:hit?'Call sign heard: <em>radio on</em>':s.t>=8?'Not for you: keep scanning':'Scanning the list',say:[['E2E12','<b>ALE constantly scans a list of frequencies, activating the radio when the designated call sign is received</b>. (ALE: automatic link establishment.)'],['',me?'Slide the scan forward. The call arrives on 14.1 MHz.':'A call for somebody else doesn\'t wake it.']]};
+  }});
+};
 /* x-hf-paths: MUF and absorption over 24 hours against a band, hop length from takeoff angle (to scale), long path vs. short path, ground-wave range vs. frequency.
    presets: tab muf|ang|lp|gw, hr 0-23, b meters, e degrees, d miles (short path), f MHz */
 WIDGETS['x-hf-paths']=(el,c)=>{
@@ -5573,6 +5703,38 @@ WIDGETS['x-hf-paths']=(el,c)=>{
     const rg=f=>150/Math.pow(f,.85),X=f=>44+236*Math.log(f/1.8)/Math.log(30/1.8),Y=v=>126-1.15*v;
     return{g:R(44,16,236,110,'face',3,1,'line',1)+P(plot(x=>Y(rg(1.8*Math.pow(30/1.8,(x-44)/236))),44,280))+L(X(s.f),Y(rg(s.f)),X(s.f),126,'red',1.5,'3 3')+C(X(s.f),Y(rg(s.f)),6,'red','card')+[1.8,3.5,7,14,30].map(f=>T(X(f),141,f)).join('')+T(162,156,'MHz')+T(40,26,'far','end')+T(40,126,'near','end'),alt:'Ground wave range falls with frequency',eq:'Frequency up, ground-wave range <em>down</em>',say:[
       ['E3B08','The ground soaks up higher frequencies faster, so as frequency increases the maximum ground-wave range <b>decreases</b>. There is no peak along the way.'],['',`About ${fmt(rg(s.f),2)} miles here, as an illustration. Soil and salt water change the number, not the direction.`]]};
+  }});
+};
+/* x-mesh: a hillside mesh where nodes switch on and off and the route re-forms, the gear and frequency that make a node, and what may be sent.
+   presets: tab net|gear|msg, B C D (node on), eq router|vhf|echo|uhf, f hf|m60|catv|wifi, msg email|third|hide */
+WIDGETS['x-mesh']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG,N={A:[34,132],B:[96,62],C:[118,140],D:[196,48],E:[262,118]},IP={A:'10.7.1.1',B:'10.7.2.1',C:'10.7.3.1',D:'10.7.4.1',E:'10.7.5.1'},LK=['AB','AC','BC','BD','CD','CE','DE'];
+  lab(el,c,{title:'Build a mesh',lead:'Your node is A and the shelter is E. Switch nodes off and on and see how the message still gets there.',
+  tabs:{net:'Network',gear:'Gear',msg:'Messages'},D:{B:true,C:true,D:true,eq:'router',f:'wifi',msg:'email'},h:178,
+  ui:[{k:'B',tog:'Node B (water tower)',tab:'net'},{k:'C',tog:'Node C (school)',tab:'net'},{k:'D',tog:'Node D (hilltop)',tab:'net'},
+    {k:'eq',opts:{router:'Wireless router',vhf:'2 m rig, 1200 baud',uhf:'440 rig, 9600 baud',echo:'EchoLink PC'},tab:'gear'},{k:'f',opts:{wifi:'Wi-Fi frequencies',hf:'HF digital',m60:'60 meters',catv:'Cable TV channels'},tab:'gear'},
+    {k:'msg',opts:{email:'Email',third:'Third party traffic',hide:'Encoded to hide its meaning'},tab:'msg'}],
+  draw(s){
+    const on=k=>k==='A'||k==='E'||s.tab!=='net'||s[k],up=LK.filter(l=>on(l[0])&&on(l[1]));
+    if(s.tab==='gear'){
+      const a=s.eq==='router',b=s.f==='wifi',ok=a&&b,f={wifi:'2.4 GHz',hf:'14 MHz',m60:'5373 kHz',catv:'cable only'}[s.f];
+      const node=(x,n)=>R(x,56,64,38,'card',6,1,a?'ok':'red',2.5)+(a?L(x+12,56,x+6,34,'ink',2.5)+L(x+52,56,x+58,34,'ink',2.5):L(x+32,56,x+32,24,'ink',2.5))+T(x+32,79,n,'middle','ink',14);
+      let g=node(34,'You')+node(202,'Node')+(ok?[0,1,2].map(i=>P(`M${112+i*10} ${88+i*4} a30 30 0 0 0 0 ${-36-i*8}`,'ok',2)).join('')+T(168,68,'linked','middle','ok',13):T(150,80,'✕','middle','red',26));
+      g+=T(66,112,{router:'router with',vhf:'2 m transceiver',uhf:'440 transceiver',echo:'EchoLink PC'}[s.eq],'middle','ink',12)+T(66,126,{router:'custom firmware',vhf:'and modem',uhf:'and modem',echo:'(internet)'}[s.eq],'middle','ink',12)+T(234,112,f,'middle','ink',12)+T(150,160,ok?'cheap gear, new software, ham rules':'');
+      return{g,eq:ok?'Node <em>on the air</em>':'No mesh here',no:!a?'That gear is too slow or not a radio node at all: a mesh needs a fast data radio in every node.':!b?{hf:'HF channels are far too narrow for network traffic.',m60:'One narrow 60 meter channel can\'t carry a network.',catv:'Those channels live inside a cable, not on the air.'}[s.f]:'',say:[
+        ['E2C09','A node is commonly <b>a wireless router running custom firmware</b>. The firmware moves it onto amateur frequencies and adds the mesh software.'],
+        ['E2C04','Mesh networks use <b>frequencies shared with various unlicensed wireless data services</b>, because that is what the routers were built for.']]};
+    }
+    const prev={A:null},q=['A'];while(q.length){const n=q.shift();for(const l of up)if(l.includes(n)){const m=l.replace(n,'');if(!(m in prev)){prev[m]=n;q.push(m)}}}
+    const bad=s.tab==='msg'&&s.msg==='hide',path=[];if('E'in prev&&!bad)for(let n='E';n;n=prev[n])path.unshift(n);
+    let g=P('M0 178 V150 Q50 140 90 86 Q130 150 160 110 Q196 50 220 90 Q250 140 300 128 V178 Z','none',0,'','tint');
+    LK.forEach(l=>{const[a,b]=[N[l[0]],N[l[1]]],u=up.includes(l),i=path.indexOf(l[0]),r=i>=0&&(path[i+1]===l[1]||path[i-1]===l[1]);g+=L(...a,...b,r?'red':u?'ok':'line',r?4:2,u?'':'3 5')});
+    for(const k in N){const[x,y]=N[k],o=on(k);g+=C(x,y,13,o?'card':'face',o?(path.includes(k)?'red':'ok'):'line',2.5)+T(x,y+5,k,'middle',o?'ink':'mute',14)+(o?T(x,k==='A'||k==='C'||k==='E'?y+27:y-18,IP[k],'middle','ink',11):T(x,k==='C'?y+27:y-18,'off','middle','mute',11))}
+    if(s.tab==='msg')return{g:g+T(150,14,bad?'stays home':'delivered','middle',bad?'red':'ok',13),eq:bad?'<em>Not allowed</em> on the air':'Fine to send',ok:bad?'':'Anyone could read it if they listened, and that is the point.',no:bad?'Hiding the meaning is the problem, not the network.':'',say:[
+      ['E1F09','What can\'t go over a mesh: <b>messages encoded to obscure their meaning</b>. It is still amateur radio, so no secrets.'],['','Email and third party traffic are fine.']]};
+    return{g,alt:path.length?'Route '+path.join(' to '):'No route',eq:path.length?`Route: <em>${path.join(' → ')}</em>`:'No path to E',ok:path.length?(up.length<7?'A node is gone and the network simply re-formed.':''):'',no:path.length?'':'A can\'t reach E until some node in between is on.',say:[
+      ['E8C15','Nobody draws this map. Each node uses <b>discovery and link establishment protocols</b>: it calls out, hears its neighbors, and links up by itself.'],
+      ['E8C14','Every node has an <b>Internet Protocol (IP)</b> address, because this is a computer network that happens to use ham radio.']]};
   }});
 };
 /* x-phase-angle: voltage and current waves of a series circuit beside the R-X triangle.
@@ -5716,6 +5878,55 @@ WIDGETS['x-space-weather']=(el,c)=>{
       ['E3C09','Amateur propagation reporting networks collect what automatic receivers can decode: <b>digital-mode and CW signals</b>, with who heard whom and how strong.'],['','They report real signals, not solar flux or field strength. Call CQ and see where you land.']]};
   }});
 };
+/* x-sstv: a tone slider that paints brightness, a colour picture arriving line by line (VIS code, sync, one color at a time), and which receiver decodes digital (DRM) SSTV.
+   Listen plays the tone or the current part of the signal.  presets: tab tone|pic|rx, f Hz 1200-2300, t = 0 (VIS) to 36 (colour lines sent, .0-1 = sync then colour), rx ssb|am|aredn|cdma */
+WIDGETS['x-sstv']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG,G=v=>{const q=Math.round(Math.max(0,Math.min(1,v))*255);return`rgb(${q},${q},${q})`},NR=9,NC=20;
+  const px=(i,j)=>{const u=i/(NC-1),v=j/(NR-1);return Math.hypot((u-.74)*1.7,v-.28)<.2?[1,.83,.25]:v>.74-.35*Math.exp(-Math.pow((u-.3)/.22,2))?[.22,.6,.35]:[.4,.7,.95]};
+  const CN=['green','blue','red'],CI=[1,2,0],CC=['#2f9e5b','#3b82d6','#d64545'];
+  const K=lab(el,c,{title:'Turn tones into a picture',lead:'SSTV is a picture sung as audio. Slide the pitch to paint, then watch a whole picture arrive.',
+  tabs:{tone:'One tone',pic:'Whole picture',rx:'Receiver'},D:{f:1700,t:0,rx:'ssb'},h:196,
+  ui:[{k:'f',t:'Tone frequency',min:1200,max:2300,step:20,tab:'tone',u:v=>v+' Hz'},{k:'t',t:'Time',min:0,max:28,step:.1,tab:'pic',u:v=>v<1?'the header':`line ${Math.min(9,Math.floor((v-1)/3)+1)}, ${CN[Math.min(26,Math.floor(v-1))%3]}`},
+    {k:'rx',opts:{ssb:'SSB',am:'AM',aredn:'AREDN',cdma:'CDMA'},tab:'rx'}],
+  draw(s){
+    const lb=el.querySelector('.lis');if(lb)lb.style.display=s.tab==='rx'?'none':'';
+    if(s.tab==='tone'){
+      const b=(s.f-1500)/800,sync=s.f<1300,X=f=>24+(f-1200)*252/1100;let g=R(24,10,104,82,sync?'face':G(b),6,1,'mute',2);
+      if(sync)g+=T(76,48,'new line','middle','red',14)+T(76,64,'(sync)','middle','red',12);
+      g+=P(plot(x=>50-30*Math.sin((x-146)/130*2*Math.PI*s.f/260),146,276,400),'blue',1.8)+T(211,104,'the audio you hear');
+      for(let i=0;i<32;i++)g+=R(X(1500+i*25),126,X(1525)-X(1500)+.4,22,G(i/31));
+      g+=R(X(1500),126,X(2300)-X(1500),22,'none',0,1,'mute',1)+R(X(1200)-3,126,8,22,'red',2)+T(X(1200)-3,164,'1200','start','red')+T(X(1200)-3,177,'sync','start','red')+T(X(1500),164,'1500')+T(X(1500),177,'black')+T(X(1900),164,'1900')+T(X(1900),177,'gray')+T(X(2300)+6,164,'2300','end')+T(X(2300)+6,177,'white','end')+P(`M${X(s.f)} 124 l-6 -10 h12 z`,'red',1,'','red');
+      return{g,eq:{_:sync?'1200 Hz: <em>start a new line</em>':`${s.f} Hz = ${b<=0?'black':b>=1?'white':Math.round(b*100)+'% bright'}`,E2B10:'<em>Tone frequency</em> = brightness'},say:[
+        ['E2B10','The <b>tone frequency</b> encodes the brightness: low pitch dark, high pitch bright. How loud the tone is doesn\'t matter.'],
+        ['E2B12','A <b>specific tone frequency</b> (1200 Hz, below black, so it can never be part of the picture) tells the software to begin a new picture line. SSTV uses <b>specific tone frequencies</b> for all its signals.']]};
+    }
+    if(s.tab==='pic'){
+      const vis=s.t<1,n=vis?0:Math.min(27,s.t-1),row=Math.min(NR-1,Math.floor(n/3)),k=Math.floor(n)%3,done=n>=27;let g=R(58,8,184,102,'#15191d',5);
+      for(let j=0;j<NR;j++)for(let i=0;i<NC;i++){const p=px(i,j),q=[0,0,0];for(let z=0;z<3;z++)if(j*3+z+(i+1)/NC<=n+.001||done)q[CI[z]]=p[CI[z]];if(q[0]+q[1]+q[2])g+=R(62+i*8.8,12+j*10.4,9.3,10.8,`rgb(${q.map(v=>Math.round(v*255))})`)}
+      if(!vis&&!done)g+=T(50,21+row*10.4,'▶','end','red',12);
+      g+=R(20,124,260,46,'face',4,1,'line',1);
+      if(vis){const w=260/11,B=[0,1,1,1,1,0,1,0,1,0,0];g+=P(B.map((b,i)=>`${i?'L':'M'}${20+i*w} ${b?160:136} H${20+(i+1)*w}`).join(' '),'red',2.5)+T(150,186,'the VIS code: a burst of tones that is just a number','middle','ink',11)}
+      else{const w=80,yy=v=>166-34*v;CN.forEach((m,z)=>{const x0=40+z*w;let d='';for(let i=0;i<NC;i++)d+=`${i?'L':'M'}${x0+i*w/NC} ${yy(px(i,row)[CI[z]])} H${x0+(i+1)*w/NC}`;g+=P(d,CC[z],2.2)+(!done&&z===k?R(x0,124,w,46,CC[z],0,.16):'')+T(x0+w/2,186,m,'middle',CC[z],12)});g+=R(22,126,16,42,'red',2,.85)+T(29,186,'sync','middle','red')}
+      return{g,eq:{_:vis?'First, the <em>VIS code</em>':done?'Picture complete':`Now sending <em>${CN[k]}</em>, line ${row+1}`,E2B12:'Sync = a <em>specific tone</em>'},say:[
+        vis&&['E2B11','The <b>vertical interval signaling (VIS)</b> code comes before the picture, <b>to identify the SSTV mode being used</b>. Now the software knows how many lines and colors to expect.'],
+        !vis&&['E2B04','<b>Color lines are sent sequentially</b>: all the green of the line, then all the blue, then all the red. The software stacks the three.'],
+        !vis&&['E2B12','Software begins a new picture line when it hears the sync: <b>specific tone frequencies</b> set aside for that job, not elapsed time and not loudness.'],
+        ['',vis?'Slide the time forward to receive the picture.':'The graph is tone frequency across the line: up is brighter.']]};
+    }
+    const ok=s.rx==='ssb',B=(x,t,u,col)=>R(x,40,76,44,'card',6,1,col||'ink',2)+T(x+38,60,t,'middle','ink',13)+T(x+38,75,u);
+    let g=P('M20 62 V24 M12 14 L20 24 L28 14','ink',2)+A(22,62,38,62,'mute')+B(42,s.rx.toUpperCase(),'receiver',ok?'ok':'red')+A(120,62,138,62,ok?'ok':'mute')+B(142,'Computer','DRM decoder')+A(220,62,236,62,ok?'ok':'mute')+R(240,38,50,48,'#15191d',4);
+    for(let j=0;j<5;j++)for(let i=0;i<6;i++){const p=px(Math.round(i*3.6),j*2);g+=ok?R(243+i*7.4,41+j*8.4,7.6,8.6,`rgb(${p.map(v=>Math.round(v*255))})`):''}
+    g+=(ok?'':T(265,67,'?','middle','red',20))+T(150,118,'The signal is a bundle of tones the width of a voice.','middle','ink',12)+R(90,134,120,18,ok?'ok':'mute',3,.5)+T(150,168,'about 2.4 kHz','middle');
+    return{g,eq:ok?'<em>SSB</em> receiver + software':`${s.rx.toUpperCase()}: no picture`,ok:ok?'Picture decoded.':'',no:{am:'An AM detector follows the strength of a carrier, so the pitch and phase of the tones are lost.',aredn:'AREDN is mesh networking firmware for wireless routers.',cdma:'CDMA is a cell phone system.'}[s.rx]||'',say:[
+      ['E2B09','SSTV over the Digital Radio Mondiale (DRM) protocol fits in a voice channel, so an ordinary <b>SSB</b> receiver hears it and the computer does the rest.']]};
+  }});
+  el.querySelector('svg.circ').insertAdjacentHTML('afterend','<div class="row" style="margin-top:8px"><button class="smb lis">▶ Listen</button></div>');
+  el.querySelector('.lis').onclick=()=>{const a=audioCtx();if(!a)return;const s=K.st,o=a.createOscillator(),g=a.createGain(),t0=a.currentTime+.05;let t=t0;o.connect(g).connect(a.destination);g.gain.value=.16;
+    if(s.tab==='tone'){o.frequency.value=s.f;t+=1}
+    else if(s.tab==='pic'&&s.t<1){[0,1,1,1,1,0,1,0,1,0,0].forEach(b=>{o.frequency.setValueAtTime(b?1100:1300,t);t+=.06});}
+    else{const r=s.tab==='pic'?Math.min(NR-1,Math.floor((s.t-1)/3)):4;for(let j=0;j<3;j++){o.frequency.setValueAtTime(1200,t);t+=.03;for(let z=0;z<3;z++)for(let i=0;i<NC;i++){o.frequency.setValueAtTime(1500+800*px(i,r)[CI[z]],t);t+=.012}}}
+    o.start(t0);o.stop(t)};
+};
 /* x-tep-es-chordal: transequatorial path on a globe, a month-by-hour sporadic-E map, and chordal hops against ground-bounce hops.
    presets: tab tep|es|hop, d miles, dir degrees to the geomagnetic equator, hr local hour, mo month 1-12, way multi|chord, n hops */
 WIDGETS['x-tep-es-chordal']=(el,c)=>{
@@ -5786,6 +5997,47 @@ WIDGETS['x-time-constants']=(el,c)=>{
     return{g:R(40,16,240,130,'face',4,1,'line',1)+P(plot(x=>140-100*V((x-40)/240),40,280,300))+P(plot(x=>140-118*I((x-40)/240),40,280,300),'red')+T(276,34,'capacitor voltage','end','blue',12)+T(s.ss?110:52,s.ss?108:60,'inrush current','start','red',12)+T(160,162,'the first moments after switch-on'),
       eq:s.ss?'Capacitors charge <em>gradually</em>':'Full inrush at switch-on',ok:s.ss?'The current stays small.':'',no:s.ss?'':'An empty capacitor looks like a short circuit, so the current spikes.',say:[
       ['E7D15','In a high-voltage supply, a step-start circuit is there <b>to allow the filter capacitors to charge gradually</b>. It feeds them through a resistance first, then switches to full voltage.']]};
+  }});
+};
+/* x-weak-signal-modes: how weak a signal each WSJT-X mode decodes, with its tones and purpose; timed transmit slots with a clock error; the FT8/FT4 VHF contest exchange.
+   presets: tab mode|clock|test, m msk|q65|jt65|ft8|ft4|fst4|wspr, snr dB, job ft8|eme, off seconds of clock error, con (contest exchange on) */
+WIDGETS['x-weak-signal-modes']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG;
+  const M={wspr:['WSPR',-31,4,'propagation reports'],fst4:['FST4',-28,4,'LF and MF'],q65:['Q65',-27,65,'moonbounce (EME)'],jt65:['JT65',-25,65,'very weak signals'],ft8:['FT8',-21,8,'quick contacts'],ft4:['FT4',-17,4,'contests'],msk:['MSK144',-8,2,'meteor scatter']};
+  const SAY={msk:[['E2D01','<b>MSK144</b> is the one designed for meteor scatter. A meteor trail lasts a blink, so it repeats a very short, fast message. It needs a stronger signal, but the ping is strong.']],
+    q65:[['E2D03','<b>Q65</b> is designed for EME, bouncing signals off the Moon: faint, fluttering, and in no hurry.'],['E2E07','Q65 differs from JT65 because <b>multiple receive cycles are averaged</b>. Each pass adds a little more signal until the message appears.']],
+    jt65:[['E2D05','JT65 <b>decodes signals with a very low signal-to-noise ratio</b>, far below what you can hear. The 65 is its number of tones, not hertz or baud.'],['E2D09','JT65 sends one of 65 audio tones at a time: that is <b>multitone AFSK</b>.']],
+    ft4:[['E2E03','The 4 is <b>four-tone continuous-phase frequency shift keying</b>. FT8 has eight tones.']],
+    fst4:[['E2E04','FST4 has <b>four-tone Gaussian frequency shift keying</b>, <b>variable transmit/receive periods</b> and <b>seven different tone spacings</b>. All these choices are correct.']],
+    wspr:[['E2E05','<b>WSPR</b> does not support keyboard-to-keyboard operation. It is a beacon: call sign, location and power, sent so others can report how far it got.']],
+    ft8:[['','FT8 is the everyday mode: eight tones, a 15-second cycle, and short fixed messages.']]};
+  lab(el,c,{title:'How faint can it go?',lead:'0 dB means as strong as the noise. Slide the signal down and see which modes still decode, then tap one to meet it.',
+  tabs:{mode:'Modes',clock:'Timing',test:'Contest'},D:{m:'ft8',snr:-12,job:'ft8',off:0,con:false},h:186,
+  ui:[{k:'snr',t:'Signal compared with the noise',min:-35,max:5,tab:'mode',u:v=>v+' dB'},{k:'m',opts:{msk:'MSK144',ft4:'FT4',ft8:'FT8',jt65:'JT65',q65:'Q65',fst4:'FST4',wspr:'WSPR'},tab:'mode'},
+    {k:'job',opts:{ft8:'FT8 on HF',eme:'Moonbounce'},tab:'clock'},{k:'off',t:'Your computer clock is off by',min:0,max:10,step:.5,tab:'clock',u:v=>v+' s'},{k:'con',tog:'VHF contest exchange',tab:'test'}],
+  draw(s){
+    if(s.tab==='mode'){
+      const X=d=>62+(d+35)*5.6;let g='';
+      Object.entries(M).forEach(([k,[n,th]],i)=>{const y=8+i*16,ok=s.snr>=th,me=k===s.m;g+=(me?R(4,y-3,292,16,'tint',3):'')+T(56,y+9,n,'end','ink',me?13:11)+R(X(th),y,X(5)-X(th),10,ok?'ok':'line',3)});
+      g+=L(X(s.snr),2,X(s.snr),120,'red',2.5)+T(X(-30),132,'-30')+T(X(-20),132,'-20')+T(X(-10),132,'-10')+T(X(0),132,'0 dB');
+      const[n,th,k,use]=M[s.m],r=seeded(k+3);let d='';for(let i=0;i<24;i++){const y=178-34*(k===2?(r()>.5?1:0):Math.floor(r()*k)/(k-1));d+=`${i?'L':'M'}${92+i*8.2} ${y.toFixed(1)} H${92+(i+1)*8.2}`}
+      g+=P(d,'blue',2)+T(84,158,`${k} tones`,'end','blue',12)+T(84,172,'over time','end');
+      const ok=s.snr>=th;
+      return{g,alt:`${n} at ${s.snr} dB: ${ok?'decodes':'too weak'}`,eq:`${n}: <em>${use}</em>`,ok:ok?`At ${s.snr} dB, ${n} decodes.`:'',no:ok?'':`At ${s.snr} dB, ${n} is lost. It needs about ${th} dB.`,say:[...SAY[s.m],['','A green bar means that mode decodes at this strength.']]};
+    }
+    if(s.tab==='clock'){
+      const e=s.job==='eme',p=e?60:15,X=t=>62+t*224/(p*4),good=s.off<=2;let g=T(56,42,'You','end','ink',12)+T(56,92,e?'Station':'Them','end','ink',12);
+      for(let i=0;i<4;i++){g+=L(X(i*p),16,X(i*p),112,'line',1)+T(X(i*p),126,e?`${i}:00`:`:${String(i*p).padStart(2,'0')}`);const y=i%2?76:26,w=p*(e?.8:.85),o=i%2?0:s.off*(e?1:1);g+=R(X(i*p+o),y,X(w)-X(0),24,i%2?'blue':good?'ok':'red',4)+T(X(i*p+o)+(X(w)-X(0))/2,y+16,i%2?'they send':'you send','middle','card',10)}
+      g+=L(X(4*p),16,X(4*p),112,'line',1)+T(150,150,e?'one-minute turns':`one cycle = ${p} seconds`,'middle','ink',13)+T(150,168,e?'the echo is far too weak to sort out by ear':'');
+      return{g,eq:{_:good?'In step':`${s.off} s off: <em>no decode</em>`,E2E06:'<em>15 seconds</em>',E2D06:'Take turns <em>by the clock</em>'},ok:good?'Both ends know exactly when to send and when to listen.':'',no:good?'':'Your transmission no longer lines up with the slot the other station is decoding.',say:[
+        ['E2E02','Nothing in the signal keeps the two stations in step. It is the <b>synchronization of computer clocks</b> that times transmit and receive, so set yours from the internet or GPS.'],
+        !e&&['E2E06','An FT8 transmission cycle is <b>15 seconds</b>: four turns a minute.'],
+        e&&['E2D06','EME contacts are made with <b>time-synchronous transmissions alternating between stations</b>. You send for a fixed period, then listen for one.']]};
+    }
+    const Q=s.con?[['CQ TEST','K1ABC','FN42'],['K1ABC','W9XYZ','EN37'],['W9XYZ','K1ABC','R FN42'],['K1ABC','W9XYZ','RR73']]:[['CQ','K1ABC','FN42'],['K1ABC','W9XYZ','EN37'],['W9XYZ','K1ABC','-11'],['K1ABC','W9XYZ','R-09']];
+    let g=T(20,14,'to','start')+T(110,14,'from','start')+T(196,14,'then','start');Q.forEach((q,i)=>{const y=22+i*36,h=i>=1&&(s.con?i<3:i>1);g+=R(12,y,276,30,i%2?'tint':'face',5,1,'line',1)+T(20,y+20,q[0],'start','ink',14)+T(110,y+20,q[1],'start','ink',14)+T(196,y+20,q[2],'start',h?'red':'ink',14)});
+    return{g,eq:s.con?'Exchange: <em>grid square</em>':'Exchange: signal report in dB',say:[
+      s.con&&['E2D02','In a VHF contest the <b>grid square</b> replaces the signal-to-noise ratio in the message. Location is what scores points there.'],!s.con&&['','An ordinary contact trades signal-to-noise reports such as -11. Switch on the contest exchange and watch what takes their place.']]};
   }});
 };
 const REFS={};
