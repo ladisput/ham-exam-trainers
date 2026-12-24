@@ -4,7 +4,7 @@ WIDGETS['x-mmic-packages']=(el,c)=>{
   const{T,L,R,C,P,plot,A,res,ind,cap}=XG,N={dip:'DIP',plcc:'PLCC',bga:'BGA',sot:'SOT',ax:'Axial lead'};
   lab(el,c,{title:'Every bit of wire counts',lead:'At UHF the legs of a chip are part of the circuit. Swap packages, then wire up an MMIC.',
   tabs:{pk:'Packages',ld:'Lead length',rs:'What an MMIC does',hk:'Hook it up',nf:'Noise figure'},D:{p:'sot',f:10,feed:'in',line:'coax',n:4},h:s=>({pk:150,ld:140,rs:160,hk:160,nf:140})[s.tab],
-  ui:[{k:'p',opts:{dip:'DIP',plcc:'PLCC',bga:'BGA',sot:'SOT',ax:'Axial lead'},tab:s=>s.tab==='pk'||s.tab==='ld'},{k:'f',t:'Frequency',min:1,max:5000,log:1,tab:s=>s.tab==='ld'||s.tab==='rs',u:v=>v>=1000?fmt(v/1000,3)+' GHz':fmt(v,3)+' MHz'},
+  ui:[{k:'p',opts:{dip:'DIP',plcc:'PLCC',bga:'BGA',sot:'SOT',ax:'Axial lead'},tab:s=>s.tab==='pk'||s.tab==='ld'},{k:'f',t:'Frequency',min:1,max:5000,log:1,tab:s=>s.tab==='ld'||s.tab==='rs',u:v=>v>=999.5?fmt(v/1000,3)+" GHz":fmt(v,3)+' MHz'},
     {k:'feed',opts:{in:'Feed at the input',out:'Feed at the output',none:'No supply'},tab:'hk'},{k:'line',opts:{ms:'Microstrip',coax:'Miniature coax',pw:'Parallel wire',wg:'Waveguide'},tab:'hk'},{k:'n',t:'Preamp noise figure',min:.5,max:8,step:.5,tab:'nf',u:v=>fmt(v,2)+' dB'}],
   draw(s){
     if(s.tab==='pk'){
