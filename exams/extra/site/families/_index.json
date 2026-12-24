@@ -55,6 +55,20 @@
    ]
   },
   {
+   "id": "antenna-matching",
+   "title": "Gamma, hairpin, stub and Q-section matches",
+   "questions": [
+    "E9E01",
+    "E9E02",
+    "E9E03",
+    "E9E04",
+    "E9E05",
+    "E9E06",
+    "E9E08",
+    "E9E09"
+   ]
+  },
+  {
    "id": "antenna-modeling",
    "title": "Antenna modeling and the far field",
    "questions": [
@@ -285,6 +299,29 @@
    ]
   },
   {
+   "id": "line-stubs",
+   "title": "Shorted and open line sections",
+   "questions": [
+    "E9F04",
+    "E9F09",
+    "E9F10",
+    "E9F11",
+    "E9F12"
+   ]
+  },
+  {
+   "id": "loaded-whips",
+   "title": "Short antennas and loading coils",
+   "questions": [
+    "E9D03",
+    "E9D04",
+    "E9D06",
+    "E9D07",
+    "E9D09",
+    "E9D10"
+   ]
+  },
+  {
    "id": "mesh",
    "title": "Mesh networks",
    "questions": [
@@ -407,6 +444,23 @@
    ]
   },
   {
+   "id": "receiving-antennas",
+   "title": "Receiving loops, Beverages and direction finding",
+   "questions": [
+    "E9H01",
+    "E9H02",
+    "E9H03",
+    "E9H04",
+    "E9H05",
+    "E9H06",
+    "E9H07",
+    "E9H08",
+    "E9H09",
+    "E9H10",
+    "E9H11"
+   ]
+  },
+  {
    "id": "resonance",
    "title": "Resonance in series and parallel circuits",
    "questions": [
@@ -484,6 +538,23 @@
     "E1C06",
     "E1C11",
     "E1F02"
+   ]
+  },
+  {
+   "id": "smith-chart",
+   "title": "The Smith chart",
+   "questions": [
+    "E9G01",
+    "E9G02",
+    "E9G03",
+    "E9G04",
+    "E9G05",
+    "E9G06",
+    "E9G07",
+    "E9G08",
+    "E9G09",
+    "E9G10",
+    "E9G11"
    ]
   },
   {
@@ -612,6 +683,19 @@
     "E1E09",
     "E1E10",
     "E1E11"
+   ]
+  },
+  {
+   "id": "velocity-factor",
+   "title": "Velocity factor and line length",
+   "questions": [
+    "E9F01",
+    "E9F02",
+    "E9F03",
+    "E9F05",
+    "E9F06",
+    "E9F07",
+    "E9F08"
    ]
   },
   {

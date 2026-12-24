@@ -1,0 +1,100 @@
+{
+ "id": "velocity-factor",
+ "exam": "extra",
+ "title": "Velocity factor and line length",
+ "idea": "Waves travel slower in cable than in air. So a cable is electrically longer than it looks, and you cut it shorter.",
+ "core": {
+  "type": "formula",
+  "text": "Velocity factor = speed in the line / speed of light",
+  "lines": [
+   "Physical length = velocity factor x wavelength in air",
+   "The dielectric sets it: air about 1, foam 0.8, solid plastic 0.66"
+  ]
+ },
+ "widget": {
+  "type": "x-velocity-factor",
+  "config": {
+   "presets": [
+    {
+     "q": "E9F01",
+     "tab": "race",
+     "die": "solid"
+    },
+    {
+     "q": "E9F02",
+     "tab": "race",
+     "die": "foam"
+    },
+    {
+     "q": "E9F03",
+     "tab": "race",
+     "die": "solid",
+     "t": 80
+    },
+    {
+     "q": "E9F06",
+     "tab": "len",
+     "die": "air",
+     "f": 14.1,
+     "fr": 0.5
+    },
+    {
+     "q": "E9F07",
+     "tab": "cmp",
+     "k": "lad"
+    },
+    {
+     "q": "E9F08",
+     "tab": "cmp",
+     "k": "foam"
+    },
+    {
+     "q": "E9F05",
+     "tab": "ms",
+     "w": 3
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9F01",
+   "wrong": "The velocity of a wave in the transmission line multiplied by the velocity of light in a vacuum",
+   "why": "A factor below 1 comes from dividing."
+  },
+  {
+   "q": "E9F02",
+   "wrong": "The characteristic impedance",
+   "why": "Impedance comes from the shape as well. Speed comes from the insulation."
+  },
+  {
+   "q": "E9F03",
+   "wrong": "Electromagnetic waves move faster in coaxial cable than in air",
+   "why": "Nothing beats air, or rather a vacuum. Cable is slower."
+  },
+  {
+   "q": "E9F06",
+   "wrong": "7.0 meters",
+   "why": "That is a half wave of solid plastic coax. This line is air-insulated."
+  },
+  {
+   "q": "E9F07",
+   "wrong": "Lower velocity factor",
+   "why": "Air-insulated line is the fast one."
+  },
+  {
+   "q": "E9F05",
+   "wrong": "Short lengths of coax mounted on printed circuit boards to minimize time delay between microwave circuits",
+   "why": "No coax. The printed trace over a ground plane is the line."
+  }
+ ],
+ "questions": [
+  "E9F01",
+  "E9F02",
+  "E9F03",
+  "E9F05",
+  "E9F06",
+  "E9F07",
+  "E9F08"
+ ]
+}
