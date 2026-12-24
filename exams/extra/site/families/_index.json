@@ -27,6 +27,15 @@
    ]
   },
   {
+   "id": "afsk-imd",
+   "title": "Overdriven AFSK and IMD",
+   "questions": [
+    "E8D07",
+    "E8D08",
+    "E8D09"
+   ]
+  },
+  {
    "id": "allowed-or-not",
    "title": "Allowed or prohibited?",
    "questions": [
@@ -101,6 +110,17 @@
    ]
   },
   {
+   "id": "codes-errors",
+   "title": "Gray code, parity, ARQ, Baudot and ASCII",
+   "questions": [
+    "E8C08",
+    "E8C09",
+    "E8D06",
+    "E8D10",
+    "E8D11"
+   ]
+  },
+  {
    "id": "constellations",
    "title": "QAM, symbols and data rate",
    "questions": [
@@ -169,6 +189,21 @@
     "E3A13",
     "E3C03",
     "E3C06"
+   ]
+  },
+  {
+   "id": "dynamic-range",
+   "title": "Dynamic range and intermodulation",
+   "questions": [
+    "E4D01",
+    "E4D02",
+    "E4D03",
+    "E4D04",
+    "E4D06",
+    "E4D07",
+    "E4D08",
+    "E4D10",
+    "E4D11"
    ]
   },
   {
@@ -320,6 +355,20 @@
    ]
   },
   {
+   "id": "keying-bandwidth",
+   "title": "Bandwidth of CW and data, and key clicks",
+   "questions": [
+    "E8C03",
+    "E8C04",
+    "E8C05",
+    "E8C06",
+    "E8C07",
+    "E8C12",
+    "E8D04",
+    "E8D05"
+   ]
+  },
+  {
    "id": "lf-bands",
    "title": "The 2200 and 630 meter bands",
    "questions": [
@@ -390,6 +439,44 @@
     "E8D01",
     "E8D02",
     "E8D03"
+   ]
+  },
+  {
+   "id": "noise-floor",
+   "title": "Noise floor, noise figure and MDS",
+   "questions": [
+    "E4C04",
+    "E4C05",
+    "E4C06",
+    "E4C07",
+    "E4C10",
+    "E4C11",
+    "E4D14"
+   ]
+  },
+  {
+   "id": "noise-hunt",
+   "title": "Finding the source of interference",
+   "questions": [
+    "E4E04",
+    "E4E05",
+    "E4E06",
+    "E4E07",
+    "E4E08",
+    "E4E10",
+    "E4E11",
+    "E4E12"
+   ]
+  },
+  {
+   "id": "noise-tools",
+   "title": "Blankers, notch filters and noise reduction",
+   "questions": [
+    "E4E01",
+    "E4E02",
+    "E4E03",
+    "E4E09",
+    "E7F02"
    ]
   },
   {
@@ -671,6 +758,21 @@
     "E2B10",
     "E2B11",
     "E2B12"
+   ]
+  },
+  {
+   "id": "strong-signals",
+   "title": "Phase noise, roofing filters and preselectors",
+   "questions": [
+    "E4C01",
+    "E4C02",
+    "E4C03",
+    "E4C08",
+    "E4C09",
+    "E4C12",
+    "E4C13",
+    "E4C14",
+    "E4D09"
    ]
   },
   {
