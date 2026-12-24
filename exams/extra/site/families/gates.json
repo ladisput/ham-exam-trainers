@@ -1,0 +1,102 @@
+{
+ "id": "gates",
+ "exam": "extra",
+ "title": "Logic gates and truth tables",
+ "idea": "Learn each gate by its odd one out: the single case where its output is different from the rest.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Gate",
+    "The rule"
+   ],
+   [
+    "NAND",
+    "0 only when all inputs are 1"
+   ],
+   [
+    "OR",
+    "1 when any input is 1"
+   ],
+   [
+    "Exclusive NOR",
+    "0 when exactly one input is 1"
+   ],
+   [
+    "Positive logic",
+    "High voltage is 1"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-gates",
+  "config": {
+   "presets": [
+    {
+     "q": "E7A07",
+     "k": "nand",
+     "a": true,
+     "b": true
+    },
+    {
+     "q": "E7A08",
+     "k": "or",
+     "a": true,
+     "b": false
+    },
+    {
+     "q": "E7A09",
+     "k": "xnor",
+     "a": true,
+     "b": false
+    },
+    {
+     "q": "E7A10",
+     "k": "or",
+     "a": false,
+     "b": false
+    },
+    {
+     "q": "E7A11",
+     "k": "or",
+     "a": true,
+     "b": false
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7A07",
+   "wrong": "It produces a 1 at its output only if all inputs are 1",
+   "why": "That is AND. The N flips it."
+  },
+  {
+   "q": "E7A09",
+   "wrong": "It produces a 1 at its output if one and only one input is 1",
+   "why": "That is exclusive OR. The N flips it."
+  },
+  {
+   "q": "E7A10",
+   "wrong": "A list of inputs and corresponding outputs for an op-amp",
+   "why": "Truth tables are for digital devices. Op-amps are analog."
+  },
+  {
+   "q": "E7A08",
+   "wrong": "It produces a 1 at its output if all inputs are 0",
+   "why": "With every input 0, OR gives 0."
+  },
+  {
+   "q": "E7A11",
+   "wrong": "The logic circuit is in the “true” condition",
+   "why": "Positive logic is only a naming rule: which voltage counts as 1."
+  }
+ ],
+ "questions": [
+  "E7A07",
+  "E7A08",
+  "E7A09",
+  "E7A10",
+  "E7A11"
+ ]
+}

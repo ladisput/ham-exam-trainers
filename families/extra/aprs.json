@@ -1,0 +1,103 @@
+{
+ "id": "aprs",
+ "exam": "extra",
+ "title": "APRS and packet paths",
+ "idea": "APRS sends short position reports in AX.25 packets, and digipeaters repeat them. The path says how many repeats are allowed.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Clue",
+    "Answer"
+   ],
+   [
+    "The 3 in WIDE3-1",
+    "Hops requested"
+   ],
+   [
+    "The 1 in WIDE3-1",
+    "Hops remaining"
+   ],
+   [
+    "Protocol",
+    "AX.25"
+   ],
+   [
+    "Beacon frame",
+    "Unnumbered Information (UI)"
+   ],
+   [
+    "Relayed by",
+    "Packet digipeaters"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-aprs",
+  "config": {
+   "presets": [
+    {
+     "q": "E2D10",
+     "tab": "path",
+     "n": 3,
+     "h": 2
+    },
+    {
+     "q": "E2D11",
+     "tab": "path",
+     "n": 3,
+     "h": 1
+    },
+    {
+     "q": "E2D08",
+     "tab": "frame",
+     "fr": "ui"
+    },
+    {
+     "q": "E2D07",
+     "tab": "frame",
+     "fr": "ui"
+    },
+    {
+     "q": "E2D04",
+     "tab": "bal",
+     "alt": 80
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E2D10",
+   "wrong": "Three subcarriers are permitted, subcarrier one is being used",
+   "why": "Nothing to do with subcarriers. It is hops asked for, then hops left."
+  },
+  {
+   "q": "E2D08",
+   "wrong": "Acknowledgement",
+   "why": "A beacon expects no answer, so nothing is acknowledged."
+  },
+  {
+   "q": "E2D07",
+   "wrong": "PACTOR",
+   "why": "PACTOR is an HF mode for messages and files. APRS is AX.25 packet."
+  },
+  {
+   "q": "E2D11",
+   "wrong": "By packet ACK/NAK relay",
+   "why": "No ACKs in APRS. Digipeaters simply repeat what they hear."
+  },
+  {
+   "q": "E2D04",
+   "wrong": "PACTOR III",
+   "why": "That links two stations. A balloon needs to be heard by everyone."
+  }
+ ],
+ "questions": [
+  "E2D04",
+  "E2D07",
+  "E2D08",
+  "E2D10",
+  "E2D11"
+ ]
+}

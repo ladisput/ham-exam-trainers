@@ -1,0 +1,111 @@
+{
+ "id": "sstv",
+ "exam": "extra",
+ "title": "Slow-scan TV",
+ "idea": "Slow-scan TV sends a still picture as audio. The pitch of the tone is the brightness.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Part of the signal",
+    "What it does"
+   ],
+   [
+    "Tone frequency",
+    "Brightness"
+   ],
+   [
+    "VIS code",
+    "Names the SSTV mode"
+   ],
+   [
+    "Specific sync tone",
+    "Starts a new line"
+   ],
+   [
+    "Color lines, one after another",
+    "Color"
+   ],
+   [
+    "SSB receiver",
+    "Receives it, digital (DRM) too"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-sstv",
+  "config": {
+   "presets": [
+    {
+     "q": "E2B10",
+     "tab": "tone",
+     "f": 2100
+    },
+    {
+     "q": "E2B12",
+     "tab": "tone",
+     "f": 1200
+    },
+    {
+     "q": "E2B11",
+     "tab": "pic",
+     "t": 0
+    },
+    {
+     "q": "E2B04",
+     "tab": "pic",
+     "t": 14.5
+    },
+    {
+     "q": "E2B09",
+     "tab": "rx",
+     "rx": "ssb"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Fast-scan",
+   "how": "Moving pictures, several megahertz wide."
+  },
+  {
+   "term": "Slow-scan",
+   "how": "Still pictures as audio tones, the width of a voice."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E2B10",
+   "wrong": "Tone amplitude",
+   "why": "Loudness fades with the signal, so it would ruin the picture. Pitch survives."
+  },
+  {
+   "q": "E2B11",
+   "wrong": "To provide vertical synchronization",
+   "why": "The name sounds like it, but VIS only says which mode is coming."
+  },
+  {
+   "q": "E2B12",
+   "wrong": "Elapsed time",
+   "why": "The software listens for a tone, not a clock."
+  },
+  {
+   "q": "E2B04",
+   "wrong": "Color is sent in a color burst at the end of each line",
+   "why": "Color burst belongs to fast-scan TV. SSTV sends each color as its own line."
+  },
+  {
+   "q": "E2B09",
+   "wrong": "AM",
+   "why": "DRM fits in a voice channel and needs an SSB receiver."
+  }
+ ],
+ "questions": [
+  "E2B04",
+  "E2B09",
+  "E2B10",
+  "E2B11",
+  "E2B12"
+ ]
+}

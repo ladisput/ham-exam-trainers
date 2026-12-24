@@ -51,6 +51,15 @@ def abbreviations(texts):
     return found
 
 
+def question_words(q):
+    """One question's words, split the way qWords() in app/template.html does it."""
+    out = set()
+    for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9.\-/]*", " ".join([q["q"]] + q["a"])):
+        t = re.sub(r"^[\d.]+(?=[A-Za-z])", "", t.rstrip(".,"))
+        out |= {t, *re.split(r"[-/]", t)}
+    return out
+
+
 def check_refs(exam, BY):
     bad = []
     texts = [t for q in BY.values() for t in [q["q"]] + q["a"]]
@@ -82,14 +91,24 @@ def check_refs(exam, BY):
                         if v in terms:
                             bad.append(f"reference {rid}: {v} is listed twice")
                         terms.add(v)
-                        if v not in words and not any(v in w.replace("-", " ").replace("/", " ").split() for w in words):
+                        if v not in words and v + "s" not in words and not any(v in w.replace("-", " ").replace("/", " ").split() for w in words):
                             bad.append(f"reference {rid}: {v} does not appear in the {exam} pool")
             skip = {k.rstrip(".") for k in ref.get("skip", {})}
+            known = terms | skip
+            known |= {t + "s" for t in terms if len(t) > 1}  # plurals: SDRs, QSOs
+            for g in ref.get("groups", []):  # "only" limits which questions count toward a term's band buttons
+                gt = {v.rstrip(".") for it in g.get("items", []) for v in it[0].split(", ")}
+                for t, ids in g.get("only", {}).items():
+                    if t not in gt:
+                        bad.append(f"reference {rid}: 'only' names {t}, which is not in {g['title']}")
+                    for i in ids:
+                        if not any(q.startswith(i) and t in question_words(BY[q]) for q in BY):
+                            bad.append(f"reference {rid}: 'only' for {t}: no question in {i} uses it")
             for tok in sorted(abbreviations(texts)):
-                if tok in terms or tok in skip:
+                if tok in known:
                     continue
                 parts = [x for x in re.split(r"[-/]", tok) if x and (re.search(r"[A-Z]", x[1:]) or re.fullmatch(r"[A-Z]", x) or x in LOWER_ABBR)]
-                if any(x not in terms and x not in skip for x in parts):
+                if any(x not in known for x in parts):
                     bad.append(f"reference {rid}: {tok} is in the pool but not listed (add it, or put it in 'skip' with why)")
     return bad
 

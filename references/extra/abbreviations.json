@@ -1,0 +1,259 @@
+{
+ "id": "abbreviations",
+ "exam": "extra",
+ "kind": "glossary",
+ "title": "Abbreviations",
+ "idea": "Every abbreviation in the Extra pool, grouped with the ones it gets mixed up with.",
+ "groups": [
+  {"title": "Impedance and admittance letters", "only": {"R": ["E5"], "X": ["E5B", "E5C"], "Y": ["E5B", "E5C02"], "G": ["E5B", "E5C"], "B": ["E5B"]}, "items": [
+   ["R", "Resistance"],
+   ["X", "Reactance"],
+   ["XL", "Inductive reactance (of a coil)", "When XL is larger, voltage leads the current."],
+   ["XC", "Capacitive reactance (of a capacitor)", "When XC is larger, voltage lags the current."],
+   ["Y", "Admittance (1 / impedance)"],
+   ["G", "Conductance (the resistive half of admittance)"],
+   ["B", "Susceptance (the reactive half of admittance)"]
+  ]},
+  {"title": "Tuned circuits", "only": {"L": ["E5", "E7C10"], "C": ["E5", "E6D", "E7C10"], "Q": ["E4", "E5", "E6", "E7C", "E7G", "E7H", "E9"]}, "items": [
+   ["L", "Inductance"],
+   ["C", "Capacitance"],
+   ["LC", "Inductor and capacitor together"],
+   ["RC", "Resistor and capacitor together"],
+   ["RLC", "Resistor, inductor and capacitor together"],
+   ["Q", "Quality factor (how sharply a circuit tunes)", "With I, Q means the quadrature signal instead."]
+  ]},
+  {"title": "Volts, watts and decibels", "only": {"W": ["E4D"]}, "items": [
+   ["AC", "Alternating Current"],
+   ["DC", "Direct Current"],
+   ["VAC", "Volts, Alternating Current"],
+   ["Vcc", "Supply voltage for a transistor circuit (the c is for collector)"],
+   ["RMS", "Root Mean Square"],
+   ["W", "Watts"],
+   ["mW", "Milliwatt (0.001 watt)"],
+   ["dB", "Decibel"],
+   ["dBm", "Decibels compared to 1 milliwatt", "0 dBm is 1 mW, and 40 dBm is 10 W."],
+   ["dBi", "Decibels of gain compared to an isotropic antenna", "Goes with EIRP."],
+   ["dBd", "Decibels of gain compared to a dipole", "Goes with ERP."]
+  ]},
+  {"title": "Transmitted power", "items": [
+   ["PEP", "Peak Envelope Power"],
+   ["ERP", "Effective Radiated Power (gain compared to a dipole)"],
+   ["EIRP", "Equivalent (or Effective) Isotropic Radiated Power (gain compared to an isotropic antenna)", "The power limits on 2200 and 630 meters are in EIRP."]
+  ]},
+  {"title": "Frequency and bands", "items": [
+   ["AF", "Audio Frequency"],
+   ["RF", "Radio Frequency"],
+   ["IF", "Intermediate Frequency"],
+   ["MF", "Medium Frequency (300 kHz to 3 MHz)"],
+   ["HF", "High Frequency (3 to 30 MHz)"],
+   ["VHF", "Very High Frequency (30 to 300 MHz)"],
+   ["UHF", "Ultra High Frequency (300 MHz to 3 GHz)"],
+   ["Hz", "Hertz (cycles per second)"],
+   ["kHz", "Kilohertz (1,000 Hz)"],
+   ["MHz", "Megahertz (1,000 kHz)"],
+   ["GHz", "Gigahertz (1,000 MHz)"]
+  ]},
+  {"title": "Propagation and space weather", "items": [
+   ["MUF", "Maximum Usable Frequency"],
+   ["TEP", "Transequatorial Propagation"],
+   ["NVIS", "Near Vertical Incidence Skywave"],
+   ["Bz", "North-south strength of the interplanetary magnetic field", "Southward is the direction that brings disturbed conditions."],
+   ["UV", "Ultraviolet"],
+   ["304A", "Solar ultraviolet at 304 angstroms", "Tracks the solar flux index."],
+   ["VOACAP", "Voice of America Coverage Analysis Program (models HF propagation)"]
+  ]},
+  {"title": "Receiver performance", "items": [
+   ["MDS", "Minimum Discernible Signal (the weakest one the receiver can pick out)"],
+   ["IMD", "Intermodulation Distortion"],
+   ["AGC", "Automatic Gain Control"],
+   ["ANF", "Automatic Notch Filter", "It can remove the CW signal you want."],
+   ["DSP", "Digital Signal Processing"],
+   ["VFO", "Variable Frequency Oscillator"]
+  ]},
+  {"title": "Software radio and filters", "only": {"I": ["E2A03", "E7F"]}, "items": [
+   ["SDR", "Software-Defined Radio"],
+   ["I", "In-phase part of a signal", "Its partner Q is the quadrature part, 90 degrees away."],
+   ["FIR", "Finite Impulse Response (a digital filter that can delay every frequency equally)"],
+   ["DDS", "Direct Digital Synthesizer (builds a waveform from a lookup table)"]
+  ]},
+  {"title": "Network analyzer", "items": [
+   ["S11", "Input port return loss or reflection coefficient", "Equivalent to SWR."],
+   ["S21", "Forward gain (in at port 1, out at port 2)"],
+   ["S12", "Reverse gain (in at port 2, out at port 1)"],
+   ["S22", "Output port reflection coefficient"],
+   ["SWR", "Standing Wave Ratio"],
+   ["VSWR", "Voltage Standing Wave Ratio (the same number as SWR)"]
+  ]},
+  {"title": "Semiconductors", "items": [
+   ["GaAs", "Gallium Arsenide (used at UHF and above)"],
+   ["NPN", "Negative-Positive-Negative (a junction transistor's layers)"],
+   ["PN", "Positive-Negative (the junction in a diode)"],
+   ["PIN", "Positive-Intrinsic-Negative (a diode used as an RF switch or attenuator)"],
+   ["FET", "Field-Effect Transistor"],
+   ["MOSFET", "Metal-Oxide-Semiconductor Field-Effect Transistor"],
+   ["SCR", "Silicon-Controlled Rectifier"],
+   ["LED", "Light-Emitting Diode"],
+   ["IC", "Integrated Circuit"],
+   ["MMIC", "Monolithic Microwave Integrated Circuit"],
+   ["NP0", "Negative-Positive-Zero (a capacitor that barely drifts with temperature)"]
+  ]},
+  {"title": "Chip packages", "items": [
+   ["DIP", "Dual In-line Package", "The through-hole one."],
+   ["PLCC", "Plastic Leaded Chip Carrier"],
+   ["BGA", "Ball Grid Array"],
+   ["SOT", "Small-Outline Transistor package"],
+   ["TO-220", "Transistor Outline 220 (a power transistor package with a metal tab)"]
+  ]},
+  {"title": "Digital logic", "items": [
+   ["AND", "Output is 1 only when every input is 1"],
+   ["NAND", "NOT AND: output is 0 only when every input is 1"],
+   ["OR", "Output is 1 when any input is 1"],
+   ["NOR", "NOT OR: output is 0 when any input is 1"],
+   ["XOR", "Exclusive OR: with two inputs, output is 1 when they differ", "Exclusive NOR is the reverse: 0 when they differ."],
+   ["NOT", "Inversion: output is the opposite of the input"],
+   ["CMOS", "Complementary Metal-Oxide-Semiconductor"],
+   ["BiCMOS", "Bipolar and CMOS combined", "High input impedance of CMOS, low output impedance of bipolar."],
+   ["NMOS", "N-channel Metal-Oxide-Semiconductor"],
+   ["TTL", "Transistor-Transistor Logic"],
+   ["ECL", "Emitter-Coupled Logic"],
+   ["FPGA", "Field-Programmable Gate Array"],
+   ["HDL", "Hardware Description Language (used to design an FPGA's configuration)"]
+  ]},
+  {"title": "Voice and Morse modes", "items": [
+   ["CW", "Continuous Wave (Morse code)"],
+   ["WPM", "Words Per Minute"],
+   ["AM", "Amplitude Modulation"],
+   ["FM", "Frequency Modulation"],
+   ["PM", "Phase Modulation"],
+   ["SSB", "Single Sideband"],
+   ["USB", "Upper Sideband", "Occupies the space above the carrier frequency."],
+   ["LSB", "Lower Sideband", "Occupies the space below the carrier frequency."],
+   ["DSB", "Double Sideband"],
+   ["VOX", "Voice-Operated Transmit"]
+  ]},
+  {"title": "Keying and multiplexing", "items": [
+   ["FSK", "Frequency-Shift Keying (shifts the frequency directly)"],
+   ["AFSK", "Audio Frequency-Shift Keying (tones fed into the transmitter's audio)"],
+   ["PSK", "Phase-Shift Keying"],
+   ["QPSK", "Quadrature Phase-Shift Keying (four phases)"],
+   ["QAM", "Quadrature Amplitude Modulation (changes both phase and amplitude)"],
+   ["OOK", "On-Off Keying"],
+   ["C4FM", "Continuous 4-level Frequency Modulation (digital voice)"],
+   ["FDM", "Frequency Division Multiplexing (signals share a channel by frequency)"],
+   ["OFDM", "Orthogonal Frequency-Division Multiplexing (many subcarriers spaced so they don't interfere)"],
+   ["CDMA", "Code Division Multiple Access"]
+  ]},
+  {"title": "Digital modes", "items": [
+   ["RTTY", "Radioteletype"],
+   ["PSK31", "Phase-Shift Keying at about 31 baud", "Uses variable-length characters."],
+   ["MFSK16", "Multiple Frequency-Shift Keying with 16 tones"],
+   ["MT63", "A 64-tone keyboard mode"],
+   ["AMTOR", "Amateur Teleprinting Over Radio"],
+   ["PACTOR", "Packet + AMTOR, combined", "The HF mode here that can send binary files."],
+   ["WSJT-X", "Weak Signal software by Joe Taylor (K1JT)", "Needs your computer's clock to be right."],
+   ["FT8", "Franke-Taylor 8-tone mode (named for its designers)"],
+   ["FT4", "Franke-Taylor 4-tone mode"],
+   ["FST4", "A four-tone mode with a choice of transmit/receive periods"],
+   ["JT65", "Joe Taylor's 65-tone mode for very weak signals", "Not 65 Hz and not 65 baud."],
+   ["Q65", "A 65-tone mode built for EME", "Unlike JT65, it averages several receive cycles."],
+   ["MSK144", "Minimum-Shift Keying mode for meteor scatter"],
+   ["WSPR", "Weak Signal Propagation Reporter (a beacon mode, no keyboard chat)"]
+  ]},
+  {"title": "Packet, networks and error control", "items": [
+   ["APRS", "Automatic Packet Reporting System"],
+   ["AX.25", "The amateur packet radio protocol"],
+   ["WIDE3-1", "An APRS path: 3 digipeater hops requested, 1 remaining"],
+   ["ACK", "Acknowledgment (received correctly)"],
+   ["NAK", "Negative Acknowledgment (send it again)"],
+   ["ARQ", "Automatic Repeat reQuest (asks for a resend when it finds an error)"],
+   ["ASCII", "American Standard Code for Information Interchange"],
+   ["IP", "Internet Protocol"],
+   ["AREDN", "Amateur Radio Emergency Data Network"],
+   ["ALE", "Automatic Link Establishment (scans a list of frequencies for its call sign)"],
+   ["DMR", "Digital Mobile Radio"],
+   ["DTMF", "Dual-Tone Multi-Frequency (touch-tone keypad)"]
+  ]},
+  {"title": "Television and pictures", "items": [
+   ["TV", "Television"],
+   ["NTSC", "National Television System Committee (analog fast-scan color TV)"],
+   ["DVB-T", "Digital Video Broadcasting, Terrestrial", "Uses QAM and QPSK."],
+   ["SSTV", "Slow-Scan Television (still pictures)"],
+   ["VIS", "Vertical Interval Signaling", "The code that tells the receiver which SSTV mode is coming."],
+   ["DRM", "Digital Radio Mondiale"]
+  ]},
+  {"title": "Satellites, moon and position", "items": [
+   ["AMSAT", "Radio Amateur Satellite Corporation"],
+   ["LEO", "Low Earth Orbit"],
+   ["HEO", "High (or Highly elliptical) Earth Orbit"],
+   ["EME", "Earth-Moon-Earth (moonbounce)"],
+   ["GPS", "Global Positioning System"],
+   ["LORAN", "Long Range Navigation"]
+  ]},
+  {"title": "Antennas and direction finding", "items": [
+   ["G5RV", "A wire antenna named for its designer's call sign", "Center-fed through a set length of open-wire line to a balun and coax."],
+   ["OCFD", "Off-Center-Fed Dipole"],
+   ["DF", "Direction Finding"],
+   ["RDF", "Receiving Directivity Factor (peak gain compared to average gain)", "Not radio direction finding here."],
+   ["HAAT", "Height Above Average Terrain"]
+  ]},
+  {"title": "Contests, DX and logging", "items": [
+   ["CQ", "Calling any station"],
+   ["DX", "Distance (a far-away station)"],
+   ["DXpedition", "A trip to a rare location to put it on the air"],
+   ["QSO", "A contact (a conversation)"],
+   ["QSL", "Confirmation of a contact"],
+   ["RST", "Readability, Strength, Tone (a signal report)"],
+   ["ADIF", "Amateur Data Interchange Format", "The file format for exchanging logs."],
+   ["LoTW", "Logbook of The World (the ARRL's online confirmations)"],
+   ["ARLD", "ARRL DX bulletin", "A wrong answer for log files."],
+   ["NEC", "Numerical Electromagnetics Code (antenna modeling)", "A wrong answer for log files."],
+   ["OCF", "Off-Center-Fed (an antenna)", "A wrong answer for log files."]
+  ]},
+  {"title": "Exams and examiners", "items": [
+   ["VE", "Volunteer Examiner (gives the exam)"],
+   ["VEC", "Volunteer Examiner Coordinator (the organization that accredits VEs)"]
+  ]},
+  {"title": "Rules and permits", "items": [
+   ["FCC", "Federal Communications Commission"],
+   ["STA", "Special Temporary Authority (for experiments)"],
+   ["PRB-1", "The FCC ruling on state and local antenna zoning (Private Radio Bureau)", "Requires reasonable accommodation. Does not cover homeowners associations."],
+   ["DA", "Delegated Authority (the prefix on an FCC notice number)", "DA 16-1048 is the notice to carry under CEPT."],
+   ["CEPT", "European Conference of Postal and Telecommunications Administrations (initials from the French name)", "Its agreement lets you operate in many European countries."],
+   ["IARP", "International Amateur Radio Permit", "For certain countries of the Americas."],
+   ["UTC", "Utilities Technology Council", "The one to notify before using 2200 or 630 meters. Not Coordinated Universal Time here."],
+   ["PLC", "Power Line Carrier (control signals sent over power lines)"],
+   ["RACES", "Radio Amateur Civil Emergency Service"]
+  ]},
+  {"title": "Agencies and organizations", "items": [
+   ["FAA", "Federal Aviation Administration"],
+   ["NOTAM", "Notice to Air Missions"],
+   ["EPA", "Environmental Protection Agency"],
+   ["ITU", "International Telecommunication Union"],
+   ["ARRL", "American Radio Relay League"],
+   ["IEEE", "Institute of Electrical and Electronics Engineers"],
+   ["USPS", "United States Postal Service"],
+   ["NGO", "Non-Governmental Organization"],
+   ["US", "United States"]
+  ]},
+  {"title": "RF safety", "only": {"E": ["E0"], "H": ["E0"]}, "items": [
+   ["MPE", "Maximum Permissible Exposure"],
+   ["SAR", "Specific Absorption Rate", "How fast the body absorbs RF energy."],
+   ["E", "Electric field"],
+   ["H", "Magnetic field", "E and H have separate MPE limits below 300 MHz."]
+  ]}
+ ],
+ "skip": {
+  "A": "the word a, and amplifier Class A",
+  "AB": "amplifier Class AB",
+  "D": "the D region of the ionosphere, and amplifier Class D",
+  "S": "S band (13 centimeters), and S parameters (see S11)",
+  "M": "a solar flare class",
+  "Z": "a made-up solar flare class in a wrong answer (E3C07)",
+  "T": "T-network, T-match and T flip-flop (names)",
+  "J-K": "J-K flip-flop (a name)",
+  "III": "PACTOR version number",
+  "IV": "PACTOR version number",
+  "RRR": "a made-up measurement in a wrong answer (E8D08)",
+  "EchoLink": "a product name"
+ }
+}

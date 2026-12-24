@@ -27,6 +27,17 @@
    ]
   },
   {
+   "id": "aprs",
+   "title": "APRS and packet paths",
+   "questions": [
+    "E2D04",
+    "E2D07",
+    "E2D08",
+    "E2D10",
+    "E2D11"
+   ]
+  },
+  {
    "id": "band-edges",
    "title": "Band edges: where the sideband lands",
    "questions": [
@@ -52,6 +63,55 @@
    ]
   },
   {
+   "id": "db-chains",
+   "title": "ERP, EIRP and link margin",
+   "questions": [
+    "E4D12",
+    "E4D13",
+    "E9A02",
+    "E9A03",
+    "E9A06",
+    "E9A07",
+    "E9A12"
+   ]
+  },
+  {
+   "id": "ducts-aurora",
+   "title": "Ducts, aurora and the radio horizon",
+   "questions": [
+    "E3A07",
+    "E3A11",
+    "E3A12",
+    "E3A13",
+    "E3C03",
+    "E3C06"
+   ]
+  },
+  {
+   "id": "em-waves",
+   "title": "Electromagnetic waves and polarization",
+   "questions": [
+    "E3A04",
+    "E3A05",
+    "E3A10",
+    "E3A14",
+    "E3B04",
+    "E3B13"
+   ]
+  },
+  {
+   "id": "eme-meteor",
+   "title": "Moonbounce and meteor scatter",
+   "questions": [
+    "E3A01",
+    "E3A02",
+    "E3A03",
+    "E3A08",
+    "E3A09",
+    "E2D06"
+   ]
+  },
+  {
    "id": "emission-limits",
    "title": "Spurious emissions and amplifier certification",
    "questions": [
@@ -63,6 +123,85 @@
    ]
   },
   {
+   "id": "fast-scan-tv",
+   "title": "Fast-scan and digital TV",
+   "questions": [
+    "E2B01",
+    "E2B02",
+    "E2B03",
+    "E2B05",
+    "E2B06",
+    "E2B07",
+    "E2B08"
+   ]
+  },
+  {
+   "id": "flip-flops",
+   "title": "Flip-flops, counters and multivibrators",
+   "questions": [
+    "E7A01",
+    "E7A02",
+    "E7A03",
+    "E7A04",
+    "E7A05",
+    "E7A06"
+   ]
+  },
+  {
+   "id": "gates",
+   "title": "Logic gates and truth tables",
+   "questions": [
+    "E7A07",
+    "E7A08",
+    "E7A09",
+    "E7A10",
+    "E7A11"
+   ]
+  },
+  {
+   "id": "hf-digital",
+   "title": "HF digital modes side by side",
+   "questions": [
+    "E2E01",
+    "E2E08",
+    "E2E09",
+    "E2E10",
+    "E2E11",
+    "E2E12",
+    "E2E13"
+   ]
+  },
+  {
+   "id": "hf-paths",
+   "title": "HF paths: hour, band and angle",
+   "questions": [
+    "E3A06",
+    "E3B05",
+    "E3B06",
+    "E3B07",
+    "E3B08",
+    "E3C11"
+   ]
+  },
+  {
+   "id": "impedance-plane",
+   "title": "Plotting impedance: rectangular and polar",
+   "questions": [
+    "E5C01",
+    "E5C02",
+    "E5C03",
+    "E5C04",
+    "E5C05",
+    "E5C06",
+    "E5C07",
+    "E5C08",
+    "E5C09",
+    "E5C10",
+    "E5C11",
+    "E5C12"
+   ]
+  },
+  {
    "id": "lf-bands",
    "title": "The 2200 and 630 meter bands",
    "questions": [
@@ -71,6 +210,59 @@
     "E1C03",
     "E1C07",
     "E1C12"
+   ]
+  },
+  {
+   "id": "mesh",
+   "title": "Mesh networks",
+   "questions": [
+    "E1F09",
+    "E2C04",
+    "E2C09",
+    "E8C14",
+    "E8C15"
+   ]
+  },
+  {
+   "id": "mod-index",
+   "title": "Modulation index and deviation ratio",
+   "questions": [
+    "E8B01",
+    "E8B02",
+    "E8B03",
+    "E8B04",
+    "E8B05",
+    "E8B06",
+    "E8B09"
+   ]
+  },
+  {
+   "id": "op-amps",
+   "title": "Op-amps: gain set by two resistors",
+   "questions": [
+    "E7G01",
+    "E7G02",
+    "E7G03",
+    "E7G04",
+    "E7G05",
+    "E7G06",
+    "E7G07",
+    "E7G08",
+    "E7G09",
+    "E7G10",
+    "E7G11",
+    "E7G12"
+   ]
+  },
+  {
+   "id": "oscilloscope",
+   "title": "Using an oscilloscope",
+   "questions": [
+    "E4A01",
+    "E4A04",
+    "E4A06",
+    "E4A09",
+    "E4A10"
    ]
   },
   {
@@ -98,6 +290,16 @@
    ]
   },
   {
+   "id": "reactive-power",
+   "title": "Real power vs. reactive power",
+   "questions": [
+    "E5D03",
+    "E5D09",
+    "E5D11",
+    "E5D12"
+   ]
+  },
+  {
    "id": "resonance",
    "title": "Resonance in series and parallel circuits",
    "questions": [
@@ -109,6 +311,20 @@
     "E5A07",
     "E5A08",
     "E5A10"
+   ]
+  },
+  {
+   "id": "rf-parts",
+   "title": "What parts really do at RF",
+   "questions": [
+    "E5D01",
+    "E5D02",
+    "E5D04",
+    "E5D05",
+    "E5D06",
+    "E5D07",
+    "E5D08",
+    "E5D10"
    ]
   },
   {
@@ -166,6 +382,21 @@
    ]
   },
   {
+   "id": "space-weather",
+   "title": "Reading space weather",
+   "questions": [
+    "E3C01",
+    "E3C02",
+    "E3C04",
+    "E3C05",
+    "E3C07",
+    "E3C08",
+    "E3C09",
+    "E3C10",
+    "E3C12"
+   ]
+  },
+  {
    "id": "special-places",
    "title": "Places with special rules",
    "questions": [
@@ -178,6 +409,42 @@
     "E1B11",
     "E1F04",
     "E1F05"
+   ]
+  },
+  {
+   "id": "spectrum-counters",
+   "title": "Spectrum analyzers, counters and meters",
+   "questions": [
+    "E4A02",
+    "E4A03",
+    "E4A05",
+    "E4B01",
+    "E4B02",
+    "E4B10"
+   ]
+  },
+  {
+   "id": "sstv",
+   "title": "Slow-scan TV",
+   "questions": [
+    "E2B04",
+    "E2B09",
+    "E2B10",
+    "E2B11",
+    "E2B12"
+   ]
+  },
+  {
+   "id": "tep-es-chordal",
+   "title": "TEP, sporadic E and chordal hops",
+   "questions": [
+    "E3B01",
+    "E3B02",
+    "E3B03",
+    "E3B09",
+    "E3B10",
+    "E3B11",
+    "E3B12"
    ]
   },
   {
@@ -217,6 +484,51 @@
     "E1E09",
     "E1E10",
     "E1E11"
+   ]
+  },
+  {
+   "id": "vna",
+   "title": "Antenna analyzers and S parameters",
+   "questions": [
+    "E4A07",
+    "E4A08",
+    "E4A11",
+    "E4B03",
+    "E4B04",
+    "E4B05",
+    "E4B06",
+    "E4B07",
+    "E4B09",
+    "E4B11",
+    "E9E07"
+   ]
+  },
+  {
+   "id": "waveforms",
+   "title": "Square waves, true RMS and PEP",
+   "questions": [
+    "E8A01",
+    "E8A05",
+    "E8A06",
+    "E8A07"
+   ]
+  },
+  {
+   "id": "weak-signal-modes",
+   "title": "WSJT-X modes: pick the right one",
+   "questions": [
+    "E2D01",
+    "E2D02",
+    "E2D03",
+    "E2D05",
+    "E2D06",
+    "E2D09",
+    "E2E02",
+    "E2E03",
+    "E2E04",
+    "E2E05",
+    "E2E06",
+    "E2E07"
    ]
   }
  ]
