@@ -1,4 +1,64 @@
 {
  "exam": "extra",
- "families": []
+ "families": [
+  {
+   "id": "admittance",
+   "title": "Admittance and susceptance: flip it over",
+   "questions": [
+    "E5B02",
+    "E5B03",
+    "E5B05",
+    "E5B06",
+    "E5B12"
+   ]
+  },
+  {
+   "id": "phase-angle",
+   "title": "Phase angle: who leads whom",
+   "questions": [
+    "E5B07",
+    "E5B08",
+    "E5B09",
+    "E5B10",
+    "E5B11"
+   ]
+  },
+  {
+   "id": "q-bandwidth",
+   "title": "Q and bandwidth",
+   "questions": [
+    "E5A05",
+    "E5A09",
+    "E5A11",
+    "E5A12",
+    "E5A13",
+    "E4B08",
+    "E9D08"
+   ]
+  },
+  {
+   "id": "resonance",
+   "title": "Resonance in series and parallel circuits",
+   "questions": [
+    "E5A01",
+    "E5A02",
+    "E5A03",
+    "E5A04",
+    "E5A06",
+    "E5A07",
+    "E5A08",
+    "E5A10"
+   ]
+  },
+  {
+   "id": "time-constants",
+   "title": "Time constants: charging a capacitor",
+   "questions": [
+    "E5B01",
+    "E5B04",
+    "E7D14",
+    "E7D15"
+   ]
+  }
+ ]
 }
