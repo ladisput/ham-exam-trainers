@@ -61,7 +61,7 @@ SCENES.voice=(el,done)=>{
 SCENES.lap=(el,done)=>{
   let st=0,run=false,ok=false;const D=6;
   el.innerHTML=`<svg class="cs" viewBox="0 0 340 210" role="img" aria-label="A signal circling the Earth"><circle cx="120" cy="105" r="62" class="cearth"/><path d="M120 43a30 62 0 0 0 0 124a30 62 0 0 0 0-124M58 105H182M66 74H174M66 136H174" class="cgrid"/><circle cx="120" cy="105" r="82" class="corb"/><path class="ctrail"/><circle r="7" class="cdot" cx="120" cy="23"/>
-  <text x="280" y="78" class="cbig lapn">0.0</text><text x="280" y="98" class="crow mid">laps</text><text x="280" y="142" class="cbig sec">0.00</text><text x="280" y="162" class="crow mid">seconds</text></svg><button class="pri cbtn">Send the signal</button><p class="csay">Shown six times slower than real life.</p>`;
+  <text x="280" y="78" class="cbig lapn">0.0</text><text x="280" y="96" class="crow mid">laps</text><text x="280" y="150" class="cbig sec">0.00</text><text x="280" y="168" class="crow mid">seconds</text></svg><button class="pri cbtn">Send the signal</button><p class="csay">Shown six times slower than real life.</p>`;
   const q=s=>el.querySelector(s),b=q('.cbtn');b.onclick=()=>{st=performance.now();run=true;b.disabled=true};
   const pt=a=>[120+82*Math.sin(a),105-82*Math.cos(a)];
   const stop=cLoop(()=>{if(!run)return;const s=Math.min(1,(performance.now()-st)/1000/D),L=7.5*s,a=L*2*Math.PI,[x,y]=pt(a),dot=q('.cdot');dot.setAttribute('cx',x);dot.setAttribute('cy',y);
@@ -114,13 +114,6 @@ SCENES.ruler=(el,done)=>{
   inp.oninput=draw;draw();return()=>clearTimeout(tm);
 };
 
-SCENES.shift=(el,done)=>{
-  const U={Hz:['146,520,000','hertz'],kHz:['146,520','kilohertz'],MHz:['146.520','megahertz'],GHz:['0.146520','gigahertz']};let ok=false;
-  el.innerHTML=`<div class="cdisp"><b></b><span></span></div><div class="cunits" role="group" aria-label="Units, small to large">${Object.keys(U).map(u=>`<button data-u="${u}">${u}</button>`).join('')}</div><div class="cends"><span>smaller unit, bigger number</span><span>bigger unit, smaller number</span></div>`;
-  const set=u=>{el.querySelector('b').textContent=U[u][0];el.querySelector('.cdisp span').textContent=u;el.querySelectorAll('[data-u]').forEach(b=>{const on=b.dataset.u===u;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});if(u==='kHz'&&!ok){ok=true;done()}};
-  el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>set(b.dataset.u));set('MHz');
-};
-
 SCENES.sweep=(el,done)=>{
   const W=[[5.9,6.3,'Shortwave broadcasts','International stations'],[7,7.3,'Ham radio','The 40 meter band'],[9.3,10,'Shortwave broadcasts','International stations'],[14,14.35,'Ham radio','The 20 meter band'],[26.9,27.5,'CB radio','Truckers and hobbyists'],[28,29.7,'Ham radio','The 10 meter band'],[50,54,'Ham radio','The 6 meter band'],[88,108,'FM broadcast radio','Music, news and traffic'],[118,137,'Aircraft','Pilots and control towers'],[144,148,'Ham radio','The 2 meter band'],[156,162,'Boats','Marine radio'],[162.3,163,'Weather radio','Nonstop forecasts'],[420,450,'Ham radio','The 70 centimeter band'],[462,468,'Walkie-talkies','The kind sold in stores'],[470,608,'Television','Over-the-air TV'],[1560,1590,'GPS','Satellites telling you where you are'],[2400,2484,'Wi-Fi and Bluetooth','And microwave ovens']];
   let ok=false,tm;const X=f=>10+320*Math.log10(f/3)/3;
@@ -131,14 +124,6 @@ SCENES.sweep=(el,done)=>{
     s.setAttribute('aria-label',`Dial at ${f.toFixed(0)} megahertz`);const w=el.querySelector('.cwho');w.innerHTML=`<em>${f<100?f.toFixed(1):Math.round(f)} MHz</em><b>${m?m[2]:'Other users'}</b><span>${m?m[3]:'Keep tuning'}</span>`;w.classList.toggle('ham',!!m&&m[2]==='Ham radio');
     clearTimeout(tm);if(m&&m[0]===88&&!ok)tm=setTimeout(()=>{ok=true;done()},500)};
   inp.oninput=draw;draw();return()=>clearTimeout(tm);
-};
-
-SCENES.sort=(el,done)=>{
-  const I=[['7.2','HF'],['146.52','VHF'],['446','UHF'],['28.4','HF'],['52.525','VHF']];let i=0;const got={HF:[],VHF:[],UHF:[]};
-  el.innerHTML=`<div class="cdisp"><b></b><span>MHz</span></div><div class="cbins">${['HF','VHF','UHF'].map(b=>`<button data-b="${b}"><b>${b}</b><span>${{HF:'3 to 30',VHF:'30 to 300',UHF:'300 to 3000'}[b]}</span><i></i></button>`).join('')}</div><p class="csay" aria-live="polite">1 of ${I.length}</p>`;
-  const say=el.querySelector('.csay'),show=()=>{el.querySelector('.cdisp b').textContent=i<I.length?I[i][0]:'Sorted';el.querySelector('.cdisp span').textContent=i<I.length?'MHz':'';Object.keys(got).forEach(k=>el.querySelector(`[data-b=${k}] i`).textContent=got[k].join(', '))};
-  el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(i>=I.length)return;const[f,r]=I[i];if(b.dataset.b===r){got[r].push(f);i++;say.textContent=i<I.length?`Right. ${i+1} of ${I.length}`:'All five in place.';show();if(i===I.length){el.querySelectorAll('[data-b]').forEach(x=>x.disabled=true);done()}}
-    else{say.textContent=`Not there. Is ${f} below 30, or above 300?`;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});show();
 };
 
 SCENES.who=(el,done)=>{

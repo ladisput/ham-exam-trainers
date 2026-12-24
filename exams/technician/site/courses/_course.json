@@ -2,7 +2,7 @@
  "id": "technician-course",
  "exam": "technician",
  "title": "Technician course",
- "preview": "Unit 1 is complete, and so is one lesson from unit 3 (Who is in charge). The rest of the map shows the plan.",
+ "preview": "Units 1 to 4 are ready. The rest of the map shows what is coming.",
  "units": [
   {
    "id": "waves",
@@ -97,7 +97,9 @@
       "T2B09",
       "T2A02"
      ],
-     "page": "repeater-alphabet-soup"
+     "page": "repeater-alphabet-soup",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "getting-in",
@@ -110,7 +112,9 @@
       "T2B13",
       "T4B03"
      ],
-     "page": "repeater-alphabet-soup"
+     "page": "repeater-alphabet-soup",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "first-words",
@@ -123,7 +127,9 @@
       "T2A09",
       "T2C03",
       "T1A03"
-     ]
+     ],
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "sound-good",
@@ -136,7 +142,9 @@
       "T7B11",
       "T4B05"
      ],
-     "page": "you-sound-bad"
+     "page": "you-sound-bad",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "sharing",
@@ -147,7 +155,9 @@
       "T2B11",
       "T2A10",
       "T1A11"
-     ]
+     ],
+     "built": true,
+     "minutes": 6
     },
     {
      "id": "digital-voice",
@@ -162,7 +172,9 @@
       "T4B11",
       "T8D07"
      ],
-     "page": "repeater-alphabet-soup"
+     "page": "repeater-alphabet-soup",
+     "built": true,
+     "minutes": 9
     },
     {
      "id": "internet-linking",
@@ -176,7 +188,9 @@
       "T8C11",
       "T4A10"
      ],
-     "page": "internet-linking"
+     "page": "internet-linking",
+     "built": true,
+     "minutes": 7
     }
    ]
   },
@@ -193,7 +207,9 @@
       "T1A02",
       "T1C01",
       "T2C01"
-     ]
+     ],
+     "built": true,
+     "minutes": 5
     },
     {
      "id": "getting-licensed",
@@ -208,7 +224,9 @@
       "T1C11",
       "T1C04"
      ],
-     "page": "the-numbers"
+     "page": "the-numbers",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "call-signs",
@@ -217,7 +235,9 @@
       "T1C05",
       "T1C02",
       "T1F11"
-     ]
+     ],
+     "built": true,
+     "minutes": 5
     },
     {
      "id": "identifying",
@@ -231,7 +251,9 @@
       "T1D11",
       "T1D12"
      ],
-     "page": "the-numbers"
+     "page": "the-numbers",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "control-operator",
@@ -261,7 +283,9 @@
       "T1A09",
       "T1F10"
      ],
-     "page": "control-types"
+     "page": "control-types",
+     "built": true,
+     "minutes": 7
     }
    ]
   },
@@ -280,7 +304,9 @@
       "T1D06",
       "T1D10"
      ],
-     "page": "only-when-exceptions"
+     "page": "only-when-exceptions",
+     "built": true,
+     "minutes": 6
     },
     {
      "id": "money-news",
@@ -291,7 +317,9 @@
       "T1D09",
       "T1F01"
      ],
-     "page": "only-when-exceptions"
+     "page": "only-when-exceptions",
+     "built": true,
+     "minutes": 6
     },
     {
      "id": "world",
@@ -302,7 +330,9 @@
       "T1F07",
       "T1F08",
       "T1C06"
-     ]
+     ],
+     "built": true,
+     "minutes": 7
     },
     {
      "id": "your-bands",
@@ -315,7 +345,9 @@
       "T1B10",
       "T1A06"
      ],
-     "page": "privileges-map"
+     "page": "privileges-map",
+     "built": true,
+     "minutes": 8
     },
     {
      "id": "power-edges",
@@ -326,7 +358,9 @@
       "T1B11",
       "T1B12"
      ],
-     "page": "privileges-map"
+     "page": "privileges-map",
+     "built": true,
+     "minutes": 6
     }
    ]
   },

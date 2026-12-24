@@ -1,0 +1,5 @@
+{"ptt":["hold"],"tune":[":146520"],"voice":["@.cbtn"],"lap":["@.cbtn"],"race":["@[data-i='2']","@.cbtn"],"fields":[":100"],"cycle":[":3"],"ruler":[":604"],"sweep":[":762"],
+"who":["@[data-n=You]","@[data-n=Sam]","@[data-n=Riley]"],
+"hill":["w=far","~200","m=r"],"squelch":["q:90","~500","q:42"],"spell":["%Brooklyn"],"mic":["d:70","~200","d:18"],"fmoff":["o:0"],"slots":["l=1","~300","l=2"],
+"term":["t:50","t:800","t:690"],"callsign":["p=2","s=3"],"idclock":["!go","~4500","!go","~4500","!go","~6500","!go"],
+"bands":["b=6","b=10","f:800"],"edge":["f:284965"]}

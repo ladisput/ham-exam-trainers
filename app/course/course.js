@@ -36,7 +36,7 @@ const COURSE=(()=>{
     ${dial()}
     ${nl?`<button class="pri cgo" data-l="${nx}"><span>${fresh?'Start with lesson 1':mid?'Pick up where you left off':'Next lesson'}</span><b>${esc(nl.title)}</b></button>`:`<p class="cbuilt">You have finished every lesson that is ready so far.</p>`}
     ${fresh?'<p class="small mute" style="margin:10px 0 0">No experience, equipment or math background needed. Your place is saved on this device.</p>':''}</header>
-    ${C.preview?`<p class="cprev"><b>Preview.</b> ${esc(C.preview)}</p>`:''}
+    ${C.preview?`<p class="cprev"><b>Being built.</b> ${esc(C.preview)}</p>`:''}
     ${fresh?installTip():''}
     ${C.units.map((u,i)=>{const d=u.lessons.filter(l=>p.done[l.id]).length,any=u.lessons.some(l=>l.built),open=u===nu||(any&&d>0&&d<u.lessons.length)||(fresh&&i===0),cp=p.cp[u.id],all=u.lessons.every(l=>l.built);
       return`<details class="cunit" ${open?'open':''}><summary><span class="cnum">${i+1}</span><span class="cut"><b>${esc(u.title)}</b><span>${esc(u.blurb)}</span></span><span class="cct">${cp&&cp.ok?'Cleared':d?`${d}/${u.lessons.length}`:`${u.lessons.length} lessons`}</span></summary>

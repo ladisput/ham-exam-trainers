@@ -14,9 +14,36 @@
    "p": [
     "Your radio shows 146.520 MHz. Tap another unit to rewrite it."
    ],
-   "scene": "shift",
+   "scene": "units",
    "goal": "Show this frequency in kilohertz (kHz).",
-   "after": "The frequency never changed. Only the decimal point moved, three places for each step."
+   "after": "The frequency never changed. Only the decimal point moved, three places for each step.",
+   "cfg": {
+    "base": 146520000,
+    "units": [
+     [
+      "Hz",
+      0,
+      "hertz"
+     ],
+     [
+      "kHz",
+      3,
+      "kilohertz"
+     ],
+     [
+      "MHz",
+      6,
+      "megahertz"
+     ],
+     [
+      "GHz",
+      9,
+      "gigahertz"
+     ]
+    ],
+    "start": 2,
+    "goal": 1
+   }
   },
   {
    "t": "say",

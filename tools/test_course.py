@@ -1,80 +1,140 @@
-"""Headless walk through every written Technician course lesson, a unit checkpoint, leaving and resuming, and the practice tab.
-Usage: tools/web.py build, then CHROME=/path python3 tools/test_course.py [dark]. Screenshots go to shots/course/.
-A new hands-on scene needs its winning move added to solve()."""
-import asyncio,json,subprocess,sys,time
+"""Headless walk through every written Technician course lesson at phone size, plus the unit checkpoints, leaving and resuming,
+and the practice tab. Usage: tools/web.py build, then
+  CHROME=/path python3 tools/test_course.py [dark] [unit numbers or lesson ids...]
+Screenshots of every scene (before and after) go to shots/course/. Shared scenes are solved from the lesson's cfg; a new one-off
+scene needs its winning moves in MOVES: 'k=v' taps a choice, 'k:v' sets a slider, '!k' presses a button, '~ms' waits.
+It also reports text in a scene that overlaps other text or runs outside its drawing."""
+import asyncio,json,os,re,subprocess,sys,time
 from playwright.async_api import async_playwright
-import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 O=ROOT+'/shots/course';os.makedirs(O,exist_ok=True)
-async def main():
-  srv=subprocess.Popen([sys.executable,'-m','http.server','8799'],cwd=ROOT+'/web',stdout=-3,stderr=-3);time.sleep(1)
-  try:
-   async with async_playwright() as p:
-    b=await p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'))
-    dark=len(sys.argv)>1
-    c=await b.new_context(viewport={'width':390,'height':760},has_touch=True,is_mobile=True,service_workers='block',color_scheme='dark' if dark else 'light')
-    g=await c.new_page();errs=[];g.on('pageerror',lambda e:errs.append(str(e)))
-    pool={q['id']:q for q in json.load(open(ROOT+'/web/technician/pool.json'))['qs']}
-    U='http://localhost:8799/technician/'
-    await g.goto(U);await g.wait_for_selector('.chero');await g.screenshot(path=O+'/home0.png',full_page=True)
-    async def ov(tag):
-      w=await g.evaluate('document.documentElement.scrollWidth');
-      if w>390: print('OVERFLOW',tag,w)
-    await ov('home')
-    async def setr(v): await g.evaluate("v=>{const i=document.querySelector('.cscene input');i.value=v;i.dispatchEvent(new Event('input'))}",v)
-    async def solve(sc):
-      if sc=='ptt':
-        bx=await (await g.query_selector('.ptt')).bounding_box();await g.mouse.move(bx['x']+70,bx['y']+70);await g.mouse.down();await g.wait_for_timeout(900);await g.screenshot(path=O+'/ptt-held.png');await g.mouse.up()
-      elif sc=='tune': await setr(146520)
-      elif sc in('voice','lap'): await g.click('.cbtn')
-      elif sc=='race': await g.click('[data-i="2"]');await g.click('.cbtn')
-      elif sc=='fields': await setr(100)
-      elif sc=='cycle': await setr(3)
-      elif sc=='ruler': await setr(604)
-      elif sc=='shift': await g.click('[data-u=kHz]')
-      elif sc=='sweep': await setr(762)
-      elif sc=='sort':
-        for x in ['UHF','HF','VHF','UHF','HF','VHF']: await g.click(f'[data-b={x}]')
-      elif sc=='who':
-        for x in ['You','Sam','Riley']: await g.click(f'[data-n={x}]')
-    for l in ['press-to-talk','radio-wave','frequency-wavelength','big-numbers','hf-vhf-uhf','control-operator']:
-      d=json.load(open(f'{ROOT}/courses/technician/{l}.json'))
-      await g.evaluate("l=>location.hash='lesson-'+l",l);await g.wait_for_selector('.cprog');missed=False;n=0
-      while True:
-        await g.wait_for_timeout(120)
-        if await g.query_selector('.clog'): break
-        n+=1;goal=await g.query_selector('.cgoal');opt=await g.query_selector('.opt')
-        if goal:
-          h=await g.inner_text('h2');sc=next(s['scene'] for s in d['steps'] if s['t']=='play' and s['h']==h)
-          await g.wait_for_timeout(200);await g.screenshot(path=f'{O}/s-{sc}-0.png')
-          await solve(sc)
-          try: await g.wait_for_selector('.cgoal.ok',timeout=9000)
-          except Exception: print('NOT SOLVED',sc)
-          await g.wait_for_timeout(500);await g.screenshot(path=f'{O}/s-{sc}-1.png')
-        elif opt:
-          ex=await g.query_selector('.ctag.ex span')
-          if ex:
-            q=pool[await ex.inner_text()];k=q['c']
-            if not missed: k=(k+1)%4;missed=True
-            await g.click(f'.opt[data-k="{k}"]')
-            if k!=q['c']:
-              await g.wait_for_timeout(500);await g.screenshot(path=f'{O}/miss-{l}.png')
-              if l=='radio-wave':  # leave right after answering, reload, resume
-                await g.click('.cx');await g.wait_for_selector('.chero');await g.reload();await g.wait_for_selector('.chero');print('resume card:',await g.inner_text('.cgo'));await g.click('.cgo');await g.wait_for_selector('.cprog');await g.wait_for_timeout(200)
-                print('resumed at',await g.get_attribute('.cprog','aria-valuenow'));continue
-          else: await g.click('.opt')
-        else: await g.screenshot(path=f'{O}/say-{l}-{n}.png')
-        await ov(l+str(n));await g.click('.cnext')
-      await g.screenshot(path=f'{O}/end-{l}.png',full_page=True);print(l,n,'steps')
-      if l=='hf-vhf-uhf':
-        await g.click('.cnext');await g.wait_for_selector('.opt')
-        for i in range(10):
-          q=pool[await g.inner_text('.ctag span')];await g.click(f'.opt[data-k="{(q["c"]+(i<1))%4}"]')
-        await g.wait_for_selector('.cscore');await g.screenshot(path=O+'/check.png',full_page=True)
-    await g.evaluate("location.hash=''");await g.wait_for_selector('.chero');await g.screenshot(path=O+'/home1.png',full_page=True)
-    await g.click('[data-ct=practice]');await g.wait_for_selector('.meter');await g.screenshot(path=O+'/practice.png');await ov('practice')
+U='http://localhost:8799/technician/'
+MOVES=json.load(open(ROOT+'/tools/course_moves.json'))
+MAP=json.load(open(ROOT+'/courses/technician/_course.json'))
+load=lambda l:json.load(open(f'{ROOT}/courses/technician/{l}.json'))
+built=lambda l:os.path.exists(f'{ROOT}/courses/technician/{l}.json')
+bad=[]
+def note(*a): bad.append(' '.join(map(str,a)));print('PROBLEM',*a,flush=True)
+TEXTS="""()=>{const o=[],s=document.querySelector('.cscene svg.cs');if(!s)return o;const b=s.getBoundingClientRect(),t=[...s.querySelectorAll('text')].filter(e=>e.textContent.trim()&&!e.closest('svg svg')&&e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect(),h=r.height;return[e.textContent,{left:r.left,right:r.right,top:r.top+h*.22,bottom:r.bottom-h*.2,width:r.width}]}).filter(x=>x[1].width);
+for(const[i,x]of t.entries()){const r=x[1];if(r.left<b.left-1||r.right>b.right+1||r.top<b.top-2||r.bottom>b.bottom+2)o.push('outside: '+x[0]);for(const y of t.slice(i+1)){const q=y[1];if(Math.min(r.right,q.right)-Math.max(r.left,q.left)>2&&Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)>1)o.push('overlap: '+x[0]+' / '+y[0])}}return o}"""
+async def setr(g,k,v): await g.evaluate("([k,v])=>{const i=document.querySelector(k?`.cscene [data-r=${k}]`:'.cscene input');i.value=v;i.dispatchEvent(new Event('input'))}",[k,v])
+async def solve(g,st):
+  sc,C=st['scene'],st.get('cfg',{})
+  tap=lambda s:g.click('.cscene '+s,timeout=4000)
+  if sc=='sort':
+    ids=[b[0] for b in C['bins']]
+    await tap(f'[data-b="{next(i for i in ids if i!=C["items"][0][1])}"]')
+    if not await g.inner_text('.cscene .csay'): note('no hint',st['h'])
+    for x in C['items']: await tap(f'[data-b="{x[1]}"]')
+  elif sc=='talk':
+    for t in C['turns']:
+      if 'pick' in t:
+        for w in [i for i in range(len(t['pick'])) if i!=t['c']]:
+          await tap(f'[data-p="{w}"]')
+          if len(await g.inner_text('.cscene .csay'))<8: note('no reason given',st['h'],t['pick'][w])
+        await tap(f'[data-p="{t["c"]}"]')
+  elif sc=='lock':
+    await tap('[data-b=go]');await g.wait_for_timeout(1000)
+    for i,d in enumerate(C['dials']): await tap(f'[data-k=d{i}][data-v="{d[2]}"]')
+    await tap('[data-b=go]')
+  elif sc=='path':
+    for i,r in enumerate(C['routes']):
+      if len(C['routes'])>1: await tap(f'[data-k=r][data-v="{i}"]')
+      await tap('[data-b=go]');await g.wait_for_function("t=>document.querySelector('.cscene .csay').textContent===t",arg=r['note'],timeout=9000)
+  elif sc=='gap':
+    for i in range(len(C['gaps'])): await tap(f'[data-k=g][data-v="{i}"]')
+    await tap(f'[data-k=g][data-v="{C["right"]}"]')
+  elif sc=='order':
+    await tap(f'[data-o="{len(C["items"])-1}"]')
+    for i in range(len(C['items'])): await tap(f'[data-o="{i}"]')
+  elif sc=='wires':
+    for i in range(len(C['pairs'])): await tap(f'[data-l="{i}"]');await tap(f'[data-m="{i}"]')
+  elif sc=='find':
+    for i in range(len(C['find'])): await tap(f'[data-s="{i}"]')
+  elif sc=='cards':
+    for i in range(len(C['cards'])): await tap(f'[data-n="{i}"]')
+  elif sc=='units': await tap(f'[data-u="{C["goal"]}"]')
+  elif sc=='tri':
+    for k in (C['left'],C['right'],C['top']): await tap(f'[data-v="{k}"]')
+  elif sc=='offset': await setr(g,'o',C['off'])
+  else:
+    for m in MOVES[sc]:
+      if m[0]=='!': await tap(f'[data-b={m[1:]}]')
+      elif m[0]=='~': await g.wait_for_timeout(int(m[1:]))
+      elif m[0]=='@': await tap(m[1:])
+      elif m[0]=='%': await g.fill('.cscene input',m[1:])
+      elif m=='hold':
+        bx=await (await g.query_selector('.ptt')).bounding_box();await g.mouse.move(bx['x']+70,bx['y']+70);await g.mouse.down();await g.wait_for_timeout(900);await g.mouse.up()
+      elif ':' in m: k,v=m.split(':');await setr(g,k,v)
+      else: k,v=m.split('=');await tap(f'[data-k={k}][data-v="{v}"]')
+async def ov(g,tag):
+  w=await g.evaluate('document.documentElement.scrollWidth')
+  if w>390: note('page is too wide',tag,w)
+async def lesson(g,l,pool):
+  d=load(l);await g.evaluate("l=>location.hash='lesson-'+l",l);await g.wait_for_selector('.cprog');missed=False;n=0
+  while True:
+    await g.wait_for_timeout(60)
+    if await g.query_selector('.clog'): break
+    n+=1
+    if n>60: note('lesson never ends',l);break
+    if await g.query_selector('.cgoal'):
+      h=await g.inner_text('h2');i,st=next((i,s) for i,s in enumerate(d['steps']) if s['t']=='play' and s['h']==h);sc=st['scene'];f=f'{O}/{l}-{i:02d}-{sc}'
+      await g.wait_for_timeout(250);await g.screenshot(path=f+'-0.png')
+      for x in await g.evaluate(TEXTS): note(l,sc,'start',x)
+      try: await solve(g,st);await g.wait_for_selector('.cgoal.ok',timeout=12000)
+      except Exception as e: note('NOT SOLVED',l,sc,str(e)[:160])
+      await g.wait_for_timeout(450);await g.screenshot(path=f+'-1.png')
+      for x in await g.evaluate(TEXTS): note(l,sc,'end',x)
+    elif await g.query_selector('.opt'):
+      ex=await g.query_selector('.ctag.ex span')
+      if ex:
+        q=pool[await ex.inner_text()];k=q['c']
+        if not missed: k=(k+1)%4;missed=True
+        await g.click(f'.opt[data-k="{k}"]')
+        if l=='radio-wave' and k!=q['c']:  # leave right after answering, reload, resume
+          await g.click('.cx');await g.wait_for_selector('.chero');await g.reload();await g.wait_for_selector('.chero');await g.click('.cgo');await g.wait_for_selector('.cprog');await g.wait_for_timeout(200)
+          if (await g.get_attribute('.cprog','aria-valuenow'))=='0': note('did not resume where it left off')
+          continue
+      else: await g.click('.opt')
+    await ov(g,f'{l} {n}');await g.click('.cnext')
+  await g.screenshot(path=f'{O}/{l}-end.png');print(l,n,'screens',flush=True)
+async def unit(b,u,only,pool,dark,first):
+  c=await b.new_context(viewport={'width':390,'height':760},has_touch=True,is_mobile=True,service_workers='block',color_scheme='dark' if dark else 'light')
+  g=await c.new_page();g.set_default_timeout(15000);g.on('pageerror',lambda e:note('page error',u['id'],e))
+  await g.goto(U);await g.wait_for_selector('.chero')
+  if first: await g.screenshot(path=O+'/home0.png',full_page=True)
+  L=[l['id'] for l in u['lessons'] if built(l['id']) and (not only or l['id'] in only)]
+  for l in L:
+    try: await lesson(g,l,pool)
+    except Exception as e: note('stopped in',l,str(e)[:300])
+  if len(L)==len(u['lessons']):
+    await g.evaluate("u=>location.hash='checkpoint-'+u",u['id']);await g.wait_for_selector('.opt')
+    for i in range(10):
+      q=pool[await g.inner_text('.ctag span')];await g.click(f'.opt[data-k="{(q["c"]+(i<1))%4}"]')
+    await g.wait_for_selector('.cscore');s=await g.inner_text('.cscore');print(u['id'],'checkpoint',s.replace('\n',' '))
+    if first: await g.screenshot(path=O+'/check.png',full_page=True)
+  await g.evaluate("location.hash=''");await g.wait_for_selector('.chero')
+  if first:
+    await g.screenshot(path=O+'/home1.png',full_page=True);await ov(g,'home')
+    await g.click('[data-ct=practice]');await g.wait_for_selector('.meter');await ov(g,'practice')
     await g.evaluate("location.hash='band-T3'");await g.wait_for_selector('#back');await g.click('#back');await g.wait_for_selector('.meter')
     await g.click('[data-fam]');await g.wait_for_selector('#fback');await g.click('#fback');await g.wait_for_selector('.meter')
-    print('errors',errs);sys.exit(1 if errs else 0)
+  await c.close()
+async def main():
+  args=sys.argv[1:];dark='dark' in args;args=[a for a in args if a!='dark']
+  units=[(i,u) for i,u in enumerate(MAP['units'],1) if any(built(l['id']) for l in u['lessons'])]
+  only=[a for a in args if not a.isdigit()];nums=[int(a) for a in args if a.isdigit()]
+  if nums: units=[x for x in units if x[0] in nums]
+  if only: units=[x for x in units if any(l['id'] in only for l in x[1]['lessons'])]
+  srv=subprocess.Popen([sys.executable,'-m','http.server','8799'],cwd=ROOT+'/web',stdout=-3,stderr=-3);time.sleep(1)
+  try:
+    async with async_playwright() as p:
+      b=await p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'))
+      pool={q['id']:q for q in json.load(open(ROOT+'/web/technician/pool.json'))['qs']}
+      gate=asyncio.Semaphore(4)
+      async def go(k,u):
+        async with gate: await unit(b,u,only,pool,dark,k==0 and not only)
+      await asyncio.gather(*[go(k,u) for k,(_,u) in enumerate(units)])
   finally: srv.kill()
+  print('PASS' if not bad else f'{len(bad)} problem(s)');sys.exit(1 if bad else 0)
 asyncio.run(main())

@@ -1,0 +1,139 @@
+{
+ "id": "world",
+ "minutes": 7,
+ "recap": [
+  "You may talk with other countries about ham radio and personal things, not business.",
+  "A country is off limits only if it has told the ITU it objects.",
+  "A message passed for someone else is third-party communication. With a foreign station, that country needs an agreement with the U.S.",
+  "On a US-documented ship in international waters, you can operate with the master's permission."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You hear someone in Brazil on the 10 meter band. As a Technician, may you answer?",
+   "a": [
+    "Yes",
+    "Only with a General license",
+    "Only with permission from the FCC"
+   ],
+   "c": 0,
+   "why": "The world is open to you on day one, on any frequency your license covers."
+  },
+  {
+   "t": "say",
+   "h": "What may you talk about?",
+   "p": [
+    "Hello, the weather, your antenna, your grandchildren. The rules call it **communications incidental to the purposes of the amateur service**, plus **remarks of a personal character**.",
+    "Not business."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1C03",
+   "why": "Long words for ham talk and friendly chat. The one about \"conducting business\" is written to look almost the same."
+  },
+  {
+   "t": "say",
+   "h": "Who may you not talk to?",
+   "p": [
+    "Every country that has told the **ITU** it objects. The ITU is the United Nations agency for communications.",
+    "No club can ban a country for you. Only the country itself can, by telling the ITU."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1D01",
+   "why": "The ITU. The ARRL and IARU are ham organizations, and they can't ban anybody."
+  },
+  {
+   "t": "say",
+   "h": "When it isn't your own message",
+   "p": [
+    "Your neighbor asks you to send birthday wishes to a cousin. You are one ham, the other ham is the second, and your neighbor is the **third party**.",
+    "Inside the U.S. that is always fine. Across a border it can worry the other country's phone company or its government. So it needs an agreement between the two countries."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Hello from a neighbor",
+   "p": [],
+   "scene": "path",
+   "goal": "Try both countries.",
+   "after": "You may always talk with these stations yourself. The agreement only matters when it's somebody else's message.",
+   "cfg": {
+    "label": "The other station is in a country",
+    "btn": "Pass the message",
+    "routes": [
+     {
+      "name": "With an agreement",
+      "nodes": [
+       [
+        "man",
+        "Neighbor"
+       ],
+       [
+        "rig",
+        "You"
+       ],
+       [
+        "rig",
+        "Foreign ham"
+       ],
+       [
+        "man",
+        "Cousin"
+       ]
+      ],
+      "note": "Delivered. This country has a third-party agreement with the U.S."
+     },
+     {
+      "name": "Without one",
+      "nodes": [
+       [
+        "man",
+        "Neighbor"
+       ],
+       [
+        "rig",
+        "You"
+       ],
+       [
+        "rig",
+        "Foreign ham"
+       ],
+       [
+        "man",
+        "Cousin"
+       ]
+      ],
+      "stop": 1,
+      "note": "Not allowed. You may chat with this station, but not pass messages for others."
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T1F08",
+   "why": "From one control operator to another, **on behalf of another person**."
+  },
+  {
+   "t": "pool",
+   "q": "T1F07",
+   "why": "Same rule when your neighbor speaks into the microphone. It's the agreement that counts, not citizenship."
+  },
+  {
+   "t": "say",
+   "h": "Taking it to sea",
+   "p": [
+    "On a ship registered in the U.S., in international waters, your license still works. You only need a yes from the **master**, meaning the captain."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1C06",
+   "why": "A US-documented vessel, and the master's permission."
+  }
+ ]
+}

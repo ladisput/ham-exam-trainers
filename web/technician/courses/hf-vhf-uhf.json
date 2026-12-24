@@ -65,7 +65,50 @@
    ],
    "scene": "sort",
    "goal": "Put each frequency in its range.",
-   "after": "That is the whole skill: compare the number with 30 and 300."
+   "after": "That is the whole skill: compare the number with 30 and 300.",
+   "cfg": {
+    "unit": "MHz",
+    "hint": "Not there. Is it below 30, or above 300?",
+    "bins": [
+     [
+      "HF",
+      "HF",
+      "3 to 30"
+     ],
+     [
+      "VHF",
+      "VHF",
+      "30 to 300"
+     ],
+     [
+      "UHF",
+      "UHF",
+      "300 to 3000"
+     ]
+    ],
+    "items": [
+     [
+      "7.2",
+      "HF"
+     ],
+     [
+      "146.52",
+      "VHF"
+     ],
+     [
+      "446",
+      "UHF"
+     ],
+     [
+      "28.4",
+      "HF"
+     ],
+     [
+      "52.525",
+      "VHF"
+     ]
+    ]
+   }
   },
   {
    "t": "say",

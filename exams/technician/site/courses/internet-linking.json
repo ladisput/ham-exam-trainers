@@ -1,0 +1,171 @@
+{
+ "id": "internet-linking",
+ "minutes": 7,
+ "recap": [
+  "VoIP is voice sent over the internet as data.",
+  "IRLP links repeaters over the internet. You control it with DTMF tones.",
+  "EchoLink lets you reach a repeater from a phone or computer with no radio, once you've proved you have a license.",
+  "A gateway connects ham stations to the internet. A hotspot is a tiny one for your own radio."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Can a handheld with a five mile range be used to talk with Australia?",
+   "a": [
+    "No, never",
+    "Yes, with some help"
+   ],
+   "c": 1,
+   "why": "Your radio only has to reach the nearest linked repeater. The internet carries your voice the rest of the way."
+  },
+  {
+   "t": "play",
+   "h": "Three ways across the world",
+   "p": [],
+   "scene": "path",
+   "goal": "Send a message all three ways.",
+   "after": "Look at where the radio is in each one. IRLP uses radios at both ends. EchoLink can start from a phone. A hotspot sits on your own desk.",
+   "cfg": {
+    "btn": "Talk",
+    "routes": [
+     {
+      "name": "IRLP",
+      "nodes": [
+       [
+        "ht",
+        "You"
+       ],
+       [
+        "tower",
+        "Repeater"
+       ],
+       [
+        "net",
+        "Internet"
+       ],
+       [
+        "tower",
+        "Repeater"
+       ],
+       [
+        "ht",
+        "Friend"
+       ]
+      ],
+      "note": "Repeater to repeater, joined by the internet."
+     },
+     {
+      "name": "EchoLink",
+      "nodes": [
+       [
+        "phone",
+        "You"
+       ],
+       [
+        "net",
+        "Internet"
+       ],
+       [
+        "tower",
+        "Repeater"
+       ],
+       [
+        "ht",
+        "Friend"
+       ]
+      ],
+      "note": "No radio at your end. The app put you on a repeater."
+     },
+     {
+      "name": "Hotspot",
+      "nodes": [
+       [
+        "ht",
+        "You"
+       ],
+       [
+        "box",
+        "Hotspot"
+       ],
+       [
+        "net",
+        "Internet"
+       ],
+       [
+        "ht",
+        "Friends"
+       ]
+      ],
+      "note": "Your own tiny station at home, with a network behind it."
+     }
+    ]
+   }
+  },
+  {
+   "t": "say",
+   "h": "Voice over the internet",
+   "p": [
+    "All three send your voice across the internet as data. The general name is **VoIP**, for Voice over Internet Protocol. Video calls and many office phones use it too."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8C07",
+   "why": "The name says it: voice, over the internet."
+  },
+  {
+   "t": "say",
+   "h": "IRLP: repeaters joined together",
+   "p": [
+    "The **Internet Radio Linking Project** connects repeaters to each other. You key up your local repeater and dial the number of a far one, using the keypad tones you met earlier: **DTMF**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8C08",
+   "why": "It links radio systems. It doesn't give you websites, and it doesn't spot distant stations."
+  },
+  {
+   "t": "pool",
+   "q": "T8C06",
+   "why": "You dial with the keypad: DTMF. CTCSS opens squelch, but it can't dial a number."
+  },
+  {
+   "t": "say",
+   "h": "EchoLink: no radio needed",
+   "p": [
+    "**EchoLink** is an app. From a phone or a laptop you can talk through a repeater without touching a radio.",
+    "But the repeater is still a ham station on ham frequencies. So EchoLink checks that you have a license before it lets you on."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8C09",
+   "why": "The other three all start with somebody pressing a button on a radio."
+  },
+  {
+   "t": "pool",
+   "q": "T8C10",
+   "why": "Register your call sign and prove you hold a license. Any class will do, and the software is free."
+  },
+  {
+   "t": "say",
+   "h": "The station in the middle",
+   "p": [
+    "Somewhere a ham station has to join the radio side to the internet side. That is a **gateway**.",
+    "A **hotspot** is a pocket-size version you keep at home. Your digital handheld talks to it from the couch, and it passes you on to a digital voice or data network."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8C11",
+   "why": "A gateway leads from radio to the internet. A repeater leads from radio to radio."
+  },
+  {
+   "t": "pool",
+   "q": "T4A10",
+   "why": "Your nearby radio on one side, a digital network on the other."
+  }
+ ]
+}

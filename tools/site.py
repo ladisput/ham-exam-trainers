@@ -349,8 +349,13 @@ def render(exam, extra=None):
     # the course (app/course/) goes only into exams that have one
     part = lambda n: open(os.path.join(ROOT, "app", "course", n), encoding="utf-8").read().strip() + "\n"
     html = html.replace("/*COURSE-CSS*/\n", part("course.css") if course else "")
-    html = html.replace("/*COURSE-MODULE*/\n", part("scenes.js") + part("course.js") if course else "")
+    html = html.replace("/*COURSE-MODULE*/\n", "".join(part(n) for n in course_scenes()) + part("course.js") if course else "")
     return html
+
+
+def course_scenes():
+    """scenes.js first (the registry), then the shared kit, then the units' own scenes."""
+    return ["scenes.js", "scenes-kit.js", "scenes-units.js"]
 
 
 def check_course(exam, BY):
@@ -373,7 +378,10 @@ def check_course(exam, BY):
                 seen[q] = l["id"]
     bad += [f"course: {q} is not in any lesson" for q in sorted(set(BY) - set(seen))]
     bad += [f"course: {q} is not in the pool" for q in sorted(set(seen) - set(BY))]
-    scenes = set(re.findall(r"^SCENES\.([a-z0-9]+)=", open(os.path.join(ROOT, "app", "course", "scenes.js"), encoding="utf-8").read(), re.M))
+    code = "".join(open(os.path.join(ROOT, "app", "course", n), encoding="utf-8").read() for n in course_scenes())
+    names = re.findall(r"^SCENES\.([a-z0-9]+)=", code, re.M)
+    scenes = set(names)
+    bad += [f"course: scene '{n}' is defined twice" for n in sorted(scenes) if names.count(n) > 1]
     for p in sorted(glob.glob(os.path.join(d, "*.json"))):
         lid = os.path.basename(p)[:-5]
         if lid.startswith("_"):

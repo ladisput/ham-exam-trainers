@@ -2,7 +2,7 @@
  "id": "technician-course",
  "exam": "technician",
  "title": "Technician course",
- "preview": "Unit 1 is complete, and so is one lesson from unit 3 (Who is in charge). The rest of the map shows the plan.",
+ "preview": "Units 1 to 4 are ready. The rest of the map shows what is coming.",
  "units": [
   {
    "id": "waves",
