@@ -369,6 +369,7 @@ function installTip(){
 }
 function nextBand(){return BANDS.find(b=>rd(bandQs(b))<.8)}
 function home(){
+  if(CFG.course&&COURSE.home())return;
   view='home';R=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);
   const o=odds(),nb=nextBand(),hooksN=Object.keys(HOOKS).length,lastEx=P.exams[P.exams.length-1];
   app.innerHTML=`<div class="top"><div><h1>${esc(CFG.heading)}</h1><p class="mute small" style="margin:6px 0 0">${esc(CFG.element)} · ${POOL.qs.length} questions</p></div>
@@ -395,6 +396,7 @@ function home(){
   <p class="small mute" id="bkmsg"></p>
   <p class="small mute">Questions: ${esc(CFG.source)} Study notes written for ${hooksN} of ${POOL.qs.length} questions so far.</p>
   <button id="reset" style="color:var(--red)">Reset all progress</button></details>`;
+  if(CFG.course)COURSE.tabs();
   $('#call').oninput=e=>{P.call=e.target.value.toUpperCase();save()};
   $('#exam').onclick=startExam;
   app.querySelectorAll('.band[data-b]').forEach(el=>el.onclick=()=>{location.hash='band-'+el.dataset.b});
@@ -8589,17 +8591,18 @@ async function showRef(id){
 function startFam(id){R={mode:'run',band:null,fam:id,kind:'Drill: '+FAM[id].title,hooks:true,qs:shuffle(famQs(id)),i:0,res:[]};view='run';ask()}
 function famHash(){const m=location.hash.match(/^#family-([a-z0-9-]+)$/);return m&&FAM[m[1]]?m[1]:null}
 
-function route(){const fh=famHash();if(fh){const h=location.hash;home();history.replaceState(null,'',h);famPushed=false;showFam(fh);return}
+function route(){if(CFG.course&&COURSE.route())return;const fh=famHash();if(fh){const h=location.hash;home();history.replaceState(null,'',h);famPushed=false;showFam(fh);return}
   const rh=refHash();if(rh){const h=location.hash;home();history.replaceState(null,'',h);famPushed=false;showRef(rh);return}
   const m=location.hash.match(new RegExp('^#band-('+CFG.letter+'\\d)$'));if(m&&BANDS.includes(m[1]))band(m[1]);else home()}
-addEventListener('bip',()=>{if(POOL&&view==='home'&&!famOpen)home()});
+addEventListener('bip',()=>{if(POOL&&(view==='home'||view==='course'&&!location.hash)&&!famOpen)home()});
 addEventListener('hashchange',()=>{const fh=famHash();if(fh){showFam(fh);return}const rh=refHash();if(rh){showRef(rh);return}if(famOpen){closeFam();return}if(view==='run'&&R&&R.res.length)return;route()});
 
-Promise.all([fetch('pool.json').then(r=>r.json()),fetch('hooks.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('families/_index.json').then(r=>r.ok?r.json():{families:[]}).catch(()=>({families:[]})),fetch('references/_index.json').then(r=>r.ok?r.json():{references:[]}).catch(()=>({references:[]}))]).then(([p,h,fi,ri])=>{
+Promise.all([fetch('pool.json').then(r=>r.json()),fetch('hooks.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('families/_index.json').then(r=>r.ok?r.json():{families:[]}).catch(()=>({families:[]})),fetch('references/_index.json').then(r=>r.ok?r.json():{references:[]}).catch(()=>({references:[]})),CFG.course?fetch('courses/_course.json').then(r=>r.json()).catch(()=>null):null]).then(([p,h,fi,ri,co])=>{
   POOL=p;HOOKS=h;POOL.qs.forEach(q=>{BY[q.id]=q;(GROUPS[q.id.slice(0,3)]=GROUPS[q.id.slice(0,3)]||[]).push(q.id)});
   BANDS=Object.keys(POOL.subs).sort();
   (fi.families||[]).forEach(f=>{FAM[f.id]=f;f.questions.forEach(q=>(QFAM[q]=QFAM[q]||[]).push(f.id))});
   (ri.references||[]).forEach(f=>{REF[f.id]=f});
+  if(co)COURSE.init(co);
   route();
 }).catch(()=>{app.innerHTML='<p>The question pool failed to load. Reload the page to try again.</p>'});
 
@@ -8611,7 +8614,7 @@ Promise.all([fetch('pool.json').then(r=>r.json()),fetch('hooks.json').then(r=>r.
     db=d;docRef=db.doc('data/users/'+id+'/progress');
     const tm=new Promise(r=>setTimeout(()=>r(null),10000));
     const snap=await Promise.race([docRef.get(),tm]);
-    if(snap&&snap.exists){const o=snap.data();if((o.ts||0)>(P.ts||0)){P=Object.assign({v:1,call:'',h:{},runs:{},exams:[]},JSON.parse(JSON.stringify(o)));try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}if(POOL&&view!=='run'&&!famOpen)route()}}
+    if(snap&&snap.exists){const o=snap.data();if((o.ts||0)>(P.ts||0)){P=Object.assign({v:1,call:'',h:{},runs:{},exams:[]},JSON.parse(JSON.stringify(o)));try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}if(POOL&&view!=='run'&&view!=='lesson'&&!famOpen)route()}}
     else if(snap&&P.ts)dirty=true;
     syncNote=snap?'Progress syncs to your Claude account, so it follows you across devices.':'';
     if(dirty)flush();

@@ -278,7 +278,7 @@ def check(exam):
                 B = c["bands"][pr.get("b", 0)] if pr.get("b", 0) < len(c["bands"]) else None
                 if B is None or ("i" in pr and not 0 <= pr["i"] < len(B.get("segs", [])) + len(B.get("marks", []))):
                     bad.append(f"{fid}: preset {pr.get('q')}: band or item out of range")
-    return bad + check_refs(exam, BY)
+    return bad + check_refs(exam, BY) + check_course(exam, BY)
 
 
 # views of the Technician hands-on widgets (see SPEC.md), checked in presets
@@ -335,6 +335,9 @@ def render(exam, extra=None):
     if missing:
         sys.exit(f"exam.json is missing: {', '.join(missing)}")
     cfg.update(extra or {})
+    course = os.path.exists(os.path.join(ROOT, "courses", exam, "_course.json"))
+    if course:
+        cfg["course"] = True
     html = open(os.path.join(ROOT, "app", "template.html"), encoding="utf-8").read()
     for k in ["title", "callSize", "callWidth"]:
         html = html.replace("{{" + k + "}}", str(cfg[k]))
@@ -343,7 +346,51 @@ def render(exam, extra=None):
         sys.exit("template has an unfilled {{placeholder}}")
     js, css = modules(exam)
     html = html.replace("/*WIDGET-CSS*/\n", css + "\n" if css else "").replace("/*WIDGET-MODULES*/\n", js + "\n" if js else "")
+    # the course (app/course/) goes only into exams that have one
+    part = lambda n: open(os.path.join(ROOT, "app", "course", n), encoding="utf-8").read().strip() + "\n"
+    html = html.replace("/*COURSE-CSS*/\n", part("course.css") if course else "")
+    html = html.replace("/*COURSE-MODULE*/\n", part("scenes.js") + part("course.js") if course else "")
     return html
+
+
+def check_course(exam, BY):
+    """The course map covers every pool question exactly once, and each written lesson asks exactly its own questions."""
+    d = os.path.join(ROOT, "courses", exam)
+    if not os.path.exists(os.path.join(d, "_course.json")):
+        return []
+    bad, seen, lessons = [], {}, {}
+    fams = {os.path.basename(p)[:-5] for p in family_files(exam)}
+    for u in load(os.path.join(d, "_course.json"))["units"]:
+        for l in u["lessons"]:
+            if l["id"] in lessons:
+                bad.append(f"course: lesson id {l['id']} is used twice")
+            lessons[l["id"]] = l
+            if l.get("page") and l["page"] not in fams:
+                bad.append(f"course {l['id']}: learning page {l['page']} does not exist")
+            for q in l["questions"]:
+                if q in seen:
+                    bad.append(f"course: {q} is in {seen[q]} and {l['id']}")
+                seen[q] = l["id"]
+    bad += [f"course: {q} is not in any lesson" for q in sorted(set(BY) - set(seen))]
+    bad += [f"course: {q} is not in the pool" for q in sorted(set(seen) - set(BY))]
+    scenes = set(re.findall(r"^SCENES\.([a-z0-9]+)=", open(os.path.join(ROOT, "app", "course", "scenes.js"), encoding="utf-8").read(), re.M))
+    for p in sorted(glob.glob(os.path.join(d, "*.json"))):
+        lid = os.path.basename(p)[:-5]
+        if lid.startswith("_"):
+            continue
+        doc = load(p)
+        if lid not in lessons or doc.get("id") != lid:
+            bad.append(f"course {lid}: not in the map, or its id does not match the file name")
+            continue
+        asked = [s["q"] for s in doc["steps"] if s["t"] == "pool"]
+        if sorted(asked) != sorted(lessons[lid]["questions"]):
+            bad.append(f"course {lid}: asks {sorted(set(asked) ^ set(lessons[lid]['questions']))} differently from the map")
+        for s in doc["steps"]:
+            if s["t"] == "play" and s["scene"] not in scenes:
+                bad.append(f"course {lid}: no scene '{s['scene']}'")
+            if s["t"] == "ask" and not 0 <= s["c"] < len(s["a"]):
+                bad.append(f"course {lid}: '{s['q'][:40]}' has no right answer")
+    return bad
 
 
 def build(exam):
@@ -380,6 +427,20 @@ def build(exam):
     if refs:
         with open(os.path.join(rout, "_index.json"), "w", encoding="utf-8") as f:
             json.dump({"exam": exam, "references": refs}, f, ensure_ascii=False, indent=1)
+    # course: the map (with which lessons are written) and the lessons
+    cout, csrc = os.path.join(site, "courses"), os.path.join(ROOT, "courses", exam)
+    if os.path.isdir(cout):
+        shutil.rmtree(cout)
+    if os.path.exists(os.path.join(csrc, "_course.json")):
+        os.makedirs(cout)
+        cmap = load(os.path.join(csrc, "_course.json"))
+        for l in (l for u in cmap["units"] for l in u["lessons"]):
+            p = os.path.join(csrc, l["id"] + ".json")
+            if os.path.exists(p):
+                shutil.copy(p, os.path.join(cout, l["id"] + ".json"))
+                l.update(built=True, minutes=load(p)["minutes"])
+        with open(os.path.join(cout, "_course.json"), "w", encoding="utf-8") as f:
+            json.dump(cmap, f, ensure_ascii=False, indent=1)
     print(f"Built exams/{exam}/site/index.html; {len(fams)} family page(s), {len(refs)} reference page(s) published.")
     return not problems
 

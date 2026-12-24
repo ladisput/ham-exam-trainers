@@ -1,0 +1,114 @@
+{
+ "id": "hf-vhf-uhf",
+ "minutes": 8,
+ "recap": [
+  "HF is 3 to 30 MHz, VHF is 30 to 300, UHF is 300 to 3000.",
+  "Each range starts where the last one ends, and is ten times higher.",
+  "To find the band, divide 300 by the frequency.",
+  "52.525 MHz is in the 6 meter band. 146.52 MHz is in the 2 meter band."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Tune across the whole dial",
+   "p": [
+    "This dial runs from 3 MHz to 3000 MHz. Slide along it and see who lives where."
+   ],
+   "scene": "sweep",
+   "goal": "Find where FM broadcast radio lives.",
+   "after": "Music stations sit near 100 MHz. You drove past plenty of other things to get there, and they all share the same air."
+  },
+  {
+   "t": "say",
+   "h": "Three neighborhoods",
+   "p": [
+    "The dial is split into named ranges. Each one starts where the last one stops, and each is ten times higher."
+   ],
+   "table": [
+    [
+     "HF",
+     "high frequency",
+     "3 to 30 MHz"
+    ],
+    [
+     "VHF",
+     "very high frequency",
+     "30 to 300 MHz"
+    ],
+    [
+     "UHF",
+     "ultra high frequency",
+     "300 to 3000 MHz"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3B10",
+   "why": "The lowest of the three: 3 to 30 MHz."
+  },
+  {
+   "t": "pool",
+   "q": "T3B08",
+   "why": "Very high: 30 to 300 MHz. Watch the unit. One wrong answer says 30 to 300 kilohertz."
+  },
+  {
+   "t": "pool",
+   "q": "T3B09",
+   "why": "Ultra high: 300 to 3000 MHz."
+  },
+  {
+   "t": "play",
+   "h": "Sort these by neighborhood",
+   "p": [
+    "Below 30 is HF. Between 30 and 300 is VHF. Above 300 is UHF."
+   ],
+   "scene": "sort",
+   "goal": "Put each frequency in its range.",
+   "after": "That is the whole skill: compare the number with 30 and 300."
+  },
+  {
+   "t": "say",
+   "h": "Bands you will actually use",
+   "p": [
+    "Hams get slices of the dial, called **bands**. These three are the ones most new hams start on."
+   ],
+   "table": [
+    [
+     "6 meters",
+     "VHF",
+     "50 to 54 MHz"
+    ],
+    [
+     "2 meters",
+     "VHF",
+     "144 to 148 MHz"
+    ],
+    [
+     "70 centimeters",
+     "UHF",
+     "420 to 450 MHz"
+    ]
+   ]
+  },
+  {
+   "t": "say",
+   "h": "Forgot the edges? Divide",
+   "p": [
+    "You don't need the table on exam day. Divide 300 by the frequency in MHz, and the answer lands near the band's name.",
+    "For 440 MHz that gives 0.68 meters, or 68 centimeters. That is the 70 centimeter band."
+   ],
+   "formula": "300 / 440 = 0.68 m"
+  },
+  {
+   "t": "pool",
+   "q": "T1B04",
+   "why": "300 / 146.52 is about 2.05, so it is the 2 meter band."
+  },
+  {
+   "t": "pool",
+   "q": "T1B03",
+   "why": "300 / 52.525 is about 5.7, closest to 6. The trap is 49.00 MHz: it is close, but the band starts at 50."
+  }
+ ]
+}
