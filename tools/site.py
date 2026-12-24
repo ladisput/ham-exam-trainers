@@ -14,7 +14,7 @@ Never change an exam's "ls" key once it is live, or saved progress is lost.
 import glob, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REQUIRED = ["title", "heading", "element", "source", "letter", "ex", "pass", "ls", "callSize", "callWidth"]
+REQUIRED = ["title", "name", "tagline", "heading", "element", "source", "letter", "ex", "pass", "ls", "callSize", "callWidth"]
 
 
 def load(p):
@@ -339,7 +339,10 @@ def render(exam, extra=None):
     if course:
         cfg["course"] = True
     html = open(os.path.join(ROOT, "app", "template.html"), encoding="utf-8").read()
-    for k in ["title", "callSize", "callWidth"]:
+    cfg["exam"] = exam
+    art = open(os.path.join(ROOT, "app", "art", exam + ".svg"), encoding="utf-8").read().strip()
+    html = html.replace("<!--art-->", art)  # the picture at the top; the page's script reuses it
+    for k in ["title", "callSize", "callWidth", "exam", "name"]:
         html = html.replace("{{" + k + "}}", str(cfg[k]))
     html = html.replace("{{config}}", json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/"))
     if "{{" in html:

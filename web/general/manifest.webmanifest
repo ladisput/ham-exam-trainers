@@ -5,8 +5,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#e6e9e1",
- "theme_color": "#e6e9e1",
+ "background_color": "#1531d8",
+ "theme_color": "#1531d8",
  "description": "Practice runs, mock exams and study pages for the General exam. Works offline.",
  "icons": [
   {

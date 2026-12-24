@@ -51,7 +51,7 @@ Each family gets an interactive learning page.
 - The page ends with "Drill these N questions": a run of exactly the family's questions, using the normal loop
   ("Why? Show the note" on misses). Its runs are logged in `P.runs` under the key `family-<id>`.
 - The page opens over the current view and back returns to the exact spot (same answered question, same debrief).
-- The home screen lists every published family page under "Still confused? pages" (deep links don't reach the page
+- The Topics tab lists every published family page under "Still confused? pages" (deep links don't reach the page
   inside the Claude artifact frame, so this is the way in outside a run).
 - Only finished family pages are published: `tools/site.py build` copies each `families/<exam>/<id>.json` into
   `exams/<exam>/site/families/` and writes a site `_index.json` listing just those. The button appears only for them.
@@ -234,7 +234,7 @@ existing mock exams. An exam has a course when `courses/<exam>/_course.json` exi
 ## Reference pages
 
 Look-up pages that are not part of the family system: no question links to them, no "Still confused?" button, no drill,
-no readiness. The home screen lists them under "Reference" (below the family pages); they open over the current view
+no readiness. The Topics tab lists them under "Reference" (above the family pages); they open over the current view
 like a family page (hash route `#ref-<id>`, back returns). Each exam has one so far: `abbreviations`.
 
 - Files: `references/<exam>/<id>.json` with `id`, `exam`, `title`, optional `idea`, and `kind`. `tools/site.py build`
@@ -258,19 +258,27 @@ at once, so a page's PR adds only `families/extra/<id>.json` and `app/widgets/x-
 
 ## Look and feel
 
-Radio front panel and logbook. Keep it consistent with the live pages (copy their CSS variables):
-- Ground panel grey-green `#e6e9e1` (dark `#111413`); cards `#fcfcf9` (dark `#1a1e1c`); ink `#151918`.
-- Signal red `#c4301c` for the needle, pass line, and Elmer's note accents; dial blue `#1d4e8f` for actions;
-  green `#257238` only for correct answers and cleared bands.
-- Type: Barlow Condensed (500-700) for titles, numbers, and panel legends; Barlow for body. Sentence case.
-- Elmer's notes and family "traps" use the note style: red left rule, warm `--face` background.
-- One column, max 720px. Must read well in light and dark mode. No emoji.
+Redesigned 2026-12-24 (Brooke: wow new users, keep it mobile-friendly, leave the lessons as they are). The idea: each
+license is a place your signal reaches, and each trainer opens on a picture of it.
+- Technician: a town and its repeater at sunrise, orange. General: the daylight Earth and a signal bouncing off the sky,
+  cobalt. Extra: the night sky and a moon bounce, midnight blue. The pictures are `app/art/<exam>.svg`; the colors are the
+  `[data-exam=...]` variables at the top of the template (`--acc`, `--sky`, `--card`, `--bg`...). Use the variables, never raw colors.
+- Color has a job everywhere: the accent is for actions and the current tab, blue marks what is selected or adjustable in
+  a widget, green is only right or cleared, red is wrong, the needle and the pass line.
+- Type: Anybody (wide, self-hosted) for headings and big numbers; Barlow for reading; Barlow Condensed for question ids,
+  call signs and all text inside widget drawings (their layouts were checked with it, so don't change that font).
+- Main screens share a tab bar (`tabbar()`): Course (Technician only), Practice, Topics, More. It sits at the bottom on
+  phones and at the top from 900px. Family and reference pages are listed under Topics, backup and reset under More.
+- During a question the verdict and Next button stay fixed at the bottom. Keys A to D or 1 to 4 answer on a computer.
+- Finishing a lesson shows a QSL card (`qsl()` in `course.js`) with the person's call sign.
+- The front page (`app/web/hub.html`) has a dial to drag through real ham frequencies.
+- One column, max 720px. Must read well in light and dark mode, at 320px wide, and with motion turned off. No emoji.
 
 ## Code layout
 
 - `app/template.html` = the one page shared by every exam. Edit this, never a site's `index.html`.
 - `exams/<exam>/exam.json` = that exam's settings: `title`, `heading`, `element` line, `source` line, band `letter`,
-  exam size `ex`, `pass` line, storage key `ls`, and call sign box `callSize`/`callWidth`.
+  `name` and `tagline` (the picture's heading), exam size `ex`, `pass` line, storage key `ls`, and call sign box `callSize`/`callWidth`.
 - `exams/<exam>/site/` = the published files: `index.html` (generated), `pool.json`, `hooks.json` (notes), `fig/*.png`,
   and `families/*.json` (generated). The page fetches its JSON by relative path.
 - `tools/site.py build <exam>` writes the site's `index.html` and `families/` from the template, `exam.json` and
@@ -282,6 +290,7 @@ Radio front panel and logbook. Keep it consistent with the live pages (copy thei
 - `tools/test_app.py` = headless walk-through of an exam site (first run, debrief, repeat run with note, mock exam,
   and the family page flow using a test family). Set `CHROME=` to a Chromium binary if not at /usr/bin/google-chrome.
 - Never change a live exam's `ls` key or the db path, or saved progress is lost.
+- `app/web/hub.html` = the front page template; `app/art/` = the pictures; `app/web/fonts/` = the self-hosted fonts.
 - `tools/web.py build` writes `web/` (the public website) from each exam's built `site/`: a hub page, shared fonts
   (`app/web/fonts/`, self-hosted so nothing loads from Google), and `web/<exam>/` with a manifest, service worker
   (offline copy of every file; its version changes when any file does) and icons. Exams on the website are listed in

@@ -5,8 +5,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#e6e9e1",
- "theme_color": "#e6e9e1",
+ "background_color": "#ffc24a",
+ "theme_color": "#ffc24a",
  "description": "Practice runs, mock exams and study pages for the Technician exam. Works offline.",
  "icons": [
   {

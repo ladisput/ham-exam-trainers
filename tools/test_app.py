@@ -8,10 +8,10 @@ Set SITE=web/<exam> to walk the web build instead. Needs: playwright for Python 
 import asyncio, json, os, subprocess, sys, time
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-exam = sys.argv[1]; site = os.environ.get("SITE") or os.path.join(ROOT, "exams", exam, "site"); out = os.path.join(ROOT, "shots"); os.makedirs(out, exist_ok=True)
+exam = sys.argv[1]; PORT = os.environ.get("PORT", "8790"); site = os.environ.get("SITE") or os.path.join(ROOT, "exams", exam, "site"); out = os.path.join(ROOT, "shots"); os.makedirs(out, exist_ok=True)
 EX = {"technician": 35, "general": 35, "extra": 50}[exam]
 async def main():
-    srv = subprocess.Popen([sys.executable, "-m", "http.server", "8790"], cwd=site, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+    srv = subprocess.Popen([sys.executable, "-m", "http.server", PORT], cwd=site, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
     try:
         async with async_playwright() as p:
             b = await p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-sandbox"])
@@ -32,7 +32,7 @@ async def main():
             await pg.route("**/families/test-family.json", lambda r: serve(r, fam))
             ls = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "exams", exam, "exam.json")))["ls"]
             await pg.add_init_script(f"if(!localStorage.getItem('{ls}'))localStorage.setItem('{ls}',JSON.stringify({{course:{{tab:'practice',hi:1}}}}))")  # start on the practice side
-            await pg.goto("http://localhost:8790/index.html"); await pg.wait_for_selector(".band")
+            await pg.goto(f"http://localhost:{PORT}/index.html"); await pg.wait_for_selector(".band")
             await pg.screenshot(path=f"{out}/{exam}-home.png", full_page=True)
             first = await pg.get_attribute(".band", "data-b"); await pg.click(f'.band[data-b="{first}"]'); await pg.click("#full")
             n = sum(1 for k in BY if k.startswith(first))
@@ -70,7 +70,7 @@ async def main():
             for i in range(EX): await pg.click(".opt >> nth=0")
             await pg.wait_for_selector(".big"); await pg.screenshot(path=f"{out}/{exam}-exam.png", full_page=True)
             # deep link to a family page, then "Drill these N" runs exactly the family's questions
-            await pg.goto("http://localhost:8790/index.html#family-test-family"); await pg.wait_for_selector("#fdrill")
+            await pg.goto(f"http://localhost:{PORT}/index.html#family-test-family"); await pg.wait_for_selector("#fdrill")
             await pg.click("#fdrill"); seen = set()
             for i in range(len(fq)):
                 assert (await pg.text_content(".qhead span")).endswith(f"of {len(fq)}")
@@ -80,20 +80,20 @@ async def main():
             await pg.click("#done"); await pg.wait_for_selector("#fdrill"); await pg.click("#fback"); await pg.wait_for_selector("#again")
             # a page with no families published shows no button
             await pg.unroute("**/families/_index.json"); await pg.unroute("**/families/test-family.json")
-            await pg.goto("about:blank"); await pg.goto("http://localhost:8790/index.html#family-test-family"); await pg.wait_for_selector(".band")
+            await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html#family-test-family"); await pg.wait_for_selector(".band")
             assert await pg.locator(".fambtn").count() == 0 and await pg.is_hidden("#fam")
-            # the home screen lists every published family page, and tapping one opens it
+            # the Topics tab lists every published family page, and tapping one opens it
             fams = json.load(open(os.path.join(site, "families", "_index.json")))["families"]
             if fams:
-                await pg.goto("about:blank"); await pg.goto("http://localhost:8790/index.html"); await pg.wait_for_selector(".band")
-                assert await pg.locator('#app button[data-fam]').count() == len(fams), "home should list every family page"
+                await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html"); await pg.wait_for_selector(".band")
+                await pg.click("[data-ct=topics]"); assert await pg.locator('#app button[data-fam]').count() == len(fams), "Topics should list every family page"
                 await pg.locator('#app button[data-fam]').first.click(); await pg.wait_for_selector("#fdrill")
-                await pg.click("#fback"); await pg.wait_for_selector("#app .band")
-            # reference pages: listed on the home screen, each opens with every entry, back returns home, deep link works
+                await pg.click("#fback"); await pg.wait_for_selector("#app [data-fam]")
+            # reference pages: listed in Topics, each opens with every entry, back returns there, deep link works
             rp = os.path.join(site, "references", "_index.json")
             refs = json.load(open(rp))["references"] if os.path.exists(rp) else []
-            await pg.goto("about:blank"); await pg.goto("http://localhost:8790/index.html"); await pg.wait_for_selector(".band")
-            assert await pg.locator('#app button[data-ref]').count() == len(refs), "home should list every reference page"
+            await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html"); await pg.wait_for_selector(".band")
+            await pg.click("[data-ct=topics]"); assert await pg.locator('#app button[data-ref]').count() == len(refs), "Topics should list every reference page"
             for i, r in enumerate(refs):
                 doc = json.load(open(os.path.join(site, "references", r["id"] + ".json")))
                 await pg.locator('#app button[data-ref]').nth(i).click(); await pg.wait_for_selector("#fback2")
@@ -122,18 +122,18 @@ async def main():
                     first = pg.locator("#fam [data-gb]").first; fb = await first.get_attribute("data-gb")
                     await first.click(); await pg.wait_for_selector("#back")
                     assert "#band-" + fb in pg.url and await pg.is_hidden("#fam")
-                    await pg.goto("about:blank"); await pg.goto("http://localhost:8790/index.html"); await pg.wait_for_selector(".band")
+                    await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html"); await pg.wait_for_selector(".band"); await pg.click("[data-ct=topics]");
                     await pg.locator('#app button[data-ref]').nth(i).click(); await pg.wait_for_selector("#fback2")
                 await pg.screenshot(path=f"{out}/{exam}-ref-{r['id']}.png", full_page=True)
-                await pg.click("#fback2"); await pg.wait_for_selector("#app .band")
+                await pg.click("#fback2"); await pg.wait_for_selector("#app [data-ref]")
                 assert await pg.is_hidden("#fam") and "#ref-" not in pg.url
-                await pg.goto("about:blank"); await pg.goto(f"http://localhost:8790/index.html#ref-{r['id']}"); await pg.wait_for_selector("#fam .gl, #fback2")
+                await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html#ref-{r['id']}"); await pg.wait_for_selector("#fam .gl, #fback2")
                 await pg.click("#fback"); await pg.wait_for_selector("#app .band")
-                await pg.goto("about:blank"); await pg.goto("http://localhost:8790/index.html"); await pg.wait_for_selector(".band")
+                await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html"); await pg.wait_for_selector(".band"); await pg.click("[data-ct=topics]");
             # every real family page: loads, its widget card renders (not dropped by an error), every preset chip works
             for f in json.load(open(os.path.join(site, "families", "_index.json")))["families"]:
                 doc = json.load(open(os.path.join(site, "families", f["id"] + ".json")))
-                await pg.goto("about:blank"); await pg.goto(f"http://localhost:8790/index.html#family-{f['id']}"); await pg.wait_for_selector("#fdrill")
+                await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html#family-{f['id']}"); await pg.wait_for_selector("#fdrill")
                 wt = doc["widget"]["type"]
                 if wt in ("formula-triangle", "ladder", "calculator", "circuit-toggle", "sort-bins", "match", "figure-explorer", "scenario", "band-chart"):
                     assert await pg.locator("#widget").count() == 1, f"{f['id']}: widget card missing"
@@ -146,7 +146,7 @@ async def main():
                         else: assert await pg.is_visible("#widget .wres .eq"), f"{f['id']}: chip {i} gives no result"
                     if wt not in ("formula-triangle", "ladder", "calculator"):
                         assert await pg.locator("#widget .chip").count() > 0, f"{f['id']}: no pool questions in the widget"
-                    await pg.goto("about:blank"); await pg.goto(f"http://localhost:8790/index.html#family-{f['id']}"); await pg.wait_for_selector("#widget")
+                    await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html#family-{f['id']}"); await pg.wait_for_selector("#widget")
                     if wt == "circuit-toggle":
                         for m in ("parallel", "series"):
                             await pg.click(f'#widget .seg [data-m="{m}"]'); assert await pg.locator("#widget .circ .mtr").count() == 1
