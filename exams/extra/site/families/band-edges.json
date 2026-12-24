@@ -1,0 +1,132 @@
+{
+ "id": "band-edges",
+ "exam": "extra",
+ "title": "Band edges: where the sideband lands",
+ "idea": "The dial shows the carrier, but the signal spreads out to one side. The whole signal has to stay inside, not just the number on the dial.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Mode",
+    "Spreads",
+    "Watch",
+    "Safe carrier"
+   ],
+   [
+    "USB",
+    "Up",
+    "The top edge",
+    "Edge minus the bandwidth"
+   ],
+   [
+    "LSB",
+    "Down",
+    "The bottom edge",
+    "Edge plus the bandwidth"
+   ],
+   [
+    "CW on 60 m",
+    "Hardly at all",
+    "The channel",
+    "Exactly the center"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-band-edges",
+  "config": {
+   "presets": [
+    {
+     "q": "E1A01",
+     "tab": "sb",
+     "e": "20t",
+     "off": -2,
+     "bw": 3,
+     "sb": "usb"
+    },
+    {
+     "q": "E1A03",
+     "tab": "sb",
+     "e": "20d",
+     "off": -2.8,
+     "bw": 2.8,
+     "sb": "usb"
+    },
+    {
+     "q": "E1A02",
+     "tab": "sb",
+     "e": "75",
+     "off": 3,
+     "bw": 3,
+     "sb": "lsb"
+    },
+    {
+     "q": "E1A04",
+     "tab": "sb",
+     "e": "75",
+     "off": 1,
+     "bw": 3,
+     "sb": "lsb"
+    },
+    {
+     "q": "E1B02",
+     "tab": "wd",
+     "k": "hf",
+     "w": 3
+    },
+    {
+     "q": "E1C01",
+     "tab": "wd",
+     "k": "60",
+     "w": 2.8
+    },
+    {
+     "q": "E1A06",
+     "tab": "ch",
+     "cw": 1.4
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E1A01",
+   "wrong": "The lower 1 kHz of the signal is outside the 20-meter band",
+   "why": "USB spreads up, so it is the upper part that spills over."
+  },
+  {
+   "q": "E1A02",
+   "wrong": "The exact lower band edge",
+   "why": "Then the whole LSB signal is below the band."
+  },
+  {
+   "q": "E1A03",
+   "wrong": "14.3490 MHz",
+   "why": "That is up in the phone segment. Data ends at 14.150 MHz."
+  },
+  {
+   "q": "E1A04",
+   "wrong": "Yes, the displayed frequency is within the 75-meter phone band segment",
+   "why": "The dial is inside, but the sideband is not."
+  },
+  {
+   "q": "E1A06",
+   "wrong": "At the lowest frequency of the channel",
+   "why": "CW goes at the center."
+  },
+  {
+   "q": "E1C01",
+   "wrong": "1.5 kHz",
+   "why": "That is how far below the center a USB carrier sits. The bandwidth limit is 2.8 kHz."
+  }
+ ],
+ "questions": [
+  "E1A01",
+  "E1A02",
+  "E1A03",
+  "E1A04",
+  "E1A06",
+  "E1B02",
+  "E1C01"
+ ]
+}

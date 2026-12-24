@@ -2717,6 +2717,8 @@ WIDGETS['amp-class']=(el,c)=>{
    Changing anything but 'focus' clears the focus highlight. Presets replace the state. Returns {st, sync}. */
 function kit(el,c,D,draw,before){
   let st=D();
+  /* a log slider works in 0-1000 steps; without these the browser's default 0-100 range clips it */
+  el.querySelectorAll('input[data-log]').forEach(i=>{i.min=0;i.max=1000;i.step=1});
   const sync=()=>{
     el.querySelectorAll('button[data-k]').forEach(b=>{const k=b.dataset.k,v=b.dataset.v,on=v==='!'?!!st[k]:String(st[k])===v;b.classList.toggle('pri',on);b.setAttribute('aria-pressed',on)});
     el.querySelectorAll('input[data-k]').forEach(i=>{const k=i.dataset.k,l=i.dataset.log;i.value=l?LOGI(...l.split(',').map(Number),st[k]):st[k]});

@@ -1,0 +1,103 @@
+{
+ "id": "antenna-basics",
+ "exam": "extra",
+ "title": "Isotropic radiators, efficiency and ground",
+ "idea": "An antenna never creates power. It aims what it gets and loses some as heat, and the ground has a say in both.",
+ "core": {
+  "type": "formula",
+  "text": "Efficiency = radiation resistance / total resistance",
+  "lines": [
+   "Isotropic radiator: imaginary, lossless, equal in all directions, 0 dBi",
+   "Higher frequency = smaller Fresnel zone"
+  ]
+ },
+ "widget": {
+  "type": "x-antenna-basics",
+  "config": {
+   "presets": [
+    {
+     "q": "E9A01",
+     "tab": "iso",
+     "g": 0
+    },
+    {
+     "q": "E9B07",
+     "tab": "iso",
+     "g": 9
+    },
+    {
+     "q": "E9A09",
+     "tab": "eff"
+    },
+    {
+     "q": "E9A10",
+     "tab": "rad",
+     "n": 32
+    },
+    {
+     "q": "E9A11",
+     "tab": "rad",
+     "n": 0,
+     "soil": "poor"
+    },
+    {
+     "q": "E9A04",
+     "tab": "hgt",
+     "h": 0.25
+    },
+    {
+     "q": "E9A05",
+     "tab": "hgt",
+     "h": 0.5
+    },
+    {
+     "q": "E9A08",
+     "tab": "fr",
+     "b": 5.8
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9B07",
+   "wrong": "The power radiated from the directional antenna is increased by the gain of the antenna",
+   "why": "Gain is focus, not extra power. The totals match."
+  },
+  {
+   "q": "E9A09",
+   "wrong": "Radiation resistance divided by transmission resistance",
+   "why": "There is no transmission resistance. Divide by the total."
+  },
+  {
+   "q": "E9A04",
+   "wrong": "Transmission line length",
+   "why": "That changes what your radio sees, not what the antenna is."
+  },
+  {
+   "q": "E9A05",
+   "wrong": "The change in signal strength caused by grounding the antenna",
+   "why": "No wire involved. It is about reflections off the ground."
+  },
+  {
+   "q": "E9A11",
+   "wrong": "Take-off angle",
+   "why": "A result, not a cause. The losses are in the soil."
+  },
+  {
+   "q": "E9A10",
+   "wrong": "Shortening the radiating element",
+   "why": "Shorter means less radiation resistance, so less efficient."
+  }
+ ],
+ "questions": [
+  "E9A01",
+  "E9A04",
+  "E9A05",
+  "E9A08",
+  "E9A09",
+  "E9A10",
+  "E9A11",
+  "E9B07"
+ ]
+}
