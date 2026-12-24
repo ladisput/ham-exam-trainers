@@ -1,0 +1,121 @@
+{
+ "id": "tower-ground",
+ "exam": "extra",
+ "title": "Tower climbing, grounding and lightning",
+ "idea": "On the tower, stay attached every second. On the ground, give lightning one easy path to earth.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "What",
+    "Rule"
+   ],
+   [
+    "100% tie-off",
+    "At least one lanyard attached at all times"
+   ],
+   [
+    "Clip lanyards to",
+    "The tower legs"
+   ],
+   [
+    "Shock-absorbing lanyard",
+    "Above your head"
+   ],
+   [
+    "Ground rod",
+    "Dissipates the lightning charge"
+   ],
+   [
+    "Single point ground panel",
+    "All protectors act at the same time"
+   ],
+   [
+    "AC surge protector",
+    "On that same panel"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-tower-ground",
+  "config": {
+   "presets": [
+    {
+     "q": "E0A07",
+     "tab": "climb",
+     "step": 1
+    },
+    {
+     "q": "E0A11",
+     "tab": "clip",
+     "at": "legs",
+     "hgt": "head"
+    },
+    {
+     "q": "E0A12",
+     "tab": "clip",
+     "at": "legs",
+     "hgt": "head"
+    },
+    {
+     "q": "E0A01",
+     "tab": "gnd",
+     "spg": true,
+     "ac": "spg"
+    },
+    {
+     "q": "E4E13",
+     "tab": "gnd",
+     "spg": true,
+     "ac": "spg"
+    },
+    {
+     "q": "E4E14",
+     "tab": "gnd",
+     "spg": true,
+     "ac": "spg"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E0A07",
+   "wrong": "All tools secured to the climber’s harness",
+   "why": "It is the climber who has to be tied off."
+  },
+  {
+   "q": "E0A11",
+   "wrong": "Tower rungs",
+   "why": "Rungs are for feet. The legs carry the load."
+  },
+  {
+   "q": "E0A12",
+   "wrong": "Even with the climber's waist",
+   "why": "You would fall farther before it caught you."
+  },
+  {
+   "q": "E0A01",
+   "wrong": "Reduce RF current flow between pieces of equipment",
+   "why": "That is bonding. The rod is for lightning."
+  },
+  {
+   "q": "E4E13",
+   "wrong": "On a ground rod outside the station",
+   "why": "It belongs on the single point ground panel with the rest."
+  },
+  {
+   "q": "E4E14",
+   "wrong": "Remove AC power in case of a short-circuit",
+   "why": "That is a breaker's job."
+  }
+ ],
+ "questions": [
+  "E0A01",
+  "E0A07",
+  "E0A11",
+  "E0A12",
+  "E4E13",
+  "E4E14"
+ ]
+}

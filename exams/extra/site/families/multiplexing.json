@@ -1,0 +1,125 @@
+{
+ "id": "multiplexing",
+ "exam": "extra",
+ "title": "OFDM, FDM, TDM and spread spectrum",
+ "idea": "Share a channel by frequency (FDM), by time (TDM), or with many tightly packed subcarriers (OFDM). Spread spectrum spreads one signal out so others can't hurt it.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Name",
+    "How it works"
+   ],
+   [
+    "FDM",
+    "Separate frequency bands"
+   ],
+   [
+    "TDM",
+    "Separate time slots"
+   ],
+   [
+    "OFDM",
+    "Subcarriers spaced to avoid intersymbol interference"
+   ],
+   [
+    "Frequency hopping",
+    "Frequency changes in a pseudorandom sequence"
+   ],
+   [
+    "Direct sequence",
+    "Fast bit stream shifts the carrier's phase"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-multiplexing",
+  "config": {
+   "presets": [
+    {
+     "q": "E8B10",
+     "tab": "share",
+     "m": "fdm"
+    },
+    {
+     "q": "E8B11",
+     "tab": "share",
+     "m": "tdm"
+    },
+    {
+     "q": "E8B08",
+     "tab": "ofdm"
+    },
+    {
+     "q": "E8B07",
+     "tab": "ofdm"
+    },
+    {
+     "q": "E8D03",
+     "tab": "fh"
+    },
+    {
+     "q": "E8D02",
+     "tab": "ds",
+     "code": false
+    },
+    {
+     "q": "E8D01",
+     "tab": "ds",
+     "code": true
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Frequency hopping",
+   "how": "The whole signal jumps around."
+  },
+  {
+   "term": "Direct sequence",
+   "how": "The signal stays put but is smeared wide."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E8B10",
+   "wrong": "The transmitted signal jumps from band to band at a predetermined rate",
+   "why": "That is closer to frequency hopping. FDM bands stay put."
+  },
+  {
+   "q": "E8D02",
+   "wrong": "Frequency hopping",
+   "why": "Hopping changes the frequency. Direct sequence shifts the phase."
+  },
+  {
+   "q": "E8D02",
+   "wrong": "Binary phase-shift keying",
+   "why": "That is ordinary modulation, with no spreading."
+  },
+  {
+   "q": "E8D01",
+   "wrong": "Built-in error correction codes minimize interference",
+   "why": "The despreading itself pushes the interference down."
+  },
+  {
+   "q": "E8D03",
+   "wrong": "A binary bit stream is used to shift the phase of an RF carrier very rapidly in a pseudorandom sequence",
+   "why": "That describes direct sequence."
+  },
+  {
+   "q": "E8B07",
+   "wrong": "OFDM signals are not allowed on amateur bands",
+   "why": "They are, and amateurs use them for digital modes."
+  }
+ ],
+ "questions": [
+  "E8B07",
+  "E8B08",
+  "E8B10",
+  "E8B11",
+  "E8D01",
+  "E8D02",
+  "E8D03"
+ ]
+}
