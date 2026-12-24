@@ -151,7 +151,7 @@ plain scenario only where nothing can be varied, and the reason is recorded (CW 
 | # | Task | Status |
 |---|---|---|
 | X1 | Map Extra families into `families/extra/_index.json` | done |
-| X2 | Build Extra family pages | doing |
+| X2 | Build Extra family pages | done |
 
 ### Extra families (88)
 
@@ -174,6 +174,7 @@ All 599 questions are in a family (none in more than two). Question lists and ea
 
 ## Log
 
+- 2026-12-24 (Extra finished): all 88 Extra family pages built, merged (PRs #32 to #42) and live, each with a hands-on widget in `app/widgets/x-<id>.js` and pool questions as presets. Whole-set check on main: family check, app test, `test_presets.py` (88 pages) and `test_sliders.py` all clean, and the live artifact matches main, abbreviations page included. `test_sliders.py` takes an optional part (`extra 1/4` to `4/4`) so the parts can run side by side. Extra is not on the public website: Brooke's call.
 - 2026-12-04 (slider fix): Brooke found log sliders jumping to a tiny range on the first touch (SWR meter 60 Ω to 14 Ω, Ohm's bench 50 Ω to 2 Ω). Cause: `data-log` sliders had no min/max, so the browser kept its 0-100 default while `kit()` works in 0-1000. `kit()` now sets min 0, max 1000, step 1 on every `data-log` slider (19 sliders on Technician and General pages). New `tools/test_sliders.py` checks all 134 sliders (44 Technician, 90 General); it fails on the old template and passes now. Republish all three artifacts and the website after merge.
 - 2026-12-24 (R2, R3): abbreviations glossaries for General and Extra (Brooke's ask; replaces the 2026-11-24 "Technician only"). Band buttons now count plurals, and a glossary group can take `only` (see SPEC.md). The template change does nothing on Technician. After merge: republish General and Extra with their new `references/` files.
 - 2026-12-24 (Extra family map): 88 families covering all 599 questions. Pool still current: 4th errata, Feb 4 2026. New widgets now live in their own files (`app/widgets/`, see SPEC.md) and go only into the exams that use them, so Extra batches leave the Technician and General sites unchanged. New check: `tools/test_presets.py`.
