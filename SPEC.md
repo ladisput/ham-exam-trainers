@@ -210,7 +210,7 @@ the card `el`. A page whose widget type isn't built yet shows no widget card.
 
 Look-up pages that are not part of the family system: no question links to them, no "Still confused?" button, no drill,
 no readiness. The home screen lists them under "Reference" (below the family pages); they open over the current view
-like a family page (hash route `#ref-<id>`, back returns). Technician has one so far: `abbreviations`.
+like a family page (hash route `#ref-<id>`, back returns). Each exam has one so far: `abbreviations`.
 
 - Files: `references/<exam>/<id>.json` with `id`, `exam`, `title`, optional `idea`, and `kind`. `tools/site.py build`
   copies them to `exams/<exam>/site/references/` and writes its `_index.json`; `check` validates them.
@@ -220,7 +220,9 @@ like a family page (hash route `#ref-<id>`, back returns). Technician has one so
   "HF = High Frequency"). Groups follow related ideas (RACES beside ARES), not the alphabet. A term may list variants
   as "a.m., p.m.". `skip` maps pool tokens that look like abbreviations but aren't listed (call signs, figure labels,
   misspellings in wrong answers) to the reason. `check` fails if a term isn't in the exam's pool (scope rule) or if
-  an abbreviation in the pool is neither listed nor skipped (completeness).
+  an abbreviation in the pool is neither listed nor skipped (completeness). Plurals count as the term (SDRs is SDR).
+  A group may have `only`, `{term: [question id prefixes]}`, so a short term counts only the questions where it has this
+  meaning (B = susceptance in `E5B`, not amplifier Class B); `check` fails if a prefix has no question using the term.
 
 ## Extra family map
 
