@@ -285,6 +285,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .circ .twppl{fill:none;stroke:var(--ink);stroke-width:2}.circ .twppl.off{stroke:var(--mute);opacity:.35;stroke-dasharray:3 3}.circ .twppl.hot{stroke:var(--blue);stroke-width:2.5}
 .circ .twcp{fill:var(--blue);opacity:.12;stroke:var(--blue);stroke-dasharray:4 3}.circ .twsky{fill:var(--blue);opacity:.08}
 /*TWC-END*/
+.xseg{flex-wrap:wrap}.xseg button{padding:0 10px;font-size:15px;flex:1 1 auto}.xui{margin-top:10px}.xui label b{color:var(--ink)}.xtog{width:100%}
 </style>
 </head>
 <body style="--call-size:22px;--call-w:9.5em">
@@ -5328,6 +5329,197 @@ async function showFam(id){
 /* ---- Reference pages ----
    Look-up pages that are not tied to any question (no "Still confused?" button, no drill). references/_index.json lists them;
    each page is references/<id>.json with a `kind`; REFS[kind](doc) returns its cards. Shown in #fam like a family page. */
+/* Shared by every widget module (app/widgets/<type>.js). Included once, before the modules, on exams that use one.
+   XG: small SVG drawing helpers. Colours are names: ink mute line red blue ok amber face card tint.
+     T(x,y,text,anchor,colour,size)  L(x1,y1,x2,y2,colour,width,dash)  R(x,y,w,h,fill,rx,opacity,stroke)  C(x,y,r,fill,stroke,width)
+     P(d|points,colour,width,dash,fill)  plot(fn,x0,x1,n) -> path string from fn(x)=y  A(x1,y1,x2,y2,colour,width) arrow
+     res/ind/cap(x,y,len,vertical,colour) part symbols centred on x,y   gnd(x,y)
+   lab(el,c,o): a whole hands-on card from a description, on top of kit().
+     o.title, o.lead, o.tabs {value:label} (state key 'tab'), o.D default state, o.h drawing height (viewBox 300 x h; number or fn(st)),
+     o.ui [controls]: slider {k,t,min,max,step,log,u:fn(v,st)->text,tab}, buttons {k,opts:{v:label},t,tab}, switch {k,tog:label,tab}; tab: 'a|b' or fn(st)
+     o.draw(st) -> {g: svg, alt, eq, say, ok, no}
+       eq: headline html, or {_: default, QID: headline for that question}
+       say: [[key, html], ...] key = question id(s) 'E5A01|E5A03' (or ''); a preset lights up the line with its own question id, moves it first and leaves one other line under it.
+     Presets are {q, ...state}. A preset key that isn't in D, or a button value that doesn't exist, throws (the tests catch it). */
+const XG=(()=>{
+  const col=c=>!c||c==='none'?'none':/^(ink|mute|line|red|blue|ok|face|card|tint|okbg|badbg)$/.test(c)?`var(--${c})`:c==='amber'?'#d9942b':c;
+  const n=v=>Math.round(v*10)/10;
+  const T=(x,y,t,a='middle',c='mute',z=11)=>`<text x="${n(x)}" y="${n(y)}" style="font:600 ${z}px Barlow,sans-serif;fill:${col(c)};text-anchor:${a}">${t}</text>`;
+  const L=(a,b,x,y,c='ink',w=2,d='')=>`<line x1="${n(a)}" y1="${n(b)}" x2="${n(x)}" y2="${n(y)}" style="stroke:${col(c)};stroke-width:${w}${d?`;stroke-dasharray:${d}`:''}" stroke-linecap="${d?'butt':'round'}"/>`;
+  const R=(x,y,w,h,f='card',r=0,o=1,s='none',sw=1.5)=>`<rect x="${n(x)}" y="${n(y)}" width="${n(Math.max(0,w))}" height="${n(Math.max(0,h))}" rx="${r}" style="fill:${col(f)};opacity:${o};stroke:${col(s)};stroke-width:${sw}"/>`;
+  const C=(x,y,r,f='ink',s='none',w=2)=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" style="fill:${col(f)};stroke:${col(s)};stroke-width:${w}"/>`;
+  const P=(d,c='blue',w=2.5,da='',f='none',o=1)=>`<path d="${typeof d==='string'?d:pth(d)}" style="fill:${col(f)};stroke:${col(c)};stroke-width:${w};opacity:${o}${da?`;stroke-dasharray:${da}`:''}" stroke-linejoin="round"/>`;
+  const plot=(fn,x0,x1,N=150)=>{let s='';for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N;s+=(i?'L':'M')+n(x)+' '+n(fn(x))}return s};
+  const A=(a,b,x,y,c='red',w=2.5)=>{const t=Math.atan2(y-b,x-a),h=7;return L(a,b,x,y,c,w)+`<path d="M${n(x)} ${n(y)} L${n(x-h*Math.cos(t-.5))} ${n(y-h*Math.sin(t-.5))} L${n(x-h*Math.cos(t+.5))} ${n(y-h*Math.sin(t+.5))} Z" style="fill:${col(c)};stroke:${col(c)}"/>`};
+  const at=(x,y,v,s)=>`<g transform="translate(${n(x)} ${n(y)})${v?' rotate(90)':''}">${s}</g>`;
+  const res=(x,y,l=40,v=false,c='ink')=>{let d=`M${-l/2} 0 H-12`;for(let i=0;i<6;i++)d+=` L${-10+i*4} ${i%2?7:-7}`;return at(x,y,v,P(d+` L12 0 H${l/2}`,c,2))};
+  const ind=(x,y,l=40,v=false,c='ink')=>at(x,y,v,P(`M${-l/2} 0 H-14 a3.5 4.5 0 0 1 7 0 a3.5 4.5 0 0 1 7 0 a3.5 4.5 0 0 1 7 0 a3.5 4.5 0 0 1 7 0 H${l/2}`,c,2));
+  const cap=(x,y,l=40,v=false,c='ink')=>at(x,y,v,P(`M${-l/2} 0 H-3 M-3 -9 V9 M3 -9 V9 M3 0 H${l/2}`,c,2));
+  const gnd=(x,y,c='ink')=>P(`M${x} ${y} v6 M${x-9} ${y+6} h18 M${x-6} ${y+10} h12 M${x-3} ${y+14} h6`,c,2);
+  return{T,L,R,C,P,plot,A,res,ind,cap,gnd,col};
+})();
+let XLAB=0;
+function lab(el,c,o){
+  const id='xl'+(++XLAB),D=()=>Object.assign(o.tabs?{tab:Object.keys(o.tabs)[0]}:{},structuredClone(o.D||{}),{focus:null}),d0=D();
+  const opts={};if(o.tabs)opts.tab=Object.keys(o.tabs);(o.ui||[]).forEach(u=>{if(u.opts)opts[u.k]=(opts[u.k]||[]).concat(Object.keys(u.opts))});
+  const presets=(c.presets||[]).map(p=>{for(const k in p){if(k==='q')continue;if(!(k in d0))throw Error(`${p.q}: no setting '${k}'`);if(opts[k]&&!opts[k].includes(String(p[k])))throw Error(`${p.q}: ${k} can't be '${p[k]}'`)}return{focus:p.q,...p}});
+  el.classList.add('wg');
+  el.innerHTML=`<h3>${o.title}</h3><p class="small mute lead">${o.lead}</p>${o.tabs?tabRow('tab',o.tabs).replace('seg tabs','seg xseg tabs'):''}<svg class="circ" role="img"></svg>
+  ${(o.ui||[]).map((u,i)=>`<div class="xui" data-i="${i}">${u.opts?`<div class="seg xseg" role="group" aria-label="${u.t||''}">${Object.entries(u.opts).map(([v,t])=>`<button data-k="${u.k}" data-v="${v}">${t}</button>`).join('')}</div>`
+    :u.tog?`<button class="xtog" data-k="${u.k}" data-v="!">${u.tog}</button>`
+    :`<label for="${id}-${i}">${u.t}: <b></b></label><input id="${id}-${i}" type="range" data-k="${u.k}" ${u.log?`data-log="${u.min},${u.max}" min="0" max="1000" step="1"`:`min="${u.min}" max="${u.max}" step="${u.step||1}"`}>`}</div>`).join('')}
+  <div class="wres"></div>`;
+  const sv=el.querySelector('svg.circ'),res=el.querySelector('.wres'),ui=[...el.querySelectorAll('.xui')];
+  const draw=st=>{
+    ui.forEach((n,i)=>{const u=o.ui[i];n.hidden=u.tab?!(typeof u.tab==='function'?u.tab(st):u.tab.split('|').includes(String(st.tab))):false;const b=n.querySelector('label b');if(b)b.innerHTML=u.u?u.u(st[u.k],st):fmt(st[u.k],3)});
+    const r=o.draw(st),h=typeof o.h==='function'?o.h(st):o.h||150,f=st.focus;
+    sv.setAttribute('viewBox',`0 0 300 ${h}`);sv.innerHTML=r.g||'';sv.setAttribute('aria-label',r.alt||o.title);
+    const say=(r.say||[]).filter(Boolean).map(([k,t])=>[f&&k.split('|').includes(f),t]);say.sort((a,b)=>b[0]-a[0]);if(say[0]&&say[0][0])say.length=Math.min(say.length,2);
+    const eq=typeof r.eq==='object'?(r.eq[f]||r.eq._):r.eq;
+    wsay(res,eq,say.map(([on,t])=>on?`<span class="hl">${t}</span>`:t),r.ok?`<div class="verdict ok">${r.ok}</div>`:r.no?`<div class="verdict no">${r.no}</div>`:'');
+  };
+  return kit(el,{...c,presets},D,draw,el.querySelector('.tabs')||sv);
+}
+/* x-admittance: an impedance arrow and its admittance arrow side by side. presets: m = magnitude in ohms, a = angle in degrees */
+WIDGETS['x-admittance']=(el,c)=>{
+  const{T,L,R,C,P,A}=XG;
+  lab(el,c,{title:'Flip it over',lead:'Left: impedance. Right: the same circuit as admittance. Make one longer and the other shrinks; tilt one up and the other tilts down.',
+  D:{m:50,a:30},h:190,
+  ui:[{k:'m',t:'Impedance magnitude',min:20,max:100,step:5,u:v=>v+' Ω'},{k:'a',t:'Impedance angle',min:-90,max:90,step:5,u:v=>v+'°'}],
+  draw(s){
+    const t=s.a*Math.PI/180,Y=1000/s.m,z=s.m/100*78,y=Y/50*78,rx=s.m*Math.cos(t),x=s.m*Math.sin(t),G=Y*Math.cos(t),B=-Y*Math.sin(t),n=v=>fmt(Math.abs(v)<.05?0:v,3);
+    const ax=(o,l,h,v)=>L(o,92,o+96,92,'line',1.5)+L(o,10,o,174,'line',1.5)+T(o+98,106,h,'end','mute',11)+T(o+5,18,v,'start','mute',11)+T(o+48,188,l,'middle','ink',12);
+    const ar=(o,l,q,k)=>{const X=o+l*Math.cos(q),W=92-l*Math.sin(q);return L(X,92,X,W,k,1.5,'4 3')+L(o,W,X,W,k,1.5,'4 3')+A(o,92,X,W,k,3.5)};
+    return{g:ax(30,'Impedance Z','R','X')+ax(180,'Admittance Y = 1/Z','G','B')+ar(30,z,t,'blue')+ar(180,y,-t,'red'),
+      eq:{_:`${s.m} Ω at ${s.a}° → <em>${n(Y)} mS at ${-s.a||0}°</em>`,E5B02:'Susceptance = <em>B</em>',E5B05:`B = 1 / ${s.m} Ω = <em>${n(Y)} mS</em>`},say:[
+      ['E5B03',`In polar form, <b>take the reciprocal of the magnitude and change the sign of the angle</b>: 1 / ${s.m} Ω = ${n(Y)} millisiemens, and ${s.a}° becomes ${-s.a||0}°.`],
+      ['E5B12','Admittance (Y) is <b>the inverse of impedance</b>: how easily current flows instead of how hard it is.'],
+      ['E5B02|E5B06',`Impedance is R and X. Admittance is G (conductance) and <b>B, susceptance: the imaginary part of admittance</b>, the up-and-down part of the red arrow. Here Z = ${n(rx)} ${x<0?'-':'+'} j${n(Math.abs(x))} Ω and Y = ${n(G)} ${B<0?'-':'+'} j${n(Math.abs(B))} mS.`],
+      Math.abs(s.a)===90?['E5B05','This is pure reactance. Turned into susceptance, its magnitude <b>is replaced by its reciprocal</b>.']:['','Set the angle to 90° or -90° for pure reactance.']]};
+  }});
+};
+/* x-phase-angle: voltage and current waves of a series circuit beside the R-X triangle.
+   presets: part rlc|c|l (a lone capacitor or inductor), R, XL, XC ohms */
+WIDGETS['x-phase-angle']=(el,c)=>{
+  const{T,L,R,C,P,plot,A}=XG;
+  lab(el,c,{title:'Who gets there first?',lead:'Slide XL and XC against each other. The wave whose peak comes first (further left) is leading.',
+  D:{part:'rlc',R:100,XL:75,XC:25},h:226,
+  ui:[{k:'part',opts:{rlc:'Series RLC',l:'Inductor only',c:'Capacitor only'}},{k:'XL',t:'XL (inductor)',min:0,max:1000,step:5,tab:s=>s.part==='rlc',u:v=>v+' Ω'},{k:'XC',t:'XC (capacitor)',min:0,max:1000,step:5,tab:s=>s.part==='rlc',u:v=>v+' Ω'},{k:'R',t:'R',min:10,max:1000,step:10,tab:s=>s.part==='rlc',u:v=>v+' Ω'}],
+  draw(s){
+    const rlc=s.part==='rlc',X=s.part==='l'?100:s.part==='c'?-100:s.XL-s.XC,r=rlc?s.R:0,a=Math.atan2(X,r),d=Math.abs(a*180/Math.PI),w=2*Math.PI/130,lead=X>0;
+    let g=R(14,10,272,96,'face',4,1,'line',1)+L(14,58,286,58,'line',1)+P(plot(x=>58-38*Math.cos((x-110)*w),14,286,200),'red')+P(plot(x=>58-38*Math.cos((x-110)*w+a),14,286,200),'blue');
+    const xv=110-a/w;g+=L(110,20,110,106,'red',1.2,'3 3')+(X?L(xv,20,xv,106,'blue',1.2,'3 3'):'')+T(110,122,'blue: voltage','end','blue',12)+T(124,122,'red: current','start','red',12)+T(286,122,'time →','end');
+    const k=64/Math.max(r,Math.abs(X)),ox=90,oy=X>=0?208:142,ex=ox+r*k,ey=oy-X*k*.95;
+    g+=A(ox,oy,Math.max(ex,ox+.01),oy,'mute',2)+(X?A(ex,oy,ex,ey,X>0?'blue':'red',2):'')+(r?A(ox,oy,ex,ey,'ink',3):'');
+    g+=T(196,150,rlc?`R = ${s.R} Ω`:'R = 0','start','ink',12)+T(196,168,rlc?`X = ${s.XL} - ${s.XC}`:'X only','start','ink',12)+T(196,186,`= ${X} Ω`,'start',X>0?'blue':X<0?'red':'ink',12)+T(196,206,`angle ${fmt(d,3)}°`,'start','ink',14);
+    const dd=d<20?d.toFixed(1):Math.round(d),wh=X?(lead?'leading':'lagging'):'';
+    return{g,alt:`Voltage ${wh||'in phase with'} the current, ${dd} degrees`,eq:X?`${dd}°, voltage <em>${wh}</em>`:'0°, <em>in phase</em>',say:[
+      s.part==='l'&&['E5B10','In an inductor the <b>voltage leads the current by 90 degrees</b>. ELI: E (voltage) before I in an L.'],
+      s.part==='c'&&['E5B09','In a capacitor the <b>current leads the voltage by 90 degrees</b>. ICE: I before E (voltage) in a C.'],
+      rlc&&['E5B07|E5B08|E5B11',`X = XL - XC = ${s.XL} - ${s.XC} = ${X} Ω. Angle = arctan(${Math.abs(X)} / ${s.R}) = <b>${dd} degrees</b>${X?`, <b>with the voltage ${wh} the current</b>, because the ${lead?'inductor':'capacitor'} wins`:': the reactances cancel'}.`],
+      rlc&&['','Two steps, in order. First the winner: XL bigger means voltage leads, XC bigger means it lags. Then the size, with the arctangent.']]};
+  }});
+};
+/* x-q-bandwidth: response curve with half-power points; Q from the bandwidth, from R and X (series and parallel), and an antenna's SWR curve.
+   presets: tab bw|rx|ant, f MHz, Q, kind ser|par, R, X ohms */
+WIDGETS['x-q-bandwidth']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,ind,cap}=XG;
+  lab(el,c,{title:'Sharpen the peak',lead:'Q is how sharp a tuned circuit is. Raise it and the curve gets narrower.',
+  tabs:{bw:'Bandwidth',rx:'Q from R and X',ant:'Antenna'},D:{f:7.1,Q:60,kind:'ser',R:20,X:1000},h:170,
+  ui:[{k:'Q',t:'Q',min:5,max:300,log:1,tab:'bw',u:v=>fmt(v,3)},{k:'f',t:'Resonant frequency',min:1.8,max:30,step:.1,tab:'bw',u:v=>fmt(v,3)+' MHz'},
+    {k:'kind',opts:{ser:'Series',par:'Parallel'},tab:'rx'},{k:'R',t:'Resistance R',min:5,max:50000,log:1,tab:'rx',u:v=>fmt(v,3)+' Ω'},{k:'X',t:'Reactance of L or C',min:50,max:5000,log:1,tab:'rx',u:v=>fmt(v,3)+' Ω'},
+    {k:'Q',t:'Antenna Q',min:5,max:300,log:1,tab:'ant',u:v=>fmt(v,3)}],
+  draw(s){
+    if(s.tab==='bw'){
+      const bw=s.f/s.Q*1000,span=600,y=x=>{const d=(x-160)/240*span,q=2*d*s.Q/(s.f*1000);return 134-112/(1+q*q)},w=Math.min(118,bw/2/span*240);
+      let g=R(40,14,240,122,'face',4,1,'line',1)+R(160-w,14,2*w,122,'red',0,.12)+P(plot(y,40,280,300))+L(40,78,280,78,'mute',1,'4 3')+T(44,74,'half power','start')+[-1,1].map(k=>C(160+k*w,78,4,'red')).join('');
+      g+=A(160,150,160-w,150)+A(160,150,160+w,150)+T(160,165,`${fmt(bw,3)} kHz`,'middle','red',13)+T(40,150,'-300 kHz','middle','mute',10)+T(280,150,'+300 kHz','middle','mute',10);
+      return{g,eq:{_:`${fmt(s.f,3)} MHz / ${fmt(s.Q,3)} = <em>${fmt(bw,3)} kHz</em>`,E5A05:'Q up, <em>bandwidth down</em>',E5A13:`${fmt(s.Q,3)} times the voltage inside`},say:[
+        ['E5A11|E5A12',`Half-power bandwidth = resonant frequency / Q = ${fmt(s.f*1000,6)} kHz / ${fmt(s.Q,3)} = <b>${fmt(bw,3)} kHz</b>. Watch the units: MHz in gives MHz out.`],
+        ['E4B08',`Run it backwards to measure Q: read the <b>bandwidth of the circuit's frequency response</b> off the curve and divide it into the resonant frequency. ${fmt(s.f*1000,6)} / ${fmt(bw,3)} = ${fmt(s.Q,3)}.`],
+        ['E5A05','In an impedance-matching circuit the same thing happens: more Q, and the <b>matching bandwidth is decreased</b>.'],
+        ['E5A13',`In a series circuit each reactance carries Q times the applied voltage, so more Q means the <b>internal voltages increase</b>: 10 V in, ${fmt(10*s.Q,3)} V across the coil.`]]};
+    }
+    if(s.tab==='rx'){
+      const par=s.kind==='par',q=par?s.R/s.X:s.X/s.R;let g='';
+      if(par)g=P('M60 20 H240 M60 80 H240','ink',2)+res(100,50,60,1)+ind(170,50,60,1)+cap(240,50,60,1)+T(118,54,'R')+T(188,54,'L')+T(258,54,'C');
+      else g=P('M30 50 H60 M100 50 H130 M170 50 H200 M240 50 H270','ink',2)+res(80,50)+ind(150,50)+cap(220,50)+T(80,76,'R')+T(150,76,'L')+T(220,76,'C');
+      const w=Math.max(0,Math.min(200,100*Math.log10(q*1.0001)*.8));g+=T(50,124,'Q','end','ink',13)+R(58,112,200,14,'tint',3)+R(58,112,w,14,'red',3)+[1,10,100].map((v,i)=>T(58+80*i,142,v)).join('');
+      return{g,eq:{_:par?`R / X = <em>${fmt(q,3)}</em>`:`X / R = <em>${fmt(q,3)}</em>`},say:[
+        par?['E5A09','Parallel: Q = <b>resistance divided by the reactance</b> of either the inductance or the capacitance. A big R across the circuit wastes little, so more R is more Q.']:['','Series: Q = reactance divided by the resistance. R is in the current path, so less R is more Q.'],
+        ['','Switch between series and parallel: the fraction flips over. That flip is the wrong answer the exam offers.']]};
+    }
+    const sw=x=>{const d=(x-160)/240*.1,q=2*d*s.Q,r2=q*q/(4+q*q);const m=Math.sqrt(r2);return Math.min(6,(1+m)/(1-Math.min(m,.99)))},half=.7071/(2*s.Q)/.1*240;
+    const wx=Math.min(120,half),Y=v=>140-(v-1)*24;
+    return{g:R(40,14,240,128,'face',4,1,'line',1)+R(160-wx,14,2*wx,128,'ok',0,.12)+P(plot(x=>Y(sw(x)),40,280,300))+L(40,Y(2),280,Y(2),'mute',1,'4 3')+[1,2,3,5].map(v=>T(35,Y(v)+4,v+':1','end')).join('')+T(40,160,'frequency, 5% either side','start')+T(280,160,'green: SWR below 2:1','end','ok',12),
+      eq:`SWR under 2:1 across <em>${fmt(70.7/s.Q,2)}%</em> of the frequency`,say:[['E9D08',`As an antenna's Q goes up, its <b>SWR bandwidth decreases</b>: it matches on one spot and gets away from you as you tune.`],['','Same rule as any tuned circuit. High Q is sharp, low Q is broad.']]};
+  }});
+};
+/* x-resonance: a series or parallel RLC circuit on a frequency sweep, with the voltages (series) or currents (parallel) as bars.
+   presets: tab ser|par, R ohms, L uH, C pF, r = frequency / resonant frequency (1 = tuned) */
+WIDGETS['x-resonance']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,ind,cap}=XG;
+  lab(el,c,{title:'Tune the circuit',lead:'Slide the frequency through resonance and watch what the coil and capacitor do. Then change R, L and C and see which ones move the peak.',
+  tabs:{ser:'Series',par:'Parallel'},D:{R:100,L:50,C:40,r:1},h:236,
+  ui:[{k:'r',t:'Frequency',min:.5,max:2,log:1,u:(v,s)=>`${fmt(v*159.155/Math.sqrt(s.L*s.C),3)} MHz${Math.abs(v-1)<.004?' (resonance)':''}`},
+    {k:'L',t:'Inductance L',min:5,max:200,log:1,u:v=>fmt(v,3)+' µH'},{k:'C',t:'Capacitance C',min:5,max:200,log:1,u:v=>fmt(v,3)+' pF'},
+    {k:'R',t:'Resistance R',min:10,max:20000,log:1,u:v=>v>=1000?fmt(v/1000,3)+' kΩ':fmt(v,3)+' Ω'}],
+  draw(s){
+    const ser=s.tab==='ser',f0=159.155/Math.sqrt(s.L*s.C),X0=2*Math.PI*f0*s.L,at=Math.abs(s.r-1)<.004;
+    const Z=r=>{const x=X0*r-X0/r,b=r/X0-1/(r*X0);return ser?Math.hypot(s.R,x):1/Math.hypot(1/s.R,b)};
+    const f=s.r*f0,lx=v=>40+240*Math.log(v/.5)/Math.log(80),amp=r=>ser?s.R/Z(r):Z(r)/s.R;
+    let g='';
+    if(ser)g+=P('M30 14 H70 M110 14 H130 M170 14 H190 M230 14 H270 V44 H30 V38 M30 14 V22','ink',2)+res(90,14)+ind(150,14)+cap(210,14)+C(30,30,8,'card','ink')+T(30,34,'~','middle','ink',14)+T(90,34,'R')+T(150,34,'L')+T(210,34,'C');
+    else g+=P('M60 8 H250 M60 48 H250 M60 8 V20 M60 36 V48','ink',2)+res(130,28,40,1)+ind(190,28,40,1)+cap(250,28,40,1)+C(60,28,8,'card','ink')+T(60,32,'~','middle','ink',14)+T(146,32,'R')+T(206,32,'L')+T(268,32,'C');
+    g+=R(40,66,240,76,'face',4,1,'line',1)+T(36,76,ser?'I':'Z','end','ink',12)+[1,3,10,30].map(m=>L(lx(m),66,lx(m),142,'line',1)+T(lx(m),154,m)).join('')+T(280,165,'MHz, resonance marked','end','mute',10);
+    g+=P(plot(x=>139-68*amp(.5*Math.pow(80,(x-40)/240)/f0),40,280,240),'blue',2.5)+L(lx(f0),66,lx(f0),142,'red',1.5,'4 3')+(f>.5&&f<40?C(lx(f),139-68*amp(s.r),5,'red','card'):'');
+    const I=1/Z(s.r),bars=ser?[['source',1],['across R',s.R*I],['across L',X0*s.r*I],['across C',X0/s.r*I]]:[['at the input',1/Z(s.r)*s.R],['in R',1],['in L',s.R/(X0*s.r)],['in C',s.R*s.r/X0]];
+    const mx=Math.max(...bars.map(b=>b[1]));
+    bars.forEach(([n,v],i)=>{const y=174+i*15;g+=T(92,y+9,(ser?'V ':'I ')+n,'end','ink',11)+R(98,y,130*v/mx,11,i>1?'red':'blue',2)+T(104+130*v/mx,y+9,fmt(v,3)+(ser?' V':' x'),'start','ink',11)});
+    const X=X0*s.r-X0/s.r,why=`f = 1 / (2π √(LC)) = 1 / (2π √(${fmt(s.L,3)} µH x ${fmt(s.C,3)} pF)) = <b>${fmt(f0,3)} MHz</b>.`;
+    return{g,alt:`${ser?'Series':'Parallel'} circuit, resonant at ${fmt(f0,3)} MHz`,
+      eq:{_:at?(ser?`Z = R = <em>${fmt(s.R,3)} Ω</em>`:`Z = R = <em>${fmt(s.R,3)} Ω</em>`):`Z = ${fmt(Z(s.r),3)} Ω, off resonance`,E5A02:'<em>3.56 MHz</em>',E5A10:'<em>7.12 MHz</em>',E5A01:`${fmt(X0/s.R,3)} V across L from a 1 V source`,E5A06:'Circulating current: <em>maximum</em>',E5A07:'Input current: <em>minimum</em>',E5A08:'Voltage and current <em>in phase</em>'},
+      say:[['E5A02|E5A10',why+' <b>R is a decoy</b>: move it and the peak changes shape, not place.'],
+        ...(at?(ser?[['E5A03',`XL and XC are equal and opposite, so they cancel. What is left is the <b>impedance, approximately equal to the circuit resistance</b>: the lowest it gets.`],
+          ['E5A01',`<b>Resonance</b> makes the current large, and that whole current still flows through L and C. Each one has ${fmt(X0/s.R,3)} times the applied voltage, but they oppose, so they cancel outside.`],
+          ['E5A08','With the reactances cancelled the circuit acts like a plain resistor: <b>the voltage and current are in phase</b>.']]
+          :[['E5A04','The L and C branch currents cancel, so the source sees only R: the impedance is <b>approximately equal to the circuit resistance</b>, the highest it gets.'],
+          ['E5A06','Energy swings between L and C, so the <b>circulating current is at a maximum</b>.'],['E5A07','The source only has to feed R, so the current at the <b>input is at its minimum</b>.']])
+        :[['',(s.r<1)===ser?`Off resonance the capacitor wins (${ser?'XC is larger':'its branch carries more current'}).`:`Off resonance the inductor wins (${ser?'XL is larger':'its branch carries more current'}).`],['','Slide the frequency back to the red line.']])]};
+  }});
+};
+/* x-time-constants: RC charge/discharge curve against time, parts combined, series filter capacitors with equalizing resistors, step-start.
+   presets: tab rc|eq|step, n = capacitors and resistors in parallel 1|2, C uF, R megohms, t in time constants, dir up|down, eqr, ss */
+WIDGETS['x-time-constants']=(el,c)=>{
+  const{T,L,R,C,P,plot,A,res,cap,gnd}=XG;
+  lab(el,c,{title:'Charge it up',lead:'A capacitor fills fast at first, then slower and slower. The time constant is the yardstick.',
+  tabs:{rc:'RC curve',eq:'Series capacitors',step:'Step-start'},D:{n:'1',C:220,R:1,t:1,dir:'up',eqr:false,ss:false,sec:1},h:176,
+  ui:[{k:'t',t:'Time',min:0,max:5,step:.1,tab:'rc',u:(v,s)=>`${fmt(v,2)} time constant${v===1?'':'s'}, ${fmt(v*s.R*s.C,4)} s`},{k:'dir',opts:{up:'Charge',down:'Discharge'},tab:'rc'},
+    {k:'n',opts:{1:'One R, one C',2:'Two of each, in parallel'},tab:'rc'},{k:'C',t:'Each capacitor',min:10,max:500,step:10,tab:'rc',u:v=>v+' µF'},{k:'R',t:'Each resistor',min:.1,max:2,step:.1,tab:'rc',u:v=>fmt(v,2)+' MΩ'},
+    {k:'eqr',tog:'Equal-value resistors across the capacitors',tab:'eq'},{k:'ss',tog:'Step-start circuit',tab:'step'}],
+  draw(s){
+    if(s.tab==='rc'){
+      const two=String(s.n)==='2',Ct=two?s.C*2:s.C,Rt=two?s.R/2:s.R,tau=Ct*Rt,fn=t=>s.dir==='up'?1-Math.exp(-t):Math.exp(-t),X=t=>44+46*t,Y=v=>140-116*v,v=fn(s.t);
+      const g=R(44,18,236,122,'face',4,1,'line',1)+[1,2,3,4,5].map(i=>L(X(i),18,X(i),140,'line',1)+T(X(i),154,i)).join('')+P(plot(x=>Y(fn((x-44)/46)),44,280))+L(X(s.t),140,X(s.t),Y(v),'red',1.5,'4 3')+L(44,Y(v),X(s.t),Y(v),'red',1.5,'4 3')+C(X(s.t),Y(v),6,'red','card')+T(40,Y(1)+4,'100%','end')+T(40,Y(0)+2,'0','end')+T(162,170,'time constants');
+      return{g,eq:{_:`<em>${fmt(v*100,3)}%</em> after ${fmt(s.t,2)} time constant${s.t===1?'':'s'}`,E5B04:`440 µF x 0.5 MΩ = <em>220 seconds</em>`},say:[
+        ['E5B01',`<b>One time constant</b> is the time to charge to 63.2% of the applied voltage, or to discharge to 36.8% of the starting voltage.`],
+        ['E5B04',`${two?`Two ${s.C} µF capacitors in parallel add: ${Ct} µF. Two ${fmt(s.R,2)} MΩ resistors in parallel halve: ${fmt(Rt,2)} MΩ.`:`One capacitor of ${s.C} µF and one resistor of ${fmt(s.R,2)} MΩ.`} R x C = <b>${fmt(tau,4)} seconds</b> (megohms times microfarads gives seconds).`],
+        ['','Adding a second one of each in parallel changes nothing: C doubles, R halves.']]};
+    }
+    if(s.tab==='eq'){
+      const V=s.eqr?[1000,1000]:[1240,760];
+      let g=P('M60 20 H190 M60 156 H190 M130 20 V32 M130 72 V104 M130 144 V156 M130 88 H190','ink',2)+cap(130,52,40,1)+cap(130,124,40,1)+T(56,24,'+2000 V','end','ink',12)+T(56,160,'0 V','end','ink',12);
+      if(s.eqr)g+=P('M190 20 V32 M190 72 V104 M190 144 V156','blue',2)+res(190,52,40,1,'blue')+res(190,124,40,1,'blue');else g=g.replace('H190 M130 20','H130 M130 20').replace(' M130 88 H190','').replace('M60 156 H190','M60 156 H130');
+      V.forEach((v,i)=>g+=T(230,56+72*i,v+' V','start',v>1100?'red':'ink',16));
+      return{g,eq:s.eqr?'<em>1000 V</em> each':'1240 V and 760 V',ok:s.eqr?'The voltage splits evenly.':'',no:s.eqr?'':'Real capacitors leak unequally, so one takes more than its share and can fail.',say:[
+        ['E7D14','Equal-value resistors across the capacitors do three jobs: they <b>equalize the voltage across each capacitor</b>, they <b>discharge the capacitors when voltage is removed</b>, and they <b>provide a minimum load on the supply</b>. All these choices are correct.']]};
+    }
+    const V=x=>s.ss?1-Math.exp(-x*3.2):1-Math.exp(-x*40),I=x=>s.ss?.22*Math.exp(-x*3.2):Math.exp(-x*40),X=x=>40+240*x;
+    return{g:R(40,16,240,130,'face',4,1,'line',1)+P(plot(x=>140-100*V((x-40)/240),40,280,300))+P(plot(x=>140-118*I((x-40)/240),40,280,300),'red')+T(276,34,'capacitor voltage','end','blue',12)+T(s.ss?110:52,s.ss?108:60,'inrush current','start','red',12)+T(160,162,'the first moments after switch-on'),
+      eq:s.ss?'Capacitors charge <em>gradually</em>':'Full inrush at switch-on',ok:s.ss?'The current stays small.':'',no:s.ss?'':'An empty capacitor looks like a short circuit, so the current spikes.',say:[
+      ['E7D15','In a high-voltage supply, a step-start circuit is there <b>to allow the filter capacitors to charge gradually</b>. It feeds them through a resistance first, then switches to full voltage.']]};
+  }});
+};
 const REFS={};
 /* Words in a question and its answers, as the glossary check in tools/site.py sees them: whole tokens and their
    -/ parts, leading digits and trailing periods dropped (120V -> V, U.S. -> U.S). */
@@ -5338,10 +5530,12 @@ function qWords(){
     t=t.replace(/[.,]+$/,'').replace(/^[\d.]+(?=[A-Za-z])/,'');w.add(t);t.split(/[-\/]/).forEach(x=>x&&w.add(x))});QWORDS[q.id]=w});
   return QWORDS;
 }
-/* Per band: how many questions use at least one of the group's terms. Most first. */
+/* Per band: how many questions use at least one of the group's terms (plurals count). Most first. A group's optional
+   `only` {term: [question id prefixes]} keeps look-alikes out, e.g. B = susceptance but not amplifier Class B. */
 function glBands(g){
   const W=qWords(),terms=g.items.flatMap(it=>it[0].split(', ').map(v=>v.replace(/\.$/,''))),n={};
-  POOL.qs.forEach(q=>{if(terms.some(t=>W[q.id].has(t))){const b=q.id.slice(0,2);n[b]=(n[b]||0)+1}});
+  const on=(t,id)=>!g.only?.[t]||g.only[t].some(p=>id.startsWith(p));
+  POOL.qs.forEach(q=>{if(terms.some(t=>on(t,q.id)&&(W[q.id].has(t)||t.length>1&&W[q.id].has(t+'s')))){const b=q.id.slice(0,2);n[b]=(n[b]||0)+1}});
   return Object.entries(n).sort((a,b)=>b[1]-a[1]||BANDS.indexOf(a[0])-BANDS.indexOf(b[0]));
 }
 REFS.glossary=f=>(f.groups||[]).map(g=>`<div class="sp"></div><div class="card"><div class="glh"><h3>${esc(g.title)}</h3>

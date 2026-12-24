@@ -112,7 +112,7 @@ async def main():
                         terms = [v.rstrip(".") for it in g["items"] for v in it[0].split(", ")]
                         n = {}
                         for qi in BY:
-                            if any(t in W[qi] for t in terms): n[qi[:2]] = n.get(qi[:2], 0) + 1
+                            if any((t in W[qi] or len(t) > 1 and t + "s" in W[qi]) and qi.startswith(tuple(g.get("only", {}).get(t, [""]))) for t in terms): n[qi[:2]] = n.get(qi[:2], 0) + 1
                         got = await pg.locator("#fam .card").nth(gi + 1).locator("[data-gb]").all_text_contents()
                         got = [x.replace(" ", "") for x in got]; cnt = [int(x[2:]) for x in got]
                         assert sorted(got) == sorted(f"{b_}{c}" for b_, c in n.items()) and cnt == sorted(cnt, reverse=True), (g["title"], got, n)

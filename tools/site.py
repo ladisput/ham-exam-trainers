@@ -6,6 +6,7 @@ Usage (run from the repo root):
                                        and copy finished family pages into exams/<exam>/site/families/
   python3 tools/site.py check <exam>   check the exam's family files against its pool (SPEC.md check 3, the parts code can do)
                                        and its reference pages (references/<exam>/<id>.json)
+  python3 tools/site.py status <exam>  list the exam's family map with which pages are built
 
 Never hand-edit exams/<exam>/site/index.html: edit app/template.html (shared) or exam.json (per exam), then build.
 Never change an exam's "ls" key once it is live, or saved progress is lost.
@@ -50,6 +51,15 @@ def abbreviations(texts):
     return found
 
 
+def question_words(q):
+    """One question's words, split the way qWords() in app/template.html does it."""
+    out = set()
+    for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9.\-/]*", " ".join([q["q"]] + q["a"])):
+        t = re.sub(r"^[\d.]+(?=[A-Za-z])", "", t.rstrip(".,"))
+        out |= {t, *re.split(r"[-/]", t)}
+    return out
+
+
 def check_refs(exam, BY):
     bad = []
     texts = [t for q in BY.values() for t in [q["q"]] + q["a"]]
@@ -81,16 +91,30 @@ def check_refs(exam, BY):
                         if v in terms:
                             bad.append(f"reference {rid}: {v} is listed twice")
                         terms.add(v)
-                        if v not in words and not any(v in w.replace("-", " ").replace("/", " ").split() for w in words):
+                        if v not in words and v + "s" not in words and not any(v in w.replace("-", " ").replace("/", " ").split() for w in words):
                             bad.append(f"reference {rid}: {v} does not appear in the {exam} pool")
             skip = {k.rstrip(".") for k in ref.get("skip", {})}
+            known = terms | skip
+            known |= {t + "s" for t in terms if len(t) > 1}  # plurals: SDRs, QSOs
+            for g in ref.get("groups", []):  # "only" limits which questions count toward a term's band buttons
+                gt = {v.rstrip(".") for it in g.get("items", []) for v in it[0].split(", ")}
+                for t, ids in g.get("only", {}).items():
+                    if t not in gt:
+                        bad.append(f"reference {rid}: 'only' names {t}, which is not in {g['title']}")
+                    for i in ids:
+                        if not any(q.startswith(i) and t in question_words(BY[q]) for q in BY):
+                            bad.append(f"reference {rid}: 'only' for {t}: no question in {i} uses it")
             for tok in sorted(abbreviations(texts)):
-                if tok in terms or tok in skip:
+                if tok in known:
                     continue
                 parts = [x for x in re.split(r"[-/]", tok) if x and (re.search(r"[A-Z]", x[1:]) or re.fullmatch(r"[A-Z]", x) or x in LOWER_ABBR)]
-                if any(x not in terms and x not in skip for x in parts):
+                if any(x not in known for x in parts):
                     bad.append(f"reference {rid}: {tok} is in the pool but not listed (add it, or put it in 'skip' with why)")
     return bad
+
+
+MODS = os.path.join(ROOT, "app", "widgets")
+BUILTIN = set(re.findall(r"^WIDGETS(?:\.|\[')([a-z0-9-]+)", open(os.path.join(ROOT, "app", "template.html"), encoding="utf-8").read(), re.M))
 
 
 def check(exam):
@@ -135,6 +159,8 @@ def check(exam):
                 bad.append(f"{fid}: trap for {t['q']}: '{t.get('wrong')}' is not a wrong answer of that question")
         # widget presets ("Try a question from the pool"): a family question, pointing at something that exists
         w = fam.get("widget", {}); c = w.get("config", {})
+        if w and not os.path.exists(os.path.join(MODS, w.get("type", "") + ".js")) and w.get("type", "") not in BUILTIN:
+            bad.append(f"{fid}: widget type '{w.get('type')}' is neither in app/widgets/ nor in the template")
         size = {"match": len(c.get("pairs", [])), "sort-bins": len(c.get("cards", [])), "scenario": len(c.get("situations", []))}
         for pr in c.get("presets", []):
             if pr.get("q") not in fam.get("questions", []):
@@ -292,6 +318,16 @@ USPLAN = {"160": (1800, 2000), "80": (3500, 4000), "40": (7000, 7300), "30": (10
           "15": (21000, 21450), "12": (24890, 24990), "10": (28000, 29700), "6": (50000, 54000), "2": (144000, 148000)}
 
 
+def modules(exam):
+    """Widget modules (app/widgets/<type>.js, optional <type>.css) used by the exam's finished family pages, helpers first.
+    Only the ones the exam uses go into its page, so adding a module never changes the other exams' sites."""
+    types = sorted({load(p).get("widget", {}).get("type", "") for p in family_files(exam)})
+    types = [t for t in types if os.path.exists(os.path.join(MODS, t + ".js"))]
+    names = (["_lab"] if types else []) + types
+    read = lambda n: open(os.path.join(MODS, n), encoding="utf-8").read().strip() if os.path.exists(os.path.join(MODS, n)) else ""
+    return "\n".join(read(n + ".js") for n in names), "\n".join(x for x in (read(n + ".css") for n in names) if x)
+
+
 def render(exam, extra=None):
     """The page for one exam: app/template.html filled in from exam.json (plus `extra` settings, e.g. {"web": true})."""
     cfg = load(os.path.join(ROOT, "exams", exam, "exam.json"))
@@ -305,6 +341,8 @@ def render(exam, extra=None):
     html = html.replace("{{config}}", json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/"))
     if "{{" in html:
         sys.exit("template has an unfilled {{placeholder}}")
+    js, css = modules(exam)
+    html = html.replace("/*WIDGET-CSS*/\n", css + "\n" if css else "").replace("/*WIDGET-MODULES*/\n", js + "\n" if js else "")
     return html
 
 
@@ -347,9 +385,14 @@ def build(exam):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in ("build", "check"):
+    if len(sys.argv) != 3 or sys.argv[1] not in ("build", "check", "status"):
         sys.exit(__doc__)
     cmd, exam = sys.argv[1], sys.argv[2]
+    if cmd == "status":
+        done = {os.path.basename(p)[:-5] for p in family_files(exam)}
+        fams = load(os.path.join(ROOT, "families", exam, "_index.json"))["families"]
+        print(*(f"{'done' if f['id'] in done else 'todo'}  {f['category']:<12} {f['id']} ({len(f['questions'])})" for f in fams), sep="\n")
+        sys.exit(f"{len(done)} of {len(fams)} built" if len(done) < len(fams) else 0)
     if cmd == "build":
         sys.exit(0 if build(exam) else 1)
     problems = check(exam)

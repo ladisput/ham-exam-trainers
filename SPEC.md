@@ -14,7 +14,7 @@ website (anyone with the link, installable to the home screen, works offline, pr
 |---|---|---|---|---|---|
 | Technician | 2 | 2026-2030, Feb 19 2026 revision (July 1 2026 - June 30 2030), 409 questions | 35 | 26 | Live, notes done |
 | General | 3 | 2023-2027, 6th errata Feb 4 2026 (through June 30 2027), 423 questions | 35 | 26 | Built, notes done, families in progress |
-| Extra | 4 | 2024-2028, 4th errata Feb 4 2026 (through June 30 2028), 599 questions | 50 | 37 | Live, notes done |
+| Extra | 4 | 2024-2028, 4th errata Feb 4 2026 (through June 30 2028), 599 questions | 50 | 37 | Live, notes done, family pages in progress |
 
 Each exam draws exactly one question from every group (35 or 50 groups). Before building or republishing an
 exam, search the web for newer NCVEC errata or withdrawn questions and update `sources/` if any exist.
@@ -192,14 +192,25 @@ values, a scenario situation (and its settings), a band and item, a circuit arra
 come from each part's `q`), a sort card dealt next, or one side of a match pair selected (`from: "r"` selects the
 answer side, for questions that give the description and ask for the term). Use a question only when the widget
 actually works it; `tools/site.py check` checks that every preset is a family question and points at something.
-Each widget is a function in the `WIDGETS` registry in `app/template.html`: `WIDGETS[type](el, config, family)` fills
+**Widget modules (all Extra widgets; Dec 2026 on).** A new widget goes in its own file, `app/widgets/<type>.js`, not in the
+template. `site.py build` puts only the modules an exam's finished pages use into that exam's page, so a new module never
+changes the other exams' sites, and two people can build different pages without touching the same file. Rules:
+- The file sets `WIDGETS['<type>']` and starts with a comment saying what it shows and its preset keys. That comment is its
+  documentation: don't list it here. For Extra, `<type>` is `x-` plus the family id.
+- Build it with `lab()` and draw with `XG` (both in `app/widgets/_lab.js`, documented at its top). `lab()` makes the tabs,
+  sliders, buttons, chips and result card, and rejects a preset that names a setting that doesn't exist.
+- Each line of the result is keyed by the question ID it answers; a chip lights that line up and moves it first. The line must
+  say what the pool's correct answer says. Show only the lines that fit the current settings.
+- `tools/test_presets.py <exam> [family]` checks all of that, plus labels that overlap or run off the drawing.
+
+Older widgets: each is a function in the `WIDGETS` registry in `app/template.html`: `WIDGETS[type](el, config, family)` fills
 the card `el`. A page whose widget type isn't built yet shows no widget card.
 
 ## Reference pages
 
 Look-up pages that are not part of the family system: no question links to them, no "Still confused?" button, no drill,
 no readiness. The home screen lists them under "Reference" (below the family pages); they open over the current view
-like a family page (hash route `#ref-<id>`, back returns). Technician has one so far: `abbreviations`.
+like a family page (hash route `#ref-<id>`, back returns). Each exam has one so far: `abbreviations`.
 
 - Files: `references/<exam>/<id>.json` with `id`, `exam`, `title`, optional `idea`, and `kind`. `tools/site.py build`
   copies them to `exams/<exam>/site/references/` and writes its `_index.json`; `check` validates them.
@@ -209,7 +220,16 @@ like a family page (hash route `#ref-<id>`, back returns). Technician has one so
   "HF = High Frequency"). Groups follow related ideas (RACES beside ARES), not the alphabet. A term may list variants
   as "a.m., p.m.". `skip` maps pool tokens that look like abbreviations but aren't listed (call signs, figure labels,
   misspellings in wrong answers) to the reason. `check` fails if a term isn't in the exam's pool (scope rule) or if
-  an abbreviation in the pool is neither listed nor skipped (completeness).
+  an abbreviation in the pool is neither listed nor skipped (completeness). Plurals count as the term (SDRs is SDR).
+  A group may have `only`, `{term: [question id prefixes]}`, so a short term counts only the questions where it has this
+  meaning (B = susceptance in `E5B`, not amplifier Class B); `check` fails if a prefix has no question using the term.
+
+## Extra family map
+
+`families/extra/_index.json`: 88 families covering all 599 questions, each with its planned interaction.
+`tools/site.py status extra` lists which are built; there is no status to edit by hand. Several threads may build Extra pages
+at once, so a page's PR adds only `families/extra/<id>.json` and `app/widgets/x-<id>.js` plus the rebuilt
+`exams/extra/site/`. If the built site conflicts with main, take either side and run `site.py build extra` again.
 
 ## Look and feel
 
@@ -266,7 +286,7 @@ On iPhone the home screen app and Safari keep separate storage, so the install c
 2. `python3 tools/pool.py merge <exam>` and `check <exam>`: every question has a note; review each flag by hand.
 3. For family pages: `python3 tools/site.py check <exam>` passes (every question ID exists; every trap's `wrong` is a real wrong answer for that question);
    every formula result recomputed in code; scope rule re-read against the family's questions.
-4. `python3 tools/site.py build <exam>`, then `python3 tools/test_app.py <exam>`: no page errors; look at the screenshots at 390px wide.
+4. `python3 tools/site.py build <exam>`, then `python3 tools/test_app.py <exam>` (and `tools/test_presets.py <exam>` for widget modules): no page errors; look at the screenshots at 390px wide.
 5. Publish with `publish_files` (mode `patch`) to the slug in `ARTIFACTS.md`, then update `TRACKER.md`.
 6. Website: `python3 tools/web.py build`, then `python3 tools/test_web.py` (all checks pass), and commit `web/`.
    Merging to `main` updates the public site; every PR branch gets its own preview link from Cloudflare Pages.
