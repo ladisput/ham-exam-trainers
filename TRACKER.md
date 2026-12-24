@@ -71,6 +71,8 @@ Families already built on a calculator, ladder, triangle, circuit or band chart 
 | # | Exam | Page | Status |
 |---|---|---|---|
 | R1 | Technician | Abbreviations glossary (`references/technician/abbreviations.json`), plus the reusable reference-page type | done |
+| R2 | General | Abbreviations glossary (`references/general/abbreviations.json`) | done |
+| R3 | Extra | Abbreviations glossary (`references/extra/abbreviations.json`) | done |
 
 ## General
 
@@ -153,6 +155,7 @@ plain scenario only where nothing can be varied, and the reason is recorded (CW 
 
 ## Log
 
+- 2026-12-24 (R2, R3): abbreviations glossaries for General and Extra (Brooke's ask; replaces the 2026-11-24 "Technician only"). Band buttons now count plurals, and a glossary group can take `only` (see SPEC.md). The template change does nothing on Technician. After merge: republish General and Extra with their new `references/` files.
 - 2026-12-04 (General finished): PRs #19, #20, #21 and #22 merged in order. Republished from main: General v7 (all 53 family pages), Technician v17, Extra v11 (template changed). General is still not on the public website (Brooke's call, 2026-11-18).
 - 2026-12-04 (General batch 11, PR general-batch11, built on general-batch10): Mobile, battery and solar power; exams, VEs and upgrades; remote operation, third party and ITU regions. All 53 General families are now built. New widgets: `power-bench` (solar cells in series and parallel at 0.5 V each, sun, series diode, charge controller for LiFePO4; lead-acid 10.5 V floor and internal resistance vs. current; a car with battery/alternator/aux socket, heavy or thin wire, and noise sources), `ve-timeline` (CSCE and /AG along a day slider with the 365-day mark; expired license credit and the 2-year grace period; who can be a VE and what they may give), `whose-rules` (remote control across borders, third-party traffic, 10 m repeater relay and automatic digital stations, ITU regions). Remote and third party got a hands-on situation builder instead of the planned plain scenario. Every preset clicked headless in light and dark at 390 px.
 - 2026-12-04 (General batch 10, PR general-batch10, built on general-batch9): Feed line types and loss, feed point impedance, radiation patterns, Yagi design and stacking, short and loaded antennas. New widgets: `line-builder` (parallel line Z0 from spacing and wire size; coax loss per 100 ft against frequency), `dipole-lab` (impedance vs. height, feed position to the end-fed limit, ground-plane radial slope, ground-mounted radials, H vs. V ground loss; simplified models), `pattern-viewer` (azimuth patterns for dipole at low or high angles, ground plane, halo, small loop, Yagi with front-to-back, Beverage), `yagi-builder` (elements, spacing, element diameter; stacking +3 dB and narrower elevation; gamma and hairpin; dBi vs. dBd), `mobile-whip` (short whip efficiency and bandwidth, coil, capacitance hat, screwdriver, corona ball; trap dipole and harmonics). Gains, beamwidths and impedances are illustrative models, matched to the pool's answers. Every preset clicked headless in light and dark at 390 px. Next batch: families 51-53.
