@@ -1,0 +1,74 @@
+{
+ "id": "multipath",
+ "minutes": 6,
+ "recap": [
+  "Signals arrive by several paths. Copies can help or cancel each other. That's multipath.",
+  "Moving an antenna a few feet can fix a dead spot.",
+  "Picket fencing is the rapid flutter you hear from a moving car.",
+  "Multipath raises the error rate of data."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Find the dead spot",
+   "p": [
+    "One copy of the signal comes straight to you. Another bounces off a building and arrives slightly later."
+   ],
+   "scene": "fade",
+   "goal": "Move your antenna until the signal almost disappears.",
+   "after": "A few inches away it's strong again. So when someone says you're weak, take one step to the side before you give up."
+  },
+  {
+   "t": "say",
+   "h": "The word for it",
+   "p": [
+    "Many paths, so it's called **multipath**. Where the copies arrive in step, they add. Where they're out of step, they cancel."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3A01",
+   "why": "Reflections cancel here and add up there."
+  },
+  {
+   "t": "say",
+   "h": "Now drive through it",
+   "p": [
+    "Move through those strong and weak spots at 60 miles an hour and the signal flutters: th-th-th-th. It sounds like running a stick along a fence, so hams call it **picket fencing**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3A06",
+   "why": "Fast flutter from a moving station."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "On HF, a voice slowly swells and fades for no reason you can see. Same cause?",
+   "a": [
+    "Yes, copies arriving by different paths",
+    "No, that's the other person's battery"
+   ],
+   "c": 0,
+   "why": "The sky is never still, so the paths keep changing. The copies drift in and out of step."
+  },
+  {
+   "t": "pool",
+   "q": "T3A08",
+   "why": "Random combining of signals from different paths."
+  },
+  {
+   "t": "say",
+   "h": "Worse for computers",
+   "p": [
+    "You can fill in a missing syllable. A computer that misses a few bits has an error on its hands."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3A10",
+   "why": "More errors. The data rate doesn't change by itself."
+  }
+ ]
+}

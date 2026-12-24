@@ -1,0 +1,85 @@
+{
+ "id": "exposure-1",
+ "minutes": 7,
+ "recap": [
+  "Radio is non-ionizing. It can heat you, but it can't break up DNA.",
+  "The body absorbs some frequencies more than others, so the limits change with frequency. They're strictest from 30 to 300 MHz.",
+  "Power, frequency, distance and the antenna's pattern all matter.",
+  "Touching a transmitting antenna can give you an RF burn."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "People worry about radiation. Is a radio signal the same sort of thing as an X-ray?",
+   "a": [
+    "Yes, only weaker",
+    "No, it works differently"
+   ],
+   "c": 1,
+   "why": "Both are waves, but X-rays have enough energy to knock atoms apart. Radio waves don't, at any power."
+  },
+  {
+   "t": "say",
+   "h": "Two kinds of radiation",
+   "p": [
+    "**Ionizing** radiation, such as X-rays, can change the chemistry in your cells and damage DNA. **Non-ionizing** radiation, such as radio, light and heat, can't.",
+    "What strong radio waves **can** do is warm you up, like a microwave oven warms soup. That is why there are limits."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T0C01",
+   "why": "Non-ionizing, like light."
+  },
+  {
+   "t": "pool",
+   "q": "T0C12",
+   "why": "Not enough energy to damage DNA. But \"perfectly safe\" goes too far. It can still burn."
+  },
+  {
+   "t": "play",
+   "h": "Where are the limits strictest?",
+   "p": [
+    "The line shows how much exposure is allowed."
+   ],
+   "scene": "limits",
+   "goal": "Slide to the frequencies with the lowest limit.",
+   "after": "From 30 to 300 MHz. Those waves are about the size of a person, so your body works as an antenna and soaks them up."
+  },
+  {
+   "t": "pool",
+   "q": "T0C05",
+   "why": "It comes down to how much the body absorbs."
+  },
+  {
+   "t": "pool",
+   "q": "T0C02",
+   "why": "Of these four, only 50 MHz lies between 30 and 300."
+  },
+  {
+   "t": "say",
+   "h": "What decides your exposure?",
+   "p": [
+    "How much power, at which frequency. How far away you are. And whether the antenna points at you: standing behind a beam isn't like standing in front of it."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T0C04",
+   "why": "All of them."
+  },
+  {
+   "t": "say",
+   "h": "Hands off",
+   "p": [
+    "The most common injury isn't exotic. Touch a bare antenna while someone is transmitting and it burns the skin at that spot, a small, deep burn that takes weeks to heal."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T0C07",
+   "why": "An RF burn. It isn't electrocution."
+  }
+ ]
+}

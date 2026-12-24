@@ -1,0 +1,78 @@
+{
+ "id": "gain",
+ "minutes": 7,
+ "recap": [
+  "Gain is extra signal in one direction, compared with a reference antenna. No power is added.",
+  "A beam, such as a Yagi, concentrates the signal one way and has the most gain.",
+  "A 5/8 wave whip has more gain than a 1/4 wave.",
+  "Rubber duck antennas are inefficient, and a car body blocks a handheld inside it."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Four antennas, one friend",
+   "p": [
+    "Try each antenna. The last one has to be aimed."
+   ],
+   "scene": "beam",
+   "goal": "Get the strongest signal to your friend.",
+   "after": "The Yagi didn't make any power. It took what was going in useless directions and sent it your friend's way."
+  },
+  {
+   "t": "say",
+   "h": "That's what gain means",
+   "p": [
+    "A bare bulb lights the whole room. A flashlight with the same bulb lights one spot far better. That is **gain**: more in one direction, less in the others.",
+    "It's always measured against some plain reference antenna."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T9A11",
+   "why": "Stronger in a specified direction. No extra power comes from anywhere."
+  },
+  {
+   "t": "pool",
+   "q": "T9A01",
+   "why": "A beam concentrates in one direction. No one named Clarence was involved."
+  },
+  {
+   "t": "pool",
+   "q": "T9A06",
+   "why": "The Yagi is the only beam in the list. Old rooftop TV antennas were Yagis."
+  },
+  {
+   "t": "say",
+   "h": "On a car",
+   "p": [
+    "The usual whip is a quarter wave. A **5/8 wave** is taller and presses the signal down toward the horizon, where the other stations are. So it has some gain."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T9A09",
+   "why": "More gain, for a longer whip."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "The stubby antenna that came with your handheld is about 6 inches long. Is that a good antenna?",
+   "a": [
+    "Yes, the maker knows best",
+    "No, it's a compromise"
+   ],
+   "c": 1,
+   "why": "It's small so the radio fits in a pocket. Hams call it a rubber duck. Screwing on a longer one is the best cheap upgrade there is."
+  },
+  {
+   "t": "pool",
+   "q": "T9A04",
+   "why": "Low **efficiency**: much of your power turns into heat."
+  },
+  {
+   "t": "pool",
+   "q": "T9A07",
+   "why": "A car is a metal box, and it shields the signal. An antenna on the roof gets it outside."
+  }
+ ]
+}

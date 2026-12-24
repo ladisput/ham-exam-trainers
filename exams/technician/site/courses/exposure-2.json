@@ -1,0 +1,86 @@
+{
+ "id": "exposure-2",
+ "minutes": 7,
+ "recap": [
+  "Duty cycle is the percentage of time you're transmitting. Half the duty cycle doubles the allowed power density.",
+  "Moving the antenna away from people is a good way to cut exposure.",
+  "You can check by calculation, computer model or measurement. Check again when you change anything.",
+  "The station licensee is responsible."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Talk less, count less",
+   "p": [
+    "Nobody transmits nonstop. You also listen."
+   ],
+   "scene": "duty",
+   "goal": "Set it so you transmit half the time.",
+   "after": "The limits use the **average** over several minutes. On half the time means half the average, so the density may be twice as high."
+  },
+  {
+   "t": "pool",
+   "q": "T0C11",
+   "why": "The percentage of time you're transmitting."
+  },
+  {
+   "t": "pool",
+   "q": "T0C10",
+   "why": "It changes the average. The peak is the same."
+  },
+  {
+   "t": "pool",
+   "q": "T0C03",
+   "why": "Half the time, twice the allowance."
+  },
+  {
+   "t": "play",
+   "h": "Get under the limit",
+   "p": [
+    "Someone is standing 5 feet from your 2 meter antenna. The numbers here are a simple estimate."
+   ],
+   "scene": "dose",
+   "goal": "Bring the exposure under the limit.",
+   "after": "Distance does the most. Go twice as far and exposure falls to a quarter."
+  },
+  {
+   "t": "pool",
+   "q": "T0C08",
+   "why": "Move the **antennas**. That's where the energy comes out. The radio itself hardly matters."
+  },
+  {
+   "t": "say",
+   "h": "The check every station needs",
+   "p": [
+    "The FCC expects every ham to know that their station is within the limits. For most, it takes five minutes with an online calculator.",
+    "There are three accepted ways: **calculate** it with the FCC's bulletin, OET 65, **model** it on a computer, or **measure** it with calibrated equipment."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T0C06",
+   "why": "All three count."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "You swap your old antenna for a beam. The radio is the same. Do you need to check again?",
+   "a": [
+    "No, same radio",
+    "Yes"
+   ],
+   "c": 1,
+   "why": "The beam sends far more power in one direction. Somebody may be standing there."
+  },
+  {
+   "t": "pool",
+   "q": "T0C09",
+   "why": "Any change to the transmitter or antenna means another look."
+  },
+  {
+   "t": "pool",
+   "q": "T0C13",
+   "why": "You, the licensee. The FCC sets the limits, but keeping to them is your job."
+  }
+ ]
+}

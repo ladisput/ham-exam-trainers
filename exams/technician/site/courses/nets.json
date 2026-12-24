@@ -1,0 +1,174 @@
+{
+ "id": "nets",
+ "minutes": 8,
+ "recap": [
+  "A net is an organized gathering on the air. Net control runs it.",
+  "Unless it's an emergency, speak only when net control calls you.",
+  "Traffic means formal messages. The preamble holds what is needed to track one, and the check is its word count.",
+  "Winlink sends email by radio, with addresses based on call signs."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "A meeting on the air",
+   "p": [
+    "When many stations share one frequency, somebody has to keep order. A **net** is a scheduled gathering, and the **net control station** runs it.",
+    "Many clubs have one every week. It's the easiest place to make your first friends."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Check in to your first net",
+   "p": [
+    "It's 7 pm on Tuesday."
+   ],
+   "scene": "talk",
+   "goal": "Join the club net.",
+   "after": "Give your call sign, then wait. That's all net control needs from you.",
+   "cfg": {
+    "freq": "146.940 repeater, weekly club net",
+    "turns": [
+     {
+      "who": "Net control",
+      "hear": "Good evening. This is W1DNA, net control. Any check-ins, please call now."
+     },
+     {
+      "pick": [
+       "\"KF1ABC, Alex. No traffic.\"",
+       "\"Hi everyone! So today I bought a new antenna and…\"",
+       "\"KF1ABC, Alex, 12 Oak Street, Springfield\""
+      ],
+      "c": 0,
+      "no": [
+       "",
+       "Save it. Twenty people are waiting to check in.",
+       "There's no need to give your address to the whole county."
+      ]
+     },
+     {
+      "who": "Net control",
+      "hear": "KF1ABC, welcome, Alex. Next, K2XYZ, go ahead."
+     },
+     {
+      "pick": [
+       "\"K2XYZ, what radio are you using?\"",
+       "Wait"
+      ],
+      "c": 1,
+      "no": [
+       "Net control gave that turn to K2XYZ. Ask after the net.",
+       ""
+      ]
+     },
+     {
+      "who": "Net control",
+      "hear": "KF1ABC, anything for the net?"
+     },
+     {
+      "pick": [
+       "\"Yes, my first net! Thanks for having me. KF1ABC.\""
+      ],
+      "c": 0,
+      "no": [
+       ""
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2C02",
+   "why": "Open the net and direct who talks. Net control isn't the license police."
+  },
+  {
+   "t": "pool",
+   "q": "T2C07",
+   "why": "Speak when called. An emergency is the one reason to jump in."
+  },
+  {
+   "t": "say",
+   "h": "Passing messages",
+   "p": [
+    "Hams have relayed written messages for more than a hundred years. In a disaster it still matters: \"We are safe. Love, Grandma.\"",
+    "These formal messages are called **traffic**. That's what \"no traffic\" meant when you checked in."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2C05",
+   "why": "Messages. The number of stations is just attendance."
+  },
+  {
+   "t": "play",
+   "h": "Build a radiogram",
+   "p": [],
+   "scene": "order",
+   "goal": "Put the four parts in order.",
+   "after": "The preamble is the paperwork: message number, priority, where it came from, when, and the word count.",
+   "cfg": {
+    "start": "What comes first?",
+    "hint": "Paperwork first, then who it's for, what it says, and who it's from.",
+    "shuffle": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "items": [
+     [
+      "Preamble",
+      "what's needed to track it"
+     ],
+     [
+      "Address",
+      "who it's for"
+     ],
+     [
+      "Text",
+      "the message itself"
+     ],
+     [
+      "Signature",
+      "who it's from"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2C10",
+   "why": "The tracking information. The address comes after it."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "The text says: \"ARRIVED SAFELY ALL IS WELL\". What number goes in the \"check\" box?",
+   "a": [
+    "1",
+    "5",
+    "24"
+   ],
+   "c": 1,
+   "why": "Five words. If the receiving operator counts four, a word went missing."
+  },
+  {
+   "t": "pool",
+   "q": "T2C11",
+   "why": "The word count of the text. It catches lost words."
+  },
+  {
+   "t": "say",
+   "h": "Email by radio",
+   "p": [
+    "**Winlink** lets you send real email with no internet where you are. Your address is your call sign, so yours would be something like KF1ABC@winlink.org.",
+    "Boats at sea use it. So do emergency teams."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2C08",
+   "why": "Winlink is for messages. FT8 and PSK31 are for short live contacts."
+  }
+ ]
+}
