@@ -1,7 +1,8 @@
 /* ---- The course ----
    courses/_course.json = the map (units, lessons, each lesson's exam questions); courses/<lesson>.json = one lesson's steps (format in SPEC.md).
-   Three screens: the course home (#app, no hash), a lesson (#lesson-<id>) and a unit checkpoint (#checkpoint-<unit>).
-   Progress is P.course = {done:{lesson:{t,s,n}}, at:{id,q,i,first}, cp:{unit:{t,s,n}}, tab}; answers to exam questions also go into P.h, so the
+   Screens: the welcome (#start, and in place of home until hi is set; format in SPEC.md), the course home (no hash), a lesson (#lesson-<id>) and a unit checkpoint (#checkpoint-<unit>).
+   Progress is P.course = {done:{lesson:{t,s,n}}, at:{id,q,i,first}, cp:{unit:{t,s,n}}, tab, hi, from}
+   (hi: has chosen where to start; from: the unit the starting check suggested); answers to exam questions also go into P.h, so the
    practice side's S-meter moves as you learn. */
 const COURSE=(()=>{
   let C=null,LES={},ORDER=[],S=null,stop=null,tab=null,DOC={};
@@ -9,10 +10,12 @@ const COURSE=(()=>{
   const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   const built=id=>LES[id]&&LES[id].built,unitOf=id=>C.units.find(u=>u.lessons.some(l=>l.id===id));
   const doneN=()=>ORDER.filter(id=>pc().done[id]).length;
-  const nextId=()=>ORDER.find(id=>built(id)&&!pc().done[id]);
+  /* The next lesson: in order from the suggested unit, then back to anything before it. Units cleared at a checkpoint are skipped. */
+  const nextId=()=>{const p=pc(),i=p.from?ORDER.indexOf(unitById(p.from).lessons[0].id):0;return[...ORDER.slice(i),...ORDER.slice(0,i)].find(id=>built(id)&&!p.done[id]&&!(p.cp[unitOf(id).id]||{}).ok)};
+  const unitById=id=>C.units.find(u=>u.id===id)||C.units[0];
   const halt=()=>{if(stop){try{stop()}catch(e){}stop=null}};
   const pickTab=t=>{tab=t;pc().tab=t;save();if(location.hash)history.replaceState(null,'',location.pathname+location.search);home();scrollTo(0,0)};
-  const tabsHtml=t=>`<div class="ctabs" role="group" aria-label="Choose a section"><button data-ct="course" aria-pressed="${t==='course'}">Course</button><button data-ct="practice" aria-pressed="${t==='practice'}">Practice exams</button></div>`;
+  const tabsHtml=t=>`<div class="ctabs" role="group" aria-label="Choose a section"><button data-ct="course" aria-pressed="${t==='course'}"><b>Course</b><span>Teaches you</span></button><button data-ct="practice" aria-pressed="${t==='practice'}"><b>Practice exams</b><span>Test what you know</span></button></div>`;
   const wireTabs=()=>app.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>pickTab(b.dataset.ct));
   function init(map){C=map;C.units.forEach(u=>u.lessons.forEach(l=>{LES[l.id]=l;ORDER.push(l.id)}));
     const p=pc();tab=p.tab||(Object.keys(P.h).length&&!Object.keys(p.done).length?'practice':'course')}
@@ -22,20 +25,70 @@ const COURSE=(()=>{
     const n=C.units.length,X=k=>16+308*k/n,pos=doneN()/ORDER.length*n;let g='';
     let c=0;C.units.forEach((u,i)=>{const d=u.lessons.filter(l=>pc().done[l.id]).length;u.lessons.forEach((l,j)=>{if(j)g+=`<path d="M${X(i+j/u.lessons.length)} 30V38" class="tk"/>`});g+=`<path d="M${X(i)} 22V38" class="tk m"/><text x="${X(i+.5)}" y="19">${i+1}</text>`;c+=d});
     g+=`<path d="M${X(n)} 22V38" class="tk m"/>`;
-    const at=ORDER.find(id=>!pc().done[id]),u=at?C.units.indexOf(unitOf(at)):n,li=at?unitOf(at).lessons.findIndex(l=>l.id===at)/unitOf(at).lessons.length:0,x=X(Math.min(n,u+li));
+    const at=nextId(),u=at?C.units.indexOf(unitOf(at)):n,li=at?unitOf(at).lessons.findIndex(l=>l.id===at)/unitOf(at).lessons.length:0,x=X(Math.min(n,u+li));
     return`<svg class="cdial" viewBox="0 0 340 50" role="img" aria-label="${doneN()} of ${ORDER.length} lessons done"><path d="M16 38H324" class="tk m"/>${g}<path d="M${x} 8V46" class="cndl"/></svg>`;
+  }
+  /* ---- Where to start ----
+     Everyone sees this once, and it comes back on every visit until they choose. Later it is one tap away ("Help me choose"). */
+  const choose=(t,h)=>{const p=pc();p.hi=1;p.tab=tab=t;save();if(h)location.hash=h;else{history.replaceState(null,'',location.pathname+location.search);home();scrollTo(0,0)}};
+  const goExam=()=>{choose('practice');startExam()};
+  const goTo=h=>()=>{location.hash=h};
+  function wireInstall(again){
+    if($('#instx'))$('#instx').onclick=()=>{try{localStorage.setItem(LS+'-tipdone','1')}catch(e){}again()};
+    if($('#inst'))$('#inst').onclick=async()=>{const e=window.__bip;if(!e)return;window.__bip=null;e.prompt();try{await e.userChoice}catch(x){}again()};
+  }
+  function welcome(){
+    view='course';R=null;S=null;halt();
+    const p=pc(),prog=doneN()||p.at||Object.keys(P.h).length,nx=nextId();
+    app.innerHTML=`<main class="cwel"><h1>${prog?'Where should you go next?':'Let’s find your starting point'}</h1>
+    <p>This site gets you ready for the Technician exam, the first ham radio license. It has two parts.</p>
+    <dl><div><dt>Course</dt><dd><b>Teaches you.</b> ${ORDER.length} short lessons that start from zero and explain everything on the exam.</dd></div><div><dt>Practice exams</dt><dd><b>Test you.</b> Real exam questions with a score, but no lesson first.</dd></div></dl>
+    <h2>Which one sounds like you?</h2>
+    <div class="cways">${prog?`<button id="wgo"><b>I’ve been here before</b><span>${tab==='practice'?'Take me back to the practice exams.':`Take me back to the course${nx?`. Next lesson: ${esc(LES[nx].title)}`:''}.`}</span></button>`:''}
+    <button id="wnew"><b>I’m new to this</b><span>Or you’re not sure. We’ll start at the very beginning.</span></button>
+    <button id="wsome"><b>I know some of it</b><span>Answer a few quick questions, and we’ll find the right lesson.</span></button>
+    <button id="wtest"><b>I’ve studied for the exam</b><span>See if you’d pass today.</span></button></div>
+    <p class="small mute">You can’t pick wrong. Both parts stay open, and you can switch whenever you like.</p></main>${prog?'':installTip()}`;
+    if(prog)$('#wgo').onclick=()=>choose(tab);
+    $('#wnew').onclick=goTo('start-new');$('#wsome').onclick=goTo('start-check');$('#wtest').onclick=goTo('start-exam');wireInstall(welcome);scrollTo(0,0);
+  }
+  /* One suggestion, one big button. */
+  function suggest(h,ps,label,what,go,alt){
+    view='course';R=null;S=null;halt();
+    app.innerHTML=`<main class="cwel"><p class="ctag">Our suggestion</p><h1>${esc(h)}</h1>${ps.map(x=>`<p>${rich(x)}</p>`).join('')}
+    <button class="pri cgo" id="sgo"><span>${esc(label)}</span><b>${esc(what)}</b></button>
+    <div class="calt">${alt?`<button class="clink" id="salt">${esc(alt[0])}</button>`:''}<button class="clink" id="sback">Choose something else</button></div></main>`;
+    $('#sgo').onclick=go;$('#sback').onclick=goTo('start');if(alt)$('#salt').onclick=alt[1];scrollTo(0,0);
+  }
+  const fromUnit=id=>()=>{const p=pc();if(id)p.from=id;else delete p.from;p.at=null;choose('course','lesson-'+(nextId()||ORDER[0]))};
+  const sugNew=()=>suggest('Start with the course',['Lesson 1 assumes you know nothing about radio. You learn by trying things, and the real exam questions come up as you go.','Lessons take about 7 minutes each. Your place is saved on this device, so stop whenever you like.','When you’ve finished the lessons, the practice exams show you when you’re ready for the real one.'],'Start lesson 1',LES[ORDER[0]].title,fromUnit(null));
+  const sugExam=(h,ps)=>suggest(h||'Start with a practice exam',ps||[`It works like the real one: ${EX} questions, no hints, and ${PASS} right is a pass.`,'Afterward you see every question you missed, with the right answer and why.','If it goes badly, that’s fine. The course teaches all of it.'],'Start now',`Practice exam, ${EX} questions`,goExam);
+  /* Starting check: one question per unit, in course order. The third miss ends it, because by then the answer is known: start at the first unit missed. */
+  function startCheck(){
+    halt();R=null;S=null;view='lesson';const qs=C.units.map(u=>shuffle(u.check)[0]),res=[];
+    const answer=ok=>{record(qs[res.length],ok);save();res.push(ok);const miss=res.filter(x=>!x).length;if(miss===3||res.length===qs.length)end(miss);else next()};
+    const next=()=>{const k=res.length,q=BY[qs[k]];
+      shell(qs.length,k,'Starting check',`<p class="ctag">Finding your starting point</p><p class="q">${esc(q.q)}</p>${optHtml(q.a,shuffle([0,1,2,3]))}<button class="cidk">I don’t know this one</button>${k?'':'<p class="small mute">This isn’t a test. Guessing only gets you a worse suggestion, so say when you don’t know.</p>'}`);
+      app.querySelector('.cfoot').hidden=true;app.querySelector('.cx').setAttribute('aria-label','Stop and go back');app.querySelector('.cx').onclick=goTo('start');
+      app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k===q.c));app.querySelector('.cidk').onclick=()=>answer(false)};
+    const end=miss=>{const f=res.indexOf(false),got=res.filter(Boolean).length;
+      if(miss<3)return sugExam('You’re ready for a practice exam',[`You knew ${got} of ${qs.length}, across the whole course.`,`A practice exam is ${EX} questions, and ${PASS} right is a pass. Afterward you see what you missed and why.`,'The course is there for anything you want to look up.']);
+      if(!f)return suggest('Start at lesson 1',['The first idea in the course was new to you, and everything else builds on it.','Parts you already know will go quickly.'],'Start lesson 1',LES[ORDER[0]].title,fromUnit(null));
+      const u=C.units[f];suggest(`Start at unit ${f+1}`,[`You knew the question${f>1?'s':''} from ${f>1?`the first ${f} units`:'the first unit'}. **${u.title}** is where it got new.`,`We’ll take you there. The earlier lessons stay open if you want them.`],`Start unit ${f+1}`,LES[u.lessons[0].id].title,fromUnit(u.id),['Start from lesson 1 instead',fromUnit(null)])};
+    next();
   }
   function courseHome(){
     view='course';R=null;S=null;halt();
-    const p=pc(),nx=p.at&&built(p.at.id)&&!p.done[p.at.id]?p.at.id:nextId(),fresh=!doneN()&&!p.at,cov=new Set();
+    const p=pc(),nx=p.at&&built(p.at.id)&&!p.done[p.at.id]?p.at.id:nextId(),fresh=!doneN()&&!p.at&&!p.from,cov=new Set();
     Object.keys(p.done).forEach(id=>LES[id]&&LES[id].questions.forEach(q=>cov.add(q)));
     const nl=nx&&LES[nx],nu=nx&&unitOf(nx),mid=p.at&&p.at.id===nx&&(p.at.i>0||p.at.next>0);
     app.innerHTML=`${tabsHtml('course')}
     <header class="chero"><h1>${fresh?'Get your ham radio license, starting from zero':'Technician course'}</h1>
     <p>${fresh?`${ORDER.length} short lessons that take you from “what is a radio wave?” to ready for the Technician exam. You learn by doing things, and you answer the real exam questions as you go.`:`<b>${doneN()}</b> of ${ORDER.length} lessons done. <b>${cov.size}</b> of ${POOL.qs.length} exam questions covered.`}</p>
     ${dial()}
-    ${nl?`<button class="pri cgo" data-l="${nx}"><span>${fresh?'Start with lesson 1':mid?'Pick up where you left off':'Next lesson'}</span><b>${esc(nl.title)}</b></button>`:`<p class="cbuilt">You have finished every lesson that is ready so far.</p>`}
-    ${fresh?'<p class="small mute" style="margin:10px 0 0">No experience, equipment or math background needed. Your place is saved on this device.</p>':''}</header>
+    ${nl?`<button class="pri cgo" data-l="${nx}"><span>${fresh?'Start with lesson 1':mid?'Pick up where you left off':'Next lesson'}</span><b>${esc(nl.title)}</b></button>`:`<p class="cbuilt">You’ve been through the whole course. Now take practice exams until you pass every time.</p><button class="pri cgo" id="cex"><span>What to do next</span><b>Take a practice exam</b></button>`}
+    ${fresh?'<p class="small mute" style="margin:10px 0 0">No experience, equipment or math background needed. Your place is saved on this device.</p>':''}
+    <p class="chelp"><button class="clink" id="chelp">Not sure where to start? Help me choose</button></p></header>
     ${C.preview?`<p class="cprev"><b>Being built.</b> ${esc(C.preview)}</p>`:''}
     ${fresh?installTip():''}
     ${C.units.map((u,i)=>{const d=u.lessons.filter(l=>p.done[l.id]).length,any=u.lessons.some(l=>l.built),open=u===nu||(any&&d>0&&d<u.lessons.length)||(fresh&&i===0),cp=p.cp[u.id],all=u.lessons.every(l=>l.built);
@@ -46,8 +99,7 @@ const COURSE=(()=>{
     wireTabs();
     app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{location.hash='lesson-'+b.dataset.l});
     app.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{location.hash='checkpoint-'+b.dataset.cp});
-    if($('#instx'))$('#instx').onclick=()=>{try{localStorage.setItem(LS+'-tipdone','1')}catch(e){}courseHome()};
-    if($('#inst'))$('#inst').onclick=async()=>{const e=window.__bip;if(!e)return;window.__bip=null;e.prompt();try{await e.userChoice}catch(x){}courseHome()};
+    $('#chelp').onclick=goTo('start');if($('#cex'))$('#cex').onclick=goExam;wireInstall(courseHome);
   }
 
   /* ---- Lesson player ---- */
@@ -140,8 +192,16 @@ const COURSE=(()=>{
   }
 
   return{init,
-    home(){if(!C)return false;if(tab!=='course')return false;courseHome();return true},
-    tabs(){if(!C)return;app.insertAdjacentHTML('afterbegin',tabsHtml('practice'));wireTabs()},
-    route(){if(!C)return false;halt();const h=location.hash,l=h.match(/^#lesson-([a-z0-9-]+)$/),k=h.match(/^#checkpoint-([a-z0-9-]+)$/);
+    home(){if(!C)return false;if(!pc().hi){welcome();return true}if(tab!=='course')return false;courseHome();return true},
+    /* Practice home: the tabs, then one line that says what this side is for and points to the course when that is the better next step. */
+    tabs(){if(!C)return;const p=pc(),nx=nextId(),go=nx&&(doneN()||p.at),ready=odds().pass>.5;
+      app.insertAdjacentHTML('afterbegin',tabsHtml('practice')+`<div class="chint"><p>${!nx?'<b>You’ve finished the course.</b> Take practice exams until you pass every time.':go?`<b>These questions test you. They don’t teach first.</b> Your next lesson is waiting in the course: ${esc(LES[nx].title)}.`:ready?'<b>These questions test you.</b> If a topic feels shaky, the course explains it.':'<b>These questions test you. They don’t teach first.</b> New to radio? Take the course, then come back.'}</p>
+      <div class="row">${nx?`<button id="tgo">${go?'Next lesson':'Go to the course'}</button>`:''}<button class="clink" id="thelp">Help me choose</button></div></div>`);
+      wireTabs();if(nx)$('#tgo').onclick=()=>go?choose('course','lesson-'+(p.at&&built(p.at.id)&&!p.done[p.at.id]?p.at.id:nx)):pickTab('course');$('#thelp').onclick=goTo('start')},
+    /* After a failed mock exam: the first lesson, in course order, that teaches something they missed. */
+    after(d){if(!C||!d.exam||d.s>=PASS||!d.miss.length)return;const l=ORDER.find(id=>built(id)&&LES[id].questions.some(q=>d.miss.some(m=>m.id===q)));
+      app.querySelector('.card').insertAdjacentHTML('beforeend',`<button class="fambtn" id="aft" style="margin-top:12px"><span>The course teaches what you missed. Start here:</span><b>${esc(LES[l].title)}</b></button>`);$('#aft').onclick=()=>choose('course','lesson-'+l)},
+    route(){if(!C)return false;halt();const h=location.hash,s=h.match(/^#start(?:-(new|check|exam))?$/),l=h.match(/^#lesson-([a-z0-9-]+)$/),k=h.match(/^#checkpoint-([a-z0-9-]+)$/);
+      if(s){({new:sugNew,check:startCheck,exam:()=>sugExam()}[s[1]]||welcome)();return true}
       if(l&&built(l[1])){lesson(l[1]);return true}if(k&&C.units.some(u=>u.id===k[1]&&u.lessons.every(x=>x.built))){checkpoint(k[1]);return true}return false}};
 })();

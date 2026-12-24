@@ -78,6 +78,10 @@
      "built": true,
      "minutes": 8
     }
+   ],
+   "check": [
+    "T5A06",
+    "T3B05"
    ]
   },
   {
@@ -191,6 +195,10 @@
      "built": true,
      "minutes": 7
     }
+   ],
+   "check": [
+    "T2A08",
+    "T2A07"
    ]
   },
   {
@@ -286,6 +294,10 @@
      "built": true,
      "minutes": 7
     }
+   ],
+   "check": [
+    "T1F03",
+    "T1C08"
    ]
   },
   {
@@ -361,6 +373,10 @@
      "built": true,
      "minutes": 6
     }
+   ],
+   "check": [
+    "T1B06",
+    "T1D02"
    ]
   },
   {
@@ -487,6 +503,10 @@
      "built": true,
      "minutes": 6
     }
+   ],
+   "check": [
+    "T5D02",
+    "T5D06"
    ]
   },
   {
@@ -615,6 +635,10 @@
      "built": true,
      "minutes": 6
     }
+   ],
+   "check": [
+    "T6B02",
+    "T6C01"
    ]
   },
   {
@@ -719,6 +743,10 @@
      "built": true,
      "minutes": 5
     }
+   ],
+   "check": [
+    "T7A04",
+    "T8A05"
    ]
   },
   {
@@ -831,6 +859,10 @@
      "built": true,
      "minutes": 7
     }
+   ],
+   "check": [
+    "T7C04",
+    "T7C01"
    ]
   },
   {
@@ -894,6 +926,10 @@
      "built": true,
      "minutes": 7
     }
+   ],
+   "check": [
+    "T3A11",
+    "T3C01"
    ]
   },
   {
@@ -1011,6 +1047,10 @@
      "built": true,
      "minutes": 8
     }
+   ],
+   "check": [
+    "T0C01",
+    "T0A03"
    ]
   },
   {
@@ -1090,6 +1130,10 @@
      "built": true,
      "minutes": 7
     }
+   ],
+   "check": [
+    "T2C05",
+    "T2C04"
    ]
   }
  ]

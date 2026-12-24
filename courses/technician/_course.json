@@ -68,6 +68,10 @@
      ],
      "page": "hf-vhf-uhf"
     }
+   ],
+   "check": [
+    "T5A06",
+    "T3B05"
    ]
   },
   {
@@ -167,6 +171,10 @@
      ],
      "page": "internet-linking"
     }
+   ],
+   "check": [
+    "T2A08",
+    "T2A07"
    ]
   },
   {
@@ -250,6 +258,10 @@
      ],
      "page": "control-types"
     }
+   ],
+   "check": [
+    "T1F03",
+    "T1C08"
    ]
   },
   {
@@ -315,6 +327,10 @@
      ],
      "page": "privileges-map"
     }
+   ],
+   "check": [
+    "T1B06",
+    "T1D02"
    ]
   },
   {
@@ -425,6 +441,10 @@
      ],
      "page": "decibels"
     }
+   ],
+   "check": [
+    "T5D02",
+    "T5D06"
    ]
   },
   {
@@ -537,6 +557,10 @@
      ],
      "page": "schematic-symbols"
     }
+   ],
+   "check": [
+    "T6B02",
+    "T6C01"
    ]
   },
   {
@@ -627,6 +651,10 @@
       "T4A07"
      ]
     }
+   ],
+   "check": [
+    "T7A04",
+    "T8A05"
    ]
   },
   {
@@ -725,6 +753,10 @@
      ],
      "page": "swr"
     }
+   ],
+   "check": [
+    "T7C04",
+    "T7C01"
    ]
   },
   {
@@ -780,6 +812,10 @@
      ],
      "page": "which-propagation"
     }
+   ],
+   "check": [
+    "T3A11",
+    "T3C01"
    ]
   },
   {
@@ -883,6 +919,10 @@
      ],
      "page": "interference-whose-fix"
     }
+   ],
+   "check": [
+    "T0C01",
+    "T0A03"
    ]
   },
   {
@@ -952,6 +992,10 @@
       "T8C05"
      ]
     }
+   ],
+   "check": [
+    "T2C05",
+    "T2C04"
    ]
   }
  ]

@@ -31,7 +31,7 @@ async def main():
             await pg.route("**/families/_index.json", lambda r: serve(r, {"exam": exam, "families": [{"id": fam["id"], "title": fam["title"], "questions": fq}]}))
             await pg.route("**/families/test-family.json", lambda r: serve(r, fam))
             ls = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "exams", exam, "exam.json")))["ls"]
-            await pg.add_init_script(f"if(!localStorage.getItem('{ls}'))localStorage.setItem('{ls}',JSON.stringify({{course:{{tab:'practice'}}}}))")  # start on the practice side
+            await pg.add_init_script(f"if(!localStorage.getItem('{ls}'))localStorage.setItem('{ls}',JSON.stringify({{course:{{tab:'practice',hi:1}}}}))")  # start on the practice side
             await pg.goto("http://localhost:8790/index.html"); await pg.wait_for_selector(".band")
             await pg.screenshot(path=f"{out}/{exam}-home.png", full_page=True)
             first = await pg.get_attribute(".band", "data-b"); await pg.click(f'.band[data-b="{first}"]'); await pg.click("#full")

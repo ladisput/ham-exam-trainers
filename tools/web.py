@@ -122,6 +122,7 @@ a.card p{margin:4px 0 0}
 <div class="wrap">
 <h1>Ham exam trainers</h1>
 <p class="mute" style="margin:8px 0 20px">Free practice for the US amateur radio license exams, using the official question pools. Pick your exam, then add it to your home screen: it works with no signal, and your progress stays on your phone.</p>
+<p style="margin:0 0 20px"><b>New to ham radio? Open Technician.</b> It is the first license, and it comes with a course that teaches you from zero. General comes after you pass it, then Extra.</p>
 %(cards)s
 %(soon)s
 <p class="small mute" style="margin-top:28px">Questions from the NCVEC question pools (public domain). No sign-up, no tracking: nothing you do here leaves your device.</p>

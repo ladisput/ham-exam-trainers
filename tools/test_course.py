@@ -105,6 +105,8 @@ async def lesson(g,l,pool):
   await g.screenshot(path=f'{O}/{l}-end.png');print(l,n,'screens',flush=True)
 async def unit(b,u,only,pool,dark,first):
   c=await b.new_context(viewport={'width':390,'height':760},has_touch=True,is_mobile=True,service_workers='block',color_scheme='dark' if dark else 'light')
+  ls=json.load(open(ROOT+'/exams/technician/exam.json'))['ls']  # past the welcome screen; test_start.py covers that
+  await c.add_init_script(f"if(!localStorage.getItem('{ls}'))localStorage.setItem('{ls}',JSON.stringify({{course:{{hi:1}}}}))")
   g=await c.new_page();g.set_default_timeout(15000);g.on('pageerror',lambda e:note('page error',u['id'],e))
   await g.goto(U);await g.wait_for_selector('.chero')
   if first: await g.screenshot(path=O+'/home0.png',full_page=True)
