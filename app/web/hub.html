@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ham exam trainers</title>
+<meta name="description" content="Free study trainers for the US amateur radio license exams, built on the official NCVEC question pools.">
+<meta name="theme-color" content="#ff9c45">
+<link rel="icon" href="technician/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="technician/apple-touch-icon.png">
+<link rel="preload" href="fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101116);--card:light-dark(#fff,#1a1c23);--soft:light-dark(#f4f3f0,#1a1c23);--ink:light-dark(#16171d,#eef0f4);--mute:light-dark(#5b5f6b,#a2a7b4);--line:light-dark(#e2e1dd,#2d3039);--ok:light-dark(#14713a,#62d68c);--okbg:light-dark(#dff5e6,#12301f);--red:light-dark(#cc2f17,#ff7f66);--badbg:light-dark(#fde6e1,#3b1a15);--blue:light-dark(#1f45e0,#98b0ff);--disp:Anybody,"Barlow Condensed",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--g:max(5vw,20px,env(safe-area-inset-left),calc(50vw - 590px))}
+@view-transition{navigation:auto}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.in{max-width:1180px;margin:0 auto}
+:is(a,button,summary,[tabindex]):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 26px;border-radius:18px;font:600 18px/1.15 Barlow,sans-serif;text-decoration:none;text-align:center;transition:transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+
+/* The tuner */
+.tune{position:relative;isolation:isolate;height:100svh;min-height:620px;max-height:980px;display:flex;flex-direction:column;overflow:hidden;color:var(--k,#2a0f1f);background:var(--a,#ff9c45)}
+.tune canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) var(--g) 0;font-weight:600}
+.nav b{font:800 18px/1 var(--disp);letter-spacing:-.01em}.nav a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.lead{padding:clamp(18px,4.5vh,60px) var(--g) 0}
+.lead h1{font-size:clamp(39px,11.2vw,92px);max-width:11em}
+.lead p{font-size:clamp(17px,4.5vw,21px);font-weight:500;line-height:1.42;margin-top:14px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta .btn{padding:0 clamp(15px,4.6vw,26px);font-size:clamp(16px,4.4vw,18px)}.cta .btn{background:var(--k,#2a0f1f);color:var(--a,#ff9c45)}.cta .btn+.btn{background:none;color:inherit;box-shadow:inset 0 0 0 2px}
+.rx{margin-top:auto;padding:0 var(--g) 12px;pointer-events:none}
+.rx .fq{font:600 18px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.rx .bn{font:800 clamp(42px,12.6vw,104px)/1 var(--disp);letter-spacing:-.03em;white-space:nowrap;margin:5px 0 8px;transition:font-stretch .5s var(--ease)}
+.rx .wh{font-weight:500;line-height:1.4;min-height:2.8em;max-width:27em}
+.dial{position:relative;height:104px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-6px!important}
+.dial:active{cursor:grabbing}.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial::after{content:"";position:absolute;left:50%;top:0;height:48px;width:4px;margin-left:-2px;border-radius:4px;background:currentColor}
+.hint{position:absolute;left:0;right:0;bottom:max(9px,env(safe-area-inset-bottom));text-align:center;font-weight:600;font-size:15px;pointer-events:none;transition:opacity .4s}
+
+/* The three licenses */
+.sec{padding:clamp(52px,9vw,104px) var(--g)}
+.sec h2{font-size:clamp(33px,8.6vw,60px)}.sec .sub{color:var(--mute);margin-top:12px;max-width:34em;font-size:18px}
+.lics{display:grid;gap:16px;margin-top:30px}
+.lic{position:relative;isolation:isolate;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;color:var(--k);background:var(--s);text-decoration:none;min-height:560px;transition:transform .3s var(--ease)}
+.lic .art{position:absolute;left:0;right:0;bottom:112px;width:100%;height:330px;z-index:-1;overflow:visible}
+.lic .t{padding:24px 22px 0;flex:1}.lic h3{font-size:clamp(33px,9.6vw,42px)}
+.lic .t p{margin-top:8px;font-weight:500;max-width:21em;line-height:1.4}
+.lic .b{background:var(--p);color:var(--pk);min-height:112px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.lic .b b{display:block;font:750 19px/1.2 var(--disp)}.lic .b span{font-size:15px;line-height:1.35;display:block;margin-top:4px}
+.lic .b i{flex:none;width:50px;height:50px;border-radius:50%;background:var(--pk);position:relative}.lic .b i::after{content:"";position:absolute;left:15px;top:18px;width:14px;height:14px;border:solid var(--p);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.pg{display:block;height:7px;border-radius:9px;background:color-mix(in srgb,currentColor 22%,transparent);margin-top:9px!important;overflow:hidden;width:150px;max-width:100%}.pg u{display:block;height:100%;background:currentColor;border-radius:9px}
+.technician{--s:#ffc24a;--k:#2a0f1f;--p:#ffb45c;--pk:#2a0f1f}.general{--s:#1531d8;--k:#fff;--p:#1228b4;--pk:#fff}.extra{--s:#0b0d2a;--k:#fff;--p:#f3e7bf;--pk:#14162e}
+@media(hover:hover){.lic:hover{transform:translateY(-6px)}}
+@media(min-width:900px){.lics{grid-template-columns:repeat(3,1fr)}.tune{height:min(100svh,860px)}.rx{padding-bottom:20px}}
+
+/* Try one */
+.try{background:var(--soft)}
+.try .in{display:grid;gap:30px}
+.qz{background:var(--card);border-radius:28px;padding:22px;box-shadow:0 1px 2px #0000000f,0 24px 48px -28px #0005}
+.qz .q{font:600 21px/1.35 Barlow,sans-serif;margin-bottom:16px}
+.opt{display:flex;align-items:center;gap:13px;width:100%;min-height:60px;margin-top:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);font:400 17px/1.35 Barlow,sans-serif;text-align:left;cursor:pointer;transition:transform .16s var(--ease),background-color .2s,border-color .2s}
+.opt:not(:disabled):active{transform:scale(.98)}
+.opt span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--soft);font:700 16px/1 "Barlow Condensed",sans-serif}
+.opt:disabled{color:var(--mute);cursor:default}.opt.y{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:500}.opt.n{background:var(--badbg);border-color:var(--red);color:var(--red);font-weight:500}
+.opt.y span{background:var(--ok);color:var(--card)}.opt.n span{background:var(--red);color:var(--card)}
+.why{margin-top:16px;font-size:17px}.why:empty{display:none}.why b{font-weight:600}.why a{color:var(--blue);font-weight:600}
+@media(min-width:900px){.try .in{grid-template-columns:1fr 1.15fr;align-items:center;gap:64px}.qz{padding:30px}}
+.facts{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:34px}
+.facts div{border-top:2px solid var(--ink);padding:16px 0 26px}.facts h3{font-size:21px;font-weight:750;line-height:1.12}.facts p{color:var(--mute);margin-top:7px}
+footer{padding:0 var(--g) max(44px,env(safe-area-inset-bottom));color:var(--mute);font-size:15px}
+@media(prefers-reduced-motion:no-preference){.rg{animation:rg 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.28s)}.hop{animation:hop 1.1s linear infinite}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes rg{0%,60%,100%{stroke-opacity:1}30%{stroke-opacity:.25}}@keyframes hop{to{stroke-dashoffset:-48}}
+</style>
+</head>
+<body>
+<header class="tune" id="tune">
+  <canvas aria-hidden="true"></canvas>
+  <div class="nav"><b>Ham exam trainers</b><a href="#licenses">Licenses</a></div>
+  <div class="lead"><h1>Get your ham radio license</h1>
+  <p id="ld">Free lessons and practice exams for all three US licenses. Start from zero, or pick up where you are.</p>
+  <div class="cta" id="cta"><a class="btn" href="technician/">Start from zero</a><a class="btn" href="#licenses">I have a license</a></div></div>
+  <div class="rx" aria-hidden="true"><div class="fq" id="fq">146.520 MHz</div><div class="bn" id="bn">2 meters</div><div class="wh" id="wh">Across town, or a whole region through a hilltop repeater. Yours with a Technician license.</div></div>
+  <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Tune through the ham bands" aria-valuemin="0" aria-valuemax="7" aria-valuenow="6" aria-valuetext="146.520 megahertz, 2 meters"><svg aria-hidden="true"></svg><div class="hint" id="hint">Drag the dial to tune around</div></div>
+</header>
+
+<main>
+<section class="sec" id="licenses"><div class="in">
+  <h2>Three licenses, each reaching farther</h2>
+  <p class="sub">You take them in order. Each one is a multiple-choice exam, and every question that can appear on it is public. They’re all in here.</p>
+  <div class="lics">
+{{cards}}
+  </div></div></section>
+
+<section class="sec try"><div class="in">
+  <div><h2>Try a real question</h2><p class="sub">This one is on the Technician exam. Miss it and you find out why, which is how the whole site works.</p></div>
+  <div class="qz" id="qz"><p class="q">{{q}}</p>{{opts}}<p class="why" id="why" aria-live="polite"></p></div>
+</div></section>
+
+<section class="sec"><div class="in">
+  <h2>Made for studying anywhere</h2>
+  <div class="facts">
+    <div><h3>Works with no signal</h3><p>Add a trainer to your home screen and it opens like an app, even offline.</p></div>
+    <div><h3>No account</h3><p>No sign-up and no tracking. Your progress stays on your device.</p></div>
+    <div><h3>The official questions</h3><p>Word for word from the question pools the real exams are drawn from.</p></div>
+    <div><h3>You learn by doing</h3><p>Tune, wire, drag and listen. Ideas you can play with are easier to remember.</p></div>
+  </div></div></section>
+</main>
+<footer><div class="in">Questions from the NCVEC question pools (public domain).</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)');
+/* ---- Tuner. Stops along the ham bands, low to high. x = position on the dial. The longer the wave, the wider the drawing of it and the lettering.
+   a/b/c = sky, wave and far-wave colours; k = text. */
+const N={a:'#10133a',b:'#f3e7bf',c:'#4652a0',k:'#fffbe9'},G={a:'#1f45e0',b:'#ffffff',c:'#5f86ff',k:'#ffffff'},T={a:'#ff9c45',b:'#fff3cf',c:'#e8653f',k:'#2a0f1f'};
+const ST=[
+ {f:'1.900',n:'160 meters',t:'Down past the AM broadcast band. It comes alive after dark. Opens with a General license.',...N},
+ {f:'3.900',n:'80 meters',t:'Evenings with your whole region. Voice opens with a General license.',...N},
+ {f:'7.200',n:'40 meters',t:'The next state by day, much farther at night. Voice opens with a General license.',...G},
+ {f:'14.250',n:'20 meters',t:'Around the world on a wire in the backyard. Opens with a General license.',...G},
+ {f:'14.160',n:'20 meters',t:'The same band, in the stretch where US voice is for Extra licenses only.',...N},
+ {f:'28.400',n:'10 meters',t:'When the sun is active, other continents. Even Technicians can talk here.',...T},
+ {f:'146.520',n:'2 meters',t:'Across town, or a whole region through a hilltop repeater. Yours with a Technician license.',...T},
+ {f:'446.000',n:'70 centimeters',t:'Small antennas, clear local signals. Yours with a Technician license.',...T}];
+ST.sort((a,b)=>a.f-b.f);
+const L=ST.length-1,home=ST.findIndex(s=>s.n==='2 meters');
+let x=home,v=0,to=null,drag=null,cur=-1,seen=true,lock=1;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(p,q,t)=>{p=hex(p);q=hex(q);return`rgb(${p.map((c,i)=>Math.round(c+(q[i]-c)*t))})`};
+const ease=t=>t*t*(3-2*t);
+const cv=$('#tune canvas'),cx=cv.getContext('2d'),dial=$('#dial'),ds=dial.firstElementChild,hdr=$('#tune');
+let W=0,H=0,D=1,step=118;
+function size(){const r=hdr.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;step=W>800?170:118;
+  let g='';for(let i=0;i<=L;i++){for(let k=0;k<10;k++)if(i<L)g+=`<path d="M${i*step+k*step/10} ${k?22:8}V${k===5?46:40}" stroke-width="${k?1.6:3}" opacity="${k?.55:1}"/>`;if(i===L)g+=`<path d="M${i*step} 8V40" stroke-width="3"/>`}
+  ds.innerHTML=`<g id="sc" stroke="currentColor" stroke-linecap="round">${g}</g>`;const t=ds.firstChild;ST.forEach((s,i)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('x',i*step);e.setAttribute('y',68);e.setAttribute('text-anchor','middle');e.setAttribute('fill','currentColor');e.setAttribute('stroke','none');e.setAttribute('style','font:600 15px "Barlow Condensed",sans-serif');e.textContent=+s.f;t.append(e)});paint(0)}
+function read(){
+  const i=Math.round(x),s=ST[i];if(i!==cur){cur=i;$('#bn').textContent=s.n;$('#bn').style.fontStretch=(148-(i/L)*78)+'%';$('#wh').textContent=s.t;dial.setAttribute('aria-valuenow',i);dial.setAttribute('aria-valuetext',`${s.f} megahertz, ${s.n}. ${s.t}`)}
+  const a=Math.max(0,Math.min(L-1,Math.floor(x))),fr=x-a,p=+ST[a].f,q=+ST[a+1].f;$('#fq').textContent=(p*Math.pow(q/p,fr)).toFixed(3)+' MHz';
+  const t=ease(Math.max(0,Math.min(1,(fr-.25)/.5))),A=ST[a],B=ST[a+1],c=k=>mix(A[k],B[k],t),sky=c('a');
+  hdr.style.setProperty('--a',sky);hdr.style.setProperty('--k',t<.5?A.k:B.k);
+  $('#sc').setAttribute('transform',`translate(${W/2-x*step} 0)`);
+  return{sky,w:c('b'),far:c('c')};
+}
+/* Between stations the signal breaks up; on one it is a clean wave. */
+let ph=0,noise=Array.from({length:97},()=>Math.random()*2-1);
+function paint(dt){
+  const c=read(),lo=$('#cta').getBoundingClientRect().bottom-hdr.getBoundingClientRect().top,hi=$('.rx').getBoundingClientRect().top-hdr.getBoundingClientRect().top,off=Math.min(1,Math.abs(x-Math.round(x))*2.4+(1-lock)),len=W*(1.5*Math.pow(.62,x))+16;ph+=dt*(.00032+.00005*x)*6.28;
+  cx.setTransform(D,0,0,D,0,0);cx.fillStyle=c.sky;cx.fillRect(0,0,W,H);
+  const big=W>900,mid=big?H*.42:(lo+hi)/2,amp=big?Math.min(H*.2,170):Math.max(26,Math.min((hi-lo)/2-10,110));
+  const fade=col=>{if(!big)return col;const g=cx.createLinearGradient(W*.4,0,W*.56,0);g.addColorStop(0,col.replace(')',' / 0)').replace(/,/g,' '));g.addColorStop(1,col);return g};
+  for(let j=5;j>=0;j--){
+    cx.beginPath();const l=len*(1+j*.13),am=amp*(1+j*.13);
+    for(let px=big?W*.4:-4,k=0;px<=W+4;px+=3){const n=noise[(Math.abs(px*7+j*31+(ph*40|0))|0)%97],env=big?.03+.97*ease(Math.max(0,Math.min(1,(px/W-.4)/.4))):.72+.28*Math.sin(px/W*3.14),y=mid+Math.sin(px/l*6.283-ph*(1-j*.09)+j*.5)*am*env*(1-off*.55)+n*off*26;k++?cx.lineTo(px,y):cx.moveTo(px,y)}
+    cx.strokeStyle=fade(j?c.far:c.w);cx.globalAlpha=j?.62-.09*j:1;cx.lineWidth=j?2:5;cx.lineJoin='round';cx.stroke()}
+  cx.globalAlpha=1;
+}
+let lt=0,raf=0;
+function loop(t){raf=0;const dt=Math.min(50,t-lt||16);lt=t;
+  if(!drag){if(to===null){x+=v*dt;v*=Math.pow(.994,dt);if(Math.abs(v)<.0006)to=Math.max(0,Math.min(L,Math.round(x+v*160)))}
+    if(to!==null){x+=(to-x)*(1-Math.pow(.99,dt));if(Math.abs(to-x)<.002)x=to}
+    x=Math.max(-.2,Math.min(L+.2,x))}
+  if(lock<1)lock=Math.min(1,lock+dt/900);
+  paint(dt);if(seen&&!document.hidden&&(!still.matches||drag||to!==null&&x!==to||to===null))raf=requestAnimationFrame(loop)}
+const go=()=>{if(!raf){lt=performance.now();raf=requestAnimationFrame(loop)}};
+const used=()=>{$('#hint').style.opacity=0};
+dial.onpointerdown=e=>{drag={x:e.clientX,at:x,lx:e.clientX,lt:e.timeStamp};v=0;to=null;dial.setPointerCapture(e.pointerId);go()};
+dial.onpointermove=e=>{if(!drag)return;const d=e.timeStamp-drag.lt;x=Math.max(-.2,Math.min(L+.2,drag.at-(e.clientX-drag.x)/step));if(d>0){v=.7*v-.3*(e.clientX-drag.lx)/step/d;drag.lx=e.clientX;drag.lt=e.timeStamp}if(Math.abs(e.clientX-drag.x)>6)used()};
+const up=e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x)<6&&e.type==='pointerup'){to=Math.max(0,Math.min(L,Math.round(x+(e.clientX-W/2)/step)));used()}drag=null;go()};
+dial.onpointerup=up;dial.onpointercancel=up;
+dial.onkeydown=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];const g=e.key==='Home'?0:e.key==='End'?L:k?Math.round(to??x)+k:null;if(g===null)return;e.preventDefault();to=Math.max(0,Math.min(L,g));v=0;used();go()};
+new ResizeObserver(size).observe(hdr);size();
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)go()}).observe(hdr);
+document.addEventListener('visibilitychange',go);
+to=home;if(!still.matches){x=home-1.55;lock=0}go();
+
+/* ---- Your progress, read from this device. Never written here. */
+const E={{exams}};let best=null;
+for(const e of E){let P=null;try{P=JSON.parse(localStorage.getItem(e.ls))}catch(x){}if(!P)continue;
+  const seenQ=Object.keys(P.h||{}).length,done=P.course&&P.course.done?Object.keys(P.course.done).length:0;if(!seenQ&&!done)continue;
+  const right=Object.values(P.h||{}).filter(s=>s.slice(-1)==='1').length,r=right/e.n;
+  const el=document.querySelector(`a[href="${e.id}/"].lic .b div`);el.innerHTML=`<b>Keep going</b><span>${done&&e.les?`${done} of ${e.les} lessons, `:''}${Math.round(r*100)}% ready</span><span class="pg"><u style="width:${Math.max(3,r*100)}%"></u></span>`;
+  if(!best||(P.ts||0)>best.ts)best={ts:P.ts||0,e,call:P.call}}
+if(best){$('#ld').textContent=`Welcome back${best.call?', '+best.call:''}. Your progress is right where you left it.`;const a=$('#cta').children;a[0].textContent='Continue '+best.e.name;a[0].href=best.e.id+'/';a[1].textContent='All licenses'}
+
+/* ---- Try one */
+const Q={{ans}};$('#qz').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=+b.dataset.k===Q.c;document.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.k===Q.c)o.classList.add('y')});if(!ok)b.classList.add('n');
+  $('#why').innerHTML=`<b>${ok?'Right.':'Not quite.'}</b> <span></span> <a href="technician/">Learn the rest</a>`;$('#why span').textContent=Q.why});
+}
+</script>
+</body>
+</html>

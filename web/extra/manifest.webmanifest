@@ -5,8 +5,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#e6e9e1",
- "theme_color": "#e6e9e1",
+ "background_color": "#0b0d2a",
+ "theme_color": "#0b0d2a",
  "description": "Practice runs, mock exams and study pages for the Extra exam. Works offline.",
  "icons": [
   {

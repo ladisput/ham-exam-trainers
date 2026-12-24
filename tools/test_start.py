@@ -38,8 +38,8 @@ async def main():
         await g.go_back();await g.wait_for_selector('#wnew');ok(True,'phone back button returns to the choices')
         await g.click('#wnew');await g.click('#sgo');await g.wait_for_selector('.cprog');ok(await hsh(g)=='#lesson-'+IDS[0],'new to this: lesson 1')
         await g.click('.cx');await g.wait_for_selector('.chero');await g.reload();await g.wait_for_selector('.chero');await shot(g,'home')
-        ok('Teaches you' in await g.inner_text('.ctabs') and 'Test what you know' in await g.inner_text('.ctabs'),'refresh after choosing: both parts explained, no welcome')
-        await g.click('[data-ct=practice]');await g.wait_for_selector('.chint');await shot(g,'practice');await g.click('#thelp');await g.wait_for_selector('#wgo');await shot(g,'welcome-back')
+        ok('Teaches you' in await g.inner_text('.hero'),'refresh after choosing: course home says it teaches, no welcome')
+        await g.click('[data-ct=practice]');await g.wait_for_selector('.chint');ok('Tests what you know' in await g.inner_text('.hero'),'practice says it tests');await shot(g,'practice');await g.click('#thelp');await g.wait_for_selector('#wgo');await shot(g,'welcome-back')
         await g.click('#wgo');await g.wait_for_selector('.chint');ok(True,'been here before: back to the side they were on')
       async def some():
         g=await page();n=await check(g,3);await g.wait_for_selector('#sgo');ok(n==6,f'check stops at the third miss ({n} asked)');await shot(g,'result-unit')

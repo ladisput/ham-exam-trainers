@@ -7,7 +7,7 @@ k/n checks every nth page starting at the kth, so n copies can run side by side:
 import asyncio, json, os, re, subprocess, sys, time
 from playwright.async_api import async_playwright
 
-site, port = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "exams", sys.argv[1], "site"), "8795"
+site, port = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "exams", sys.argv[1], "site"), os.environ.get("PORT", "8795")
 shard, shards = map(int, sys.argv[2].split("/")) if len(sys.argv) > 2 else (1, 1)
 port = str(int(port) + shard - 1)
 HOOK = r"""

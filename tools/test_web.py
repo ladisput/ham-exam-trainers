@@ -65,7 +65,7 @@ async def main():
                 if fams:  # prefer a family with a pool figure, to check images too
                     POOLQ = {q["id"]: q for q in json.load(open(os.path.join(WEB, exam, "pool.json")))["qs"]}
                     fam = next((f for f in fams if any(POOLQ[q].get("f") for q in f["questions"])), fams[0])
-                    await pg.click(f'.band[data-fam="{fam["id"]}"]'); await pg.wait_for_selector("#fdrill")
+                    await pg.click('[data-ct=topics]'); await pg.click(f'#app [data-fam="{fam["id"]}"]'); await pg.wait_for_selector("#fdrill")
                     ok("didn't load" not in await pg.text_content("#fam"), f"{exam}: family page opens offline")
                     await pg.evaluate("Promise.all([...document.querySelectorAll('#fam img')].map(i=>i.decode().catch(()=>0)))")
                     imgs = await pg.evaluate("[...document.querySelectorAll('#fam img')].every(i=>i.complete&&i.naturalWidth>0)")

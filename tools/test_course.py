@@ -125,7 +125,7 @@ async def unit(b,u,only,pool,dark,first):
     await g.screenshot(path=O+'/home1.png',full_page=True);await ov(g,'home')
     await g.click('[data-ct=practice]');await g.wait_for_selector('.meter');await ov(g,'practice')
     await g.evaluate("location.hash='band-T3'");await g.wait_for_selector('#back');await g.click('#back');await g.wait_for_selector('.meter')
-    await g.click('[data-fam]');await g.wait_for_selector('#fback');await g.click('#fback');await g.wait_for_selector('.meter')
+    await g.click('[data-ct=topics]');await g.click('#app [data-fam]');await g.wait_for_selector('#fback');await g.click('#fback');await g.wait_for_selector('#app [data-fam]');await ov(g,'topics')
   await c.close()
 async def main():
   args=sys.argv[1:];dark='dark' in args;args=[a for a in args if a!='dark']

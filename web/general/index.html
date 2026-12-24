@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-exam="general">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>General Class Trainer</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#e6e9e1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111413" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1531d8">
 <meta name="description" content="General class trainer: practice runs, mock exams and study pages for the US amateur radio exam. Works offline.">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,88 +16,171 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;dispatchEvent(new Event('bip'))});addEventListener('appinstalled',()=>{window.__bip=null;dispatchEvent(new Event('bip'))});</script>
 <style>
-/* VOICE: a focused workbench, encouraging but exact.
-   IDEA: the rig's front panel and a ham's logbook: bands on a dial, an S-meter for readiness, signal reports after each run.
-   PICTURE: an analog S-meter whose needle is your projected exam score; S9 sits on the pass line (pass/exam size, set per exam).
-   COLOUR and TYPE: panel grey-green ground, white cards, signal red for the needle and pass line, dial blue for actions; Barlow Condensed like front-panel legends, Barlow body.
-   LAYOUT: one 720px column; meter on top, bands below; runs take the whole column. */
-:root{color-scheme:light dark;--bg:light-dark(#e6e9e1,#111413);--card:light-dark(#fcfcf9,#1a1e1c);--ink:light-dark(#151918,#e8ebe5);--mute:light-dark(#59615c,#9ba49f);--line:light-dark(#c8cdc3,#2e3532);--red:light-dark(#c4301c,#ff6b52);--blue:light-dark(#1d4e8f,#86b4ff);--ok:light-dark(#257238,#6fd08a);--okbg:light-dark(#e3f1e5,#173222);--badbg:light-dark(#f8e4e0,#3a1d18);--face:light-dark(#f3f0e4,#20251f);--tint:light-dark(#eef1ea,#202523)}
+/* VOICE: a good teacher with a radio: encouraging but exact.
+   IDEA: each license is a place your signal reaches. Technician: sunrise over town, a repeater on the hill. General: daylight,
+   a signal skipping around the Earth. Extra: night, a signal bounced off the Moon. The picture (app/art/<exam>.svg) and its colours
+   carry through the whole trainer; the S-meter whose needle is your projected exam score stays its instrument.
+   COLOUR: --acc is the license's own colour and only means "go" (main buttons, where you are). Blue = selected or adjustable,
+   green = right or cleared, red = wrong, the pass line and the needle.
+   TYPE: Anybody (variable width, after the lettering on 1960s radio front panels) for titles and big numbers; Barlow for reading;
+   Barlow Condensed for codes, small labels and everything inside the interactive drawings.
+   LAYOUT: one 720px column under a full-width picture; a tab bar at the bottom on phones, at the top on wide screens. */
+:root{color-scheme:light dark;--ink:light-dark(#16171d,#eef0f4);--mute:light-dark(#5b5f6b,#a2a7b4);--red:light-dark(#cc2f17,#ff7f66);--blue:light-dark(#1f45e0,#98b0ff);--ok:light-dark(#14713a,#62d68c);--okbg:light-dark(#dff5e6,#12301f);--badbg:light-dark(#fde6e1,#3b1a15);
+--disp:Anybody,"Barlow Condensed",system-ui,sans-serif;--cond:"Barlow Condensed",Barlow,sans-serif;--sh:0 1px 2px light-dark(#1a14101a,#0006),0 10px 28px -14px light-dark(#1a141038,#000a);--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-exam=technician]{--card:light-dark(#fff,#211b18);--bg:light-dark(#fff7ec,#15110f);--line:light-dark(#ecdfce,#322b27);--face:light-dark(#fff0d9,#261e18);--tint:light-dark(#f7e8d3,#2b2420);--acc:light-dark(#ff9636,#ffa24d);--on:#2a0f1f;--accink:light-dark(#a34100,#ffb573);--sky:#ffc24a;--hink:#2a0f1f}
+:root[data-exam=general]{--card:light-dark(#fff,#171d33);--bg:light-dark(#f1f5ff,#0d1120);--line:light-dark(#d9e1f5,#28304a);--face:light-dark(#e4ecff,#1a2240);--tint:light-dark(#dfe7fb,#212945);--acc:light-dark(#1f45e0,#7f9bff);--on:light-dark(#fff,#0a1030);--accink:light-dark(#1f45e0,#a9bdff);--sky:#1531d8;--hink:#fff}
+:root[data-exam=extra]{--card:light-dark(#fff,#1b1d35);--bg:light-dark(#f4f3f8,#0f1020);--line:light-dark(#dfdde9,#2c2e48);--face:light-dark(#f6eed3,#26253a);--tint:light-dark(#e6e4f0,#24263f);--acc:light-dark(#1f2766,#f3e7bf);--on:light-dark(#fffbe9,#14162e);--accink:light-dark(#2d378c,#f3e7bf);--sky:#0b0d2a;--hink:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:720px;margin:0 auto;padding:16px max(4vw,14px) 48px}
-h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,7vw,46px)}h2{font-size:28px}h3{font-size:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+@view-transition{navigation:auto}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:720px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(clamp(16px,4vw,20px),env(safe-area-inset-right)) max(48px,env(safe-area-inset-bottom)) max(clamp(16px,4vw,20px),env(safe-area-inset-left))}
+.wrap.tabbed{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:no-preference){.wrap>*{animation:rise .42s var(--ease) backwards}.wrap>:nth-child(2){animation-delay:.04s}.wrap>:nth-child(3){animation-delay:.08s}.wrap>:nth-child(4){animation-delay:.12s}.wrap>:nth-child(n+5){animation-delay:.15s}.wrap>:is(.hero,.tabbar,.qbar,.cbar,.qfoot,.cfoot){animation:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+h1,h2,h3,.cond{line-height:1.12;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:var(--disp);font-weight:750;letter-spacing:-.012em}.cond{font-family:var(--cond);font-weight:600}
+h1{font-size:clamp(32px,8.6vw,48px);line-height:1.02;font-weight:800;letter-spacing:-.02em}h2{font-size:clamp(25px,6.6vw,30px)}h3{font-size:19px}
+.card{background:var(--card);border:1px solid light-dark(#0000,var(--line));border-radius:22px;padding:18px;box-shadow:var(--sh)}
 .mute{color:var(--mute)}.small{font-size:14px}
-button{font:500 16px/1 Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button.pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1420)}
-button:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{font:500 16px/1 Barlow,sans-serif;min-height:46px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .16s var(--ease),background-color .16s,border-color .16s,box-shadow .16s}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+@media(hover:hover){button:not(:disabled):hover{border-color:var(--mute)}button.pri:not(:disabled):hover{border-color:var(--acc);box-shadow:0 8px 20px -10px var(--acc)}}
+@media(prefers-reduced-motion:no-preference){button:not(:disabled):active{transform:scale(.975)}}
+:is(button,a,input,textarea,summary,select):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
-.call{flex:none;font:700 var(--call-size,20px)/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;background:var(--ink);color:var(--card);border:0;border-radius:8px;padding:8px 12px;min-height:40px;width:var(--call-w,8.2em);text-align:center;text-transform:uppercase}
-.call::placeholder{color:light-dark(#aab,#556)}
-.meter svg{width:100%;height:auto;display:block}
-.needle{transition:transform 1.1s cubic-bezier(.3,1.4,.5,1);transform-origin:160px 168px}
-@media(prefers-reduced-motion:reduce){.needle{transition:none}}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;text-align:center}
-.stats b{display:block;font:600 28px/1.1 "Barlow Condensed",sans-serif}
-.band{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px 4px;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;border-radius:0;min-height:0;font-weight:400}
-.band:first-child{border-top:0}
-.code{font:700 24px/1 "Barlow Condensed",sans-serif;grid-row:span 2}
-.bar{display:block;position:relative;height:8px;border-radius:4px;background:var(--tint);margin-top:6px}
-.bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--blue)}
+/* The picture at the top of every main screen, with the page's sheet sliding over its lower edge */
+.hero{position:relative;isolation:isolate;margin:min(-16px,-1*env(safe-area-inset-top)) calc(50% - 50vw) 2px;height:clamp(330px,44vh,420px);background:linear-gradient(var(--sky) 90%,var(--bg) 0);color:var(--hink);overflow:hidden;clip-path:inset(0 0 2px)}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:27px;background:var(--bg);border-radius:26px 26px 0 0}
+.art{position:absolute;inset:auto 0 0;width:100%;height:80%;z-index:-1;overflow:visible}
+.hin{max-width:720px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(clamp(16px,4vw,20px),env(safe-area-inset-right)) 0 max(clamp(16px,4vw,20px),env(safe-area-inset-left))}
+.hbar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;margin-bottom:14px}
+.hhome{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;font-weight:600;font-size:15px}
+.hhome::before{content:"";width:12px;height:12px;border:solid;border-width:0 0 2.5px 2.5px;transform:rotate(45deg);margin-left:4px}
+.hk{margin:0 0 4px;font-weight:600;font-size:15px}.hp{margin:8px 0 0;font-weight:500;font-size:16px;line-height:1.4;max-width:27em}
+.call{flex:none;font:700 var(--call-size,20px)/1 var(--cond);letter-spacing:.05em;background:light-dark(#ffffffd9,#2b2e3be6);color:light-dark(#16171d,#eef0f4);border:0;border-radius:12px;padding:8px 12px;height:44px;width:var(--call-w,8.2em);text-align:center;text-transform:uppercase}
+.call::placeholder{color:var(--mute);opacity:1}
+.boot .hp{opacity:.75}.deep .boot{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.rg{animation:rg 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.28s)}.hop{animation:hop 1.1s linear infinite}}
+@keyframes rg{0%,60%,100%{stroke-opacity:1}30%{stroke-opacity:.25}}@keyframes hop{to{stroke-dashoffset:-48}}
+/* Tab bar */
+.tabbar{position:fixed;z-index:5;left:50%;translate:-50% 0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:2px;width:min(440px,calc(100vw - 24px));padding:6px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 6px light-dark(#0000001a,#0008),0 18px 40px -12px light-dark(#1a14105c,#000c)}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;padding:0;border:0;border-radius:18px;background:none;color:var(--mute);font:600 13px/1 Barlow,sans-serif}
+.tabbar svg{flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+@media(min-width:900px){.tabbar{bottom:auto;top:12px;width:auto}.tabbar button{flex-direction:row;gap:8px;min-height:44px;padding:0 18px;font-size:15px}.tabbar svg{width:19px;height:19px}.wrap.tabbed{padding-bottom:64px}.hero{height:440px}.hin{padding-top:14px}.hbar{margin:0 calc(50% - 50vw + 32px) 30px}}
+@media(min-width:680px){.hero .art{left:50%;width:calc(var(--ah)*1.5385);height:var(--ah);translate:-50% 0;--ah:340px}}
+/* S-meter */
+.meter{padding:14px 14px 18px}.meter svg{width:100%;height:auto;display:block}
+.needle{transform-origin:160px 176px}
+@media(prefers-reduced-motion:no-preference){.needle{animation:swing 1.5s cubic-bezier(.25,1.35,.45,1) .15s backwards}.sg{animation:sg .3s backwards;animation-delay:calc(.2s + var(--i)*28ms)}}
+@keyframes swing{from{transform:rotate(-60deg)}}@keyframes sg{from{opacity:.15}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center}
+.stats>div+div{border-left:1.5px solid var(--line)}
+.stats b{display:block;font:750 25px/1.15 var(--disp);letter-spacing:-.02em}
+.go{width:100%;min-height:58px;font-size:18px;border-radius:18px}
+/* Lists of bands, groups and topics */
+.lh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:30px 2px 12px}.lh h2{font-size:23px}
+.band{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(58px,auto);gap:2px 14px;align-items:center;padding:14px 16px 14px 14px;width:100%;text-align:left;line-height:1.35;border:1px solid light-dark(#0000,var(--line));border-radius:20px;box-shadow:var(--sh);margin-bottom:10px;font-weight:400}
+.code{font:750 17px/1 var(--disp);display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--face);color:var(--accink)}
+.band.nx .code{background:var(--acc);color:var(--on)}.band.dn .code{background:var(--okbg);color:var(--ok)}
+.bn{display:block;font-weight:600;font-size:17px;line-height:1.25}
+.pc{font:700 17px/1 var(--disp);letter-spacing:-.02em;text-align:right}.dn .pc{color:var(--ok)}
+.bar{display:block;position:relative;height:var(--h,9px);margin-top:9px}
+.bar::before,.bar i{content:"";position:absolute;inset:0 auto 0 0;width:100%;background:var(--tint);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 3px),#0000 calc(5% - 3px) 5%);mask:repeating-linear-gradient(90deg,#000 0 calc(5% - 3px),#0000 calc(5% - 3px) 5%)}
+.bar i{width:100%;background:var(--acc);clip-path:inset(0 calc(100% - var(--r)*100%) 0 0)}
 .bar.done i{background:var(--ok)}
-.bar s{position:absolute;left:80%;top:-4px;bottom:-4px;width:2px;background:var(--red)}
-.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--tint);color:var(--mute);white-space:nowrap}
-.tag.ok{background:var(--okbg);color:var(--ok)}.tag.next{background:var(--blue);color:light-dark(#fff,#0d1420)}
-.qhead{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-bottom:10px}
-.prog{height:4px;background:var(--tint);border-radius:2px;margin-bottom:14px}.prog i{display:block;height:4px;background:var(--red);border-radius:2px}
-.q{font-size:19px;font-weight:500;line-height:1.45;margin:0 0 14px}
-.opt{display:flex;gap:10px;width:100%;text-align:left;padding:12px;margin:0 0 8px;min-height:52px;line-height:1.4;font-weight:400;align-items:flex-start}
-.opt span{font:700 16px/1.4 "Barlow Condensed",sans-serif;color:var(--mute);flex:none;width:1.1em}
+.bar s{position:absolute;left:calc(80% - 2.5px);top:-3px;bottom:-3px;width:2px;background:var(--red)}
+.tag{font-size:13px;font-weight:600;line-height:1.2;padding:4px 9px;border-radius:99px;background:var(--tint);color:var(--mute);white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.next{background:var(--acc);color:var(--on)}
+.grp{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-size:15px}
+.grp:first-of-type{border-top:0}
+/* Topics */
+.find{position:relative;margin-bottom:6px}.find input{width:100%;height:56px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 17px/1 Barlow,sans-serif;padding:0 18px 0 50px;box-shadow:var(--sh)}
+.find input::-webkit-search-cancel-button{-webkit-appearance:none}.find input::placeholder{color:var(--mute);opacity:1}
+.find svg{position:absolute;left:17px;top:17px;width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round}
+.tps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}.tps[hidden],.lh[hidden]{display:none}
+.tp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 13px;align-items:center;text-align:left;width:100%;min-height:74px;padding:12px 14px;border:1px solid light-dark(#0000,var(--line));border-radius:18px;box-shadow:var(--sh);line-height:1.3;font-weight:400}
+.tp[hidden]{display:none}.tp b{display:block;font-weight:600;font-size:16.5px}.tp .small{display:block;margin-top:2px}
+.rdy{width:44px;height:44px;display:block}.rdy circle{fill:none;stroke-width:4.5;stroke:var(--tint)}.rdy .v{stroke:var(--acc);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}.rdy.done .v{stroke:var(--ok)}.rdy path{fill:none;stroke:var(--ok);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.rdy text{font:700 12px var(--cond);fill:var(--mute);text-anchor:middle}
+.tpr{background:var(--acc);color:var(--on);border-color:var(--acc)}.tpr .small{color:inherit;opacity:.88}.tpr svg{width:26px;height:26px;justify-self:center;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Questions */
+.qbar{position:sticky;top:0;z-index:4;margin:min(-16px,-1*env(safe-area-inset-top)) calc(50% - 50vw) 10px;padding:max(10px,env(safe-area-inset-top)) max(16px,calc(50vw - 340px)) 12px;background:var(--bg)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:500;color:var(--mute);margin-bottom:8px;min-height:44px}
+.qhead button{min-height:40px;padding:0 14px;font-size:15px;border-radius:12px}.qhead #qk{flex:1}
+.prog{height:8px;background:var(--tint);border-radius:9px;overflow:hidden}.prog i{display:block;height:8px;background:var(--acc);border-radius:9px;transition:width .4s var(--ease)}
+.q{font-size:21px;font-weight:600;line-height:1.36;margin:0 0 18px;text-wrap:pretty}
+.opt{display:flex;gap:13px;width:100%;text-align:left;padding:13px 14px;margin:0 0 10px;min-height:60px;line-height:1.38;font-size:17px;font-weight:400;align-items:center;border-radius:17px}
+.opt span{display:grid;place-items:center;font:700 16px/1 var(--cond);color:var(--accink);background:var(--face);flex:none;width:32px;height:32px;border-radius:10px}
+.opt[disabled]{cursor:default;opacity:.78}
+.opt:is(.right,.wrong){opacity:1;font-weight:500}
 .opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .opt.wrong{background:var(--badbg);border-color:var(--red);color:var(--red)}
-.opt[disabled]{cursor:default;opacity:1}
-.fig{background:#fff;border-radius:10px;padding:6px;margin:0 0 14px;border:1px solid var(--line)}
+.opt:is(.right,.wrong) span{font-size:0;color:var(--card);background:var(--ok)}.opt.wrong span{background:var(--red)}
+.opt:is(.right,.wrong) span::before{content:"";width:18px;height:18px;background:currentColor;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9.5l4 4 8-9'/%3E%3C/svg%3E");-webkit-mask:var(--m);mask:var(--m)}
+.opt.wrong span::before{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M4 4l10 10M14 4L4 14'/%3E%3C/svg%3E")}
+@media(prefers-reduced-motion:no-preference){.opt.right{animation:yes .45s var(--ease)}.opt.wrong{animation:cno .3s}}
+@keyframes yes{40%{transform:scale(1.02);box-shadow:0 0 0 7px var(--okbg)}}@keyframes cno{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qfoot{position:fixed;z-index:4;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(16px,calc(50vw - 340px)) max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;box-shadow:0 -14px 30px -22px #0006}
+.qfoot:has(#next[hidden]){display:none}.qfoot p{margin:0;flex:1;font:750 20px/1.1 var(--disp)}.qfoot .y{color:var(--ok)}.qfoot .n{color:var(--red)}.qfoot button{min-width:130px;min-height:54px;font-size:17px}
+@media(prefers-reduced-motion:no-preference){.qfoot{animation:up .32s var(--ease)}}@keyframes up{from{transform:translateY(100%)}}
+.wrap:has(.qfoot){padding-bottom:140px}
+.fig{background:#fff;border-radius:16px;padding:8px;margin:0 0 16px;border:1px solid var(--line)}
 .fig img{width:100%;height:auto;display:block;max-height:60vh;object-fit:contain}
-.note{border-left:4px solid var(--red);background:var(--face);padding:12px 14px;border-radius:0 10px 10px 0;margin:10px 0 0;line-height:1.5}
-.note b{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;display:block;margin-bottom:6px;color:var(--red)}
-.miss{padding:16px 0;border-top:1px solid var(--line)}.miss:first-child{border-top:0}
-.ans{padding:8px 10px;border-radius:8px;margin:6px 0;font-size:15px}
-.ans.r{background:var(--okbg);color:var(--ok)}.ans.w{background:var(--badbg);color:var(--red);text-decoration:line-through}
-.big{font:700 clamp(56px,16vw,88px)/1 "Barlow Condensed",sans-serif}
-.grp{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.grp:first-child{border-top:0}
-textarea{width:100%;font:14px/1.4 ui-monospace,monospace;min-height:90px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px}
+.note{background:var(--face);padding:14px 16px;border-radius:16px;margin:12px 0 0;line-height:1.5}
+.note>b{font:700 16px/1.15 var(--cond);letter-spacing:.01em;display:block;margin-bottom:5px;color:var(--accink)}
+.miss{padding:20px 0;border-top:1px solid var(--line)}.miss:first-of-type{border-top:0}
+.ans{padding:11px 13px;border-radius:13px;margin:7px 0;font-size:15.5px;line-height:1.4}
+.ans.r{background:var(--okbg);color:var(--ok);font-weight:500}.ans.w{background:var(--badbg);color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
+.big{font:800 clamp(56px,17vw,92px)/1 var(--disp);letter-spacing:-.04em}
+.res{padding:22px 18px 18px}.res.ps{background:var(--acc);color:var(--on)}.res.ps .mute{color:inherit}.res.ps button.pri{background:var(--on);border-color:var(--on);color:var(--acc)}.res.ps button:not(.pri){background:none;color:inherit;border-color:currentColor}
+textarea{width:100%;font:14px/1.4 ui-monospace,monospace;min-height:90px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:12px}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .sp{height:14px}
+.bk{border:0;background:none;padding:0 12px 0 0;color:var(--accink);font-weight:600}
+.lnk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 2px;border-top:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600}.lnk:first-of-type{border-top:0}.lnk span{font-weight:400;font-size:14px;color:var(--mute);display:block}
+.lnk::after{content:"";flex:none;width:12px;height:12px;margin-right:6px;border:solid var(--accink);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
 /* Family pages ("Still confused?") */
-.fambtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:8px;padding:10px 14px;text-align:left;line-height:1.25;border-color:var(--blue);color:var(--blue)}
-.fambtn span{font-size:14px;color:var(--mute)}.fambtn b{font:600 19px/1.15 "Barlow Condensed",sans-serif}
-.idea{font-size:19px;line-height:1.45;margin:8px 0 0}
-.core{margin-top:12px;background:var(--face);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
-.core .formula{font:700 clamp(36px,11vw,60px)/1.05 "Barlow Condensed",sans-serif;text-align:center;letter-spacing:.02em}
+.fambtn{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;width:100%;min-height:66px;margin-top:10px;padding:12px 44px 12px 16px;text-align:left;line-height:1.25;border-radius:16px;border-color:var(--line);color:var(--ink)}
+.fambtn span{font-size:14px;color:var(--mute);font-weight:400}.fambtn b{font:600 17px/1.2 Barlow,sans-serif;color:var(--accink)}
+.fambtn::after{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;margin-top:-6px;border:solid var(--accink);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.idea{font-size:19px;line-height:1.45;margin:10px 0 0}
+.core{margin-top:16px;background:var(--face);border-radius:18px;padding:18px 16px;overflow-x:auto}
+.core .formula{font:750 clamp(29px,9vw,50px)/1.1 var(--disp);text-align:center;letter-spacing:-.01em}
 .core .sub{text-align:center;margin:8px 0 0}
-.core table{width:100%;border-collapse:collapse;font:600 20px/1.2 "Barlow Condensed",sans-serif}
-.core th,.core td{padding:8px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
-.core tr:first-child th{border-top:0;color:var(--mute);font-size:16px;font-weight:600}
+.core table{width:100%;border-collapse:collapse;font:600 20px/1.2 var(--cond)}
+.core th,.core td{padding:10px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.core tr:first-child :is(th,td){border-top:0}.core tr:first-child th{color:var(--mute);font-size:16px;font-weight:600}
 .core td:first-child,.core th:first-child{color:var(--mute);font-size:16px}
-.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
-.cmp div{background:var(--tint);border-radius:10px;padding:10px 12px}.cmp b{display:block;font:600 20px/1.15 "Barlow Condensed",sans-serif;margin-bottom:2px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.cmp div{background:var(--face);border-radius:16px;padding:13px 14px}.cmp b{display:block;font:700 17px/1.2 Barlow,sans-serif;margin-bottom:3px}
 /* Reference pages (look-up pages not tied to questions): glossary */
-.gl{display:grid;grid-template-columns:minmax(4.2em,max-content) 1em minmax(0,1fr);gap:0 6px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
-.gl:first-of-type{border-top:0}.gl b{font:700 20px/1.15 "Barlow Condensed",sans-serif;overflow-wrap:anywhere}.gl i{font-style:normal;color:var(--mute);text-align:center}
+.gl{display:grid;grid-template-columns:minmax(4.2em,max-content) 1em minmax(0,1fr);gap:0 6px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.gl:first-of-type{border-top:0}.gl b{font:700 20px/1.15 var(--cond);overflow-wrap:anywhere}.gl i{font-style:normal;color:var(--mute);text-align:center}
 .gl .gn{grid-column:3;font-size:14px;color:var(--mute);margin-top:2px}
 .glh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .glb{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-left:auto}
-.glb button{min-height:44px;min-width:44px;padding:4px 10px;border-radius:99px;border-color:var(--blue);color:var(--blue);font:600 16px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.glb button{min-height:44px;min-width:44px;padding:4px 12px;border-radius:99px;color:var(--accink);font:600 16px/1 var(--cond);white-space:nowrap}
 .glb button span{color:var(--mute);font-weight:500;margin-left:4px}
-.trap s{color:var(--red)}.trap .tq{font:600 14px/1 "Barlow Condensed",sans-serif;color:var(--mute);margin-right:6px}
+.trap s{color:var(--red);text-decoration-thickness:1px}.trap .tq{font:600 14px/1 var(--cond);color:var(--mute);margin-right:6px}
 .fq{border-top:1px solid var(--line)}.fq:first-of-type{border-top:0}
-.fq summary{gap:10px;padding:8px 0;line-height:1.4;align-items:flex-start}
+.fq summary{gap:10px;padding:11px 0;line-height:1.4;align-items:flex-start}
 .fq summary .cond{flex:none;font-size:15px;color:var(--mute);padding-top:2px}
-.fq[open]{padding-bottom:12px}
+.fq[open]{padding-bottom:12px}.fq[open] summary{font-weight:600}
+/* A lesson or a passed exam, confirmed on a QSL card (the postcards hams swap to prove a contact) */
+.qsl{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;aspect-ratio:3/2;max-height:380px;width:100%;color:var(--hink);background:var(--sky);box-shadow:0 0 0 7px var(--card),var(--sh);margin:7px 0 26px}
+.qsl .qc{position:absolute;left:20px;top:18px;right:20px;font:850 clamp(36px,12.5vw,76px)/.95 var(--disp);letter-spacing:-.02em;overflow-wrap:anywhere}
+.qsl dl{position:absolute;left:0;right:0;bottom:0;margin:0;display:flex;background:var(--card);color:var(--ink)}
+.qsl dl div{flex:1 1 auto;padding:9px 14px 10px}.qsl dl div+div{border-left:1.5px solid var(--line)}.qsl dt{font-size:13px;color:var(--mute);line-height:1.2}.qsl dd{margin:2px 0 0;font:700 17px/1.15 var(--cond)}
+.qsl .art{bottom:46px;height:calc(88% - 46px)}
+@media(prefers-reduced-motion:no-preference){.wrap .qsl{animation:deal .75s var(--ease) backwards}}@keyframes deal{from{opacity:0;transform:translateY(60px) rotate(-5deg) scale(.92)}}
+/* Sliders, everywhere */
+input[type=range]{-webkit-appearance:none;appearance:none;background:none;border:0!important;padding:0!important;height:44px;margin:0;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:var(--tint)}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:var(--tint)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--blue);border:5px solid var(--card);box-shadow:0 0 0 1px var(--line),0 3px 8px #0004}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--blue);border:5px solid var(--card);box-shadow:0 0 0 1px var(--line),0 3px 8px #0004}
 /* Widgets (S3): shared pieces */
 .wg h3{margin-bottom:4px}.wg .lead{margin:0 0 12px}
 .wg input,.wg select{font:500 18px/1 Barlow,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;width:100%}
@@ -106,7 +188,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{font:600 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;padding:0 12px}
-.chip.on{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1420)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1420)}.wg .pri{box-shadow:none}
 .wq{font-size:15px;margin:10px 0 0;padding:8px 10px;border-radius:8px;background:var(--tint)}
 .wres{margin-top:12px;background:var(--face);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .wres .eq{font:700 clamp(26px,8vw,38px)/1.1 "Barlow Condensed",sans-serif;overflow-wrap:anywhere}
@@ -295,22 +377,24 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .circ .twcp{fill:var(--blue);opacity:.12;stroke:var(--blue);stroke-dasharray:4 3}.circ .twsky{fill:var(--blue);opacity:.08}
 /*TWC-END*/
 </style>
+<script>if(location.hash)document.documentElement.classList.add('deep')</script>
 </head>
 <body style="--call-size:20px;--call-w:8.4em">
-<div class="wrap" id="app"><p class="mute">Loading the question pool…</p></div>
+<div class="wrap" id="app"><header class="hero boot" style="view-transition-name:license-general"><svg class="art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1531d8"/><stop offset=".6" stop-color="#3b6cff"/><stop offset="1" stop-color="#8db9ff"/></linearGradient><linearGradient id="go" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c7fb0"/><stop offset=".45" stop-color="#0a5a9e"/><stop offset="1" stop-color="#092f7a"/></linearGradient><clipPath id="ge"><circle cx="400" cy="1160" r="800"/></clipPath></defs><path fill="url(#gs)" d="M-1600 -400H2400V540H-1600Z"/><circle cx="400" cy="1160" r="958" fill="none" stroke="#a9c4ff" stroke-width="30" opacity=".28"/><circle cx="400" cy="1160" r="958" fill="none" stroke="#e4edff" stroke-width="5" opacity=".6"/><circle cx="400" cy="1160" r="834" fill="#b9d6ff" opacity=".35"/><circle cx="400" cy="1160" r="814" fill="#d9e9ff" opacity=".5"/><circle cx="400" cy="1160" r="800" fill="url(#go)"/><g clip-path="url(#ge)"><path fill="#f3c969" d="M20 470C60 440 92 420 150 408C186 398 214 380 262 372C300 366 318 380 300 392C282 402 296 410 276 420C250 432 262 446 226 452C196 458 204 480 168 488C130 498 90 530 60 540L-300 700L-300 700C-200 560 -60 500 20 470Z"/><path fill="#d79b45" d="M300 392C282 402 296 410 276 420C250 432 262 446 226 452C196 458 204 480 168 488C130 498 90 530 60 540L110 540C150 512 190 500 200 482C230 466 270 462 284 444C300 428 312 404 300 392Z"/><path fill="#f3c969" d="M520 372C560 362 600 380 640 388C690 398 740 420 800 446L1100 700H690C680 510 640 500 632 478C624 456 590 452 570 434C552 418 566 404 540 396C520 390 504 378 520 372Z"/><path fill="#d79b45" d="M690 540C680 510 640 500 632 478C624 456 590 452 570 434C590 440 640 446 652 468C664 490 712 500 730 540Z"/><path fill="none" stroke="#5fb0dd" stroke-width="3" stroke-linecap="round" opacity=".6" d="M330 420h60M360 440h90M320 470h50M420 474h110M390 500h70M450 414h40"/></g><path d="M192.9 387.3L292.5 216.1L433.5 360.7L584.5 228.1L640.6 397.0" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" opacity=".35"/><path class="hop" d="M192.9 387.3L292.5 216.1L433.5 360.7L584.5 228.1L640.6 397.0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/><g transform="translate(192.9 387.3) rotate(-15)"><path d="M0 2V-58" stroke="#0a1a55" stroke-width="5" stroke-linecap="round"/><path d="M-26 -50H26M-20 -38H20" stroke="#0a1a55" stroke-width="4" stroke-linecap="round"/><path d="M8 4h26v-16l-13-11l-13 11z" fill="#0a1a55"/><rect x="17" y="-10" width="8" height="8" rx="1" fill="#ffd166"/></g><g transform="translate(640.6 397.0) rotate(17.5)"><path d="M0 2V-58" stroke="#0a1a55" stroke-width="5" stroke-linecap="round"/><path d="M-26 -50H26M-20 -38H20" stroke="#0a1a55" stroke-width="4" stroke-linecap="round"/><path d="M8 4h26v-16l-13-11l-13 11z" fill="#0a1a55"/><rect x="17" y="-10" width="8" height="8" rx="1" fill="#ffd166"/></g><circle class="rg" style="--i:0" cx="434" cy="361" r="10" fill="none" stroke="#fff" stroke-width="3.2" opacity="0.85"/><circle class="rg" style="--i:1" cx="434" cy="361" r="22" fill="none" stroke="#fff" stroke-width="2.9" opacity="0.70"/><circle class="rg" style="--i:2" cx="434" cy="361" r="36" fill="none" stroke="#fff" stroke-width="2.6" opacity="0.55"/><path transform="translate(70 332) scale(0.62)" opacity="0.95" fill="#fff" d="M0 0a14 14 0 0 1 4-27a24 24 0 0 1 45-7a18 18 0 0 1 28 10a12 12 0 0 1 2 24Z"/><path transform="translate(452 352) scale(0.42)" opacity="0.9" fill="#fff" d="M0 0a14 14 0 0 1 4-27a24 24 0 0 1 45-7a18 18 0 0 1 28 10a12 12 0 0 1 2 24Z"/><path transform="translate(560 300) scale(0.62)" opacity="0.95" fill="#fff" d="M0 0a14 14 0 0 1 4-27a24 24 0 0 1 45-7a18 18 0 0 1 28 10a12 12 0 0 1 2 24Z"/><path transform="translate(236 356) scale(0.4)" opacity="0.8" fill="#fff" d="M0 0a14 14 0 0 1 4-27a24 24 0 0 1 45-7a18 18 0 0 1 28 10a12 12 0 0 1 2 24Z"/></svg><div class="hin"><div class="hbar"></div><h1>General</h1><p class="hp">Loading the question pool…</p></div></header></div>
 <div class="wrap" id="fam" hidden></div>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const app=$('#app');
+const ART=(app.querySelector('.art')||{outerHTML:''}).outerHTML;
 let POOL,HOOKS={},BY={},GROUPS={},BANDS=[];
 let P={v:1,call:'',h:{},runs:{},exams:[],ts:0};
 let R=null,view='home';
 let FAM={},FAMDOC={},QFAM={},famOpen=null,famPushed=false,famPrev='',famScroll=0;
 let REF={},REFDOC={};
 /* Exam settings: filled in from exams/<exam>/exam.json by tools/site.py build. */
-const CFG={"title": "General Class Trainer", "heading": "General class trainer", "element": "Element 3 · 2023–2027 pool", "source": "NCVEC 2023–2027 Element 3 pool, public domain, with errata through Feb 4, 2026 (withdrawn questions removed; in effect through June 30, 2027).", "letter": "G", "ex": 35, "pass": 26, "ls": "general-trainer-v1", "callSize": "20px", "short": "General Trainer", "callWidth": "8.4em", "web": true};
+const CFG={"title": "General Class Trainer", "name": "General", "tagline": "Reach around the world.", "heading": "General class trainer", "element": "Element 3 · 2023–2027 pool", "source": "NCVEC 2023–2027 Element 3 pool, public domain, with errata through Feb 4, 2026 (withdrawn questions removed; in effect through June 30, 2027).", "letter": "G", "ex": 35, "pass": 26, "ls": "general-trainer-v1", "callSize": "20px", "short": "General Trainer", "callWidth": "8.4em", "web": true, "exam": "general"};
 const LS=CFG.ls,EX=CFG.ex,PASS=CFG.pass;
 let db=null,docRef=null,saving=false,dirty=false,saveT=null,syncNote='';
 
@@ -336,23 +420,35 @@ function odds(){
 }
 function record(id,ok){P.h[id]=((P.h[id]||'')+(ok?'1':'0')).slice(-6)}
 
-function meter(exp){
+/* Screens on the tab bar. The course and practice exams remember which was last open (P.course.tab); topics and more are just for now. */
+let sec='practice';
+const TI={course:'<path d="M12 6.5C10 5 7 4.5 3.5 4.7V18.5C7 18.3 10 18.8 12 20.3C14 18.8 17 18.3 20.5 18.5V4.7C17 4.5 14 5 12 6.5ZM12 6.5V20"/>',practice:'<path d="M3.5 17.5A9 9 0 1 1 20.5 17.5M12 15.5L16 8.5M12 17.2v.1"/>',topics:'<path d="M4 5.5h7v6H4zM13.5 5.5H20v6h-6.5zM4 14h7v6H4zM13.5 14H20v6h-6.5z"/>',more:'<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h7M15 17h5"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="13" cy="17" r="2"/>'};
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg>`;
+function tabbar(on){app.classList.add('tabbed');return`<nav class="tabbar" aria-label="Main">${[['course','Course'],['practice','Practice'],['topics','Topics'],['more','More']].filter(t=>t[0]!=='course'||CFG.course).map(([k,l])=>`<button data-ct="${k}" aria-pressed="${k===on}">${icon(k)}${l}</button>`).join('')}</nav>`}
+function goSec(t){sec=t;if(CFG.course&&(t==='course'||t==='practice')){COURSE.pick(t);return}if(location.hash)history.replaceState(null,'',location.pathname+location.search);home();scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ct]');if(b)goSec(b.dataset.ct)});
+/* The picture and title at the top of a main screen. */
+const hero=(k,h,p,call=true)=>`<header class="hero" style="view-transition-name:license-${CFG.exam}">${ART}<div class="hin"><div class="hbar">${CFG.web?'<a class="hhome" href="../">All licenses</a>':`<span class="hhome" style="pointer-events:none">${esc(CFG.name)}</span>`}${call?`<input class="call" id="call" placeholder="CALL SIGN" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your call sign" value="${esc(P.call)}">`:''}</div>${k?`<p class="hk">${k}</p>`:''}<h1>${h}</h1>${p?`<p class="hp">${p}</p>`:''}</div></header>`;
+const wireCall=()=>{if($('#call'))$('#call').oninput=e=>{P.call=e.target.value.toUpperCase();save()}};
+/* Readiness ring: a check once the target of 80% is reached. */
+const ring=r=>{const c=2*Math.PI*18.5;return`<svg class="rdy ${r>=.8?'done':''}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18.5"/>${r>0?`<circle class="v" cx="22" cy="22" r="18.5" stroke-dasharray="${(c*r).toFixed(1)} ${c.toFixed(1)}"/>`:''}${r>=.8?'<path d="M15 22.5l5 5 9.5-10.5"/>':`<text x="22" y="26">${Math.round(r*100)}%</text>`}</svg>`};
+const bar=r=>`<span class="bar ${r>=.8?'done':''}"><i style="--r:${r.toFixed(3)}"></i><s></s></span>`;
+function meter(exp,cap='projected exam score'){
   const ang=v=>-60+120*Math.min(v,EX)/EX;
-  const pt=(a,r)=>{const t=(a-90)*Math.PI/180;return[160+r*Math.cos(t),168+r*Math.sin(t)]};
-  let ticks='';
-  for(let s=1;s<=9;s++){const v=PASS*s/9,a=ang(v),[x1,y1]=pt(a,118),[x2,y2]=pt(a,s%2?128:132),[tx,ty]=pt(a,145);ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2"/>`+(s%2?`<text x="${tx}" y="${ty+5}" text-anchor="middle" font-size="15" fill="currentColor">${s}</text>`:'')}
-  [[(PASS+EX)/2,'+20'],[EX,'+40']].forEach(([v,l])=>{const a=ang(v),[x1,y1]=pt(a,118),[x2,y2]=pt(a,130),[tx,ty]=pt(a,145);ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--red)" stroke-width="2"/><text x="${tx}" y="${ty+5}" text-anchor="middle" font-size="14" fill="var(--red)">${l}</text>`});
+  const pt=(a,r)=>{const t=(a-90)*Math.PI/180;return[(160+r*Math.cos(t)).toFixed(1),(176+r*Math.sin(t)).toFixed(1)]};
   const arc=(a0,a1,r)=>{const[x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r);return`M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}`};
-  return`<svg viewBox="0 0 320 190" role="img" aria-label="S-meter showing projected exam score ${Math.round(exp)} of ${EX}; S9 is the passing score of ${PASS}">
-  <rect x="2" y="2" width="316" height="186" rx="14" fill="var(--face)" stroke="var(--line)"/>
-  <g style="color:var(--ink);font-family:'Barlow Condensed',sans-serif;font-weight:600">
-  <path d="${arc(-60,ang(PASS),118)}" stroke="currentColor" stroke-width="3" fill="none"/>
-  <path d="${arc(ang(PASS),60,118)}" stroke="var(--red)" stroke-width="6" fill="none"/>${ticks}
-  <text x="24" y="34" font-size="20" fill="currentColor">S</text><text x="296" y="34" font-size="13" text-anchor="end" fill="var(--red)">PASS ZONE</text>
-  <text x="160" y="96" font-size="13" text-anchor="middle" fill="var(--mute)" style="font-family:Barlow,system-ui,sans-serif">projected exam score</text>
-  </g>
-  <g class="needle" style="transform:rotate(${ang(exp)}deg)"><line x1="160" y1="168" x2="160" y2="44" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/></g>
-  <circle cx="160" cy="168" r="10" fill="var(--ink)"/></svg>`;
+  // one lit segment per exam question
+  let g='';for(let i=0;i<EX;i++){const lit=i<Math.round(exp),over=i>=PASS;g+=`<path class="sg" style="--i:${i}" d="${arc(ang(i)+.45,ang(i+1)-.45,128)}" stroke="${lit?(over?'var(--ok)':'var(--acc)'):over?'var(--okbg)':'var(--tint)'}"/>`}
+  let t='';for(let s=1;s<=9;s+=2){const[x,y]=pt(ang(PASS*s/9),105);t+=`<text x="${x}" y="${+y+5}">${s}</text>`}
+  [[(PASS+EX)/2,'+20'],[EX,'+40']].forEach(([v,l])=>{const[x,y]=pt(ang(v)+(v===EX?8:0),v===EX?113:105);t+=`<text x="${x}" y="${+y+5}" fill="var(--ok)">${l}</text>`});
+  const[px,py]=pt(ang(PASS),117),[qx,qy]=pt(ang(PASS),142),[lx,ly]=pt(ang(PASS),154);
+  return`<svg viewBox="32 28 256 164" role="img" aria-label="S-meter showing ${cap} ${Math.round(exp)} of ${EX}; S9 is the passing score of ${PASS}">
+  <g fill="none" stroke-width="17">${g}</g>
+  <g text-anchor="middle" font-size="14" fill="var(--mute)" style="font-family:'Barlow Condensed',sans-serif;font-weight:600">${t}
+  <text x="${+lx+4}" y="${+ly+2}" font-size="15" fill="var(--red)">Pass</text></g>
+  <path d="M${px} ${py}L${qx} ${qy}" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round"/>
+  <g class="needle" style="transform:rotate(${ang(exp).toFixed(1)}deg)"><path d="M156.6 176L159.2 52a.9.9 0 0 1 1.6 0L163.4 176Z" fill="var(--red)"/></g>
+  <circle cx="160" cy="176" r="13" fill="var(--ink)"/><circle cx="160" cy="176" r="4.5" fill="var(--card)"/></svg>`;
 }
 
 /* Web build only (CFG.web): how to put the trainer on the phone's home screen. Hidden once installed or dismissed. */
@@ -362,64 +458,78 @@ function installTip(){
   if(solo||done)return'';
   const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const how=window.__bip?'<button class="pri" id="inst">Install the app</button>':ios?'In Safari, tap the Share button, then <b>Add to Home Screen</b>.':'Open your browser menu and tap <b>Install app</b> or <b>Add to Home screen</b>.';
-  return`<div class="card"><h3>Put it on your home screen</h3><p class="small" style="margin:6px 0 10px">It opens like an app and works with no signal. ${how}</p>
+  return`<div class="card"><h3>Put it on your home screen</h3><p style="margin:6px 0 10px">It opens like an app and works with no signal. ${how}</p>
   <p class="small mute" style="margin:0 0 10px">Progress is saved on this device.${ios?' On iPhone the home screen app keeps its own progress, separate from Safari, so install it before you start (or move progress with the backup code below).':''}</p>
   <button id="instx">Got it</button></div><div class="sp"></div>`;
 }
 function nextBand(){return BANDS.find(b=>rd(bandQs(b))<.8)}
 function home(){
   if(CFG.course&&COURSE.home())return;
-  view='home';R=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-  const o=odds(),nb=nextBand(),hooksN=Object.keys(HOOKS).length,lastEx=P.exams[P.exams.length-1];
-  app.innerHTML=`<div class="top"><div><h1>${esc(CFG.heading)}</h1><p class="mute small" style="margin:6px 0 0">${esc(CFG.element)} · ${POOL.qs.length} questions</p></div>
-  <input class="call" id="call" placeholder="CALLSIGN" maxlength="10" aria-label="Your call sign" value="${esc(P.call)}"></div>
-  ${installTip()}<div class="card meter">${meter(o.exp)}
-  <div class="stats"><div><b>${o.exp.toFixed(1)}</b><span class="small mute">projected / ${EX}</span></div><div><b style="color:var(--red)">${PASS}</b><span class="small mute">to pass</span></div><div><b>${pct(o.pass)}</b><span class="small mute">pass odds</span></div></div>
-  <div class="row" style="margin-top:14px"><button class="pri" id="exam" style="flex:1">${CFG.course?'Take a practice exam':'Mock exam (VE session)'}</button></div>
-  ${lastEx?`<p class="small mute" style="margin:10px 0 0">Last mock exam: ${lastEx.s}/${EX} · ${lastEx.s>=PASS?'pass':'not yet'}</p>`:''}</div>
-  <div class="sp"></div>
-  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h3>Bands</h3><span class="small mute">clear a band at 80%</span></div>
-  ${BANDS.map(b=>{const ids=bandQs(b),r=rd(ids),runs=(P.runs[b]||[]).length,n=Object.keys(GROUPS).filter(g=>g.startsWith(b)).length;
-   const tag=r>=.8?'<span class="tag ok">Cleared</span>':b===nb?'<span class="tag next">Next up</span>':runs?`<span class="tag">${runs} run${runs>1?'s':''}</span>`:'';
-   return`<button class="band" data-b="${b}"><span class="code">${b}</span><span class="row" style="justify-content:space-between;gap:6px"><span style="font-weight:500">${esc(POOL.subs[b])}</span>${tag}</span>
-   <span><span class="small mute">${n} on the exam · ${ids.length} in pool · ${pct(r)} ready</span><span class="bar ${r>=.8?'done':''}"><i style="width:${r*100}%"></i><s></s></span></span></button>`}).join('')}</div>
-  ${Object.keys(FAM).length?`<div class="sp"></div><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h3>Still confused? pages</h3><span class="small mute">one idea, every angle</span></div>
-  ${Object.values(FAM).map(f=>{const r=rd(famQs(f.id));return`<button class="band" data-fam="${esc(f.id)}" style="grid-template-columns:minmax(0,1fr)"><span style="font-weight:500">${esc(f.title)}</span><span><span class="small mute">${famQs(f.id).length} questions · ${pct(r)} ready</span><span class="bar ${r>=.8?'done':''}"><i style="width:${r*100}%"></i><s></s></span></span></button>`}).join('')}</div>`:''}
-  ${Object.keys(REF).length?`<div class="sp"></div><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:4px"><h3>Reference</h3><span class="small mute">look things up</span></div>
-  ${Object.values(REF).map(f=>`<button class="band" data-ref="${esc(f.id)}" style="grid-template-columns:minmax(0,1fr)"><span style="font-weight:500">${esc(f.title)}</span>${f.idea?`<span class="small mute">${esc(f.idea)}</span>`:''}</button>`).join('')}</div>`:''}
-  <div class="sp"></div>
-  <details class="card"><summary class="cond" style="font-size:20px">Backup and notes</summary>
-  <p class="small mute">${syncNote||'Progress is saved on this device.'} To move it or keep a spare, copy the backup code and paste it back here later.</p>
-  <div class="row"><button id="cp">Copy backup code</button><button id="rs">Restore from code</button></div>
-  <textarea id="bk" placeholder="Paste a backup code here, then tap Restore" aria-label="Backup code"></textarea>
-  <p class="small mute" id="bkmsg"></p>
-  <p class="small mute">Questions: ${esc(CFG.source)} Study notes written for ${hooksN} of ${POOL.qs.length} questions so far.</p>
-  <button id="reset" style="color:var(--red)">Reset all progress</button></details>`;
-  if(CFG.course)COURSE.tabs();
-  $('#call').oninput=e=>{P.call=e.target.value.toUpperCase();save()};
-  $('#exam').onclick=startExam;
+  view='home';R=null;app.classList.remove('tabbed');if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  app.innerHTML=({practice:practiceHome,topics:topicsHome,more:moreHome}[sec]||practiceHome)();
+  if(CFG.course&&sec==='practice')COURSE.tabs();
+  wireCall();
+  if($('#exam'))$('#exam').onclick=startExam;
   app.querySelectorAll('.band[data-b]').forEach(el=>el.onclick=()=>{location.hash='band-'+el.dataset.b});
-  $('#cp').onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(P))));$('#bk').value=code;try{await navigator.clipboard.writeText(code);$('#bkmsg').textContent='Copied. Keep it somewhere safe.'}catch(e){$('#bkmsg').textContent='Select the code above and copy it.'}};
-  $('#rs').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#bk').value.trim()))));if(!o.h)throw 0;P=Object.assign({v:1,call:'',h:{},runs:{},exams:[]},o);save();home()}catch(e){$('#bkmsg').textContent="That code didn't work. Paste the whole code and try again."}};
   if($('#inst'))$('#inst').onclick=async()=>{const e=window.__bip;if(!e)return;window.__bip=null;e.prompt();try{await e.userChoice}catch(x){}home()};
   if($('#instx'))$('#instx').onclick=()=>{try{localStorage.setItem(LS+'-tipdone','1')}catch(e){}home()};
+  if($('#find')){const f=$('#find'),go=()=>{const w=f.value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;app.querySelectorAll('.tps').forEach(g=>{let k=0;g.querySelectorAll('.tp').forEach(t=>{const on=w.every(x=>t.dataset.s.includes(x));t.hidden=!on;if(on)k++});g.hidden=!k;g.previousElementSibling.hidden=!k;n+=k});$('#nofind').hidden=!!n;findTxt=f.value};f.value=findTxt;f.oninput=go;go()}
+  if($('#cp'))wireMore();
+}
+let findTxt='';
+function practiceHome(){
+  const o=odds(),nb=nextBand(),lastEx=P.exams[P.exams.length-1];
+  return`${hero(CFG.course?'Tests what you know':'',CFG.course?'Practice exams':esc(CFG.name),CFG.course?'':CFG.tagline)}
+  ${installTip()}<div class="card meter">${meter(o.exp)}
+  <div class="stats"><div><b>${o.exp.toFixed(1)}</b><span class="small mute">of ${EX}, projected</span></div><div><b>${PASS}</b><span class="small mute">to pass</span></div><div><b>${pct(o.pass)}</b><span class="small mute">pass odds</span></div></div>
+  <button class="pri go" id="exam" style="margin-top:18px">${CFG.course?'Take a practice exam':'Take a mock exam'}</button>
+  <p class="small mute" style="margin:12px 0 0;text-align:center">${lastEx?`Last exam: ${lastEx.s} of ${EX}, ${lastEx.s>=PASS?'a pass':'not yet a pass'}`:`${EX} questions, like the real one. No hints until the end.`}</p></div>
+  <div class="lh"><h2>Bands</h2><span class="small mute">Clear each one at 80%</span></div>
+  <div>${BANDS.map(b=>{const ids=bandQs(b),r=rd(ids),runs=(P.runs[b]||[]).length,n=Object.keys(GROUPS).filter(g=>g.startsWith(b)).length,dn=r>=.8;
+   return`<button class="band ${dn?'dn':b===nb?'nx':''}" data-b="${b}"><span class="code">${b}</span><span><span class="bn">${esc(POOL.subs[b])}</span><span class="small mute">${n} on the exam · ${ids.length} to learn</span>${bar(r)}</span><span style="text-align:right">${dn?'<span class="tag ok">Cleared</span>':b===nb&&!runs?'<span class="tag next">Next up</span>':`<span class="pc">${pct(r)}</span>`}</span></button>`}).join('')}</div><p class="small mute" style="margin:16px 2px 0">${esc(CFG.element)} · ${POOL.qs.length} questions</p>${tabbar('practice')}`;
+}
+/* Every family and reference page, grouped by the band most of its questions come from. */
+function topicsHome(){
+  const by={};Object.values(FAM).forEach(f=>{const n={};famQs(f.id).forEach(q=>{const b=q.slice(0,2);n[b]=(n[b]||0)+1});const b=Object.keys(n).sort((x,y)=>n[y]-n[x])[0]||BANDS[0];(by[b]=by[b]||[]).push(f)});
+  const s=f=>esc((f.title+' '+(f.idea||'')+' '+(f.questions||[]).join(' ')).toLowerCase());
+  return`${hero(esc(CFG.name),'Topics','One idea per page.')}
+  <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="find" type="search" placeholder="Search topics" aria-label="Search topics" autocomplete="off"></div>
+  ${Object.keys(REF).length?`<div class="lh"><h2>Reference</h2></div><div class="tps">${Object.values(REF).map(f=>`<button class="tp tpr" data-ref="${esc(f.id)}" data-s="${s(f)} reference"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11.5M9 8.5h5.5M9 12h3.5"/></svg><span><b>${esc(f.title)}</b>${f.idea?`<span class="small">${esc(f.idea)}</span>`:''}</span></button>`).join('')}</div>`:''}
+  ${BANDS.filter(b=>by[b]).map(b=>`<div class="lh"><h2>${esc(POOL.subs[b])}</h2><span class="small mute">${b}</span></div><div class="tps">${by[b].map(f=>`<button class="tp" data-fam="${esc(f.id)}" data-s="${s(f)}">${ring(rd(famQs(f.id)))}<span><b>${esc(f.title)}</b><span class="small mute">${famQs(f.id).length} questions</span></span></button>`).join('')}</div>`).join('')}
+  <p class="mute" id="nofind" hidden>Nothing matches that. Try one word, or a question number like ${BANDS[0]}A01.</p>${tabbar('topics')}`;
+}
+function moreHome(){
+  const hooksN=Object.keys(HOOKS).length;
+  return`${hero(esc(CFG.name),'More','Your progress, and the other licenses.')}
+  ${installTip()}<div class="card"><h2>Your progress</h2>
+  <p class="mute">${syncNote||'Progress is saved on this device.'} To move it or keep a spare, copy the backup code and paste it back here later.</p>
+  <div class="row" style="margin-bottom:12px"><button id="cp" style="flex:1">Copy backup code</button><button id="rs" style="flex:1">Restore from code</button></div>
+  <textarea id="bk" placeholder="Paste a backup code here, then tap Restore" aria-label="Backup code"></textarea>
+  <p class="small mute" id="bkmsg" aria-live="polite"></p>
+  <button id="reset" style="color:var(--red)">Reset all progress</button></div>
+  ${CFG.web?`<div class="lh"><h2>The three licenses</h2></div><div class="card">${[['technician','Technician','The first one. Local contacts, and the way in.'],['general','General','The bands that reach around the world.'],['extra','Extra','Every frequency hams have.']].map(([k,n,t])=>`<a class="lnk" href="../${k}/"><div>${n}${k===CFG.exam?' (you are here)':''}<span>${t}</span></div></a>`).join('')}</div>`:''}
+  <p class="small mute" style="margin:22px 2px 0">Questions: ${esc(CFG.source)} Study notes written for ${hooksN} of ${POOL.qs.length} questions.</p>${tabbar('more')}`;
+}
+function wireMore(){
+  $('#cp').onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(P))));$('#bk').value=code;try{await navigator.clipboard.writeText(code);$('#bkmsg').textContent='Copied. Keep it somewhere safe.'}catch(e){$('#bkmsg').textContent='Select the code above and copy it.'}};
+  $('#rs').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#bk').value.trim()))));if(!o.h)throw 0;P=Object.assign({v:1,call:'',h:{},runs:{},exams:[]},o);save();home()}catch(e){$('#bkmsg').textContent="That code didn't work. Paste the whole code and try again."}};
   let armed=false;$('#reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to erase everything';return}P={v:1,call:P.call,h:{},runs:{},exams:[]};save();home()};
 }
 
 function band(b){
-  view='band';R=null;
+  view='band';R=null;app.classList.remove('tabbed');
   const ids=bandQs(b),r=rd(ids),runs=P.runs[b]||[],missed=ids.filter(id=>last(id)==='0'),gs=Object.keys(GROUPS).filter(g=>g.startsWith(b));
   const first=!runs.length;
-  app.innerHTML=`<button id="back">← All bands</button><div class="sp"></div>
-  <div class="card"><p class="cond mute" style="font-size:18px;margin:0 0 4px">${b} · ${gs.length} exam question${gs.length>1?'s':''}</p><h2>${esc(POOL.subs[b])}</h2>
-  <div class="row" style="justify-content:space-between;margin-top:12px"><span class="big" style="font-size:56px">${pct(r)}</span><span class="small mute" style="text-align:right">ready<br>target 80%</span></div>
-  <div class="bar ${r>=.8?'done':''}" style="height:12px"><i style="width:${r*100}%"></i><s></s></div>
+  app.innerHTML=`<button id="back" class="bk">← All bands</button>
+  <div class="card"><p class="mute" style="margin:0 0 4px;font-weight:500">${b} · ${gs.length} exam question${gs.length>1?'s':''}</p><h2>${esc(POOL.subs[b])}</h2>
+  <div class="row" style="justify-content:space-between;margin-top:12px"><span class="big">${pct(r)}</span><span class="small mute" style="text-align:right">ready<br>target 80%</span></div>
+  <div style="--h:14px">${bar(r)}</div>
   <p class="small mute">${first?`First run: a straight practice test of all ${ids.length} questions. No notes during it. After it, a signal report walks you through every miss.`:`Repeat runs: if you miss, tap the note to see why. Ready = questions you got right the last time you saw them.`}</p>
-  <div class="row"><button class="pri" id="full" style="flex:1">${first?'Start first run':'Run all'} (${ids.length})</button>${!first&&missed.length?`<button id="mo" style="flex:1">Missed only (${missed.length})</button>`:''}</div>
+  <div class="row"><button class="pri go" id="full" style="flex:1 1 60%">${first?'Start first run':'Run all'} (${ids.length})</button>${!first&&missed.length?`<button id="mo" style="flex:1">Missed only (${missed.length})</button>`:''}</div>
   ${missed.length?`<div class="row" style="margin-top:10px"><button id="study" style="flex:1">Study ${missed.length} missed question${missed.length>1?'s':''}</button></div>`:''}</div>
   <div class="sp"></div>
-  <div class="card"><h3 style="margin-bottom:6px">Groups</h3><p class="small mute" style="margin:0 0 6px">The exam pulls one question from each group.</p>
-  ${gs.map(g=>{const gr=rd(GROUPS[g]);return`<div class="grp"><span class="cond" style="font-size:20px">${g}</span><span><span class="small">${esc(POOL.groups[g].split(':')[0].split(';')[0])}</span><span class="bar ${gr>=.8?'done':''}"><i style="width:${gr*100}%"></i><s></s></span></span><button data-g="${g}" class="small">${pct(gr)} · Drill</button></div>`}).join('')}</div>
+  <div class="card"><h3 style="margin-bottom:6px">Groups</h3><p class="small mute" style="margin:0 0 4px">The exam pulls one question from each group.</p>
+  ${gs.map(g=>{const gr=rd(GROUPS[g]);return`<div class="grp"><span class="cond" style="font-size:20px">${g}</span><span><span class="small">${esc(POOL.groups[g].split(':')[0].split(';')[0])}</span>${bar(gr)}</span><button data-g="${g}" class="small">${pct(gr)} · Drill</button></div>`}).join('')}</div>
   ${runs.length?`<div class="sp"></div><div class="card"><h3>Run log</h3>${runs.slice(-8).reverse().map(x=>`<div class="grp" style="grid-template-columns:minmax(0,1fr) auto"><span class="small">${new Date(x.t).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${x.k}</span><b class="cond" style="font-size:20px">${x.s}/${x.n}</b></div>`).join('')}</div>`:''}`;
   $('#back').onclick=()=>{location.hash=''};
   $('#full').onclick=()=>startRun(b,ids,first?'First run':'Full run',!first);
@@ -435,13 +545,14 @@ function startExam(){const qs=Object.keys(GROUPS).sort().map(g=>GROUPS[g][Math.f
 function ask(){
   const id=R.qs[R.i],q=BY[id],ord=shuffle([0,1,2,3]);R.ord=ord;R.done=false;
   const ok=R.res.filter(x=>x.ok).length,exam=R.mode==='exam';
-  app.innerHTML=`<div class="qhead"><span>${exam?'Mock exam':esc(R.kind)} · ${R.i+1} of ${R.qs.length}</span><span>${exam?'':`${ok} right`}</span></div>
-  <div class="prog"><i style="width:${R.i/R.qs.length*100}%"></i></div>
+  app.classList.remove('tabbed');
+  app.innerHTML=`<div class="qbar"><div class="qhead"><span id="qk">${exam?(CFG.course?'Practice exam':'Mock exam'):esc(R.kind)} · ${R.i+1} of ${R.qs.length}</span>${exam?'':`<span>${ok} right</span>`}<button id="quit">${R.i?'End run':'Cancel'}</button></div>
+  <div class="prog"><i style="width:${R.i/R.qs.length*100}%"></i></div></div>
   <div class="card"><p class="cond mute" style="font-size:16px;margin:0 0 6px">${id}</p><p class="q">${esc(q.q)}</p>
   ${q.f?`<div class="fig"><img src="fig/${q.f}" alt="Figure ${esc(q.f.replace('.png','').toUpperCase())} from the question pool"></div>`:''}
   <div id="opts">${ord.map((k,n)=>`<button class="opt" data-k="${k}"><span>${'ABCD'[n]}</span><em style="font-style:normal">${esc(q.a[k])}</em></button>`).join('')}</div>
   <div id="after"></div></div>
-  <div class="row" style="margin-top:14px;justify-content:space-between"><button id="quit">${R.i?'End run':'Cancel'}</button><button class="pri" id="next" hidden>${R.i+1<R.qs.length?'Next':'Finish'}</button></div>`;
+  <div class="qfoot"><p id="vd" aria-live="polite"></p><button class="pri" id="next" hidden>${R.i+1<R.qs.length?'Next':'Finish'}</button></div>`;
   app.querySelectorAll('.opt').forEach(el=>el.onclick=()=>pick(+el.dataset.k));
   $('#quit').onclick=()=>{if(R.res.length)finish();else back()};
   $('#next').onclick=adv;
@@ -454,10 +565,13 @@ function pick(k){
   if(R.mode==='exam'){adv();return}
   app.querySelectorAll('.opt').forEach(el=>{const kk=+el.dataset.k;el.disabled=true;if(kk===q.c)el.classList.add('right');else if(kk===k)el.classList.add('wrong')});
   const h=hookOf(id);
-  if(!ok&&R.hooks)$('#after').innerHTML=`<button id="hk" style="margin-top:8px;width:100%">Why? Show the note</button><div id="hkt"></div>`;
+  if(!ok&&R.hooks)$('#after').innerHTML=`<button id="hk" style="margin-top:4px;width:100%;min-height:52px">Why? Show the note</button><div id="hkt"></div>`;
   if($('#hk'))$('#hk').onclick=()=>{$('#hk').remove();$('#hkt').innerHTML=`<div class="note"><b>Elmer's note</b>${h?esc(h):'No note written for this one yet. The correct answer is highlighted above.'}</div>${famBtns(id,R.fam)}`};
+  $('#vd').textContent=ok?'Right':'Not quite';$('#vd').className=ok?'y':'n';
   $('#next').hidden=false;$('#next').focus({preventScroll:true});
 }
+/* Keyboard: A to D or 1 to 4 answer; Enter goes on (the button has focus). */
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||famOpen||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))return;const k='1234'.indexOf(e.key)>=0?+e.key-1:e.key.length===1?'abcd'.indexOf(e.key.toLowerCase()):-1;if(k<0)return;const o=app.querySelectorAll('.opt');if(o.length&&!o[0].disabled&&o[k])o[k].click()});
 function adv(){R.i++;if(R.i<R.qs.length)ask();else finish()}
 function back(){if(R&&R.band)band(R.band);else if(R&&R.fam){const f=R.fam;home();openFam(f)}else home()}
 
@@ -470,15 +584,15 @@ function finish(){
 }
 
 function debrief(d){
-  view='debrief';const b=d.band,fm=d.fam&&FAM[d.fam],o=odds();
+  view='debrief';app.classList.remove('tabbed');const b=d.band,fm=d.fam&&FAM[d.fam],o=odds();
   const head=d.study?`<h2>Missed questions · ${b}</h2><p class="mute">Everything you got wrong the last time you saw it. Read each note, then run the band again.</p>`
-  :d.exam?`<p class="cond mute" style="font-size:18px;margin:0">Mock exam result</p><div class="row" style="align-items:baseline;gap:14px"><span class="big" style="color:${d.s>=PASS?'var(--ok)':'var(--red)'}">${d.s}/${d.n}</span><span class="cond" style="font-size:26px">${d.n<EX?'(ended early)':d.s>=PASS?'Pass':'Not yet · need '+PASS}</span></div>`
-  :`<p class="cond mute" style="font-size:18px;margin:0">Signal report · ${esc(d.kind)}</p><div class="row" style="align-items:baseline;gap:14px"><span class="big">${d.s}/${d.n}</span><span class="cond" style="font-size:26px">${pct(d.n?d.s/d.n:0)}</span></div><p class="mute small" style="margin:6px 0 0">${fm?esc(fm.title):b} is now ${pct(rd(fm?famQs(d.fam):bandQs(b)))} ready · target 80% · pass odds ${pct(o.pass)}</p>`;
-  app.innerHTML=`<div class="card">${head}
-  <div class="row" style="margin-top:14px">${b?`<button class="pri" id="again" style="flex:1">Run ${b} again</button>`:fm?'<button class="pri" id="again" style="flex:1">Drill these again</button>':'<button class="pri" id="again" style="flex:1">New mock exam</button>'}<button id="done" style="flex:1">${b?'Back to band':fm?'Family page':'Home'}</button></div></div>
+  :d.exam?`${meter(d.s,'your score')}<div style="text-align:center;margin-top:4px"><span class="big" style="color:${d.s>=PASS?'var(--ok)':'var(--ink)'}">${d.s}/${d.n}</span><h2 style="margin:6px 0 2px">${d.n<EX?'Ended early':d.s>=PASS?'That’s a pass':'Not yet'}</h2><p class="mute" style="margin:0">${d.n<EX?`A full exam is ${EX} questions.`:d.s>=PASS?`You needed ${PASS}. Do it a few more times and book the real one.`:`You need ${PASS}. Everything you missed is below, with why.`}</p></div>`
+  :`<p class="mute" style="font-weight:500;margin:0 0 4px">Signal report · ${esc(d.kind)}</p><div class="row" style="align-items:baseline;gap:14px"><span class="big">${d.s}/${d.n}</span><span class="pc" style="font-size:24px">${pct(d.n?d.s/d.n:0)}</span></div><p class="mute small" style="margin:8px 0 0">${fm?esc(fm.title):b} is now ${pct(rd(fm?famQs(d.fam):bandQs(b)))} ready · target 80% · pass odds ${pct(o.pass)}</p>`;
+  app.innerHTML=`<div class="card res">${head}
+  <div class="row" style="margin-top:14px">${b?`<button class="pri" id="again" style="flex:1">Run ${b} again</button>`:fm?'<button class="pri" id="again" style="flex:1">Drill these again</button>':`<button class="pri" id="again" style="flex:1">${CFG.course?'New practice exam':'New mock exam'}</button>`}<button id="done" style="flex:1">${b?'Back to band':fm?'Family page':'Home'}</button></div></div>
   <div class="sp"></div>
   ${d.miss.length?`<div class="card"><h3 style="margin-bottom:4px">${d.miss.length} to learn</h3>
-  ${d.miss.map(m=>{const q=BY[m.id],h=hookOf(m.id);return`<div class="miss"><p class="cond mute" style="font-size:15px;margin:0 0 4px">${m.id}</p><p style="margin:0 0 6px;font-weight:500">${esc(q.q)}</p>
+  ${d.miss.map(m=>{const q=BY[m.id],h=hookOf(m.id);return`<div class="miss"><p class="cond mute" style="font-size:15px;margin:0 0 4px">${m.id}</p><p style="margin:0 0 10px;font-weight:600;font-size:17px;line-height:1.4">${esc(q.q)}</p>
   ${q.f?`<div class="fig"><img src="fig/${q.f}" alt="Figure ${esc(q.f.replace('.png','').toUpperCase())}"></div>`:''}
   ${m.pick>=0?`<div class="ans w">${esc(q.a[m.pick])}</div>`:''}<div class="ans r">${esc(q.a[q.c])}</div>
   <div class="note"><b>Elmer's note</b>${h?esc(h):'No note written for this one yet.'}</div>${famBtns(m.id,d.fam)}</div>`}).join('')}</div>`
@@ -5318,10 +5432,10 @@ async function showFam(id){
   let f=FAMDOC[id];
   if(!f){try{f=FAMDOC[id]=await fetch('families/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){f=null}}
   if(famOpen!==id)return;
-  if(!f){box.innerHTML=`<button id="fback">← Back</button><div class="sp"></div><div class="card"><p>This page didn't load. Check your connection and try again.</p></div>`;$('#fback').onclick=famBack;return}
+  if(!f){box.innerHTML=`<button id="fback" class="bk">← Back</button><div class="card"><p>This page didn't load. Check your connection and try again.</p></div>`;$('#fback').onclick=famBack;return}
   const ids=famQs(id),r=rd(ids);
-  box.innerHTML=`<button id="fback">← Back</button><div class="sp"></div>
-  <div class="card"><p class="cond mute" style="font-size:18px;margin:0 0 4px">Still confused?</p><h2>${esc(f.title)}</h2><p class="idea">${esc(f.idea)}</p>
+  box.innerHTML=`<button id="fback" class="bk">← Back</button>
+  <div class="card"><p class="mute" style="margin:0 0 4px;font-weight:500">Still confused?</p><h2>${esc(f.title)}</h2><p class="idea">${esc(f.idea)}</p>
   <div class="core">${coreHtml(f.core)}</div></div>
   ${f.widget&&WIDGETS[f.widget.type]?`<div class="sp"></div><div class="card" id="widget"></div>`:''}
   ${f.compare&&f.compare.length?`<div class="sp"></div><div class="card"><h3>Side by side</h3><div class="cmp">${f.compare.map(c=>`<div><b>${esc(c.term)}</b>${esc(c.how)}</div>`).join('')}</div></div>`:''}
@@ -5330,8 +5444,8 @@ async function showFam(id){
   ${ids.map(q=>{const Q=BY[q],h=hookOf(q);return`<details class="fq"><summary><span class="cond">${q}</span><span>${esc(Q.q)}</span></summary>
   ${Q.f?`<div class="fig"><img src="fig/${Q.f}" alt="Figure ${esc(Q.f.replace('.png','').toUpperCase())}"></div>`:''}<div class="ans r">${esc(Q.a[Q.c])}</div>
   <div class="note"><b>Elmer's note</b>${h?esc(h):'No note written for this one yet.'}</div></details>`}).join('')}</div>
-  <div class="sp"></div><div class="card"><div class="row" style="justify-content:space-between"><span class="small mute">${pct(r)} ready</span></div><div class="bar ${r>=.8?'done':''}" style="margin:6px 0 14px"><i style="width:${r*100}%"></i><s></s></div>
-  <button class="pri" id="fdrill" style="width:100%">Drill these ${ids.length} questions</button></div>`;
+  <div class="sp"></div><div class="card"><div class="row" style="justify-content:space-between"><b>${pct(r)} ready</b><span class="small mute">target 80%</span></div><div style="margin:0 0 18px">${bar(r)}</div>
+  <button class="pri go" id="fdrill">Drill these ${ids.length} questions</button></div>`;
   $('#fback').onclick=famBack;
   $('#fdrill').onclick=()=>{history.replaceState(null,'',location.pathname+location.search+(famPushed?famPrev:''));const box=$('#fam');box.hidden=true;box.innerHTML='';app.hidden=false;famOpen=null;startFam(id)};
   if($('#widget'))try{WIDGETS[f.widget.type]($('#widget'),f.widget.config||{},f)}catch(e){$('#widget').remove()}
@@ -5369,9 +5483,9 @@ async function showRef(id){
   let f=REFDOC[id];
   if(!f){try{f=REFDOC[id]=await fetch('references/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){f=null}}
   if(famOpen!=='ref-'+id)return;
-  if(!f||!REFS[f.kind]){REFDOC[id]=undefined;box.innerHTML=`<button id="fback">← Back</button><div class="sp"></div><div class="card"><p>This page didn't load. Check your connection and try again.</p></div>`;$('#fback').onclick=famBack;return}
-  box.innerHTML=`<button id="fback">← Back</button><div class="sp"></div>
-  <div class="card"><p class="cond mute" style="font-size:18px;margin:0 0 4px">Reference</p><h2>${esc(f.title)}</h2>${f.idea?`<p class="idea">${esc(f.idea)}</p>`:''}</div>
+  if(!f||!REFS[f.kind]){REFDOC[id]=undefined;box.innerHTML=`<button id="fback" class="bk">← Back</button><div class="card"><p>This page didn't load. Check your connection and try again.</p></div>`;$('#fback').onclick=famBack;return}
+  box.innerHTML=`<button id="fback" class="bk">← Back</button>
+  <div class="card"><p class="mute" style="margin:0 0 4px;font-weight:500">Reference</p><h2>${esc(f.title)}</h2>${f.idea?`<p class="idea">${esc(f.idea)}</p>`:''}</div>
   ${REFS[f.kind](f)}<div class="sp"></div><button id="fback2" style="width:100%">← Back</button>`;
   $('#fback').onclick=famBack;$('#fback2').onclick=famBack;
   box.querySelectorAll('[data-gb]').forEach(el=>el.onclick=()=>{history.replaceState(null,'',location.pathname+location.search+(famPushed?famPrev:''));

@@ -5,8 +5,8 @@ Usage (run from the repo root):
   python3 tools/web.py build    write web/ from the exam sites, after `tools/site.py build <exam>` for each exam
 
 web/ is what the host (Cloudflare Pages) serves, so commit it with every change. Never hand-edit it.
-  web/index.html              the hub: one card per trainer
-  web/fonts/                  Barlow and Barlow Condensed (OFL), shared by every trainer
+  web/index.html              the front page, from app/web/hub.html
+  web/fonts/                  Anybody, Barlow and Barlow Condensed (OFL), shared by every trainer
   web/<exam>/                 one trainer: the exam's site files, plus manifest, service worker and icons.
                               Each trainer installs as its own app (its own home screen icon and offline copy).
 To add an exam to the website, add it to WEB_EXAMS. Its exam.json needs "short" (the name under the home screen icon).
@@ -25,40 +25,36 @@ ROOT = sitebuild.ROOT
 WEB = os.path.join(ROOT, "web")
 SRC = os.path.join(ROOT, "app", "web")
 WEB_EXAMS = ["technician", "general", "extra"]
-BG, INK, FACE, RED = "#e6e9e1", "#151918", "#f3f0e4", "#c4301c"
+# per exam: status bar and app background (light, dark), then the icon's sky, letter and needle colours
+LOOK = {"technician": ("#ffc24a", "#15110f", "#ffa03c", "#2a0f1f", "#fff6d6"), "general": ("#1531d8", "#0d1120", "#1f45e0", "#ffffff", "#ffd166"),
+        "extra": ("#0b0d2a", "#0f1020", "#14173f", "#f3e7bf", "#ff7f66")}
 
-FONTS = [("Barlow", 400, "barlow-latin-400-normal"), ("Barlow", 500, "barlow-latin-500-normal"),
+FONTS = [("Anybody", "100 900", "anybody-latin-wdth-normal"), ("Barlow", 400, "barlow-latin-400-normal"), ("Barlow", 500, "barlow-latin-500-normal"),
          ("Barlow", 600, "barlow-latin-600-normal"), ("Barlow Condensed", 500, "barlow-condensed-latin-500-normal"),
          ("Barlow Condensed", 600, "barlow-condensed-latin-600-normal"), ("Barlow Condensed", 700, "barlow-condensed-latin-700-normal")]
 
 
-def icon(letter, size, path):
-    """Home screen icon: the trainer's S-meter (cream arc, red needle past the pass line) over the exam letter.
+def icon(exam, letter, size, path):
+    """Home screen icon: the license's colour, its S-meter as rings of lit segments, and the letter.
     Everything sits inside the middle 80% circle, so the same picture is safe as a maskable icon."""
     from PIL import Image, ImageDraw, ImageFont
     import math
     S = 1024
-    im = Image.new("RGB", (S, S), INK)
+    _, _, sky, ink, hot = LOOK[exam]
+    im = Image.new("RGB", (S, S), sky)
     d = ImageDraw.Draw(im)
-    cx, cy, r = S / 2, 520, 300
-    box = [cx - r, cy - r, cx + r, cy + r]
-    d.arc(box, 205, 335, fill=FACE, width=34)
-    d.arc(box, 300, 335, fill=RED, width=34)  # the band past the pass line
-    for k in range(7):
-        a = math.radians(205 + k * 130 / 6)
-        d.line([(cx + (r - 70) * math.cos(a), cy + (r - 70) * math.sin(a)), (cx + (r - 30) * math.cos(a), cy + (r - 30) * math.sin(a))], fill=FACE, width=14)
-    a = math.radians(312)
-    d.line([(cx, cy), (cx + (r + 10) * math.cos(a), cy + (r + 10) * math.sin(a))], fill=RED, width=22)
-    d.ellipse([cx - 30, cy - 30, cx + 30, cy + 30], fill=RED)
-    f = ImageFont.truetype(os.path.join(SRC, "BarlowCondensed-Bold.ttf"), 380)
-    d.text((cx, 745), letter, font=f, fill=FACE, anchor="mm")
+    cx, cy, r, n = S / 2, 590, 372, 13
+    for k in range(n):  # segments; the last four are past the pass line
+        a0 = 200 + k * 140 / n
+        d.arc([cx - r, cy - r, cx + r, cy + r], a0 + 1.6, a0 + 140 / n - 1.6, fill=hot if k > 8 else ink, width=78)
+    f = ImageFont.truetype(os.path.join(SRC, "Anybody-Icon.ttf"), 430)
+    d.text((cx, 610), letter, font=f, fill=ink, anchor="mm")
     im.resize((size, size), Image.LANCZOS).save(path, optimize=True)
 
 
 def head(exam_cfg):
     return f"""<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="{BG}" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111413" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{LOOK[exam_cfg['id']][0]}">
 <meta name="description" content="{exam_cfg['heading'].capitalize()}: practice runs, mock exams and study pages for the US amateur radio exam. Works offline.">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -92,44 +88,12 @@ self.addEventListener('fetch', e => {
 });
 """
 
-HUB = """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ham exam trainers</title>
-<meta name="description" content="Free study trainers for the US amateur radio license exams, built on the official NCVEC question pools.">
-<meta name="theme-color" content="%(bg)s">
-<link rel="icon" href="%(first)s/icon-192.png" type="image/png">
-<link rel="stylesheet" href="fonts/fonts.css">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#e6e9e1,#111413);--card:light-dark(#fcfcf9,#1a1e1c);--ink:light-dark(#151918,#e8ebe5);--mute:light-dark(#59615c,#9ba49f);--line:light-dark(#c8cdc3,#2e3532);--red:light-dark(#c4301c,#ff6b52);--blue:light-dark(#1d4e8f,#86b4ff)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:28px max(4vw,16px) 48px}
-h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:600;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,8vw,48px)}h2{font-size:26px}
-.mute{color:var(--mute)}.small{font-size:14px}
-a.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;min-height:44px}
-a.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-a.card img{width:64px;height:64px;border-radius:14px;flex:none}
-a.card p{margin:4px 0 0}
-.go{margin-left:auto;font:600 18px/1 "Barlow Condensed",sans-serif;color:var(--blue);flex:none}
-.soon{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
-</style>
-</head>
-<body>
-<div class="wrap">
-<h1>Ham exam trainers</h1>
-<p class="mute" style="margin:8px 0 20px">Free practice for the US amateur radio license exams, using the official question pools. Pick your exam, then add it to your home screen: it works with no signal, and your progress stays on your phone.</p>
-<p style="margin:0 0 20px"><b>New to ham radio? Open Technician.</b> It is the first license, and it comes with a course that teaches you from zero. General comes after you pass it, then Extra.</p>
-%(cards)s
-%(soon)s
-<p class="small mute" style="margin-top:28px">Questions from the NCVEC question pools (public domain). No sign-up, no tracking: nothing you do here leaves your device.</p>
-</div>
-</body>
-</html>
-"""
+# the question on the front page: must be short, with no figure, and its note must explain it
+TRY = "T3B04"
+# what the front page says about each license
+LICS = {"technician": ("Talk across your town and your region, and reach satellites as they pass over.", "Start here"),
+        "general": ("The bands that bounce off the sky and come down on other continents.", "After Technician"),
+        "extra": ("Every frequency hams have, including the quiet corners kept for Extras.", "After General")}
 
 
 def write(path, text):
@@ -146,12 +110,13 @@ def build():
     css = []
     for fam, w, f in FONTS:
         shutil.copy(os.path.join(SRC, "fonts", f + ".woff2"), os.path.join(WEB, "fonts", f + ".woff2"))
-        css.append(f"@font-face{{font-family:'{fam}';font-style:normal;font-weight:{w};font-display:swap;src:url({f}.woff2) format('woff2')}}")
+        css.append(f"@font-face{{font-family:'{fam}';font-style:normal;font-weight:{w};{'font-stretch:50% 150%;' if fam == 'Anybody' else ''}font-display:swap;src:url({f}.woff2) format('woff2')}}")
     shutil.copy(os.path.join(SRC, "fonts", "OFL.txt"), os.path.join(WEB, "fonts", "OFL.txt"))
     write(os.path.join(WEB, "fonts", "fonts.css"), "\n".join(css) + "\n")
-    cards = []
+    cards, hubs = [], []
     for exam in WEB_EXAMS:
         cfg = sitebuild.load(os.path.join(ROOT, "exams", exam, "exam.json"))
+        cfg["id"] = exam
         if "short" not in cfg:
             sys.exit(f"exams/{exam}/exam.json needs \"short\" (the name under the home screen icon)")
         site, out = os.path.join(ROOT, "exams", exam, "site"), os.path.join(WEB, exam)
@@ -161,11 +126,11 @@ def build():
         html = html[:a] + '<link rel="stylesheet" href="../fonts/fonts.css">' + html[b:]
         html = html.replace("<!--web-head-->", head(cfg)).replace("<!--web-body-->", BODY)
         write(os.path.join(out, "index.html"), html)
-        icon(cfg["letter"], 192, os.path.join(out, "icon-192.png"))
-        icon(cfg["letter"], 512, os.path.join(out, "icon-512.png"))
-        icon(cfg["letter"], 180, os.path.join(out, "apple-touch-icon.png"))
+        icon(exam, cfg["letter"], 192, os.path.join(out, "icon-192.png"))
+        icon(exam, cfg["letter"], 512, os.path.join(out, "icon-512.png"))
+        icon(exam, cfg["letter"], 180, os.path.join(out, "apple-touch-icon.png"))
         manifest = {"name": cfg["title"], "short_name": cfg["short"], "id": "./", "start_url": "./", "scope": "./",
-                    "display": "standalone", "background_color": BG, "theme_color": BG,
+                    "display": "standalone", "background_color": LOOK[exam][0], "theme_color": LOOK[exam][0],
                     "description": f"Practice runs, mock exams and study pages for the {cfg['heading'].split(' ')[0]} exam. Works offline.",
                     "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
                               {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
@@ -186,12 +151,24 @@ def build():
         write(os.path.join(out, "sw.js"), SW % {"version": json.dumps(version + "@" + exam), "files": json.dumps(files, indent=0),
                                                 "scope": json.dumps(exam)})
         n = len(sitebuild.load(os.path.join(site, "pool.json"))["qs"])
-        cards.append(f'<a class="card" href="{exam}/"><img src="{exam}/icon-192.png" alt=""><div><h2>{cfg["heading"].capitalize()}</h2>'
-                     f'<p class="small mute">{cfg["element"]} · {n} questions · {cfg["ex"]} on the exam, {cfg["pass"]} to pass</p></div><span class="go">Open</span></a>')
+        art = open(os.path.join(ROOT, "app", "art", exam + ".svg"), encoding="utf-8").read().strip()
+        les = 0
+        if os.path.exists(os.path.join(ROOT, "courses", exam, "_course.json")):
+            les = sum(len(u["lessons"]) for u in sitebuild.load(os.path.join(ROOT, "courses", exam, "_course.json"))["units"])
+        topics = len(sitebuild.load(os.path.join(site, "families", "_index.json"))["families"])
+        hubs.append({"id": exam, "name": cfg["name"], "ls": cfg["ls"], "n": n, "les": les})
+        cards.append(f'<a class="lic {exam}" href="{exam}/" style="view-transition-name:license-{exam}">{art}<div class="t"><h3>{cfg["name"]}</h3><p>{LICS[exam][0]}</p></div>'
+                     f'<div class="b"><div><b>{LICS[exam][1]}</b><span>{f"{les} lessons, " if les else ""}{topics} topic pages, {n} questions. {cfg["pass"]} of {cfg["ex"]} passes.</span></div><i></i></div></a>')
         print(f"Built web/{exam}/ ({len(files)} files in the offline copy, version {version}).")
-    rest = [e for e in ["technician", "general", "extra"] if e not in WEB_EXAMS]
-    soon = f'<div class="soon small mute">Coming later: {" and ".join(e.capitalize() for e in rest)}.</div>' if rest else ""
-    write(os.path.join(WEB, "index.html"), HUB % {"bg": BG, "first": WEB_EXAMS[0], "cards": "\n".join(cards), "soon": soon})
+    tq = next(q for q in sitebuild.load(os.path.join(ROOT, "exams", "technician", "site", "pool.json"))["qs"] if q["id"] == TRY)
+    why = sitebuild.load(os.path.join(ROOT, "exams", "technician", "site", "hooks.json"))[TRY]
+    e = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
+    opts = "".join(f'<button class="opt" data-k="{k}"><span aria-hidden="true">{"ABCD"[n]}</span>{e(tq["a"][k])}</button>' for n, k in enumerate([1, 2, 0, 3]))
+    hub = open(os.path.join(SRC, "hub.html"), encoding="utf-8").read()
+    for k, v in {"cards": "\n".join(cards), "q": e(tq["q"]), "opts": opts, "exams": js(hubs), "ans": js({"c": tq["c"], "why": why})}.items():
+        hub = hub.replace("{{" + k + "}}", v)
+    write(os.path.join(WEB, "index.html"), hub)
     # host settings (Cloudflare Pages reads _headers): always check for a new service worker and app page
     write(os.path.join(WEB, "_headers"), "/*/sw.js\n  Cache-Control: no-cache\n/*/manifest.webmanifest\n  Cache-Control: no-cache\n")
     print("Built web/index.html. Commit web/ so the site updates.")
