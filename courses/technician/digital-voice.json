@@ -1,0 +1,183 @@
+{
+ "id": "digital-voice",
+ "minutes": 9,
+ "recap": [
+  "DMR fits two conversations on one 12.5 kHz channel by taking quick turns.",
+  "A talkgroup is an ID that sorts traffic, so you hear only your group. You join by entering its code.",
+  "A color code is the access code for a DMR repeater. The code plug is the file holding all these settings.",
+  "A D-STAR radio needs your call sign programmed in before you transmit.",
+  "In a linked network, what one repeater hears, all of them send."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Your voice as data",
+   "p": [
+    "So far your voice has been a smooth, wavy signal. Newer radios can turn it into numbers first, like a phone does. That is **digital voice**.",
+    "Several systems do this. The exam cares most about **DMR**, short for digital mobile radio, and asks once about **D-STAR**."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Two conversations, one channel",
+   "p": [
+    "DMR chops each voice into tiny pieces and gives the two conversations alternating turns, called time slots."
+   ],
+   "scene": "slots",
+   "goal": "Listen to each slot long enough to follow it.",
+   "after": "The radio switches turns so fast that nobody notices the gaps. Two chats now share the space of one. The proper name for taking turns like this is **time-multiplexing**."
+  },
+  {
+   "t": "pool",
+   "q": "T8D07",
+   "why": "Two voices, one 12.5 kHz channel, taking turns in time."
+  },
+  {
+   "t": "say",
+   "h": "Finding your people",
+   "p": [
+    "A busy DMR repeater carries many groups. You don't want to hear them all.",
+    "So each group has a number, called a **talkgroup**. Put the number for your state's group in your radio and you hear that group. The rest stays silent."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2B14",
+   "why": "An identifier that sorts the traffic. It isn't a club or an email list."
+  },
+  {
+   "t": "pool",
+   "q": "T2B07",
+   "why": "No sign-up. Put its ID in your radio."
+  },
+  {
+   "t": "pool",
+   "q": "T4B09",
+   "why": "The same idea asked another way: enter the group's code."
+  },
+  {
+   "t": "play",
+   "h": "Get into a DMR repeater",
+   "p": [
+    "This repeater needs two numbers before it will carry you. Despite the name, the color code is a number."
+   ],
+   "scene": "lock",
+   "goal": "Match the listing, then key up.",
+   "after": "The color code gets you into the repeater. The talkgroup decides who hears you.",
+   "cfg": {
+    "target": "DMR repeater",
+    "sheet": [
+     [
+      "Color code",
+      "7"
+     ],
+     [
+      "Talkgroup",
+      "3125, New York"
+     ]
+    ],
+    "dials": [
+     [
+      "Color code",
+      [
+       "1",
+       "4",
+       "7"
+      ],
+      2,
+      0,
+      "Wrong color code. The repeater won't open for you."
+     ],
+     [
+      "Talkgroup",
+      [
+       "91",
+       "3125",
+       "310"
+      ],
+      1,
+      0,
+      "You're in, but talking to a different group. Nobody you wanted can hear you."
+     ]
+    ],
+    "yes": "You are on the New York talkgroup."
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2B12",
+   "why": "Think of it as a door code for one repeater. It has nothing to do with colors."
+  },
+  {
+   "t": "say",
+   "h": "All those settings in one file",
+   "p": [
+    "Color codes, talkgroups, frequencies: that is a lot to type on a tiny keypad. So you set it up on a computer and load one file into the radio.",
+    "Hams call that file a **code plug**. The name is old. Radios once took a real plug with the settings in it."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T4B07",
+   "why": "A file of settings. There is no cable and no actual plug."
+  },
+  {
+   "t": "say",
+   "h": "D-STAR wants to know who you are",
+   "p": [
+    "**D-STAR** sends your call sign as data every time you press the button. So the radio needs it first. No call sign programmed, no transmitting."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T4B11",
+   "why": "Your call sign travels with every transmission."
+  },
+  {
+   "t": "play",
+   "h": "One voice, many repeaters",
+   "p": [
+    "Repeaters can be joined together. Whatever one of them hears, they all send."
+   ],
+   "scene": "path",
+   "goal": "Send a message through a linked network.",
+   "after": "Your handheld reached one repeater. The network took it to the rest.",
+   "cfg": {
+    "btn": "Talk",
+    "routes": [
+     {
+      "name": "Linked",
+      "nodes": [
+       [
+        "ht",
+        "You"
+       ],
+       [
+        "tower",
+        "Your town"
+       ],
+       [
+        "tower",
+        "Next county"
+       ],
+       [
+        "tower",
+        "The coast"
+       ],
+       [
+        "ht",
+        "Friend"
+       ]
+      ],
+      "note": "Every repeater on the network sends your voice at once."
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2B03",
+   "why": "Received by one, transmitted by all."
+  }
+ ]
+}

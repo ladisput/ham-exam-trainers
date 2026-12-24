@@ -1,0 +1,131 @@
+{
+ "id": "big-numbers",
+ "minutes": 6,
+ "recap": [
+  "Kilo is a thousand, mega is a million, giga is a billion.",
+  "Each step moves the decimal point three places.",
+  "Going to a bigger unit makes the number smaller.",
+  "It is written kHz and MHz: small k, big M, big H."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Same frequency, four ways to write it",
+   "p": [
+    "Your radio shows 146.520 MHz. Tap another unit to rewrite it."
+   ],
+   "scene": "units",
+   "goal": "Show this frequency in kilohertz (kHz).",
+   "after": "The frequency never changed. Only the decimal point moved, three places for each step.",
+   "cfg": {
+    "base": 146520000,
+    "units": [
+     [
+      "Hz",
+      0,
+      "hertz"
+     ],
+     [
+      "kHz",
+      3,
+      "kilohertz"
+     ],
+     [
+      "MHz",
+      6,
+      "megahertz"
+     ],
+     [
+      "GHz",
+      9,
+      "gigahertz"
+     ]
+    ],
+    "start": 2,
+    "goal": 1
+   }
+  },
+  {
+   "t": "say",
+   "h": "Three words for thousands",
+   "p": [
+    "Radio frequencies are huge numbers, so we shorten them."
+   ],
+   "table": [
+    [
+     "kilohertz",
+     "kHz",
+     "1,000 hertz"
+    ],
+    [
+     "megahertz",
+     "MHz",
+     "1,000,000 hertz"
+    ],
+    [
+     "gigahertz",
+     "GHz",
+     "1,000,000,000 hertz"
+    ]
+   ]
+  },
+  {
+   "t": "say",
+   "h": "Which way does the point move?",
+   "p": [
+    "Think of money. 5 dollars is 500 cents. A smaller unit needs a bigger number.",
+    "MHz to kHz goes to a smaller unit, so the number gets 1,000 times **bigger**. MHz to GHz goes to a bigger unit, so the number gets 1,000 times **smaller**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5B07",
+   "why": "To a smaller unit, so a bigger number: 3.525 x 1,000 = 3525 kHz."
+  },
+  {
+   "t": "pool",
+   "q": "T5B12",
+   "why": "To a bigger unit, so a smaller number: 28400 / 1,000 = 28.400 MHz."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "Your home Wi-Fi runs near 2.4 GHz. What is that in megahertz?",
+   "a": [
+    "240 MHz",
+    "2,400 MHz",
+    "24,000 MHz"
+   ],
+   "c": 1,
+   "why": "GHz to MHz is a smaller unit, so the number grows by 1,000: 2,400 MHz."
+  },
+  {
+   "t": "pool",
+   "q": "T5B13",
+   "why": "To a bigger unit: 2425 / 1,000 = 2.425 GHz."
+  },
+  {
+   "t": "pool",
+   "q": "T5B02",
+   "why": "1,500,000 / 1,000 = 1500 kHz. You could also write it as 1.5 MHz."
+  },
+  {
+   "t": "say",
+   "h": "Capital letters matter",
+   "p": [
+    "The H in Hz is always a capital, because it comes from a person's name, Hertz.",
+    "**M** is a capital because small m already means milli, a thousandth. Small **k** is just how kilo is written."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5C06",
+   "why": "Small k, capital H, small z."
+  },
+  {
+   "t": "pool",
+   "q": "T5C07",
+   "why": "Capital M, capital H, small z. A small m would mean a thousandth of a hertz."
+  }
+ ]
+}

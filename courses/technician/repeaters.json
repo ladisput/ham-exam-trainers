@@ -1,0 +1,114 @@
+{
+ "id": "repeaters",
+ "minutes": 8,
+ "recap": [
+  "Simplex is radio to radio on one frequency. A repeater hears you on one frequency and says it again on another.",
+  "The gap between a repeater's two frequencies is the offset: 600 kHz on 2 meters, 5 MHz on 70 centimeters.",
+  "If you can hear each other directly, use a simplex channel and leave the repeater free.",
+  "146.520 MHz is the 2 meter FM simplex calling frequency."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Over the hill",
+   "p": [
+    "A handheld reaches a few miles. A hill can cut that to nothing. Try both places and both ways of talking."
+   ],
+   "scene": "hill",
+   "goal": "Reach your friend when they are behind the hill.",
+   "after": "Up on the hill, the repeater can hear you both. It listens on one frequency and says everything again on another, usually with much more power than your handheld has."
+  },
+  {
+   "t": "say",
+   "h": "What a repeater is",
+   "p": [
+    "A **repeater** is a station that receives a signal and sends it out again at the same moment, on a different channel. Most sit somewhere high: a hill, a tower, a tall building.",
+    "It has to use two frequencies. If it sent and listened on the same one, it would only hear itself."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1F09",
+   "why": "Hears you on one channel, repeats you on another at the same time. A beacon only sends, and a remote control station is about how a station is operated."
+  },
+  {
+   "t": "play",
+   "h": "Find the repeater's ear",
+   "p": [
+    "This repeater sends on 146.940 and listens on 146.340. Your radio starts out sending and listening on 146.940."
+   ],
+   "scene": "offset",
+   "goal": "Set your offset so you send on the frequency the repeater listens to.",
+   "after": "Your radio does this for you. You tune to the repeater's output, 146.940, and it hops down 600 kHz each time you press the button.",
+   "cfg": {
+    "out": 146.94,
+    "off": -600,
+    "max": 1000,
+    "step": 100,
+    "px": 0.2
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2A07",
+   "why": "It is only a distance between two frequencies: the one the repeater sends on and the one it listens on."
+  },
+  {
+   "t": "pool",
+   "q": "T2A01",
+   "why": "The hop you just made: 600 kHz. It can go up or down depending on the repeater."
+  },
+  {
+   "t": "play",
+   "h": "Now on 70 centimeters",
+   "p": [
+    "Same idea, higher band. This repeater sends on 442.100 and listens on 447.100."
+   ],
+   "scene": "offset",
+   "goal": "Find this repeater's input.",
+   "after": "5 MHz this time. The 70 centimeter band is much roomier, so the two frequencies can sit farther apart.",
+   "cfg": {
+    "out": 442.1,
+    "off": 5000,
+    "max": 6000,
+    "step": 500,
+    "px": 0.034,
+    "mhz": 1
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2A03",
+   "why": "2 meters: 600 kHz. 70 centimeters: 5 MHz. The bigger band number in MHz gets the bigger offset."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You and a friend are in the same park, a mile apart. Which is the considerate choice?",
+   "a": [
+    "Use the repeater, so the signal is stronger",
+    "Talk directly on a simplex channel"
+   ],
+   "c": 1,
+   "why": "The repeater covers a whole county and only one person can use it at a time. If you can hear each other directly, leave it free."
+  },
+  {
+   "t": "pool",
+   "q": "T2B09",
+   "why": "Close enough to talk directly? Then the repeater stays open for people who need it."
+  },
+  {
+   "t": "say",
+   "h": "A place to meet",
+   "p": [
+    "If you don't know which channel anyone is on, you need a shared place to call. For FM simplex on 2 meters, the whole country uses **146.520 MHz**.",
+    "Call there, find someone, then move to another channel to chat so the next person can call."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2A02",
+   "why": "146.520 is on 2 meters. 446.000 is the same idea on 70 centimeters, which is why it's offered as a trap."
+  }
+ ]
+}

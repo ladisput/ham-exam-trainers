@@ -1,0 +1,85 @@
+{
+ "id": "radio-wave",
+ "minutes": 6,
+ "recap": [
+  "Radio waves travel at the speed of light: about 300,000,000 meters per second.",
+  "Every frequency travels at the same speed.",
+  "A radio wave is an electric field and a magnetic field, at right angles to each other."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You are in New York. Your friend is in Los Angeles, about 2,450 miles away. If your signal went straight there, how long would it take?",
+   "a": [
+    "About a second",
+    "About a tenth of a second",
+    "About a hundredth of a second"
+   ],
+   "c": 2,
+   "why": "It takes about 0.013 seconds. Radio waves are the fastest thing there is, because they are the same thing as light."
+  },
+  {
+   "t": "play",
+   "h": "One second, around the world",
+   "p": [
+    "Imagine a radio wave could follow the curve of the Earth. How many laps would it make in one second?"
+   ],
+   "scene": "lap",
+   "goal": "Send the signal and count the laps.",
+   "after": "About seven and a half trips around the planet in one second. That is the speed of light: roughly **300,000,000 meters per second**."
+  },
+  {
+   "t": "pool",
+   "q": "T3B04",
+   "why": "Radio waves and light are the same kind of wave, so they share a speed."
+  },
+  {
+   "t": "say",
+   "h": "Learn the number with its unit",
+   "p": [
+    "Say it as three hundred million **meters per second**. The exam offers the same digits with miles per hour attached, and that one is wrong."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3B11",
+   "why": "300,000,000 meters per second. Check the unit before you tap: meters, not miles."
+  },
+  {
+   "t": "play",
+   "h": "Which signal gets there first?",
+   "p": [
+    "Three signals leave together: 146 MHz, 440 MHz, and a 10,000 MHz microwave."
+   ],
+   "scene": "race",
+   "goal": "Pick the one you think wins, then start the race.",
+   "after": "A tie, every time. Higher frequencies ripple faster, but they don't travel faster."
+  },
+  {
+   "t": "pool",
+   "q": "T3B12",
+   "why": "In free space, every radio frequency travels at the speed of light."
+  },
+  {
+   "t": "play",
+   "h": "Look at a wave from the front",
+   "p": [
+    "A radio wave is made of two things traveling together: an **electric field** (blue) and a **magnetic field** (red)."
+   ],
+   "scene": "fields",
+   "goal": "Turn the wave until you are looking straight down its path.",
+   "after": "Seen from the front, the two fields make a perfect corner. That is a **right angle**, 90 degrees."
+  },
+  {
+   "t": "pool",
+   "q": "T3B03",
+   "why": "Electric and magnetic: that is where the word electromagnetic comes from."
+  },
+  {
+   "t": "pool",
+   "q": "T3B01",
+   "why": "The corner you just saw from the front: right angles."
+  }
+ ]
+}

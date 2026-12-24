@@ -1,0 +1,83 @@
+{
+ "id": "your-bands",
+ "minutes": 8,
+ "recap": [
+  "On HF, a Technician can use voice only on 10 meters, from 28.300 to 28.500 MHz.",
+  "The bottom 100 kHz of 6 meters and of 2 meters is for Morse only.",
+  "Above 50 MHz, some part of every ham band allows single sideband voice.",
+  "Automatic beacons on 10 meters sit between 28.200 and 28.300 MHz."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Your map",
+   "p": [
+    "Above 30 MHz, a Technician has every ham frequency there is. Below it, on HF, you get a few small slices.",
+    "It helps to see them."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Where can you talk?",
+   "p": [
+    "Pick a band, then tune through it."
+   ],
+   "scene": "bands",
+   "goal": "Find the voice section of the 10 meter band.",
+   "after": "From 28.300 to 28.500 MHz. That is the only HF voice space a Technician has, and on a good day it reaches across oceans."
+  },
+  {
+   "t": "pool",
+   "q": "T1B01",
+   "why": "28.3 to 28.5. The wrong answers are all nearby, so learn both ends."
+  },
+  {
+   "t": "pool",
+   "q": "T1B06",
+   "why": "You also have small Morse-only slices on 80, 40 and 15 meters. Voice is on 10 meters only."
+  },
+  {
+   "t": "say",
+   "h": "The other two bands you just saw",
+   "p": [
+    "Did you spot the thin strip at the bottom of 6 meters and 2 meters? Those are Morse only: **50.0 to 50.1** and **144.0 to 144.1 MHz**.",
+    "They are the quiet end of the band, where people chase very weak signals."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1B07",
+   "why": "The first tenth of a megahertz on 6 meters and on 2 meters."
+  },
+  {
+   "t": "say",
+   "h": "Listening for beacons",
+   "p": [
+    "Between 28.200 and 28.300, automatic stations send their call signs all day long. If you can hear one from Florida, then 10 meters is open to Florida right now."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1A06",
+   "why": "Just below your voice section: 28.200 to 28.300."
+  },
+  {
+   "t": "say",
+   "h": "Voice and data on higher bands",
+   "p": [
+    "**SSB** is a voice mode that reaches farther than FM. You'll meet it properly in unit 7. For now: on every ham band above 50 MHz, some section allows it.",
+    "The same goes for computer modes such as **FT8**. You can use those on 10, 6 and 2 meters."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1B10",
+   "why": "At least some part of all of them."
+  },
+  {
+   "t": "pool",
+   "q": "T1B05",
+   "why": "10, 6 and 2 meters all work, so it's all three."
+  }
+ ]
+}

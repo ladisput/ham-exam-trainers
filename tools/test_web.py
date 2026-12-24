@@ -25,6 +25,8 @@ async def main():
             for exam in web.WEB_EXAMS:
                 cfg = json.load(open(os.path.join(ROOT, "exams", exam, "exam.json")))
                 ctx = await b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+                # exams with a course open on it; these checks are about the practice side
+                await ctx.add_init_script(f"if(!localStorage.getItem({json.dumps(cfg['ls'])}))localStorage.setItem({json.dumps(cfg['ls'])},JSON.stringify({{course:{{tab:'practice'}}}}))")
                 pg = await ctx.new_page(); errs, outside = [], []
                 pg.on("pageerror", lambda e: errs.append(str(e)))
                 pg.on("request", lambda r: outside.append(r.url) if not r.url.startswith(BASE) else None)

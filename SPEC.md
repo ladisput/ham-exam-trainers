@@ -206,6 +206,26 @@ changes the other exams' sites, and two people can build different pages without
 Older widgets: each is a function in the `WIDGETS` registry in `app/template.html`: `WIDGETS[type](el, config, family)` fills
 the card `el`. A page whose widget type isn't built yet shows no widget card.
 
+## The course (approved 2026-12-24; units go live as they are finished)
+
+A guided path for someone who knows nothing: units, short lessons that mix teaching with questions, unit checkpoints, then the
+existing mock exams. An exam has a course when `courses/<exam>/_course.json` exists; only then does `site.py build` add `app/course/`.
+
+- `_course.json` is the map: `units` of `lessons` (`id`, `title`, `questions`, optional `page` = the family page offered at the end).
+  Every pool question is in exactly one lesson; `site.py check` enforces it. `preview` is the note shown on the course home.
+- `courses/<exam>/<lesson>.json` is a written lesson: `minutes`, `recap`, and `steps`, one idea per screen:
+  `say` (`h`, `p`, optional `formula` or `table`), `play` (a hands-on `scene` with a `goal` and an `after`), `ask` (`kind` guess or
+  check: our own question, labelled as not on the exam) and `pool` (a real exam question, `why` shown after answering).
+  A lesson must ask exactly its own map questions. `**bold**` is the only markup.
+- Scenes: `SCENES.name(el, done, step)` in `app/course/`, calling `done()` when the goal is met. `scenes-kit.js` has the shared
+  ones, set up from the step's `cfg` (the comment above each says what goes in it): `sort`, `talk`, `lock`, `path`, `gap`, `order`,
+  `wires`, `find` (parts of an exam figure), `cards`, `units`, `tri`. Try these first. `scenes-units.js` has the one-offs in unit
+  order, mostly a drawing function handed to `lab()`. A new one-off needs its winning moves in `tools/course_moves.json`.
+- Unlike family pages, lessons may use examples that aren't on the exam, as long as they are labelled.
+- A missed exam question comes back at the end of the lesson. Each lesson opens with up to two questions from earlier ones.
+- Progress is `P.course` inside the exam's normal saved progress; exam questions answered here also count toward readiness.
+- `tools/test_course.py` plays every written lesson at phone size, and reports overlapping or cut-off text in the pictures.
+
 ## Reference pages
 
 Look-up pages that are not part of the family system: no question links to them, no "Still confused?" button, no drill,

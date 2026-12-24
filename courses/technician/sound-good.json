@@ -1,0 +1,97 @@
+{
+ "id": "sound-good",
+ "minutes": 8,
+ "recap": [
+  "Too loud or too close to the microphone makes FM audio drop out. Back away a little.",
+  "An FM signal that is slightly off frequency sounds distorted.",
+  "RF getting back into the microphone cable also distorts audio. A clip-on ferrite choke stops it.",
+  "Scanning tunes through frequencies looking for activity."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "How close should you hold it?",
+   "p": [
+    "FM radio carries your voice by shifting its frequency back and forth. Louder voice, wider swing. There is a limit to how wide."
+   ],
+   "scene": "mic",
+   "goal": "Move the microphone until your voice stays under the limit.",
+   "after": "An inch or two past your lips is about right. Speak in a normal voice."
+  },
+  {
+   "t": "say",
+   "h": "The swing has a name",
+   "p": [
+    "How far your voice pushes the frequency is called **deviation**. Go too far and you are **over-deviating**. The other receiver can't follow, so the loudest bits of your words vanish.",
+    "More power won't fix it. Neither will talking louder."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2B05",
+   "why": "Loud peaks push the signal past the limit and the receiver loses them."
+  },
+  {
+   "t": "pool",
+   "q": "T7B01",
+   "why": "Quieter at the microphone means less deviation. Moving back is the easy way."
+  },
+  {
+   "t": "play",
+   "h": "Slightly off",
+   "p": [
+    "This time you are the one listening. Their signal is good, but your receiver isn't lined up with it."
+   ],
+   "scene": "fmoff",
+   "goal": "Tune until you are centered on their signal.",
+   "after": "FM needs the whole signal inside the window. Off to one side, you lose part of it and the voice turns harsh."
+  },
+  {
+   "t": "pool",
+   "q": "T4B04",
+   "why": "Pitch changes happen on single sideband, which comes later. Off-frequency FM just sounds rough."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Someone on the repeater says, \"You're all garbled today.\" How many possible causes can you already name?",
+   "a": [
+    "Only one: talking too loudly",
+    "At least three"
+   ],
+   "c": 1,
+   "why": "Too loud, off frequency, or simply standing in a bad spot where your signal barely reaches the repeater."
+  },
+  {
+   "t": "pool",
+   "q": "T7B10",
+   "why": "Every one of these garbles your audio. Try the easy fixes first: back off the microphone, then move."
+  },
+  {
+   "t": "say",
+   "h": "When your own signal sneaks back in",
+   "p": [
+    "Your antenna fills the air with radio energy, and the microphone cable can pick some of it up. That energy goes back into the radio and mangles your voice.",
+    "The fix is a **ferrite choke**, a small gray lump that clips around the cable. Radio energy has trouble getting past it. Your voice doesn't.",
+    "You already own some. It's the bump on many laptop and monitor cables."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7B11",
+   "why": "The ferrite blocks radio energy on the cable. Extra feed line and restarting the radio don't touch the cause."
+  },
+  {
+   "t": "say",
+   "h": "Finding someone to talk to",
+   "p": [
+    "You could step through channels by hand, or press **scan**. The radio runs through them for you and stops when it hears something."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T4B05",
+   "why": "It goes looking for activity. It doesn't measure anything about your antenna."
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "id": "press-to-talk",
+ "minutes": 7,
+ "recap": [
+  "A transceiver is a transmitter and a receiver in one box.",
+  "The push-to-talk button flips it from listening to sending.",
+  "Both radios have to be on the same frequency. You set it with the VFO knob or the keypad.",
+  "Putting your voice onto a steady radio signal is called modulation."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Hold the button and talk",
+   "p": [
+    "These are two handheld radios. The one on the left is yours."
+   ],
+   "scene": "ptt",
+   "goal": "Press and hold the red button for a moment, then let go.",
+   "after": "While you held the button, your radio was sending. When you let go, it went back to listening. It does one or the other, so people on the radio take turns."
+  },
+  {
+   "t": "say",
+   "h": "Two jobs, one box",
+   "p": [
+    "The part of a radio that sends is the **transmitter**. The part that listens is the **receiver**.",
+    "Nearly every ham radio has both inside, so it gets a combined name: a **transceiver**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7A02",
+   "why": "Transmitter + receiver = transceiver."
+  },
+  {
+   "t": "say",
+   "h": "What the button really does",
+   "p": [
+    "That button is called **PTT**, for push to talk. Pressing it connects one wire inside the radio to **ground**, the shared metal return path that everything in the radio connects back to.",
+    "The radio watches that wire. Wire grounded: send. Wire let go: listen."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7A07",
+   "why": "Grounding the PTT wire switches the radio from receive to transmit. That is all the button does."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Your friend is standing right beside you with a radio that is switched on and working. You talk, and they hear nothing. What is the most likely reason?",
+   "a": [
+    "Their radio is set to a different frequency",
+    "You are standing too close together",
+    "Radio only works outdoors"
+   ],
+   "c": 0,
+   "why": "A receiver only hears the frequency it is tuned to. Being close doesn't help if you are on different ones."
+  },
+  {
+   "t": "play",
+   "h": "Get on the same frequency",
+   "p": [
+    "Your friend is listening on 146.520. Your radio is somewhere else."
+   ],
+   "scene": "tune",
+   "goal": "Turn the dial until your radio matches your friend's: 146.520.",
+   "after": "Now they hear you. Both radios are on 146.520 MHz, and each one uses that one frequency to send and to listen."
+  },
+  {
+   "t": "say",
+   "h": "The name of that knob",
+   "p": [
+    "The circuit you were turning is the **VFO**, short for variable frequency oscillator. It sets the frequency the radio sends and listens on.",
+    "Many radios also have a keypad, so you can type the frequency in instead."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T4B02",
+   "why": "The knob you just turned, or the number keys."
+  },
+  {
+   "t": "pool",
+   "q": "T7A11",
+   "why": "Variable frequency oscillator: variable because you can change it. It sets where you send and where you listen."
+  },
+  {
+   "t": "say",
+   "h": "Radio to radio",
+   "p": [
+    "When both stations send and listen on the same frequency, with nothing in between, it is called **simplex**. It is the simple way to do it.",
+    "The other common way is through a repeater on a hilltop. That is where the next unit begins."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2A11",
+   "why": "Same frequency both ways = simplex."
+  },
+  {
+   "t": "play",
+   "h": "How your voice gets on board",
+   "p": [
+    "A radio signal on its own is just a steady ripple. It says nothing until your voice changes it."
+   ],
+   "scene": "voice",
+   "goal": "Tap Speak and watch the bottom line.",
+   "after": "The steady signal is called the **carrier**. Your voice reshapes it, and the radio at the other end reads the changes back into sound. That reshaping is **modulation**."
+  },
+  {
+   "t": "pool",
+   "q": "T7A08",
+   "why": "Speech changing a carrier = modulation."
+  }
+ ]
+}

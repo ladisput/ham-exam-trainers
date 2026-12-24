@@ -1,0 +1,114 @@
+{
+ "id": "never",
+ "minutes": 6,
+ "recap": [
+  "No broadcasting, which means sending to the general public.",
+  "No secret codes, except when controlling space stations or model craft.",
+  "No music, except when it comes along with a relayed spacecraft transmission.",
+  "No indecent or obscene language at all."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Allowed or not?",
+   "p": [],
+   "scene": "sort",
+   "goal": "Go with your gut. You'll find out why in a moment.",
+   "after": "Ham radio is for hams talking with hams. Once you see it that way, most of these rules explain themselves.",
+   "cfg": {
+    "hint": "The other pile, this time. Is it hams talking with hams, out in the open?",
+    "bins": [
+     [
+      "y",
+      "Allowed"
+     ],
+     [
+      "n",
+      "Not allowed"
+     ]
+    ],
+    "items": [
+     [
+      "Sending Morse code practice for learners",
+      "y"
+     ],
+     [
+      "Reading the news to your whole town",
+      "n"
+     ],
+     [
+      "Playing a song for a friend",
+      "n"
+     ],
+     [
+      "Announcing next week's radio club event",
+      "y"
+     ],
+     [
+      "Swearing",
+      "n"
+     ],
+     [
+      "Talking in a secret code",
+      "n"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "say",
+   "h": "Broadcasting",
+   "p": [
+    "**Broadcasting** means sending something out for the general public, like a music station does. Hams can't do it.",
+    "The test is who it's for. Code practice and club news go one way too, but they are for hams."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1D10",
+   "why": "The general public is the key phrase."
+  },
+  {
+   "t": "pool",
+   "q": "T1D02",
+   "why": "The other three go one way as well, but the rules allow them. Broadcasting is out."
+  },
+  {
+   "t": "say",
+   "h": "No secrets",
+   "p": [
+    "Anybody may listen to ham radio. That is part of how it stays honest. So you can't scramble a message to hide what it means.",
+    "There is one exception. If you are steering a satellite or a model plane, a stranger must not be able to take over. **Control commands** for those may be coded."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1D03",
+   "why": "Satellites and models only. Digital modes are fine because anyone can look up how they work."
+  },
+  {
+   "t": "say",
+   "h": "Music, with one strange exception",
+   "p": [
+    "No music, because that would drift into broadcasting. But hams are sometimes allowed to pass along transmissions from astronauts. If there is music playing in the spacecraft, you aren't in trouble."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1D04",
+   "why": "Look for the spacecraft. Time limits and frequencies have nothing to do with it."
+  },
+  {
+   "t": "say",
+   "h": "Keep it clean",
+   "p": [
+    "Children listen in. Indecent and obscene language is banned. There is no official list of words, so there's no loophole either."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1D06",
+   "why": "Any such language. The answers with lists are made up."
+  }
+ ]
+}

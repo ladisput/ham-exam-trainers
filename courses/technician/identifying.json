@@ -1,0 +1,131 @@
+{
+ "id": "identifying",
+ "minutes": 8,
+ "recap": [
+  "Say your call sign at least every 10 minutes, and at the end of the contact.",
+  "A nickname like \"Race Headquarters\" doesn't replace it.",
+  "On voice, identify in English, by voice or in Morse code.",
+  "Test transmissions need your call sign too. Controlling a model craft is the exception."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Stay legal for 25 minutes",
+   "p": [
+    "You are talking with a friend. Say your call sign before ten minutes go by."
+   ],
+   "scene": "idclock",
+   "goal": "Get through the whole chat without breaking the ten minute rule, then sign off.",
+   "after": "Two parts: every ten minutes, and once more at the end. Notice that nothing made you say it at the start."
+  },
+  {
+   "t": "pool",
+   "q": "T1F03",
+   "why": "Every 10 minutes **and** at the end. Saying it at the beginning is normal and friendly, but the rules don't ask for it."
+  },
+  {
+   "t": "say",
+   "h": "Nicknames don't count",
+   "p": [
+    "At a marathon, you might be known on the air as \"Race Headquarters\" or \"Mile 12\". These **tactical call signs** are useful, since people rotate and places don't.",
+    "Use them as much as you like. The ten minute rule runs underneath, with your real call sign."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1F02",
+   "why": "Same clock as always: 10 minutes, and at the end."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You hold a long conversation in Spanish. Is that allowed?",
+   "a": [
+    "Yes, but say your call sign in English",
+    "No, only English on the air"
+   ],
+   "c": 0,
+   "why": "Talk in any language you like. Only the identification has to be in English."
+  },
+  {
+   "t": "pool",
+   "q": "T1F04",
+   "why": "English, whatever language you're chatting in."
+  },
+  {
+   "t": "say",
+   "h": "Two ways to say it",
+   "p": [
+    "On voice, you usually just speak your call sign. You can also send it in Morse code, which is what many repeaters do. That is the beeping you hear now and then.",
+    "Remember that **phone** means voice, and **CW** means Morse code."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1F05",
+   "why": "Voice or Morse. \"Only phone\" is the trap."
+  },
+  {
+   "t": "say",
+   "h": "Adding a little extra",
+   "p": [
+    "Traveling? You can add where you are after your call sign. A ham from Alaska visiting the mid-Atlantic might write **KL7CC/W3**.",
+    "How do you say that slash out loud? \"Stroke\", \"slant\" or \"slash\". Take your pick."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1F06",
+   "why": "All three words mean the same mark: /."
+  },
+  {
+   "t": "play",
+   "h": "Does it need a call sign?",
+   "p": [],
+   "scene": "sort",
+   "goal": "Decide for each one.",
+   "after": "Nearly everything needs it, even a two second test. Model planes and cars are the odd one out.",
+   "cfg": {
+    "hint": "Is this one a remote control for a model?",
+    "bins": [
+     [
+      "y",
+      "Say your call sign"
+     ],
+     [
+      "n",
+      "No need"
+     ]
+    ],
+    "items": [
+     [
+      "Testing a new antenna for five seconds",
+      "y"
+     ],
+     [
+      "Steering a model airplane",
+      "n"
+     ],
+     [
+      "Whispering at very low power",
+      "y"
+     ],
+     [
+      "A dead carrier while you adjust the radio",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T1D11",
+   "why": "Model craft only. Short, quiet or silent transmissions still count."
+  },
+  {
+   "t": "pool",
+   "q": "T1D12",
+   "why": "No quiet hours, no calling the FCC. Just say who you are."
+  }
+ ]
+}

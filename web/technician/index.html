@@ -294,6 +294,125 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .circ .twppl{fill:none;stroke:var(--ink);stroke-width:2}.circ .twppl.off{stroke:var(--mute);opacity:.35;stroke-dasharray:3 3}.circ .twppl.hot{stroke:var(--blue);stroke-width:2.5}
 .circ .twcp{fill:var(--blue);opacity:.12;stroke:var(--blue);stroke-dasharray:4 3}.circ .twsky{fill:var(--blue);opacity:.08}
 /*TWC-END*/
+/* Course */
+.ctabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.ctabs button{border:0;background:none;border-radius:0;padding:0;font:600 19px/1 "Barlow Condensed",sans-serif;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.ctabs button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+.chero h1{font-size:clamp(36px,10vw,54px);line-height:1}
+.chero>p{font-size:17px;margin:12px 0 0;max-width:34em}
+.cdial{display:block;width:100%;height:auto;margin:14px 0 12px}
+.tk{stroke:var(--mute);stroke-width:1;fill:none}.tk.m{stroke:var(--ink);stroke-width:1.5}
+.cdial text{font:600 13px "Barlow Condensed",sans-serif;fill:var(--mute);text-anchor:middle}
+.cndl{stroke:var(--red);stroke-width:2.5;stroke-linecap:round}
+.cgo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;width:100%;min-height:72px;padding:12px 18px;text-align:left}
+.cgo span{font-size:14px;opacity:.85}.cgo b{font:600 23px/1.1 "Barlow Condensed",sans-serif}
+.cprev{font-size:15px;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--mute)}.cprev b{color:var(--ink)}
+.cprev+.card{margin-top:16px}
+.cunit{border-top:1px solid var(--line);margin-top:0}.cprev+.cunit,.sp+.cunit{margin-top:16px}
+.cunit summary{list-style:none;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start;padding:16px 0}
+.cunit summary::-webkit-details-marker{display:none}
+.cunit summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.cnum{font:700 30px/1 "Barlow Condensed",sans-serif;text-align:center}
+.cut b{display:block;font:600 23px/1.1 "Barlow Condensed",sans-serif}.cut span{font-size:15px;color:var(--mute);line-height:1.4;display:block;margin-top:3px}
+.cct{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:4px}
+/* the rail: one mark per lesson, like the ticks of the dial stood on end */
+.crail{list-style:none;margin:0 0 18px;padding:0 0 0 17px}
+.crail li{position:relative;border-left:2px solid var(--line);padding-left:27px}
+.crail li:before{content:"";position:absolute;left:-2px;top:27px;width:14px;height:2px;background:var(--mute)}
+.crail li>*{display:block;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:11px 8px;min-height:56px;line-height:1.3;font-weight:400}
+.crail b{display:block;font-weight:600;font-size:17px}.crail span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+.crail li.dn{border-color:var(--ok)}.crail li.dn:before{background:var(--ok);height:4px;top:26px}
+.crail li.cur:before{background:var(--red);height:4px;width:22px;top:26px}
+.crail li.soon b{color:var(--mute);font-weight:500}.crail li.soon:before{opacity:.5}
+.crail li.ck b{font:600 20px/1.2 "Barlow Condensed",sans-serif}
+.cfinal{border-top:1px solid var(--line);padding:18px 0 0}.cfinal b{font:600 23px/1.1 "Barlow Condensed",sans-serif}.cfinal p{margin:6px 0 0}
+.clink{border:0;background:none;padding:0;min-height:0;color:var(--blue);text-decoration:underline;font:inherit}
+.cbuilt{font-weight:600}
+/* lesson player */
+.cbar{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;align-items:center;gap:14px;margin:-16px 0 0;padding:max(10px,env(safe-area-inset-top)) 0 10px}
+.cx{border:0;background:none;padding:0;width:44px;margin-left:-14px;color:var(--mute);font-size:18px}
+.cprog{position:relative;flex:1;height:18px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid var(--ink);margin-right:4px}
+.cprog i{width:1px;height:7px;background:var(--mute)}.cprog i:nth-child(5n+1){height:12px;background:var(--ink)}
+.cprog u{position:absolute;bottom:-4px;width:3px;height:24px;margin-left:-1px;background:var(--red);border-radius:2px;transition:left .35s ease-out}
+.cstep{padding:14px 0 120px;font-size:18px;line-height:1.55}
+.cstep h2{font-size:clamp(30px,8vw,38px);margin:4px 0 10px;outline:none}.cstep .q{outline:none;font-size:21px;line-height:1.4;margin:0 0 18px}
+.cstep p{margin:0 0 12px}
+.cgoal{font-weight:600;border-left:4px solid var(--red);padding:1px 0 1px 12px;margin:16px 0!important}.cgoal.ok{border-color:var(--ok)}
+.ctag{font-size:14px;color:var(--mute);font-weight:500;display:flex;justify-content:space-between;gap:10px;margin-bottom:10px!important}.ctag.ex{color:var(--red);font-weight:600}.ctag span{color:var(--mute);font-weight:500}
+.cstep .opt{font-size:17px;padding:14px;margin-bottom:9px;align-items:center}
+.cafter{margin-top:14px}.cafter:empty{display:none}.cafter p:last-child{margin-bottom:0}
+.cform{font:700 clamp(34px,10vw,50px)/1.1 "Barlow Condensed",sans-serif;margin:22px 0;text-align:center}
+.ctab{width:100%;border-collapse:collapse;margin-top:18px}.ctab th,.ctab td{text-align:left;padding:11px 8px 11px 0;border-top:1px solid var(--line);font-size:16px;vertical-align:baseline}.ctab th{font:600 21px/1.2 "Barlow Condensed",sans-serif}.ctab td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.cfoot{position:fixed;left:0;right:0;bottom:0;z-index:3;background:var(--bg);border-top:1px solid var(--line);padding:10px max(4vw,14px) max(10px,env(safe-area-inset-bottom))}
+.cfoot[hidden]{display:none}.cfoot>div{max-width:692px;margin:0 auto;display:flex;gap:10px}
+.cfoot button{min-height:52px}.cback{flex:none;background:none}.cnext{flex:1;font-weight:600;line-height:1.2}
+.cend h1{margin:12px 0}.cend h3{margin:22px 0 8px}.cend ul{margin:0;padding-left:1.1em}.cend li{margin-bottom:7px}
+.cscore{font:600 24px/1 "Barlow Condensed",sans-serif;color:var(--red)}.cscore b{font-size:80px}.cscore.ok{color:var(--ok)}
+.clog{width:100%;border-collapse:collapse;font-size:15px;margin:24px 0 16px;background:var(--face)}.clog caption{text-align:left;font:600 20px/1 "Barlow Condensed",sans-serif;padding-bottom:8px}
+.clog th,.clog td{border:1px solid var(--line);padding:8px 10px;text-align:left}.clog th{font-weight:500;color:var(--mute);font-size:14px}.clog td:first-child,.clog td:last-child{white-space:nowrap}
+/* scenes */
+.cs{display:block;width:100%;height:auto;touch-action:pan-y}
+.cl{display:block;font-size:14px;color:var(--mute)}.cl input{display:block;width:100%;height:44px;margin:0;accent-color:var(--red)}
+.csay{min-height:1.6em;font-size:16px;text-align:center;color:var(--mute);margin:10px 0 0!important}
+.cbtn{display:block;width:100%;margin-top:10px;min-height:50px}
+.cbtn:disabled{opacity:.5}
+.ptt{display:block;margin:14px auto 0;width:150px;height:150px;border-radius:50%;border:6px solid var(--card);outline:1px solid var(--line);background:var(--red);color:light-dark(#fff,#1c0a06);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .08s}
+.ptt b{font:600 22px/1.1 "Barlow Condensed",sans-serif;pointer-events:none}.ptt.on{transform:scale(.94);filter:brightness(.88)}
+.hbody{fill:light-dark(#2a302d,#39413d)}.hant{stroke:light-dark(#2a302d,#59635e);stroke-width:6;stroke-linecap:round}.hscr{fill:light-dark(#cfd8bf,#a9b796)}.hfreq{font:700 13px "Barlow Condensed",sans-serif;fill:#151918;text-anchor:middle}.hgr{stroke:light-dark(#59635e,#1a1e1c);stroke-width:2.5;stroke-linecap:round}
+.hled{fill:#5b6460}[data-led=tx] .hled{fill:#ff5a40}[data-led=rx] .hled{fill:#5fdc80}.hname,.crow{font:500 13px Barlow,sans-serif;fill:var(--mute)}.hname{text-anchor:middle}.crow.mid{text-anchor:middle}
+.ring{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}.bb{fill:var(--card);stroke:var(--line)}.bt{font:500 14px Barlow,sans-serif;fill:var(--ink);text-anchor:middle}
+.vfo{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;margin:12px 0 4px}.vfo button{padding:0;font-size:24px;min-height:52px}
+.vscale{position:relative;height:52px;background:light-dark(#fcfcf9,#1a1e1c);border:1px solid var(--line);border-radius:10px;overflow:hidden}.vscale svg{width:100%;height:100%}.vscale i{position:absolute;left:50%;top:26px;bottom:0;width:3px;margin-left:-1.5px;background:var(--red);z-index:1}.vscale text{font:600 12px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
+.cok,.cbad,.cwv,.cvo,.cca,.cmo{fill:none;stroke-width:2.5;stroke-linejoin:round}.cok{stroke:var(--ok)}.cbad{stroke:var(--line)}.cwv{stroke:var(--blue)}.cvo{stroke:var(--red)}.cca{stroke:var(--mute);stroke-width:1.5}.cmo{stroke:var(--blue);stroke-width:1.8}
+.tok,.tbad{font:600 17px "Barlow Condensed",sans-serif;text-anchor:middle}.tok{fill:var(--ok)}.tbad{fill:var(--mute)}
+.cearth{fill:light-dark(#d5dfe9,#1f2b38);stroke:var(--blue);stroke-width:1.5}.cgrid{fill:none;stroke:var(--line);stroke-width:1.5}.corb{fill:none;stroke:var(--line);stroke-dasharray:3 6}.ctrail{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;opacity:.5}.cdot{fill:var(--red)}
+.cbig{font:700 46px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}.cfin{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 5}
+.cpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.cpick button{padding:10px 6px;line-height:1.25;min-height:50px}.cpick button b{display:block;font:600 21px/1.1 "Barlow Condensed",sans-serif}.cpick button span{font-size:14px;color:var(--mute)}.cpick .seen{border-color:var(--ok)}
+button.sel{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.cst{stroke-width:1.2;opacity:.45}.cst.e{stroke:var(--blue)}.cst.m{stroke:var(--red)}.cfe,.cfm{fill:none;stroke-width:3}.cfe{stroke:var(--blue)}.cfm{stroke:var(--red)}.cax{stroke:var(--mute);stroke-width:1.5}.crt{fill:none;stroke:var(--ok);stroke-width:2.5}
+.cbr{fill:none;stroke:var(--ink);stroke-width:1.5}.cbr.hit{stroke:var(--ok);stroke-width:3}.cgr{stroke:var(--mute);stroke-width:1.5}.cman{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none}.cman circle{fill:var(--ink)}
+.cread{text-align:center;font-size:16px}.cread b{font:700 42px/1 "Barlow Condensed",sans-serif}.cread2{display:flex;justify-content:space-between;margin:4px 0 6px}.cread2 p{margin:0;font-size:16px}.cread2 b{font:700 36px/1 "Barlow Condensed",sans-serif}
+.cdisp{background:light-dark(#cfd8bf,#a9b796);color:#151918;border-radius:10px;padding:18px 16px;display:flex;justify-content:flex-end;align-items:baseline;gap:10px;margin-bottom:12px}.cdisp b{font:700 clamp(36px,11.5vw,54px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.cdisp span{font:600 22px/1 "Barlow Condensed",sans-serif}
+.cunits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cunits button{padding:0;font-weight:600;min-height:52px}.cends{display:flex;justify-content:space-between;gap:20px;font-size:14px;line-height:1.35;color:var(--mute);margin-top:8px}.cends span{max-width:9em}.cends span:last-child{text-align:right}
+.cz{fill:var(--card);stroke:var(--line)}.cz.on{fill:var(--face);stroke:var(--mute)}.czn{font:600 15px "Barlow Condensed",sans-serif;fill:var(--mute);text-anchor:middle}.czn.on{fill:var(--ink)}.cust{fill:var(--mute);opacity:.45}.cham{fill:var(--blue);opacity:.75}.cust.on,.cham.on{opacity:1}
+.cwho{min-height:92px;padding:4px 0 8px;line-height:1.3}.cwho em{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}.cwho b{display:block;margin-top:8px}.cwho.ham b{color:var(--blue)}.cwho span{font-size:16px;color:var(--mute)}
+.cbins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cbins button{padding:12px 4px;line-height:1.25;min-height:104px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:1;color:var(--ink)}.cbins b{font:600 23px/1.1 "Barlow Condensed",sans-serif}.cbins span{font-size:14px;color:var(--mute)}.cbins i{font-style:normal;font-size:14px;color:var(--ok);font-weight:600}.cbins .no{animation:cno .3s}
+@keyframes cno{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.cstn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:236px;font-size:16px}.cstn p:last-child{margin:0}.cver{font:600 25px/1.1 "Barlow Condensed",sans-serif}.cver.ok{color:var(--ok)}.cver.no{color:var(--red)}
+.cstn dl{display:grid;grid-template-columns:6.4em 1fr;gap:5px 8px;margin:0 0 12px}.cstn dt{color:var(--mute)}.cstn dd{margin:0;font-weight:500}
+@media(prefers-reduced-motion:reduce){.cprog u,.ptt{transition:none}.cbins .no{animation:none}}
+/* scenes: shared kit */
+.cs+.csay{margin:6px 0 10px!important;min-height:3.1em;display:flex;align-items:center;justify-content:center}
+.cl .cv{float:right;font:600 19px/1 "Barlow Condensed",sans-serif;color:var(--ink)}.cll{margin:12px 0 5px!important}
+.cseg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin-bottom:12px}.cseg button{padding:6px 4px;font-size:16px;line-height:1.2;min-height:50px}
+.cln{fill:none;stroke:var(--line);stroke-width:2.5}.k5{stroke-width:5;stroke-linecap:round}.cxx{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round}
+.cbk{fill:light-dark(#d3d8cd,#262c29)}.cfl{fill:var(--blue)}.cfl.r{fill:var(--red)}.cfl.g{fill:var(--ok)}.cfl.m{fill:var(--mute)}
+.cl1{fill:none;stroke:light-dark(#2a302d,#8a958f);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}.cl1.k5{stroke-width:5}.cl2{stroke:light-dark(#59635e,#1a1e1c);stroke-width:2}.cl3{fill:none;stroke:light-dark(#cfd8bf,#a9b796);stroke-width:2.4}
+.cf1{fill:light-dark(#2a302d,#39413d)}.cf2{fill:light-dark(#cfd8bf,#a9b796)}.cf3{fill:light-dark(#6c7772,#1a1e1c)}.cf4{fill:light-dark(#d5dfe9,#1f2b38);stroke:var(--blue);stroke-width:2}.cf5{fill:#5fdc80}.cf6{fill:light-dark(#2a302d,#8a958f)}
+.cland{fill:light-dark(#c3cab9,#232a26)}.csea{fill:light-dark(#d5dfe9,#1f2b38)}.cpg{fill:var(--bg)}
+.cdisp.cw{min-height:96px;justify-content:center;align-items:center;text-align:center}.cdisp.cw b{font-size:26px;line-height:1.15}
+.cbins.n2{grid-template-columns:1fr 1fr}.cbins.n4{grid-template-columns:1fr 1fr}.cbins i{min-height:1.2em}.cbins.n2 button,.cbins.n4 button{min-height:88px}
+.no{animation:cno .3s}
+.ctalk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;min-height:150px}.ctf{font:600 17px/1 "Barlow Condensed",sans-serif;color:var(--mute);margin:0 0 10px!important}
+.ctl p{max-width:88%;width:fit-content;background:var(--bg);border-radius:10px;padding:8px 12px;margin:0 0 8px;font-size:16px;line-height:1.4}.ctl p.me{margin-left:auto;background:light-dark(#d5dfe9,#1f2b38)}.ctl span{display:block;font-size:13px;color:var(--mute)}
+.ctab.csheet{margin:4px 0 6px}.ctab.csheet th,.ctab.csheet td{padding:7px 0}
+.cgp{fill:var(--card);stroke:var(--mute);stroke-width:2}.cgp.ok{fill:var(--ok);stroke:var(--ok)}.cgp.no{fill:var(--red);stroke:var(--red)}.cgt{font:600 16px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}.cgt.on{fill:light-dark(#fff,#111413)}
+.cord{list-style:none;margin:0 0 12px;padding:0;counter-reset:o}.cord li{counter-increment:o;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;border-top:1px solid var(--line);padding:9px 0;min-height:46px;font-size:16px}.cord li:before{content:counter(o);font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--mute);width:22px}.cord li.nx:before{color:var(--red)}.cord li.in:before{color:var(--ok)}.cord span{color:var(--mute);font-size:15px}
+.cchips{display:flex;flex-wrap:wrap;gap:8px}.cchips button{flex:1 1 44%;min-height:50px;font-size:16px;line-height:1.2}
+.cwire{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px}.cwire svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cwire>div{display:flex;flex-direction:column;gap:10px}.cwire p{margin:0;font-size:14px;color:var(--mute)}.cwire button{min-height:62px;padding:6px 8px;font-size:16px;line-height:1.2}.cwire .dn{border-color:var(--ok);opacity:1;color:var(--ink)}
+.cfind{font-size:18px;margin:0 0 10px!important}.cfind b{font:600 25px/1.1 "Barlow Condensed",sans-serif}.cfind span{display:block;font-size:16px;color:var(--mute)}
+.cfig{position:relative}.cfig button{position:absolute;width:46px;height:46px;min-height:0;margin:-23px 0 0 -23px;padding:0;border-radius:50%;border:2px dashed #1d5a93;background:#1d5a9318}.cfig button.ok{border:3px solid #1c7a43;background:#1c7a4322;opacity:1}
+.cpick.n2,.cpick.n4{grid-template-columns:1fr 1fr}.cstn.sm{min-height:170px}
+.ctg{fill:var(--card);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.ctr,.ctq{font:700 52px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}.ctq{font-size:34px;fill:light-dark(#fff,#111413)}
+.cnum2{font:700 30px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}.cnum2.r{fill:var(--red)}.cnum2.g{fill:var(--ok)}.cnum2.l{text-anchor:start}.crow.l{text-anchor:start}.crow.e{text-anchor:end}
+/* scenes: units 2 to 4 */
+.cnum3{font:700 21px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}.tok.l,.tbad.l{text-anchor:start}
+.cbd{fill:none;stroke:var(--red);stroke-width:2.3;stroke-linejoin:round}.cwin{fill:light-dark(#1d5a9318,#7ab2ea22);stroke:var(--blue);stroke-width:1.5}
+.cslt{font:600 13px "Barlow Condensed",sans-serif;fill:light-dark(#fff,#111413);text-anchor:middle}.cplate{font:700 46px "Barlow Condensed",sans-serif;fill:light-dark(#e6e9e1,#e6e9e1);text-anchor:middle;letter-spacing:.06em}
+.cbo{fill:light-dark(#1c7a4320,#5fc58822)}.cbx{fill:light-dark(#b8321f1c,#ff7a6322)}
+.cl .cspi{height:54px;font:600 26px "Barlow Condensed",sans-serif;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-top:6px;text-transform:uppercase}
+.cspl{min-height:200px;margin-top:12px;columns:2}.cspl p{margin:0 0 6px;font-size:18px;break-inside:avoid}.cspl b{display:inline-block;width:1.4em;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.cbins .all{justify-content:flex-start;align-items:flex-start;text-align:left;padding:12px 10px}.cbins .all u{display:block;text-decoration:none;font-weight:400;font-size:14px;line-height:1.35;color:var(--ink);padding:6px 0;border-top:1px solid var(--line)}.cbins .all i{width:100%;margin-top:6px}
 </style>
 </head>
 <body style="--call-size:20px;--call-w:8.2em">
@@ -310,7 +429,7 @@ let R=null,view='home';
 let FAM={},FAMDOC={},QFAM={},famOpen=null,famPushed=false,famPrev='',famScroll=0;
 let REF={},REFDOC={};
 /* Exam settings: filled in from exams/<exam>/exam.json by tools/site.py build. */
-const CFG={"title": "Technician Class Trainer", "heading": "Technician class trainer", "element": "Element 2 · 2026–2030 pool", "source": "NCVEC 2026–2030 Element 2 pool, public domain, Feb 19, 2026 revision (in effect July 1, 2026 through June 30, 2030).", "letter": "T", "ex": 35, "pass": 26, "ls": "tech-trainer-v1", "callSize": "20px", "short": "Tech Trainer", "callWidth": "8.2em", "web": true};
+const CFG={"title": "Technician Class Trainer", "heading": "Technician class trainer", "element": "Element 2 · 2026–2030 pool", "source": "NCVEC 2026–2030 Element 2 pool, public domain, Feb 19, 2026 revision (in effect July 1, 2026 through June 30, 2030).", "letter": "T", "ex": 35, "pass": 26, "ls": "tech-trainer-v1", "callSize": "20px", "short": "Tech Trainer", "callWidth": "8.2em", "web": true, "course": true};
 const LS=CFG.ls,EX=CFG.ex,PASS=CFG.pass;
 let db=null,docRef=null,saving=false,dirty=false,saveT=null,syncNote='';
 
@@ -368,6 +487,7 @@ function installTip(){
 }
 function nextBand(){return BANDS.find(b=>rd(bandQs(b))<.8)}
 function home(){
+  if(CFG.course&&COURSE.home())return;
   view='home';R=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);
   const o=odds(),nb=nextBand(),hooksN=Object.keys(HOOKS).length,lastEx=P.exams[P.exams.length-1];
   app.innerHTML=`<div class="top"><div><h1>${esc(CFG.heading)}</h1><p class="mute small" style="margin:6px 0 0">${esc(CFG.element)} · ${POOL.qs.length} questions</p></div>
@@ -394,6 +514,7 @@ function home(){
   <p class="small mute" id="bkmsg"></p>
   <p class="small mute">Questions: ${esc(CFG.source)} Study notes written for ${hooksN} of ${POOL.qs.length} questions so far.</p>
   <button id="reset" style="color:var(--red)">Reset all progress</button></details>`;
+  if(CFG.course)COURSE.tabs();
   $('#call').oninput=e=>{P.call=e.target.value.toUpperCase();save()};
   $('#exam').onclick=startExam;
   app.querySelectorAll('.band[data-b]').forEach(el=>el.onclick=()=>{location.hash='band-'+el.dataset.b});
@@ -5337,6 +5458,512 @@ async function showFam(id){
 /* ---- Reference pages ----
    Look-up pages that are not tied to any question (no "Still confused?" button, no drill). references/_index.json lists them;
    each page is references/<id>.json with a `kind`; REFS[kind](doc) returns its cards. Shown in #fam like a family page. */
+/* Course scenes: the hands-on pictures inside lessons. SCENES[name](el, done, step) fills el and calls done() once the learner has
+   done what the step's `goal` asks; it returns a function that stops any animation. Colours come from the page's CSS variables. */
+const SCENES={};
+const cLoop=f=>{let id,on=true,t0=performance.now(),last=t0;const go=t=>{if(!on)return;f((t-t0)/1000,Math.min(.05,(t-last)/1000));last=t;id=requestAnimationFrame(go)};id=requestAnimationFrame(go);return()=>{on=false;cancelAnimationFrame(id)}};
+const cPath=p=>'M'+p.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L');
+/* a handheld radio, 58 wide, standing on y=176; led: off | tx | rx */
+const cHT=(x,name,f,id)=>`<g id="${id}" class="ht"><path d="M${x+11} 92 V38" class="hant"/><rect x="${x}" y="90" width="58" height="86" rx="8" class="hbody"/><circle cx="${x+46}" cy="98" r="3.5" class="hled"/>
+<rect x="${x+7}" y="104" width="44" height="19" rx="3" class="hscr"/><text x="${x+29}" y="118" class="hfreq">${f}</text>${[0,1,2,3].map(i=>`<path d="M${x+14} ${134+i*8} H${x+44}" class="hgr"/>`).join('')}<text x="${x+29}" y="193" class="hname">${name}</text></g>`;
+const cLed=(el,id,s)=>{el.querySelector('#'+id).dataset.led=s};
+
+SCENES.ptt=(el,done)=>{
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 200" role="img" aria-label="Two handheld radios, yours on the left and your friend's on the right"><g class="wv"></g>${cHT(26,'You','146.520','ha')}${cHT(256,'Friend','146.520','hb')}
+  <g class="bub" style="display:none"><rect class="bb" x="110" y="104" width="120" height="34" rx="9"/><text class="bt" x="170" y="126"></text></g></svg>
+  <button class="ptt" aria-label="Push to talk. Press and hold."><b>Hold to talk</b></button><p class="csay" aria-live="polite">Listening</p>`;
+  const b=el.querySelector('.ptt'),say=el.querySelector('.csay'),wv=el.querySelector('.wv'),bub=el.querySelector('.bub'),bt=el.querySelector('.bt');
+  let tx=0,held=0,from=null,reply=null,ok=false;const rings=[];
+  const talk=(t)=>{bub.style.display=t?'':'none';bt.textContent=t||''};
+  const down=e=>{e.preventDefault();if(tx||from==='b')return;tx=performance.now();clearTimeout(reply);from='a';b.classList.add('on');b.firstChild.textContent='On the air';cLed(el,'ha','tx');cLed(el,'hb','rx');say.textContent='Sending. Your friend is listening.';talk('"Hello, hello"')};
+  const up=()=>{if(!tx)return;held=performance.now()-tx;tx=0;from=null;b.classList.remove('on');b.firstChild.textContent='Hold to talk';cLed(el,'ha','');cLed(el,'hb','');talk('');
+    if(held<500){say.textContent='That was quick. Hold it down a bit longer.';return}
+    say.textContent='Back to listening.';
+    reply=setTimeout(()=>{from='b';cLed(el,'hb','tx');cLed(el,'ha','rx');talk('"Loud and clear!"');say.textContent='Your friend is sending. You are listening.';
+      reply=setTimeout(()=>{from=null;cLed(el,'ha','');cLed(el,'hb','');talk('');say.textContent='Listening';if(!ok){ok=true;done()}},1700)},500)};
+  b.addEventListener('pointerdown',e=>{try{b.setPointerCapture(e.pointerId)}catch(x){}down(e)});['pointerup','pointercancel','lostpointercapture','blur'].forEach(n=>b.addEventListener(n,up));
+  b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)down(e);else if(e.key===' '||e.key==='Enter')e.preventDefault()});b.addEventListener('keyup',up);b.addEventListener('contextmenu',e=>e.preventDefault());
+  let next=0;const stop=cLoop((t,dt)=>{if(from&&t>next){rings.push({r:6,b:from==='b'});next=t+.28}
+    rings.forEach(o=>o.r+=dt*150);while(rings.length&&rings[0].r>250)rings.shift();
+    wv.innerHTML=rings.map(o=>`<path d="${o.b?`M${267-o.r*.94} ${38-o.r*.34}A${o.r} ${o.r} 0 0 0 ${267-o.r*.94} ${38+o.r*.34}`:`M${37+o.r*.94} ${38-o.r*.34}A${o.r} ${o.r} 0 0 1 ${37+o.r*.94} ${38+o.r*.34}`}" class="ring" style="opacity:${Math.max(0,1-o.r/250)}"/>`).join('')});
+  return()=>{stop();clearTimeout(reply)};
+};
+
+SCENES.tune=(el,done)=>{
+  let f=146.58,ok=false,tm;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 200" role="img" aria-label="Your radio and your friend's radio">${cHT(26,'You','146.580','ha')}${cHT(256,'Friend','146.520','hb')}<g class="tn"></g></svg>
+  <div class="vfo"><button data-d="-1" aria-label="Down 20 kilohertz">−</button><div class="vscale" aria-hidden="true"><i></i><svg viewBox="0 0 240 44" preserveAspectRatio="xMidYMid slice"></svg></div><button data-d="1" aria-label="Up 20 kilohertz">+</button></div>
+  <label class="cl">Tuning dial<input type="range" min="146400" max="146640" step="20" value="146580"></label><p class="csay" aria-live="polite"></p>`;
+  const inp=el.querySelector('input'),say=el.querySelector('.csay'),tn=el.querySelector('.tn'),sc=el.querySelector('.vscale svg');
+  const draw=()=>{const k=+inp.value;f=k/1000;el.querySelector('#ha .hfreq').textContent=f.toFixed(3);const on=k===146520;
+    let g='';for(let q=146340;q<=146700;q+=5){const x=120+(q-k)*2.2;if(x<-20||x>260)continue;const M=q%20===0;g+=`<path d="M${x} 44V${M?26:35}" class="tk${M?' m':''}"/>`+(M&&q%40===0?`<text x="${x}" y="18">${(q/1000).toFixed(2)}</text>`:'')}
+    sc.innerHTML=g;cLed(el,'ha','tx');cLed(el,'hb',on?'rx':'');
+    const y=62,p=[];for(let x=74;x<=244;x+=2)p.push([x,y+(on?7:5)*Math.sin((x-74)/(on?6:6-(k-146520)/60))]);
+    tn.innerHTML=`<path d="${cPath(p)}" class="${on?'cok':'cbad'}"/><text x="170" y="98" class="${on?'tok':'tbad'}">${on?'They hear you':'Nothing heard'}</text>`;
+    say.textContent=on?'Matched.':`You are ${Math.abs(k-146520)} kHz too ${k>146520?'high':'low'}.`;
+    clearTimeout(tm);if(on&&!ok)tm=setTimeout(()=>{ok=true;done()},500)};
+  inp.oninput=draw;el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{inp.value=+inp.value+20*b.dataset.d;draw()});draw();
+  return()=>clearTimeout(tm);
+};
+
+SCENES.voice=(el,done)=>{
+  let on=false,ok=false,lvl=0,ph=0,tm;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 190" role="img" aria-label="Your voice, the steady carrier, and the two combined">
+  ${[['Your voice',10],['Carrier',70],['What you send',130]].map(([t,y])=>`<text x="8" y="${y+8}" class="crow">${t}</text>`).join('')}<path class="cA cvo"/><path class="cB cca"/><path class="cC cmo"/></svg><button class="pri cbtn">Speak</button>`;
+  const q=s=>el.querySelector(s),b=q('.cbtn');
+  b.onclick=()=>{on=!on;b.textContent=on?'Stop':'Speak';if(on&&!ok)tm=setTimeout(()=>{ok=true;done()},1300)};
+  const stop=cLoop((t,dt)=>{lvl+=((on?1:0)-lvl)*Math.min(1,dt*6);const v=x=>lvl*(Math.sin(x*.035-t*2.2)*.7+Math.sin(x*.071-t*3.1)*.3);
+    const A=[],B=[],C=[];let p=0;for(let x=6;x<=334;x+=1.2){const s=v(x);A.push([x,38-15*s]);B.push([x,98-13*Math.sin(x*.42-t*4)]);p+=1.2*(.42+.27*s);C.push([x,158-13*Math.sin(p-t*4)])}
+    q('.cA').setAttribute('d',cPath(A));q('.cB').setAttribute('d',cPath(B));q('.cC').setAttribute('d',cPath(C))});
+  return()=>{stop();clearTimeout(tm)};
+};
+
+SCENES.lap=(el,done)=>{
+  let st=0,run=false,ok=false;const D=6;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 210" role="img" aria-label="A signal circling the Earth"><circle cx="120" cy="105" r="62" class="cearth"/><path d="M120 43a30 62 0 0 0 0 124a30 62 0 0 0 0-124M58 105H182M66 74H174M66 136H174" class="cgrid"/><circle cx="120" cy="105" r="82" class="corb"/><path class="ctrail"/><circle r="7" class="cdot" cx="120" cy="23"/>
+  <text x="280" y="78" class="cbig lapn">0.0</text><text x="280" y="96" class="crow mid">laps</text><text x="280" y="150" class="cbig sec">0.00</text><text x="280" y="168" class="crow mid">seconds</text></svg><button class="pri cbtn">Send the signal</button><p class="csay">Shown six times slower than real life.</p>`;
+  const q=s=>el.querySelector(s),b=q('.cbtn');b.onclick=()=>{st=performance.now();run=true;b.disabled=true};
+  const pt=a=>[120+82*Math.sin(a),105-82*Math.cos(a)];
+  const stop=cLoop(()=>{if(!run)return;const s=Math.min(1,(performance.now()-st)/1000/D),L=7.5*s,a=L*2*Math.PI,[x,y]=pt(a),dot=q('.cdot');dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+    const tr=[];for(let k=Math.max(0,a-1.4);k<=a;k+=.1)tr.push(pt(k));if(tr.length>1)q('.ctrail').setAttribute('d',cPath(tr));q('.lapn').textContent=L.toFixed(1);q('.sec').textContent=s.toFixed(2);
+    if(s===1){run=false;b.disabled=false;b.textContent='Send it again';if(!ok){ok=true;done()}}});
+  return stop;
+};
+
+SCENES.race=(el,done)=>{
+  let pickd=null,st=0,run=false,ok=false;const F=[['146 MHz',.13],['440 MHz',.3],['10,000 MHz',.95]];
+  el.innerHTML=`<div class="cpick" role="group" aria-label="Pick a winner">${F.map((f,i)=>`<button data-i="${i}" aria-pressed="false">${f[0]}</button>`).join('')}</div><svg class="cs" viewBox="0 0 340 150" role="img" aria-label="Three signals racing to a finish line"><path d="M318 8V142" class="cfin"/>${F.map((f,i)=>`<path d="M10 ${28+i*46}H318" class="cgrid"/><path class="cr${i} cwv"/><circle r="6" cx="10" cy="${28+i*46}" class="cdot d${i}"/>`).join('')}</svg><button class="pri cbtn" disabled>Start the race</button><p class="csay" aria-live="polite"></p>`;
+  const q=s=>el.querySelector(s),b=q('.cbtn');el.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{pickd=+x.dataset.i;el.querySelectorAll('[data-i]').forEach(z=>{z.classList.toggle('sel',z===x);z.setAttribute('aria-pressed',z===x)});if(!run)b.disabled=false});
+  b.onclick=()=>{st=performance.now();run=true;b.disabled=true;q('.csay').textContent=''};
+  return cLoop(()=>{if(!run)return;const s=Math.min(1,(performance.now()-st)/2600),X=10+308*s;F.forEach((f,i)=>{const p=[];for(let x=10;x<=X;x+=1)p.push([x,28+i*46-11*Math.sin((x-10)*f[1])]);if(p.length>1)q('.cr'+i).setAttribute('d',cPath(p));q('.d'+i).setAttribute('cx',X)});
+    if(s===1){run=false;b.disabled=false;b.textContent='Race again';q('.csay').textContent='All three cross the line together.';if(!ok){ok=true;done()}}});
+};
+
+SCENES.fields=(el,done)=>{
+  let ok=false;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 210" role="img" aria-label="Electric and magnetic fields of a wave"></svg><label class="cl">Turn the wave<input type="range" min="0" max="100" value="0" aria-label="Turn the wave: 0 is from the side, 100 is from the front"></label><p class="csay" aria-live="polite"></p>`;
+  const s=el.querySelector('svg'),inp=el.querySelector('input');
+  const draw=()=>{const k=inp.value/100,a=(28+62*k)*Math.PI/180,e=(20*(1-k))*Math.PI/180;
+    const P=(x,y,z)=>{const X=z*Math.cos(a)+x*Math.sin(a),d=-z*Math.sin(a)+x*Math.cos(a);return[170+X,105-(y*Math.cos(e)-d*Math.sin(e))]};
+    const E=[],B=[];let g='',A=58;for(let z=-170;z<=170;z+=4){const w=Math.sin(z/27);E.push(P(0,A*w,z));B.push(P(A*w,0,z));if(z%12===-2||z%12===10){const o=P(0,0,z),u=P(0,A*w,z),v=P(A*w,0,z);g+=`<path d="M${o}L${u}" class="cst e"/><path d="M${o}L${v}" class="cst m"/>`}}
+    g+=`<path d="${cPath([P(0,0,-185),P(0,0,185)])}" class="cax"/><path d="${cPath(B)}" class="cfm"/><path d="${cPath(E)}" class="cfe"/>`;
+    if(k>.93){g+=`<path d="M170 91H184V105" class="crt"/><text x="190" y="88" class="tok" style="text-anchor:start">90°</text>`}
+    g+=`<text x="10" y="18" class="crow" style="fill:var(--blue)">electric</text><text x="10" y="36" class="crow" style="fill:var(--red)">magnetic</text>`;
+    s.innerHTML=g;el.querySelector('.csay').textContent=k>.93?'Straight on.':k>.5?'Keep turning.':'Seen from the side.';if(k>.93&&!ok){ok=true;done()}};
+  inp.oninput=draw;draw();
+};
+
+SCENES.cycle=(el,done)=>{
+  let f=1,ph=0,ok=false,tm;const H=[];
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 150" role="img" aria-label="A dot moving up and down, drawing a wave"><path d="M8 75H332" class="cgrid"/><path d="M60 128H300M60 123V133M300 123V133" class="cbr"/><text x="180" y="146" class="crow mid">one second</text><path class="cwv tr"/><circle r="9" cx="300" class="cdot"/></svg>
+  <p class="cread"><b class="fv">1</b> <span>cycle per second</span></p><label class="cl">Speed<input type="range" min="1" max="6" step="1" value="1"></label>`;
+  const q=s=>el.querySelector(s),inp=q('input');inp.oninput=()=>{f=+inp.value;q('.fv').textContent=f;q('.cread span').textContent=f===1?'cycle per second':'cycles per second';clearTimeout(tm);if(f===3&&!ok)tm=setTimeout(()=>{ok=true;done()},1300)};
+  const stop=cLoop((t,dt)=>{ph+=dt*f*2*Math.PI;H.push([t,Math.sin(ph)]);while(H[0]&&t-H[0][0]>1.25)H.shift();const y=75-42*Math.sin(ph);q('.cdot').setAttribute('cy',y);if(H.length>1)q('.tr').setAttribute('d',cPath(H.map(h=>[300-(t-h[0])*240,75-42*h[1]])))});
+  return()=>{stop();clearTimeout(tm)};
+};
+
+SCENES.ruler=(el,done)=>{
+  let ok=false,tm;const S=28,lo=28,hi=450; // 28 drawing units per metre, so the person (1.83 m) is to scale
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 172" role="img"></svg><div class="cread2"><p><b class="fv"></b> MHz</p><p><b class="lv"></b> <span></span></p></div><label class="cl">Frequency<input type="range" min="0" max="1000" value="260"></label>`;
+  const q=s=>el.querySelector(s),inp=q('input');
+  const draw=()=>{const f=lo*Math.pow(hi/lo,inp.value/1000),L=300/f,w=L*S,p=[];for(let x=0;x<=280;x+=1)p.push([52+x,62-30*Math.sin(2*Math.PI*x/w)]);const hit=L>1.9&&L<2.1;
+    q('svg').innerHTML=`<path d="M8 146H334" class="cgr"/><g class="cman"><circle cx="24" cy="${146-46.5}" r="4.8"/><path d="M24 ${146-41}V${146-22}M24 ${146-22}L18 146M24 ${146-22}L30 146M14 ${146-28}L24 ${146-37}L34 ${146-28}"/></g>
+    <path d="M52 62H334" class="cgrid"/><path d="${cPath(p)}" class="cwv"/><path d="M52 ${108}H${52+w}M52 103V113M${52+w} 103V113" class="cbr${hit?' hit':''}"/><text x="${Math.max(100,Math.min(290,52+w/2))}" y="130" class="crow mid">one wave</text>`;
+    q('svg').setAttribute('aria-label',`One wave is ${L.toFixed(1)} meters long, next to a person about 1.8 meters tall`);
+    q('.fv').textContent=Math.round(f);q('.lv').textContent=L.toFixed(1);q('.cread2 span').textContent='meters long';clearTimeout(tm);if(hit&&!ok)tm=setTimeout(()=>{ok=true;done()},500)};
+  inp.oninput=draw;draw();return()=>clearTimeout(tm);
+};
+
+SCENES.sweep=(el,done)=>{
+  const W=[[5.9,6.3,'Shortwave broadcasts','International stations'],[7,7.3,'Ham radio','The 40 meter band'],[9.3,10,'Shortwave broadcasts','International stations'],[14,14.35,'Ham radio','The 20 meter band'],[26.9,27.5,'CB radio','Truckers and hobbyists'],[28,29.7,'Ham radio','The 10 meter band'],[50,54,'Ham radio','The 6 meter band'],[88,108,'FM broadcast radio','Music, news and traffic'],[118,137,'Aircraft','Pilots and control towers'],[144,148,'Ham radio','The 2 meter band'],[156,162,'Boats','Marine radio'],[162.3,163,'Weather radio','Nonstop forecasts'],[420,450,'Ham radio','The 70 centimeter band'],[462,468,'Walkie-talkies','The kind sold in stores'],[470,608,'Television','Over-the-air TV'],[1560,1590,'GPS','Satellites telling you where you are'],[2400,2484,'Wi-Fi and Bluetooth','And microwave ovens']];
+  let ok=false,tm;const X=f=>10+320*Math.log10(f/3)/3;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 104" role="img"></svg><div class="cwho"><b></b><span></span></div><label class="cl">Tune<input type="range" min="0" max="1500" value="90"></label>`;
+  const s=el.querySelector('svg'),inp=el.querySelector('input');
+  const draw=()=>{const f=3*Math.pow(1000,inp.value/1500),x=X(f),m=W.find(w=>f>=w[0]*.994&&f<=w[1]*1.006);
+    s.innerHTML=[['HF',3,30],['VHF',30,300],['UHF',300,3000]].map(([n,a,b],i)=>`<rect x="${X(a)}" y="26" width="${X(b)-X(a)}" height="44" class="cz z${i}${f>=a&&f<b?' on':''}"/><text x="${(X(a)+X(b))/2}" y="18" class="czn${f>=a&&f<b?' on':''}">${n}</text>`).join('')+W.map(w=>`<rect x="${X(w[0])}" y="42" width="${Math.max(2,X(w[1])-X(w[0]))}" height="28" class="${w[2]==='Ham radio'?'cham':'cust'}${w===m?' on':''}"/>`).join('')+[3,30,300,3000].map((v,i)=>`<path d="M${X(v)} 70v6" class="cbr"/><text x="${X(v)}" y="92" class="crow" style="text-anchor:${i===0?'start':i===3?'end':'middle'}">${v}</text>`).join('')+`<path d="M${x} 22V78" class="cndl"/>`;
+    s.setAttribute('aria-label',`Dial at ${f.toFixed(0)} megahertz`);const w=el.querySelector('.cwho');w.innerHTML=`<em>${f<100?f.toFixed(1):Math.round(f)} MHz</em><b>${m?m[2]:'Other users'}</b><span>${m?m[3]:'Keep tuning'}</span>`;w.classList.toggle('ham',!!m&&m[2]==='Ham radio');
+    clearTimeout(tm);if(m&&m[0]===88&&!ok)tm=setTimeout(()=>{ok=true;done()},500)};
+  inp.oninput=draw;draw();return()=>clearTimeout(tm);
+};
+
+SCENES.who=(el,done)=>{
+  const W={You:['Technician license','ok','Technician frequencies','You',"It's your station and you are running it."],Sam:['Amateur Extra license','ok','Everything Extra class allows','You and Sam','Sam is running it, with your permission. You are still the licensee, so you both answer for it.'],Riley:['No license','no','None at all','You','A station needs a licensed person in charge. Riley can still talk on your radio, as long as you stay in control.']};
+  const seen=new Set();let ok=false;
+  el.innerHTML=`<div class="cpick">${Object.keys(W).map(n=>`<button data-n="${n}" aria-pressed="false"><b>${n}</b><span>${n==='Riley'?'No license':W[n][0].replace(' license','')}</span></button>`).join('')}</div><div class="cstn"><p class="mute" style="margin:0">Your station. Nobody is in charge yet.</p></div>`;
+  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=b.dataset.n,w=W[n];seen.add(n);el.querySelectorAll('[data-n]').forEach(x=>{x.classList.toggle('sel',x===b);x.classList.toggle('seen',seen.has(x.dataset.n));x.setAttribute('aria-pressed',x===b)});
+    el.querySelector('.cstn').innerHTML=`<p class="cver ${w[1]}">${w[1]==='ok'?'May transmit':'May not transmit'}</p><dl><dt>In charge</dt><dd>${n}, ${w[0].toLowerCase().replace('technician','Technician').replace('amateur extra','Amateur Extra')}</dd><dt>Frequencies</dt><dd>${w[2]}</dd><dt>Responsible</dt><dd>${w[3]}</dd></dl><p>${w[4]}</p>`;
+    if(seen.size===3&&!ok){ok=true;done()}});
+};
+/* Shared scenes, set up from the lesson file: a play step's `cfg` holds the content. The lab() helper below is also what the
+   one-off scenes in scenes-units.js are built on. */
+const cT=(x,y,t,c='crow mid')=>`<text x="${x}" y="${y}" class="${c}">${t}</text>`;
+const cD=(d,c)=>`<path d="${d}" class="${c}"/>`;
+const cBar=(x,y,w,h,f,c='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" class="cbk"/><rect x="${x}" y="${y}" width="${Math.max(0,Math.min(1,f))*w}" height="${h}" rx="3" class="cfl ${c}"/>`;
+const cFade=(x,c)=>x?c:'';
+/* A picture with controls under it. ctl: {k,type:'range',label,min,max,step,val,fmt} | {k,type:'seg',label,opts:[[value,text]],val} | {k,type:'btn',label}.
+   draw(s,t) returns {g:svg, say, ok}; the goal is met once ok has held for `hold` ms after the learner touched something.
+   s holds each control's value; a button's value counts its presses, and s[k+'At'] is when it was last pressed (seconds, same clock as t). */
+const lab=(el,done,o)=>{
+  const s=Object.assign({},o.state),t0=performance.now(),now=()=>(performance.now()-t0)/1000;let fin=false,since=0,touched=false,dirty=true,said=null;
+  const c=o.ctl.map(k=>k.type==='range'?`<label class="cl"><span>${k.label}</span>${k.fmt?`<b class="cv" data-v="${k.k}"></b>`:''}<input type="range" data-r="${k.k}" min="${k.min}" max="${k.max}" step="${k.step||1}" value="${k.val}"></label>`
+    :k.type==='seg'?`${k.label?`<p class="cl cll">${k.label}</p>`:''}<div class="cseg" role="group" aria-label="${k.label||o.alt}" style="--n:${k.opts.length}">${k.opts.map(p=>`<button data-k="${k.k}" data-v="${p[0]}">${p[1]}</button>`).join('')}</div>`
+    :`<button class="pri cbtn" data-b="${k.k}">${k.label}</button>`).join('');
+  el.innerHTML=`<svg class="cs" viewBox="0 0 ${(o.vb||[340,200]).join(' ')}" role="img" aria-label="${o.alt}"></svg><p class="csay" aria-live="polite"></p>${c}`;
+  const svg=el.firstChild,say=el.querySelector('.csay');
+  const touch=(k,v)=>{s[k]=v;touched=true;dirty=true;if(o.on)o.on(k,s,now())};
+  o.ctl.forEach(k=>{
+    if(k.type==='range'){s[k.k]=k.val;const i=el.querySelector(`[data-r=${k.k}]`),f=()=>{if(k.fmt)el.querySelector(`.cv[data-v=${k.k}]`).textContent=k.fmt(s[k.k],s)};f();i.oninput=()=>{touch(k.k,+i.value);f()}}
+    else if(k.type==='seg'){s[k.k]=k.val;const bs=[...el.querySelectorAll(`[data-k=${k.k}]`)],m=()=>bs.forEach(b=>{const on=b.dataset.v===String(s[k.k]);b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});m();bs.forEach((b,i)=>b.onclick=()=>{touch(k.k,k.opts[i][0]);m()})}
+    else{s[k.k]=0;el.querySelector(`[data-b=${k.k}]`).onclick=()=>{s[k.k+'At']=now();touch(k.k,s[k.k]+1)}}});
+  return cLoop((_,dt)=>{if(!dirty&&!o.anim&&!since)return;const t=now();
+    if(dirty||o.anim){const r=o.draw(s,t,dt);svg.innerHTML=r.g;if(r.say!==undefined&&r.say!==said){said=r.say;say.textContent=r.say}
+      if(r.ok&&touched&&!fin){since=since||t}else if(!r.ok)since=0;dirty=false}
+    if(since&&!fin&&t-since>=(o.hold===undefined?.5:o.hold)){fin=true;since=0;done()}});
+};
+
+/* small drawings, about 44 wide, standing on y=0 at their centre */
+const ICON={
+  ht:'<path d="M-9 -44V-70" class="cl1 k5"/><rect x="-15" y="-46" width="30" height="46" rx="5" class="cf1"/><rect x="-11" y="-40" width="22" height="11" rx="2" class="cf2"/><path d="M-7 -21H7M-7 -14H7M-7 -7H7" class="cl2"/>',
+  rig:'<rect x="-24" y="-28" width="48" height="24" rx="4" class="cf1"/><rect x="-19" y="-23" width="22" height="13" rx="2" class="cf2"/><circle cx="13" cy="-16" r="6" class="cf3"/><path d="M-18 -4V0M18 -4V0" class="cl1"/>',
+  tower:'<path d="M-13 0L-3 -62H3L13 0M-10 -18H10M-8 -34H8M-5 -48H5M-13 0L8 -34M13 0L-8 -34M0 -62V-78" class="cl1"/>',
+  ant:'<path d="M0 0V-52M0 -52L-16 -74M0 -52L16 -74M-16 -74H16" class="cl1"/>',
+  net:'<path d="M-20 -8a11 11 0 0 1 3 -21a15 15 0 0 1 28 -5a12 12 0 0 1 9 26z" class="cf4"/>',
+  pc:'<rect x="-22" y="-40" width="44" height="29" rx="3" class="cf1"/><rect x="-18" y="-36" width="36" height="21" class="cf2"/><path d="M-28 -4H28" class="cl1 k5"/>',
+  phone:'<rect x="-11" y="-42" width="22" height="42" rx="4" class="cf1"/><rect x="-8" y="-37" width="16" height="28" class="cf2"/>',
+  house:'<path d="M-24 -24L0 -46L24 -24M-18 -28V0H18V-28M-5 0V-15H5V0" class="cl1"/>',
+  box:'<rect x="-20" y="-32" width="40" height="30" rx="4" class="cf1"/><circle cx="-11" cy="-10" r="2.5" class="cf5"/><circle cx="-3" cy="-10" r="2.5" class="cf5"/>',
+  psu:'<rect x="-22" y="-32" width="44" height="30" rx="4" class="cf1"/><path d="M-14 -17H-4M-9 -22V-12M5 -17H15" class="cl3"/>',
+  sat:'<rect x="-8" y="-40" width="16" height="22" rx="2" class="cf1"/><path d="M-28 -36H-11V-22H-28zM11 -36H28V-22H11zM0 -18V-8" class="cl1"/>',
+  man:'<circle cx="0" cy="-42" r="7" class="cf6"/><path d="M0 -35V-16M0 -16L-8 0M0 -16L8 0M-11 -24L0 -31L11 -24" class="cl1"/>',
+  tv:'<rect x="-24" y="-40" width="48" height="32" rx="3" class="cf1"/><rect x="-20" y="-36" width="40" height="24" class="cf2"/><path d="M-10 0L0 -8L10 0" class="cl1"/>',
+  bat:'<rect x="-20" y="-28" width="40" height="28" rx="3" class="cf1"/><path d="M-12 -28V-33M12 -28V-33" class="cl1 k5"/><path d="M-16 -15H-8M-12 -19V-11M8 -15H16" class="cl3"/>',
+  flag:'<path d="M-10 0V-46M-10 -46H16L8 -36L16 -26H-10" class="cl1"/>'
+};
+const cI=(n,x,y,l,c='')=>`<g transform="translate(${x} ${y})" class="${c}">${ICON[n]}</g>${l?String(l).split('|').map((q,i)=>cT(x,y+16+i*14,q)).join(''):''}`;
+
+/* sort: cfg {unit, bins:[[id,name,sub]], items:[[text,bin,hint]]} */
+SCENES.sort=(el,done,{cfg:C})=>{
+  const I=C.items,got={};let i=0;C.bins.forEach(b=>got[b[0]]=0);const word=I.some(x=>x[0].length>9);
+  el.innerHTML=`<div class="cdisp${word?' cw':''}"><b></b><span></span></div><div class="cbins n${C.bins.length}">${C.bins.map(b=>`<button data-b="${b[0]}"><b>${b[1]}</b>${b[2]?`<span>${b[2]}</span>`:''}<i></i></button>`).join('')}</div><p class="csay" aria-live="polite">1 of ${I.length}</p>`;
+  const say=el.querySelector('.csay'),show=()=>{el.querySelector('.cdisp b').textContent=i<I.length?I[i][0]:'All sorted';el.querySelector('.cdisp span').textContent=i<I.length?C.unit||'':'';Object.keys(got).forEach(k=>el.querySelector(`[data-b="${k}"] i`).textContent=got[k]||'')};
+  el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(i>=I.length)return;const x=I[i];if(b.dataset.b===x[1]){got[x[1]]++;i++;say.textContent=`Right.${i<I.length?` ${i+1} of ${I.length}`:''}`;show();if(i===I.length){el.querySelector('.cdisp').remove();el.querySelectorAll('[data-b]').forEach(z=>{z.disabled=true;z.classList.add('all');z.querySelector('i').innerHTML=I.filter(q=>q[1]===z.dataset.b).map(q=>`<u>${q[0]}</u>`).join('')});say.textContent='All sorted.';done()}}
+    else{say.textContent=x[2]||C.hint;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});show();
+};
+
+/* talk: a conversation on the air. cfg {freq, turns:[{who,hear}|{pick:[…],c,no:[why each wrong one is wrong]}]} */
+SCENES.talk=(el,done,{cfg:C})=>{
+  let i=0,tm;el.innerHTML=`<div class="ctalk"><p class="ctf">${C.freq}</p><div class="ctl" aria-live="polite"></div></div><div class="cto"></div><p class="csay" aria-live="polite"></p>`;
+  const log=el.querySelector('.ctl'),op=el.querySelector('.cto'),say=el.querySelector('.csay');
+  const add=(w,t,me)=>{const d=document.createElement('p');d.className=me?'me':'';d.innerHTML=`<span>${w}</span>${t}`;log.append(d)};
+  const next=()=>{op.innerHTML='';if(i>=C.turns.length){done();return}const u=C.turns[i];
+    if(u.hear){add(u.who,u.hear);i++;tm=setTimeout(next,i<C.turns.length&&C.turns[i].hear?700:250);return}
+    op.innerHTML=u.pick.map((p,k)=>`<button class="opt" data-p="${k}">${p}</button>`).join('');
+    op.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.p;if(k===u.c){say.textContent='';add('You',u.pick[k],1);i++;op.innerHTML='';tm=setTimeout(next,500)}else{b.disabled=true;b.classList.add('wrong');say.textContent=u.no[k]}})};
+  next();return()=>clearTimeout(tm);
+};
+
+/* lock: match every setting, then key up. cfg {sheet:[[name,value]], dials:[[label,[choices],right,start,hint]], btn, target, yes} */
+SCENES.lock=(el,done,{cfg:C})=>{
+  const card=document.createElement('table'),box=document.createElement('div');card.className='ctab csheet';card.innerHTML=C.sheet.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');el.append(card,box);
+  let res=null;
+  return lab(box,done,{alt:'Your radio trying to reach '+C.target,vb:[340,112],anim:true,hold:.9,ctl:[...C.dials.map((d,i)=>({k:'d'+i,type:'seg',label:d[0],opts:d[1].map((x,j)=>[j,x]),val:d[3]})),{k:'go',type:'btn',label:C.btn||'Press the button and talk'}],
+    on:(k,s)=>{if(k==='go'){const j=C.dials.findIndex((d,i)=>s['d'+i]!==d[2]);res=j<0?true:C.dials[j][4]}else res=null},
+    draw:(s,t)=>{const a=s.goAt?Math.min(1,(t-s.goAt)/.8):0,on=res===true&&a===1,p=[];if(res!==null)for(let x=66;x<=66+206*a;x+=2)p.push([x,46+5*Math.sin((x-t*90)/5)]);
+      return{g:cI('ht',44,92,'You')+cI(C.icon||'tower',292,92,C.target)+(p.length>1?cD(cPath(p),on?'cok':'cwv'):'')+(a===1&&res!==null?cT(170,30,on?'You are in':'No answer',on?'tok':'tbad'):''),say:res===null?'':a<1?'Calling…':res===true?C.yes:res,ok:on}}});
+};
+
+/* path: watch a message travel. cfg {btn, routes:[{name,nodes:[[icon,label]],stop,note}]}; every route has to be sent once */
+SCENES.path=(el,done,{cfg:C})=>{
+  const R=C.routes,sent=new Set();
+  return lab(el,done,{alt:'A message passing from one station to the next',vb:[340,128],anim:true,hold:.2,ctl:[...(R.length>1?[{k:'r',type:'seg',label:C.label||'',opts:R.map((r,i)=>[i,r.name]),val:0}]:[]),{k:'go',type:'btn',label:C.btn||'Send a message'}],
+    on:(k,s)=>{if(k==='r')s.go=0},
+    draw:(s,t)=>{const r=R[s.r||0],n=r.nodes.length,X=i=>36+i*268/(n-1),end=r.stop===undefined?n-1:r.stop,D=.75*(n-1),a=s.go?Math.min(end,(t-s.goAt)/D*(n-1)):0,x=X(0)+a*268/(n-1),there=s.go&&a===end;if(there)sent.add(s.r||0);
+      let g=r.nodes.slice(1).map((_,i)=>cD(`M${X(i)+26} 62H${X(i+1)-26}`,a>=i+1?'cok':'cln')).join('')+r.nodes.map((d,i)=>cI(d[0],X(i),92,d[1])).join('');
+      if(s.go&&!there)g+=`<circle cx="${x}" cy="62" r="7" class="cdot"/>`;if(there&&r.stop!==undefined&&end<n-1)g+=cD(`M${X(end)+38} 54l14 16m0 -16l-14 16`,'cxx');
+      return{g,say:there?r.note:s.go?'On its way…':R.length>1&&sent.size?`${sent.size} of ${R.length} tried`:'',ok:sent.size===R.length}}});
+};
+
+/* gap: where does the part belong? cfg {nodes:[[icon,label]], part, gaps:[why], right} (gaps sit between nodes) */
+SCENES.gap=(el,done,{cfg:C})=>{
+  const n=C.nodes.length,X=i=>40+i*260/(n-1);
+  return lab(el,done,{alt:C.nodes.map(x=>x[1]).join(', then ').replace(/\|/g,' '),vb:[340,132],ctl:[{k:'g',type:'seg',label:C.part+' goes in',opts:C.gaps.map((_,i)=>[i,'Spot '+'ABCD'[i]]),val:-1}],
+    draw:s=>{let g=cD(`M${X(0)} 60H${X(n-1)}`,'cln k5')+C.nodes.map((d,i)=>`<rect x="${X(i)-27}" y="26" width="54" height="62" class="cpg"/>`+cI(d[0],X(i),84,d[1])).join('');
+      for(let i=0;i<n-1;i++){const x=(X(i)+X(i+1))/2,on=s.g===i;g+=`<rect x="${x-13}" y="46" width="26" height="26" rx="13" class="cgp${on?(i===C.right?' ok':' no'):''}"/>`+cT(x,64,'ABCD'[i],'cgt'+(on?' on':''))}
+      return{g,say:s.g<0?'':C.gaps[s.g],ok:s.g===C.right}}});
+};
+
+/* order: tap the pieces in the right order. cfg {items:[[name,what it does]], shuffle:[…indexes], hint} */
+SCENES.order=(el,done,{cfg:C})=>{
+  let i=0;const I=C.items;
+  el.innerHTML=`<ol class="cord">${I.map(()=>'<li></li>').join('')}</ol><div class="cchips">${C.shuffle.map(k=>`<button data-o="${k}">${I[k][0]}</button>`).join('')}</div><p class="csay" aria-live="polite">${C.start||'What comes first?'}</p>`;
+  const say=el.querySelector('.csay'),li=el.querySelectorAll('li');li[0].className='nx';
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;if(k===i){li[i].className='in';li[i].innerHTML=`<b>${I[i][0]}</b><span>${I[i][1]}</span>`;b.disabled=true;b.style.visibility='hidden';i++;if(li[i])li[i].className='nx';say.textContent=i<I.length?'Yes. What is next?':'';if(i===I.length){el.querySelector('.cchips').remove();done()}}
+    else{say.textContent=C.hint;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});
+};
+
+/* wires: join each thing on the left to its partner on the right. cfg {heads:[left,right], pairs:[[a,b,why]], shuffle:[…]} */
+SCENES.wires=(el,done,{cfg:C})=>{
+  let a=null;const P=C.pairs,ok=new Set();
+  el.innerHTML=`<div class="cwire"><svg aria-hidden="true"></svg><div>${C.heads?`<p>${C.heads[0]}</p>`:''}${P.map((p,i)=>`<button data-l="${i}">${p[0]}</button>`).join('')}</div><div>${C.heads?`<p>${C.heads[1]}</p>`:''}${C.shuffle.map(i=>`<button data-m="${i}">${P[i][1]}</button>`).join('')}</div></div><p class="csay" aria-live="polite">Tap one on the left.</p>`;
+  const w=el.firstChild,svg=w.querySelector('svg'),say=el.querySelector('.csay'),L=i=>w.querySelector(`[data-l="${i}"]`),M=i=>w.querySelector(`[data-m="${i}"]`);
+  const draw=()=>{const b=w.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);svg.innerHTML=[...ok].map(i=>{const p=L(i).getBoundingClientRect(),q=M(i).getBoundingClientRect(),x=p.right-b.left,y=p.top+p.height/2-b.top,X=q.left-b.left,Y=q.top+q.height/2-b.top;return`<path d="M${x} ${y}C${(x+X)/2} ${y} ${(x+X)/2} ${Y} ${X} ${Y}" class="cok k5"/>`}).join('')};
+  w.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{a=+b.dataset.l;w.querySelectorAll('[data-l]').forEach(z=>z.classList.toggle('sel',z===b));say.textContent='Now its partner on the right.'});
+  w.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(a===null){say.textContent='Tap one on the left first.';return}if(+b.dataset.m===a){ok.add(a);[L(a),b].forEach(z=>{z.disabled=true;z.classList.remove('sel');z.classList.add('dn')});say.textContent=P[a][2]||'Connected.';a=null;draw();if(ok.size===P.length)done()}else{say.textContent='Those two don\'t go together. Try another.';b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});
+  addEventListener('resize',draw);return()=>removeEventListener('resize',draw);
+};
+
+/* find: tap the named part of an exam figure. cfg {fig, find:[[x%,y%,name,how to spot it]]} */
+SCENES.find=(el,done,{cfg:C})=>{
+  let i=0;const F=C.find;
+  el.innerHTML=`<p class="cfind"></p><div class="fig cfig"><img src="fig/${C.fig}" alt="Exam figure ${C.fig.slice(0,3).toUpperCase()}">${F.map((f,k)=>`<button data-s="${k}" style="left:${f[0]}%;top:${f[1]}%" aria-label="Part ${f[4]}"></button>`).join('')}</div><p class="csay" aria-live="polite"></p>`;
+  const say=el.querySelector('.csay'),show=()=>{el.querySelector('.cfind').innerHTML=i<F.length?`Tap the <b>${F[i][2]}</b><span>${F[i][3]}</span>`:'<b>Found them all</b><span>You can read this drawing.</span>'};
+  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(i>=F.length)return;const k=+b.dataset.s;if(k===i){b.classList.add('ok');b.disabled=true;say.textContent=`Number ${F[k][4]} is the ${F[k][2]}.`;i++;show();if(i===F.length)done()}else{say.textContent=`That one is the ${F[k][2]}.`;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});show();
+};
+
+/* cards: open each one. cfg {cards:[[name,sub,title,text]]} */
+SCENES.cards=(el,done,{cfg:C})=>{
+  const seen=new Set(),n=C.cards.length;
+  el.innerHTML=`<div class="cpick n${n}">${C.cards.map((c,i)=>`<button data-n="${i}" aria-pressed="false"><b>${c[0]}</b>${c[1]?`<span>${c[1]}</span>`:''}</button>`).join('')}</div><div class="cstn sm" aria-live="polite"><p class="mute" style="margin:0">${C.empty||'Tap one to open it.'}</p></div>`;
+  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const i=+b.dataset.n;seen.add(i);el.querySelectorAll('[data-n]').forEach(x=>{x.classList.toggle('sel',x===b);x.classList.toggle('seen',seen.has(+x.dataset.n));x.setAttribute('aria-pressed',x===b)});el.querySelector('.cstn').innerHTML=`<p class="cver">${C.cards[i][2]}</p><p>${C.cards[i][3]}</p>`;if(seen.size===n)done()});
+};
+
+/* units: the same amount in different units. cfg {name, base, units:[[symbol,power of ten,plural name]], start, goal} */
+SCENES.units=(el,done,{cfg:C})=>{
+  const fmt=p=>{const v=C.base*Math.pow(10,-p);return v>=1?v.toLocaleString('en-US',{maximumFractionDigits:6}):v.toFixed(12).replace(/0+$/,'')};
+  el.innerHTML=`<div class="cdisp"><b></b><span></span></div><div class="cunits" role="group" aria-label="Units, small to large" style="grid-template-columns:repeat(${C.units.length},1fr)">${C.units.map((u,i)=>`<button data-u="${i}">${u[0]}</button>`).join('')}</div><div class="cends"><span>smaller unit, bigger number</span><span>bigger unit, smaller number</span></div><p class="csay"></p>`;
+  let ok=false;const set=i=>{el.querySelector('b').textContent=fmt(C.units[i][1]);el.querySelector('.cdisp span').textContent=C.units[i][0];el.querySelector('.csay').textContent=C.units[i][2];el.querySelectorAll('[data-u]').forEach((b,j)=>{b.classList.toggle('sel',i===j);b.setAttribute('aria-pressed',i===j)});if(i===C.goal&&!ok){ok=true;done()}};
+  el.querySelectorAll('[data-u]').forEach((b,i)=>b.onclick=()=>set(i));set(C.start);
+};
+
+/* tri: the formula triangle. Cover the one you want. cfg {top, left, right, names:{letter:text}} */
+SCENES.tri=(el,done,{cfg:C})=>{
+  const seen=new Set(),k=[C.top,C.left,C.right];
+  return lab(el,done,{alt:'Formula triangle with '+k.join(', '),vb:[340,176],hold:.2,ctl:[{k:'h',type:'seg',label:'I want to find',opts:k.map(x=>[x,C.names[x]]),val:''}],
+    draw:s=>{if(s.h)seen.add(s.h);const c=(l,x,y)=>(s.h===l?`<rect x="${x-28}" y="${y-42}" width="56" height="50" rx="8" class="cfl"/>`+cT(x,y-8,'?','ctq'):cT(x,y,l,'ctr'));
+      const f=s.h===C.top?`${C.top} = ${C.left} × ${C.right}`:s.h===C.left?`${C.left} = ${C.top} ÷ ${C.right}`:s.h?`${C.right} = ${C.top} ÷ ${C.left}`:'';
+      return{g:cD('M170 6L272 170H68Z','ctg')+cD('M119 88H221M170 88V170','cln')+c(C.top,170,76)+c(C.left,132,148)+c(C.right,208,148),say:f||'Cover the letter you want to find.',ok:seen.size===3}}});
+};
+/* One-off scenes, in unit order. Most are a drawing function handed to lab() (scenes-kit.js). */
+
+/* ---- Unit 2: talking on the air ---- */
+SCENES.hill=(el,done)=>lab(el,done,{alt:'You and a friend with a hill between you',vb:[340,190],anim:true,hold:1,
+  ctl:[{k:'w',type:'seg',label:'Your friend is',opts:[['near','Next door'],['far','Behind the hill']],val:'near'},{k:'m',type:'seg',label:'You talk',opts:[['s','Direct'],['r','Through the repeater']],val:'s'}],
+  draw:(s,t)=>{const far=s.w==='far',fx=far?308:88,rep=s.m==='r',ok=rep||!far,pt=[];let g=cD('M0 172H110C150 172 160 78 196 78C232 78 236 172 268 172H340V190H0Z','cland')+cI('ht',34,172,'')+`<g transform="translate(196 80) scale(.72)">${ICON.tower}</g>`+cI('ht',fx,172,'')+cT(34,187,'You')+cT(fx,187,'Friend')+(rep?cT(196,14,'Repeater'):'');
+    const seg=(a,b,c)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),p=[];for(let d=0;d<=L;d+=2){const w=4*Math.sin((d-t*70)/5);p.push([a[0]+(b[0]-a[0])*d/L-(b[1]-a[1])/L*w,a[1]+(b[1]-a[1])*d/L+(b[0]-a[0])/L*w])}return cD(cPath(p),c)};
+    const you=[30,98],top=[196,24],fr=[fx-9,98];g+=rep?seg(you,top,'cwv')+seg(top,fr,'cok'):seg(you,far?[133,98]:fr,far?'cbad':'cok');if(rep)g+=cT(94,46,'146.340','crow mid')+cT(276,46,'146.940','crow mid');
+    return{g,say:rep?(far?'The repeater hears you up there and says it again, louder.':'It works, but you tied up the repeater to talk next door.'):far?'The hill is in the way.':'Close enough to talk directly.',ok:far&&rep}}});
+
+SCENES.offset=(el,done,{cfg:C})=>lab(el,done,{alt:'The repeater\'s two frequencies and yours',vb:[340,150],
+  ctl:[{k:'o',type:'range',label:'Your offset',min:-C.max,max:C.max,step:C.step,val:0,fmt:v=>(v>0?'+':v<0?'−':'')+(C.mhz?Math.abs(v)/1000+' MHz':Math.abs(v)+' kHz')}],
+  draw:s=>{const X=k=>170+(k-C.off/2)*C.px,ok=s.o===C.off,x=X(s.o);return{g:cD('M10 92H330','cbr')+cT(X(0),20,'It sends here')+cT(X(0),42,C.out.toFixed(3),'cnum3')+cD(`M${X(0)} 50V92`,'cbr')+cT(X(C.off),20,'It listens here')+cT(X(C.off),42,(C.out+C.off/1000).toFixed(3),'cnum3')+cD(`M${X(C.off)} 50V92`,'cbr')
+    +cD(`M${x} 92V112`,ok?'cok k5':'cndl')+cT(Math.max(50,Math.min(290,x)),132,'You send '+(C.out+s.o/1000).toFixed(3),ok?'tok':'tbad'),say:ok?'You send where it listens. It answers where you listen.':s.o===0?'You are sending on its output. It isn\'t listening there.':'Not on its input yet.',ok}}});
+
+SCENES.squelch=(el,done)=>{const H=[];return lab(el,done,{alt:'Signal level over time with the squelch line across it',vb:[340,170],anim:true,hold:3,
+  ctl:[{k:'q',type:'range',label:'Squelch',min:0,max:100,val:4}],
+  draw:(s,t,dt)=>{const v=(t%5)>2.2&&(t%5)<4.4,l=v?.66+.05*Math.sin(t*9):.2+.09*Math.random();H.push([t,l,v]);while(t-H[0][0]>3.4)H.shift();const q=s.q/100*.95,Y=a=>140-a*130,on=l>q,p=H.map(h=>[262-(t-h[0])*74,Y(h[1])]);
+    return{g:(p.length>1?cD(cPath(p),'cwv'):'')+cD(`M10 ${Y(q)}H262`,'cndl')+cT(14,Y(q)-7,'squelch','crow l')+`<path d="M284 84h12l16 -14v52l-16 -14h-12z" class="${on?'cfl '+(v?'g':'m'):'cbk'}"/>`+(on?cD('M320 82q8 14 0 28M327 74q14 22 0 44',v?'cok':'cbad'):cD('M320 86l14 20m0 -20l-14 20','cxx'))+cT(306,150,on?(v?'voice':'hiss'):'quiet'),
+      say:q<.3?'The line is under the noise, so you hear hiss all day.':q<.6?'Quiet between calls. The voice still gets through.':'Too high. Even the voice is shut out.',ok:q>=.3&&q<.6}}})};
+
+SCENES.spell=(el,done)=>{
+  const N={A:'Alfa',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu',0:'Zero',1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine'};let ok=false,tm;
+  el.innerHTML=`<label class="cl">Type a name<input type="text" class="cspi" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><div class="cspl" aria-live="polite"></div>`;
+  const i=el.querySelector('input'),o=el.querySelector('.cspl');i.oninput=()=>{const L=[...i.value.toUpperCase()].filter(c=>N[c]);o.innerHTML=L.map(c=>`<p><b>${c}</b>${N[c]}</p>`).join('');clearTimeout(tm);if(L.length>1&&!ok)tm=setTimeout(()=>{ok=true;done()},900)};return()=>clearTimeout(tm);
+};
+
+SCENES.mic=(el,done)=>lab(el,done,{alt:'A person speaking into a microphone, with a loudness meter',vb:[340,180],anim:true,hold:1.2,
+  ctl:[{k:'d',type:'range',label:'Distance from your mouth',min:2,max:80,val:3,fmt:v=>(v/10).toFixed(1)+' in'}],
+  draw:(s,t)=>{const d=s.d/10,l=Math.min(1.5,1.9/(d+.6)),x=92+d*22,p=[];for(let i=0;i<=300;i+=1.5){const e=.35+.65*Math.abs(Math.sin(i/38-t*1.4)),v=l*e;p.push([20+i,142-(v>1?0:22*v*Math.sin(i*.55-t*16))])}const hot=l>1,ok=l>.4&&l<.95;
+    return{g:cD('M58 86C30 84 22 60 30 38C38 14 74 14 82 36L84 48L92 56L84 60V68L76 72V82C76 88 66 88 58 86Z','cf6')+`<rect x="${x}" y="50" width="16" height="26" rx="8" class="cf1"/><path d="M${x+8} 76V104" class="cl1"/>`+cBar(20,110,300,8,l/1.5,hot?'r':ok?'g':'m')+cD('M220 104V124','cbr')+cT(224,104,'too loud','crow l')+cD(cPath(p),hot?'cbd':'cwv')+cT(170,178,hot?'Your voice drops out on the loud parts':ok?'Clean audio':'Faint','crow mid'),
+      say:hot?'Too close. The loudest parts go missing.':ok?'Good. Your loudest words stay under the limit.':'Too far. You are hard to hear.',ok}}});
+
+SCENES.fmoff=(el,done)=>lab(el,done,{alt:'An FM signal and the channel your receiver is listening to',vb:[340,172],anim:true,hold:.8,
+  ctl:[{k:'o',type:'range',label:'Your receiver is off by',min:-80,max:80,step:5,val:55,fmt:v=>Math.abs(v/10).toFixed(1)+' kHz'}],
+  draw:(s,t)=>{const o=s.o/10,b=Math.min(1,Math.abs(o)/6),x=170+o*13,p=[],Q=[];for(let i=-90;i<=90;i+=3)p.push([170+i,70-46*Math.exp(-i*i/2600)]);for(let i=0;i<=300;i+=2){const w=Math.sin(i/15-t*6);Q.push([20+i,136-16*(b>.2?Math.max(-1+b*.9,Math.min(1-b*.7,w*1.3))+b*.6*Math.sin(i*1.9+t*40)*Math.max(0,w):w)])}
+    return{g:`<rect x="${x-62}" y="18" width="124" height="54" rx="6" class="cwin"/>`+cD(cPath(p),'cwv')+cD('M20 72H320','cbr')+cT(Math.max(54,Math.min(286,x)),11,'you listen here','crow mid')+cT(170,90,'their signal')+cD(cPath(Q),b<.12?'cok':'cbd')+cT(170,168,b<.12?'Clear voice':'Garbled voice',b<.12?'tok':'tbad'),say:b<.12?'Centered on the signal.':'Part of the signal falls outside, so the voice comes out bent.',ok:b<.12}}});
+
+SCENES.slots=(el,done)=>{const A='Meet at the trailhead at nine'.split(' '),B='Lunch is on the picnic table'.split(' '),seen=new Set();return lab(el,done,{alt:'One channel divided into quick alternating turns',vb:[340,170],anim:true,hold:2.4,
+  ctl:[{k:'l',type:'seg',label:'Your radio listens to',opts:[[0,'Both at once'],[1,'Slot 1'],[2,'Slot 2']],val:0}],
+  on:(k,s)=>{if(s.l)seen.add(s.l)},
+  draw:(s,t)=>{let g='',o=(t*42)%80;for(let i=-1;i<9;i++){const x=i*40-o+12,one=((i%2)+2)%2===0,off=s.l&&(s.l===1)!==one,u=Math.floor(t*42/80)*2+i,w=(one?A:B)[((Math.floor(u/2)%A.length)+A.length)%A.length].slice(0,5);g+=`<g style="opacity:${off?.15:1}"><rect x="${x}" y="40" width="37" height="42" rx="5" class="cfl ${one?'':'r'}"/><text x="${x+18.5}" y="66" class="cslt">${w}</text></g>`}
+    return{g:`<svg x="0" y="0" width="340" height="170">${g}</svg>`+cT(10,26,'One channel, 12.5 kHz wide','crow l')+cT(170,122,s.l===1?A.join(' '):s.l===2?B.join(' '):'Meet Lunch at is the on trailhead…','tok')+cT(170,148,s.l?'What you hear':'Useless without the slots','crow mid'),say:s.l?`Slot ${s.l} only. The other conversation is still there, between your turns.`:'Two conversations, chopped up and taking turns.',ok:seen.size===2}}})};
+
+/* ---- Unit 3: your license ---- */
+SCENES.term=(el,done)=>lab(el,done,{alt:'A timeline from passing the exam to an expired license',vb:[340,140],hold:.6,
+  ctl:[{k:'t',type:'range',label:'Time',min:0,max:1000,val:20}],
+  draw:s=>{const S=[[0,120,'Exam passed','Waiting for the FCC database',0,0,'You passed, but the FCC hasn\'t posted your license yet.'],[120,640,'Licensed','Year '+(1+Math.floor(Math.max(0,Math.min(.99,(s.t-120)/520))*9.75)),1,0,'Ten years to use it.'],[640,740,'Last 90 days','Still licensed',1,1,'Renew any time in this window.'],[740,900,'Expired','Two year grace period',0,1,'You can still renew without a new exam, but stay off the air until it goes through.'],[900,1001,'Too late','Grace period over',0,0,'Now you would have to take the exam again.']],z=S.find(q=>s.t>=q[0]&&s.t<q[1]),X=v=>10+v*.32;
+    return{g:S.map(q=>`<rect x="${X(q[0])+1}" y="66" width="${(q[1]-q[0])*.32-2}" height="22" rx="3" class="${q[4]?'cfl g':'cbk'}" style="opacity:${q===z?1:.45}"/>`).join('')+cD(`M${X(s.t)} 58V96`,'cndl')+cT(10,28,z[2],'cnum2 l')+cT(10,50,z[3],'crow l')+cT(10,122,'May transmit: '+(z[4]?'yes':'no'),z[4]?'tok l':'tbad l')+cT(180,122,'May renew: '+(z[5]?'yes':'no'),z[5]?'tok l':'tbad l'),say:z[6],ok:z===S[2]}}});
+
+SCENES.callsign=(el,done)=>lab(el,done,{alt:'A call sign under construction',vb:[340,110],hold:.6,
+  ctl:[{k:'p',type:'seg',label:'Letters in front',opts:[[1,'One'],[2,'Two']],val:1},{k:'s',type:'seg',label:'Letters at the end',opts:[[1,'One'],[2,'Two'],[3,'Three']],val:1}],
+  draw:s=>{const c=(s.p===1?'W':'KF')+'1'+'XYZ'.slice(0,s.s),k=s.p+'x'+s.s,G={'1x1':['Special event','Short loan for an event, not a personal call sign.'],'1x2':['Group A','Reserved for Amateur Extra.'],'2x1':['Group A','Reserved for Amateur Extra.'],'2x2':['Group B','For Advanced and Extra.'],'1x3':['Group C','Open to Technicians, but only if you ask for one. More on that next.'],'2x3':['Group D','The kind a new Technician is given.']}[k];
+    return{g:`<rect x="50" y="8" width="240" height="62" rx="9" class="cf1"/>`+`<text x="170" y="54" class="cplate">${c}</text>`+cT(170,98,G[0],k==='2x3'?'tok':'tbad'),say:G[1],ok:k==='2x3'}}});
+
+SCENES.idclock=(el,done)=>{
+  let t=0,last=0,run=false,over=false,fin=false;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 160" role="img" aria-label="A conversation clock"></svg><p class="csay" aria-live="polite">A 25 minute chat, sped up.</p><button class="pri cbtn" data-b="go">Start talking</button>`;
+  const v=el.firstChild,say=el.querySelector('.csay'),b=el.querySelector('.cbtn');
+  b.onclick=()=>{if(!run&&!over){run=true;t=last=0;b.textContent='Say your call sign';say.textContent='Your call sign: KF1ABC';return}last=t;if(over){over=false;run=false;b.disabled=true;b.textContent='Contact finished';say.textContent='Signed off properly.';if(!fin){fin=true;done()}}else say.textContent=`"KF1ABC" at ${Math.floor(t)} minutes. The ten minutes start over.`};
+  return cLoop((_,dt)=>{if(run){t+=dt*1.7;if(t-last>10){run=false;say.textContent='More than ten minutes without your call sign. Try again.';b.textContent='Start over';t=last=0}else if(t>=25){run=false;over=true;t=25;say.textContent='The chat is ending. One more thing to say.'}}
+    const f=(t-last)/10;v.innerHTML=cT(20,34,Math.floor(t)+' min','cnum2 l')+cT(320,34,over?'Time to end':'of 25','crow e')+cBar(20,48,300,10,t/25,'m')+cT(20,92,'Since your last call sign','crow l')+cT(320,92,Math.floor(t-last)+' min','crow e')+cBar(20,102,300,26,f,f>.8?'r':'g')+cD('M320 98V134','cbr')+cT(320,150,'10 min limit','crow e')});
+};
+
+/* ---- Unit 4: the rules ---- */
+SCENES.bands=(el,done)=>{const B={10:[28,28.5,[[28,28.2,'Morse and digital','No voice down here for a Technician.'],[28.2,28.3,'Beacons live here','Automatic beacons run here so you can hear if the band is open.'],[28.3,28.5,'Voice','Your slice of HF for talking.']]],6:[50,54,[[50,50.1,'Morse only','The bottom sliver is for CW and nothing else.'],[50.1,54,'Voice, digital and Morse','Wide open to you.']]],2:[144,148,[[144,144.1,'Morse only','The bottom sliver is for CW and nothing else.'],[144.1,148,'Voice, digital and Morse','Wide open to you.']]]};
+  return lab(el,done,{alt:'A band with its segments',vb:[340,130],hold:.6,
+    ctl:[{k:'b',type:'seg',label:'Band',opts:[[10,'10 meters'],[6,'6 meters'],[2,'2 meters']],val:2},{k:'f',type:'range',label:'Tune',min:0,max:1000,val:4}],
+    draw:s=>{const[a,z,Z]=B[s.b],f=a+(z-a)*s.f/1000,X=q=>12+316*(q-a)/(z-a),m=Z.find(q=>f<q[1])||Z[Z.length-1];return{g:cT(12,30,f.toFixed(3)+' MHz','cnum2 l')+Z.map(q=>`<rect x="${X(q[0])}" y="48" width="${Math.max(6,X(q[1])-X(q[0])-1.5)}" height="34" rx="3" class="cfl ${q[2][0]==='V'?'g':q[2][0]==='B'?'':'m'}" style="opacity:${q===m?1:.4}"/>`).join('')+cD(`M${X(f)} 42V90`,'cndl')+cT(12,106,a.toFixed(s.b===10?3:0),'crow l')+cT(328,106,z.toFixed(s.b===10?3:0),'crow e')+cT(170,124,m[2],m[2][0]==='V'?'tok':'tbad'),say:m[3],ok:s.b===10&&m===Z[2]}}})};
+
+SCENES.edge=(el,done)=>lab(el,done,{alt:'A voice signal close to the end of a band',vb:[340,140],hold:.8,
+  ctl:[{k:'f',type:'range',label:'Your dial',min:284880,max:285020,step:5,val:285000,fmt:v=>(v/10000).toFixed(4)+' MHz'}],
+  draw:s=>{const X=k=>20+(k-284880)*2.1,x=X(s.f),E=X(285000),w=63,over=s.f+30>285000,ok=!over&&s.f>=284940;let h='';for(let i=0;i<=w;i+=5)h+=`M${x+i} 92V${92-12-34*Math.abs(Math.sin(i*1.7+1))}`;
+    return{g:`<rect x="20" y="28" width="${E-20}" height="64" class="cbo"/><rect x="${E}" y="28" width="${336-E}" height="64" class="cbx"/>`+cT(28,46,'yours','crow l')+cT(E+(336-E)/2,46,'not')+cD(h,over?'cbd':'cok')+cD('M20 92H336','cbr')+cD(`M${x} 92V106`,'cndl')+cT(Math.min(300,x),122,'your dial')+cD(`M${E} 18V92`,'cbr')+cT(E,14,'28.500'),say:over?'Your voice spreads 3 kHz above the dial. Part of it is outside the band.':ok?'All of your signal is inside.':'Safe. You could go a little closer.',ok}}});
+/* ---- The course ----
+   courses/_course.json = the map (units, lessons, each lesson's exam questions); courses/<lesson>.json = one lesson's steps (format in SPEC.md).
+   Three screens: the course home (#app, no hash), a lesson (#lesson-<id>) and a unit checkpoint (#checkpoint-<unit>).
+   Progress is P.course = {done:{lesson:{t,s,n}}, at:{id,q,i,first}, cp:{unit:{t,s,n}}, tab}; answers to exam questions also go into P.h, so the
+   practice side's S-meter moves as you learn. */
+const COURSE=(()=>{
+  let C=null,LES={},ORDER=[],S=null,stop=null,tab=null,DOC={};
+  const pc=()=>{const c=P.course=P.course||{};c.done=c.done||{};c.cp=c.cp||{};c.at=c.at||null;return c}; // the same object every time: callers write to it
+  const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  const built=id=>LES[id]&&LES[id].built,unitOf=id=>C.units.find(u=>u.lessons.some(l=>l.id===id));
+  const doneN=()=>ORDER.filter(id=>pc().done[id]).length;
+  const nextId=()=>ORDER.find(id=>built(id)&&!pc().done[id]);
+  const halt=()=>{if(stop){try{stop()}catch(e){}stop=null}};
+  const pickTab=t=>{tab=t;pc().tab=t;save();if(location.hash)history.replaceState(null,'',location.pathname+location.search);home();scrollTo(0,0)};
+  const tabsHtml=t=>`<div class="ctabs" role="group" aria-label="Choose a section"><button data-ct="course" aria-pressed="${t==='course'}">Course</button><button data-ct="practice" aria-pressed="${t==='practice'}">Practice exams</button></div>`;
+  const wireTabs=()=>app.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>pickTab(b.dataset.ct));
+  function init(map){C=map;C.units.forEach(u=>u.lessons.forEach(l=>{LES[l.id]=l;ORDER.push(l.id)}));
+    const p=pc();tab=p.tab||(Object.keys(P.h).length&&!Object.keys(p.done).length?'practice':'course')}
+
+  /* Unit dial: every unit is a mark on a tuning scale; the needle sits at how far you are. */
+  function dial(){
+    const n=C.units.length,X=k=>16+308*k/n,pos=doneN()/ORDER.length*n;let g='';
+    let c=0;C.units.forEach((u,i)=>{const d=u.lessons.filter(l=>pc().done[l.id]).length;u.lessons.forEach((l,j)=>{if(j)g+=`<path d="M${X(i+j/u.lessons.length)} 30V38" class="tk"/>`});g+=`<path d="M${X(i)} 22V38" class="tk m"/><text x="${X(i+.5)}" y="19">${i+1}</text>`;c+=d});
+    g+=`<path d="M${X(n)} 22V38" class="tk m"/>`;
+    const at=ORDER.find(id=>!pc().done[id]),u=at?C.units.indexOf(unitOf(at)):n,li=at?unitOf(at).lessons.findIndex(l=>l.id===at)/unitOf(at).lessons.length:0,x=X(Math.min(n,u+li));
+    return`<svg class="cdial" viewBox="0 0 340 50" role="img" aria-label="${doneN()} of ${ORDER.length} lessons done"><path d="M16 38H324" class="tk m"/>${g}<path d="M${x} 8V46" class="cndl"/></svg>`;
+  }
+  function courseHome(){
+    view='course';R=null;S=null;halt();
+    const p=pc(),nx=p.at&&built(p.at.id)&&!p.done[p.at.id]?p.at.id:nextId(),fresh=!doneN()&&!p.at,cov=new Set();
+    Object.keys(p.done).forEach(id=>LES[id]&&LES[id].questions.forEach(q=>cov.add(q)));
+    const nl=nx&&LES[nx],nu=nx&&unitOf(nx),mid=p.at&&p.at.id===nx&&(p.at.i>0||p.at.next>0);
+    app.innerHTML=`${tabsHtml('course')}
+    <header class="chero"><h1>${fresh?'Get your ham radio license, starting from zero':'Technician course'}</h1>
+    <p>${fresh?`${ORDER.length} short lessons that take you from “what is a radio wave?” to ready for the Technician exam. You learn by doing things, and you answer the real exam questions as you go.`:`<b>${doneN()}</b> of ${ORDER.length} lessons done. <b>${cov.size}</b> of ${POOL.qs.length} exam questions covered.`}</p>
+    ${dial()}
+    ${nl?`<button class="pri cgo" data-l="${nx}"><span>${fresh?'Start with lesson 1':mid?'Pick up where you left off':'Next lesson'}</span><b>${esc(nl.title)}</b></button>`:`<p class="cbuilt">You have finished every lesson that is ready so far.</p>`}
+    ${fresh?'<p class="small mute" style="margin:10px 0 0">No experience, equipment or math background needed. Your place is saved on this device.</p>':''}</header>
+    ${C.preview?`<p class="cprev"><b>Being built.</b> ${esc(C.preview)}</p>`:''}
+    ${fresh?installTip():''}
+    ${C.units.map((u,i)=>{const d=u.lessons.filter(l=>p.done[l.id]).length,any=u.lessons.some(l=>l.built),open=u===nu||(any&&d>0&&d<u.lessons.length)||(fresh&&i===0),cp=p.cp[u.id],all=u.lessons.every(l=>l.built);
+      return`<details class="cunit" ${open?'open':''}><summary><span class="cnum">${i+1}</span><span class="cut"><b>${esc(u.title)}</b><span>${esc(u.blurb)}</span></span><span class="cct">${cp&&cp.ok?'Cleared':d?`${d}/${u.lessons.length}`:`${u.lessons.length} lessons`}</span></summary>
+      <ol class="crail">${u.lessons.map(l=>{const dn=p.done[l.id],cur=l.id===nx;return`<li class="${dn?'dn':''} ${cur?'cur':''} ${l.built?'':'soon'}">${l.built?`<button data-l="${l.id}">`:'<div>'}<b>${esc(l.title)}</b><span>${dn?`Done · ${dn.s} of ${dn.n} right first try`:l.built?`About ${l.minutes} minutes · ${l.questions.length} exam questions`:`Planned · ${l.questions.length} exam questions`}</span>${l.built?'</button>':'</div>'}</li>`}).join('')}
+      ${all?`<li class="ck ${cp&&cp.ok?'dn':''}"><button data-cp="${u.id}"><b>Unit ${i+1} checkpoint</b><span>${cp?`Best: ${cp.s} of ${cp.n}`:'10 mixed questions. Know this already? Take it now and skip ahead.'}</span></button></li>`:''}</ol></details>`}).join('')}
+    <div class="cfinal"><b>Then: exam day</b><p>When the lessons are done, <button class="clink" data-ct="practice">Practice exams</button> gives you full mock exams until you pass every time. The exam is ${EX} questions, and ${PASS} right is a pass.</p></div>`;
+    wireTabs();
+    app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{location.hash='lesson-'+b.dataset.l});
+    app.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{location.hash='checkpoint-'+b.dataset.cp});
+    if($('#instx'))$('#instx').onclick=()=>{try{localStorage.setItem(LS+'-tipdone','1')}catch(e){}courseHome()};
+    if($('#inst'))$('#inst').onclick=async()=>{const e=window.__bip;if(!e)return;window.__bip=null;e.prompt();try{await e.userChoice}catch(x){}courseHome()};
+  }
+
+  /* ---- Lesson player ---- */
+  /* Warm-up: up to two exam questions from finished lessons, missed ones first, then the ones seen longest ago. */
+  function warmups(id){const p=pc(),ds=ORDER.filter(x=>x!==id&&p.done[x]).sort((a,b)=>p.done[a].t-p.done[b].t),out=[];
+    ds.flatMap(x=>shuffle(LES[x].questions)).sort((a,b)=>(last(a)==='0'?0:1)-(last(b)==='0'?0:1)).forEach(q=>{if(out.length<2)out.push('w:'+q)});return out}
+  async function lesson(id){
+    halt();R=null;view='lesson';app.innerHTML='<p class="mute">Loading…</p>';
+    let d=DOC[id];if(!d){try{d=DOC[id]=await fetch('courses/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){app.innerHTML='<p>This lesson didn\'t load. Check your connection and try again.</p><button id="cx">Back to the course</button>';$('#cx').onclick=leave;return}}
+    if(location.hash!=='#lesson-'+id)return;
+    const p=pc();
+    if(!p.at||p.at.id!==id||p.at.v!==d.steps.length)p.at={id,v:d.steps.length,q:[...warmups(id),...d.steps.map((_,i)=>String(i))],i:0,first:{}};
+    if(p.at.next>p.at.i)p.at.i=p.at.next; // left right after answering: don't ask it again
+    S={id,d,at:p.at};save();step();
+  }
+  const leave=()=>{halt();S=null;location.hash=''};
+  function shell(n,i,label,body){
+    app.innerHTML=`<div class="cbar"><button class="cx" aria-label="Leave and save my place">✕</button><div class="cprog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}" aria-label="${esc(label)}">${Array.from({length:n+1},()=>'<i></i>').join('')}<u style="left:${i/n*100}%"></u></div></div>
+    <main class="cstep">${body}</main><div class="cfoot"><div><button class="cback" ${i?'':'hidden'} aria-label="Back one step">Back</button><button class="pri cnext">Continue</button></div></div>`;
+    app.querySelector('.cx').onclick=leave;scrollTo(0,0);
+  }
+  const NEXT=()=>app.querySelector('.cnext');
+  function step(){
+    halt();const at=S.at,key=at.q[at.i];delete at.next;if(key===undefined)return finishLesson();
+    const m=key.match(/^([wr]):(.+)$/),st=m?{t:'pool',q:m[2],mode:m[1]}:S.d.steps[+key];
+    shell(at.q.length,at.i,'Lesson progress','');
+    app.querySelector('.cback').onclick=()=>{at.i--;save();step()};
+    const go=()=>{at.i++;save();step()};NEXT().onclick=go;
+    const box=app.querySelector('.cstep');({say:rSay,play:rPlay,ask:rAsk,pool:rPool})[st.t](box,st);
+    const h=box.querySelector('h2,.q');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  }
+  const paras=a=>(a||[]).map(x=>`<p>${rich(x)}</p>`).join('');
+  function rSay(box,s){
+    box.innerHTML=`<h2>${esc(s.h)}</h2>${paras(s.p)}${s.formula?`<div class="cform">${esc(s.formula)}</div>`:''}${s.table?`<table class="ctab">${s.table.map(r=>`<tr>${r.map((c,i)=>`<${i?'td':'th'}>${esc(c)}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`:''}`;
+  }
+  function rPlay(box,s){
+    box.innerHTML=`<h2>${esc(s.h)}</h2>${paras(s.p)}<p class="cgoal">${esc(s.goal)}</p><div class="cscene"></div><div class="cafter" aria-live="polite"></div>`;
+    const nx=NEXT();nx.textContent='Skip this one';nx.classList.remove('pri');
+    const done=()=>{if(!box.isConnected)return;nx.textContent='Continue';nx.classList.add('pri');box.querySelector('.cgoal').classList.add('ok');const a=box.querySelector('.cafter');a.innerHTML=`<p>${rich(s.after)}</p>`;reveal(a)};
+    try{stop=SCENES[s.scene](box.querySelector('.cscene'),done,s)||null}catch(e){done()}
+  }
+  function reveal(el){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),lim=innerHeight-96;if(r.bottom>lim)scrollBy({top:Math.min(r.bottom-lim,Math.max(0,r.top-70)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
+  function choices(box,opts,right,cb){
+    const nx=NEXT();nx.hidden=true;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===right;box.querySelectorAll('.opt').forEach(o=>{const kk=+o.dataset.k;o.disabled=true;if(kk===right)o.classList.add('right');else if(kk===k)o.classList.add('wrong')});cb(ok,k);nx.hidden=false;nx.focus({preventScroll:true})});
+  }
+  const optHtml=(a,ord)=>`<div class="copts">${ord.map(k=>`<button class="opt" data-k="${k}">${esc(a[k])}</button>`).join('')}</div><div class="cafter" aria-live="polite"></div>`;
+  function rAsk(box,s){
+    const g=s.kind==='guess';
+    box.innerHTML=`<p class="ctag">${g?'Take a guess. It doesn\'t count.':'Quick check. Not on the exam.'}</p><p class="q">${esc(s.q)}</p>${optHtml(s.a,s.a.map((_,i)=>i))}`;
+    choices(box,s.a,s.c,ok=>{const a=box.querySelector('.cafter');a.innerHTML=`<p><b>${ok?(g?'Good instinct.':'Right.'):(g?'A fair guess.':'Not this time.')}</b> ${rich(s.why)}</p>`;reveal(a)});
+  }
+  function rPool(box,s){
+    const id=s.q,q=BY[id],at=S.at,why=s.why||(Object.values(DOC).flatMap(d=>d.steps).find(x=>x.t==='pool'&&x.q===id)||{}).why||hookOf(id);
+    box.innerHTML=`<p class="ctag ex">${s.mode==='w'?'Warm-up from an earlier lesson':s.mode==='r'?'One more look at this one':'Real exam question'}<span>${id}</span></p><p class="q">${esc(q.q)}</p>
+    ${q.f?`<div class="fig"><img src="fig/${q.f}" alt="Figure ${esc(q.f.replace('.png','').toUpperCase())} from the question pool"></div>`:''}${optHtml(q.a,shuffle([0,1,2,3]))}`;
+    choices(box,q.a,q.c,ok=>{
+      record(id,ok);if(!s.mode&&at.first[id]===undefined)at.first[id]=ok;
+      if(!ok&&!at.q.slice(at.i+1).includes('r:'+id))at.q.push('r:'+id);
+      at.next=at.i+1;save();const a=box.querySelector('.cafter');a.innerHTML=`<p><b>${ok?'Right.':'Not quite.'}</b> ${rich(why)}</p>${ok?'':'<p class="small mute">You will see this one again before the lesson ends.</p>'}`;reveal(a)});
+  }
+  function finishLesson(){
+    const p=pc(),id=S.id,L=LES[id],v=Object.values(S.at.first),s=v.filter(Boolean).length,n=v.length;
+    p.done[id]={t:Date.now(),s,n};p.at=null;save();
+    const u=unitOf(id),uDone=u.lessons.every(l=>p.done[l.id]),nx=nextId(),d=S.d;S=null;view='course';
+    const log=ORDER.filter(x=>p.done[x]).sort((a,b)=>p.done[b].t-p.done[a].t).slice(0,4);
+    app.innerHTML=`<main class="cstep cend"><h1>That's one for the logbook</h1><p>${s===n?`All ${n} exam questions right on the first try.`:`${s} of ${n} exam questions right on the first try, and you went back and fixed the rest.`}</p>
+    <h3>You now know</h3><ul>${d.recap.map(r=>`<li>${rich(r)}</li>`).join('')}</ul>
+    <table class="clog"><caption>Your logbook</caption><tr><th>Date</th><th>Lesson</th><th>First try</th></tr>${log.map(x=>`<tr><td>${new Date(p.done[x].t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</td><td>${esc(LES[x].title)}</td><td>${p.done[x].s}/${p.done[x].n}</td></tr>`).join('')}</table>
+    ${L.page&&FAM[L.page]?`<button class="fambtn" data-fam="${L.page}"><span>Want to play with this some more?</span><b>${esc(FAM[L.page].title)}</b></button>`:''}</main>
+    <div class="cfoot"><div><button class="cback">Course</button>${uDone&&u.lessons.every(l=>l.built)&&!(p.cp[u.id]||{}).ok?`<button class="pri cnext" data-h="checkpoint-${u.id}">Take the unit checkpoint</button>`:nx?`<button class="pri cnext" data-h="lesson-${nx}">Next: ${esc(LES[nx].title)}</button>`:'<button class="pri cnext" data-h="">Back to the course</button>'}</div></div>`;
+    app.querySelector('.cback').onclick=leave;NEXT().onclick=e=>{location.hash=e.currentTarget.dataset.h};scrollTo(0,0);
+  }
+
+  /* ---- Unit checkpoint: 10 questions, no help until the end, 80% clears the unit ---- */
+  function checkpoint(uid){
+    halt();R=null;view='lesson';const u=C.units.find(x=>x.id===uid),i=C.units.indexOf(u)+1,qs=shuffle(u.lessons.flatMap(l=>l.questions)).slice(0,10),res=[];
+    const next=()=>{const k=res.length;if(k===qs.length)return end();const q=BY[qs[k]];
+      shell(qs.length,k,'Checkpoint progress',`<p class="ctag ex">Unit ${i} checkpoint<span>${q.id}</span></p><p class="q">${esc(q.q)}</p>${q.f?`<div class="fig"><img src="fig/${q.f}" alt="Figure from the question pool"></div>`:''}${optHtml(q.a,shuffle([0,1,2,3]))}`);
+      app.querySelector('.cfoot').hidden=true;app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const c=+b.dataset.k,ok=c===q.c;record(q.id,ok);save();res.push({id:q.id,c,ok});next()})};
+    const end=()=>{const s=res.filter(r=>r.ok).length,ok=s>=8,p=pc(),old=p.cp[uid];p.cp[uid]={t:Date.now(),s:Math.max(s,old?old.s:0),n:10,ok:ok||!!(old&&old.ok)};
+      const miss=res.filter(r=>!r.ok),back=[...new Set(miss.map(r=>u.lessons.find(l=>l.questions.includes(r.id))))];
+      save();view='course';
+      app.innerHTML=`<main class="cstep cend"><p class="cscore ${ok?'ok':''}"><b>${s}</b> of 10</p><h1>${ok?`Unit ${i} cleared`:'Close. A little more time on this unit'}</h1><p>${ok?'You would hold your own on these questions on exam day.':'8 of 10 clears the unit. Go back over what you missed, then try again. You will get a different mix.'}</p>
+      ${back.length?`<h3>Worth another look</h3>${back.map(l=>`<button class="fambtn" data-l="${l.id}"><span>Lesson</span><b>${esc(l.title)}</b></button>`).join('')}`:''}
+      ${miss.map(r=>`<div class="miss"><p style="margin:0">${esc(BY[r.id].q)}</p><div class="ans w">${esc(BY[r.id].a[r.c])}</div><div class="ans r">${esc(BY[r.id].a[BY[r.id].c])}</div><p class="small" style="margin:6px 0 0">${esc(hookOf(r.id))}</p></div>`).join('')}</main>
+      <div class="cfoot"><div><button class="cback">Course</button><button class="pri cnext">${ok?'Continue':'Try again'}</button></div></div>`;
+      app.querySelector('.cback').onclick=leave;NEXT().onclick=()=>ok?leave():checkpoint(uid);app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{location.hash='lesson-'+b.dataset.l});scrollTo(0,0)};
+    next();
+  }
+
+  return{init,
+    home(){if(!C)return false;if(tab!=='course')return false;courseHome();return true},
+    tabs(){if(!C)return;app.insertAdjacentHTML('afterbegin',tabsHtml('practice'));wireTabs()},
+    route(){if(!C)return false;halt();const h=location.hash,l=h.match(/^#lesson-([a-z0-9-]+)$/),k=h.match(/^#checkpoint-([a-z0-9-]+)$/);
+      if(l&&built(l[1])){lesson(l[1]);return true}if(k&&C.units.some(u=>u.id===k[1]&&u.lessons.every(x=>x.built))){checkpoint(k[1]);return true}return false}};
+})();
 const REFS={};
 /* Words in a question and its answers, as the glossary check in tools/site.py sees them: whole tokens and their
    -/ parts, leading digits and trailing periods dropped (120V -> V, U.S. -> U.S). */
@@ -5378,17 +6005,18 @@ async function showRef(id){
 function startFam(id){R={mode:'run',band:null,fam:id,kind:'Drill: '+FAM[id].title,hooks:true,qs:shuffle(famQs(id)),i:0,res:[]};view='run';ask()}
 function famHash(){const m=location.hash.match(/^#family-([a-z0-9-]+)$/);return m&&FAM[m[1]]?m[1]:null}
 
-function route(){const fh=famHash();if(fh){const h=location.hash;home();history.replaceState(null,'',h);famPushed=false;showFam(fh);return}
+function route(){if(CFG.course&&COURSE.route())return;const fh=famHash();if(fh){const h=location.hash;home();history.replaceState(null,'',h);famPushed=false;showFam(fh);return}
   const rh=refHash();if(rh){const h=location.hash;home();history.replaceState(null,'',h);famPushed=false;showRef(rh);return}
   const m=location.hash.match(new RegExp('^#band-('+CFG.letter+'\\d)$'));if(m&&BANDS.includes(m[1]))band(m[1]);else home()}
-addEventListener('bip',()=>{if(POOL&&view==='home'&&!famOpen)home()});
+addEventListener('bip',()=>{if(POOL&&(view==='home'||view==='course'&&!location.hash)&&!famOpen)home()});
 addEventListener('hashchange',()=>{const fh=famHash();if(fh){showFam(fh);return}const rh=refHash();if(rh){showRef(rh);return}if(famOpen){closeFam();return}if(view==='run'&&R&&R.res.length)return;route()});
 
-Promise.all([fetch('pool.json').then(r=>r.json()),fetch('hooks.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('families/_index.json').then(r=>r.ok?r.json():{families:[]}).catch(()=>({families:[]})),fetch('references/_index.json').then(r=>r.ok?r.json():{references:[]}).catch(()=>({references:[]}))]).then(([p,h,fi,ri])=>{
+Promise.all([fetch('pool.json').then(r=>r.json()),fetch('hooks.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('families/_index.json').then(r=>r.ok?r.json():{families:[]}).catch(()=>({families:[]})),fetch('references/_index.json').then(r=>r.ok?r.json():{references:[]}).catch(()=>({references:[]})),CFG.course?fetch('courses/_course.json').then(r=>r.json()).catch(()=>null):null]).then(([p,h,fi,ri,co])=>{
   POOL=p;HOOKS=h;POOL.qs.forEach(q=>{BY[q.id]=q;(GROUPS[q.id.slice(0,3)]=GROUPS[q.id.slice(0,3)]||[]).push(q.id)});
   BANDS=Object.keys(POOL.subs).sort();
   (fi.families||[]).forEach(f=>{FAM[f.id]=f;f.questions.forEach(q=>(QFAM[q]=QFAM[q]||[]).push(f.id))});
   (ri.references||[]).forEach(f=>{REF[f.id]=f});
+  if(co)COURSE.init(co);
   route();
 }).catch(()=>{app.innerHTML='<p>The question pool failed to load. Reload the page to try again.</p>'});
 
@@ -5400,7 +6028,7 @@ Promise.all([fetch('pool.json').then(r=>r.json()),fetch('hooks.json').then(r=>r.
     db=d;docRef=db.doc('data/users/'+id+'/progress');
     const tm=new Promise(r=>setTimeout(()=>r(null),10000));
     const snap=await Promise.race([docRef.get(),tm]);
-    if(snap&&snap.exists){const o=snap.data();if((o.ts||0)>(P.ts||0)){P=Object.assign({v:1,call:'',h:{},runs:{},exams:[]},JSON.parse(JSON.stringify(o)));try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}if(POOL&&view!=='run'&&!famOpen)route()}}
+    if(snap&&snap.exists){const o=snap.data();if((o.ts||0)>(P.ts||0)){P=Object.assign({v:1,call:'',h:{},runs:{},exams:[]},JSON.parse(JSON.stringify(o)));try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}if(POOL&&view!=='run'&&view!=='lesson'&&!famOpen)route()}}
     else if(snap&&P.ts)dirty=true;
     syncNote=snap?'Progress syncs to your Claude account, so it follows you across devices.':'';
     if(dirty)flush();

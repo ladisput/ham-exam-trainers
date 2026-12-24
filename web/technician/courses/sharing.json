@@ -1,0 +1,159 @@
+{
+ "id": "sharing",
+ "minutes": 6,
+ "recap": [
+  "Nobody owns a frequency. If two stations clash, they work it out.",
+  "QRM is interference from other stations. QSY means changing frequency.",
+  "A band plan is a voluntary guideline for what goes where.",
+  "Willful or malicious interference is always prohibited."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You have been chatting on 146.550 for an hour. Another pair, who couldn't hear you, starts up on the same frequency. Who has the right to it?",
+   "a": [
+    "You do, because you were there first",
+    "They do, because you've had your turn",
+    "Neither. You sort it out together"
+   ],
+   "c": 2,
+   "why": "No ham owns a frequency, not even for an evening. Being first earns you politeness, not a right."
+  },
+  {
+   "t": "play",
+   "h": "Work it out",
+   "p": [
+    "Their signals are landing on top of yours."
+   ],
+   "scene": "talk",
+   "goal": "Handle it well.",
+   "after": "One friendly sentence fixed it. That is what the exam means by negotiating.",
+   "cfg": {
+    "freq": "146.550 simplex",
+    "turns": [
+     {
+      "who": "N1QRP",
+      "hear": "…so I put the antenna in the attic and…"
+     },
+     {
+      "pick": [
+       "\"Get off our frequency!\"",
+       "\"N1QRP, this is KF1ABC. We're on here too. Could one of us move?\"",
+       "Turn up your power and keep talking"
+      ],
+      "c": 1,
+      "no": [
+       "It isn't yours, so this won't end well.",
+       "",
+       "Now nobody can hear anything. Doing it on purpose is against the rules."
+      ]
+     },
+     {
+      "who": "N1QRP",
+      "hear": "Sorry, didn't hear you! We'll QSY to 146.580."
+     },
+     {
+      "pick": [
+       "\"Thanks! KF1ABC.\""
+      ],
+      "c": 0,
+      "no": [
+       ""
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2B08",
+   "why": "Negotiate. Nobody has preemptive rights, and there's no need for both to leave."
+  },
+  {
+   "t": "say",
+   "h": "Radio shorthand",
+   "p": [
+    "\"We'll QSY\" is a **Q signal**. Telegraph operators invented these three-letter codes to save time, and hams still say them out loud.",
+    "You need two for the exam. **QRM** is interference from other stations. **QSY** means changing frequency.",
+    "A trick: QR**M** is **m**an-made. QR**N** is **n**atural static, like lightning."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "QRM or QRN?",
+   "p": [],
+   "scene": "sort",
+   "goal": "Sort each noise.",
+   "after": "Other people make QRM. Nature makes QRN.",
+   "cfg": {
+    "hint": "Did a person's station cause it, or did nature?",
+    "bins": [
+     [
+      "m",
+      "QRM",
+      "other stations"
+     ],
+     [
+      "n",
+      "QRN",
+      "nature"
+     ]
+    ],
+    "items": [
+     [
+      "Another ham talking on top of you",
+      "m"
+     ],
+     [
+      "Crackling from a thunderstorm",
+      "n"
+     ],
+     [
+      "A contest station right next to you",
+      "m"
+     ],
+     [
+      "Summer static at sunset",
+      "n"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2B10",
+   "why": "M for man-made. QRN is natural noise, QSB is fading, QTH is your location."
+  },
+  {
+   "t": "pool",
+   "q": "T2B11",
+   "why": "\"Let's QSY\" means let's move. Q-S-Y: you say **why** don't we move?"
+  },
+  {
+   "t": "say",
+   "h": "Who decides what goes where?",
+   "p": [
+    "The FCC sets the legal limits of each band. Inside those, hams agree among themselves: Morse here, repeaters there, satellites up there.",
+    "That agreement is a **band plan**. It is a voluntary guideline. Following it is good manners, and it keeps everyone from landing on each other."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2A10",
+   "why": "Voluntary, and about modes and activities. It doesn't hold schedules or net times."
+  },
+  {
+   "t": "say",
+   "h": "The line you can't cross",
+   "p": [
+    "Accidental interference happens to everyone. Doing it on purpose does not get a pass. **Willful or malicious interference** is prohibited, full stop."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1A11",
+   "why": "The other two are perfectly legal, which rules out \"all these choices\"."
+  }
+ ]
+}

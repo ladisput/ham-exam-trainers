@@ -1,0 +1,175 @@
+{
+ "id": "first-words",
+ "minutes": 8,
+ "recap": [
+  "Call someone by saying their call sign first, then yours.",
+  "CQ means \"calling any station\". Use it off repeaters. On a repeater, say your call sign and \"listening\".",
+  "Answer a CQ the same way: their call sign, then yours.",
+  "Spell unusual words with the standard phonetic alphabet. The FCC encourages it for call signs."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The hardest part is the first five seconds",
+   "p": [
+    "New hams often freeze when they press the button. The secret is that there is a short script, and everyone uses it.",
+    "Almost all of it is one habit: **their call sign first, then yours.** It works like a letter: To, then From."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Call a friend",
+   "p": [
+    "You are KF1ABC. Your friend Dana is W1DNA, and you hope they are listening on the local repeater."
+   ],
+   "scene": "talk",
+   "goal": "Get through your first contact.",
+   "after": "To, then from. That is the whole pattern.",
+   "cfg": {
+    "freq": "146.940 repeater",
+    "turns": [
+     {
+      "pick": [
+       "\"Break, break! Is anybody there?\"",
+       "\"W1DNA, this is KF1ABC.\"",
+       "\"CQ CQ CQ, W1DNA!\""
+      ],
+      "c": 1,
+      "no": [
+       "\"Break\" is how people cut in with something urgent.",
+       "",
+       "CQ means you want to talk to anybody. You want Dana."
+      ]
+     },
+     {
+      "who": "W1DNA",
+      "hear": "KF1ABC, this is W1DNA. Hey! You got your license!"
+     },
+     {
+      "pick": [
+       "\"I did! You are my very first contact.\"",
+       "\"Ten-four, good buddy.\""
+      ],
+      "c": 0,
+      "no": [
+       "",
+       "That's CB talk. Hams use plain language."
+      ]
+     },
+     {
+      "who": "W1DNA",
+      "hear": "Welcome aboard. Talk again soon. W1DNA, clear."
+     },
+     {
+      "pick": [
+       "Just let go of the button",
+       "\"Thanks, Dana. KF1ABC, clear.\""
+      ],
+      "c": 1,
+      "no": [
+       "Finish with your call sign. The rules ask for it at the end.",
+       ""
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2A04",
+   "why": "Theirs, then yours. \"Break, break\" is for urgent traffic and CQ is for calling anyone."
+  },
+  {
+   "t": "say",
+   "h": "Calling anyone at all",
+   "p": [
+    "On a frequency with no repeater, you can invite whoever happens to be listening. Say **CQ**, which means \"calling any station\".",
+    "It sounds like this: \"CQ, CQ, CQ, this is KF1ABC, KF1ABC.\" Then stop and listen. No answer? Do it again."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2A08",
+   "why": "Any station that hears it is invited to answer."
+  },
+  {
+   "t": "pool",
+   "q": "T2A06",
+   "why": "CQ a few times, \"this is\", your call sign, then listen. Listening is the part people forget."
+  },
+  {
+   "t": "play",
+   "h": "Someone calls CQ",
+   "p": [
+    "You are tuning around and a voice comes out of the noise."
+   ],
+   "scene": "talk",
+   "goal": "Answer them.",
+   "after": "Same pattern as before, even with a stranger.",
+   "cfg": {
+    "freq": "146.520 simplex",
+    "turns": [
+     {
+      "who": "A stranger",
+      "hear": "CQ CQ CQ, this is K2XYZ, K2XYZ, listening."
+     },
+     {
+      "pick": [
+       "\"KF1ABC, this is K2XYZ.\"",
+       "\"CQ K2XYZ!\"",
+       "\"K2XYZ, this is KF1ABC.\""
+      ],
+      "c": 2,
+      "no": [
+       "That's backwards. It sounds like K2XYZ is calling you.",
+       "They already called CQ. Now somebody has to answer.",
+       ""
+      ]
+     },
+     {
+      "who": "K2XYZ",
+      "hear": "KF1ABC, good evening! You are loud and clear in Albany."
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2A05",
+   "why": "Their call sign, then yours. Exactly what you just did."
+  },
+  {
+   "t": "say",
+   "h": "On a repeater, keep it lighter",
+   "p": [
+    "A repeater reaches everybody at once, so nobody needs a long CQ. Say your call sign and one word: \"KF1ABC, **listening**.\"",
+    "Anyone who wants to talk will call you."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2A09",
+   "why": "Your own call sign plus \"listening\"."
+  },
+  {
+   "t": "play",
+   "h": "Spell it out",
+   "p": [
+    "\"Was that B or D?\" On the air, letters sound alike. So each letter has a word that is hard to mistake."
+   ],
+   "scene": "spell",
+   "goal": "Type your first name.",
+   "after": "Now nobody can mix up B, D and P, even through static. Use the standard words, because the person listening expects them."
+  },
+  {
+   "t": "pool",
+   "q": "T2C03",
+   "why": "Spelling with standard words works on any voice radio. Other people may not know Morse code."
+  },
+  {
+   "t": "pool",
+   "q": "T1A03",
+   "why": "Encouraged. The rules never require it, even in emergencies or with other countries."
+  }
+ ]
+}
