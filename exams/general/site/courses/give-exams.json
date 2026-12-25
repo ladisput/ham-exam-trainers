@@ -1,0 +1,61 @@
+{
+ "id": "give-exams",
+ "minutes": 5,
+ "recap": [
+  "A Volunteer Examiner Coordinator accredits examiners.",
+  "A Technician exam needs at least three examiners of General class or higher.",
+  "Examiners must be 18 or older, and citizenship doesn't matter.",
+  "A General examiner may give the Technician exam."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Now you can help the next person",
+   "p": [
+    "Ham exams are given by volunteers. As a General, you can become a **Volunteer Examiner**, or VE. You're accredited by a **Volunteer Examiner Coordinator**, not by the FCC."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1D07",
+   "why": "The coordinator, or VEC, accredits examiners."
+  },
+  {
+   "t": "play",
+   "h": "Build an exam team",
+   "p": [
+    "You're running a Technician exam session, and these people have offered to help."
+   ],
+   "scene": "veteam",
+   "goal": "Choose a legal team.",
+   "after": "At least **three** examiners, each with a **General or higher** license and at least **18 years old**. Citizenship doesn't matter."
+  },
+  {
+   "t": "pool",
+   "q": "G1D04",
+   "why": "Three, all General or higher."
+  },
+  {
+   "t": "pool",
+   "q": "G1D10",
+   "why": "18."
+  },
+  {
+   "t": "pool",
+   "q": "G1D08",
+   "why": "An FCC license of General or above. Where they're from makes no difference."
+  },
+  {
+   "t": "say",
+   "h": "What may you give?",
+   "p": [
+    "An examiner can only give exams for licenses **below** their own. An Extra can give all of them. As a General, you can give the Technician exam."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1D02",
+   "why": "A General can give the Technician exam only."
+  }
+ ]
+}

@@ -77,26 +77,27 @@ async def solve(g,st,l,d):
       elif ':' in m: k,v=m.split(':');await setr(g,k,v)
       else: k,v=m.split('=');await tap(f'[data-k={k}][data-v="{v}"]')
 async def practice(g,st):  # a slip, every hint, then the right answer, for every set of numbers
-  async def enter(v):
+  async def enter(v,tap=False):  # Enter key for the tries, the button for the right answer once the page has stopped scrolling
     await g.keyboard.press('Escape')
     for c in f'{v:.8f}'.rstrip('0').rstrip('.'): await g.keyboard.press(c)
-    await g.click('.cgive')
+    if tap: await g.wait_for_timeout(450);await g.click('.cgive')
+    else: await g.keyboard.press('Enter')
   for i,q in enumerate(st['sets']):
     for k,m in st.get('slips',[]):
       await enter(q[k])
-      if m[:12] not in await g.inner_text('.cafter'): note('slip not caught',st['h'],k)
+      if m[:12] not in await g.inner_text('.cafter'): note('slip not caught',st['h'],k,q,await g.inner_text('.cx1'),await g.inner_text('.cafter'))
     await enter(q['ans']*1.5)
     if 'Not yet' not in await g.inner_text('.cafter'): note('wrong answer accepted',st['h'])
     for _ in st['hints']: await g.click('.chint1')
     if '{' in await g.inner_text('.cstep'): note('unfilled number',st['h'],await g.inner_text('.cstep'))
-    await enter(q['ans'])
+    await enter(q['ans'],True)
     if 'Not yet' in await g.inner_text('.cafter'): note('right answer refused',st['h'],q)
-    if len(st['sets'])>1 and i<len(st['sets'])-1: await g.click('.cmore')
+    if len(st['sets'])>1 and i<len(st['sets'])-1: await g.wait_for_timeout(450);await g.click('.cmore')
 async def ov(g,tag):
   w=await g.evaluate('document.documentElement.scrollWidth')
   if w>390: note('page is too wide',tag,w)
 async def lesson(g,l,pool):
-  d=load(l);await g.evaluate("l=>location.hash='lesson-'+l",l);await g.wait_for_selector('.cprog');missed=False;n=0
+  d=load(l);await g.evaluate("l=>location.hash='lesson-'+l",l);await g.wait_for_selector('.cprog');missed=False;n=sums=0
   while True:
     await g.wait_for_timeout(60)
     if await g.query_selector('.clog'): break
@@ -111,7 +112,7 @@ async def lesson(g,l,pool):
       await g.wait_for_timeout(450);await g.screenshot(path=f+'-1.png')
       for x in await g.evaluate(TEXTS): note(l,sc,'end',x)
     elif await g.query_selector('.ccalc'):
-      h=await g.inner_text('h2');await practice(g,next(s for s in d['steps'] if s['t']=='solve' and s['h']==h));await g.wait_for_timeout(300);await g.screenshot(path=f'{O}/{l}-solve-{n:02d}.png',full_page=True)
+      await practice(g,[s for s in d['steps'] if s['t']=='solve'][sums]);sums+=1;await g.wait_for_timeout(300);await g.screenshot(path=f'{O}/{l}-solve-{n:02d}.png',full_page=True)
     elif await g.query_selector('.cwork') and await g.inner_text('.cnext')=='Continue': await g.screenshot(path=f'{O}/{l}-work-{n:02d}.png',full_page=True)
     elif await g.query_selector('.opt'):
       ex=await g.query_selector('.ctag.ex span')

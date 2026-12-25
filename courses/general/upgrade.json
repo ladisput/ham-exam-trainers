@@ -1,0 +1,62 @@
+{
+ "id": "upgrade",
+ "minutes": 6,
+ "recap": [
+  "With a CSCE you can use General privileges right away.",
+  "Add AG when you use General frequencies, until the database is updated.",
+  "A CSCE is good for 365 days.",
+  "Expired long ago? Show proof and pass Element 2."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "From exam to database",
+   "p": [
+    "You pass Element 3 today. You leave with a **CSCE**, a certificate that proves it. The FCC's database takes a few days to catch up."
+   ],
+   "scene": "agid",
+   "goal": "Find a time and a band where you have to add something to your call sign.",
+   "after": "You can use your General privileges **the same day**. Until the database shows it, add **AG** after your call sign whenever you use a General frequency."
+  },
+  {
+   "t": "pool",
+   "q": "G1D03",
+   "why": "All your Technician and General privileges, right away."
+  },
+  {
+   "t": "pool",
+   "q": "G1D06",
+   "why": "Only when you use General frequencies. On your old Technician bands, nothing changes."
+  },
+  {
+   "t": "say",
+   "h": "How long is the paper good for?",
+   "p": [
+    "A CSCE gives you exam credit for **365 days**. After that, the exam would have to be taken again."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1D09",
+   "why": "One year: 365 days."
+  },
+  {
+   "t": "say",
+   "h": "What if a license ran out?",
+   "p": [
+    "Say someone was a General in the 1990s and let it go. There are two years to renew an expired license without a test. After that, the call sign is gone, but the old exam still counts.",
+    "With proof of the old license, they only need to pass **Element 2**, the Technician exam. They get credit for the rest. This works for anyone who once held a General, Advanced or Extra license that wasn't revoked."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1D01",
+   "why": "General, Advanced or Extra, and not revoked. There's no limit on how long ago."
+  },
+  {
+   "t": "pool",
+   "q": "G1D11",
+   "why": "Proof of the old license, plus the current Element 2 exam."
+  }
+ ]
+}

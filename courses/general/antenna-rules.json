@@ -1,0 +1,49 @@
+{
+ "id": "antenna-rules",
+ "minutes": 4,
+ "recap": [
+  "Up to 200 feet you don't need to notify the FAA or register with the FCC, unless an airport is near.",
+  "Local rules must reasonably accommodate amateur radio and be the minimum practical."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Raise your tower",
+   "p": [
+    "Drag the height up and watch who needs to hear about it."
+   ],
+   "scene": "towerh",
+   "goal": "Find the tallest tower you can put up without telling anyone in Washington.",
+   "after": "**200 feet**. Above that, you notify the FAA and register with the FCC, so pilots know it's there. Near a public airport the limit can be much lower."
+  },
+  {
+   "t": "pool",
+   "q": "G1B01",
+   "why": "200 feet, if you aren't near a public use airport."
+  },
+  {
+   "t": "say",
+   "h": "What about the town?",
+   "p": [
+    "Your town may have rules about antennas. But a federal rule limits how far it can go. The town must **reasonably accommodate** amateur radio, and its rules must be **the minimum practical** to reach a legitimate goal, such as safety.",
+    "One warning: this covers governments. A homeowners association is a private agreement, and this rule doesn't reach it."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "A town bans every antenna taller than a flagpole because someone finds them ugly. How does that look under the federal rule?",
+   "a": [
+    "Fine, it is their town",
+    "Shaky: a total ban is not the minimum practical rule"
+   ],
+   "c": 1,
+   "why": "A flat ban doesn't accommodate anybody."
+  },
+  {
+   "t": "pool",
+   "q": "G1B06",
+   "why": "Look for both halves: reasonable accommodation, and the minimum practical rule."
+  }
+ ]
+}

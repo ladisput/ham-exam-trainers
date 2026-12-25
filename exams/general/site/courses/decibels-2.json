@@ -1,0 +1,136 @@
+{
+ "id": "decibels-2",
+ "minutes": 8,
+ "recap": [
+  "3 dB is 2 times. 6 dB is 4 times. 10 dB is 10 times. 20 dB is 100 times.",
+  "Losing 1 dB means losing 20.6 percent.",
+  "One S unit is 6 dB, so it takes 4 times the power."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "You already know two of these",
+   "p": [
+    "Decibels compare two powers. They turn multiplying into adding."
+   ],
+   "table": [
+    [
+     "3 dB",
+     "",
+     "2 times the power"
+    ],
+    [
+     "6 dB",
+     "",
+     "4 times"
+    ],
+    [
+     "10 dB",
+     "",
+     "10 times"
+    ],
+    [
+     "20 dB",
+     "",
+     "100 times"
+    ]
+   ],
+   "brush": {
+    "h": "Why does 6 dB mean 4 times?",
+    "p": [
+     "6 dB is 3 dB and another 3 dB. Double, then double again: 2 × 2 = 4.",
+     "20 dB is 10 dB twice: 10 × 10 = 100."
+    ]
+   }
+  },
+  {
+   "t": "play",
+   "h": "Get from 5 watts to 200",
+   "p": [
+    "Each button changes the power and keeps track of the decibels."
+   ],
+   "scene": "dbsteps",
+   "goal": "Reach 200 watts.",
+   "after": "×10, ×2, ×2 is 10 + 3 + 3 = 16 dB. Any jump can be built from tens and twos.",
+   "cfg": {
+    "start": 5,
+    "goal": 200,
+    "win": [
+     2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G5B01",
+   "why": "Double or half is 3 dB."
+  },
+  {
+   "t": "play",
+   "h": "How much is one decibel?",
+   "p": [
+    "Coax and connectors nibble away at your power."
+   ],
+   "scene": "dbpie",
+   "goal": "Set the loss to 1 dB.",
+   "after": "About a fifth is gone: **20.6 percent**. It sounds tiny, but one decibel is worth caring about."
+  },
+  {
+   "t": "pool",
+   "q": "G5B10",
+   "why": "1 dB leaves 79.4 percent, so 20.6 percent is lost."
+  },
+  {
+   "t": "say",
+   "h": "The S meter",
+   "p": [
+    "The meter on your receiver shows how strong a signal is **when it arrives**. It goes from S1 to S9, and one S unit is about **6 dB**.",
+    "Above S9, it counts in decibels: \"20 over 9\" is 20 dB stronger than S9."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4D04",
+   "why": "It measures received signals, not your own power."
+  },
+  {
+   "t": "pool",
+   "q": "G4D06",
+   "why": "6 dB per S unit."
+  },
+  {
+   "t": "play",
+   "h": "Move someone's S meter",
+   "p": [
+    "Your 100 watts give your friend a reading of S8."
+   ],
+   "scene": "smeter",
+   "goal": "Raise your power until they read S9.",
+   "after": "400 watts. Four times the power for one S unit. That's why more power is an expensive way to be heard."
+  },
+  {
+   "t": "pool",
+   "q": "G4D07",
+   "why": "One S unit is 6 dB, and 6 dB is 4 times."
+  },
+  {
+   "t": "pool",
+   "q": "G4D05",
+   "why": "20 dB is two tens: 10 × 10 = 100 times."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "Your signal goes from 25 watts to 100 watts. What changes on the other end?",
+   "a": [
+    "About half an S unit",
+    "About one S unit",
+    "About four S units"
+   ],
+   "c": 1,
+   "why": "Four times the power is 6 dB, which is one S unit."
+  }
+ ]
+}
