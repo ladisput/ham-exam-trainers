@@ -1,0 +1,117 @@
+{
+ "id": "manners",
+ "minutes": 6,
+ "recap": [
+  "Only emergencies have priority on a frequency.",
+  "Distress call: acknowledge, then find out what help is needed.",
+  "Leave 2 to 3 kHz between voice stations, and 150 to 500 Hz between Morse stations.",
+  "If two contacts drift together, work it out politely."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Nobody owns a frequency",
+   "p": [
+    "Not a net that has met there for thirty years. Not the person who got there first. Only an **emergency** gets priority. Everything else is good manners."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2B01",
+   "why": "Emergencies only. Nets and contacts in progress have no special right."
+  },
+  {
+   "t": "play",
+   "h": "A voice breaks in",
+   "p": [
+    "You're chatting with a friend when a weak station calls."
+   ],
+   "scene": "talk",
+   "goal": "Do the right thing.",
+   "after": "Answer them, then find out what they need. Turning your radio off or down won't help them.",
+   "cfg": {
+    "freq": "7.230 MHz, lower sideband",
+    "turns": [
+     {
+      "who": "W1AAA",
+      "hear": "...and then the dog ate the coax."
+     },
+     {
+      "who": "Weak voice",
+      "hear": "Mayday, mayday, this is KD9QQQ"
+     },
+     {
+      "pick": [
+       "Lower your power so you do not bother them",
+       "KD9QQQ, KF1ABC hears you. What help do you need?",
+       "Stop transmitting and wait"
+      ],
+      "c": 1,
+      "no": [
+       "They need someone to answer.",
+       "",
+       "If everyone goes quiet, nobody helps. You may be the only one who hears them."
+      ]
+     },
+     {
+      "who": "KD9QQQ",
+      "hear": "Boat taking on water, north end of the lake."
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G2B02",
+   "why": "Acknowledge, then find out what they need."
+  },
+  {
+   "t": "play",
+   "h": "Pick a spot next to someone",
+   "p": [
+    "Voice stations are about 3 kHz wide. Slide in beside this one."
+   ],
+   "scene": "spacing",
+   "goal": "Get as close as you can without overlapping.",
+   "after": "**2 to 3 kHz** between voice stations. Closer, and you're in each other's ears.",
+   "cfg": {
+    "m": "ssb"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G2B05",
+   "why": "2 to 3 kHz: about the width of one SSB signal."
+  },
+  {
+   "t": "play",
+   "h": "Now with Morse",
+   "p": [
+    "Morse signals are thin."
+   ],
+   "scene": "spacing",
+   "goal": "Get close without overlapping.",
+   "after": "**150 to 500 Hz** is enough. You could fit a whole row of Morse stations into the space of one voice.",
+   "cfg": {
+    "m": "cw"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G2B04",
+   "why": "150 to 500 Hz. Note the units: hertz here, kilohertz for voice."
+  },
+  {
+   "t": "say",
+   "h": "When the sky changes its mind",
+   "p": [
+    "You've been chatting for an hour. Then conditions shift, and suddenly two groups are on top of each other. Neither did anything wrong. Talk to the others and work something out. One of you moves a little."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2B03",
+   "why": "Work it out together. Nobody has priority."
+  }
+ ]
+}
