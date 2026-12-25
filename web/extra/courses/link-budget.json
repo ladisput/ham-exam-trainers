@@ -1,0 +1,109 @@
+{
+ "id": "link-budget",
+ "minutes": 8,
+ "recap": [
+  "Received level = power + gains − losses, all in dB.",
+  "Link margin: what arrives, minus what’s needed."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Bookkeeping with decibels",
+   "p": [
+    "How strong will your signal be on the other side of the mountain? You can work it out before you buy anything. Start with your power in dBm, add every gain, take away every loss."
+   ],
+   "scene": "xlink",
+   "goal": "Get a margin of 8 dB.",
+   "after": "**Link margin** is your reserve. Rain, wet trees, a bent antenna: that’s what it’s for."
+  },
+  {
+   "t": "work",
+   "h": "One from the exam",
+   "p": [
+    "10 watts is +40 dBm. The antennas have 6 and 3 dBi. The path loses 100 dB."
+   ],
+   "lines": [
+    [
+     "Add the gains.",
+     "40 + 6 + 3 = 49"
+    ],
+    [
+     "Take away the path.",
+     "49 − 100 = −51 dBm"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4D13",
+   "why": "40 + 6 + 3 − 100 is −51 dBm."
+  },
+  {
+   "t": "work",
+   "h": "And the long one",
+   "p": [
+    "+40 dBm, antennas 10 dB, cable 3 dB, path 136 dB. The receiver hears down to −103 dBm, and the mode needs 6 dB more than that."
+   ],
+   "lines": [
+    [
+     "What arrives?",
+     "40 + 10 − 3 − 136 = −89 dBm"
+    ],
+    [
+     "What’s needed?",
+     "−103 + 6 = −97 dBm"
+    ],
+    [
+     "The distance between them.",
+     "−89 − (−97) = +8 dB"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4D12",
+   "why": "−89 arrives, −97 is needed. 8 dB to spare."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "You send +{p} dBm. Both antennas together have {g} dB of gain. The path loses {l} dB. What level arrives, in dBm?",
+   "sets": [
+    {
+     "p": 30,
+     "g": 20,
+     "l": 120,
+     "ans": -70,
+     "s": -110
+    },
+    {
+     "p": 47,
+     "g": 13,
+     "l": 145,
+     "ans": -85,
+     "s": -111
+    },
+    {
+     "p": 20,
+     "g": 46,
+     "l": 130,
+     "ans": -64,
+     "s": -156
+    }
+   ],
+   "calc": "p+g-l",
+   "unit": "dBm",
+   "hints": [
+    "Power plus gain, minus the path.",
+    "||{p} + {g} − {l}"
+   ],
+   "slips": [
+    [
+     "s",
+     "Gain helps you. Add it."
+    ]
+   ],
+   "after": "That’s how space probes are planned, by the way."
+  }
+ ]
+}

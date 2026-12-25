@@ -1,0 +1,85 @@
+{
+ "id": "below-am",
+ "minutes": 7,
+ "recap": [
+  "2200 meters: 1 watt EIRP. 630 meters: 5 watts EIRP.",
+  "Tell the Utilities Technology Council your call sign and location first.",
+  "Wait 30 days. If they stay quiet, you’re good.",
+  "Voice is allowed on all of 630 meters."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "As low as hams go",
+   "p": [
+    "The 630 meter band sits just under the AM broadcast band. The 2200 meter band is far below that. A full-size half-wave antenna for 2200 meters would be more than half a mile long, so everyone uses antennas that are far too short.",
+    "That’s why the limit here isn’t about your transmitter. It’s about what actually leaves the antenna: **EIRP**."
+   ],
+   "brush": {
+    "h": "What does EIRP mean?",
+    "p": [
+     "Equivalent isotropic radiated power. It’s your power after the antenna’s gain or loss, compared with an imaginary antenna that radiates equally in every direction."
+    ]
+   }
+  },
+  {
+   "t": "play",
+   "h": "A very bad antenna",
+   "p": [
+    "Your antenna turns 1 percent of the power into radio waves on 630 meters, and even less on 2200. The rest is heat."
+   ],
+   "scene": "xlfpow",
+   "goal": "Reach the limit on both bands.",
+   "after": "Hundreds of watts in, a few watts out. The limits are **1 watt** on 2200 meters and **5 watts** on 630 meters."
+  },
+  {
+   "t": "pool",
+   "q": "E1A07",
+   "why": "1 watt EIRP on 2200. The longer the wavelength, the smaller the number."
+  },
+  {
+   "t": "pool",
+   "q": "E1A09",
+   "why": "5 watts EIRP on 630 meters. Parts of Alaska near Russia are held to 1 watt."
+  },
+  {
+   "t": "say",
+   "h": "Why the power company cares",
+   "p": [
+    "Utilities send control signals along power lines on these same frequencies. Your signal could get into them. So before you transmit, you tell the **Utilities Technology Council** (UTC) your call sign and where your station is."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1C07",
+   "why": "The UTC gets your call sign and your coordinates."
+  },
+  {
+   "t": "play",
+   "h": "Send the notice, then wait",
+   "p": [
+    "They check whether you’re within 1 kilometer of a line that carries those signals."
+   ],
+   "scene": "xutc",
+   "goal": "Find the first day you may transmit.",
+   "after": "**30 days** without a no, and you can start. You don’t need a yes."
+  },
+  {
+   "t": "pool",
+   "q": "E1C03",
+   "why": "30 days of silence counts as permission."
+  },
+  {
+   "t": "say",
+   "h": "Voice down there?",
+   "p": [
+    "There isn’t much room: the 630 meter band is only 7 kHz wide. Voice is still allowed anywhere in it."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1C12",
+   "why": "All 7 kHz of it."
+  }
+ ]
+}

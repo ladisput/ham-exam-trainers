@@ -1,0 +1,47 @@
+{
+ "id": "amp-classes",
+ "minutes": 7,
+ "recap": [
+  "Class A works for the whole cycle. Its operating point is halfway between saturation and cutoff.",
+  "Class AB: more than 180 degrees, less than 360.",
+  "Class C: less than 180. It ruins SSB."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Resting between shots",
+   "p": [
+    "A transistor in an amplifier can work all the time, or only for part of each cycle. The less it works, the cooler it stays. But something is missing from the signal."
+   ],
+   "scene": "xclass",
+   "goal": "Set it for class AB.",
+   "after": "In **class AB** each transistor works for more than half of the cycle, but not all of it. In a push-pull amplifier, its partner covers the rest."
+  },
+  {
+   "t": "pool",
+   "q": "E7B01",
+   "why": "More than 180 degrees, less than 360."
+  },
+  {
+   "t": "pool",
+   "q": "E7B04",
+   "why": "Halfway between saturation and cutoff, so there’s room in both directions."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You amplify SSB with a class C amplifier. What happens?",
+   "a": [
+    "It sounds the same, only louder.",
+    "It’s badly distorted."
+   ],
+   "c": 1,
+   "why": "Class C only passes the tops of the waves. For FM and Morse that’s fine. SSB lives in the exact shape of the wave."
+  },
+  {
+   "t": "pool",
+   "q": "E7B07",
+   "why": "Distortion, and a signal that’s far too wide."
+  }
+ ]
+}

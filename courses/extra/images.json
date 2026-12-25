@@ -1,0 +1,81 @@
+{
+ "id": "images",
+ "minutes": 7,
+ "recap": [
+  "A mixer hears two frequencies: the one you want, and its image.",
+  "A high IF puts the image far away, so the input filter can stop it.",
+  "Preselector: a filter at the input against signals from outside the band."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Two solutions to one equation",
+   "p": [
+    "A superhet mixes your signal with an oscillator, and filters the difference: the **IF**. But the difference is the same on the other side of the oscillator. A station there comes through as well. That’s the **image**."
+   ],
+   "scene": "ximage",
+   "goal": "Move the image out of reach of the input filter.",
+   "after": "The image is always **two times the IF** away. High IF, far image, easy filter."
+  },
+  {
+   "t": "pool",
+   "q": "E4C09",
+   "why": "Images are easier to filter out in the front end."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "You receive {f} MHz. The IF is {i} MHz, and the oscillator runs above your signal. Where’s the image, in MHz?",
+   "sets": [
+    {
+     "f": 14.2,
+     "i": 9,
+     "ans": 32.2,
+     "s": 23.2
+    },
+    {
+     "f": 7.1,
+     "i": 8,
+     "ans": 23.1,
+     "s": 15.1
+    },
+    {
+     "f": 146,
+     "i": 10.7,
+     "ans": 167.4,
+     "s": 156.7
+    }
+   ],
+   "calc": "f+2*i",
+   "unit": "MHz",
+   "hints": [
+    "Up one IF is the oscillator. The image is one more IF above it.",
+    "||{f} + 2 × {i}"
+   ],
+   "slips": [
+    [
+     "s",
+     "That’s the oscillator. The image is on its other side."
+    ]
+   ],
+   "after": "Signal plus two times the IF."
+  },
+  {
+   "t": "say",
+   "h": "The doorman",
+   "p": [
+    "A filter right at the input has a name: **preselector**, or front-end filter. It keeps out whatever is outside your band, before it can do harm."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4D09",
+   "why": "It keeps out signals from outside the band."
+  },
+  {
+   "t": "pool",
+   "q": "E4C02",
+   "why": "A front-end filter or preselector."
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "id": "direct-sampling",
+ "minutes": 6,
+ "recap": [
+  "Direct sampling: the converter measures the RF itself. No mixer in front.",
+  "The sample rate sets how wide a range the receiver can see.",
+  "Flash converters are fast enough for high frequencies."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Throw out the hardware",
+   "p": [
+    "A classic radio is a row of circuits: mixer, filter, another mixer. A **software defined radio** replaces most of them with arithmetic. All it needs is a stream of numbers."
+   ],
+   "scene": "order",
+   "cfg": {
+    "items": [
+     [
+      "Antenna",
+      "everything at once"
+     ],
+     [
+      "Input filter",
+      "only the band you want"
+     ],
+     [
+      "Analog-to-digital converter",
+      "turns voltage into numbers"
+     ],
+     [
+      "Software",
+      "tunes, filters, demodulates"
+     ]
+    ],
+    "shuffle": [
+     2,
+     3,
+     0,
+     1
+    ],
+    "start": "Where does the signal come in?",
+    "hint": "First clean it up, then measure it, then compute."
+   },
+   "goal": "Build a direct sampling receiver.",
+   "after": "No oscillator and no mixer. The converter sees the **RF directly**."
+  },
+  {
+   "t": "pool",
+   "q": "E7F01",
+   "why": "It’s digitized right away, without mixing it with an oscillator first."
+  },
+  {
+   "t": "say",
+   "h": "Fast enough for that?",
+   "p": [
+    "14 MHz goes up and down 14 million times per second. A **flash** converter has a separate comparator for every possible level. All of them decide at the same moment, so it’s extremely fast."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E8A08",
+   "why": "Very fast, so it can digitize high frequencies."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "A receiver takes 60 million samples per second. Another one takes 120 million. What can the second one do better?",
+   "a": [
+    "Hear weaker signals",
+    "See a wider piece of the spectrum"
+   ],
+   "c": 1,
+   "why": "How **fast** you measure decides how wide you see. How **finely** you measure decides how weak a signal can be. Keep those two apart."
+  },
+  {
+   "t": "pool",
+   "q": "E7F10",
+   "why": "The sample rate."
+  },
+  {
+   "t": "pool",
+   "q": "E7F11",
+   "why": "The smallest step: the reference voltage, divided up by the number of bits."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "fox-hunt",
+ "minutes": 8,
+ "recap": [
+  "A loop has two nulls, so it can’t tell front from back.",
+  "A sense antenna makes a cardioid with a single null.",
+  "A shield makes the nulls deeper. More turns or more area: more signal."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Listen for silence",
+   "p": [
+    "A peak is broad, but a null is sharp. So you don’t look for the strongest signal. You turn the loop until the signal **disappears**."
+   ],
+   "scene": "xdf",
+   "goal": "Find the direction of the transmitter, without any doubt.",
+   "after": "A **sense antenna** adds a signal that’s the same from all sides. Together they make a **cardioid** with only one null."
+  },
+  {
+   "t": "pool",
+   "q": "E9H05",
+   "why": "It has nulls on two opposite sides."
+  },
+  {
+   "t": "pool",
+   "q": "E9H08",
+   "why": "It leaves only one null."
+  },
+  {
+   "t": "pool",
+   "q": "E9H11",
+   "why": "It has a single null."
+  },
+  {
+   "t": "say",
+   "h": "Better loops",
+   "p": [
+    "The loop should only feel the magnetic field. But it also picks up electric fields from everything around, more on one side than on the other, and that washes out the null. A **shield** with a gap keeps them out."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9H04",
+   "why": "It keeps out unbalanced pickup from the surroundings, so the nulls get deeper."
+  },
+  {
+   "t": "pool",
+   "q": "E9H10",
+   "why": "More turns or more area."
+  },
+  {
+   "t": "say",
+   "h": "A pennant against the noise",
+   "p": [
+    "A single-turn loop with a resistor on the far side, like the flag-shaped **pennant**, makes a cardioid all by itself. It fits in a small yard."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9H09",
+   "why": "A cardioid."
+  }
+ ]
+}

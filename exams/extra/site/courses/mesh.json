@@ -1,0 +1,53 @@
+{
+ "id": "mesh",
+ "minutes": 7,
+ "recap": [
+  "Mesh: wireless routers with other firmware, on bands shared with Wi-Fi.",
+  "Nodes have IP addresses, and find each other by themselves.",
+  "No secret codes, also on a mesh."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Turn off a node",
+   "p": [
+    "Hams take ordinary outdoor **wireless routers**, load different firmware, and use the part of the 2.4 GHz band that overlaps with the ham band. Put a few on hills, and you have your own network, with no phone company."
+   ],
+   "scene": "xmesh",
+   "goal": "Unplug two nodes and watch the message.",
+   "after": "Every node keeps asking: who’s there, and who do you know? This is **discovery** and **link establishment**."
+  },
+  {
+   "t": "pool",
+   "q": "E2C09",
+   "why": "A wireless router with custom firmware."
+  },
+  {
+   "t": "pool",
+   "q": "E2C04",
+   "why": "Frequencies shared with unlicensed devices like Wi-Fi."
+  },
+  {
+   "t": "pool",
+   "q": "E8C15",
+   "why": "Discovery and link establishment protocols."
+  },
+  {
+   "t": "say",
+   "h": "Just like the internet",
+   "p": [
+    "Cameras, phones, email, chat: everything that runs on a normal network runs here. So every node has an **IP address**. But it’s still ham radio, with ham radio rules."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E8C14",
+   "why": "IP addresses."
+  },
+  {
+   "t": "pool",
+   "q": "E1F09",
+   "why": "Messages encoded to hide their meaning. Email and third party messages are fine."
+  }
+ ]
+}

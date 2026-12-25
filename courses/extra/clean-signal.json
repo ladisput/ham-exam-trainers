@@ -1,0 +1,68 @@
+{
+ "id": "clean-signal",
+ "minutes": 6,
+ "recap": [
+  "A spurious emission is outside the bandwidth you need, and you could get rid of it.",
+  "Below 30 MHz it has to be at least 43 dB weaker than your signal.",
+  "Below 29 MHz, FM modulation index stays at 1 or less."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The signals beside your signal",
+   "p": [
+    "Every transmitter makes a little trash along with the real signal: harmonics, splatter, whistles. The rules call it a **spurious emission** if it’s outside the bandwidth you need, and if you could clean it up without hurting your message."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1B01",
+   "why": "Outside the bandwidth you need, and the message would survive without it."
+  },
+  {
+   "t": "play",
+   "h": "How clean is clean?",
+   "p": [
+    "Your 100 watt HF signal has a harmonic. The filter at the output holds it down."
+   ],
+   "scene": "xspur",
+   "goal": "Tighten the filter until the harmonic is legal.",
+   "after": "**43 dB** below your main signal. From 100 watts, that’s about 5 thousandths of a watt.",
+   "brush": {
+    "h": "What’s 43 dB in plain numbers?",
+    "p": [
+     "40 dB is 10,000 times weaker, and 3 dB is half again. So 43 dB is 20,000 times weaker."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "E1C10",
+   "why": "43 dB down."
+  },
+  {
+   "t": "play",
+   "h": "FM has to stay thin down here",
+   "p": [
+    "FM gets wider the harder you modulate it. HF has no room for that. The rule uses a number called the **modulation index**: how far the carrier swings, divided by the audio frequency."
+   ],
+   "brush": {
+    "h": "Swings?",
+    "p": [
+     "In FM your voice pushes the carrier frequency up and down. The distance it moves is the deviation."
+    ]
+   },
+   "scene": "xindex",
+   "cfg": {
+    "max": 1
+   },
+   "goal": "Push the swing as far as the HF rule allows.",
+   "after": "With 3 kHz audio, a 3 kHz swing gives an index of **1**. That’s the ceiling below 29 MHz."
+  },
+  {
+   "t": "pool",
+   "q": "E1C09",
+   "why": "1.0. Above 29 MHz, on 10 meter FM, you get more room."
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "detectors",
+ "minutes": 7,
+ "recap": [
+  "Envelope detector: a diode rectifies, a capacitor filters. For AM.",
+  "Product detector: for SSB.",
+  "SSB: a balanced modulator, then a filter."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Trace the outline",
+   "p": [
+    "In AM, your voice is the outline of the signal. A **diode** keeps the upper half, and a capacitor rides along the peaks."
+   ],
+   "scene": "xenv",
+   "goal": "Choose the capacitor that follows the voice.",
+   "after": "Too small, and RF gets through. Too big, and it can’t follow. **Rectify and filter**, that’s all."
+  },
+  {
+   "t": "pool",
+   "q": "E7E10",
+   "why": "Rectification and filtering."
+  },
+  {
+   "t": "say",
+   "h": "SSB has no outline",
+   "p": [
+    "SSB threw the carrier away. The receiver has to put one back, by mixing the signal with an oscillator. The result is the **product** of the two, so it’s a product detector."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7E11",
+   "why": "A product detector."
+  },
+  {
+   "t": "play",
+   "h": "Making it in the first place",
+   "p": [],
+   "scene": "order",
+   "cfg": {
+    "items": [
+     [
+      "Balanced modulator",
+      "two sidebands, no carrier"
+     ],
+     [
+      "Filter",
+      "only one sideband is left"
+     ],
+     [
+      "Mixer",
+      "moves it to your band"
+     ],
+     [
+      "Amplifier",
+      "and up to the antenna"
+     ]
+    ],
+    "shuffle": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "start": "Your voice comes in. What’s first?",
+    "hint": "First make both sidebands, then remove one."
+   },
+   "goal": "Build an SSB transmitter.",
+   "after": "The **balanced modulator** cancels the carrier, and the **filter** cuts off one sideband."
+  },
+  {
+   "t": "pool",
+   "q": "E7E04",
+   "why": "A balanced modulator followed by a filter."
+  }
+ ]
+}

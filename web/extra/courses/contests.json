@@ -1,0 +1,78 @@
+{
+ "id": "contests",
+ "minutes": 7,
+ "recap": [
+  "No contests on 30 meters (and not on 60, 17 and 12).",
+  "ADIF: exchange logs. Cabrillo: send in a contest log.",
+  "LoTW confirms all kinds of contacts."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Where are the quiet places?",
+   "p": [
+    "Some weekends, every band seems to be one single contest. By common agreement, a few bands stay free: 60, **30**, 17 and 12 meters."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2C03",
+   "why": "30 meters."
+  },
+  {
+   "t": "pool",
+   "q": "E2C06",
+   "why": "In the weak-signal part, near the calling frequency."
+  },
+  {
+   "t": "play",
+   "h": "Two files, two jobs",
+   "p": [
+    "Your logging program can write several formats."
+   ],
+   "scene": "wires",
+   "cfg": {
+    "heads": [
+     "You want to",
+     "Use"
+    ],
+    "pairs": [
+     [
+      "Move your log to another program",
+      "ADIF"
+     ],
+     [
+      "Send in your contest log",
+      "Cabrillo"
+     ],
+     [
+      "Confirm a contact online",
+      "LoTW"
+     ]
+    ],
+    "shuffle": [
+     1,
+     2,
+     0
+    ]
+   },
+   "goal": "Choose the right tool for each job.",
+   "after": "**Cabrillo** is named after a college in California. **ADIF** has “data” and “interchange” in its name."
+  },
+  {
+   "t": "pool",
+   "q": "E2C02",
+   "why": "ADIF."
+  },
+  {
+   "t": "pool",
+   "q": "E2C07",
+   "why": "The format for sending in contest logs."
+  },
+  {
+   "t": "pool",
+   "q": "E2C08",
+   "why": "All of them."
+  }
+ ]
+}

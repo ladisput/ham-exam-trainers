@@ -1,0 +1,52 @@
+{
+ "id": "filter-shapes",
+ "minutes": 6,
+ "recap": [
+  "Chebyshev: ripple in the passband, sharp cutoff.",
+  "Elliptical: extremely sharp, with notches in the stop band.",
+  "Shape factor tells you how well it rejects the channel next door."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Smooth, wavy or brutal",
+   "p": [],
+   "scene": "xfilt",
+   "goal": "Find the one with the steepest edge.",
+   "after": "**Butterworth** is smooth, **Chebyshev** has ripples, and the **elliptical** filter is the steepest. It pays with notches and bumps farther out."
+  },
+  {
+   "t": "pool",
+   "q": "E7C05",
+   "why": "Chebyshev. Butterworth has no ripple."
+  },
+  {
+   "t": "pool",
+   "q": "E7C06",
+   "why": "Very sharp, with one or more notches in the stop band."
+  },
+  {
+   "t": "say",
+   "h": "How steep are the walls?",
+   "p": [
+    "Measure the width at the top (6 dB down) and at the bottom (60 dB down). Divide the bottom by the top, and you have the **shape factor**. A perfect filter would be 1."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Filter A has a shape factor of 1.5. Filter B has 4. Which one keeps your neighbor out?",
+   "a": [
+    "A",
+    "B"
+   ],
+   "c": 0,
+   "why": "Closer to 1 means steeper walls."
+  },
+  {
+   "t": "pool",
+   "q": "E7C11",
+   "why": "Shape factor."
+  }
+ ]
+}

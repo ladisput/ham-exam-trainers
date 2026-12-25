@@ -1,0 +1,72 @@
+{
+ "id": "moonbounce",
+ "minutes": 7,
+ "recap": [
+  "Both stations have to see the moon. That can be 12,000 miles apart.",
+  "Least loss at perigee, when the moon is closest.",
+  "Libration fading is a fast, irregular flutter.",
+  "Stations take turns, by the clock."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Half a million miles",
+   "p": [
+    "Your signal goes to the moon and back in two and a half seconds. Almost all of it is lost on the way. But whoever can see the moon can hear you. Hams call it **EME**: Earth, moon, Earth."
+   ],
+   "scene": "xmoonv",
+   "goal": "How far apart can two stations be and still both see it?",
+   "after": "Almost on **opposite sides** of the planet, about 12,000 miles. For one of them the moon is rising, and for the other it’s setting."
+  },
+  {
+   "t": "pool",
+   "q": "E3A01",
+   "why": "12,000 miles, as long as both can see the moon."
+  },
+  {
+   "t": "play",
+   "h": "Closer is better",
+   "p": [
+    "The moon’s orbit isn’t a perfect circle."
+   ],
+   "scene": "xperi",
+   "goal": "Find the day with the least loss.",
+   "after": "**Perigee** is the closest point. It saves about 2 dB, and out here that’s a lot. A full moon makes no difference.",
+   "brush": {
+    "h": "How do I remember perigee?",
+    "p": [
+     "Perigee: near. Apogee: away."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "E3A03",
+   "why": "Perigee."
+  },
+  {
+   "t": "say",
+   "h": "The moon wobbles",
+   "p": [
+    "Seen from Earth, the moon rocks slightly. That’s called **libration**. Your signal comes back from thousands of rocks and hills, and as they shift, the echoes add up and cancel out again. The result is a fast, irregular **flutter**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E3A02",
+   "why": "Fluttery and irregular."
+  },
+  {
+   "t": "say",
+   "h": "You first, then me",
+   "p": [
+    "At these signal levels, you can’t tell when the other station has stopped. So you don’t try. Both watch the clock: one transmits for a minute, then the other."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2D06",
+   "why": "Taking turns, by the clock."
+  }
+ ]
+}

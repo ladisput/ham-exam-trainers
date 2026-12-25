@@ -1,0 +1,55 @@
+{
+ "id": "stop-noise",
+ "minutes": 7,
+ "recap": [
+  "Common-mode current flows the same way on all wires of a cable, and makes it radiate.",
+  "Ferrite chokes stop it, also on the alternator leads in a car.",
+  "AC motor: a brute-force line filter in series with the power leads."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "There and back, or all together",
+   "p": [
+    "Data goes out on one wire and comes back on the other. The two cancel, and the cable stays quiet. But noise can run the same way on **all** wires at once."
+   ],
+   "scene": "xcmc",
+   "goal": "Stop the cable from radiating.",
+   "after": "**Common-mode current** has no partner to cancel it. A ferrite choke blocks it, and lets the data pass."
+  },
+  {
+   "t": "pool",
+   "q": "E4E08",
+   "why": "Common-mode current. The same on every wire."
+  },
+  {
+   "t": "pool",
+   "q": "E4E07",
+   "why": "Common-mode current on the shield and the wires inside."
+  },
+  {
+   "t": "say",
+   "h": "In the car",
+   "p": [
+    "The alternator whines in your mobile radio. The noise travels along the wires, so that’s where you stop it."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4E04",
+   "why": "Ferrite chokes on the leads of the charging system."
+  },
+  {
+   "t": "say",
+   "h": "The old drill",
+   "p": [
+    "Motors with brushes are a storm of tiny sparks. A **brute-force** filter is simply big coils in line and big capacitors across: nothing but 60 hertz gets through."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4E05",
+   "why": "A brute-force AC line filter, in series with the motor’s power leads."
+  }
+ ]
+}

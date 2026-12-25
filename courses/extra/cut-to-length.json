@@ -1,0 +1,144 @@
+{
+ "id": "cut-to-length",
+ "minutes": 8,
+ "recap": [
+  "Half a wavelength in meters: 150 ÷ MHz. In a cable: times the velocity factor.",
+  "Air-insulated parallel line has less loss than coax.",
+  "Microstrip: a precise trace above a ground plane, for microwaves."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "How long is half a wave in this cable?",
+   "p": [],
+   "formula": "Half wave = {150|MHz} × velocity factor"
+  },
+  {
+   "t": "work",
+   "h": "A half wave of solid coax",
+   "p": [
+    "14.1 MHz, velocity factor 0.66."
+   ],
+   "lines": [
+    [
+     "First in air.",
+     "{150|14.1} = 10.6 m"
+    ],
+    [
+     "Then in the cable.",
+     "10.6 × 0.66 = 7.0 m"
+    ]
+   ],
+   "after": "The exam asks for a line with **air** insulation. There, the velocity factor is almost 1, so 10.6 meters stays 10.6 meters. And 7.0 is one of the wrong answers."
+  },
+  {
+   "t": "pool",
+   "q": "E9F06",
+   "why": "150 ÷ 14.1 is 10.6 meters. Air hardly slows it down."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "How long is half a wavelength of cable with a velocity factor of {v} at {f} MHz, in meters?",
+   "sets": [
+    {
+     "v": 0.66,
+     "f": 7.1,
+     "ans": 13.94,
+     "s": 21.1,
+     "n": 27.9
+    },
+    {
+     "v": 0.8,
+     "f": 50,
+     "ans": 2.4,
+     "s": 3,
+     "n": 4.8
+    },
+    {
+     "v": 0.82,
+     "f": 146,
+     "ans": 0.842,
+     "s": 1.03,
+     "n": 1.68
+    }
+   ],
+   "calc": "150/f*v",
+   "unit": "meters",
+   "tol": 0.015,
+   "hints": [
+    "Half a wave in air is 150 divided by the megahertz. The cable makes it shorter.",
+    "||{150|{f}} × {v}"
+   ],
+   "slips": [
+    [
+     "s",
+     "That’s in air. Now times the velocity factor."
+    ],
+    [
+     "n",
+     "That’s a full wave. Take half."
+    ]
+   ],
+   "after": "Air first, then times the velocity factor."
+  },
+  {
+   "t": "say",
+   "h": "Air is the best insulator",
+   "p": [
+    "Plastic doesn’t only slow the wave down, it also takes a little of it. The less plastic, the better."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9F07",
+   "why": "Lower loss."
+  },
+  {
+   "t": "say",
+   "h": "Solid or foam?",
+   "p": [
+    "**Foam** coax sits in between: plastic with lots of air bubbles in it."
+   ],
+   "table": [
+    [
+     "Coax",
+     "Solid",
+     "Foam"
+    ],
+    [
+     "Loss",
+     "higher",
+     "lower"
+    ],
+    [
+     "Speed",
+     "0.66",
+     "about 0.8"
+    ],
+    [
+     "Safe voltage",
+     "higher",
+     "lower"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9F08",
+   "why": "All three. Foam has less loss and more speed, but it takes less voltage."
+  },
+  {
+   "t": "say",
+   "h": "Cables made by etching",
+   "p": [
+    "At 10 GHz, even a short wire is a long wire. So connections are drawn on the circuit board, with exactly the right width over a layer of copper. That’s **microstrip**, and it has a fixed impedance like a cable."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9F05",
+   "why": "Precise conductors over a ground plane, with constant impedance."
+  }
+ ]
+}

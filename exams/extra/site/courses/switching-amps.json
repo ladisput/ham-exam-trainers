@@ -1,0 +1,36 @@
+{
+ "id": "switching-amps",
+ "minutes": 6,
+ "recap": [
+  "Class D switches fully on and off.",
+  "A switch that’s fully on or fully off wastes almost no power.",
+  "It needs a filter at the output to remove harmonics."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "No in-between",
+   "p": [
+    "A dimmer that gets hot is wasting power. A light switch never gets hot. **Class D** uses transistors as switches: fully on, or fully off."
+   ],
+   "scene": "xpwm",
+   "goal": "Get a clean wave out of it.",
+   "after": "The pulses get wider and narrower with the signal. A **filter** smooths them out, and the wave is back."
+  },
+  {
+   "t": "pool",
+   "q": "E7B02",
+   "why": "It uses switching to be efficient."
+  },
+  {
+   "t": "pool",
+   "q": "E7B08",
+   "why": "It’s either in saturation or cutoff, so there’s hardly any loss."
+  },
+  {
+   "t": "pool",
+   "q": "E7B03",
+   "why": "A filter that takes out the harmonics."
+  }
+ ]
+}

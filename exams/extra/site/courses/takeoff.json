@@ -1,0 +1,57 @@
+{
+ "id": "takeoff",
+ "minutes": 8,
+ "recap": [
+  "Higher horizontal antennas have flatter lobes.",
+  "A slope makes the signal flatter in the downhill direction.",
+  "Verticals love seawater."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Up, up, up",
+   "p": [
+    "A low dipole shines at the clouds. A high one shines at the horizon."
+   ],
+   "scene": "xheight",
+   "goal": "Bring the lowest lobe down to 15 degrees.",
+   "after": "One wavelength up. That’s 20 meters on the 20 meter band, but 80 meters on the 80 meter band. Too bad."
+  },
+  {
+   "t": "pool",
+   "q": "E9C13",
+   "why": "The lowest lobe comes down."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Your house stands on a long slope. In which direction is your signal flatter?",
+   "a": [
+    "Downhill",
+    "Uphill"
+   ],
+   "c": 0,
+   "why": "The ground is the mirror. Tilt the mirror, and the beam tilts with it."
+  },
+  {
+   "t": "pool",
+   "q": "E9C14",
+   "why": "In the downhill direction, the angle is lower."
+  },
+  {
+   "t": "play",
+   "h": "A day at the beach",
+   "p": [
+    "Vertical antennas should shine flat, too. But at flat angles, soil swallows vertically polarized waves."
+   ],
+   "scene": "xsea",
+   "goal": "Find the best spot for a vertical.",
+   "after": "That’s why DXpeditions put their verticals at the water’s edge."
+  },
+  {
+   "t": "pool",
+   "q": "E9C11",
+   "why": "Stronger at low angles."
+  }
+ ]
+}

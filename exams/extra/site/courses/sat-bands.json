@@ -1,0 +1,136 @@
+{
+ "id": "sat-bands",
+ "minutes": 6,
+ "recap": [
+  "A satellite’s mode is its uplink and downlink bands. The letters name them, uplink first.",
+  "V is 2 meters, U is 70 cm, L is 23 cm, S is 13 cm.",
+  "HF: 40, 20, 15 and 10. VHF: only 2 meters. UHF: 70 and 13 cm."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Two letters",
+   "p": [
+    "**Mode V/U** means you talk to the satellite on V and listen on U. The first letter is always the uplink. That’s all “mode” means here."
+   ],
+   "scene": "wires",
+   "cfg": {
+    "heads": [
+     "Letter",
+     "Band"
+    ],
+    "pairs": [
+     [
+      "V",
+      "2 meters"
+     ],
+     [
+      "U",
+      "70 cm"
+     ],
+     [
+      "L",
+      "23 cm"
+     ],
+     [
+      "S",
+      "13 cm"
+     ]
+    ],
+    "shuffle": [
+     2,
+     0,
+     3,
+     1
+    ]
+   },
+   "goal": "Match the letters to the bands.",
+   "after": "V for VHF, U for UHF. **L** and **S** come from radar engineers: L is the longer of the two and S is the shorter."
+  },
+  {
+   "t": "pool",
+   "q": "E2A04",
+   "why": "Uplink and downlink bands. It isn’t FM or SSB, and it isn’t the orbit."
+  },
+  {
+   "t": "pool",
+   "q": "E2A05",
+   "why": "The uplink and the downlink range."
+  },
+  {
+   "t": "pool",
+   "q": "E2A09",
+   "why": "23 and 13 centimeters."
+  },
+  {
+   "t": "say",
+   "h": "Where satellites may operate",
+   "p": [
+    "Not every ham band has room for satellites. Start with HF: **40, 20, 15 and 10**. Those are the old, classic bands. The newer ones, 30, 17 and 12, are left out."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1D07",
+   "why": "40, 20, 15 and 10. None of the newer bands."
+  },
+  {
+   "t": "play",
+   "h": "Above HF",
+   "p": [],
+   "scene": "sort",
+   "cfg": {
+    "unit": "Open to satellites?",
+    "hint": "One band on VHF. On UHF, the letters U and S.",
+    "bins": [
+     [
+      "y",
+      "Yes"
+     ],
+     [
+      "n",
+      "No"
+     ]
+    ],
+    "items": [
+     [
+      "6 meters",
+      "n"
+     ],
+     [
+      "2 meters",
+      "y"
+     ],
+     [
+      "1.25 meters",
+      "n"
+     ],
+     [
+      "70 cm",
+      "y"
+     ],
+     [
+      "33 cm",
+      "n"
+     ],
+     [
+      "13 cm",
+      "y"
+     ]
+    ]
+   },
+   "goal": "Sort the bands.",
+   "after": "On VHF only **2 meters**. On UHF, **70 and 13 centimeters**."
+  },
+  {
+   "t": "pool",
+   "q": "E1D08",
+   "why": "Only 2 meters. Not even 6."
+  },
+  {
+   "t": "pool",
+   "q": "E1D09",
+   "why": "70 and 13 centimeters. 33 isn’t one of them."
+  }
+ ]
+}

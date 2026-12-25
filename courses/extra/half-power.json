@@ -1,0 +1,96 @@
+{
+ "id": "half-power",
+ "minutes": 7,
+ "recap": [
+  "Half-power bandwidth = frequency divided by Q.",
+  "Measure the bandwidth of the response, and you know the Q."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Three dB down",
+   "p": [
+    "Where does a peak end? By agreement, at the two points where the **power has dropped to half**. That’s 3 dB down. The distance between them is the half-power bandwidth."
+   ],
+   "formula": "bandwidth = {frequency|Q}"
+  },
+  {
+   "t": "pool",
+   "q": "E4B08",
+   "why": "Bandwidth of the response. Divide the center frequency by it and you have Q."
+  },
+  {
+   "t": "work",
+   "h": "One from the exam",
+   "p": [
+    "The resonant frequency is 7.1 MHz and Q is 150."
+   ],
+   "lines": [
+    [
+     "Change to kilohertz.",
+     "7.1 MHz = 7,100 kHz"
+    ],
+    [
+     "Divide by Q.",
+     "{7,100|150} = 47.3 kHz"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E5A11",
+   "why": "7,100 ÷ 150 is 47.3 kHz. The wrong 23.67 is half of it."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "The resonant frequency is {F} MHz and Q is {Q}. What’s the half-power bandwidth, in kHz?",
+   "sets": [
+    {
+     "F": 14.2,
+     "Q": 100,
+     "ans": 142,
+     "s": 71,
+     "n": 0.142
+    },
+    {
+     "F": 3.6,
+     "Q": 90,
+     "ans": 40,
+     "s": 20,
+     "n": 0.04
+    },
+    {
+     "F": 21.2,
+     "Q": 80,
+     "ans": 265,
+     "s": 132.5,
+     "n": 0.265
+    }
+   ],
+   "calc": "F*1000/Q",
+   "unit": "kHz",
+   "tol": 0.01,
+   "hints": [
+    "1 MHz is 1,000 kHz.",
+    "||{{F} × 1,000|{Q}}"
+   ],
+   "slips": [
+    [
+     "s",
+     "That’s half of it. Bandwidth covers both sides."
+    ],
+    [
+     "n",
+     "That’s in MHz. Times 1,000 for kHz."
+    ]
+   ],
+   "after": "Frequency over Q."
+  },
+  {
+   "t": "pool",
+   "q": "E5A12",
+   "why": "3,700 ÷ 118 is 31.4 kHz."
+  }
+ ]
+}

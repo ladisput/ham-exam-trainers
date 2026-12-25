@@ -1,0 +1,75 @@
+{
+ "id": "solar-flares",
+ "minutes": 6,
+ "recap": [
+  "Solar flares cause short radio blackouts.",
+  "Flare classes: A, B, C, M, X. X is the strongest.",
+  "304A measures ultraviolet light and follows the solar flux.",
+  "A sudden jump in noise across HF: a flare or a cloud from the sun has arrived."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Eight minutes, then silence",
+   "p": [
+    "A **solar flare** sends X-rays at the speed of light. When they arrive, the D region gets so thick that it swallows HF on the whole sunlit side of the Earth. It passes in minutes or hours."
+   ],
+   "brush": {
+    "h": "Isn’t that a coronal mass ejection?",
+    "p": [
+     "No, that’s a cloud of particles. It takes a day or more to get here, and it stirs up the magnetic field instead."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "E3C01",
+   "why": "Flares. The slow cloud does its damage later, and in a different way."
+  },
+  {
+   "t": "play",
+   "h": "How big was it?",
+   "p": [
+    "Flares get a letter. Each letter is **ten times** stronger than the one before."
+   ],
+   "scene": "xflare",
+   "goal": "Make a flare from the strongest class.",
+   "after": "A, B, C, M, **X**. The biggest are X, and above X10 there’s simply a bigger number."
+  },
+  {
+   "t": "pool",
+   "q": "E3C07",
+   "why": "X for extreme. There’s no class Z."
+  },
+  {
+   "t": "say",
+   "h": "The sun in ultraviolet",
+   "p": [
+    "The ionosphere is made by ultraviolet light, not by the light we see. A satellite measures it at a wavelength of 304 angstroms. The number is called **304A**, and it rises and falls with the solar flux."
+   ],
+   "brush": {
+    "h": "What’s an angstrom?",
+    "p": [
+     "A very small length: ten billionths of a centimeter. Here it’s the wavelength, so the 304 isn’t an angle or a frequency."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "E3C10",
+   "why": "Ultraviolet at 304 angstroms."
+  },
+  {
+   "t": "say",
+   "h": "Everything just got louder",
+   "p": [
+    "You’re tuning around and the background noise suddenly jumps, on one band after another."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E3C12",
+   "why": "Something from the sun just hit: a flare, or a cloud of particles."
+  }
+ ]
+}

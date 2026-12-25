@@ -1,0 +1,56 @@
+{
+ "id": "smooth-psk",
+ "minutes": 6,
+ "recap": [
+  "Change the phase when the signal is at zero: less bandwidth.",
+  "PSK31 uses sinusoidal pulses.",
+  "An idling PSK signal should have an IMD of −30 dB or better."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "When should it flip?",
+   "p": [
+    "In PSK, a bit is told by flipping the wave upside down. You could do that any time. But not every moment is equally good."
+   ],
+   "scene": "xpsk",
+   "goal": "Make the signal as narrow as possible.",
+   "after": "PSK31 fades every pulse in and out along a **sine curve**. That’s why it’s only about 31 hertz wide."
+  },
+  {
+   "t": "pool",
+   "q": "E8C03",
+   "why": "To keep the bandwidth small."
+  },
+  {
+   "t": "pool",
+   "q": "E8C04",
+   "why": "Sinusoidal pulses."
+  },
+  {
+   "t": "play",
+   "h": "Too loud again",
+   "p": [
+    "Digital modes go into your radio as audio. Turn it up too far and the radio distorts, just like with a voice."
+   ],
+   "scene": "xafsk",
+   "goal": "Clean up the signal to an IMD of −30 dB.",
+   "after": "Set the audio so that the **ALC** stays at zero."
+  },
+  {
+   "t": "pool",
+   "q": "E8D07",
+   "why": "Too much audio."
+  },
+  {
+   "t": "pool",
+   "q": "E8D08",
+   "why": "Intermodulation distortion, IMD."
+  },
+  {
+   "t": "pool",
+   "q": "E8D09",
+   "why": "−30 dB. The others are above zero, so the junk would be stronger than the signal."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "decimation",
+ "minutes": 6,
+ "recap": [
+  "Decimation: lower the sample rate by leaving out samples.",
+  "Filter first. Otherwise high frequencies fold down as aliases."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Too much of a good thing",
+   "p": [
+    "You sampled the whole shortwave range, but you only want one voice. That voice doesn’t need 100 million numbers per second. So you drop most of them. That’s **decimation**."
+   ],
+   "scene": "xdecim",
+   "goal": "Keep only every 4th sample, and keep the signal clean.",
+   "after": "Fewer samples, lower limit. What’s above it has to go **before** you throw samples away."
+  },
+  {
+   "t": "pool",
+   "q": "E7F08",
+   "why": "It lowers the sample rate by removing samples."
+  },
+  {
+   "t": "pool",
+   "q": "E7F09",
+   "why": "It takes out high frequencies that would come back as false low ones."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "long-wires",
+ "minutes": 6,
+ "recap": [
+  "The longer the wire, the more lobes, and the closer they lean to the wire.",
+  "A terminating resistor makes it work in one direction only."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Got a big field?",
+   "p": [],
+   "scene": "xlong",
+   "goal": "Make a long wire that shines in one direction only.",
+   "after": "The resistor catches what would bounce back at the end. Two long wires as a diamond make a **rhombic**, the giant of old shortwave stations."
+  },
+  {
+   "t": "pool",
+   "q": "E9C04",
+   "why": "More lobes, and the biggest ones line up with the wire."
+  },
+  {
+   "t": "pool",
+   "q": "E9C06",
+   "why": "From two directions to one."
+  }
+ ]
+}

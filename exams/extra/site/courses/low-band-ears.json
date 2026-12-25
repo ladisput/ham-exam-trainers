@@ -1,0 +1,60 @@
+{
+ "id": "low-band-ears",
+ "minutes": 8,
+ "recap": [
+  "On 160 and 80 meters, direction matters more than loss.",
+  "Beverage: at least one wavelength long. Its resistor absorbs signals from behind.",
+  "RDF: peak gain compared to the average over the hemisphere."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Less is more",
+   "p": [
+    "On the low bands, the sky noise is so strong that you can afford a terrible receiving antenna, as long as it’s deaf to where the noise comes from."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9H02",
+   "why": "There’s so much noise that direction counts more than loss."
+  },
+  {
+   "t": "play",
+   "h": "The longest, lowest antenna",
+   "p": [
+    "A **Beverage** is a wire, at least one wavelength long, just high enough for the deer to walk under. It hears along the wire."
+   ],
+   "scene": "xbev",
+   "goal": "Make it deaf to the back.",
+   "after": "The **termination resistor** swallows whatever comes from behind. With the right value, the SWR hardly changes over the whole range."
+  },
+  {
+   "t": "pool",
+   "q": "E9H07",
+   "why": "It absorbs signals from the other direction."
+  },
+  {
+   "t": "pool",
+   "q": "E9H01",
+   "why": "At least one wavelength long."
+  },
+  {
+   "t": "pool",
+   "q": "E9H06",
+   "why": "The SWR changes as little as possible over frequency."
+  },
+  {
+   "t": "say",
+   "h": "How good are your ears?",
+   "p": [
+    "For receiving, gain doesn’t matter. What matters is how much better you hear in front than on average, all around and above. That’s the **receiving directivity factor**, RDF."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9H03",
+   "why": "Peak gain compared to the average over the hemisphere."
+  }
+ ]
+}

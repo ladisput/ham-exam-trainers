@@ -1,0 +1,91 @@
+{
+ "id": "who-checks",
+ "minutes": 7,
+ "recap": [
+  "Evaluate every station, on every band and at every power.",
+  "At a shared site: whoever makes 5 percent or more of their limit has to help fix it.",
+  "Microwaves: high-gain antennas can exceed the limits."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "No free pass any more",
+   "p": [
+    "There used to be a table with power levels below which you didn’t have to do anything. It’s gone. Today you have to evaluate **every** station. Often that takes five minutes with an online calculator."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E0A10",
+   "why": "Always."
+  },
+  {
+   "t": "pool",
+   "q": "E0A09",
+   "why": "Handhelds sold before May 3, 2021. An old exception that lives on."
+  },
+  {
+   "t": "play",
+   "h": "Three transmitters on one hill",
+   "p": [
+    "Together they’re over the limit. Who has to do something? Everyone who produces **5 percent** or more of their own limit there."
+   ],
+   "scene": "sort",
+   "cfg": {
+    "unit": "Does this station have to help?",
+    "hint": "5 percent of its own limit is the line.",
+    "bins": [
+     [
+      "y",
+      "Yes"
+     ],
+     [
+      "n",
+      "No"
+     ]
+    ],
+    "items": [
+     [
+      "FM broadcaster, 70 percent",
+      "y"
+     ],
+     [
+      "Ham repeater, 6 percent",
+      "y"
+     ],
+     [
+      "Weather station, 1 percent",
+      "n"
+     ],
+     [
+      "Paging transmitter, 30 percent",
+      "y"
+     ],
+     [
+      "Your packet node, 3 percent",
+      "n"
+     ]
+    ]
+   },
+   "goal": "Decide for each transmitter.",
+   "after": "6 percent sounds small, but it counts."
+  },
+  {
+   "t": "pool",
+   "q": "E0A04",
+   "why": "Everyone with 5 percent or more of their limit."
+  },
+  {
+   "t": "say",
+   "h": "Never look into the horn",
+   "p": [
+    "One watt on 10 GHz is harmless in the open. In front of a dish with 40 dB of gain, it’s like standing next to 10,000 watts. It isn’t ionizing radiation. But it heats, and your eyes can’t cool themselves."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E0A05",
+   "why": "High-gain antennas make strong fields."
+  }
+ ]
+}

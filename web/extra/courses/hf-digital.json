@@ -1,0 +1,101 @@
+{
+ "id": "hf-digital",
+ "minutes": 8,
+ "recap": [
+  "Below 30 MHz, data goes out as FSK.",
+  "PSK31: short codes for common letters. PACTOR: files. PACTOR IV: the fastest. FT8: the narrowest.",
+  "ALE scans a list of frequencies until it hears its own call."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Short words for common letters",
+   "p": [
+    "Samuel Morse already knew it: E is one dit. PSK31 does the same with ones and zeros."
+   ],
+   "scene": "xvcode",
+   "goal": "Find the word that takes the least time in PSK31.",
+   "after": "**Variable-length** codes. RTTY uses the same length for every letter."
+  },
+  {
+   "t": "pool",
+   "q": "E2E09",
+   "why": "PSK31. It’s the only one here with codes of different length."
+  },
+  {
+   "t": "say",
+   "h": "Who’s good at what?",
+   "p": [],
+   "table": [
+    [
+     "Mode",
+     "Good at"
+    ],
+    [
+     "FT8",
+     "50 hertz wide, very weak signals"
+    ],
+    [
+     "PSK31",
+     "chatting by keyboard"
+    ],
+    [
+     "RTTY",
+     "contests, 170 hertz shift"
+    ],
+    [
+     "PACTOR",
+     "files and email, without errors"
+    ],
+    [
+     "PACTOR IV",
+     "the most data per second"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2E10",
+   "why": "FT8, only 50 hertz."
+  },
+  {
+   "t": "pool",
+   "q": "E2E08",
+   "why": "PACTOR. It repeats packets until every bit is right."
+  },
+  {
+   "t": "pool",
+   "q": "E2E13",
+   "why": "PACTOR IV."
+  },
+  {
+   "t": "say",
+   "h": "Two ways to shift",
+   "p": [
+    "Nearly all data on HF is frequency shift keying. You can shift the oscillator of the transmitter itself: **direct FSK**. Or you send two tones into the SSB microphone input: **audio FSK**. Done right, nobody can hear a difference."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2E01",
+   "why": "FSK."
+  },
+  {
+   "t": "pool",
+   "q": "E2E11",
+   "why": "Direct FSK shifts the transmitter’s VFO."
+  },
+  {
+   "t": "say",
+   "h": "Radios that find each other",
+   "p": [
+    "**ALE** means automatic link establishment. The radio hops through a list of frequencies all day. As soon as it hears its own call sign, it stops and wakes you."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2E12",
+   "why": "It scans, and wakes up when it hears the right call sign."
+  }
+ ]
+}

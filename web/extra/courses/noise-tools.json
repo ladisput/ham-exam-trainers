@@ -1,0 +1,58 @@
+{
+ "id": "noise-tools",
+ "minutes": 8,
+ "recap": [
+  "Noise blanker: for short pulses. It can distort strong signals.",
+  "Automatic notch: for whistles. It also removes Morse code.",
+  "Digital noise reduction helps against white noise, ignition and power line noise."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Blink at the right moment",
+   "p": [
+    "Ignition sparks and electric fences are loud but extremely short. So the receiver simply shuts its ears for that instant."
+   ],
+   "scene": "xblank",
+   "goal": "Get rid of the clicks without hurting the voice.",
+   "after": "A **noise blanker** looks for short, strong pulses. If a strong station nearby triggers it, that station sounds awful, although its signal is fine."
+  },
+  {
+   "t": "pool",
+   "q": "E4E03",
+   "why": "Impulse noise. Short and strong."
+  },
+  {
+   "t": "pool",
+   "q": "E4E09",
+   "why": "Strong signals get distorted and seem to splatter."
+  },
+  {
+   "t": "play",
+   "h": "The whistle hunter",
+   "p": [
+    "Someone tunes up right on your frequency. The **automatic notch filter** finds the steady tone and removes it."
+   ],
+   "scene": "xanf",
+   "goal": "Take out the whistle under the voice. Then try the same with Morse code.",
+   "after": "Morse code is a steady tone too. For CW, switch the auto notch off."
+  },
+  {
+   "t": "pool",
+   "q": "E4E01",
+   "why": "It removes the CW signal along with the carrier."
+  },
+  {
+   "t": "say",
+   "h": "The one that learns",
+   "p": [
+    "**Digital noise reduction** compares: what repeats is signal, and what doesn’t is noise. It helps against all sorts of noise, not only one kind."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4E02",
+   "why": "All of them."
+  }
+ ]
+}

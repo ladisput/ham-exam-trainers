@@ -1,0 +1,86 @@
+{
+ "id": "transponder",
+ "minutes": 8,
+ "recap": [
+  "A linear transponder relays everything in its slice of band: SSB, Morse, digital, all of it.",
+  "Inverting: the signal is mixed with an oscillator, and the difference comes down.",
+  "So the band is upside down, USB turns into LSB, and Doppler is reduced.",
+  "Too much power weakens everyone else.",
+  "Circular polarization beats spin fading and Faraday rotation."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Not a repeater",
+   "p": [
+    "An FM repeater carries one voice. A **linear transponder** takes a whole slice of band and sends it back down on another band. Whatever goes in comes out."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2A07",
+   "why": "Any type of signal. It doesn’t care what’s inside."
+  },
+  {
+   "t": "play",
+   "h": "Upside down",
+   "p": [
+    "Most of them are **inverting**. The satellite mixes your signal with an oscillator and sends the **difference**. Take a bigger number away from the same oscillator, and what’s left is smaller."
+   ],
+   "scene": "xinv",
+   "goal": "Move your uplink until the downlink lands on your friend.",
+   "after": "You go up, and the downlink goes **down**. The band is flipped, and so is your sideband: send LSB, and USB comes out."
+  },
+  {
+   "t": "pool",
+   "q": "E2A03",
+   "why": "Mixed with a local oscillator, and the difference goes out."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "The satellite races toward you, so your uplink arrives a little high. What does flipping do to that?",
+   "a": [
+    "Makes it worse",
+    "Cancels part of it"
+   ],
+   "c": 1,
+   "why": "The uplink error comes out negative, and the downlink adds a positive one. They partly cancel."
+  },
+  {
+   "t": "pool",
+   "q": "E2A02",
+   "why": "All three: less Doppler, reversed position, swapped sideband."
+  },
+  {
+   "t": "play",
+   "h": "Don’t shout",
+   "p": [
+    "The satellite has one small amplifier, and everybody shares it."
+   ],
+   "scene": "uplink",
+   "goal": "Set your power so everyone gets a fair share.",
+   "after": "A loud station takes the power away from **everyone else’s** downlink."
+  },
+  {
+   "t": "pool",
+   "q": "E2A08",
+   "why": "The other users’ downlink gets weaker."
+  },
+  {
+   "t": "play",
+   "h": "Why the signal keeps fading",
+   "p": [
+    "Two things turn the direction of the wave. The satellite **spins**, and the ionosphere twists the wave as it passes. That twist is called **Faraday rotation**."
+   ],
+   "scene": "xspin",
+   "goal": "Find the antenna that doesn’t fade.",
+   "after": "A **circularly polarized** antenna doesn’t care which way the wave is turned."
+  },
+  {
+   "t": "pool",
+   "q": "E2A11",
+   "why": "Circular."
+  }
+ ]
+}

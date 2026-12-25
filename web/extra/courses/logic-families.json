@@ -1,0 +1,73 @@
+{
+ "id": "logic-families",
+ "minutes": 7,
+ "recap": [
+  "CMOS uses the least power. Its threshold is about half the supply voltage.",
+  "BiCMOS: high input impedance of CMOS, low output impedance of bipolar.",
+  "Tri-state: 0, 1 and high impedance.",
+  "A pull-up or pull-down resistor sets a level when nothing is connected."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Why your watch runs for years",
+   "p": [
+    "**CMOS** only needs power while it’s switching. In between, next to nothing flows. And because it switches at **half the supply voltage**, noise has a long way to go in both directions."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6C05",
+   "why": "CMOS."
+  },
+  {
+   "t": "pool",
+   "q": "E6C06",
+   "why": "The threshold sits in the middle, about half of the supply."
+  },
+  {
+   "t": "pool",
+   "q": "E6C04",
+   "why": "The best of both: CMOS input, bipolar output."
+  },
+  {
+   "t": "play",
+   "h": "Don’t leave it hanging",
+   "p": [
+    "Connect an input to a button, and there’s nothing at all on it until you press. It picks up whatever is in the air."
+   ],
+   "scene": "xpull",
+   "goal": "Make the input show a clean 0 or 1, whether the button is pressed or not.",
+   "after": "A **pull-up** resistor holds it at 1 until something stronger pulls it down."
+  },
+  {
+   "t": "pool",
+   "q": "E6C07",
+   "why": "It sets a voltage when the input or output would otherwise be open."
+  },
+  {
+   "t": "say",
+   "h": "Taking turns",
+   "p": [
+    "Three chips share one wire. If one says 1 and another says 0, they fight. So the ones that aren’t talking let go completely. That third state is called **high impedance**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6C03",
+   "why": "0, 1 and high impedance."
+  },
+  {
+   "t": "say",
+   "h": "A chip you describe in words",
+   "p": [
+    "An **FPGA** is a chip full of gates that aren’t connected yet. You write down what it should do in a **hardware description language**, and the chip becomes that circuit. Many software radios have one."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6C09",
+   "why": "HDL, a hardware description language."
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "fast-tv",
+ "minutes": 8,
+ "recap": [
+  "NTSC: 525 lines, odd lines first, then even lines.",
+  "Vestigial sideband: one full sideband and a piece of the other.",
+  "Coding rate 3/4: 25 percent of the data is for error correction."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Odd first, then even",
+   "p": [
+    "Analog TV had a problem. 30 pictures per second flicker, and 60 needed too much bandwidth. The solution was brilliant."
+   ],
+   "scene": "xlace",
+   "goal": "Draw one complete picture.",
+   "after": "**Interlaced**: two fields make one frame, with 525 lines."
+  },
+  {
+   "t": "pool",
+   "q": "E2B03",
+   "why": "Odd lines in one field, even lines in the next."
+  },
+  {
+   "t": "pool",
+   "q": "E2B02",
+   "why": "525. 30 is the number of frames per second, 60 the number of fields."
+  },
+  {
+   "t": "play",
+   "h": "One and a bit",
+   "p": [
+    "With two full sidebands, a TV signal would be more than 8 MHz wide. With only one, big areas in the picture smear. So you take one and a bit."
+   ],
+   "scene": "xvsb",
+   "goal": "Save bandwidth, but keep the picture clean.",
+   "after": "A **vestige** is a leftover. The bit of lower sideband saves the low video frequencies."
+  },
+  {
+   "t": "pool",
+   "q": "E2B06",
+   "why": "One full sideband and part of the other."
+  },
+  {
+   "t": "pool",
+   "q": "E2B05",
+   "why": "Less bandwidth, and still good low-frequency detail."
+  },
+  {
+   "t": "say",
+   "h": "An old TV will do",
+   "p": [
+    "Cable TV channels 57 to 61 lie right in the 70 centimeter band. So if you transmit there, any old analog set with a cable tuner becomes a ham TV receiver."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2B08",
+   "why": "Transmit on channels that cable TV also uses."
+  },
+  {
+   "t": "play",
+   "h": "Digital: how much insurance?",
+   "p": [
+    "Digital TV sends extra data so the receiver can repair errors. The **coding rate** says how much of it is picture."
+   ],
+   "scene": "xfec",
+   "goal": "Find the rate with 25 percent for error correction.",
+   "after": "3/4 means: of every 4 bits, 3 are picture."
+  },
+  {
+   "t": "pool",
+   "q": "E2B01",
+   "why": "A quarter of the data is error correction."
+  }
+ ]
+}

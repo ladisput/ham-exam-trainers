@@ -1,0 +1,59 @@
+{
+ "id": "noise-hunt",
+ "minutes": 8,
+ "recap": [
+  "Carriers at regular intervals: a switch-mode power supply.",
+  "Unstable signals at certain frequencies: computer network equipment.",
+  "Loud roaring now and then: arcing thermostat, doorbell transformer, lit sign."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Every noise has a fingerprint",
+   "p": [
+    "Before you complain to the power company: most noise comes from your own house. Switch off the main breaker and run the radio from a battery. Quiet now? Then it’s yours."
+   ],
+   "scene": "xfinger",
+   "goal": "Find the one that puts carriers at regular intervals.",
+   "after": "A **switch-mode power supply** chops the current many thousand times per second. You hear every harmonic of that, up and down the band."
+  },
+  {
+   "t": "pool",
+   "q": "E4E12",
+   "why": "Switch-mode power supplies."
+  },
+  {
+   "t": "pool",
+   "q": "E4E06",
+   "why": "Signals on specific frequencies, sometimes modulated, and never quite stable."
+  },
+  {
+   "t": "pool",
+   "q": "E4E10",
+   "why": "All of them. Anything with a loose or arcing contact."
+  },
+  {
+   "t": "say",
+   "h": "Rust can be a radio",
+   "p": [
+    "Two pieces of metal with corrosion between them act like a diode. A diode mixes. If there are strong AM broadcast stations nearby, your rain gutter combines them and sends the result out again."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You hear two broadcast stations at once on 160 meters, where neither belongs. It gets better after rain. What do you suspect?",
+   "a": [
+    "A rusty joint",
+    "The ionosphere"
+   ],
+   "c": 0,
+   "why": "Rain changes the contact. Wiggle downspouts and fence joints until it changes."
+  },
+  {
+   "t": "pool",
+   "q": "E4E11",
+   "why": "Corroded metal joints nearby mix the stations and radiate the result."
+  }
+ ]
+}

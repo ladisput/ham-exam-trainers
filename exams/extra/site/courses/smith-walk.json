@@ -1,0 +1,53 @@
+{
+ "id": "smith-walk",
+ "minutes": 8,
+ "recap": [
+  "Longer line: the point walks around a circle of constant SWR.",
+  "Half a wavelength is once around.",
+  "Uses: impedance along a line, SWR, position and length of a stub."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Around the center",
+   "p": [
+    "Now comes the beautiful part. Your antenna has 100 + j50 ohms. What does the transmitter see at the other end of the cable? No formulas. Just walk."
+   ],
+   "scene": "xrot",
+   "goal": "Find a spot where the reactance is gone and the resistance is low.",
+   "after": "The distance to the center never changes, and neither does the **SWR**. Once around the chart is **half a wavelength**."
+  },
+  {
+   "t": "pool",
+   "q": "E9G01",
+   "why": "The impedance along a transmission line."
+  },
+  {
+   "t": "pool",
+   "q": "E9G03",
+   "why": "Impedance and SWR on transmission lines."
+  },
+  {
+   "t": "pool",
+   "q": "E9G09",
+   "why": "Circles of constant SWR."
+  },
+  {
+   "t": "pool",
+   "q": "E9G11",
+   "why": "In wavelengths of the line, or fractions of them."
+  },
+  {
+   "t": "say",
+   "h": "Where to put the stub",
+   "p": [
+    "Walk until you cross the circle that goes through the center. The resistance is right there. Only some reactance is left, and a **stub** in exactly that spot cancels it. The chart tells you where, and how long."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9G05",
+   "why": "The length and position of a matching stub."
+  }
+ ]
+}

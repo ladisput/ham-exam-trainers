@@ -1,0 +1,55 @@
+{
+ "id": "flip-flops",
+ "minutes": 6,
+ "recap": [
+  "A flip-flop is bistable: it stays the way it is.",
+  "Each flip-flop divides by 2. Four of them divide by 16.",
+  "A decade counter gives one pulse for every 10."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Click",
+   "p": [
+    "Press a ballpoint pen: out. Press again: in. It remembers. A **flip-flop** does that too. It stays in one of two states until the next pulse, so it’s called **bistable**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7A01",
+   "why": "A flip-flop. Gates forget as soon as the input changes."
+  },
+  {
+   "t": "play",
+   "h": "Every second time",
+   "p": [
+    "Two clicks in, one full cycle out. So a flip-flop divides a frequency by 2. Put another one behind it, and you have 4."
+   ],
+   "scene": "xdiv",
+   "goal": "Divide the frequency by 16.",
+   "after": "2 × 2 × 2 × 2 = 16. That’s **four** flip-flops."
+  },
+  {
+   "t": "pool",
+   "q": "E7A03",
+   "why": "A flip-flop."
+  },
+  {
+   "t": "pool",
+   "q": "E7A04",
+   "why": "Four. 2 to the fourth power is 16."
+  },
+  {
+   "t": "say",
+   "h": "By ten",
+   "p": [
+    "A **decade counter** is wired so it starts over after 10. Frequency counters are full of them."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7A02",
+   "why": "One pulse out for every ten in. Driving a display is another chip’s job."
+  }
+ ]
+}

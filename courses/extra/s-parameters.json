@@ -1,0 +1,72 @@
+{
+ "id": "s-parameters",
+ "minutes": 8,
+ "recap": [
+  "First number: where you listen. Second number: where you send.",
+  "S21: forward gain. S11: input reflection, the same story as SWR.",
+  "Calibrate with short, open and 50 ohms."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A name for every path",
+   "p": [
+    "A **vector network analyzer** has two ports. Connect something between them, and there are four things to measure. The names look like secret code, but they’re simple."
+   ],
+   "scene": "xsp",
+   "goal": "Set it up to measure forward gain.",
+   "after": "**S21**: out of port 2, into port 1. Read it backward and it makes sense."
+  },
+  {
+   "t": "pool",
+   "q": "E4B07",
+   "why": "The ports where you measure."
+  },
+  {
+   "t": "pool",
+   "q": "E4B03",
+   "why": "S21. Out at 2, in at 1."
+  },
+  {
+   "t": "pool",
+   "q": "E4B04",
+   "why": "S11. In at 1, and back out at 1."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "An amplifier should let nothing leak from output to input. Which one should be tiny?",
+   "a": [
+    "S21",
+    "S12"
+   ],
+   "c": 1,
+   "why": "Out at 1, in at 2: the wrong way through."
+  },
+  {
+   "t": "play",
+   "h": "Teach it three truths",
+   "p": [
+    "Before you measure, there’s a cable between the instrument and your device, and it falsifies everything. So you show the analyzer three things where you know the answer."
+   ],
+   "scene": "xcal",
+   "goal": "Calibrate it.",
+   "after": "Everything comes back upside down, everything comes back, nothing comes back. From those three, it works out all the errors of the cable."
+  },
+  {
+   "t": "pool",
+   "q": "E4B05",
+   "why": "Short circuit, open circuit and 50 ohms."
+  },
+  {
+   "t": "pool",
+   "q": "E4B09",
+   "why": "The frequency response of a filter. In at one port, out at the other."
+  },
+  {
+   "t": "pool",
+   "q": "E4B11",
+   "why": "All of them."
+  }
+ ]
+}

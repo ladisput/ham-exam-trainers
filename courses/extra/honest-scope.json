@@ -1,0 +1,68 @@
+{
+ "id": "honest-scope",
+ "minutes": 8,
+ "recap": [
+  "Sample rate limits what a digital scope can show.",
+  "Adjust the probe with a square wave, until the tops are flat.",
+  "Keep the probe’s ground wire short. For power supply ripple, trigger on Line."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "First, look at something you know",
+   "p": [
+    "An oscilloscope draws voltage over time. But between the circuit and the screen sits a probe, and it has a little adjustment screw. So first you look at a perfect square wave. Every scope has one built in."
+   ],
+   "scene": "xprobe",
+   "goal": "Turn the screw until the wave is square.",
+   "after": "Round or pointed corners would be on **every** signal you look at. That’s **probe compensation**."
+  },
+  {
+   "t": "pool",
+   "q": "E4A04",
+   "why": "With a square wave, until the flat parts are as flat as possible."
+  },
+  {
+   "t": "play",
+   "h": "A short leash",
+   "p": [
+    "The little ground wire of the probe is also a coil. Together with the probe’s capacitance it makes a resonant circuit. Guess what that does."
+   ],
+   "scene": "xgndl",
+   "goal": "Get a clean step.",
+   "after": "Keep the ground connection as **short** as you can."
+  },
+  {
+   "t": "pool",
+   "q": "E4A09",
+   "why": "A short ground connection."
+  },
+  {
+   "t": "play",
+   "h": "Make it stand still",
+   "p": [
+    "You want to see the ripple of a power supply. It comes from the power line, so it has the rhythm of the power line."
+   ],
+   "scene": "xtrg",
+   "goal": "Stop the picture.",
+   "after": "The **trigger** decides when each sweep starts. “Line” takes the beat from the wall outlet."
+  },
+  {
+   "t": "pool",
+   "q": "E4A10",
+   "why": "Line. The ripple follows the power line."
+  },
+  {
+   "t": "say",
+   "h": "How fast is fast enough?",
+   "p": [
+    "A digital scope lives from samples. You already know what happens with too few of them."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4A01",
+   "why": "The sample rate of its converter."
+  }
+ ]
+}

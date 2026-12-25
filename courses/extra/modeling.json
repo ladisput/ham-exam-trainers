@@ -1,0 +1,48 @@
+{
+ "id": "modeling",
+ "minutes": 7,
+ "recap": [
+  "Method of Moments: the wire is cut into segments, each with its own uniform current.",
+  "Fewer than 10 segments per half wave: the impedance may be wrong.",
+  "Far field: the pattern no longer changes shape with distance."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Cut the wire into pieces",
+   "p": [
+    "Modeling programs don’t solve the whole wire. They cut it into **segments** and pretend that the current is the same everywhere within one segment. That’s the **Method of Moments**."
+   ],
+   "scene": "xseg",
+   "goal": "Use enough segments to trust the result.",
+   "after": "At least **10 segments** per half wavelength."
+  },
+  {
+   "t": "pool",
+   "q": "E9B09",
+   "why": "Method of Moments."
+  },
+  {
+   "t": "pool",
+   "q": "E9B10",
+   "why": "Segments, each with a uniform current. Current, not voltage."
+  },
+  {
+   "t": "pool",
+   "q": "E9B11",
+   "why": "The computed impedance may be wrong."
+  },
+  {
+   "t": "say",
+   "h": "Step back",
+   "p": [
+    "Very close to an antenna, everything is confusing. From a distance, the pattern settles and keeps its shape. It only gets weaker. Everything out there is called the **far field**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9B08",
+   "why": "Where the shape of the pattern no longer changes with distance."
+  }
+ ]
+}

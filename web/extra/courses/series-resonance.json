@@ -1,0 +1,52 @@
+{
+ "id": "series-resonance",
+ "minutes": 7,
+ "recap": [
+  "At resonance XL = XC, and they cancel.",
+  "Series: the impedance is just the resistance, so it’s low, and current is highest.",
+  "Voltage and current are in phase.",
+  "The voltage across the coil or capacitor can be far higher than what you put in."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Tune for the most current",
+   "p": [
+    "A coil, a capacitor and a resistor sit in a row. Turn up the frequency, and the coil’s reactance grows while the capacitor’s shrinks. At one frequency they’re equal."
+   ],
+   "scene": "xres",
+   "cfg": {
+    "type": "s"
+   },
+   "goal": "Tune to resonance and watch the voltages.",
+   "after": "The two reactances cancel, and only the **resistance** is left. So the current is as high as it can be."
+  },
+  {
+   "t": "pool",
+   "q": "E5A03",
+   "why": "Just the circuit’s resistance."
+  },
+  {
+   "t": "pool",
+   "q": "E5A08",
+   "why": "No reactance is left, so they’re in phase."
+  },
+  {
+   "t": "say",
+   "h": "Where does all that voltage come from?",
+   "p": [
+    "You put in 10 volts and measure 80 volts across the coil. It isn’t magic. The big current creates a big voltage across each reactance, but the two are opposite, so from the outside you don’t see them. Your fingers would."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E5A01",
+   "why": "Resonance."
+  },
+  {
+   "t": "pool",
+   "q": "E5A13",
+   "why": "A higher Q means less resistance, more current, and so higher voltages inside."
+  }
+ ]
+}

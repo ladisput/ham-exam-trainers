@@ -1,0 +1,102 @@
+{
+ "id": "linear-regulators",
+ "minutes": 8,
+ "recap": [
+  "A linear regulator changes the conduction of a control element.",
+  "Series regulator: in line with the load. Shunt regulator: loads the source.",
+  "Dropout: the least difference it needs from input to output.",
+  "Heat = (input − output) × current."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A hand on the faucet",
+   "p": [
+    "A **linear regulator** is a transistor in the line that opens and closes just enough to keep the output steady. Everything it doesn’t need becomes heat."
+   ],
+   "scene": "xreg",
+   "goal": "Find the lowest input voltage that still gives a steady 12 volts.",
+   "after": "This one needs at least 2 volts more at the input. That’s its **dropout voltage**. More than that only makes heat."
+  },
+  {
+   "t": "pool",
+   "q": "E7D01",
+   "why": "A control element conducts more or less."
+  },
+  {
+   "t": "pool",
+   "q": "E7D12",
+   "why": "The smallest difference between input and output that still works."
+  },
+  {
+   "t": "say",
+   "h": "In line, or on the side",
+   "p": [
+    "The regulator above sits in series with the load. The little three-legged chips do that too. A **shunt** regulator sits across the supply instead and draws extra current to pull the voltage down."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7D04",
+   "why": "A series regulator."
+  },
+  {
+   "t": "pool",
+   "q": "E7D05",
+   "why": "A shunt regulator."
+  },
+  {
+   "t": "solve",
+   "h": "How hot will it get?",
+   "q": "{A} volts go in, {B} volts come out, and the load draws {I} amps. How much power turns to heat, in watts?",
+   "sets": [
+    {
+     "A": 18,
+     "B": 12,
+     "I": 3,
+     "ans": 18,
+     "s": 54,
+     "n": 36
+    },
+    {
+     "A": 13.8,
+     "B": 5,
+     "I": 2,
+     "ans": 17.6,
+     "s": 27.6,
+     "n": 10
+    },
+    {
+     "A": 25,
+     "B": 12,
+     "I": 1.5,
+     "ans": 19.5,
+     "s": 37.5,
+     "n": 18
+    }
+   ],
+   "calc": "(A-B)*I",
+   "unit": "watts",
+   "hints": [
+    "How many volts get lost on the way?",
+    "||({A} − {B}) × {I}"
+   ],
+   "slips": [
+    [
+     "s",
+     "That’s all the power going in. Some of it reaches the load."
+    ],
+    [
+     "n",
+     "That’s the power the load gets."
+    ]
+   ],
+   "after": "Difference times current."
+  },
+  {
+   "t": "pool",
+   "q": "E7D13",
+   "why": "Voltage difference times output current."
+  }
+ ]
+}

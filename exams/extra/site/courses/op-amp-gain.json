@@ -1,0 +1,107 @@
+{
+ "id": "op-amp-gain",
+ "minutes": 8,
+ "recap": [
+  "Gain = RF divided by R1.",
+  "In Figure E7-3 the output is upside down."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Feed some of it back",
+   "p": [
+    "100,000 is too much gain for anything. So part of the output goes back to the input through a resistor, **RF**. Now only two resistors decide."
+   ],
+   "formula": "gain = {RF|R1}",
+   "scene": "xinvamp",
+   "goal": "Build an amplifier with a gain of 10.",
+   "after": "The signal goes into the **minus** input, so the output is upside down."
+  },
+  {
+   "t": "work",
+   "h": "One from the exam",
+   "p": [
+    "R1 is 10 ohms and RF is 470 ohms."
+   ],
+   "lines": [
+    [
+     "Feedback resistor over input resistor.",
+     "{470|10} = 47"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7G07",
+   "why": "470 ÷ 10 is 47."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "R1 is {A} ohms and RF is {B} kilohms. What’s the absolute voltage gain?",
+   "sets": [
+    {
+     "A": 2000,
+     "B": 50,
+     "ans": 25,
+     "s": 0.025,
+     "n": 0.04
+    },
+    {
+     "A": 1500,
+     "B": 33,
+     "ans": 22,
+     "s": 0.022,
+     "n": 0.045
+    },
+    {
+     "A": 4700,
+     "B": 47,
+     "ans": 10,
+     "s": 0.01,
+     "n": 0.1
+    }
+   ],
+   "calc": "B*1000/A",
+   "unit": "",
+   "tol": 0.01,
+   "hints": [
+    "Put both in ohms first. 1 kilohm is 1,000 ohms.",
+    "||{{B} × 1,000|{A}}"
+   ],
+   "slips": [
+    [
+     "s",
+     "RF is in kilohms. Times 1,000."
+    ],
+    [
+     "n",
+     "Upside down. RF goes on top."
+    ]
+   ],
+   "after": "RF over R1. “Absolute” just means: leave out the minus sign."
+  },
+  {
+   "t": "pool",
+   "q": "E7G10",
+   "why": "68,000 ÷ 1,800 is about 38."
+  },
+  {
+   "t": "pool",
+   "q": "E7G11",
+   "why": "47,000 ÷ 3,300 is about 14."
+  },
+  {
+   "t": "say",
+   "h": "Don’t forget the minus",
+   "p": [
+    "If the question asks for a **voltage** and not a gain, the sign counts."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7G09",
+   "why": "The gain is 10, and it’s inverted: 0.23 volts becomes −2.3 volts."
+  }
+ ]
+}

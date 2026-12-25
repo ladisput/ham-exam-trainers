@@ -1,0 +1,43 @@
+{
+ "id": "dds",
+ "minutes": 6,
+ "recap": [
+  "DDS: phase accumulator, lookup table, DAC, low-pass filter.",
+  "The table holds amplitudes of the wave you want.",
+  "Its impurities are spurs at certain frequencies."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Paint by numbers",
+   "p": [
+    "A **direct digital synthesizer** doesn’t oscillate at all. It has a table with the shape of one wave. A counter steps through it and reads out number after number."
+   ],
+   "scene": "xdds",
+   "goal": "Double the frequency without touching the clock.",
+   "after": "Bigger steps through the table, higher frequency. The next frequency is there instantly."
+  },
+  {
+   "t": "pool",
+   "q": "E7H10",
+   "why": "Amplitudes that draw the wave."
+  },
+  {
+   "t": "pool",
+   "q": "E7H09",
+   "why": "A direct digital synthesizer. The word “table” gives it away."
+  },
+  {
+   "t": "say",
+   "h": "Not quite smooth",
+   "p": [
+    "The steps don’t make noise everywhere. They make weak extra signals at certain **frequencies**: spurs."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7H11",
+   "why": "Spurs at discrete frequencies."
+  }
+ ]
+}

@@ -1,12 +1,13 @@
 """Plays the "where to start" screens of a course as different people: brand new, no license yet, knows some, studied, coming back, finished.
-Usage: tools/web.py build, then CHROME=... python3 tools/test_start.py [technician|general] [dark]. Screenshots go to shots/start/<exam>/."""
+Usage: tools/web.py build, then CHROME=... python3 tools/test_start.py [technician|general|extra] [dark]. Screenshots go to shots/start/<exam>/."""
 import asyncio,json,os,socket,subprocess,sys,time
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));EXAM=next((a for a in sys.argv[1:] if a!='dark'),'technician');O=f'{ROOT}/shots/start/{EXAM}';os.makedirs(O,exist_ok=True)
 with socket.socket() as k: k.bind(('',0));PORT=k.getsockname()[1]
-U=f'http://localhost:{PORT}/{EXAM}/';LS=json.load(open(f'{ROOT}/exams/{EXAM}/exam.json'))['ls']
+U=f'http://localhost:{PORT}/{EXAM}/';CFG=json.load(open(f'{ROOT}/exams/{EXAM}/exam.json'));LS,EX=CFG['ls'],CFG.get('ex',35)
 MAP=json.load(open(f'{ROOT}/courses/{EXAM}/_course.json'));IDS=[l['id'] for u in MAP['units'] for l in u['lessons']];N=len(MAP['units'])
 bad=[]
+LOW='General' if EXAM=='extra' else 'Technician'  # where someone without the earlier license is sent
 def ok(c,m):
   print('PASS' if c else 'FAIL',m)
   if not c: bad.append(m)
@@ -43,9 +44,9 @@ async def main():
         await g.click('[data-ct=practice]');await g.wait_for_selector('.chint');ok('Tests what you know' in await g.inner_text('.hero'),'practice says it tests');await shot(g,'practice');await g.click('#thelp');await g.wait_for_selector('#wgo');await shot(g,'welcome-back')
         await g.click('#wgo');await g.wait_for_selector('.chint');ok(True,'been here before: back to the side they were on')
         if not MAP['text'].get('none'): return
-        g=await page();await g.click('#wnone');await g.wait_for_selector('#sgo');await shot(g,'no-license');ok('Technician' in await g.inner_text('h1'),'no license yet: pointed to Technician')
+        g=await page();await g.click('#wnone');await g.wait_for_selector('#sgo');await shot(g,'no-license');ok(LOW in await g.inner_text('h1'),f'no license yet: pointed to {LOW}')
         await g.click('#salt');await g.wait_for_timeout(200);ok(not await g.query_selector('#wnone'),'no license, but wants to look: carries on');await shot(g,'no-license-look')
-        g=await page();await g.click('#wnone');await g.click('#sgo');await g.wait_for_url('**/technician/**');await g.wait_for_selector('#wnew');ok(True,'the button opens the Technician welcome')
+        g=await page();await g.click('#wnone');await g.click('#sgo');await g.wait_for_url(f'**/{LOW.lower()}/**');await g.wait_for_selector('#wnew');ok(True,f'the button opens the {LOW} welcome')
       async def some():
         g=await page();n=await check(g,3);await g.wait_for_selector('#sgo');ok(n==6,f'check stops at the third miss ({n} asked)');await shot(g,'result-unit')
         ok('unit 4' in await g.inner_text('h1'),'suggests the first unit missed');await g.click('#sgo');await g.wait_for_selector('.cprog')
@@ -56,7 +57,7 @@ async def main():
         g=await page();n=await check(g,N-2);ok(n==N and 'practice exam' in await g.inner_text('h1'),f'knew {N-2} of {N}: practice exam');await shot(g,'result-exam')
       async def studied():
         g=await page();await g.click('#wtest');await g.wait_for_selector('#sgo');await shot(g,'exam');await g.click('#sgo');await g.wait_for_selector('.qhead')
-        for i in range(35):
+        for i in range(EX):
           q=byq[await g.inner_text('.q')];await g.click(f'.opt[data-k="{(q["c"]+(i>9))%4}"]')
         await g.wait_for_selector('#aft');await g.screenshot(path=f'{O}/failed.png');await g.click('#aft');await g.wait_for_selector('.cprog');ok((await hsh(g)).startswith('#lesson-'),'failed exam: opens a lesson that teaches a missed question')
       async def back():

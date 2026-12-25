@@ -1,0 +1,65 @@
+{
+ "id": "polar-form",
+ "minutes": 6,
+ "recap": [
+  "Polar form: a length (magnitude) and an angle (phase).",
+  "Pure inductive: +90 degrees. Pure capacitive: −90 degrees.",
+  "A phasor diagram shows impedances as arrows."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Two ways to give directions",
+   "p": [
+    "“Three blocks east, four blocks north.” Or: “five blocks, that way.” Both get you there. The first way is called **rectangular**. The second is **polar**: how far, and at what angle."
+   ],
+   "scene": "xplane",
+   "cfg": {
+    "R": [
+     0,
+     150,
+     80
+    ],
+    "X": [
+     -100,
+     100,
+     60
+    ],
+    "goal": [
+     0,
+     60
+    ],
+    "polar": 1
+   },
+   "goal": "Take all the resistance away and leave 60 ohms of inductance.",
+   "after": "With no resistance the arrow points straight up, at **+90 degrees**."
+  },
+  {
+   "t": "pool",
+   "q": "E5C02",
+   "why": "A magnitude and a phase angle."
+  },
+  {
+   "t": "pool",
+   "q": "E5C03",
+   "why": "Straight up: +90 degrees."
+  },
+  {
+   "t": "pool",
+   "q": "E5C08",
+   "why": "Polar coordinates give you the angle directly."
+  },
+  {
+   "t": "say",
+   "h": "Arrows have a name",
+   "p": [
+    "An arrow that stands for a size and a phase is called a **phasor**. Put a few of them on one page, all for the same frequency, and you have a phasor diagram."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E5C05",
+   "why": "A phasor diagram."
+  }
+ ]
+}

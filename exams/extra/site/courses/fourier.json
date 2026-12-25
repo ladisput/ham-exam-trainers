@@ -1,0 +1,31 @@
+{
+ "id": "fourier",
+ "minutes": 7,
+ "recap": [
+  "Time domain: how strong at every moment.",
+  "Frequency domain: how strong at every frequency.",
+  "The FFT takes you from time to frequency."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "What’s in there?",
+   "p": [
+    "Taste a soup and name every ingredient. Hard. Your ears do it with sound all the time, and a computer can do it with radio."
+   ],
+   "scene": "xfft",
+   "goal": "Find the two tones hidden in the mystery wave.",
+   "after": "The view by time is what a scope shows. The **Fast Fourier Transform** turns it into a view by frequency. Every waterfall display is made of FFTs."
+  },
+  {
+   "t": "pool",
+   "q": "E8A03",
+   "why": "Amplitude at different times. That’s what a scope shows."
+  },
+  {
+   "t": "pool",
+   "q": "E7F07",
+   "why": "From the time domain to the frequency domain."
+  }
+ ]
+}
