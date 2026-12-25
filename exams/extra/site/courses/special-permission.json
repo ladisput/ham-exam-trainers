@@ -1,0 +1,84 @@
+{
+ "id": "special-permission",
+ "minutes": 4,
+ "recap": [
+  "RACES needs certification by the local civil defense organization.",
+  "RACES gives you no new frequencies.",
+  "An STA allows experiments the rules don’t cover."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A flood, and a phone call",
+   "p": [
+    "Your county’s emergency office asks for your station. Under **RACES**, hams work for civil defense. But not every ham with good intentions is in it."
+   ],
+   "scene": "talk",
+   "cfg": {
+    "freq": "The county emergency office",
+    "turns": [
+     {
+      "who": "Official",
+      "hear": "We could use your station for RACES. What do you need?"
+     },
+     {
+      "pick": [
+       "Nothing. I have a ham license.",
+       "You have to certify my station first.",
+       "I need to be an Extra first."
+      ],
+      "c": 1,
+      "no": [
+       "The license is only half of it. The organization in charge has to certify you.",
+       "",
+       "Any license class can take part."
+      ]
+     },
+     {
+      "who": "Official",
+      "hear": "Done. Can you use the sheriff’s frequencies now?"
+     },
+     {
+      "pick": [
+       "Yes, RACES opens them up.",
+       "No, only the ham frequencies my license allows."
+      ],
+      "c": 1,
+      "no": [
+       "RACES doesn’t add a single frequency.",
+       ""
+      ]
+     },
+     {
+      "who": "Official",
+      "hear": "Good to know. Start with the shelter at the high school."
+     }
+    ]
+   },
+   "goal": "Answer the official.",
+   "after": "You need **certification**, and you use **your own** ham frequencies."
+  },
+  {
+   "t": "pool",
+   "q": "E1B09",
+   "why": "Any class of license, once the civil defense organization has certified the station."
+  },
+  {
+   "t": "pool",
+   "q": "E1B10",
+   "why": "The same ones your license gives you every day."
+  },
+  {
+   "t": "say",
+   "h": "Permission to try something new",
+   "p": [
+    "Sometimes a ham wants to test an idea the rules don’t allow yet. The FCC can hand out a **Special Temporary Authority**, or STA,, for an **experiment**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1F06",
+   "why": "It’s for experiments."
+  }
+ ]
+}

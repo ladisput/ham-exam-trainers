@@ -1,6 +1,6 @@
 """Headless walk through every written lesson of one exam's course at phone size, plus the unit checkpoints, leaving and resuming,
 and the practice tab. Usage: tools/web.py build, then
-  CHROME=/path python3 tools/test_course.py [technician|general] [dark] [320x568] [unit numbers or lesson ids...]
+  CHROME=/path python3 tools/test_course.py [technician|general|extra] [dark] [320x568] [unit numbers or lesson ids...]
 Screenshots of every scene (before and after) go to shots/course/<exam>/. Shared scenes are solved from the lesson's cfg; a new one-off
 scene needs its winning moves in MOVES (tools/course_moves.json), under its name or, when a lesson sets it up its own way, under
 'lesson:scene' ('lesson:scene:2' the second time): 'k=v' taps a choice, 'k:v' sets a slider, '!k' presses a button, '~ms' waits.
@@ -17,7 +17,7 @@ MAP=json.load(open(f'{ROOT}/courses/{EXAM}/_course.json'))
 load=lambda l:json.load(open(f'{ROOT}/courses/{EXAM}/{l}.json'))
 built=lambda l:os.path.exists(f'{ROOT}/courses/{EXAM}/{l}.json')
 O=f'{ROOT}/shots/course/{EXAM}';os.makedirs(O,exist_ok=True)
-RESUME={'technician':'radio-wave','general':'day-night'}[EXAM]  # this lesson is left and resumed
+RESUME={'technician':'radio-wave','general':'day-night','extra':'other-countries'}[EXAM]  # this lesson is left and resumed
 bad=[]
 def note(*a): bad.append(' '.join(map(str,a)));print('PROBLEM',*a,flush=True)
 TEXTS="""()=>{const o=[],s=document.querySelector('.cscene svg.cs');if(!s)return o;const b=s.getBoundingClientRect(),t=[...s.querySelectorAll('text')].filter(e=>e.textContent.trim()&&!e.closest('svg svg')&&e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect(),h=r.height;return[e.textContent,{left:r.left,right:r.right,top:r.top+h*.22,bottom:r.bottom-h*.2,width:r.width}]}).filter(x=>x[1].width);

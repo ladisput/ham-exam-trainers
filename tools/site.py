@@ -409,7 +409,10 @@ def render(exam, extra=None):
     # the course (app/course/) goes only into exams that have one
     part = lambda n: open(os.path.join(ROOT, "app", "course", n), encoding="utf-8").read().strip() + "\n"
     html = html.replace("/*COURSE-CSS*/\n", part("course.css") if course else "")
-    html = html.replace("/*COURSE-MODULE*/\n", "".join(part(n) for n in course_scenes(exam)) + part("course.js") if course else "")
+    code = "".join(part(n) for n in course_scenes(exam)) + part("course.js") if course else ""
+    if code and js:  # widget modules and the course each have a helper called lab(), so here the course gets a scope of its own
+        code = "const COURSE=(()=>{\n" + code + "return COURSE})();\n"
+    html = html.replace("/*COURSE-MODULE*/\n", code)
     return html
 
 

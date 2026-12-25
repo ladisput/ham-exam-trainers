@@ -1,10 +1,10 @@
 """Plays the "where to start" screens of a course as different people: brand new, no license yet, knows some, studied, coming back, finished.
-Usage: tools/web.py build, then CHROME=... python3 tools/test_start.py [technician|general] [dark]. Screenshots go to shots/start/<exam>/."""
+Usage: tools/web.py build, then CHROME=... python3 tools/test_start.py [technician|general|extra] [dark]. Screenshots go to shots/start/<exam>/."""
 import asyncio,json,os,socket,subprocess,sys,time
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));EXAM=next((a for a in sys.argv[1:] if a!='dark'),'technician');O=f'{ROOT}/shots/start/{EXAM}';os.makedirs(O,exist_ok=True)
 with socket.socket() as k: k.bind(('',0));PORT=k.getsockname()[1]
-U=f'http://localhost:{PORT}/{EXAM}/';LS=json.load(open(f'{ROOT}/exams/{EXAM}/exam.json'))['ls']
+U=f'http://localhost:{PORT}/{EXAM}/';CFG=json.load(open(f'{ROOT}/exams/{EXAM}/exam.json'));LS,EX=CFG['ls'],CFG.get('ex',35)
 MAP=json.load(open(f'{ROOT}/courses/{EXAM}/_course.json'));IDS=[l['id'] for u in MAP['units'] for l in u['lessons']];N=len(MAP['units'])
 bad=[]
 def ok(c,m):
@@ -56,7 +56,7 @@ async def main():
         g=await page();n=await check(g,N-2);ok(n==N and 'practice exam' in await g.inner_text('h1'),f'knew {N-2} of {N}: practice exam');await shot(g,'result-exam')
       async def studied():
         g=await page();await g.click('#wtest');await g.wait_for_selector('#sgo');await shot(g,'exam');await g.click('#sgo');await g.wait_for_selector('.qhead')
-        for i in range(35):
+        for i in range(EX):
           q=byq[await g.inner_text('.q')];await g.click(f'.opt[data-k="{(q["c"]+(i>9))%4}"]')
         await g.wait_for_selector('#aft');await g.screenshot(path=f'{O}/failed.png');await g.click('#aft');await g.wait_for_selector('.cprog');ok((await hsh(g)).startswith('#lesson-'),'failed exam: opens a lesson that teaches a missed question')
       async def back():

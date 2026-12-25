@@ -1,0 +1,97 @@
+{
+ "id": "at-sea",
+ "minutes": 5,
+ "recap": [
+  "Ask the captain first. On a plane, the pilot.",
+  "International waters, US ship: any FCC amateur license will do.",
+  "The person at the controls needs a US license or reciprocal permission."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "The captain decides",
+   "p": [
+    "You’re sailing to Bermuda on a friend’s US-registered boat, and you’ve packed a radio. What do you do first?"
+   ],
+   "scene": "talk",
+   "cfg": {
+    "freq": "On the dock",
+    "turns": [
+     {
+      "pick": [
+       "I’ll set up my radio once we’re out at sea.",
+       "Captain, may I set up my ham station on board?",
+       "I have a license, so I don’t need to ask."
+      ],
+      "c": 1,
+      "no": [
+       "The captain needs to know before you transmit, wherever you are.",
+       "",
+       "Your license lets you use the radio. It doesn’t give you the ship."
+      ]
+     },
+     {
+      "who": "Captain",
+      "hear": "Do you need some special marine license for that?"
+     },
+     {
+      "pick": [
+       "Yes, I’ll need an FCC Marine license.",
+       "No, my regular ham license covers it.",
+       "Only General and Extra are allowed at sea."
+      ],
+      "c": 1,
+      "no": [
+       "Not for ham radio. Marine licenses are for marine radio.",
+       "",
+       "Any class is fine. You only get the bands your class allows."
+      ]
+     },
+     {
+      "who": "Captain",
+      "hear": "All right. My crew would love to try it too."
+     },
+     {
+      "pick": [
+       "Sure, anyone can run it while I sleep.",
+       "They can talk, as long as I’m at the controls."
+      ],
+      "c": 1,
+      "no": [
+       "Someone who is licensed has to be in control of the station.",
+       ""
+      ]
+     },
+     {
+      "who": "Captain",
+      "hear": "Fair enough. You have my permission."
+     }
+    ]
+   },
+   "goal": "Get permission, and answer the captain’s questions.",
+   "after": "The **captain** approves it, your ordinary license covers it, and a licensed person stays in control."
+  },
+  {
+   "t": "pool",
+   "q": "E1A10",
+   "why": "The master of the ship or the pilot in command has to approve."
+  },
+  {
+   "t": "pool",
+   "q": "E1A11",
+   "why": "Any FCC amateur license. The ship is US-registered, so US rules sail with it."
+  },
+  {
+   "t": "say",
+   "h": "Who may hold the microphone?",
+   "p": [
+    "Two kinds of people may be in control of a station on a US ship: anyone with an FCC amateur license, and foreign hams who are allowed to operate under US rules. That second kind is called **reciprocal operation**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1A05",
+   "why": "An FCC amateur license, or permission as a visiting foreign ham."
+  }
+ ]
+}

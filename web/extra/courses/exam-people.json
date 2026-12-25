@@ -1,0 +1,132 @@
+{
+ "id": "exam-people",
+ "minutes": 7,
+ "recap": [
+  "VEC: the organization with an FCC agreement. VE: the volunteer in the room.",
+  "A VEC accredits the VEs, and the VECs keep the question pools.",
+  "Out-of-pocket costs for the exam can be paid back. Teaching can’t.",
+  "Never give an exam to a relative."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "You’ll soon be on the other side",
+   "p": [
+    "With an Extra license, you may give every exam there is. So the test wants to know how it works."
+   ],
+   "scene": "path",
+   "cfg": {
+    "btn": "Send your exam",
+    "routes": [
+     {
+      "name": "",
+      "nodes": [
+       [
+        "man",
+        "VEs give it"
+       ],
+       [
+        "house",
+        "VEC checks it"
+       ],
+       [
+        "tower",
+        "FCC grants it"
+       ]
+      ],
+      "note": "Volunteers, then the coordinator, then the FCC."
+     }
+    ]
+   },
+   "goal": "Follow an exam from the room to the FCC.",
+   "after": "**VEs** are people. A **VEC** is an organization that has an agreement with the FCC to coordinate exams. ARRL is one of them."
+  },
+  {
+   "t": "pool",
+   "q": "E1E03",
+   "why": "An organization, not a person, with an FCC agreement."
+  },
+  {
+   "t": "pool",
+   "q": "E1E04",
+   "why": "The VEC checks that you meet the FCC’s requirements. An Extra license alone doesn’t make you a VE."
+  },
+  {
+   "t": "say",
+   "h": "Who writes the questions?",
+   "p": [
+    "Not the FCC. The coordinators, the VECs, look after the question pools together."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1E02",
+   "why": "The VECs."
+  },
+  {
+   "t": "play",
+   "h": "Getting your money back",
+   "p": [
+    "Nobody gets rich here. But printing exams and renting a room costs money, and VEs may be paid back for it."
+   ],
+   "scene": "sort",
+   "cfg": {
+    "unit": "Can a VE be paid back for this?",
+    "hint": "It has to be a cost of the exam session itself.",
+    "bins": [
+     [
+      "y",
+      "Yes",
+      "part of the exam"
+     ],
+     [
+      "n",
+      "No",
+      "not the exam"
+     ]
+    ],
+    "items": [
+     [
+      "Copying the exam papers",
+      "y"
+     ],
+     [
+      "Teaching the class before the exam",
+      "n"
+     ],
+     [
+      "Renting the exam room",
+      "y"
+     ],
+     [
+      "Writing a study guide",
+      "n"
+     ],
+     [
+      "Mailing results to the VEC",
+      "y"
+     ]
+    ]
+   },
+   "goal": "Sort the costs.",
+   "after": "Preparing, processing, administering and coordinating **the exam**. Teaching and study material don’t count."
+  },
+  {
+   "t": "pool",
+   "q": "E1E01",
+   "why": "Costs of the exam, not costs of the class."
+  },
+  {
+   "t": "say",
+   "h": "Not your sister",
+   "p": [
+    "A VE may test friends, coworkers, even their own employees. Just not close relatives."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1E08",
+   "why": "Relatives. Friends and employees are fine, so “all of these” is wrong."
+  }
+ ]
+}

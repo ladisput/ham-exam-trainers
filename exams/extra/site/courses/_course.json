@@ -1,0 +1,494 @@
+{
+ "id": "extra-course",
+ "exam": "extra",
+ "title": "Extra course",
+ "text": {
+  "welcome": "This site gets you ready for the Amateur Extra exam, the last ham radio license there is. It has two parts.",
+  "teaches": "{n} short lessons that pick up where General left off and explain everything on the exam.",
+  "ways": {
+   "new": [
+    "I have my General license",
+    "New or ten years old. We’ll start at lesson 1."
+   ],
+   "some": [
+    "I already know some Extra material",
+    "Answer a few quick questions, and we’ll find the right lesson."
+   ],
+   "test": [
+    "I’ve studied for the exam",
+    "See if you’d pass today."
+   ],
+   "none": [
+    "I don’t have my General yet",
+    "General comes first. We’ll point you there."
+   ]
+  },
+  "lesson1": "Lesson 1 picks up where the General exam stopped. If something from back then has faded, look for the refreshers you can open inside the lessons.",
+  "fresh": {
+   "h": "Get the whole sky",
+   "sub": "Go for Amateur Extra.",
+   "p": "{n} short lessons that take you from General to ready for the Extra exam. You turn the dials yourself, and you answer the real exam questions as you go.",
+   "foot": "The hard parts come one step at a time, with pictures you can play with, worked examples and a calculator built in. Your place is saved on this device."
+  },
+  "hint": "Not sure of the material yet? Take the course, then come back.",
+  "none": {
+   "h": "Start with General",
+   "p": [
+    "You need to pass the General exam before Extra counts, and this course assumes you know what’s on it.",
+    "If you don’t have a license at all, the General course will point you to the first one, Technician."
+   ],
+   "label": "Go to the license before this one",
+   "what": "General course",
+   "web": "../general/#start",
+   "url": "https://claude.ai/artifact/6ybQ4odexMzPKbgtAhoHux",
+   "alt": "I’d rather look at Extra anyway"
+  }
+ },
+ "units": [
+  {
+   "id": "full-bands",
+   "title": "The last slices",
+   "blurb": "What Extra unlocks, how close to the edge you can go, and who is in charge.",
+   "lessons": [
+    {
+     "id": "band-corners",
+     "title": "Right up to the edge",
+     "questions": [
+      "E1A02",
+      "E1A04",
+      "E1A01"
+     ],
+     "page": "band-edges",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "signal-widths",
+     "title": "How wide may you be?",
+     "questions": [
+      "E1A03",
+      "E1B02",
+      "E1C01",
+      "E1A06"
+     ],
+     "page": "band-edges",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "below-am",
+     "title": "Two bands below AM radio",
+     "questions": [
+      "E1A07",
+      "E1A09",
+      "E1C07",
+      "E1C03",
+      "E1C12"
+     ],
+     "page": "lf-bands",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "at-sea",
+     "title": "Radio on a boat or a plane",
+     "questions": [
+      "E1A10",
+      "E1A11",
+      "E1A05"
+     ],
+     "page": "ships-abroad",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "other-countries",
+     "title": "Take your call sign abroad",
+     "questions": [
+      "E1C11",
+      "E1C04",
+      "E1C06",
+      "E1F02",
+      "E1C02"
+     ],
+     "page": "ships-abroad",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "hands-off",
+     "title": "Nobody at the radio",
+     "questions": [
+      "E1C05",
+      "E1A08",
+      "E2C12",
+      "E1C08",
+      "E2C01",
+      "E1F10"
+     ],
+     "page": "control-links",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "clean-signal",
+     "title": "What you didn’t mean to send",
+     "questions": [
+      "E1B01",
+      "E1C10",
+      "E1C09"
+     ],
+     "page": "emission-limits",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "amp-rules",
+     "title": "Buying and selling amplifiers",
+     "questions": [
+      "E1F03",
+      "E1F11"
+     ],
+     "page": "emission-limits",
+     "built": true,
+     "minutes": 5
+    }
+   ],
+   "check": [
+    "E1A01",
+    "E1A09",
+    "E1C05"
+   ]
+  },
+  {
+   "id": "fine-print",
+   "title": "The fine print",
+   "blurb": "Quiet zones, towers, money, secrets, and how exams are run.",
+   "lessons": [
+    {
+     "id": "quiet-places",
+     "title": "Places that need quiet",
+     "questions": [
+      "E1B05",
+      "E1B03",
+      "E1F04",
+      "E1F05",
+      "E1B04",
+      "E1B08"
+     ],
+     "page": "special-places",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "tower-rights",
+     "title": "Your right to a tower",
+     "questions": [
+      "E1B07",
+      "E1B11",
+      "E1B06"
+     ],
+     "page": "special-places",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "money-secrets",
+     "title": "Money, secrets and spread spectrum",
+     "questions": [
+      "E1F07",
+      "E1F08",
+      "E1D02",
+      "E1F01"
+     ],
+     "page": "allowed-or-not",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "special-permission",
+     "title": "When the county calls",
+     "questions": [
+      "E1B09",
+      "E1B10",
+      "E1F06"
+     ],
+     "page": "allowed-or-not",
+     "built": true,
+     "minutes": 4
+    },
+    {
+     "id": "exam-people",
+     "title": "The people behind your exam",
+     "questions": [
+      "E1E03",
+      "E1E04",
+      "E1E02",
+      "E1E01",
+      "E1E08"
+     ],
+     "page": "ve-exams",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "exam-session",
+     "title": "Run the session",
+     "questions": [
+      "E1E06",
+      "E1E07",
+      "E1E11",
+      "E1E10",
+      "E1E05",
+      "E1E09"
+     ],
+     "page": "ve-exams",
+     "built": true,
+     "minutes": 6
+    }
+   ],
+   "check": [
+    "E1B07",
+    "E1F08",
+    "E1E06"
+   ]
+  },
+  {
+   "id": "waves-sky",
+   "title": "Waves and sky",
+   "blurb": "What a radio wave is, what the sun does to it, and the odd paths it finds.",
+   "lessons": [
+    {
+     "id": "em-waves",
+     "title": "What’s waving?",
+     "questions": [
+      "E3A05",
+      "E3A04",
+      "E3A10",
+      "E3A14"
+     ],
+     "page": "em-waves",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "sky-twins",
+     "title": "The sky splits your signal",
+     "questions": [
+      "E3B04",
+      "E3B13",
+      "E3B08"
+     ],
+     "page": "em-waves",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "hf-long-haul",
+     "title": "Going the distance on HF",
+     "questions": [
+      "E3B07",
+      "E3A06",
+      "E3B05",
+      "E3B06",
+      "E3C11",
+      "E3C09"
+     ],
+     "page": "hf-paths",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "solar-flares",
+     "title": "When the sun flashes",
+     "questions": [
+      "E3C01",
+      "E3C07",
+      "E3C10",
+      "E3C12"
+     ],
+     "page": "space-weather",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "storm-doors",
+     "title": "How a storm gets in",
+     "questions": [
+      "E3C02",
+      "E3C04",
+      "E3C05",
+      "E3C08"
+     ],
+     "page": "space-weather",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "aurora-bounce",
+     "title": "Talk off the northern lights",
+     "questions": [
+      "E3A12",
+      "E3A13",
+      "E3C03"
+     ],
+     "page": "ducts-aurora",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "across-equator",
+     "title": "Across the equator without the ground",
+     "questions": [
+      "E3B01",
+      "E3B02",
+      "E3B03",
+      "E3B12",
+      "E3B10"
+     ],
+     "page": "tep-es-chordal",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "summer-water",
+     "title": "Summer skies and warm water",
+     "questions": [
+      "E3B09",
+      "E3B11",
+      "E3C06",
+      "E3A07",
+      "E3A11"
+     ],
+     "page": "tep-es-chordal",
+     "built": true,
+     "minutes": 6
+    }
+   ],
+   "check": [
+    "E3A05",
+    "E3C05",
+    "E3B01"
+   ]
+  },
+  {
+   "id": "space",
+   "title": "Moon, meteors and satellites",
+   "blurb": "Bounce off the moon, catch a falling star, and share a satellite.",
+   "lessons": [
+    {
+     "id": "moonbounce",
+     "title": "Bounce it off the moon",
+     "questions": [
+      "E3A01",
+      "E3A03",
+      "E3A02",
+      "E2D06"
+     ],
+     "page": "eme-meteor",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "moon-modes",
+     "title": "Modes that hear almost nothing",
+     "questions": [
+      "E2D05",
+      "E2D09",
+      "E2E07",
+      "E2D03"
+     ],
+     "page": "weak-signal-modes",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "meteors",
+     "title": "Catch a falling star",
+     "questions": [
+      "E3A08",
+      "E3A09",
+      "E2D01"
+     ],
+     "page": "eme-meteor",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "orbits",
+     "title": "Where is the satellite?",
+     "questions": [
+      "E2A10",
+      "E2A01",
+      "E2A06",
+      "E2A12"
+     ],
+     "page": "transponders",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "sat-bands",
+     "title": "Which bands go to space?",
+     "questions": [
+      "E2A04",
+      "E2A05",
+      "E2A09",
+      "E1D07",
+      "E1D08",
+      "E1D09"
+     ],
+     "page": "satellite-bands",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "transponder",
+     "title": "Sharing a satellite",
+     "questions": [
+      "E2A07",
+      "E2A03",
+      "E2A02",
+      "E2A08",
+      "E2A11"
+     ],
+     "page": "transponders",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "space-rules",
+     "title": "Who may command a satellite?",
+     "questions": [
+      "E1D01",
+      "E1D03",
+      "E1D10",
+      "E1D11",
+      "E1D12"
+     ],
+     "page": "space-telecommand",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "balloons-models",
+     "title": "Balloons and model planes",
+     "questions": [
+      "E2D04",
+      "E1D04",
+      "E1D05",
+      "E1D06"
+     ],
+     "page": "space-telecommand",
+     "built": true,
+     "minutes": 5
+    }
+   ],
+   "check": [
+    "E3A03",
+    "E2A03",
+    "E1D01"
+   ]
+  }
+ ]
+}

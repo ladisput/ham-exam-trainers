@@ -1,0 +1,65 @@
+{
+ "id": "em-waves",
+ "minutes": 7,
+ "recap": [
+  "Two fields, electric and magnetic, at right angles to each other.",
+  "The wave travels at a right angle to both.",
+  "The index of refraction sets its speed in a material.",
+  "Circular polarization: the fields rotate as the wave moves."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Two fields, one wave",
+   "p": [
+    "A radio wave is an **electric field** and a **magnetic field** traveling together. They rise and fall at the same moment, but they point in different directions."
+   ],
+   "scene": "xem",
+   "goal": "The electric field points up and down, the magnetic field toward you and away. Which way is the wave going?",
+   "after": "All three are at **right angles**, like the corner of a room. The two fields are two of the edges, and the wave goes along the third."
+  },
+  {
+   "t": "pool",
+   "q": "E3A05",
+   "why": "At right angles to each other. They aren’t 90 degrees out of phase, though. They peak together."
+  },
+  {
+   "t": "pool",
+   "q": "E3A04",
+   "why": "At a right angle to both fields."
+  },
+  {
+   "t": "play",
+   "h": "Slower than light",
+   "p": [
+    "In empty space, radio waves move at the speed of light. In air, almost. In glass, water or plastic, they’re slower. The number that tells you how much is the **index of refraction**."
+   ],
+   "scene": "xrefr",
+   "goal": "Slow the wave to half the speed of light.",
+   "after": "An index of 2 means **half** the speed. The frequency stays the same, so the waves bunch up."
+  },
+  {
+   "t": "pool",
+   "q": "E3A10",
+   "why": "The index of refraction. You’ll meet the same idea again in coax."
+  },
+  {
+   "t": "play",
+   "h": "A wave that turns",
+   "p": [
+    "A dipole sends a wave whose electric field stays in one line. Now take two waves at right angles and let one run a little late."
+   ],
+   "scene": "xcirc",
+   "cfg": {
+    "goal": 90
+   },
+   "goal": "Delay the second wave until the tip draws a circle.",
+   "after": "At 90 degrees, the field **rotates** as it travels. That’s circular polarization. Satellite antennas use it."
+  },
+  {
+   "t": "pool",
+   "q": "E3A14",
+   "why": "The electric and magnetic fields rotate. The wave itself still goes straight."
+  }
+ ]
+}

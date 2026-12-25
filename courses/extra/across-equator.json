@@ -1,0 +1,57 @@
+{
+ "id": "across-equator",
+ "minutes": 7,
+ "recap": [
+  "TEP links points north and south of the magnetic equator, 2,000 to 3,000 miles apart.",
+  "It can reach 5,000 miles, in the afternoon and early evening.",
+  "Chordal hops bend from sky to sky and never touch the ground.",
+  "Skipping the ground means less loss."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A strange evening opening",
+   "p": [
+    "Six meters opens from Florida to Brazil, and nowhere else. This is **transequatorial propagation**, or TEP. The ionosphere bulges on both sides of the magnetic equator, and the signal is handed from one bulge to the other."
+   ],
+   "scene": "xtep",
+   "goal": "Find the hour and the distance where it works best.",
+   "after": "Late **afternoon** and early evening, with the two stations about the same distance north and south of the magnetic equator."
+  },
+  {
+   "t": "pool",
+   "q": "E3B01",
+   "why": "2,000 to 3,000 miles apart, straight across the magnetic equator."
+  },
+  {
+   "t": "pool",
+   "q": "E3B02",
+   "why": "5,000 miles, at most."
+  },
+  {
+   "t": "pool",
+   "q": "E3B03",
+   "why": "Afternoon or early evening, after the sun has worked on it all day."
+  },
+  {
+   "t": "play",
+   "h": "From sky to sky",
+   "p": [
+    "In a normal long contact, the signal bounces between the sky and the ground, and every ground bounce costs something. Sometimes it bends along the sky instead, like a stone skipping across a pond. These are **chordal hops**."
+   ],
+   "scene": "xchord",
+   "goal": "Compare both ways of getting there.",
+   "after": "No ground bounce in between, so it arrives much **stronger**."
+  },
+  {
+   "t": "pool",
+   "q": "E3B12",
+   "why": "Bend after bend in the ionosphere, with no ground in between."
+  },
+  {
+   "t": "pool",
+   "q": "E3B10",
+   "why": "Less loss, because the ground is left out."
+  }
+ ]
+}

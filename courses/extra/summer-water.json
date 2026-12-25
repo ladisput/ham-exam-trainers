@@ -1,0 +1,75 @@
+{
+ "id": "summer-water",
+ "minutes": 6,
+ "recap": [
+  "Sporadic E: around the solstices, above all in summer.",
+  "Between sunrise and sunset.",
+  "The radio horizon is about 15 percent past the one you see.",
+  "Ducts form over large bodies of water, for 100 to 300 miles."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Clouds you can’t see",
+   "p": [
+    "Thin, dense patches show up in the E region and bounce 10, 6 and even 2 meters back down. They come and go, so it’s called **sporadic E**. But there’s a season for it."
+   ],
+   "scene": "xes",
+   "goal": "Find the best month and time of day.",
+   "after": "The **summer** solstice in daylight. There’s a smaller peak in December."
+  },
+  {
+   "t": "pool",
+   "q": "E3B09",
+   "why": "Around the solstices, and summer is the big one."
+  },
+  {
+   "t": "pool",
+   "q": "E3B11",
+   "why": "Between sunrise and sunset."
+  },
+  {
+   "t": "play",
+   "h": "A little past the horizon",
+   "p": [
+    "Air bends VHF and UHF signals down slightly, so they follow the curve of the Earth a bit farther than your eyes can."
+   ],
+   "scene": "xhoriz",
+   "goal": "Raise the antenna until your signal reaches 30 miles.",
+   "after": "The radio horizon is always about **15 percent** farther than the one you can see."
+  },
+  {
+   "t": "pool",
+   "q": "E3C06",
+   "why": "About 15 percent farther."
+  },
+  {
+   "t": "say",
+   "h": "A tunnel over the sea",
+   "p": [
+    "When warm air lies on top of cool, damp air, the border between them works like the ceiling of a tunnel. Microwaves get trapped inside. It’s called a **duct**, and calm warm water is the best place for it."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Which path is most likely to work on 10 GHz on a warm evening?",
+   "a": [
+    "Across the Rocky Mountains",
+    "Across the Gulf coast, along the water"
+   ],
+   "c": 1,
+   "why": "Mountains stir up the air. Water keeps the layers flat."
+  },
+  {
+   "t": "pool",
+   "q": "E3A07",
+   "why": "Large bodies of water."
+  },
+  {
+   "t": "pool",
+   "q": "E3A11",
+   "why": "100 to 300 miles. Longer ones happen, but this is the typical range."
+  }
+ ]
+}

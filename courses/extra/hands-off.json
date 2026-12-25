@@ -1,0 +1,108 @@
+{
+ "id": "hands-off",
+ "minutes": 7,
+ "recap": [
+  "Automatic stations may pass third-party messages only as RTTY or data.",
+  "If a forwarded message breaks the rules, blame starts with the station that sent it first.",
+  "Lose the control link, and the transmitter must stop within 3 minutes.",
+  "Latency is the delay between what you do and what goes on the air."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Who’s in charge when nobody’s there?",
+   "p": [
+    "Under **automatic control**, no human is at the controls while the station runs. A packet station can pass along other people’s messages that way, but only as **RTTY or data**. Voice needs a person."
+   ],
+   "brush": {
+    "h": "What’s third-party traffic?",
+    "p": [
+     "A message you send for someone who isn’t the control operator on either end. Your neighbor saying hello to a cousin through your radio, for example."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "E1C05",
+   "why": "RTTY or data only."
+  },
+  {
+   "t": "play",
+   "h": "A bad message goes through",
+   "p": [
+    "Someone puts an illegal message into a network, and three automatic stations pass it on."
+   ],
+   "scene": "xblame",
+   "goal": "Find who has to answer for it first.",
+   "after": "The one who **started** it. The others didn’t know, though they should stop passing it on as soon as they find out."
+  },
+  {
+   "t": "pool",
+   "q": "E1A08",
+   "why": "The station where the message began."
+  },
+  {
+   "t": "play",
+   "h": "Remote control over the internet",
+   "p": [
+    "Your station is on a hill, and you run it from the kitchen. You press the key. Then what?"
+   ],
+   "scene": "xlat",
+   "goal": "Press the key with a short delay, and again with a long one.",
+   "after": "That delay is called **latency**. With a lot of it, you talk over people without knowing it."
+  },
+  {
+   "t": "pool",
+   "q": "E2C12",
+   "why": "Latency."
+  },
+  {
+   "t": "say",
+   "h": "If the link dies",
+   "p": [
+    "The internet connection drops while you’re transmitting. The hilltop station can’t hear you tell it to stop. So it has to stop by itself."
+   ],
+   "table": [
+    [
+     "Longest it may keep transmitting",
+     "3 minutes",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1C08",
+   "why": "3 minutes, and then a timer has to shut it down."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Your remote station is in Ohio and you’re in Florida. What do you add to your call sign?",
+   "a": [
+    "/8, for the Ohio call district",
+    "/R, for remote",
+    "Nothing"
+   ],
+   "c": 2,
+   "why": "Just your call sign. Some hams add more to be helpful, but no rule asks for it."
+  },
+  {
+   "t": "pool",
+   "q": "E2C01",
+   "why": "Nothing extra is required."
+  },
+  {
+   "t": "say",
+   "h": "Auxiliary stations",
+   "p": [
+    "Some stations only talk to other ham stations in the same system, for instance to carry the control signals to a repeater. Those are **auxiliary** stations. Nearly every license class may run one. Only Novice may not."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1F10",
+   "why": "Technician, General, Advanced or Extra. Novice is the one left out."
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "storm-doors",
+ "minutes": 6,
+ "recap": [
+  "Rising A or K index: the Earth’s magnetic field is being shaken.",
+  "Bz is the north-south strength of the field that comes with the solar wind.",
+  "Bz pointing south opens the door.",
+  "G5 is the worst geomagnetic storm."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Watch the K",
+   "p": [
+    "Stations around the world measure how much the Earth’s magnetic field is wobbling. The **K index** covers three hours, and the **A index** covers a day. When they rise, a storm is on."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E3C02",
+   "why": "Rising means more disturbance."
+  },
+  {
+   "t": "play",
+   "h": "North or south?",
+   "p": [
+    "The wind from the sun carries a magnetic field of its own. **Bz** says how much of it points north or south. The Earth’s field points north here, like the pole of a magnet."
+   ],
+   "scene": "xbz",
+   "goal": "Turn the sun’s field until particles pour in.",
+   "after": "Think of two magnets. With opposite poles they snap together. When Bz points **south**, the fields join and the particles get in."
+  },
+  {
+   "t": "pool",
+   "q": "E3C04",
+   "why": "The north-south strength of the field between the planets."
+  },
+  {
+   "t": "pool",
+   "q": "E3C05",
+   "why": "Southward. South means trouble."
+  },
+  {
+   "t": "say",
+   "h": "How bad is it?",
+   "p": [
+    "Geomagnetic storms are rated from G1 to **G5**. In May 2024 a G5 storm brought northern lights to Florida."
+   ],
+   "table": [
+    [
+     "R",
+     "radio blackout",
+     "from flares",
+     ""
+    ],
+    [
+     "S",
+     "radiation storm",
+     "from fast particles",
+     ""
+    ],
+    [
+     "G",
+     "geomagnetic storm",
+     "from clouds hitting us",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E3C08",
+   "why": "G5. X5 and M9 are flares."
+  }
+ ]
+}

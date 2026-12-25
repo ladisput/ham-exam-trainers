@@ -1,0 +1,114 @@
+{
+ "id": "exam-session",
+ "minutes": 6,
+ "recap": [
+  "Every VE in the room is responsible.",
+  "A candidate who won’t follow instructions is finished, right away.",
+  "Passed: three VEs certify it, and the papers go to the VEC.",
+  "Failed: the form goes back to the candidate.",
+  "Cheating as a VE can cost you your own license."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Exam morning",
+   "p": [
+    "You’re one of three VEs. What happens in what order?"
+   ],
+   "scene": "order",
+   "cfg": {
+    "start": "What comes first?",
+    "hint": "Think about what has to be finished before that can happen.",
+    "shuffle": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "items": [
+     [
+      "Watch the candidates",
+      "all of you, the whole time"
+     ],
+     [
+      "Grade the papers",
+      "right there, in the room"
+     ],
+     [
+      "Three VEs certify the pass",
+      "all three sign"
+     ],
+     [
+      "Send the papers to the VEC",
+      "not to the FCC"
+     ]
+    ]
+   },
+   "goal": "Put the session in order.",
+   "after": "The VEC passes it on to the FCC. A VE never sends anything there directly."
+  },
+  {
+   "t": "pool",
+   "q": "E1E06",
+   "why": "Each VE. You can’t point at the team leader."
+  },
+  {
+   "t": "say",
+   "h": "Someone won’t put the phone away",
+   "p": [
+    "You’ve told a candidate to follow the instructions, and they won’t."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "What do you do?",
+   "a": [
+    "Give one last warning.",
+    "Let them finish, then throw out the result.",
+    "End their exam now."
+   ],
+   "c": 2,
+   "why": "Right away, and only theirs. Everyone else carries on."
+  },
+  {
+   "t": "pool",
+   "q": "E1E07",
+   "why": "That candidate’s exam ends immediately."
+  },
+  {
+   "t": "say",
+   "h": "Pass or fail",
+   "p": [
+    "Two candidates are done. One passed and one didn’t."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1E11",
+   "why": "Three VEs certify it. The FCC issues the license, not you."
+  },
+  {
+   "t": "pool",
+   "q": "E1E10",
+   "why": "To the VEC, the way the VEC wants it."
+  },
+  {
+   "t": "pool",
+   "q": "E1E05",
+   "why": "It goes back to the person. Nobody files a failure."
+  },
+  {
+   "t": "say",
+   "h": "Don’t even think about it",
+   "p": [
+    "If a VE fakes an exam, the FCC can revoke their station license and suspend their operator license."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1E09",
+   "why": "You lose your own license."
+  }
+ ]
+}

@@ -394,6 +394,176 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .circ .twcp{fill:var(--blue);opacity:.12;stroke:var(--blue);stroke-dasharray:4 3}.circ .twsky{fill:var(--blue);opacity:.08}
 /*TWC-END*/
 .xseg{flex-wrap:wrap}.xseg button{padding:0 10px;font-size:15px;flex:1 1 auto}.xui{margin-top:10px}.xui label b{color:var(--ink)}.xtog{width:100%}
+/* Course */
+.chint{margin:4px 0 18px}.chint p{margin:0 0 12px}.chint .row{gap:18px}
+.cgo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;width:100%;min-height:92px;padding:16px 74px 16px 20px;text-align:left;position:relative;border-radius:22px;box-shadow:var(--sh)}
+.cgo span{font-size:15px;font-weight:500}.cgo b{font:750 21px/1.18 var(--disp);letter-spacing:-.012em;text-wrap:balance}
+.cgo::before{content:"";position:absolute;right:16px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:var(--on)}
+.cgo::after{content:"";position:absolute;right:34px;top:50%;width:14px;height:14px;margin-top:-7px;border:solid var(--acc);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.chero{margin-top:4px}.chero>p{font-size:17px;margin:0 0 16px;max-width:36em}
+.cdial{display:flex;gap:4px;margin:0 0 18px}.cdial i{flex:var(--n);height:12px;border-radius:4px;background:linear-gradient(90deg,var(--acc) calc(var(--d)*100%),var(--tint) 0)}.cdial i:first-child{border-radius:8px 4px 4px 8px}.cdial i:last-child{border-radius:4px 8px 8px 4px}.cdial i.dn{background:var(--ok)}
+.cprev{font-size:15px;margin:20px 0 0;color:var(--mute)}.cprev b{color:var(--ink)}
+.cunit{background:var(--card);border:1px solid light-dark(#0000,var(--line));border-radius:22px;box-shadow:var(--sh);margin:0 0 10px;overflow:hidden}
+.cunit summary{list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px 14px 14px}
+.cunit summary::-webkit-details-marker{display:none}
+.cunit summary:focus-visible{outline-offset:-4px;border-radius:22px}
+.cnum{font:800 22px/1 var(--disp);display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--face);color:var(--accink)}
+.cunit.dn .cnum{background:var(--okbg);color:var(--ok)}.cunit.cur .cnum{background:var(--acc);color:var(--on)}
+.cut b{display:block;font:700 18px/1.2 var(--disp);letter-spacing:-.01em}.cut span{font-size:15px;color:var(--mute);line-height:1.35;display:block;margin-top:3px}
+.cct{font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap}.cunit.dn .cct{color:var(--ok);font-weight:600}
+/* the path: one stop per lesson, joined by a line that fills in as you go */
+.crail{list-style:none;margin:0;padding:2px 12px 12px 14px}
+.crail li{position:relative;padding-left:58px}
+.crail li:before{content:"";position:absolute;z-index:1;left:14px;top:21px;width:24px;height:24px;border-radius:50%;background:var(--card);border:3px solid var(--tint)}
+.crail li:not(:last-child):after{content:"";position:absolute;left:24.5px;top:42px;bottom:-24px;width:3px;background:var(--tint)}
+.crail li>*{display:block;width:100%;text-align:left;border:0;background:none;border-radius:14px;padding:12px 10px;min-height:64px;line-height:1.3;font-weight:400}
+.crail b{display:block;font-weight:600;font-size:17px}.crail span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+.crail li.dn:before{border-color:var(--ok);background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 9.5l3.5 3.500 7.500-8'/%3E%3C/svg%3E") center/14px no-repeat}.crail li.dn:not(:last-child):after{background:var(--ok)}
+.crail li.cur:before{border-color:var(--acc);border-width:8px;box-shadow:0 0 0 5px var(--face)}
+.crail li.cur>*{background:var(--face)}
+.crail li.soon b{color:var(--mute);font-weight:500}.crail li.soon:before{opacity:.5}
+.crail li.ck:before{border-radius:7px;transform:rotate(45deg)}.crail li.ck.dn:before{transform:none;border-radius:50%}
+.crail li.ck b{font-weight:700}
+.cfinal{padding:14px 4px 0}.cfinal b{font:750 22px/1.15 var(--disp)}.cfinal p{margin:6px 0 0}
+.clink{border:0;background:none;padding:0;min-height:0;color:var(--accink);text-decoration:underline;text-underline-offset:3px;font:inherit;font-weight:600}
+.cbuilt{font-weight:600}
+/* lesson player */
+.cbar{position:sticky;top:0;z-index:4;background:var(--bg);display:flex;align-items:center;gap:12px;margin:min(-16px,-1*env(safe-area-inset-top)) 0 0;padding:max(10px,env(safe-area-inset-top)) 0 10px}
+.cx{border:0;background:none;padding:0;width:44px;margin-left:-14px;color:var(--mute);font-size:19px}
+.cprog{position:relative;flex:1;height:10px;display:flex;gap:4px;margin-right:4px}
+.cprog i{flex:1;border-radius:4px;background:var(--tint)}.cprog i.on{background:var(--acc)}.cprog i:first-of-type{border-radius:8px 4px 4px 8px}.cprog i:last-of-type{border-radius:4px 8px 8px 4px}
+@media(prefers-reduced-motion:no-preference){.cprog i.nw{animation:nw .5s var(--ease)}.cstep>*{animation:rise .38s var(--ease) backwards}.cstep>:nth-child(2){animation-delay:.05s}.cstep>:nth-child(3){animation-delay:.1s}.cstep>:nth-child(n+4){animation-delay:.14s}}
+@keyframes nw{from{transform:scaleX(0);transform-origin:0 50%}}
+.cstep{padding:16px 0 130px;font-size:18px;line-height:1.55}
+.cstep h2{font-size:clamp(29px,7.8vw,38px);font-weight:800;line-height:1.06;margin:4px 0 14px;outline:none}.cstep .q{outline:none;font-size:22px;line-height:1.36;margin:0 0 20px}
+.cstep p{margin:0 0 14px;text-wrap:pretty}
+.cgoal{font-weight:600;display:flex;gap:11px;align-items:flex-start;background:var(--face);border-radius:16px;padding:13px 16px 13px 14px;margin:18px 0!important;line-height:1.4}
+.cgoal:before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:8px solid var(--acc);background:var(--on)}
+.cgoal.ok{background:var(--okbg);color:var(--ok)}.cgoal.ok:before{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 9.5l3.500 3.500 7.500-8'/%3E%3C/svg%3E") center/16px no-repeat}
+.ctag{font-size:15px;color:var(--mute);font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px!important}.ctag.ex{color:var(--accink);font-weight:600}.ctag span{color:var(--mute);font-weight:500}
+.cstep .opt{font-size:17.5px;padding:14px;margin-bottom:10px}
+.cafter{margin-top:16px}.cafter:empty{display:none}.cafter p:last-child{margin-bottom:0}
+.cafter:not(:empty){background:var(--card);border-radius:18px;padding:15px 17px;box-shadow:var(--sh);font-size:17px}
+@media(prefers-reduced-motion:no-preference){.cafter:not(:empty){animation:rise .4s var(--ease)}}
+.cform{font:750 clamp(29px,9vw,48px)/1.12 var(--disp);margin:22px 0;text-align:center;background:var(--face);border-radius:20px;padding:26px 14px}
+.ctab{width:100%;border-collapse:collapse;margin-top:18px}.ctab th,.ctab td{text-align:left;padding:12px 8px 12px 0;border-top:1px solid var(--line);font-size:16px;vertical-align:baseline}.ctab th{font:600 21px/1.2 var(--cond)}.ctab td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.cfoot{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--card);border-top:1px solid var(--line);padding:12px max(16px,calc(50vw - 340px)) max(12px,env(safe-area-inset-bottom));box-shadow:0 -14px 30px -22px #0006}
+.cfoot[hidden],.cfoot:has(.cback[hidden]+.cnext[hidden]){display:none}.cfoot>div{display:flex;gap:10px}
+.cfoot button{min-height:54px;border-radius:17px}.cback{flex:none;background:none}.cnext{flex:1;font-weight:600;font-size:17px;line-height:1.2}
+.cend h1{margin:4px 0 10px}.cend h3{margin:26px 0 10px}.cend ul{margin:0;padding:0;list-style:none}.cend li{margin-bottom:10px;padding-left:34px;position:relative}
+.cend li:before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 9.5l3.500 3.500 7.500-8'/%3E%3C/svg%3E") center/13px no-repeat}
+.cscore{font:750 24px/1 var(--disp);color:var(--accink)}.cscore b{font-size:84px;font-weight:800;letter-spacing:-.04em}.cscore.ok{color:var(--ok)}
+.clog{width:100%;border-collapse:collapse;font-size:15px;margin:28px 0 16px}.clog caption{text-align:left;font:750 19px/1 var(--disp);padding-bottom:8px}
+.clog th,.clog td{border-top:1px solid var(--line);padding:11px 10px 11px 0;text-align:left}.clog tr:first-child th{border:0;padding-bottom:4px}.clog th{font-weight:500;color:var(--mute);font-size:14px}.clog td:first-child,.clog td:last-child{white-space:nowrap}.clog :is(th,td):last-child{text-align:right;padding-right:0}
+/* scenes */
+.cs{display:block;width:100%;height:auto;touch-action:pan-y}
+.cl{display:block;font-size:14px;color:var(--mute)}.cl input{display:block;width:100%;height:44px;margin:0}
+.csay{min-height:1.6em;font-size:16px;text-align:center;color:var(--mute);margin:10px 0 0!important}
+.cbtn{display:block;width:100%;margin-top:10px;min-height:50px}
+.cbtn:disabled{opacity:.5}
+.ptt{display:block;margin:14px auto 0;width:150px;height:150px;border-radius:50%;border:6px solid var(--card);outline:1px solid var(--line);background:var(--red);color:light-dark(#fff,#1c0a06);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .08s}
+.ptt b{font:600 22px/1.1 "Barlow Condensed",sans-serif;pointer-events:none}.ptt.on{transform:scale(.94);filter:brightness(.88)}
+.hbody{fill:light-dark(#2a302d,#39413d)}.hant{stroke:light-dark(#2a302d,#59635e);stroke-width:6;stroke-linecap:round}.hscr{fill:light-dark(#cfd8bf,#a9b796)}.hfreq{font:700 13px "Barlow Condensed",sans-serif;fill:#151918;text-anchor:middle}.hgr{stroke:light-dark(#59635e,#1a1e1c);stroke-width:2.5;stroke-linecap:round}
+.hled{fill:#5b6460}[data-led=tx] .hled{fill:#ff5a40}[data-led=rx] .hled{fill:#5fdc80}.hname,.crow{font:500 13px Barlow,sans-serif;fill:var(--mute)}.hname{text-anchor:middle}.crow.mid{text-anchor:middle}
+.ring{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}.bb{fill:var(--card);stroke:var(--line)}.bt{font:500 14px Barlow,sans-serif;fill:var(--ink);text-anchor:middle}
+.vfo{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;margin:12px 0 4px}.vfo button{padding:0;font-size:24px;min-height:52px}
+.vscale{position:relative;height:52px;background:light-dark(#fcfcf9,#1a1e1c);border:1px solid var(--line);border-radius:10px;overflow:hidden}.vscale svg{width:100%;height:100%}.vscale i{position:absolute;left:50%;top:26px;bottom:0;width:3px;margin-left:-1.5px;background:var(--red);z-index:1}.vscale text{font:600 12px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}
+.cok,.cbad,.cwv,.cvo,.cca,.cmo{fill:none;stroke-width:2.5;stroke-linejoin:round}.cok{stroke:var(--ok)}.cbad{stroke:var(--line)}.cwv{stroke:var(--blue)}.cvo{stroke:var(--red)}.cca{stroke:var(--mute);stroke-width:1.5}.cmo{stroke:var(--blue);stroke-width:1.8}
+.tok,.tbad{font:600 17px "Barlow Condensed",sans-serif;text-anchor:middle}.tok{fill:var(--ok)}.tbad{fill:var(--mute)}
+.cearth{fill:light-dark(#d5dfe9,#1f2b38);stroke:var(--blue);stroke-width:1.5}.cgrid{fill:none;stroke:var(--line);stroke-width:1.5}.corb{fill:none;stroke:var(--line);stroke-dasharray:3 6}.ctrail{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;opacity:.5}.cdot{fill:var(--red)}
+.cbig{font:700 46px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}.cfin{stroke:var(--ink);stroke-width:2;stroke-dasharray:5 5}
+.cpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.cpick button{padding:10px 6px;line-height:1.25;min-height:50px}.cpick button b{display:block;font:600 21px/1.1 "Barlow Condensed",sans-serif}.cpick button span{font-size:14px;color:var(--mute)}.cpick .seen{border-color:var(--ok)}
+button.sel{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.cst{stroke-width:1.2;opacity:.45}.cst.e{stroke:var(--blue)}.cst.m{stroke:var(--red)}.cfe,.cfm{fill:none;stroke-width:3}.cfe{stroke:var(--blue)}.cfm{stroke:var(--red)}.cax{stroke:var(--mute);stroke-width:1.5}.crt{fill:none;stroke:var(--ok);stroke-width:2.5}
+.cbr{fill:none;stroke:var(--ink);stroke-width:1.5}.cbr.hit{stroke:var(--ok);stroke-width:3}.cgr{stroke:var(--mute);stroke-width:1.5}.cman{stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none}.cman circle{fill:var(--ink)}
+.cread{text-align:center;font-size:16px}.cread b{font:700 42px/1 "Barlow Condensed",sans-serif}.cread2{display:flex;justify-content:space-between;margin:4px 0 6px}.cread2 p{margin:0;font-size:16px}.cread2 b{font:700 36px/1 "Barlow Condensed",sans-serif}
+.cdisp{background:light-dark(#cfd8bf,#a9b796);color:#151918;border-radius:10px;padding:18px 16px;display:flex;justify-content:flex-end;align-items:baseline;gap:10px;margin-bottom:12px}.cdisp b{font:700 clamp(36px,11.5vw,54px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.cdisp span{font:600 22px/1 "Barlow Condensed",sans-serif}
+.cunits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cunits button{padding:0;font-weight:600;min-height:52px}.cends{display:flex;justify-content:space-between;gap:20px;font-size:14px;line-height:1.35;color:var(--mute);margin-top:8px}.cends span{max-width:9em}.cends span:last-child{text-align:right}
+.cz{fill:var(--card);stroke:var(--line)}.cz.on{fill:var(--face);stroke:var(--mute)}.czn{font:600 15px "Barlow Condensed",sans-serif;fill:var(--mute);text-anchor:middle}.czn.on{fill:var(--ink)}.cust{fill:var(--mute);opacity:.45}.cham{fill:var(--blue);opacity:.75}.cust.on,.cham.on{opacity:1}
+.cwho{min-height:92px;padding:4px 0 8px;line-height:1.3}.cwho em{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}.cwho b{display:block;margin-top:8px}.cwho.ham b{color:var(--blue)}.cwho span{font-size:16px;color:var(--mute)}
+.cbins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cbins button{padding:12px 4px;line-height:1.25;min-height:104px;display:flex;flex-direction:column;align-items:center;gap:3px;opacity:1;color:var(--ink)}.cbins b{font:600 23px/1.1 "Barlow Condensed",sans-serif}.cbins span{font-size:14px;color:var(--mute)}.cbins i{font-style:normal;font-size:14px;color:var(--ok);font-weight:600}.cbins .no{animation:cno .3s}
+.cstn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:236px;font-size:16px}.cstn p:last-child{margin:0}.cver{font:600 25px/1.1 "Barlow Condensed",sans-serif}.cver.ok{color:var(--ok)}.cver.no{color:var(--red)}
+.cstn dl{display:grid;grid-template-columns:6.4em 1fr;gap:5px 8px;margin:0 0 12px}.cstn dt{color:var(--mute)}.cstn dd{margin:0;font-weight:500}
+@media(prefers-reduced-motion:reduce){.ptt{transition:none}.cbins .no{animation:none}}
+/* scenes: shared kit */
+.cs+.csay{margin:6px 0 10px!important;min-height:3.1em;display:flex;align-items:center;justify-content:center}
+.cl .cv{float:right;font:600 19px/1 "Barlow Condensed",sans-serif;color:var(--ink)}.cll{margin:12px 0 5px!important}
+.cseg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin-bottom:12px}.cseg button{padding:6px 4px;font-size:16px;line-height:1.2;min-height:50px}
+.cln{fill:none;stroke:var(--line);stroke-width:2.5}.k5{stroke-width:5;stroke-linecap:round}.cxx{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round}
+.cbk{fill:light-dark(#d3d8cd,#262c29)}.cfl{fill:var(--blue)}.cfl.r{fill:var(--red)}.cfl.g{fill:var(--ok)}.cfl.m{fill:var(--mute)}
+.cl1{fill:none;stroke:light-dark(#2a302d,#8a958f);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}.cl1.k5{stroke-width:5}.cl2{stroke:light-dark(#59635e,#1a1e1c);stroke-width:2}.cl3{fill:none;stroke:light-dark(#cfd8bf,#a9b796);stroke-width:2.4}
+.cf1{fill:light-dark(#2a302d,#39413d)}.cf2{fill:light-dark(#cfd8bf,#a9b796)}.cf3{fill:light-dark(#6c7772,#1a1e1c)}.cf4{fill:light-dark(#d5dfe9,#1f2b38);stroke:var(--blue);stroke-width:2}.cf5{fill:#5fdc80}.cf6{fill:light-dark(#2a302d,#8a958f)}
+.cland{fill:light-dark(#c3cab9,#232a26)}.csea{fill:light-dark(#d5dfe9,#1f2b38)}.cpg{fill:var(--bg)}
+.cdisp.cw{min-height:96px;justify-content:center;align-items:center;text-align:center}.cdisp.cw b{font-size:26px;line-height:1.15}
+.cbins.n2{grid-template-columns:1fr 1fr}.cbins.n4{grid-template-columns:1fr 1fr}.cbins i{min-height:1.2em}.cbins.n2 button,.cbins.n4 button{min-height:88px}
+.no{animation:cno .3s}
+.ctalk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;min-height:150px}.ctf{font:600 17px/1 "Barlow Condensed",sans-serif;color:var(--mute);margin:0 0 10px!important}
+.ctl p{max-width:88%;width:fit-content;background:var(--bg);border-radius:10px;padding:8px 12px;margin:0 0 8px;font-size:16px;line-height:1.4}.ctl p.me{margin-left:auto;background:light-dark(#d5dfe9,#1f2b38)}.ctl span{display:block;font-size:13px;color:var(--mute)}
+.ctab.csheet{margin:4px 0 6px}.ctab.csheet th,.ctab.csheet td{padding:7px 0}
+.cgp{fill:var(--card);stroke:var(--mute);stroke-width:2}.cgp.ok{fill:var(--ok);stroke:var(--ok)}.cgp.no{fill:var(--red);stroke:var(--red)}.cgt{font:600 16px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}.cgt.on{fill:light-dark(#fff,#111413)}
+.cord{list-style:none;margin:0 0 12px;padding:0;counter-reset:o}.cord li{counter-increment:o;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;border-top:1px solid var(--line);padding:9px 0;min-height:46px;font-size:16px}.cord li:before{content:counter(o);font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--mute);width:22px}.cord li.nx:before{color:var(--red)}.cord li.in:before{color:var(--ok)}.cord span{color:var(--mute);font-size:15px}
+.cchips{display:flex;flex-wrap:wrap;gap:8px}.cchips button{flex:1 1 44%;min-height:50px;font-size:16px;line-height:1.2}
+.cwire{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px}.cwire svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cwire>div{display:flex;flex-direction:column;gap:10px}.cwire p{margin:0;font-size:14px;color:var(--mute)}.cwire button{min-height:62px;padding:6px 8px;font-size:16px;line-height:1.2}.cwire .dn{border-color:var(--ok);opacity:1;color:var(--ink)}
+.cfind{font-size:18px;margin:0 0 10px!important}.cfind b{font:600 25px/1.1 "Barlow Condensed",sans-serif}.cfind span{display:block;font-size:16px;color:var(--mute)}
+.cfig{position:relative;aspect-ratio:3/2;overflow:hidden;padding:0}.cfig>div{position:absolute}.cfig img{max-height:none}.cfig button{position:absolute;width:46px;height:46px;min-height:0;margin:-23px 0 0 -23px;padding:0;border-radius:50%;border:2px dashed #1d5a93;background:#1d5a9318}.cfig button.ok{border:3px solid #1c7a43;background:#1c7a4322;opacity:1}
+.cpick.n2,.cpick.n4{grid-template-columns:1fr 1fr}.cstn.sm{min-height:170px}
+.ctg{fill:var(--card);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.ctr,.ctq{font:700 52px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}.ctq{font-size:34px;fill:light-dark(#fff,#111413)}
+.cnum2{font:700 30px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}.cnum2.r{fill:var(--red)}.cnum2.g{fill:var(--ok)}.cnum2.l{text-anchor:start}.crow.l{text-anchor:start}.crow.e{text-anchor:end}
+/* scenes: units 2 to 4 */
+.cnum3{font:700 21px "Barlow Condensed",sans-serif;fill:var(--ink);text-anchor:middle}.tok.l,.tbad.l{text-anchor:start}
+.cbd{fill:none;stroke:var(--red);stroke-width:2.3;stroke-linejoin:round}.cwin{fill:light-dark(#1d5a9318,#7ab2ea22);stroke:var(--blue);stroke-width:1.5}
+.cslt{font:600 13px "Barlow Condensed",sans-serif;fill:light-dark(#fff,#111413);text-anchor:middle}.cplate{font:700 46px "Barlow Condensed",sans-serif;fill:light-dark(#e6e9e1,#e6e9e1);text-anchor:middle;letter-spacing:.06em}
+.cbo{fill:light-dark(#1c7a4320,#5fc58822)}.cbx{fill:light-dark(#b8321f1c,#ff7a6322)}
+.cl .cspi{height:54px;font:600 26px "Barlow Condensed",sans-serif;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-top:6px;text-transform:uppercase}
+.cspl{min-height:200px;margin-top:12px;columns:2}.cspl p{margin:0 0 6px;font-size:18px;break-inside:avoid}.cspl b{display:inline-block;width:1.4em;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.cbins .all{justify-content:flex-start;align-items:flex-start;text-align:left;padding:12px 10px}.cbins .all u{display:block;text-decoration:none;font-weight:400;font-size:14px;line-height:1.35;color:var(--ink);padding:6px 0;border-top:1px solid var(--line)}.cbins .all i{width:100%;margin-top:6px}
+/* scenes: units 5 to 7 */
+.cwire2{fill:none;stroke:light-dark(#9aa39c,#4c5651);stroke-width:4;stroke-linejoin:round}.cwire2.k5{stroke-width:7}.cel{fill:var(--blue)}.clamp{fill:light-dark(#f2b705,#ffd34d);stroke:light-dark(#2a302d,#8a958f);stroke-width:2.5}.cglow{fill:light-dark(#f2b705,#ffd34d);filter:blur(9px)}
+.cmat{stroke:var(--mute);stroke-width:1.5;fill:none}.cmat.g{fill:light-dark(#d5dfe9,#2b3a4a)}.cmat.c{stroke:light-dark(#a8622b,#d08a50);fill:light-dark(#a8622b30,#d08a5030)}.cmat.w{stroke:var(--blue);fill:light-dark(#1d4e8f1c,#86b4ff22)}
+.cpl{stroke:var(--card);stroke-width:1.2;opacity:.6;fill:none}.cmet{fill:var(--card);stroke:var(--ink);stroke-width:2.5}.cprb{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round}
+.cplt2{font:700 27px "Barlow Condensed",sans-serif;fill:#151918;text-anchor:middle}.cpl2{font:600 18px "Barlow Condensed",sans-serif;fill:#e6e9e1;text-anchor:middle}
+.crs{stroke:light-dark(#d3d8cd,#262c29);stroke-width:12;stroke-linecap:round}.crs.on{stroke:light-dark(#8a6a3a,#b08a50)}.thin{stroke-width:1.8}.k4{stroke-width:4}.cdash{stroke-dasharray:7 6;fill:none}
+.cshd{fill:light-dark(#b4bbb3,#46504b);stroke:var(--mute)}.tok.e,.tbad.e{text-anchor:end}
+.cseg b{font:600 19px/1.2 "Barlow Condensed",sans-serif}
+.cmors{display:flex;justify-content:center;gap:26px;margin-bottom:12px}.cmors p{margin:0;text-align:center;color:var(--mute)}.cmors b{display:block;font:700 44px/1 "Barlow Condensed",sans-serif}.cmors span{font:700 22px/1 Barlow,sans-serif}.cmors .nx{color:var(--ink)}.cmors .dn{color:var(--ok)}
+.cpd button{min-height:92px;font:600 22px/1.1 "Barlow Condensed",sans-serif;touch-action:manipulation}.cpd b{display:block;font-size:34px;line-height:.9}
+.cchips button:disabled{opacity:.4}
+/* scenes: units 8 to 11 */
+.clobe{fill:light-dark(#1d4e8f26,#86b4ff2b);stroke:var(--blue);stroke-width:2}.ciono{fill:none;stroke:light-dark(#8fa9c8,#3b5676);stroke-width:7;stroke-linecap:round;opacity:.6}.ciono.on{stroke-width:15;opacity:.85}
+.cair{opacity:.5;fill:light-dark(#d3d8cd,#262c29)}.cair.b{fill:light-dark(#b9cde3,#22344a)}.cair.r{fill:light-dark(#efc3b2,#4a2a22)}
+.cwhot{stroke:var(--red);stroke-width:8;fill:none;stroke-linecap:round}.cflame{fill:light-dark(#e8762c,#ff9d4d)}.cbolt{fill:none;stroke:light-dark(#d99a00,#ffd34d);stroke-width:3.5;stroke-linejoin:round}.cspk{fill:light-dark(#f2b705,#ffd34d);stroke:light-dark(#8a6a00,#fff)}.ccop{fill:none;stroke:light-dark(#a8622b,#d08a50);stroke-width:4.5;stroke-linejoin:round}
+
+/* Where to start */
+.cwel h1{font-size:clamp(32px,8.6vw,46px)}.cwel h2{margin:30px 0 0;font-size:25px}.cwel>p{font-size:18px;margin:12px 0 0;max-width:34em}.cwel>p.small{font-size:14px;margin-top:18px}.cwel+.card{margin-top:28px}
+.cwel dl{margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.cwel dl div{background:var(--face);border-radius:18px;padding:15px 15px 16px}
+.cwel dt{font:750 18px/1.15 var(--disp)}.cwel dd{margin:6px 0 0;font-size:15.5px;line-height:1.42}
+.cways{display:grid;gap:10px;margin-top:14px}.cways button{display:block;width:100%;text-align:left;min-height:84px;padding:15px 48px 15px 18px;position:relative;border-radius:20px;border-color:light-dark(#0000,var(--line));box-shadow:var(--sh)}
+.cways b{display:block;font:750 19px/1.2 var(--disp);letter-spacing:-.01em}.cways span{display:block;font-weight:400;font-size:16px;line-height:1.38;margin-top:4px;color:var(--mute)}
+.cways button::after{content:"";position:absolute;right:22px;top:50%;width:13px;height:13px;margin-top:-6px;border:solid var(--accink);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.cwel .cgo{margin-top:24px}.calt{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}.calt .clink,.chelp .clink,.chint .clink{min-height:44px}
+.chelp{font-size:15px!important;margin:6px 0 0!important}.cidk{width:100%;min-height:56px;background:none;border-style:dashed;border-radius:17px}
+.cbuilt+.cgo{margin-top:12px}
+
+/* Harder math: refreshers, worked examples, practice with a calculator */
+.cbrush{margin:4px 0 16px;border:1px dashed var(--line);border-radius:16px;padding:0 16px;font-size:16.5px}.cbrush summary{min-height:50px;display:flex;align-items:center;font-weight:600;color:var(--accink);cursor:pointer}.cbrush summary::-webkit-details-marker{display:none}.cbrush summary:after{content:"+";margin-left:auto;font:600 24px/1 var(--disp)}.cbrush[open] summary:after{content:"−"}.cbrush p{margin:0 0 12px}
+.cwork{list-style:none;margin:6px 0 0;padding:0;counter-reset:w}.cwork li{counter-increment:w;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line)}.cwork li:before{content:counter(w);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--face);color:var(--accink);font:700 16px/30px var(--disp);text-align:center}
+.cwork b{display:block;font:700 24px/1.4 "Barlow Condensed",sans-serif;margin-top:4px}.cwork span b{display:inline;font:inherit;font-weight:600;margin:0}.cwork b span{font:inherit}
+@media(prefers-reduced-motion:no-preference){.cwork li{animation:rise .35s var(--ease)}}
+.ccalc .cdisp{flex-direction:column;align-items:flex-end;gap:2px;padding:12px 16px;min-height:92px;justify-content:center}.ccalc .cdisp b{font-size:clamp(25px,8vw,36px);max-width:100%;overflow-wrap:anywhere;text-align:right}
+.ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:12px}.ckeys button{min-height:50px;padding:0;font:600 23px/1 "Barlow Condensed",sans-serif;touch-action:manipulation}.ckeys button:nth-child(5n),.ckeys button:nth-child(5n-1),.ckeys button:nth-child(18){background:var(--face)}
+.cgoes{--n:2}.chints p{background:var(--face);border-radius:14px;padding:12px 15px;margin:0 0 10px;font-size:16.5px}.cmth{display:block;font:700 23px/1.35 "Barlow Condensed",sans-serif;margin-top:4px}.cmore{width:100%;margin-top:12px}
+.cform .mfr{font-size:.82em}
+/* scenes: the General course */
+.gubs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gubs button{min-height:64px;padding:8px 12px;text-align:left}.gubs b{font:600 20px/1 "Barlow Condensed",sans-serif}.gubs i{display:flex;gap:2px;height:12px;margin-top:8px}.gubs u{background:var(--ok);border-radius:2px}.gubs u.x{background:repeating-linear-gradient(115deg,var(--red) 0 3px,var(--card) 3px 6px)}.gubs .ok{opacity:1;border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.gnight{fill:light-dark(#1b2a4a,#000)}.gdlay{fill:light-dark(#b8321f40,#ff7a6340)}.gaur{stroke:var(--ok)}
+.cbx3{fill:var(--card);stroke:var(--line)}.cthick{stroke-width:9}
+.cbxok{fill:light-dark(#dff5e4,#173322);stroke:var(--ok);stroke-width:2}
+.cteam{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cteam button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:76px;padding:10px 14px;text-align:left}.cteam b{font-size:18px}.cteam span{font-size:14px;color:var(--mute)}.cteam .sel{background:light-dark(#dff5e4,#173322);border-color:var(--ok)}.cteam .sel span{color:inherit}
+.gcore{stroke:light-dark(#b4bbb3,#46504b);stroke-width:20;stroke-linejoin:round}.cwhot2{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round}.thin2{stroke-width:3}
+.cscr{fill:light-dark(#12221a,#0b140f);stroke:var(--line)}.cscg{fill:none;stroke:#7fe0a030;stroke-width:1}.cscw{fill:none;stroke:#7bf0a4;stroke-width:2.4;stroke-linejoin:round}
+.cwf{fill:#ffd75e}
+.cbig.g{fill:var(--ok)}
+@media(max-width:360px){.ctab td:last-child{white-space:normal}}
 </style>
 <script>if(location.hash)document.documentElement.classList.add('deep')</script>
 </head>
@@ -412,7 +582,7 @@ let R=null,view='home';
 let FAM={},FAMDOC={},QFAM={},famOpen=null,famPushed=false,famPrev='',famScroll=0;
 let REF={},REFDOC={};
 /* Exam settings: filled in from exams/<exam>/exam.json by tools/site.py build. */
-const CFG={"title": "Extra Class Trainer", "name": "Extra", "tagline": "Every frequency hams have.", "heading": "Extra class trainer", "element": "Element 4 · 2024–2028 pool", "source": "NCVEC 2024–2028 Element 4 pool, public domain, with errata through Feb 4, 2026 (withdrawn questions removed).", "letter": "E", "ex": 50, "pass": 37, "ls": "extra-trainer-v1", "callSize": "22px", "short": "Extra Trainer", "callWidth": "9.5em", "web": true, "exam": "extra"};
+const CFG={"title": "Extra Class Trainer", "name": "Extra", "tagline": "Every frequency hams have.", "heading": "Extra class trainer", "element": "Element 4 · 2024–2028 pool", "source": "NCVEC 2024–2028 Element 4 pool, public domain, with errata through Feb 4, 2026 (withdrawn questions removed).", "letter": "E", "ex": 50, "pass": 37, "ls": "extra-trainer-v1", "callSize": "22px", "short": "Extra Trainer", "callWidth": "9.5em", "web": true, "course": true, "exam": "extra"};
 const LS=CFG.ls,EX=CFG.ex,PASS=CFG.pass;
 let db=null,docRef=null,saving=false,dirty=false,saveT=null,syncNote='';
 
@@ -8683,6 +8853,1016 @@ WIDGETS['x-wire-antennas']=(el,c)=>{
     return{g,alt:'Parts of a G5RV',eq:'<em>G5RV</em>: wire, open-wire line, balun, coax',say:[['E9C09','Read it top to bottom: <b>a wire antenna center-fed through a specific length of open-wire line connected to a balun and coaxial feed line</b>. No traps, no loops.'],['',tx]]};
   }});
 };
+const COURSE=(()=>{
+/* Course scenes: the hands-on pictures inside lessons. SCENES[name](el, done, step) fills el and calls done() once the learner has
+   done what the step's `goal` asks; it returns a function that stops any animation. Colours come from the page's CSS variables. */
+const SCENES={};
+const cLoop=f=>{let id,on=true,t0=performance.now(),last=t0;const go=t=>{if(!on)return;f((t-t0)/1000,Math.min(.05,(t-last)/1000));last=t;id=requestAnimationFrame(go)};id=requestAnimationFrame(go);return()=>{on=false;cancelAnimationFrame(id)}};
+const cPath=p=>'M'+p.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L');
+/* a handheld radio, 58 wide, standing on y=176; led: off | tx | rx */
+const cHT=(x,name,f,id)=>`<g id="${id}" class="ht"><path d="M${x+11} 92 V38" class="hant"/><rect x="${x}" y="90" width="58" height="86" rx="8" class="hbody"/><circle cx="${x+46}" cy="98" r="3.5" class="hled"/>
+<rect x="${x+7}" y="104" width="44" height="19" rx="3" class="hscr"/><text x="${x+29}" y="118" class="hfreq">${f}</text>${[0,1,2,3].map(i=>`<path d="M${x+14} ${134+i*8} H${x+44}" class="hgr"/>`).join('')}<text x="${x+29}" y="193" class="hname">${name}</text></g>`;
+const cLed=(el,id,s)=>{el.querySelector('#'+id).dataset.led=s};
+
+SCENES.ptt=(el,done)=>{
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 200" role="img" aria-label="Two handheld radios, yours on the left and your friend's on the right"><g class="wv"></g>${cHT(26,'You','146.520','ha')}${cHT(256,'Friend','146.520','hb')}
+  <g class="bub" style="display:none"><rect class="bb" x="110" y="104" width="120" height="34" rx="9"/><text class="bt" x="170" y="126"></text></g></svg>
+  <button class="ptt" aria-label="Push to talk. Press and hold."><b>Hold to talk</b></button><p class="csay" aria-live="polite">Listening</p>`;
+  const b=el.querySelector('.ptt'),say=el.querySelector('.csay'),wv=el.querySelector('.wv'),bub=el.querySelector('.bub'),bt=el.querySelector('.bt');
+  let tx=0,held=0,from=null,reply=null,ok=false;const rings=[];
+  const talk=(t)=>{bub.style.display=t?'':'none';bt.textContent=t||''};
+  const down=e=>{e.preventDefault();if(tx||from==='b')return;tx=performance.now();clearTimeout(reply);from='a';b.classList.add('on');b.firstChild.textContent='On the air';cLed(el,'ha','tx');cLed(el,'hb','rx');say.textContent='Sending. Your friend is listening.';talk('"Hello, hello"')};
+  const up=()=>{if(!tx)return;held=performance.now()-tx;tx=0;from=null;b.classList.remove('on');b.firstChild.textContent='Hold to talk';cLed(el,'ha','');cLed(el,'hb','');talk('');
+    if(held<500){say.textContent='That was quick. Hold it down a bit longer.';return}
+    say.textContent='Back to listening.';
+    reply=setTimeout(()=>{from='b';cLed(el,'hb','tx');cLed(el,'ha','rx');talk('"Loud and clear!"');say.textContent='Your friend is sending. You are listening.';
+      reply=setTimeout(()=>{from=null;cLed(el,'ha','');cLed(el,'hb','');talk('');say.textContent='Listening';if(!ok){ok=true;done()}},1700)},500)};
+  b.addEventListener('pointerdown',e=>{try{b.setPointerCapture(e.pointerId)}catch(x){}down(e)});['pointerup','pointercancel','lostpointercapture','blur'].forEach(n=>b.addEventListener(n,up));
+  b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)down(e);else if(e.key===' '||e.key==='Enter')e.preventDefault()});b.addEventListener('keyup',up);b.addEventListener('contextmenu',e=>e.preventDefault());
+  let next=0;const stop=cLoop((t,dt)=>{if(from&&t>next){rings.push({r:6,b:from==='b'});next=t+.28}
+    rings.forEach(o=>o.r+=dt*150);while(rings.length&&rings[0].r>250)rings.shift();
+    wv.innerHTML=rings.map(o=>`<path d="${o.b?`M${267-o.r*.94} ${38-o.r*.34}A${o.r} ${o.r} 0 0 0 ${267-o.r*.94} ${38+o.r*.34}`:`M${37+o.r*.94} ${38-o.r*.34}A${o.r} ${o.r} 0 0 1 ${37+o.r*.94} ${38+o.r*.34}`}" class="ring" style="opacity:${Math.max(0,1-o.r/250)}"/>`).join('')});
+  return()=>{stop();clearTimeout(reply)};
+};
+
+SCENES.tune=(el,done)=>{
+  let f=146.58,ok=false,tm;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 200" role="img" aria-label="Your radio and your friend's radio">${cHT(26,'You','146.580','ha')}${cHT(256,'Friend','146.520','hb')}<g class="tn"></g></svg>
+  <div class="vfo"><button data-d="-1" aria-label="Down 20 kilohertz">−</button><div class="vscale" aria-hidden="true"><i></i><svg viewBox="0 0 240 44" preserveAspectRatio="xMidYMid slice"></svg></div><button data-d="1" aria-label="Up 20 kilohertz">+</button></div>
+  <label class="cl">Tuning dial<input type="range" min="146400" max="146640" step="20" value="146580"></label><p class="csay" aria-live="polite"></p>`;
+  const inp=el.querySelector('input'),say=el.querySelector('.csay'),tn=el.querySelector('.tn'),sc=el.querySelector('.vscale svg');
+  const draw=()=>{const k=+inp.value;f=k/1000;el.querySelector('#ha .hfreq').textContent=f.toFixed(3);const on=k===146520;
+    let g='';for(let q=146340;q<=146700;q+=5){const x=120+(q-k)*2.2;if(x<-20||x>260)continue;const M=q%20===0;g+=`<path d="M${x} 44V${M?26:35}" class="tk${M?' m':''}"/>`+(M&&q%40===0?`<text x="${x}" y="18">${(q/1000).toFixed(2)}</text>`:'')}
+    sc.innerHTML=g;cLed(el,'ha','tx');cLed(el,'hb',on?'rx':'');
+    const y=62,p=[];for(let x=74;x<=244;x+=2)p.push([x,y+(on?7:5)*Math.sin((x-74)/(on?6:6-(k-146520)/60))]);
+    tn.innerHTML=`<path d="${cPath(p)}" class="${on?'cok':'cbad'}"/><text x="170" y="98" class="${on?'tok':'tbad'}">${on?'They hear you':'Nothing heard'}</text>`;
+    say.textContent=on?'Matched.':`You are ${Math.abs(k-146520)} kHz too ${k>146520?'high':'low'}.`;
+    clearTimeout(tm);if(on&&!ok)tm=setTimeout(()=>{ok=true;done()},500)};
+  inp.oninput=draw;el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{inp.value=+inp.value+20*b.dataset.d;draw()});draw();
+  return()=>clearTimeout(tm);
+};
+
+SCENES.voice=(el,done)=>{
+  let on=false,ok=false,lvl=0,ph=0,tm;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 190" role="img" aria-label="Your voice, the steady carrier, and the two combined">
+  ${[['Your voice',10],['Carrier',70],['What you send',130]].map(([t,y])=>`<text x="8" y="${y+8}" class="crow">${t}</text>`).join('')}<path class="cA cvo"/><path class="cB cca"/><path class="cC cmo"/></svg><button class="pri cbtn">Speak</button>`;
+  const q=s=>el.querySelector(s),b=q('.cbtn');
+  b.onclick=()=>{on=!on;b.textContent=on?'Stop':'Speak';if(on&&!ok)tm=setTimeout(()=>{ok=true;done()},1300)};
+  const stop=cLoop((t,dt)=>{lvl+=((on?1:0)-lvl)*Math.min(1,dt*6);const v=x=>lvl*(Math.sin(x*.035-t*2.2)*.7+Math.sin(x*.071-t*3.1)*.3);
+    const A=[],B=[],C=[];let p=0;for(let x=6;x<=334;x+=1.2){const s=v(x);A.push([x,38-15*s]);B.push([x,98-13*Math.sin(x*.42-t*4)]);p+=1.2*(.42+.27*s);C.push([x,158-13*Math.sin(p-t*4)])}
+    q('.cA').setAttribute('d',cPath(A));q('.cB').setAttribute('d',cPath(B));q('.cC').setAttribute('d',cPath(C))});
+  return()=>{stop();clearTimeout(tm)};
+};
+
+SCENES.lap=(el,done)=>{
+  let st=0,run=false,ok=false;const D=6;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 210" role="img" aria-label="A signal circling the Earth"><circle cx="120" cy="105" r="62" class="cearth"/><path d="M120 43a30 62 0 0 0 0 124a30 62 0 0 0 0-124M58 105H182M66 74H174M66 136H174" class="cgrid"/><circle cx="120" cy="105" r="82" class="corb"/><path class="ctrail"/><circle r="7" class="cdot" cx="120" cy="23"/>
+  <text x="280" y="78" class="cbig lapn">0.0</text><text x="280" y="96" class="crow mid">laps</text><text x="280" y="150" class="cbig sec">0.00</text><text x="280" y="168" class="crow mid">seconds</text></svg><button class="pri cbtn">Send the signal</button><p class="csay">Shown six times slower than real life.</p>`;
+  const q=s=>el.querySelector(s),b=q('.cbtn');b.onclick=()=>{st=performance.now();run=true;b.disabled=true};
+  const pt=a=>[120+82*Math.sin(a),105-82*Math.cos(a)];
+  const stop=cLoop(()=>{if(!run)return;const s=Math.min(1,(performance.now()-st)/1000/D),L=7.5*s,a=L*2*Math.PI,[x,y]=pt(a),dot=q('.cdot');dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+    const tr=[];for(let k=Math.max(0,a-1.4);k<=a;k+=.1)tr.push(pt(k));if(tr.length>1)q('.ctrail').setAttribute('d',cPath(tr));q('.lapn').textContent=L.toFixed(1);q('.sec').textContent=s.toFixed(2);
+    if(s===1){run=false;b.disabled=false;b.textContent='Send it again';if(!ok){ok=true;done()}}});
+  return stop;
+};
+
+SCENES.race=(el,done)=>{
+  let pickd=null,st=0,run=false,ok=false;const F=[['146 MHz',.13],['440 MHz',.3],['10,000 MHz',.95]];
+  el.innerHTML=`<div class="cpick" role="group" aria-label="Pick a winner">${F.map((f,i)=>`<button data-i="${i}" aria-pressed="false">${f[0]}</button>`).join('')}</div><svg class="cs" viewBox="0 0 340 150" role="img" aria-label="Three signals racing to a finish line"><path d="M318 8V142" class="cfin"/>${F.map((f,i)=>`<path d="M10 ${28+i*46}H318" class="cgrid"/><path class="cr${i} cwv"/><circle r="6" cx="10" cy="${28+i*46}" class="cdot d${i}"/>`).join('')}</svg><button class="pri cbtn" disabled>Start the race</button><p class="csay" aria-live="polite"></p>`;
+  const q=s=>el.querySelector(s),b=q('.cbtn');el.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>{pickd=+x.dataset.i;el.querySelectorAll('[data-i]').forEach(z=>{z.classList.toggle('sel',z===x);z.setAttribute('aria-pressed',z===x)});if(!run)b.disabled=false});
+  b.onclick=()=>{st=performance.now();run=true;b.disabled=true;q('.csay').textContent=''};
+  return cLoop(()=>{if(!run)return;const s=Math.min(1,(performance.now()-st)/2600),X=10+308*s;F.forEach((f,i)=>{const p=[];for(let x=10;x<=X;x+=1)p.push([x,28+i*46-11*Math.sin((x-10)*f[1])]);if(p.length>1)q('.cr'+i).setAttribute('d',cPath(p));q('.d'+i).setAttribute('cx',X)});
+    if(s===1){run=false;b.disabled=false;b.textContent='Race again';q('.csay').textContent='All three cross the line together.';if(!ok){ok=true;done()}}});
+};
+
+SCENES.fields=(el,done)=>{
+  let ok=false;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 210" role="img" aria-label="Electric and magnetic fields of a wave"></svg><label class="cl">Turn the wave<input type="range" min="0" max="100" value="0" aria-label="Turn the wave: 0 is from the side, 100 is from the front"></label><p class="csay" aria-live="polite"></p>`;
+  const s=el.querySelector('svg'),inp=el.querySelector('input');
+  const draw=()=>{const k=inp.value/100,a=(28+62*k)*Math.PI/180,e=(20*(1-k))*Math.PI/180;
+    const P=(x,y,z)=>{const X=z*Math.cos(a)+x*Math.sin(a),d=-z*Math.sin(a)+x*Math.cos(a);return[170+X,105-(y*Math.cos(e)-d*Math.sin(e))]};
+    const E=[],B=[];let g='',A=58;for(let z=-170;z<=170;z+=4){const w=Math.sin(z/27);E.push(P(0,A*w,z));B.push(P(A*w,0,z));if(z%12===-2||z%12===10){const o=P(0,0,z),u=P(0,A*w,z),v=P(A*w,0,z);g+=`<path d="M${o}L${u}" class="cst e"/><path d="M${o}L${v}" class="cst m"/>`}}
+    g+=`<path d="${cPath([P(0,0,-185),P(0,0,185)])}" class="cax"/><path d="${cPath(B)}" class="cfm"/><path d="${cPath(E)}" class="cfe"/>`;
+    if(k>.93){g+=`<path d="M170 91H184V105" class="crt"/><text x="190" y="88" class="tok" style="text-anchor:start">90°</text>`}
+    g+=`<text x="10" y="18" class="crow" style="fill:var(--blue)">electric</text><text x="10" y="36" class="crow" style="fill:var(--red)">magnetic</text>`;
+    s.innerHTML=g;el.querySelector('.csay').textContent=k>.93?'Straight on.':k>.5?'Keep turning.':'Seen from the side.';if(k>.93&&!ok){ok=true;done()}};
+  inp.oninput=draw;draw();
+};
+
+SCENES.cycle=(el,done)=>{
+  let f=1,ph=0,ok=false,tm;const H=[];
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 150" role="img" aria-label="A dot moving up and down, drawing a wave"><path d="M8 75H332" class="cgrid"/><path d="M60 128H300M60 123V133M300 123V133" class="cbr"/><text x="180" y="146" class="crow mid">one second</text><path class="cwv tr"/><circle r="9" cx="300" class="cdot"/></svg>
+  <p class="cread"><b class="fv">1</b> <span>cycle per second</span></p><label class="cl">Speed<input type="range" min="1" max="6" step="1" value="1"></label>`;
+  const q=s=>el.querySelector(s),inp=q('input');inp.oninput=()=>{f=+inp.value;q('.fv').textContent=f;q('.cread span').textContent=f===1?'cycle per second':'cycles per second';clearTimeout(tm);if(f===3&&!ok)tm=setTimeout(()=>{ok=true;done()},1300)};
+  const stop=cLoop((t,dt)=>{ph+=dt*f*2*Math.PI;H.push([t,Math.sin(ph)]);while(H[0]&&t-H[0][0]>1.25)H.shift();const y=75-42*Math.sin(ph);q('.cdot').setAttribute('cy',y);if(H.length>1)q('.tr').setAttribute('d',cPath(H.map(h=>[300-(t-h[0])*240,75-42*h[1]])))});
+  return()=>{stop();clearTimeout(tm)};
+};
+
+SCENES.ruler=(el,done)=>{
+  let ok=false,tm;const S=28,lo=28,hi=450; // 28 drawing units per metre, so the person (1.83 m) is to scale
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 172" role="img"></svg><div class="cread2"><p><b class="fv"></b> MHz</p><p><b class="lv"></b> <span></span></p></div><label class="cl">Frequency<input type="range" min="0" max="1000" value="260"></label>`;
+  const q=s=>el.querySelector(s),inp=q('input');
+  const draw=()=>{const f=lo*Math.pow(hi/lo,inp.value/1000),L=300/f,w=L*S,p=[];for(let x=0;x<=280;x+=1)p.push([52+x,62-30*Math.sin(2*Math.PI*x/w)]);const hit=L>1.9&&L<2.1;
+    q('svg').innerHTML=`<path d="M8 146H334" class="cgr"/><g class="cman"><circle cx="24" cy="${146-46.5}" r="4.8"/><path d="M24 ${146-41}V${146-22}M24 ${146-22}L18 146M24 ${146-22}L30 146M14 ${146-28}L24 ${146-37}L34 ${146-28}"/></g>
+    <path d="M52 62H334" class="cgrid"/><path d="${cPath(p)}" class="cwv"/><path d="M52 ${108}H${52+w}M52 103V113M${52+w} 103V113" class="cbr${hit?' hit':''}"/><text x="${Math.max(100,Math.min(290,52+w/2))}" y="130" class="crow mid">one wave</text>`;
+    q('svg').setAttribute('aria-label',`One wave is ${L.toFixed(1)} meters long, next to a person about 1.8 meters tall`);
+    q('.fv').textContent=Math.round(f);q('.lv').textContent=L.toFixed(1);q('.cread2 span').textContent='meters long';clearTimeout(tm);if(hit&&!ok)tm=setTimeout(()=>{ok=true;done()},500)};
+  inp.oninput=draw;draw();return()=>clearTimeout(tm);
+};
+
+SCENES.sweep=(el,done)=>{
+  const W=[[5.9,6.3,'Shortwave broadcasts','International stations'],[7,7.3,'Ham radio','The 40 meter band'],[9.3,10,'Shortwave broadcasts','International stations'],[14,14.35,'Ham radio','The 20 meter band'],[26.9,27.5,'CB radio','Truckers and hobbyists'],[28,29.7,'Ham radio','The 10 meter band'],[50,54,'Ham radio','The 6 meter band'],[88,108,'FM broadcast radio','Music, news and traffic'],[118,137,'Aircraft','Pilots and control towers'],[144,148,'Ham radio','The 2 meter band'],[156,162,'Boats','Marine radio'],[162.3,163,'Weather radio','Nonstop forecasts'],[420,450,'Ham radio','The 70 centimeter band'],[462,468,'Walkie-talkies','The kind sold in stores'],[470,608,'Television','Over-the-air TV'],[1560,1590,'GPS','Satellites telling you where you are'],[2400,2484,'Wi-Fi and Bluetooth','And microwave ovens']];
+  let ok=false,tm;const X=f=>10+320*Math.log10(f/3)/3;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 104" role="img"></svg><div class="cwho"><b></b><span></span></div><label class="cl">Tune<input type="range" min="0" max="1500" value="90"></label>`;
+  const s=el.querySelector('svg'),inp=el.querySelector('input');
+  const draw=()=>{const f=3*Math.pow(1000,inp.value/1500),x=X(f),m=W.find(w=>f>=w[0]*.994&&f<=w[1]*1.006);
+    s.innerHTML=[['HF',3,30],['VHF',30,300],['UHF',300,3000]].map(([n,a,b],i)=>`<rect x="${X(a)}" y="26" width="${X(b)-X(a)}" height="44" class="cz z${i}${f>=a&&f<b?' on':''}"/><text x="${(X(a)+X(b))/2}" y="18" class="czn${f>=a&&f<b?' on':''}">${n}</text>`).join('')+W.map(w=>`<rect x="${X(w[0])}" y="42" width="${Math.max(2,X(w[1])-X(w[0]))}" height="28" class="${w[2]==='Ham radio'?'cham':'cust'}${w===m?' on':''}"/>`).join('')+[3,30,300,3000].map((v,i)=>`<path d="M${X(v)} 70v6" class="cbr"/><text x="${X(v)}" y="92" class="crow" style="text-anchor:${i===0?'start':i===3?'end':'middle'}">${v}</text>`).join('')+`<path d="M${x} 22V78" class="cndl"/>`;
+    s.setAttribute('aria-label',`Dial at ${f.toFixed(0)} megahertz`);const w=el.querySelector('.cwho');w.innerHTML=`<em>${f<100?f.toFixed(1):Math.round(f)} MHz</em><b>${m?m[2]:'Other users'}</b><span>${m?m[3]:'Keep tuning'}</span>`;w.classList.toggle('ham',!!m&&m[2]==='Ham radio');
+    clearTimeout(tm);if(m&&m[0]===88&&!ok)tm=setTimeout(()=>{ok=true;done()},500)};
+  inp.oninput=draw;draw();return()=>clearTimeout(tm);
+};
+
+SCENES.who=(el,done)=>{
+  const W={You:['Technician license','ok','Technician frequencies','You',"It's your station and you are running it."],Sam:['Amateur Extra license','ok','Everything Extra class allows','You and Sam','Sam is running it, with your permission. You are still the licensee, so you both answer for it.'],Riley:['No license','no','None at all','You','A station needs a licensed person in charge. Riley can still talk on your radio, as long as you stay in control.']};
+  const seen=new Set();let ok=false;
+  el.innerHTML=`<div class="cpick">${Object.keys(W).map(n=>`<button data-n="${n}" aria-pressed="false"><b>${n}</b><span>${n==='Riley'?'No license':W[n][0].replace(' license','')}</span></button>`).join('')}</div><div class="cstn"><p class="mute" style="margin:0">Your station. Nobody is in charge yet.</p></div>`;
+  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=b.dataset.n,w=W[n];seen.add(n);el.querySelectorAll('[data-n]').forEach(x=>{x.classList.toggle('sel',x===b);x.classList.toggle('seen',seen.has(x.dataset.n));x.setAttribute('aria-pressed',x===b)});
+    el.querySelector('.cstn').innerHTML=`<p class="cver ${w[1]}">${w[1]==='ok'?'May transmit':'May not transmit'}</p><dl><dt>In charge</dt><dd>${n}, ${w[0].toLowerCase().replace('technician','Technician').replace('amateur extra','Amateur Extra')}</dd><dt>Frequencies</dt><dd>${w[2]}</dd><dt>Responsible</dt><dd>${w[3]}</dd></dl><p>${w[4]}</p>`;
+    if(seen.size===3&&!ok){ok=true;done()}});
+};
+/* Shared scenes, set up from the lesson file: a play step's `cfg` holds the content. The lab() helper below is also what the
+   one-off scenes in scenes-units.js are built on. */
+const cT=(x,y,t,c='crow mid')=>`<text x="${x}" y="${y}" class="${c}">${t}</text>`;
+const cD=(d,c)=>`<path d="${d}" class="${c}"/>`;
+const cBar=(x,y,w,h,f,c='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" class="cbk"/><rect x="${x}" y="${y}" width="${Math.max(0,Math.min(1,f))*w}" height="${h}" rx="3" class="cfl ${c}"/>`;
+const cFade=(x,c)=>x?c:'';
+/* A picture with controls under it. ctl: {k,type:'range',label,min,max,step,val,fmt} | {k,type:'seg',label,opts:[[value,text]],val} | {k,type:'btn',label}.
+   draw(s,t) returns {g:svg, say, ok}; the goal is met once ok has held for `hold` ms after the learner touched something.
+   s holds each control's value; a button's value counts its presses, and s[k+'At'] is when it was last pressed (seconds, same clock as t). */
+const lab=(el,done,o)=>{
+  const s=Object.assign({},o.state),t0=performance.now(),now=()=>(performance.now()-t0)/1000;let fin=false,since=0,touched=false,dirty=true,said=null;
+  const c=o.ctl.map(k=>k.type==='range'?`<label class="cl"><span>${k.label}</span>${k.fmt?`<b class="cv" data-v="${k.k}"></b>`:''}<input type="range" data-r="${k.k}" min="${k.min}" max="${k.max}" step="${k.step||1}" value="${k.val}"></label>`
+    :k.type==='seg'?`${k.label?`<p class="cl cll">${k.label}</p>`:''}<div class="cseg" role="group" aria-label="${k.label||o.alt}" style="--n:${k.opts.length}">${k.opts.map(p=>`<button data-k="${k.k}" data-v="${p[0]}">${p[1]}</button>`).join('')}</div>`
+    :`<button class="pri cbtn" data-b="${k.k}">${k.label}</button>`).join('');
+  el.innerHTML=`<svg class="cs" viewBox="0 0 ${(o.vb||[340,200]).join(' ')}" role="img" aria-label="${o.alt}"></svg><p class="csay" aria-live="polite"></p>${c}`;
+  const svg=el.firstChild,say=el.querySelector('.csay');
+  const touch=(k,v)=>{s[k]=v;touched=true;dirty=true;if(o.on)o.on(k,s,now())};
+  o.ctl.forEach(k=>{
+    if(k.type==='range'){s[k.k]=k.val;const i=el.querySelector(`[data-r=${k.k}]`),f=()=>{if(k.fmt)el.querySelector(`.cv[data-v=${k.k}]`).textContent=k.fmt(s[k.k],s)};f();i.oninput=()=>{touch(k.k,+i.value);f()}}
+    else if(k.type==='seg'){s[k.k]=k.val;const bs=[...el.querySelectorAll(`[data-k=${k.k}]`)],m=()=>bs.forEach(b=>{const on=b.dataset.v===String(s[k.k]);b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});m();bs.forEach((b,i)=>b.onclick=()=>{touch(k.k,k.opts[i][0]);m()})}
+    else{s[k.k]=0;el.querySelector(`[data-b=${k.k}]`).onclick=()=>{s[k.k+'At']=now();touch(k.k,s[k.k]+1)}}});
+  return cLoop((_,dt)=>{if(!dirty&&!o.anim&&!since)return;const t=now();
+    if(dirty||o.anim){const r=o.draw(s,t,dt);svg.innerHTML=r.g;if(r.say!==undefined&&r.say!==said){said=r.say;say.textContent=r.say}
+      if(r.ok&&touched&&!fin){since=since||t}else if(!r.ok)since=0;dirty=false}
+    if(since&&!fin&&t-since>=(o.hold===undefined?.5:o.hold)){fin=true;since=0;done()}});
+};
+
+/* small drawings, about 44 wide, standing on y=0 at their centre */
+const ICON={
+  ht:'<path d="M-9 -44V-70" class="cl1 k5"/><rect x="-15" y="-46" width="30" height="46" rx="5" class="cf1"/><rect x="-11" y="-40" width="22" height="11" rx="2" class="cf2"/><path d="M-7 -21H7M-7 -14H7M-7 -7H7" class="cl2"/>',
+  rig:'<rect x="-24" y="-28" width="48" height="24" rx="4" class="cf1"/><rect x="-19" y="-23" width="22" height="13" rx="2" class="cf2"/><circle cx="13" cy="-16" r="6" class="cf3"/><path d="M-18 -4V0M18 -4V0" class="cl1"/>',
+  tower:'<path d="M-13 0L-3 -62H3L13 0M-10 -18H10M-8 -34H8M-5 -48H5M-13 0L8 -34M13 0L-8 -34M0 -62V-78" class="cl1"/>',
+  ant:'<path d="M0 0V-52M0 -52L-16 -74M0 -52L16 -74M-16 -74H16" class="cl1"/>',
+  net:'<path d="M-20 -8a11 11 0 0 1 3 -21a15 15 0 0 1 28 -5a12 12 0 0 1 9 26z" class="cf4"/>',
+  pc:'<rect x="-22" y="-40" width="44" height="29" rx="3" class="cf1"/><rect x="-18" y="-36" width="36" height="21" class="cf2"/><path d="M-28 -4H28" class="cl1 k5"/>',
+  phone:'<rect x="-11" y="-42" width="22" height="42" rx="4" class="cf1"/><rect x="-8" y="-37" width="16" height="28" class="cf2"/>',
+  house:'<path d="M-24 -24L0 -46L24 -24M-18 -28V0H18V-28M-5 0V-15H5V0" class="cl1"/>',
+  box:'<rect x="-20" y="-32" width="40" height="30" rx="4" class="cf1"/><circle cx="-11" cy="-10" r="2.5" class="cf5"/><circle cx="-3" cy="-10" r="2.5" class="cf5"/>',
+  psu:'<rect x="-22" y="-32" width="44" height="30" rx="4" class="cf1"/><path d="M-14 -17H-4M-9 -22V-12M5 -17H15" class="cl3"/>',
+  sat:'<rect x="-8" y="-40" width="16" height="22" rx="2" class="cf1"/><path d="M-28 -36H-11V-22H-28zM11 -36H28V-22H11zM0 -18V-8" class="cl1"/>',
+  man:'<circle cx="0" cy="-42" r="7" class="cf6"/><path d="M0 -35V-16M0 -16L-8 0M0 -16L8 0M-11 -24L0 -31L11 -24" class="cl1"/>',
+  tv:'<rect x="-24" y="-40" width="48" height="32" rx="3" class="cf1"/><rect x="-20" y="-36" width="40" height="24" class="cf2"/><path d="M-10 0L0 -8L10 0" class="cl1"/>',
+  bat:'<rect x="-20" y="-28" width="40" height="28" rx="3" class="cf1"/><path d="M-12 -28V-33M12 -28V-33" class="cl1 k5"/><path d="M-16 -15H-8M-12 -19V-11M8 -15H16" class="cl3"/>',
+  flag:'<path d="M-10 0V-46M-10 -46H16L8 -36L16 -26H-10" class="cl1"/>'
+};
+const cI=(n,x,y,l,c='')=>`<g transform="translate(${x} ${y})" class="${c}">${ICON[n]}</g>${l?String(l).split('|').map((q,i)=>cT(x,y+16+i*14,q)).join(''):''}`;
+
+/* sort: cfg {unit, bins:[[id,name,sub]], items:[[text,bin,hint]]} */
+SCENES.sort=(el,done,{cfg:C})=>{
+  const I=C.items,got={};let i=0;C.bins.forEach(b=>got[b[0]]=0);const word=I.some(x=>x[0].length>9);
+  el.innerHTML=`<div class="cdisp${word?' cw':''}"><b></b><span></span></div><div class="cbins n${C.bins.length}">${C.bins.map(b=>`<button data-b="${b[0]}"><b>${b[1]}</b>${b[2]?`<span>${b[2]}</span>`:''}<i></i></button>`).join('')}</div><p class="csay" aria-live="polite">1 of ${I.length}</p>`;
+  const say=el.querySelector('.csay'),show=()=>{el.querySelector('.cdisp b').textContent=i<I.length?I[i][0]:'All sorted';el.querySelector('.cdisp span').textContent=i<I.length?C.unit||'':'';Object.keys(got).forEach(k=>el.querySelector(`[data-b="${k}"] i`).textContent=got[k]||'')};
+  el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(i>=I.length)return;const x=I[i];if(b.dataset.b===x[1]){got[x[1]]++;i++;say.textContent=`Right.${i<I.length?` ${i+1} of ${I.length}`:''}`;show();if(i===I.length){el.querySelector('.cdisp').remove();el.querySelectorAll('[data-b]').forEach(z=>{z.disabled=true;z.classList.add('all');z.querySelector('i').innerHTML=I.filter(q=>q[1]===z.dataset.b).map(q=>`<u>${q[0]}</u>`).join('')});say.textContent='All sorted.';done()}}
+    else{say.textContent=x[2]||C.hint;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});show();
+};
+
+/* talk: a conversation on the air. cfg {freq, turns:[{who,hear}|{pick:[…],c,no:[why each wrong one is wrong]}]} */
+SCENES.talk=(el,done,{cfg:C})=>{
+  let i=0,tm;el.innerHTML=`<div class="ctalk"><p class="ctf">${C.freq}</p><div class="ctl" aria-live="polite"></div></div><div class="cto"></div><p class="csay" aria-live="polite"></p>`;
+  const log=el.querySelector('.ctl'),op=el.querySelector('.cto'),say=el.querySelector('.csay');
+  const add=(w,t,me)=>{const d=document.createElement('p');d.className=me?'me':'';d.innerHTML=`<span>${w}</span>${t}`;log.append(d)};
+  const next=()=>{op.innerHTML='';if(i>=C.turns.length){done();return}const u=C.turns[i];
+    if(u.hear){add(u.who,u.hear);i++;tm=setTimeout(next,i<C.turns.length&&C.turns[i].hear?700:250);return}
+    op.innerHTML=u.pick.map((p,k)=>`<button class="opt" data-p="${k}">${p}</button>`).join('');
+    op.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.p;if(k===u.c){say.textContent='';add('You',u.pick[k],1);i++;op.innerHTML='';tm=setTimeout(next,500)}else{b.disabled=true;b.classList.add('wrong');say.textContent=u.no[k]}})};
+  next();return()=>clearTimeout(tm);
+};
+
+/* lock: match every setting, then key up. cfg {sheet:[[name,value]], dials:[[label,[choices],right,start,hint]], btn, target, yes} */
+SCENES.lock=(el,done,{cfg:C})=>{
+  const card=document.createElement('table'),box=document.createElement('div');card.className='ctab csheet';card.innerHTML=C.sheet.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('');el.append(card,box);
+  let res=null;
+  return lab(box,done,{alt:'Your radio trying to reach '+C.target,vb:[340,112],anim:true,hold:.9,ctl:[...C.dials.map((d,i)=>({k:'d'+i,type:'seg',label:d[0],opts:d[1].map((x,j)=>[j,x]),val:d[3]})),{k:'go',type:'btn',label:C.btn||'Press the button and talk'}],
+    on:(k,s)=>{if(k==='go'){const j=C.dials.findIndex((d,i)=>s['d'+i]!==d[2]);res=j<0?true:C.dials[j][4]}else res=null},
+    draw:(s,t)=>{const a=s.goAt?Math.min(1,(t-s.goAt)/.8):0,on=res===true&&a===1,p=[];if(res!==null)for(let x=66;x<=66+206*a;x+=2)p.push([x,46+5*Math.sin((x-t*90)/5)]);
+      return{g:cI('ht',44,92,'You')+cI(C.icon||'tower',292,92,C.target)+(p.length>1?cD(cPath(p),on?'cok':'cwv'):'')+(a===1&&res!==null?cT(170,30,on?'You are in':'No answer',on?'tok':'tbad'):''),say:res===null?'':a<1?'Calling…':res===true?C.yes:res,ok:on}}});
+};
+
+/* path: watch a message travel. cfg {btn, routes:[{name,nodes:[[icon,label]],stop,note}]}; every route has to be sent once */
+SCENES.path=(el,done,{cfg:C})=>{
+  const R=C.routes,sent=new Set();
+  return lab(el,done,{alt:'A message passing from one station to the next',vb:[340,128],anim:true,hold:.2,ctl:[...(R.length>1?[{k:'r',type:'seg',label:C.label||'',opts:R.map((r,i)=>[i,r.name]),val:0}]:[]),{k:'go',type:'btn',label:C.btn||'Send a message'}],
+    on:(k,s)=>{if(k==='r')s.go=0},
+    draw:(s,t)=>{const r=R[s.r||0],n=r.nodes.length,X=i=>36+i*268/(n-1),end=r.stop===undefined?n-1:r.stop,D=.75*(n-1),a=s.go?Math.min(end,(t-s.goAt)/D*(n-1)):0,x=X(0)+a*268/(n-1),there=s.go&&a===end;if(there)sent.add(s.r||0);
+      let g=r.nodes.slice(1).map((_,i)=>cD(`M${X(i)+26} 62H${X(i+1)-26}`,a>=i+1?'cok':'cln')).join('')+r.nodes.map((d,i)=>cI(d[0],X(i),92,d[1])).join('');
+      if(s.go&&!there)g+=`<circle cx="${x}" cy="62" r="7" class="cdot"/>`;if(there&&r.stop!==undefined&&end<n-1)g+=cD(`M${X(end)+38} 54l14 16m0 -16l-14 16`,'cxx');
+      return{g,say:there?r.note:s.go?'On its way…':R.length>1&&sent.size?`${sent.size} of ${R.length} tried`:'',ok:sent.size===R.length}}});
+};
+
+/* gap: where does the part belong? cfg {nodes:[[icon,label]], part, gaps:[why], right} (gaps sit between nodes) */
+SCENES.gap=(el,done,{cfg:C})=>{
+  const n=C.nodes.length,X=i=>40+i*260/(n-1);
+  return lab(el,done,{alt:C.nodes.map(x=>x[1]).join(', then ').replace(/\|/g,' '),vb:[340,132],ctl:[{k:'g',type:'seg',label:C.part+' goes in',opts:C.gaps.map((_,i)=>[i,'Spot '+'ABCD'[i]]),val:-1}],
+    draw:s=>{let g=cD(`M${X(0)} 60H${X(n-1)}`,'cln k5')+C.nodes.map((d,i)=>`<rect x="${X(i)-27}" y="26" width="54" height="62" class="cpg"/>`+cI(d[0],X(i),84,d[1])).join('');
+      for(let i=0;i<n-1;i++){const x=(X(i)+X(i+1))/2,on=s.g===i;g+=`<rect x="${x-13}" y="46" width="26" height="26" rx="13" class="cgp${on?(i===C.right?' ok':' no'):''}"/>`+cT(x,64,'ABCD'[i],'cgt'+(on?' on':''))}
+      return{g,say:s.g<0?'':C.gaps[s.g],ok:s.g===C.right}}});
+};
+
+/* order: tap the pieces in the right order. cfg {items:[[name,what it does]], shuffle:[…indexes], hint} */
+SCENES.order=(el,done,{cfg:C})=>{
+  let i=0;const I=C.items;
+  el.innerHTML=`<ol class="cord">${I.map(()=>'<li></li>').join('')}</ol><div class="cchips">${C.shuffle.map(k=>`<button data-o="${k}">${I[k][0]}</button>`).join('')}</div><p class="csay" aria-live="polite">${C.start||'What comes first?'}</p>`;
+  const say=el.querySelector('.csay'),li=el.querySelectorAll('li');li[0].className='nx';
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;if(k===i){li[i].className='in';li[i].innerHTML=`<b>${I[i][0]}</b><span>${I[i][1]}</span>`;b.disabled=true;b.style.visibility='hidden';i++;if(li[i])li[i].className='nx';say.textContent=i<I.length?'Yes. What is next?':'';if(i===I.length){el.querySelector('.cchips').remove();done()}}
+    else{say.textContent=C.hint;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});
+};
+
+/* wires: join each thing on the left to its partner on the right. cfg {heads:[left,right], pairs:[[a,b,why]], shuffle:[…]} */
+SCENES.wires=(el,done,{cfg:C})=>{
+  let a=null;const P=C.pairs,ok=new Set();
+  el.innerHTML=`<div class="cwire"><svg aria-hidden="true"></svg><div>${C.heads?`<p>${C.heads[0]}</p>`:''}${P.map((p,i)=>`<button data-l="${i}">${p[0]}</button>`).join('')}</div><div>${C.heads?`<p>${C.heads[1]}</p>`:''}${C.shuffle.map(i=>`<button data-m="${i}">${P[i][1]}</button>`).join('')}</div></div><p class="csay" aria-live="polite">Tap one on the left.</p>`;
+  const w=el.firstChild,svg=w.querySelector('svg'),say=el.querySelector('.csay'),L=i=>w.querySelector(`[data-l="${i}"]`),M=i=>w.querySelector(`[data-m="${i}"]`);
+  const draw=()=>{const b=w.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);svg.innerHTML=[...ok].map(i=>{const p=L(i).getBoundingClientRect(),q=M(i).getBoundingClientRect(),x=p.right-b.left,y=p.top+p.height/2-b.top,X=q.left-b.left,Y=q.top+q.height/2-b.top;return`<path d="M${x} ${y}C${(x+X)/2} ${y} ${(x+X)/2} ${Y} ${X} ${Y}" class="cok k5"/>`}).join('')};
+  w.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{a=+b.dataset.l;w.querySelectorAll('[data-l]').forEach(z=>z.classList.toggle('sel',z===b));say.textContent='Now its partner on the right.'});
+  w.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(a===null){say.textContent='Tap one on the left first.';return}if(+b.dataset.m===a){ok.add(a);[L(a),b].forEach(z=>{z.disabled=true;z.classList.remove('sel');z.classList.add('dn')});say.textContent=P[a][2]||'Connected.';a=null;draw();if(ok.size===P.length)done()}else{say.textContent='Those two don\'t go together. Try another.';b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});
+  addEventListener('resize',draw);return()=>removeEventListener('resize',draw);
+};
+
+/* find: tap the named part of an exam figure. cfg {fig, view:[centre x%, centre y%, zoom], find:[[x%,y%,name,how to spot it,number]]} */
+SCENES.find=(el,done,{cfg:C})=>{
+  let i=0;const F=C.find,V=C.view;
+  el.innerHTML=`<p class="cfind"></p><div class="fig cfig"><div style="width:${V[2]*100}%;height:${V[2]*100}%;left:${50-V[0]*V[2]}%;top:${50-V[1]*V[2]}%"><img src="fig/${C.fig}" alt="Exam figure ${C.fig.slice(0,3).toUpperCase()}">${F.map((f,k)=>`<button data-s="${k}" style="left:${f[0]}%;top:${f[1]}%" aria-label="Part ${f[4]}"></button>`).join('')}</div></div><p class="csay" aria-live="polite"></p>`;
+  const say=el.querySelector('.csay'),show=()=>{el.querySelector('.cfind').innerHTML=i<F.length?`Tap the <b>${F[i][2]}</b><span>${F[i][3]}</span>`:'<b>Found them all</b><span>You can read this drawing.</span>'};
+  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(i>=F.length)return;const k=+b.dataset.s;if(k===i){b.classList.add('ok');b.disabled=true;say.textContent=`Number ${F[k][4]} is the ${F[k][2]}.`;i++;show();if(i===F.length)done()}else{say.textContent=`That one is the ${F[k][2]}.`;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});show();
+};
+
+/* cards: open each one. cfg {cards:[[name,sub,title,text]]} */
+SCENES.cards=(el,done,{cfg:C})=>{
+  const seen=new Set(),n=C.cards.length;
+  el.innerHTML=`<div class="cpick n${n}">${C.cards.map((c,i)=>`<button data-n="${i}" aria-pressed="false"><b>${c[0]}</b>${c[1]?`<span>${c[1]}</span>`:''}</button>`).join('')}</div><div class="cstn sm" aria-live="polite"><p class="mute" style="margin:0">${C.empty||'Tap one to open it.'}</p></div>`;
+  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const i=+b.dataset.n;seen.add(i);el.querySelectorAll('[data-n]').forEach(x=>{x.classList.toggle('sel',x===b);x.classList.toggle('seen',seen.has(+x.dataset.n));x.setAttribute('aria-pressed',x===b)});el.querySelector('.cstn').innerHTML=`<p class="cver">${C.cards[i][2]}</p><p>${C.cards[i][3]}</p>`;if(seen.size===n)done()});
+};
+
+/* units: the same amount in different units. cfg {name, base, units:[[symbol,power of ten,plural name]], start, goal} */
+SCENES.units=(el,done,{cfg:C})=>{
+  const fmt=p=>{const v=C.base*Math.pow(10,-p);return v>=1?v.toLocaleString('en-US',{maximumFractionDigits:6}):v.toFixed(12).replace(/0+$/,'')};
+  el.innerHTML=`<div class="cdisp"><b></b><span></span></div><div class="cunits" role="group" aria-label="Units, small to large" style="grid-template-columns:repeat(${C.units.length},1fr)">${C.units.map((u,i)=>`<button data-u="${i}">${u[0]}</button>`).join('')}</div><div class="cends"><span>smaller unit, bigger number</span><span>bigger unit, smaller number</span></div><p class="csay"></p>`;
+  let ok=false;const set=i=>{el.querySelector('b').textContent=fmt(C.units[i][1]);el.querySelector('.cdisp span').textContent=C.units[i][0];el.querySelector('.csay').textContent=C.units[i][2];el.querySelectorAll('[data-u]').forEach((b,j)=>{b.classList.toggle('sel',i===j);b.setAttribute('aria-pressed',i===j)});if(i===C.goal&&!ok){ok=true;done()}};
+  el.querySelectorAll('[data-u]').forEach((b,i)=>b.onclick=()=>set(i));set(C.start);
+};
+
+/* tri: the formula triangle. Cover the one you want. cfg {top, left, right, names:{letter:text}} */
+SCENES.tri=(el,done,{cfg:C})=>{
+  const seen=new Set(),k=[C.top,C.left,C.right];
+  return lab(el,done,{alt:'Formula triangle with '+k.join(', '),vb:[340,176],hold:.2,ctl:[{k:'h',type:'seg',label:'I want to find',opts:k.map(x=>[x,C.names[x]]),val:''}],
+    draw:s=>{if(s.h)seen.add(s.h);const c=(l,x,y)=>(s.h===l?`<rect x="${x-28}" y="${y-42}" width="56" height="50" rx="8" class="cfl"/>`+cT(x,y-8,'?','ctq'):cT(x,y,l,'ctr'));
+      const f=s.h===C.top?`${C.top} = ${C.left} × ${C.right}`:s.h===C.left?`${C.left} = ${C.top} ÷ ${C.right}`:s.h?`${C.right} = ${C.top} ÷ ${C.left}`:'';
+      return{g:cD('M170 6L272 170H68Z','ctg')+cD('M119 88H221M170 88V170','cln')+c(C.top,170,76)+c(C.left,132,148)+c(C.right,208,148),say:f||'Cover the letter you want to find.',ok:seen.size===3}}});
+};
+/* One-off scenes, in unit order. Most are a drawing function handed to lab() (scenes-kit.js). */
+
+/* ---- Unit 2: talking on the air ---- */
+SCENES.hill=(el,done)=>lab(el,done,{alt:'You and a friend with a hill between you',vb:[340,190],anim:true,hold:1,
+  ctl:[{k:'w',type:'seg',label:'Your friend is',opts:[['near','Next door'],['far','Behind the hill']],val:'near'},{k:'m',type:'seg',label:'You talk',opts:[['s','Direct'],['r','Through the repeater']],val:'s'}],
+  draw:(s,t)=>{const far=s.w==='far',fx=far?308:88,rep=s.m==='r',ok=rep||!far,pt=[];let g=cD('M0 172H110C150 172 160 78 196 78C232 78 236 172 268 172H340V190H0Z','cland')+cI('ht',34,172,'')+`<g transform="translate(196 80) scale(.72)">${ICON.tower}</g>`+cI('ht',fx,172,'')+cT(34,187,'You')+cT(fx,187,'Friend')+(rep?cT(196,14,'Repeater'):'');
+    const seg=(a,b,c)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),p=[];for(let d=0;d<=L;d+=2){const w=4*Math.sin((d-t*70)/5);p.push([a[0]+(b[0]-a[0])*d/L-(b[1]-a[1])/L*w,a[1]+(b[1]-a[1])*d/L+(b[0]-a[0])/L*w])}return cD(cPath(p),c)};
+    const you=[30,98],top=[196,24],fr=[fx-9,98];g+=rep?seg(you,top,'cwv')+seg(top,fr,'cok'):seg(you,far?[133,98]:fr,far?'cbad':'cok');if(rep)g+=cT(94,46,'146.340','crow mid')+cT(276,46,'146.940','crow mid');
+    return{g,say:rep?(far?'The repeater hears you up there and says it again, louder.':'It works, but you tied up the repeater to talk next door.'):far?'The hill is in the way.':'Close enough to talk directly.',ok:far&&rep}}});
+
+SCENES.offset=(el,done,{cfg:C})=>lab(el,done,{alt:'The repeater\'s two frequencies and yours',vb:[340,150],
+  ctl:[{k:'o',type:'range',label:'Your offset',min:-C.max,max:C.max,step:C.step,val:0,fmt:v=>(v>0?'+':v<0?'−':'')+(C.mhz?Math.abs(v)/1000+' MHz':Math.abs(v)+' kHz')}],
+  draw:s=>{const X=k=>170+(k-C.off/2)*C.px,ok=s.o===C.off,x=X(s.o);return{g:cD('M10 92H330','cbr')+cT(X(0),20,'It sends here')+cT(X(0),42,C.out.toFixed(3),'cnum3')+cD(`M${X(0)} 50V92`,'cbr')+cT(X(C.off),20,'It listens here')+cT(X(C.off),42,(C.out+C.off/1000).toFixed(3),'cnum3')+cD(`M${X(C.off)} 50V92`,'cbr')
+    +cD(`M${x} 92V112`,ok?'cok k5':'cndl')+cT(Math.max(50,Math.min(290,x)),132,'You send '+(C.out+s.o/1000).toFixed(3),ok?'tok':'tbad'),say:ok?'You send where it listens. It answers where you listen.':s.o===0?'You are sending on its output. It isn\'t listening there.':'Not on its input yet.',ok}}});
+
+SCENES.squelch=(el,done)=>{const H=[];return lab(el,done,{alt:'Signal level over time with the squelch line across it',vb:[340,170],anim:true,hold:3,
+  ctl:[{k:'q',type:'range',label:'Squelch',min:0,max:100,val:4}],
+  draw:(s,t,dt)=>{const v=(t%5)>2.2&&(t%5)<4.4,l=v?.66+.05*Math.sin(t*9):.2+.09*Math.random();H.push([t,l,v]);while(t-H[0][0]>3.4)H.shift();const q=s.q/100*.95,Y=a=>140-a*130,on=l>q,p=H.map(h=>[262-(t-h[0])*74,Y(h[1])]);
+    return{g:(p.length>1?cD(cPath(p),'cwv'):'')+cD(`M10 ${Y(q)}H262`,'cndl')+cT(14,Y(q)-7,'squelch','crow l')+`<path d="M284 84h12l16 -14v52l-16 -14h-12z" class="${on?'cfl '+(v?'g':'m'):'cbk'}"/>`+(on?cD('M320 82q8 14 0 28M327 74q14 22 0 44',v?'cok':'cbad'):cD('M320 86l14 20m0 -20l-14 20','cxx'))+cT(306,150,on?(v?'voice':'hiss'):'quiet'),
+      say:q<.3?'The line is under the noise, so you hear hiss all day.':q<.6?'Quiet between calls. The voice still gets through.':'Too high. Even the voice is shut out.',ok:q>=.3&&q<.6}}})};
+
+SCENES.spell=(el,done)=>{
+  const N={A:'Alfa',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu',0:'Zero',1:'One',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine'};let ok=false,tm;
+  el.innerHTML=`<label class="cl">Type a name<input type="text" class="cspi" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><div class="cspl" aria-live="polite"></div>`;
+  const i=el.querySelector('input'),o=el.querySelector('.cspl');i.oninput=()=>{const L=[...i.value.toUpperCase()].filter(c=>N[c]);o.innerHTML=L.map(c=>`<p><b>${c}</b>${N[c]}</p>`).join('');clearTimeout(tm);if(L.length>1&&!ok)tm=setTimeout(()=>{ok=true;done()},900)};return()=>clearTimeout(tm);
+};
+
+SCENES.mic=(el,done)=>lab(el,done,{alt:'A person speaking into a microphone, with a loudness meter',vb:[340,180],anim:true,hold:1.2,
+  ctl:[{k:'d',type:'range',label:'Distance from your mouth',min:2,max:80,val:3,fmt:v=>(v/10).toFixed(1)+' in'}],
+  draw:(s,t)=>{const d=s.d/10,l=Math.min(1.5,1.9/(d+.6)),x=92+d*22,p=[];for(let i=0;i<=300;i+=1.5){const e=.35+.65*Math.abs(Math.sin(i/38-t*1.4)),v=l*e;p.push([20+i,142-(v>1?0:22*v*Math.sin(i*.55-t*16))])}const hot=l>1,ok=l>.4&&l<.95;
+    return{g:cD('M58 86C30 84 22 60 30 38C38 14 74 14 82 36L84 48L92 56L84 60V68L76 72V82C76 88 66 88 58 86Z','cf6')+`<rect x="${x}" y="50" width="16" height="26" rx="8" class="cf1"/><path d="M${x+8} 76V104" class="cl1"/>`+cBar(20,110,300,8,l/1.5,hot?'r':ok?'g':'m')+cD('M220 104V124','cbr')+cT(224,104,'too loud','crow l')+cD(cPath(p),hot?'cbd':'cwv')+cT(170,178,hot?'Your voice drops out on the loud parts':ok?'Clean audio':'Faint','crow mid'),
+      say:hot?'Too close. The loudest parts go missing.':ok?'Good. Your loudest words stay under the limit.':'Too far. You are hard to hear.',ok}}});
+
+SCENES.fmoff=(el,done)=>lab(el,done,{alt:'An FM signal and the channel your receiver is listening to',vb:[340,172],anim:true,hold:.8,
+  ctl:[{k:'o',type:'range',label:'Your receiver is off by',min:-80,max:80,step:5,val:55,fmt:v=>Math.abs(v/10).toFixed(1)+' kHz'}],
+  draw:(s,t)=>{const o=s.o/10,b=Math.min(1,Math.abs(o)/6),x=170+o*13,p=[],Q=[];for(let i=-90;i<=90;i+=3)p.push([170+i,70-46*Math.exp(-i*i/2600)]);for(let i=0;i<=300;i+=2){const w=Math.sin(i/15-t*6);Q.push([20+i,136-16*(b>.2?Math.max(-1+b*.9,Math.min(1-b*.7,w*1.3))+b*.6*Math.sin(i*1.9+t*40)*Math.max(0,w):w)])}
+    return{g:`<rect x="${x-62}" y="18" width="124" height="54" rx="6" class="cwin"/>`+cD(cPath(p),'cwv')+cD('M20 72H320','cbr')+cT(Math.max(54,Math.min(286,x)),11,'you listen here','crow mid')+cT(170,90,'their signal')+cD(cPath(Q),b<.12?'cok':'cbd')+cT(170,168,b<.12?'Clear voice':'Garbled voice',b<.12?'tok':'tbad'),say:b<.12?'Centered on the signal.':'Part of the signal falls outside, so the voice comes out bent.',ok:b<.12}}});
+
+SCENES.slots=(el,done)=>{const A='Meet at the trailhead at nine'.split(' '),B='Lunch is on the picnic table'.split(' '),seen=new Set();return lab(el,done,{alt:'One channel divided into quick alternating turns',vb:[340,170],anim:true,hold:2.4,
+  ctl:[{k:'l',type:'seg',label:'Your radio listens to',opts:[[0,'Both at once'],[1,'Slot 1'],[2,'Slot 2']],val:0}],
+  on:(k,s)=>{if(s.l)seen.add(s.l)},
+  draw:(s,t)=>{let g='',o=(t*42)%80;for(let i=-1;i<9;i++){const x=i*40-o+12,one=((i%2)+2)%2===0,off=s.l&&(s.l===1)!==one,u=Math.floor(t*42/80)*2+i,w=(one?A:B)[((Math.floor(u/2)%A.length)+A.length)%A.length].slice(0,5);g+=`<g style="opacity:${off?.15:1}"><rect x="${x}" y="40" width="37" height="42" rx="5" class="cfl ${one?'':'r'}"/><text x="${x+18.5}" y="66" class="cslt">${w}</text></g>`}
+    return{g:`<svg x="0" y="0" width="340" height="170">${g}</svg>`+cT(10,26,'One channel, 12.5 kHz wide','crow l')+cT(170,122,s.l===1?A.join(' '):s.l===2?B.join(' '):'Meet Lunch at is the on trailhead…','tok')+cT(170,148,s.l?'What you hear':'Useless without the slots','crow mid'),say:s.l?`Slot ${s.l} only. The other conversation is still there, between your turns.`:'Two conversations, chopped up and taking turns.',ok:seen.size===2}}})};
+
+/* ---- Unit 3: your license ---- */
+SCENES.term=(el,done)=>lab(el,done,{alt:'A timeline from passing the exam to an expired license',vb:[340,140],hold:.6,
+  ctl:[{k:'t',type:'range',label:'Time',min:0,max:1000,val:20}],
+  draw:s=>{const S=[[0,120,'Exam passed','Waiting for the FCC database',0,0,'You passed, but the FCC hasn\'t posted your license yet.'],[120,640,'Licensed','Year '+(1+Math.floor(Math.max(0,Math.min(.99,(s.t-120)/520))*9.75)),1,0,'Ten years to use it.'],[640,740,'Last 90 days','Still licensed',1,1,'Renew any time in this window.'],[740,900,'Expired','Two year grace period',0,1,'You can still renew without a new exam, but stay off the air until it goes through.'],[900,1001,'Too late','Grace period over',0,0,'Now you would have to take the exam again.']],z=S.find(q=>s.t>=q[0]&&s.t<q[1]),X=v=>10+v*.32;
+    return{g:S.map(q=>`<rect x="${X(q[0])+1}" y="66" width="${(q[1]-q[0])*.32-2}" height="22" rx="3" class="${q[4]?'cfl g':'cbk'}" style="opacity:${q===z?1:.45}"/>`).join('')+cD(`M${X(s.t)} 58V96`,'cndl')+cT(10,28,z[2],'cnum2 l')+cT(10,50,z[3],'crow l')+cT(10,122,'May transmit: '+(z[4]?'yes':'no'),z[4]?'tok l':'tbad l')+cT(180,122,'May renew: '+(z[5]?'yes':'no'),z[5]?'tok l':'tbad l'),say:z[6],ok:z===S[2]}}});
+
+SCENES.callsign=(el,done)=>lab(el,done,{alt:'A call sign under construction',vb:[340,110],hold:.6,
+  ctl:[{k:'p',type:'seg',label:'Letters in front',opts:[[1,'One'],[2,'Two']],val:1},{k:'s',type:'seg',label:'Letters at the end',opts:[[1,'One'],[2,'Two'],[3,'Three']],val:1}],
+  draw:s=>{const c=(s.p===1?'W':'KF')+'1'+'XYZ'.slice(0,s.s),k=s.p+'x'+s.s,G={'1x1':['Special event','Short loan for an event, not a personal call sign.'],'1x2':['Group A','Reserved for Amateur Extra.'],'2x1':['Group A','Reserved for Amateur Extra.'],'2x2':['Group B','For Advanced and Extra.'],'1x3':['Group C','Open to Technicians, but only if you ask for one. More on that next.'],'2x3':['Group D','The kind a new Technician is given.']}[k];
+    return{g:`<rect x="50" y="8" width="240" height="62" rx="9" class="cf1"/>`+`<text x="170" y="54" class="cplate">${c}</text>`+cT(170,98,G[0],k==='2x3'?'tok':'tbad'),say:G[1],ok:k==='2x3'}}});
+
+SCENES.idclock=(el,done)=>{
+  let t=0,last=0,run=false,over=false,fin=false;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 160" role="img" aria-label="A conversation clock"></svg><p class="csay" aria-live="polite">A 25 minute chat, sped up.</p><button class="pri cbtn" data-b="go">Start talking</button>`;
+  const v=el.firstChild,say=el.querySelector('.csay'),b=el.querySelector('.cbtn');
+  b.onclick=()=>{if(!run&&!over){run=true;t=last=0;b.textContent='Say your call sign';say.textContent='Your call sign: KF1ABC';return}last=t;if(over){over=false;run=false;b.disabled=true;b.textContent='Contact finished';say.textContent='Signed off properly.';if(!fin){fin=true;done()}}else say.textContent=`"KF1ABC" at ${Math.floor(t)} minutes. The ten minutes start over.`};
+  return cLoop((_,dt)=>{if(run){t+=dt*1.7;if(t-last>10){run=false;say.textContent='More than ten minutes without your call sign. Try again.';b.textContent='Start over';t=last=0}else if(t>=25){run=false;over=true;t=25;say.textContent='The chat is ending. One more thing to say.'}}
+    const f=(t-last)/10;v.innerHTML=cT(20,34,Math.floor(t)+' min','cnum2 l')+cT(320,34,over?'Time to end':'of 25','crow e')+cBar(20,48,300,10,t/25,'m')+cT(20,92,'Since your last call sign','crow l')+cT(320,92,Math.floor(t-last)+' min','crow e')+cBar(20,102,300,26,f,f>.8?'r':'g')+cD('M320 98V134','cbr')+cT(320,150,'10 min limit','crow e')});
+};
+
+/* ---- Unit 4: the rules ---- */
+SCENES.bands=(el,done)=>{const B={10:[28,28.5,[[28,28.2,'Morse and digital','No voice down here for a Technician.'],[28.2,28.3,'Beacons live here','Automatic beacons run here so you can hear if the band is open.'],[28.3,28.5,'Voice','Your slice of HF for talking.']]],6:[50,54,[[50,50.1,'Morse only','The bottom sliver is for CW and nothing else.'],[50.1,54,'Voice, digital and Morse','Wide open to you.']]],2:[144,148,[[144,144.1,'Morse only','The bottom sliver is for CW and nothing else.'],[144.1,148,'Voice, digital and Morse','Wide open to you.']]]};
+  return lab(el,done,{alt:'A band with its segments',vb:[340,130],hold:.6,
+    ctl:[{k:'b',type:'seg',label:'Band',opts:[[10,'10 meters'],[6,'6 meters'],[2,'2 meters']],val:2},{k:'f',type:'range',label:'Tune',min:0,max:1000,val:4}],
+    draw:s=>{const[a,z,Z]=B[s.b],f=a+(z-a)*s.f/1000,X=q=>12+316*(q-a)/(z-a),m=Z.find(q=>f<q[1])||Z[Z.length-1];return{g:cT(12,30,f.toFixed(3)+' MHz','cnum2 l')+Z.map(q=>`<rect x="${X(q[0])}" y="48" width="${Math.max(6,X(q[1])-X(q[0])-1.5)}" height="34" rx="3" class="cfl ${q[2][0]==='V'?'g':q[2][0]==='B'?'':'m'}" style="opacity:${q===m?1:.4}"/>`).join('')+cD(`M${X(f)} 42V90`,'cndl')+cT(12,106,a.toFixed(s.b===10?3:0),'crow l')+cT(328,106,z.toFixed(s.b===10?3:0),'crow e')+cT(170,124,m[2],m[2][0]==='V'?'tok':'tbad'),say:m[3],ok:s.b===10&&m===Z[2]}}})};
+
+SCENES.edge=(el,done)=>lab(el,done,{alt:'A voice signal close to the end of a band',vb:[340,140],hold:.8,
+  ctl:[{k:'f',type:'range',label:'Your dial',min:284880,max:285020,step:5,val:285000,fmt:v=>(v/10000).toFixed(4)+' MHz'}],
+  draw:s=>{const X=k=>20+(k-284880)*2.1,x=X(s.f),E=X(285000),w=63,over=s.f+30>285000,ok=!over&&s.f>=284940;let h='';for(let i=0;i<=w;i+=5)h+=`M${x+i} 92V${92-12-34*Math.abs(Math.sin(i*1.7+1))}`;
+    return{g:`<rect x="20" y="28" width="${E-20}" height="64" class="cbo"/><rect x="${E}" y="28" width="${336-E}" height="64" class="cbx"/>`+cT(28,46,'yours','crow l')+cT(E+(336-E)/2,46,'not')+cD(h,over?'cbd':'cok')+cD('M20 92H336','cbr')+cD(`M${x} 92V106`,'cndl')+cT(Math.min(300,x),122,'your dial')+cD(`M${E} 18V92`,'cbr')+cT(E,14,'28.500'),say:over?'Your voice spreads 3 kHz above the dial. Part of it is outside the band.':ok?'All of your signal is inside.':'Safe. You could go a little closer.',ok}}});
+
+/* ---- Unit 5: electricity ---- */
+/* n dots spread along a polyline, shifted by off (0 to 1 of the whole length) */
+const cRun=(P,n,off,c='cel',r=4)=>{const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const T=L[L.length-1];let g='';for(let k=0;k<n;k++){let d=((k/n+off)%1+1)%1*T,i=1;while(L[i]<d)i++;const f=(d-L[i-1])/(L[i]-L[i-1]||1);g+=`<circle cx="${(P[i-1][0]+(P[i][0]-P[i-1][0])*f).toFixed(1)}" cy="${(P[i-1][1]+(P[i][1]-P[i-1][1])*f).toFixed(1)}" r="${r}" class="${c}"/>`}return g};
+const cLamp=(x,y,b,r=15)=>`<circle cx="${x}" cy="${y}" r="${r+14}" class="cglow" style="opacity:${Math.min(1,b)*.6}"/><circle cx="${x}" cy="${y}" r="${r}" class="clamp" style="fill-opacity:${.08+Math.min(1,b)*.92}"/>`+cD(`M${x-r*.7} ${y-r*.7}L${x+r*.7} ${y+r*.7}M${x+r*.7} ${y-r*.7}L${x-r*.7} ${y+r*.7}`,'cl1');
+const cBatt=(x,y,l)=>`<rect x="${x-16}" y="${y-26}" width="32" height="52" rx="4" class="cf1"/><rect x="${x-6}" y="${y-31}" width="12" height="6" class="cf1"/>`+cD(`M${x-5} ${y-14}H${x+5}M${x} ${y-19}V${y-9}M${x-5} ${y+14}H${x+5}`,'cl3')+(l?cT(x,y+44,l):'');
+const cRes=(x,y,w=60)=>{let d=`M${x-w/2} ${y}`;for(let i=0;i<6;i++)d+=`L${x-w/2+w*(i+.5)/6} ${y+(i%2?9:-9)}`;return cD(d+`L${x+w/2} ${y}`,'cl1')};
+const LOOP=[[40,60],[40,30],[300,30],[300,130],[40,130],[40,60]];
+
+SCENES.flow=(el,done)=>{let o=0;return lab(el,done,{alt:'A battery pushing electrons around a wire',vb:[340,176],anim:true,hold:1.2,
+  ctl:[{k:'v',type:'range',label:'Voltage',min:0,max:12,val:0,fmt:v=>v+' volts'},{k:'m',type:'seg',label:'The gap is filled with',opts:[['c','Copper'],['g','Glass'],['w','Sea water']],val:'g'}],
+  draw:(s,t,dt)=>{const f=s.v/12*({c:1,w:.45,g:0})[s.m];o-=dt*f*.35;return{g:cD(cPath(LOOP),'cwire2')+`<rect x="136" y="16" width="68" height="28" rx="5" class="cmat ${s.m}"/>`+cT(170,62,{c:'copper',g:'glass',w:'sea water'}[s.m])+cRun(LOOP,26,o)+(s.m==='g'?`<rect x="136" y="16" width="68" height="28" rx="5" class="cmat g"/>`:'')+cBatt(40,82)+cLamp(170,130,f),
+    say:s.v===0?'No voltage, no push. Nothing moves.':s.m==='g'?'Plenty of push, but glass won\'t let electrons through.':s.m==='w'?'Salty water conducts, though not as well as metal.':'Electrons stream through the copper.',ok:s.m!=='g'&&s.v>5}}})};
+
+SCENES.acdc=(el,done)=>{let o=0;const seen=new Set();return lab(el,done,{alt:'Electrons in a wire',vb:[340,176],anim:true,hold:2,
+  ctl:[{k:'m',type:'seg',label:'Power from',opts:[['d','A battery (DC)'],['a','A wall outlet (AC)']],val:'d'}],on:(k,s)=>seen.add(s.m),
+  draw:(s,t,dt)=>{const w=s.m==='d'?.7:Math.sin(t*2.6),p=[];o+=dt*w*.4;for(let x=0;x<=300;x+=3)p.push([20+x,126-(s.m==='d'?.7:Math.sin((t-(300-x)/90)*2.6))*34]);return{g:cD('M10 40H330','cwire2')+cRun([[10,40],[330,40]],14,o,'cel',6)+cT(170,74,s.m==='d'?'One direction, all the time':'Back and forth','tok')+cD('M20 126H320','cgrid')+cD(cPath(p),'cwv')+cT(20,106,'+','crow l')+cT(20,152,'−','crow l'),say:s.m==='d'?'Direct current. The line stays on the plus side.':'Alternating current. It swings to plus, then to minus.',ok:seen.has('a')}}})};
+
+SCENES.ohm=(el,done,{cfg:C})=>{let o=0;return lab(el,done,{alt:'A battery, a resistor and the current between them',vb:[340,180],anim:true,hold:1,
+  ctl:[{k:'v',type:'range',label:'Push: voltage (E)',min:1,max:24,val:C.v,fmt:v=>v+' V'},{k:'r',type:'range',label:'Squeeze: resistance (R)',min:1,max:24,val:C.r,fmt:v=>v+' Ω'}],
+  draw:(s,t,dt)=>{const i=s.v/s.r;o-=dt*Math.min(3,i)*.07;const w=26-s.r*.85;return{g:cD(cPath(LOOP),'cwire2')+`<rect x="120" y="14" width="100" height="32" class="cpg"/>`+cD(`M120 26C132 26 134 ${30-w/2} 146 ${30-w/2}H194C206 ${30-w/2} 208 26 220 26M120 34C132 34 134 ${30+w/2} 146 ${30+w/2}H194C206 ${30+w/2} 208 34 220 34`,'cl1')+cRun(LOOP,22,o)+cBatt(40,84)+cT(170,92,i<9.95?i.toFixed(i%1?2:0).replace(/0$/,''):i.toFixed(0),'cbig')+cT(170,112,'amps of current (I)')+cT(170,160,`${s.v} ÷ ${s.r}`,'cnum3'),say:Math.abs(i-C.goal)<.001?`Exactly ${C.goal} amps.`:i>C.goal?'Too much current. Less push, or more squeeze.':'Too little. More push, or less squeeze.',ok:Math.abs(i-C.goal)<.001}}})};
+
+SCENES.mystery=(el,done)=>lab(el,done,{alt:'A sealed box with a voltage applied and a current meter',vb:[340,150],
+  ctl:[{k:'v',type:'range',label:'Voltage across the box',min:0,max:24,step:2,val:0,fmt:v=>v+' V'},{k:'a',type:'seg',label:'The resistor inside is',opts:[[3,'3 Ω'],[8,'8 Ω'],[12,'12 Ω']],val:0}],
+  draw:s=>({g:cD('M34 60H306','cwire2')+`<rect x="116" y="28" width="108" height="64" rx="8" class="cf1"/><text x="170" y="74" class="cplate">${s.a===8&&s.v?'8 Ω':'?'}</text>`+cT(60,108,s.v+' V','cnum2')+cT(60,128,'push')+cT(280,108,(s.v/8).toFixed(s.v/8%1?2:0).replace(/0$/,'')+' A','cnum2')+cT(280,128,'current'),say:!s.v?'Apply some voltage and read the current.':!s.a?`${s.v} volts gives ${s.v/8} amps. So R = ${s.v} ÷ ${s.v/8}.`:s.a===8?`${s.v} ÷ ${s.v/8} = 8 ohms.`:`With ${s.a} ohms you would see ${(s.v/s.a).toFixed(2).replace(/\.?0+$/,'')} amps.`,ok:s.a===8&&s.v>0})});
+
+SCENES.watts=(el,done)=>lab(el,done,{alt:'A rectangle whose sides are volts and amps, and whose area is watts',vb:[340,190],hold:.7,
+  ctl:[{k:'v',type:'range',label:'Volts (E)',min:2,max:24,step:2,val:12,fmt:v=>v+' V'},{k:'i',type:'range',label:'Amps (I)',min:1,max:12,val:3,fmt:v=>v+' A'}],
+  draw:s=>{const p=s.v*s.i,ok=p===120&&s.v===12,w=s.i*17,h=s.v*6.2;let l='';for(let i=1;i<s.i;i++)l+=`M${60+i*17} ${160-h}V160`;return{g:cD('M60 8V160H330','cbr')+`<rect x="60" y="${160-h}" width="${w}" height="${h}" class="cfl ${ok?'g':''}" style="opacity:.8"/>`+cD(l,'cpl')+cT(30,90,'volts')+cT(195,180,'amps')+cT(300,40,p,'cnum2'+(ok?' g':''))+cT(300,60,'watts'),say:ok?'120 watts at 12 volts takes 10 amps.':s.v!==12?'Keep it at 12 volts, like a car.':`${s.v} × ${s.i} = ${p} watts.`,ok}}});
+
+SCENES.lamps=(el,done)=>{let o=0;const seen=new Set();return lab(el,done,{alt:'Two lamps and a battery',vb:[340,180],anim:true,hold:1.2,
+  ctl:[{k:'w',type:'seg',label:'Wired in',opts:[['s','Series'],['p','Parallel']],val:'s'},{k:'u',type:'seg',label:'Second lamp',opts:[[0,'In place'],[1,'Unscrewed']],val:0}],
+  on:(k,s)=>{if(s.u)seen.add(s.w)},
+  draw:(s,t,dt)=>{o-=dt*.12;const S=s.w==='s',on1=S?!s.u:true;let g;
+    if(S){g=cD(cPath(LOOP),'cwire2')+(s.u?'':cRun(LOOP,18,o))+cLamp(130,30,s.u?0:.45)+(s.u?`<rect x="196" y="10" width="38" height="40" class="cpg"/>`+cLamp(215,86,0):cLamp(215,30,.45))+cT(170,162,'One path. The same current goes through everything.')}
+    else{const A=[[40,60],[40,30],[165,30],[165,130],[40,130],[40,60]],B=[[165,30],[285,30],[285,130],[165,130]];g=cD(cPath(A)+cPath(B),'cwire2')+cRun(A,12,o)+(s.u?'':cRun(B,8,o))+cLamp(165,80,1)+(s.u?`<rect x="266" y="60" width="40" height="40" class="cpg"/>`+cLamp(236,86,0):cLamp(285,80,1))+cT(170,162,'Two paths. Both lamps get the full voltage.')}
+    return{g:g+cBatt(40,84),say:S?(s.u?'The only path is broken, so both go dark.':'The lamps share the voltage, so both are dim.'):s.u?'The other path still works.':'Each lamp is as bright as it can be.',ok:seen.size===2}}})};
+
+SCENES.probe=(el,done,{cfg:C})=>{let o=0;const V=C.want==='v';return lab(el,done,{alt:'A lamp circuit and a meter',vb:[340,190],anim:true,hold:1,
+  ctl:[{k:'p',type:'seg',label:'Connect the meter',opts:[['a','Across the lamp'],['i','In the wire']],val:''}],
+  draw:(s,t,dt)=>{const a=s.p==='a',i=s.p==='i',good=V?a:i,run=!(V&&i);if(run)o-=dt*.12;const M=(x,y,v)=>`<circle cx="${x}" cy="${y}" r="25" class="cmet"/>`+cT(x,y+7,v,'cnum3');
+    return{g:cD(cPath(LOOP),'cwire2')+(run?cRun(LOOP,18,o):'')+cBatt(40,84,)+cLamp(170,30,run?(V||!a?.9:0):0)+(a?cD('M140 30V96H145M200 30V96H195','cprb')+M(170,96,V?'12 V':'zap'):'')+(i?`<rect x="275" y="55" width="50" height="50" class="cpg"/>`+M(300,80,V?'0':'2 A'):''),
+      say:!s.p?'Where does it go?':V?(a?'12 volts across the lamp. The two probes compare the two sides.':'A voltmeter blocks the current, so the lamp goes out.'):i?'2 amps. All of the current passes through the meter.':'A current meter is almost a plain wire. The current rushes through it and skips the lamp. That blows fuses.',ok:good}}})};
+
+SCENES.multi=(el,done)=>lab(el,done,{alt:'A multimeter with its probes on a resistor in a circuit',vb:[340,170],hold:.8,
+  ctl:[{k:'p',type:'seg',label:'Circuit power',opts:[[1,'On'],[0,'Off']],val:1},{k:'d',type:'seg',label:'Meter dial',opts:[['v','Volts'],['o','Ohms']],val:'v'}],
+  draw:s=>{const bad=s.p&&s.d==='o',ok=!s.p&&s.d==='o';return{g:`<rect x="20" y="14" width="112" height="146" rx="10" class="cf1"/><rect x="32" y="26" width="88" height="40" rx="4" class="cf2"/><text x="76" y="56" class="cplt2">${bad?'- - -':ok?'220 Ω':s.p?'9.0 V':'0.0 V'}</text><circle cx="76" cy="112" r="24" class="cf3"/>`+cD(`M76 112L${s.d==='v'?62:90} 95`,'cl3 k5')+`<text x="48" y="90" class="cpl2">V</text><text x="104" y="90" class="cpl2">Ω</text>`+cD('M200 90H330','cwire2')+`<rect x="236" y="76" width="58" height="28" class="cpg"/>`+cRes(265,90)+cD('M132 130C180 160 210 140 232 94M132 140C200 184 290 160 298 94','cprb')+cT(265,56,s.p?'live, 9 volts':'no power',s.p?'tbad':'tok')+(bad?cD('M58 20l8 -12l6 10l10 -14l4 14','cbd'):''),
+    say:bad?'Smoke. The meter sends out its own small current to measure ohms, and the live circuit pushed back.':ok?'220 ohms, measured safely.':s.p?'That is the voltage. You want the resistance.':'No power, no voltage. Now turn the dial.',ok}}});
+
+SCENES.capohm=(el,done)=>lab(el,done,{alt:'An ohmmeter connected to a large capacitor',vb:[340,130],anim:true,hold:2.4,
+  ctl:[{k:'go',type:'btn',label:'Touch the probes to the capacitor'}],
+  draw:(s,t)=>{const a=s.go?t-s.goAt:0,r=a?90*Math.exp(Math.min(a,4)*1.5):0;return{g:`<rect x="20" y="22" width="140" height="72" rx="8" class="cf1"/><rect x="32" y="34" width="116" height="48" rx="4" class="cf2"/><text x="90" y="68" class="cplt2">${!a?'- - -':r<1000?Math.round(r)+' Ω':(r/1000).toFixed(1)+' kΩ'}</text>`+cD('M160 50H232M160 70H214V104H292V70H278','cprb')+cD('M244 28V80M264 28V80','cl1 k5')+cD('M232 50H244','cprb')+cD('M264 70H278','cprb')+cT(254,20,'capacitor')+cBar(246,30,16,48,a?1:0,'')+`<rect x="246" y="30" width="16" height="${48*Math.exp(-a*.7)}" class="cpg"/>`,say:!a?'It is empty.':'The meter\'s little current fills it up. As it fills, less current flows, so the ohms climb.',ok:a>0}}});
+
+SCENES.dbsteps=(el,done,{cfg:C})=>{let w=C.start,d=0,ok=false;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 120" role="img" aria-label="Power in watts and the change in decibels"></svg><p class="csay" aria-live="polite"></p><div class="cseg" style="--n:4">${[[2,3,'Double'],[.5,-3,'Halve'],[10,10,'10 times'],[.1,-10,'One tenth']].map((b,i)=>`<button data-x="${i}">${b[2]}<br><b>${b[1]>0?'+':'−'}${Math.abs(b[1])} dB</b></button>`).join('')}</div>`;
+  const B=[[2,3],[.5,-3],[10,10],[.1,-10]],draw=()=>{const g=Math.abs(w-C.goal)<.001;el.firstChild.innerHTML=cT(85,24,'power')+cT(85,68,w<1?+w.toFixed(3):+w.toFixed(1),'cbig')+cT(85,92,'watts')+cT(255,24,'change so far')+cT(255,68,(d>0?'+':d<0?'−':'')+Math.abs(d),'cbig')+cT(255,92,'dB')+cT(170,114,`from ${C.start} W to ${C.goal} W`,g?'tok':'tbad');el.querySelector('.csay').textContent=g?`${C.goal} watts. The decibels just added up.`:'';if(g&&!ok){ok=true;done()}};
+  el.querySelectorAll('[data-x]').forEach((b,i)=>b.onclick=()=>{if(w*B[i][0]>5000||w*B[i][0]<.01){w=C.start;d=0;draw();el.querySelector('.csay').textContent='That ran off the scale. Back to the start.';return}w*=B[i][0];d+=B[i][1];draw()});draw()};
+
+/* ---- Unit 6: the parts ---- */
+SCENES.pot=(el,done)=>lab(el,done,{alt:'A volume knob and the variable resistor inside it',vb:[340,170],anim:true,hold:.8,
+  ctl:[{k:'v',type:'range',label:'Turn the knob',min:0,max:100,val:5}],
+  draw:(s,t)=>{const a=(-135+s.v*2.7)*Math.PI/180,p=[];for(let x=0;x<=110;x+=2)p.push([215+x,48-26*s.v/100*Math.sin(x/9-t*7)]);const w=110+s.v*2;return{g:`<circle cx="80" cy="58" r="40" class="cf1"/>`+cD(`M${80+14*Math.sin(a)} ${58-14*Math.cos(a)}L${80+34*Math.sin(a)} ${58-34*Math.cos(a)}`,'cl3 k5')+cD(cPath(p),'cwv')+cT(270,98,'sound')+cD(`M60 138H280`,'crs')+cD(`M${60+s.v*2.2} 138H280`,'crs on')+cD(`M${60+s.v*2.2} 118V132M${54+s.v*2.2} 126L${60+s.v*2.2} 132L${66+s.v*2.2} 126`,'cndl')+cT(170,164,`resistance left in the way: ${100-s.v}%`),say:s.v>65?'Little resistance, loud.':s.v>25?'Halfway along the strip.':'Lots of resistance, quiet.',ok:s.v>65}}});
+
+SCENES.throwsw=(el,done)=>{const seen=new Set();return lab(el,done,{alt:'Two switches side by side',vb:[340,170],hold:.3,
+  ctl:[{k:'a',type:'btn',label:'Flip both switches'}],
+  draw:s=>{const f=s.a%2;seen.add(f);const sw=(x,two)=>cD(`M${x} 90H${x+34}`,'cwire2')+(two?cD(`M${x+88} 58H${x+110}M${x+88} 122H${x+110}`,'cwire2')+cLamp(x+124,58,f?0:1,12)+cLamp(x+124,122,f?1:0,12):cD(`M${x+88} 90H${x+110}`,'cwire2')+cLamp(x+124,90,f?0:1,12))+cD(two?`M${x+34} 90L${x+86} ${f?120:60}`:`M${x+34} 90L${x+86} ${f?58:90}`,'cl1 k5')+`<circle cx="${x+34}" cy="90" r="5" class="cf6"/>`;
+    return{g:sw(8)+sw(188,1)+cT(76,20,'SPST','cnum3')+cT(76,160,'on or off')+cT(256,20,'SPDT','cnum3')+cT(256,160,'this one or that one'),say:f?'Left: off. Right: the lower lamp.':'Left: on. Right: the upper lamp.',ok:s.a>1}}})};
+
+SCENES.relay=(el,done)=>lab(el,done,{alt:'A small circuit whose coil pulls a switch closed in a bigger circuit',vb:[340,184],anim:true,hold:1.2,
+  ctl:[{k:'c',type:'seg',label:'Small switch on the dashboard',opts:[[0,'Off'],[1,'On']],val:0}],
+  draw:(s,t)=>{const on=s.c,A=[[20,60],[20,30],[130,30],[130,140],[20,140],[20,60]],B=[[210,60],[210,20],[300,20],[300,150],[210,150],[210,110]];let c='';for(let i=0;i<5;i++)c+=`M118 ${66+i*10}h24`;return{g:cD(cPath(A),'cwire2')+cD(cPath(B),'cwire2 k5')+(on?cRun(A,10,-t*.2,'cel',3)+cRun(B,14,-t*.25,'cel',5):'')+`<rect x="112" y="58" width="36" height="56" rx="4" class="cf1"/>`+cD(c,'cl3')+(on?cD('M156 70q10 16 0 32M166 64q14 22 0 44','cwv'):'')+cD(on?'M210 60V110':'M210 60L240 104','cl1 k5')+cLamp(300,84,on,17)+cT(75,164,'tiny current')+cT(255,176,'big current')+cT(130,130,'coil','crow mid'),say:on?'The coil becomes a magnet and pulls the big switch closed.':'No current in the coil, so the big switch stays open.',ok:!!on}}});
+
+SCENES.capfill=(el,done)=>{let q=0,full=false;return lab(el,done,{alt:'Two metal plates with a gap between them',vb:[340,176],anim:true,hold:.4,
+  ctl:[{k:'m',type:'seg',label:'Connect it to',opts:[['b','The battery'],['l','The lamp']],val:''}],
+  draw:(s,t,dt)=>{if(s.m==='b')q+=(1-q)*dt*1.6;if(s.m==='l')q-=q*dt*.9;if(q>.85)full=true;const E=s.m==='l'&&q>.02,n=Math.round(q*7);let f='',c='';for(let i=0;i<n;i++){const y=48+i*13;f+=`M154 ${y}H186M180 ${y-4}l6 4l-6 4`;c+=cT(134,y+5,'+','cnum3')+cT(206,y+6,'−','cnum3')}
+    return{g:cD('M148 40V136M192 40V136','cl1 k5')+cD(f,'cfe thin')+c+cD(s.m==='b'?'M148 88H70':'M148 88H110','cwire2')+cD(s.m==='l'?'M192 88H266':'M192 88H230','cwire2')+cBatt(54,88)+cLamp(284,88,E?q*1.1:0)+cT(170,24,'electric field between the plates')+cT(170,160,`stored: ${Math.round(q*100)}%`),say:s.m==='b'?(q>.85?'Full. Now connect the lamp.':'Charge piles up on the plates.'):s.m==='l'?(full?(q>.15?'The lamp runs on what the plates stored.':'Empty again.'):'Nothing stored yet. Try the battery first.'):'Two plates, not touching.',ok:s.m==='l'&&full&&q<.6}}})};
+
+SCENES.coil=(el,done)=>lab(el,done,{alt:'A coil of wire with a magnetic field around it',vb:[340,180],anim:true,hold:1,
+  ctl:[{k:'i',type:'range',label:'Current through the coil',min:0,max:100,val:0,fmt:v=>(v/50).toFixed(1)+' A'}],
+  draw:(s,t)=>{const f=s.i/100;let c='M20 94H110';for(let i=0;i<7;i++)c+=`C${108+i*18} 52 ${132+i*18} 52 ${128+i*18} 94S${116+i*18} 122 ${128+i*18} 94`;c+='H320';let L='';for(let k=1;k<=4;k++){const o=Math.max(0,Math.min(1,f*4-k+1));L+=`<ellipse cx="174" cy="${94-14-k*12}" rx="${54+k*20}" ry="${6+k*9}" class="cfm thin cdash" style="opacity:${o};stroke-dashoffset:${-t*20}"/><ellipse cx="174" cy="${94+14+k*12}" rx="${54+k*20}" ry="${6+k*9}" class="cfm thin cdash" style="opacity:${o};stroke-dashoffset:${t*20}"/>`}
+    return{g:L+cD(c,'cl1')+cRun([[20,94],[108,94]],4,-t*f*.6)+cRun([[236,94],[320,94]],4,-t*f*.6),say:f<.05?'Just a coil of wire.':f<.7?'A magnetic field grows around it.':'More current, more field, more energy stored.',ok:f>=.7}}});
+
+SCENES.lctune=(el,done)=>lab(el,done,{alt:'A tuned circuit\'s response across the band with three stations on it',vb:[340,176],hold:.8,
+  ctl:[{k:'c',type:'range',label:'Turn the capacitor',min:0,max:1000,val:120}],
+  draw:s=>{const L=18,f0=3+s.c*.0085*1.35,X=f=>20+(f-3)*25,S=[[5,'talk radio'],[7.2,'your friend'],[11,'music']],R=f=>1/Math.sqrt(1+Math.pow(L*(f/f0-f0/f)*.75,2)),p=[];for(let f=3;f<=15;f+=.05)p.push([X(f),112-86*R(f)]);const hit=R(7.2)>.9;
+    return{g:cD('M20 112H320','cbr')+S.map((q,i)=>`<rect x="${X(q[0])-7}" y="${112-86*R(q[0])*.9}" width="14" height="${86*R(q[0])*.9}" class="cfl ${i===1?'g':'m'}"/>`+cT(X(q[0]),i===1?146:130,q[1],i===1?'tok':'crow mid')).join('')+cD(cPath(p),'cwv')+cT(X(f0),168,`resonant at ${f0.toFixed(1)} MHz`,'crow mid').replace(`x="${X(f0)}"`,`x="${Math.max(90,Math.min(250,X(f0)))}"`),say:hit?'Your friend comes through. The others are nearly gone.':'The circuit answers strongly at one frequency. Move it.',ok:hit}}});
+
+SCENES.diode=(el,done,{cfg:C})=>lab(el,done,{alt:'A diode in a circuit with a lamp',vb:[340,176],anim:true,hold:1.2,
+  ctl:[{k:'d',type:'seg',label:C.led?'The LED is':'The diode is',opts:[[0,'This way'],[1,'Turned around']],val:0}],
+  draw:(s,t)=>{const on=s.d,dir=on?1:-1,P=[[40,60],[40,34],[300,34],[300,134],[40,134],[40,60]];return{g:cD(cPath(P),'cwire2')+(on?cRun(P,16,t*.14,'cel hole'):'')+cBatt(40,84)+`<rect x="136" y="14" width="68" height="40" class="cpg"/><g transform="translate(170 34) scale(${dir} 1)">`+cD('M-34 0H-12M14 0H34','cwire2')+`<path d="M-12 -14L12 0L-12 14Z" class="cf6"/>`+cD('M14 -14V14','cl1 k5')+'</g>'+(C.led?(on?cD('M160 12L152 0M178 10L172 -2','cok')+`<circle cx="170" cy="34" r="30" class="cglow" style="opacity:.6"/>`:''):cLamp(300,84,on))+cT(170,74,on?'stripe end toward minus':'stripe end toward plus')+(C.led?cT(170,112,on?'lit':'dark',on?'tok':'tbad'):''),say:on?'Current flows. This is called the forward direction.':'Blocked. Nothing gets through.',ok:!!on}}});
+
+SCENES.gate=(el,done)=>lab(el,done,{alt:'A transistor: a small input controls a large current',vb:[340,190],anim:true,hold:1,
+  ctl:[{k:'g',type:'range',label:'Small signal on the gate',min:0,max:100,val:0,fmt:v=>(v/100*3).toFixed(1)+' V'}],
+  draw:(s,t)=>{const f=Math.max(0,Math.min(1,(s.g-35)/50)),P=[[230,12],[230,178]];return{g:cD('M230 12V178','cwire2 k5')+(f?cRun(P,9,t*f*.7,'cel',6):'')+`<circle cx="230" cy="92" r="36" class="cmet"/>`+cD('M230 56V74M230 110V128M218 74H230M218 110H230M216 68V116','cl1')+cD('M206 70V114M40 92H206','cl1')+cT(110,82,'gate')+cT(276,66,'drain','crow l')+cT(276,126,'source','crow l')+cLamp(230,26,f,14)+cBar(40,104,140,8,s.g/100,'')+cT(110,130,'tiny input')+cT(290,30,f?(f*5).toFixed(1)+' A':'0 A','cnum3'),say:!f?'Closed. Nothing passes from drain to source.':f<1?'Partly open. A small change here makes a big change there.':'Wide open. It works as a switch.',ok:f===1}}});
+
+SCENES.supply=(el,done)=>{const N=['Transformer','Rectifier','Filter capacitor','Regulator'];let k=0,ok=false;
+  el.innerHTML=`<svg class="cs" viewBox="0 0 340 180" role="img" aria-label="The voltage after each stage of a power supply"></svg><p class="csay" aria-live="polite"></p><div class="cchips">${[2,0,3,1].map(i=>`<button data-o="${i}">${N[i]}</button>`).join('')}</div>`;
+  const say=el.querySelector('.csay');say.textContent='This is what comes out of the wall. Bring the voltage down first.';
+  const T=['This is what comes out of the wall. Bring the voltage down first.','Lower, but still swinging both ways. Now make it go one way only.','All on the plus side, but bumpy. Smooth it out.','Nearly flat, with a little ripple. Hold it steady.','Flat, steady 13.8 volts. Your radio is happy.'];
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(+b.dataset.o===k){k++;b.disabled=true;say.textContent=T[k];if(k===4&&!ok){ok=true;done()}}else{say.textContent='Not yet. '+T[k];b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}});
+  return cLoop(t=>{const p=[];for(let x=0;x<=300;x+=2){const w=(x/300*3-t*.6)*2*Math.PI,s=Math.sin(w);let v;if(k===0)v=s*70;else if(k===1)v=s*24;else{const a=Math.abs(s)*24,ph=(((w/Math.PI)%1)+1)%1,dec=24*(1-.24*((ph+.5)%1));v=k===2?a:k===3?Math.max(a,dec):19}p.push([20+x,88-v])}
+    el.firstChild.innerHTML=cD('M20 88H320','cbr')+cT(20,12,k===0?'120 volts AC':k===1?'About 14 volts AC':k===2?'Varying DC':k===3?'Smoother DC':'13.8 volts DC','cnum2 l').replace('y="12"','y="172"')+cD(cPath(p),k===4?'cok':'cwv')+cT(334,82,'+','crow e')+cT(334,104,'−','crow e')})};
+
+SCENES.shield=(el,done)=>lab(el,done,{alt:'A wire near a noisy source, with and without a shield',vb:[340,160],anim:true,hold:1.2,
+  ctl:[{k:'s',type:'seg',label:'Your microphone cable',opts:[[0,'Plain wire'],[1,'Shielded']],val:0}],
+  draw:(s,t)=>{let g='';for(let i=0;i<4;i++){const y=((t*40+i*16)%64);g+=`<path d="M150 ${20+y}q20 8 40 0" class="ring" style="opacity:${s.s&&y>42?0:1-y/80}"/>`}const p=[];for(let x=0;x<=300;x+=2)p.push([20+x,134-11*Math.sin(x/13-t*4)-(s.s?0:(Math.sin(x*1.7+t*50)+Math.sin(x*2.9))*5)]);return{g:cI('psu',170,34)+g.replace(/M150 /g,'M150 ')+(s.s?`<rect x="30" y="82" width="280" height="18" rx="9" class="cshd"/>`:'')+cD('M20 91H320','cwire2')+cD(cPath(p),s.s?'cok':'cbd')+cT(216,24,'noisy adapter','crow l'),say:s.s?'The metal braid catches the noise and carries it to ground.':'The wire acts like an antenna and picks up the buzz.',ok:!!s.s}}});
+
+/* ---- Unit 7: inside the radio ---- */
+SCENES.mixer=(el,done)=>lab(el,done,{alt:'Two frequencies going into a mixer and one coming out',vb:[340,170],hold:.8,
+  ctl:[{k:'o',type:'range',label:'Oscillator inside the box',min:90,max:130,val:92,fmt:v=>v+' MHz'}],
+  draw:s=>{const f=28+s.o,ok=s.o===116;return{g:cD('M92 62H140M200 62H248M170 92V120','cwire2')+`<circle cx="170" cy="62" r="30" class="cmet"/>`+cD('M150 42L190 82M190 42L150 82','cl1')+cT(48,58,'28','cnum2')+cT(48,78,'MHz from your radio').replace('x="48"','x="70"')+cT(292,58,f,'cnum2'+(ok?' g':''))+cT(284,78,'MHz to the antenna')+cT(170,146,s.o+' MHz','cnum3')+cT(170,164,'oscillator')+cT(170,22,'mixer'),say:ok?'28 + 116 = 144. You are on the 2 meter band.':f>148?'Past the top of the 2 meter band.':`28 + ${s.o} = ${f}. Not the bottom of 2 meters yet.`,ok}}});
+
+SCENES.pickout=(el,done)=>lab(el,done,{alt:'Three stations close together, with a receiver filter over them',vb:[340,170],anim:true,hold:1,
+  ctl:[{k:'g',type:'range',label:'Sensitivity: how faint a signal it can hear',min:0,max:100,val:20},{k:'w',type:'range',label:'Selectivity: how well it shuts out the neighbors',min:0,max:100,val:10}],
+  draw:(s,t)=>{const w=130-s.w*1.1,fl=112-s.g*.86*.1,noise=70-s.g*.62,S=[[80,74],[170,30],[262,82]],In=S.map(q=>Math.abs(q[0]-170)<w),p=[];for(let x=20;x<=320;x+=2)p.push([x,122-noise*.0-Math.random()*noise*.12-noise*.5]);const hear=noise*.62<30,only=w<62,ok=hear&&only;
+    return{g:`<rect x="${Math.max(12,170-w)}" y="16" width="${Math.min(316,2*w)}" height="106" rx="8" class="cwin"/>`+S.map((q,i)=>`<path d="M${q[0]-14} 122L${q[0]} ${122-q[1]}L${q[0]+14} 122Z" class="cfl ${i===1?'g':'m'}" style="opacity:${In[i]?1:.3}"/>`).join('')+cD(cPath(p),'cbd')+cD('M12 122H328','cbr')+cT(170,140,'the faint one you want')+cT(170,162,ok?'You hear: just them':!hear&&!only?'You hear: noise and neighbors':!hear?'You hear: noise':'You hear: all three at once',ok?'tok':'tbad'),say:ok?'Faint, but alone and above the noise.':!hear?'The faint station is buried under the receiver\'s own noise.':'You can hear it, but the neighbors are talking over it.',ok}}});
+
+SCENES.capture=(el,done)=>lab(el,done,{alt:'Two stations sending on the same frequency',vb:[340,170],anim:true,hold:1.4,
+  ctl:[{k:'m',type:'seg',label:'Everyone is using',opts:[['f','FM'],['s','SSB']],val:'f'},{k:'p',type:'range',label:'Strength of the second station',min:5,max:100,val:40}],
+  draw:(s,t)=>{const b=s.p/100,a=.6,F=s.m==='f',win=a>b,A=.6,p=[];for(let x=0;x<=300;x+=2){const u=Math.sin(x/22-t*3),v=Math.sin(x/7.5-t*5);p.push([20+x,112-20*(F?(win?u:v):(u*a+v*b)/(a+b)*1.2)])}return{g:cI('ht',50,72)+cI('ht',290,72)+cT(50,88,'Ann')+cT(290,88,'Ben')+cBar(78,40,70,10,a,'')+cBar(192,40,70,10,b,'r')+cT(170,28,'signal strength at your radio')+cD(cPath(p),F?'cwv':'cbd')+cT(170,158,F?`You hear ${win?'Ann':'Ben'} only`:'You hear both at once','tok'),say:F?(win?'FM locks onto the strongest signal. You have no idea Ben is there.':'Now Ben is stronger, so Ann vanished completely.'):'Jumbled, but you can tell that two people are calling.',ok:F&&!win}}});
+
+SCENES.sideband=(el,done)=>lab(el,done,{alt:'An AM signal seen as frequencies: a carrier and two matching sidebands',vb:[340,160],hold:.8,
+  ctl:[{k:'c',type:'seg',label:'Carrier',opts:[[1,'Keep'],[0,'Remove']],val:1},{k:'l',type:'seg',label:'Lower side',opts:[[1,'Keep'],[0,'Remove']],val:1}],
+  draw:s=>{let L='',U='';for(let i=1;i<=12;i++){const h=12+36*Math.abs(Math.sin(i*1.3+.6))*(1-i/18);L+=`M${170-i*8} 110V${110-h}`;U+=`M${170+i*8} 110V${110-h}`}const ok=!s.c&&!s.l;return{g:cD('M20 110H320','cbr')+(s.l?cD(L,'cwv k4'):'')+cD(U,ok?'cok k4':'cwv k4')+(s.c?cD('M170 110V16','cbd k5'):'')+cT(118,130,'lower')+cT(222,130,'upper')+(s.c?cT(170,130,'carrier','crow mid').replace('y="130"','y="148"'):'')+cT(300,30,ok?'3 kHz':s.l?'6 kHz':'3 kHz','cnum3')+cT(300,46,'wide'),say:ok?'Only the upper side is left. Same voice, half the width, all the power in it.':s.c?'The carrier uses most of the power and says nothing.':s.l?'The two sides are mirror images. You only need one.':'',ok}}});
+
+SCENES.widths=(el,done)=>lab(el,done,{alt:'Four signals drawn at their true widths',vb:[340,184],hold:.6,
+  ctl:[{k:'z',type:'range',label:'Zoom out',min:0,max:1000,val:0}],
+  draw:s=>{const W=600*Math.pow(16000,s.z/1000),S=[['Morse (CW)',150,'150 Hz'],['SSB voice',3000,'3 kHz'],['FM voice',15000,'10 to 15 kHz'],['Fast-scan TV',6e6,'6 MHz']],fit=S[3][1]<W;const f=v=>v>=1e6?(v/1e6).toFixed(1)+' MHz':v>=1e3?(v/1e3).toFixed(v<1e4?1:0)+' kHz':Math.round(v)+' Hz';
+    return{g:S.map((q,i)=>{const w=q[1]/W*320,y=22+i*38;return`<rect x="10" y="${y}" width="${Math.max(1.5,Math.min(330,w))}" height="16" class="cfl ${['r','g','','m'][i]}"/>`+cT(10,y-5,q[0],'crow l')+cT(330,y-5,w>330?'wider than the screen':q[2],'crow e')}).join('')+cD('M10 168H330M10 163V173M330 163V173','cbr')+cT(170,182,'this screen shows '+f(W)),say:fit?'The TV signal finally fits. Now the voice signals are too thin to see.':W>16000?'All the voices fit. TV still runs off the edge.':W>3300?'SSB fits. FM needs about four times as much room.':'Only Morse fits so far.',ok:fit}}});
+
+SCENES.rit=(el,done)=>{let osc,gn,timer;const stopS=()=>{clearTimeout(timer);if(osc){try{osc.stop()}catch(e){}osc=null}};
+  const st=lab(el,done,{alt:'The pitch of a voice compared with normal',vb:[340,150],anim:true,hold:.9,
+  ctl:[{k:'r',type:'range',label:'RIT (clarifier)',min:-300,max:300,step:10,val:0,fmt:v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+' Hz'}],
+  on:(k,s)=>{const A=audioCtx();if(!A)return;if(!osc){osc=A.createOscillator();gn=A.createGain();osc.type='triangle';gn.gain.value=.05;osc.connect(gn).connect(A.destination);osc.start()}osc.frequency.value=220+(180-s.r)*1.1+40;clearTimeout(timer);timer=setTimeout(stopS,350)},
+  draw:(s,t)=>{const e=180-s.r,ok=Math.abs(e)<=20,k=1/(26-Math.max(-140,Math.min(200,e))*.09),p=[];for(let x=0;x<=300;x+=1.5)p.push([20+x,62-28*Math.sin(x*k*2-t*6)*(.6+.4*Math.sin(x/40-t*2))]);return{g:cD(cPath(p),ok?'cok':'cwv')+cT(170,118,ok?'Natural voice':e>0?'Squeaky, like a cartoon mouse':'Deep and slow, like a monster',ok?'tok':'tbad')+cT(170,142,'your transmit frequency: unchanged'),say:ok?'There they are. You moved only your receiver.':'Their voice is off by a little. Shift your receiver.',ok}}});return()=>{stopS();st()}};
+
+SCENES.filt=(el,done)=>lab(el,done,{alt:'A voice signal inside a receiver filter with noise all around',vb:[340,166],anim:true,hold:.9,
+  ctl:[{k:'w',type:'seg',label:'Filter width',opts:[[500,'500'],[1000,'1000'],[2400,'2400'],[5000,'5000']],val:5000}],
+  draw:s=>{const X=.05,c=170,w=s.w*X,v=2400*X;let n='',h='';for(let x=20;x<=320;x+=4){n+=`M${x} 112v${-6-Math.random()*14}`}for(let i=0;i<=v;i+=6)h+=`M${c-v/2+i} 112V${112-22-50*Math.abs(Math.sin(i*.9+1))}`;return{g:cD(n,'cbad thin')+cD(h,'cwv k4')+`<rect x="${c-w/2}" y="16" width="${w}" height="96" rx="4" class="cwin"/>`+cD('M20 112H320','cbr')+cT(170,130,'voice, 2400 Hz wide')+cT(170,156,s.w===2400?'Whole voice, least noise':s.w>2400?'Whole voice plus extra noise':'Quiet, but the voice is chopped off',s.w===2400?'tok':'tbad'),say:s.w===2400?'The filter fits the signal like a glove.':s.w>2400?'Everything in the window gets in, including noise the voice doesn\'t need.':'Fine for Morse. Useless for speech.',ok:s.w===2400}}});
+
+SCENES.arq=(el,done)=>{const M=['MEET','AT','NOON'];return lab(el,done,{alt:'Packets crossing a noisy path',vb:[340,186],anim:true,hold:.6,
+  ctl:[{k:'go',type:'btn',label:'Send the message'}],
+  draw:(s,t)=>{const a=s.go?(t-s.goAt)*.8:0,E=[[0,0,1,'ok'],[1.2,1,1,'bad'],[2.4,1,-1,'ask'],[3.6,1,1,'ok'],[4.8,2,1,'ok']],got=[];let g=cI('pc',38,96,'You')+cI('pc',302,96,'Friend')+cD('M160 30l12 14l-10 6l14 18','cbad'),say='';E.forEach(e=>{const u=a-e[0];if(u>=1){if(e[3]==='ok')got.push(M[e[1]])}else if(u>0){const x=e[2]>0?72+190*u:262-190*u,hurt=e[3]==='bad'&&u>.5;g+=`<rect x="${x-26}" y="60" width="58" height="24" rx="5" class="cfl ${e[3]==='ask'?'m':hurt?'r':''}"/><text x="${x+3}" y="77" class="cslt">${e[3]==='ask'?'Again?':hurt?'A#':M[e[1]]}</text>`}});
+    say=!s.go?'Three packets, one noisy path.':a<1.8?'Each packet carries a check number.':a<2.4?'That one got damaged. The numbers don\'t match.':a<3.6?'The receiver asks for it again.':a<5.8?'Second try, clean.':'Every word arrived.';
+    return{g:g+cT(170,146,got.join(' ')||'…','cnum2')+cT(170,170,'received'),say,ok:a>5.8}}})};
+
+SCENES.weak=(el,done)=>lab(el,done,{alt:'Noise level compared with what voice and FT8 can handle',vb:[340,170],anim:true,hold:1,
+  ctl:[{k:'n',type:'range',label:'Noise compared with the signal',min:0,max:100,val:10}],
+  draw:(s,t)=>{const n=s.n/100,v=n<.3,m=n<.55,f=n<.85,p=[];for(let x=0;x<=300;x+=2)p.push([20+x,42-14*Math.sin(x/11-t*4)*(1-n*.6)-(Math.random()-.5)*n*62]);const R=(y,l,on,a,b)=>cT(20,y,l,'crow l')+cT(320,y,on?a:b,on?'tok e':'tbad e');return{g:cD(cPath(p),'cwv')+R(104,'Voice',v,'"See you Tuesday"','nothing but hiss')+R(130,'Morse, by ear',m,'KF1ABC DE W1DNA','too faint')+R(156,'FT8, by computer',f,'KF1ABC W1DNA FN42','lost'),say:f?(v?'Everyone gets through.':m?'Voices are gone. Morse and FT8 hang on.':'Your ear hears only hiss. The computer still reads it.'):'Too much, even for FT8.',ok:f&&!m}}});
+
+SCENES.paddles=(el,done,{cfg:C})=>{const W=C.word,D=Object.fromEntries(Object.entries(MORSE).map(e=>[e[1],e[0]]));let cur='',i=0,tm,ok=false;
+  el.innerHTML=`<div class="cmors"></div><div class="cdisp"><b class="ck"></b><span class="csy"></span></div><div class="cseg cpd" style="--n:2"><button data-e=".">dit<b>·</b></button><button data-e="-">dah<b>–</b></button></div><p class="csay" aria-live="polite">Tap the pattern shown. Pause between letters.</p>`;
+  const q=s=>el.querySelector(s),pretty=s=>s.replace(/\./g,'· ').replace(/-/g,'– ').trim(),show=()=>{q('.cmors').innerHTML=[...W].map((c,j)=>`<p class="${j<i?'dn':j===i?'nx':''}"><b>${c}</b><span>${pretty(MORSE[c])}</span></p>`).join('');q('.ck').textContent=W.slice(0,i)||'\u00a0';q('.csy').textContent=pretty(cur)||'\u00a0'};
+  const beep=ms=>{const A=audioCtx();if(!A)return;const o=A.createOscillator(),g=A.createGain(),t=A.currentTime;o.frequency.value=650;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.005);g.gain.setValueAtTime(.12,t+ms/1000-.005);g.gain.linearRampToValueAtTime(0,t+ms/1000);o.connect(g).connect(A.destination);o.start(t);o.stop(t+ms/1000+.01)};
+  el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{if(i>=W.length){return}clearTimeout(tm);cur+=b.dataset.e;beep(b.dataset.e==='.'?80:240);show();tm=setTimeout(()=>{const c=D[cur];if(cur===MORSE[W[i]]){i++;q('.csay').textContent=i<W.length?`That's ${W[i-1]}. Now ${W[i]}.`:C.end;if(i===W.length&&!ok){ok=true;done()}}else q('.csay').textContent=`${c?`That was ${c}.`:'Not a letter.'} Try ${W[i]} again.`;cur='';show()},650)});show();return()=>clearTimeout(tm)};
+
+/* ---- Unit 8: antennas and feed lines ---- */
+SCENES.antlen=(el,done)=>lab(el,done,{alt:'A whip antenna and the frequency it responds to best',vb:[340,180],hold:.7,
+  ctl:[{k:'l',type:'range',label:'Length',min:12,max:32,step:.25,val:28,fmt:v=>v.toFixed(1)+' in'}],
+  draw:s=>{const f=2808/s.l,X=q=>120+(q-85)*1.35,p=[],ok=Math.abs(s.l-19.25)<=.4;for(let q=85;q<=240;q+=1)p.push([X(q),126-88/Math.sqrt(1+Math.pow((q/f-f/q)*11,2))]);return{g:cD(`M48 152V${152-s.l*4.2}`,ok?'cok k5':'cl1 k5')+`<rect x="28" y="150" width="40" height="10" rx="3" class="cf1"/>`+cD(`M76 152V${152-s.l*4.2}M71 152H81M71 ${152-s.l*4.2}H81`,'cbr')+cD('M112 126H330','cbr')+cD(cPath(p),'cwv')+cD(`M${X(146)} 40V126`,'cndl')+cT(X(146),32,'146 MHz','cnum3')+cT(X(146),144,'2 meter band')+cT(Math.max(150,Math.min(300,X(f))),172,`best at ${Math.round(f)} MHz`,ok?'tok':'tbad'),say:ok?'About 19 inches. It is in tune with the 2 meter band.':f<146?'Too long, so it likes a lower frequency.':'Too short, so it likes a higher frequency.',ok}}});
+
+SCENES.aim=(el,done)=>lab(el,done,{alt:'A dipole seen from above with its pattern, and a friend to the east',vb:[340,190],hold:.7,
+  ctl:[{k:'a',type:'range',label:'Turn the wire',min:0,max:180,step:2,val:8}],
+  draw:s=>{const a=s.a*Math.PI/180,p=[],g=Math.abs(Math.sin(a));for(let t=0;t<=360;t+=4){const q=t*Math.PI/180,r=74*Math.pow(Math.sin(q-a+0),2);p.push([110+r*Math.cos(q),92-r*Math.sin(q)])}const k=Math.pow(g,2),ux=Math.cos(a),uy=-Math.sin(a);
+    return{g:`<path d="${cPath(p)}Z" class="clobe"/>`+cD(`M${110-44*ux} ${92-44*uy}L${110+44*ux} ${92+44*uy}`,'cl1 k5')+`<circle cx="110" cy="92" r="5" class="cdot"/>`+cI('house',290,104,'Friend')+cD('M196 92H256','cgrid')+cBar(232,140,96,12,k,k>.9?'g':'')+cT(280,170,'signal at their end')+cT(110,186,'seen from above'),say:k>.9?'The side of the wire faces your friend. Strongest there.':k<.15?'The end of the wire points at your friend. Almost nothing.':'Better as the side of the wire turns to face them.',ok:k>.95}}});
+
+SCENES.polar=(el,done)=>lab(el,done,{alt:'Two antennas, one vertical and one that you can tilt',vb:[340,170],anim:true,hold:.8,
+  ctl:[{k:'a',type:'range',label:'Tilt your antenna',min:0,max:90,val:90,fmt:v=>v<6?'vertical':v>84?'horizontal':v+'°'}],
+  draw:(s,t)=>{const a=s.a*Math.PI/180,k=Math.pow(Math.cos(a),2),A=(x,q)=>cD(`M${x-36*Math.sin(q)} ${70-36*Math.cos(q)}L${x+36*Math.sin(q)} ${70+36*Math.cos(q)}`,'cl1 k5')+`<circle cx="${x}" cy="70" r="4" class="cdot"/>`;let g='';for(let i=0;i<8;i++){const x=92+((i*22+t*50)%176),h=20*Math.sin(x/14);g+=cD(`M${x} 70L${x+h*Math.sin(a)*.8} ${70-h*Math.cos(a)}`,'cfe')}
+    return{g:A(48,a)+A(292,0)+g+cT(48,128,'You')+cT(292,128,'Repeater')+cBar(110,142,120,12,Math.max(.03,k),k>.9?'g':k<.2?'r':'')+cT(170,168,'signal received'),say:k>.9?'Both upright. Full signal.':k<.15?'One upright, one flat. Most of the signal is lost.':'Closer.',ok:k>.96}}});
+
+SCENES.beam=(el,done)=>{const G={d:[.18,'Rubber duck','Short and handy, but it wastes most of your power as heat.'],q:[.42,'Quarter wave','A full size whip. Same signal all around.'],f:[.55,'5/8 wave','Squeezes the signal lower, toward the horizon. A bit more gain.'],y:[1,'Yagi beam','Nearly everything goes one way. Now aim it.']};
+  return lab(el,done,{alt:'An antenna pattern seen from above with a friend in the distance',vb:[340,190],hold:.7,
+  ctl:[{k:'t',type:'seg',label:'Antenna',opts:[['d','Rubber duck'],['q','1/4 wave'],['f','5/8 wave'],['y','Yagi']],val:'d'},{k:'h',type:'range',label:'Point it',min:0,max:360,step:3,val:210}],
+  draw:s=>{const Y=s.t==='y',h=s.h*Math.PI/180,P=q=>Y?Math.pow(Math.max(0,Math.cos((q-h)/1)),5)*1+.06:G[s.t][0],p=[];for(let i=0;i<=360;i+=4){const q=i*Math.PI/180,r=88*P(q);p.push([100+r*Math.cos(q),92-r*Math.sin(q)])}const k=P(0)/1.06,ux=Math.cos(h),uy=-Math.sin(h);
+    let a=`<circle cx="100" cy="92" r="5" class="cdot"/>`;if(Y){a+=cD(`M${100-26*ux} ${92-26*uy}L${100+26*ux} ${92+26*uy}`,'cl1');[[-24,20],[0,17],[22,14]].forEach(e=>{const x=100+e[0]*ux,y=92+e[0]*uy;a+=cD(`M${x-e[1]*uy} ${y+e[1]*ux}L${x+e[1]*uy} ${y-e[1]*ux}`,'cl1')})}
+    return{g:`<path d="${cPath(p)}Z" class="clobe"/>`+a+cI('house',296,104,'Friend')+cBar(236,140,96,12,k,k>.9?'g':'')+cT(284,170,'signal at their end'),say:Y&&k>.9?'Right on target.':G[s.t][2],ok:Y&&k>.9}}})};
+
+SCENES.loss=(el,done)=>{const C={a:[4.9,'RG-58'],b:[2.1,'RG-213'],c:[.75,'Hardline']};return lab(el,done,{alt:'Power leaving the radio and power reaching the antenna',vb:[340,176],hold:.7,
+  ctl:[{k:'c',type:'seg',label:'Cable, 50 feet of it',opts:[['a','Thin RG-58'],['b','Thick RG-213'],['c','Hardline']],val:'a'},{k:'f',type:'seg',label:'Frequency',opts:[[28,'28 MHz'],[146,'146 MHz'],[446,'446 MHz']],val:28}],
+  draw:s=>{const d=C[s.c][0]*.5*Math.sqrt(s.f/100),w=50*Math.pow(10,-d/10),ok=s.f===446&&w>=40,th={a:7,b:13,c:20}[s.c];return{g:cI('rig',34,84,'50 W in')+cI('ant',306,86,'')+`<rect x="66" y="${66-th/2}" width="208" height="${th}" rx="${th/2}" class="cshd"/>`+cT(170,22,`${(50-w).toFixed(0)} W lost as heat`,w<30?'tbad':'crow mid')+[0,1,2,3,4].map(i=>cD(`M${90+i*40} ${56-th/2}q4 -5 0 -10t0 -10`,'cbd thin').replace('/>',` style="opacity:${Math.min(1,(50-w)/34)}"/>`)).join('')+cBar(66,112,208,16,w/50,ok?'g':'')+cT(170,152,w.toFixed(0)+' watts reach the antenna','cnum3')+cT(170,170,`${d.toFixed(1)} dB lost (typical)`),say:ok?'Even at 446 MHz, most of it arrives.':s.f===446?'At high frequencies this cable eats your power.':s.f===146?'More loss than at 28 MHz, with the same cable.':'At 28 MHz the cable hardly matters.',ok}}})};
+
+SCENES.swr=(el,done)=>lab(el,done,{alt:'Power going forward to the antenna and power reflected back',vb:[340,190],anim:true,hold:1,
+  ctl:[{k:'z',type:'range',label:'Impedance of the antenna',min:10,max:200,step:5,val:200,fmt:v=>v+' Ω'}],
+  draw:(s,t)=>{const r=Math.max(s.z/50,50/s.z),g2=Math.pow((r-1)/(r+1),2),fold=r<=2?1:Math.max(.25,2/r),F=50*fold,B=F*g2,W=(y,dir,A,c)=>{const p=[];for(let x=70;x<=270;x+=2)p.push([x,y-A*Math.sin(x/9-dir*t*7)]);return cD(cPath(p),c)};
+    return{g:cI('rig',34,84,'50 Ω radio')+cI('ant',308,86,'')+cT(300,102,s.z+' Ω')+W(44,1,12,'cwv')+W(76,-1,12*Math.sqrt(g2),'cbd')+cT(170,22,`${F.toFixed(0)} W forward`)+cT(170,106,`${B<.5?0:B.toFixed(0)} W reflected`)+cT(170,158,(r<1.05?'1':r.toFixed(1).replace('.0',''))+' : 1','cbig')+cT(170,180,'SWR'),say:r<1.05?'A perfect match. Nothing comes back.':r>2?'A bad match. The radio has turned its power down to protect itself.':'Close enough to use.',ok:r<1.05}}});
+
+SCENES.dummy=(el,done)=>{const seen=new Set();return lab(el,done,{alt:'A radio connected to an antenna or a dummy load',vb:[340,170],anim:true,hold:1.2,
+  ctl:[{k:'w',type:'seg',label:'Connect the radio to',opts:[['a','The antenna'],['d','The dummy load']],val:'a'},{k:'go',type:'btn',label:'Transmit a test'}],
+  on:(k,s)=>{if(k==='go')seen.add(s.w);else s.go=0},
+  draw:(s,t)=>{const on=s.go&&t-s.goAt<3.5,A=s.w==='a',u=on?Math.min(1,(t-s.goAt)/2):0;let r='';if(on&&A)for(let i=0;i<4;i++){const q=((t*50+i*26)%104);r+=`<circle cx="262" cy="56" r="${q}" class="ring" style="opacity:${1-q/104}"/>`}let fins='';for(let i=0;i<6;i++)fins+=`M${238+i*10} 76V124`;return{g:r+cI('rig',60,124,'Radio')+cD('M88 110H'+(A?'262':'232'),'cwire2')+(A?cI('ant',262,124,'Antenna'):`<rect x="232" y="82" width="62" height="36" rx="3" class="cf1"/><rect x="232" y="82" width="62" height="36" rx="3" class="cfl r" style="opacity:${u*.85}"/>`+cD(fins,'cl1')+cT(262,140,'Dummy load')),say:!s.go?'':A?'Everyone on the frequency just heard your test.':'The power turns into heat. Nobody hears a thing.',ok:s.w==='d'&&seen.has('d')&&s.go>0}}})};
+
+/* ---- Unit 9: how signals travel ---- */
+SCENES.horizon=(el,done)=>lab(el,done,{alt:'An antenna on a curved Earth, with the distance to the horizon',vb:[340,180],hold:.8,
+  ctl:[{k:'h',type:'range',label:'Antenna height',min:5,max:300,step:5,val:20,fmt:v=>v+' ft'}],
+  draw:s=>{const v=1.23*Math.sqrt(s.h),d=1.415*Math.sqrt(s.h),X=q=>40+q*11.6,Y=x=>126+Math.pow(x-40,2)*.00042,H=14+s.h*.24,ok=d>=20,e=[];for(let x=0;x<=340;x+=4)e.push([x,Y(x)]);const fx=X(20);
+    return{g:`<path d="${cPath(e)}L340 180L0 180Z" class="cland"/>`+cD(`M40 126V${126-H}`,'cl1 k5')+cD(`M40 ${126-H}Q${(40+X(d))/2} ${(126-H+Y(X(d)))/2-7} ${X(d)} ${Y(X(d))}`,ok?'cok':'cwv')+cD(`M40 ${126-H}L${X(v)} ${Y(X(v))}`,'cbad cdash')+`<g transform="translate(${fx} ${Y(fx)}) scale(.55)">${ICON.house}</g>`+cT(fx,Y(fx)+18,'Friend, 20 miles')+cT(170,18,`you can see ${v.toFixed(0)} miles, radio reaches ${d.toFixed(0)}`,ok?'tok':'tbad'),say:ok?'High enough. The signal reaches a little past what you could see.':'Your friend is below the horizon.',ok}}});
+
+SCENES.fade=(el,done)=>lab(el,done,{alt:'Two copies of a signal and their sum at your antenna',vb:[340,190],hold:.8,
+  ctl:[{k:'x',type:'range',label:'Move your antenna',min:0,max:60,val:0,fmt:v=>v+' in'}],
+  draw:s=>{const ph=2*Math.PI*2*s.x/80+.5,A=[],B=[],C=[];for(let x=0;x<=200;x+=2){const a=Math.sin(x/12),b=.9*Math.sin(x/12+ph);A.push([14+x,30-11*a]);B.push([14+x,76-11*b]);C.push([14+x,136-13*(a+b)])}const k=Math.sqrt(1+.81+1.8*Math.cos(ph))/1.9,dead=k<.16;
+    return{g:cT(14,14,'straight to you','crow l')+cD(cPath(A),'cwv')+cT(14,60,'bounced off a building','crow l')+cD(cPath(B),'cwv')+cT(14,108,'what you receive','crow l')+cD(cPath(C),dead?'cbd':'cok')+cBar(252,20,28,140,1,'').replace(/<rect[^>]*cfl[^>]*>/,'')+`<rect x="252" y="${20+140*(1-k)}" width="28" height="${140*k}" class="cfl ${dead?'r':k>.7?'g':''}"/>`+cT(266,178,'signal'),say:dead?'The peaks of one land on the dips of the other. They cancel.':k>.85?'The two copies line up and help each other.':'Partly in step.',ok:dead}}});
+
+SCENES.sky=(el,done)=>lab(el,done,{alt:'A signal heading up to the ionosphere',vb:[340,190],anim:true,hold:1.2,
+  ctl:[{k:'f',type:'seg',label:'Band',opts:[[7,'40 m'],[28,'10 m'],[146,'2 m'],[446,'70 cm']],val:446},{k:'s',type:'seg',label:'The sun is',opts:[[0,'Quiet'],[1,'Covered in sunspots']],val:0}],
+  draw:(s,t)=>{const back=s.f<(s.s?38:24),e=[],i=[];for(let x=0;x<=340;x+=5){const c=Math.pow(x-170,2)*.0009;e.push([x,150+c]);i.push([x,42+c*.75])}const P=back?[[40,165],[170,44],[300,165]]:[[40,165],[205,10]],L=back?355:226,o=(t*110)%L,W=[];let d=0;for(let k=1;k<P.length;k++){const a=P[k-1],b=P[k],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let q=0;q<=l;q+=2){const w=3.5*Math.sin((d+q-t*70)/4);W.push([a[0]+(b[0]-a[0])*q/l+(b[1]-a[1])/l*w,a[1]+(b[1]-a[1])*q/l-(b[0]-a[0])/l*w])}d+=l}
+    return{g:`<path d="${cPath(e)}L340 190L0 190Z" class="cland"/>`+cD(cPath(i),'ciono'+(s.s?' on':''))+cT(332,30,'ionosphere','crow e')+`<circle cx="24" cy="20" r="${s.s?15:11}" class="clamp" style="stroke:none"/>`+cD(cPath(W),back?'cok':'cwv')+cT(40,184,'You')+cT(284,184,'2,000 miles away'),say:back?(s.f===28?'Ten meters is open. Your Technician voice section just crossed the country.':'HF bends back down, far away. That is how it goes around the world.'):s.f===28?'The layer is too thin today. It slips through.':'Straight through and into space.',ok:s.f===28&&!!s.s}}});
+
+SCENES.duct=(el,done)=>lab(el,done,{alt:'Air layers above the ground and the path of a VHF signal',vb:[340,186],anim:true,hold:1.2,
+  ctl:[{k:'a',type:'seg',label:'The air above you',opts:[[0,'Normal: colder as you go up'],[1,'Upside down: a warm layer on top']],val:0}],
+  draw:(s,t)=>{const T=s.a?['cool','warm','cool, by the ground']:['coldest','colder','warm, by the ground'],C=s.a?['m','r','b']:['b','m','r'],p=[],y=x=>s.a?120-8*Math.cos((x-40)/30):128-(x-40)*.42;for(let x=40;x<=(s.a?312:300);x+=2)p.push([x,y(x)+3.5*Math.sin((x-t*70)/4)]);return{g:[0,1,2].map(i=>`<rect x="0" y="${14+i*46}" width="340" height="44" class="cair ${C[i]}"/>`+cT(8,(i===2&&s.a?146:30+i*46),T[i],'crow l')).join('')+`<rect x="0" y="152" width="340" height="16" class="cland"/>`+cD(cPath(p),s.a?'cok':'cwv')+cT(40,182,'You')+cT(300,182,'300 miles'),say:s.a?'The warm layer acts like a lid. The signal runs along underneath it.':'The signal leaves the Earth behind and is gone.',ok:!!s.a}}});
+
+/* ---- Unit 10: a safe station ---- */
+SCENES.batt=(el,done)=>lab(el,done,{alt:'A battery and how long it lasts',vb:[340,140],hold:.7,
+  ctl:[{k:'b',type:'seg',label:'Battery size',opts:[[7,'7 Ah'],[20,'20 Ah'],[100,'100 Ah']],val:7},{k:'i',type:'range',label:'Average current your radio draws',min:1,max:10,step:.5,val:4,fmt:v=>v+' A'}],
+  draw:s=>{const h=s.b/s.i,w={7:44,20:66,100:104}[s.b],ok=h>=10&&s.b===20;return{g:`<rect x="${66-w/2}" y="${100-w*.62}" width="${w}" height="${w*.62}" rx="4" class="cf1"/>`+cD(`M${66-w*.28} ${100-w*.62-5}v5M${66+w*.28} ${100-w*.62-5}v5`,'cl1 k5')+cT(66,122,s.b+' amp-hours')+cT(232,70,h.toFixed(h%1?1:0),'cbig')+cT(232,92,'hours')+cT(232,122,`${s.b} ÷ ${s.i}`,'cnum3'),say:ok?'That gets you through the day.':s.b===100?'Plenty, but it weighs 60 pounds. Try the 20.':s.b===7?'Too small for a full day. Try the next one up.':'Not ten hours yet. Transmit less.',ok}}});
+
+SCENES.drop=(el,done)=>{const R={18:[6.385,3],14:[2.525,6],10:[.999,11]};return lab(el,done,{alt:'A battery feeding a transmitting radio through a pair of wires',vb:[340,140],hold:.7,
+  ctl:[{k:'g',type:'seg',label:'Wire',opts:[[18,'Thin'],[14,'Medium'],[10,'Thick']],val:18},{k:'l',type:'range',label:'Length',min:3,max:25,val:20,fmt:v=>v+' ft'}],
+  draw:s=>{const d=12*2*s.l*R[s.g][0]/1000,v=13.8-d,ok=v>=13.3,x=300-(25-s.l)*5;return{g:cI('bat',40,84,'13.8 V')+cI('rig',x,84,'')+`<path d="M62 62H${x-26}M62 76H${x-26}" class="cwire2" style="stroke-width:${R[s.g][1]}"/>`+cT(x,104,v.toFixed(1)+' V','cnum2'+(ok?' g':' r')).replace('y="104"','y="112"')+cT(x,130,'at the radio')+cT((62+x-26)/2,46,'12 amps while you talk'),say:ok?'Nearly all of the voltage arrives.':`${d.toFixed(1)} volts lost in the wire. The radio may shut off when you talk.`,ok}}})};
+
+SCENES.fuse=(el,done)=>{const seen=new Set();return lab(el,done,{alt:'A fuse and a wire carrying too much current',vb:[340,170],anim:true,hold:.8,
+  ctl:[{k:'f',type:'seg',label:'Fuse installed',opts:[[5,'5 amp'],[20,'20 amp']],val:5},{k:'go',type:'btn',label:'Cause a short circuit'}],
+  on:(k,s)=>{if(k==='f')s.go=0},
+  draw:(s,t)=>{const a=s.go?Math.min(18,(t-s.goAt)*7):0,blown=s.go&&s.f===5&&a>=5,hot=s.f===20?Math.max(0,(a-8)/10):0;if(s.go&&(blown||hot>.95))seen.add(s.f);let fl='';if(hot>.6)for(let i=0;i<5;i++){const x=196+i*26,h=14+8*Math.sin(t*11+i*2);fl+=`<path d="M${x-7} 74Q${x-9} ${74-h*.6} ${x} ${74-h*1.7}Q${x+9} ${74-h*.6} ${x+7} 74Z" class="cflame"/>`}
+    return{g:cD('M10 80H60M130 80H330','cwire2 k5')+`<path d="M170 80H320" class="cwhot" style="opacity:${hot}"/>`+`<rect x="60" y="64" width="70" height="32" rx="8" class="cmet"/>`+(blown?cD('M66 80H84M106 80H124','cl1')+cD('M88 74l5 6l-5 6M102 74l-5 6l5 6','cbd'):cD('M66 80H124','cl1'))+fl+cT(95,56,s.f+' A fuse')+cT(245,112,'wire made for 8 amps')+cT(170,150,blown?'0 A':a.toFixed(0)+' A','cnum2'+(hot>.3?' r':'')),say:!s.go?(seen.size===1?'Now try the other fuse.':''):blown?'The fuse melted at 5 amps and cut the power. The wire is fine.':s.f===20&&hot>.6?'The fuse is happy with 18 amps. The wire is on fire.':'The current is climbing…',ok:seen.size===2}}})};
+
+SCENES.bolt=(el,done)=>{const P={a:[[92,18],[92,52],[150,52],[150,92],[200,92],[200,134]],l:[[92,18],[92,60],[118,76],[100,98],[82,80],[108,64],[150,100],[200,134]],s:[[92,18],[120,134]]};return lab(el,done,{alt:'A ground wire running from an antenna mast to a ground rod',vb:[340,176],anim:true,hold:1,
+  ctl:[{k:'r',type:'seg',label:'Run the ground wire',opts:[['a','With neat corners'],['l','With a loop'],['s','Short and straight']],val:'a'}],
+  draw:(s,t)=>{const p=P[s.r],ok=s.r==='s',u=(t*1.1)%1.6,e=p[p.length-1],J=[p[1],p[2]];let z='';if(!ok){const q=J[Math.floor(t*3)%2];z=cD(`M${q[0]} ${q[1]}l22 -8l-4 12l26 -4`,'cbolt')}return{g:`<rect x="0" y="134" width="340" height="42" class="cland"/>`+cD('M92 134V18','cl1')+cD('M250 134V70H320V134','cl1')+cT(285,126,'your house')+cD(cPath(p),'ccop')+cD(`M${e[0]} 134V166`,'cl1 k5')+cT(e[0]+10,160,'ground rod','crow l')+(u<1?cRun(p,1,u,'cspk',7):'')+cD('M92 18l-14 -14','cbolt')+z,say:ok?'Straight down and gone.':s.r==='a'?'Lightning doesn\'t like corners. It jumps off the wire at the bends.':'A loop acts like a coil and pushes back. The strike jumps across.',ok}}})};
+
+SCENES.fall=(el,done)=>lab(el,done,{alt:'A mast near a power line, and where it would land if it fell',vb:[340,190],anim:true,hold:1.6,
+  ctl:[{k:'d',type:'range',label:'Distance from the power line',min:10,max:80,val:25,fmt:v=>v+' ft'}],
+  draw:(s,t)=>{const S=3.3,px=316,mx=px-s.d*S,H=40*S,a=(0.5-0.5*Math.cos(Math.min(Math.PI,(t*1.1)%4.6)))*Math.PI/2,ly=70,tx=mx+H*Math.sin(a),ty=160-H*Math.cos(a);let m=1e9;for(let q=0;q<=90;q++){const b=q*Math.PI/180,X=mx+H*Math.sin(b),Y=160-H*Math.cos(b);for(let k=0;k<=10;k++){const x=mx+(X-mx)*k/10,y=160+(Y-160)*k/10;m=Math.min(m,Math.hypot(x-px,y-ly)/S)}}const c=s.d-40,ok=c>=10;
+    return{g:`<rect x="0" y="160" width="340" height="30" class="cland"/>`+`<rect x="${px-10*S}" y="44" width="${20*S}" height="116" rx="6" class="cbx"/>`+cD(`M${px} 160V54M${px-14} 62H${px+14}`,'cl1 k5')+cD(`M${mx} 160V${160-H}`,'cbad cdash')+cD(`M${mx} 160L${tx} ${ty}`,'cl1 k5')+cT(px-12,38,'10 ft zone')+cT(Math.max(44,mx),180,'40 ft mast'),say:ok?`Even flat on the ground it stays ${c} feet away.`:s.d<=40?'If it falls, it hits the line.':`It would land ${c} feet from the line. Too close.`,ok}}});
+
+SCENES.limits=(el,done)=>lab(el,done,{alt:'The exposure limit across frequency, dipping in the middle',vb:[340,186],hold:.8,
+  ctl:[{k:'f',type:'range',label:'Frequency',min:0,max:1000,val:60}],
+  draw:s=>{const f=1.8*Math.pow(1300/1.8,s.f/1000),L=q=>q<30?180/(q*q):q<300?.2:q/1500,X=q=>20+300*Math.log(q/1.8)/Math.log(1300/1.8),Y=v=>130-Math.log10(v/.1)*37,p=[];for(let i=0;i<=100;i++){const q=1.8*Math.pow(1300/1.8,i/100);p.push([X(q),Y(L(q))])}const low=f>=30&&f<300;
+    return{g:`<rect x="${X(30)}" y="14" width="${X(300)-X(30)}" height="124" class="cbx"/>`+cD(cPath(p),'cwv')+cD('M20 138H320','cbr')+[[3.5,'3.5'],[50,'50'],[440,'440'],[1200,'1200']].map(q=>cT(X(q[0]),156,q[1])).join('')+cT(20,12,'allowed exposure','crow l')+cD(`M${X(f)} 20V138`,'cndl')+`<circle cx="${X(f)}" cy="${Y(L(f))}" r="6" class="cdot"/>`+cT(170,180,(f<10?f.toFixed(1):Math.round(f))+' MHz','cnum3'),say:low?'The body soaks up the most energy here, so the limit is lowest.':f<30?'Long waves mostly pass you by. The limit is higher.':'Past the worst of it. The limit rises again.',ok:low}}});
+
+SCENES.duty=(el,done)=>lab(el,done,{alt:'A timeline of transmitting and listening, with the average',vb:[340,170],hold:.7,
+  ctl:[{k:'d',type:'range',label:'Share of the time you transmit',min:10,max:100,step:10,val:100,fmt:v=>v+'%'}],
+  draw:s=>{let g='';for(let i=0;i<6;i++)g+=`<rect x="${20+i*50}" y="26" width="48" height="44" class="cbk"/><rect x="${20+i*50}" y="26" width="${48*s.d/100}" height="44" class="cfl r"/>`;const y=70-44*s.d/100;return{g:g+cD(`M14 ${y}H326`,'cbr')+cT(20,16,'your transmitter over time','crow l')+cT(320,16,'line: average','crow e')+cT(92,116,s.d+'%','cnum2')+cT(92,136,'average exposure')+cT(248,116,(100/s.d).toFixed(100%s.d?1:0)+'×','cnum2'+(s.d===50?' g':''))+cT(248,136,'power density allowed')+cT(170,162,'duty cycle: '+s.d+'%',s.d===50?'tok':'tbad'),say:s.d===50?'Half the time, half the average. So twice the density is allowed.':s.d===100?'Transmitting nonstop. No break for anyone nearby.':'Less talking, lower average.',ok:s.d===50}}});
+
+SCENES.dose=(el,done)=>lab(el,done,{alt:'A person near an antenna, with exposure compared to the limit',vb:[340,170],anim:true,hold:.9,
+  ctl:[{k:'r',type:'range',label:'Distance from the antenna',min:3,max:40,val:5,fmt:v=>v+' ft'},{k:'p',type:'range',label:'Power',min:5,max:100,step:5,val:100,fmt:v=>v+' W'},{k:'d',type:'range',label:'Duty cycle',min:10,max:100,step:10,val:100,fmt:v=>v+'%'}],
+  draw:(s,t)=>{const x=60+s.r*6.4,k=(s.p*s.d/100)*1.64*2.56/(4*Math.PI*Math.pow(s.r*30.48,2))*1000/.2,ok=k<1;let r='';for(let i=0;i<5;i++){const q=(t*40+i*44)%220;r+=`<path d="M${50+q} ${70-q*.32}Q${50+q*1.18} 70 ${50+q} ${70+q*.32}" class="ring" style="opacity:${(1-q/220)*(.15+.85*s.p*s.d/10000)}"/>`}return{g:r+cI('ant',44,116,'')+cI('man',Math.min(312,x),116,'')+cBar(40,132,240,14,k/2,ok?'g':'r')+cD('M160 126V152','cbr')+cT(160,166,'the limit')+cT(286,144,k>=10?Math.round(k)+'×':k.toFixed(k<1?2:1)+'×','cnum3').replace('text-anchor','x').replace('x="286"','x="308"'),say:ok?'Under the limit.':'Over the limit. Move away, turn down, or talk less.',ok}}});
+
+/* ---- Unit 11: going further ---- */
+SCENES.doppler=(el,done)=>lab(el,done,{alt:'A satellite passing overhead while its frequency slides down',vb:[340,190],hold:.6,
+  ctl:[{k:'t',type:'range',label:'Follow the pass',min:-100,max:100,val:-100}],
+  draw:s=>{const u=s.t/100,x=170+u*140,y=30+Math.pow(u,2)*52,D=-3.3*Math.tanh(u*3.2),p=[];for(let q=-1;q<=1.001;q+=.04)p.push([170+q*140,150+Math.tanh(q*3.2)*22]);const ok=Math.abs(s.t)<=4;return{g:cD('M20 92Q170 -30 320 92','cgrid')+`<g transform="translate(${x} ${y+16}) scale(.6)">${ICON.sat}</g>`+cI('man',170,112,'')+cD(cPath(p),'cwv')+cD('M30 150H310','cgrid')+`<circle cx="${x}" cy="${150+Math.tanh(u*3.2)*22}" r="6" class="cdot"/>`+cT(316,132,(145.8+D/1000).toFixed(4)+' MHz','cnum3').replace('x="316"','x="282"')+cT(24,186,'coming toward you','crow l')+cT(316,186,'going away','crow e'),say:ok?'Directly overhead. For a moment, the frequency is exactly right.':u<0?`Coming closer. You hear it ${Math.abs(D).toFixed(1)} kHz high.`:`Moving away. You hear it ${Math.abs(D).toFixed(1)} kHz low.`,ok}}});
+
+SCENES.uplink=(el,done)=>lab(el,done,{alt:'The satellite\'s downlink with its beacon, your signal and other users',vb:[340,180],hold:.8,
+  ctl:[{k:'p',type:'range',label:'Your uplink power',min:1,max:100,val:92}],
+  draw:s=>{const m=s.p/100*88,b=42,o=[26,32,22].map(v=>v*Math.min(1,Math.max(.12,1.35-Math.max(0,m-b)/42))),ok=Math.abs(m-b)<5,B=(x,h,c,l)=>`<rect x="${x-15}" y="${124-h}" width="30" height="${h}" class="cfl ${c}"/>`+cT(x,142,l);return{g:cD('M20 124H320','cbr')+cD(`M20 ${124-b}H320`,'cbad cdash')+B(56,b,'m','beacon')+B(128,m,ok?'g':m>b?'r':'','you')+B(208,o[0],'','others')+B(250,o[1],'','').replace(/<text.*/,'')+B(292,o[2],'','').replace(/<text.*/,'')+cT(170,168,ok?'Level with the beacon':m>b?'Hogging the satellite':'Too weak',ok?'tok':'tbad'),say:ok?'You are heard, and so is everyone else.':m>b?'The satellite spends its power on you. The others sink.':'They can hardly hear you.',ok}}});
+
+SCENES.hunt=(el,done)=>{const T=[232,54],S={a:[56,150],b:[288,156]},F={};return lab(el,done,{alt:'A map with two listening spots and a hidden transmitter',vb:[340,200],hold:.4,
+  ctl:[{k:'s',type:'seg',label:'Stand at',opts:[['a','Spot A'],['b','Spot B']],val:'a'},{k:'h',type:'range',label:'Turn your antenna',min:0,max:360,step:2,val:180}],
+  draw:s=>{const p=S[s.s],b=Math.atan2(p[1]-T[1],T[0]-p[0]),h=s.h*Math.PI/180,k=Math.pow(Math.max(0,Math.cos(h-b)),3),hit=k>.985;if(hit)F[s.s]=1;const both=F.a&&F.b,L=q=>cD(`M${S[q][0]} ${S[q][1]}L${S[q][0]+(T[0]-S[q][0])*1.35} ${S[q][1]+(T[1]-S[q][1])*1.35}`,'cok cdash');
+    return{g:cD('M0 100Q90 80 150 120T340 96M96 0Q120 90 84 200','cgrid')+cD('M180 20h30v24h-30zM20 40h36v26h-36zM240 120h26v22h-26z','cgrid')+(F.a?L('a'):'')+(F.b?L('b'):'')+['a','b'].map(q=>`<circle cx="${S[q][0]}" cy="${S[q][1]}" r="9" class="${q===s.s?'cdot':'cf6'}"/>`+cT(S[q][0],S[q][1]+26,'Spot '+q.toUpperCase())).join('')+cD(`M${p[0]} ${p[1]}L${p[0]+58*Math.cos(h)} ${p[1]-58*Math.sin(h)}`,'cndl')+(both?`<circle cx="${T[0]}" cy="${T[1]}" r="12" class="cgp ok"/>`+cT(T[0]+18,T[1]+5,'Found it','tok l'):'')+cBar(112,184,116,10,k,hit?'g':''),say:both?'The two lines cross at one place.':hit?'Strongest here. The line is on the map. Now try the other spot.':F[s.s]?'You have this line. Go to the other spot.':'Turn until the signal is strongest.',ok:both}}})};
+/* One-off scenes for the Extra course, in unit order. Built like scenes-units.js; `cfg` options are noted above a scene that has them. */
+/* a sine from x0 to x1 around y: amplitude a, wavelength l, phase p (radians) */
+const xSin=(x0,x1,y,a,l,p=0,st=2)=>{const o=[];for(let x=x0;x<=x1;x+=st)o.push([x,y-(typeof a==='function'?a(x):a)*Math.sin((x-x0)/l*2*Math.PI+p)]);return cPath(o)};
+const xBox=(x,y,w,h,t,c='cpg')=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="7" class="${c}" style="stroke:var(--line);stroke-width:1.5"/>`+String(t).split('|').map((q,i,a)=>cT(x,y+5+(i-(a.length-1)/2)*15,q)).join('');
+const xN=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const xClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---- Unit 1: the last slices ---- */
+/* Put a signal as close to an edge as it can go. cfg {edge: kHz, w: width in kHz, side:'U'|'L', at:'lo'|'hi' = which end of the segment the edge is, start: dial, kHz from the edge, zone:[left name, right name]} */
+SCENES.xedge=(el,done,{cfg:C})=>{const u=C.side==='U'?1:-1,lo=C.at==='lo',f=v=>((C.edge+v)/1000).toFixed(4);return lab(el,done,{alt:'Your signal next to the edge of a segment',vb:[340,158],hold:.8,
+  ctl:[{k:'d',type:'range',label:'Your dial',min:-15,max:15,step:.1,val:C.start,fmt:v=>f(v)+' MHz'}],
+  draw:s=>{const X=v=>170+v*10,far=s.d+u*C.w,a=Math.min(s.d,far),b=Math.max(s.d,far),over=lo?a<-.001:b>.001,gap=lo?a:-b,ok=!over&&gap<.25;let h='';for(let i=0;i<=C.w+.01;i+=.2)h+=`M${X(s.d+u*i)} 96V${96-12-36*Math.abs(Math.sin(i*5.1+1))}`;
+    return{g:`<rect x="0" y="30" width="170" height="66" class="${lo?'cbx':'cbo'}"/><rect x="170" y="30" width="170" height="66" class="${lo?'cbo':'cbx'}"/>`+cT(8,24,C.zone[0],'crow l')+cT(332,24,C.zone[1],'crow e')+cD(h,(over?'cbd':'cok')+' thin')+cD('M0 96H340','cbr')+cD('M170 30V96','cbr')+cD(`M${X(s.d)} 90V110`,'cndl')+cT(xClamp(X(s.d),30,310),126,'your dial')+cT(170,152,`you cover ${f(a)} to ${f(b)}`),
+      say:over?'Part of your signal is over the line.':ok?'Right against the edge, and all of it is legal.':'Legal. You can get closer.',ok}}})};
+
+SCENES.xsixty=(el,done)=>lab(el,done,{alt:'One channel, 2.8 kHz wide, with a thin Morse signal in it',vb:[340,150],hold:.8,
+  ctl:[{k:'f',type:'range',label:'Your Morse signal',min:-18,max:18,val:-12,fmt:v=>(v>0?'+':v<0?'−':'')+(Math.abs(v)/10).toFixed(1)+' kHz'}],
+  draw:s=>{const X=v=>170+v*8,ok=s.f===0,out=Math.abs(s.f)>14;return{g:`<rect x="${X(-14)}" y="30" width="224" height="70" class="cbo"/>`+cD('M0 100H340','cbr')+cD('M170 30V100','cbad cdash')+cD(`M${X(s.f)} 100V40`,(ok?'cok':out?'cbd':'cwv')+' k5')+cT(170,22,'one channel, 2.8 kHz wide')+cT(170,120,'center')+cT(X(-14),120,'−1.4')+cT(X(14),120,'+1.4')+cT(170,146,ok?'Right in the middle':out?'Outside the channel':'Inside, but not where it belongs',ok?'tok':'tbad'),say:ok?'':'The rules name one exact spot.',ok}}});
+
+SCENES.xlfpow=(el,done)=>{const L={2200:[1,.002],630:[5,.01]},hit=new Set();return lab(el,done,{alt:'Transmitter power going into a poor antenna, and the little that is radiated',vb:[340,168],hold:.6,
+  ctl:[{k:'b',type:'seg',label:'Band',opts:[[2200,'2200 m'],[630,'630 m']],val:2200},{k:'p',type:'range',label:'Transmitter power',min:50,max:800,step:10,val:50,fmt:v=>v+' W'}],
+  draw:s=>{const l=L[s.b],e=s.p*l[1],r=e/l[0],ok=r>.985&&r<1.001,over=r>1.001;if(ok)hit.add(s.b);return{g:cT(12,22,'Into the antenna','crow l')+cBar(12,30,316,20,s.p/800,'')+cT(12,76,'Turned to heat','crow l')+cBar(12,84,316,20,s.p*(1-l[1])/800,'r')+cT(12,130,`Radiated: ${e.toFixed(1)} W EIRP`,'crow l')+cT(328,130,`limit ${l[0]} W`,'crow e')+cBar(12,138,316,20,r/1.4,over?'r':ok?'g':'')+cD(`M${12+316/1.4} 134V162`,'cndl'),say:over?'Too much is leaving the antenna.':ok?`${l[0]} watt${l[0]>1?'s':''} EIRP. That is the limit on ${s.b} meters. ${hit.size} of 2 bands done.`:'Legal, but there is room for more.',ok:hit.size===2}}})};
+
+SCENES.xutc=(el,done)=>lab(el,done,{alt:'A calendar of days since you sent the notice',vb:[340,150],hold:.8,
+  ctl:[{k:'d',type:'range',label:'Days since you told the UTC',min:0,max:40,val:3,fmt:v=>v}],
+  draw:s=>{let g='';for(let i=0;i<40;i++){const x=22+i%10*33,y=16+Math.floor(i/10)*31;g+=`<rect x="${x-13}" y="${y-11}" width="27" height="25" rx="5" class="${i<s.d?(i<30?'cfl m':'cfl g'):'cbk'}" style="opacity:${i<s.d?(i<30?.55:1):1}"/>`+cT(x,y+7,i+1)}return{g:g+cT(170,146,s.d>=30?'On the air':'Wait',s.d>=30?'tok':'tbad'),say:s.d<30?'They may still answer that you are too close to one of their lines.':s.d===30?'No answer. You may transmit.':'You could have started already.',ok:s.d===30}}});
+
+SCENES.xblame=(el,done)=>{const N=['You wrote it','Station B','Station C','Station D'],W=['The originating station. It put the message on the air.','It only passed the message on by itself.','It never saw the message. A computer forwarded it.','Last in the chain, but it did not start it.'];return lab(el,done,{alt:'Four stations passing a message along',vb:[340,140],anim:true,hold:.4,
+  ctl:[{k:'w',type:'seg',label:'Who is accountable first?',opts:[[0,'Station A'],[1,'B'],[2,'C'],[3,'D']],val:-1}],
+  draw:(s,t)=>{let g=cD('M44 62H296','cln');for(let i=0;i<4;i++)g+=cI('ant',44+i*84,92,i?'Station '+'ABCD'[i]:'Station A')+(s.w===i?cD(`M${22+i*84} 118H${66+i*84}`,i?'cxx':'cok k5'):'');const x=44+((t*70)%252);return{g:g+`<rect x="${x-9}" y="54" width="18" height="13" rx="2" class="cdot"/>`,say:s.w<0?'The message moves from A to D.':W[s.w],ok:s.w===0}}})};
+
+SCENES.xlat=(el,done)=>{const seen=new Set();return lab(el,done,{alt:'Your key at home and the transmitter on the hill, with a delay between them',vb:[340,160],anim:true,hold:.2,
+  ctl:[{k:'d',type:'seg',label:'Internet connection',opts:[[.15,'Good'],[1.4,'Slow']],val:.15},{k:'go',type:'btn',label:'Press the key'}],on:(k,s)=>{if(k==='d')s.go=0},
+  draw:(s,t)=>{const a=s.go?t-s.goAt:99,X=v=>74+v*78,w=.6,bar=(y,o)=>{let g=`<rect x="74" y="${y}" width="254" height="24" rx="4" class="cbk"/>`;const e=Math.min(a,o+w,3.2);return g+(a<90&&e>o?`<rect x="${X(o)}" y="${y}" width="${(e-o)*78}" height="24" rx="4" class="cfl ${o?'r':'g'}"/>`:'')};const end=a<90&&a>s.d+w;if(end)seen.add(s.d);return{g:cT(66,40,'Your key','crow e')+bar(24,0)+cT(66,94,'On the air','crow e')+bar(78,s.d)+(end?cD(`M${X(0)} 56v10M${X(s.d)} 56v10M${X(0)} 61H${X(s.d)}`,'cndl')+cT(200,140,`${(s.d*1000).toFixed(0)} milliseconds late`,s.d>1?'tbad':'tok'):''),say:!s.go?'':end?(s.d>1?'Someone else may have started talking by now.':'You would hardly notice.'):'…',ok:seen.size===2}}})};
+
+SCENES.xspur=(el,done)=>lab(el,done,{alt:'A spectrum with your signal and a harmonic beside it',vb:[340,186],hold:.8,
+  ctl:[{k:'a',type:'range',label:'Output filter',min:10,max:60,val:12,fmt:v=>v<25?'weak':v<43?'better':'strong'}],
+  draw:s=>{const Y=d=>24+d*2.05,ok=s.a>=43&&s.a<=50;return{g:[0,20,40,60].map(d=>cD(`M44 ${Y(d)}H330`,'cln thin')+cT(38,Y(d)+5,d?'−'+d:'0','crow e')).join('')+cD(`M44 ${Y(43)}H330`,'cbad cdash')+cT(166,Y(43)+15,'legal limit')+`<rect x="86" y="${Y(0)}" width="14" height="${Y(66)-Y(0)}" class="cfl"/><rect x="226" y="${Y(s.a)}" width="14" height="${Y(66)-Y(s.a)}" class="cfl ${s.a>=43?'g':'r'}"/>`+cT(93,180,'your signal')+cT(233,180,'harmonic')+cT(233,Y(s.a)-6,`−${s.a} dB`),say:s.a<43?'Too strong. Someone on that frequency can hear it.':ok?'Legal.':'Cleaner than it has to be. Nobody will complain.',ok:s.a>=43}}});
+
+/* FM deviation against audio frequency. cfg {max: the index to reach, audio: kHz (3)} */
+SCENES.xindex=(el,done,{cfg:C})=>{const A=C.audio||3;return lab(el,done,{alt:'A carrier swinging up and down in frequency',vb:[340,158],anim:true,hold:1,
+  ctl:[{k:'d',type:'range',label:'Swing (deviation)',min:2,max:60,val:6,fmt:v=>(v/10).toFixed(1)+' kHz'}],
+  draw:(s,t)=>{const d=s.d/10,m=d/A,W=(d+A)*13,x=170+d*13*Math.sin(t*4),ok=Math.abs(m-C.max)<.04;return{g:`<rect x="${170-W}" y="34" width="${2*W}" height="54" class="${m>C.max+.04?'cbx':'cbo'}"/>`+cD('M10 88H330','cbr')+cD(`M${x} 88V40`,'cwv k5')+cD(`M${170-d*13} 98H${170+d*13}`,'cndl')+cT(170,22,`about ${(2*(d+A)).toFixed(0)} kHz wide`)+cT(170,116,`swings ${d.toFixed(1)} kHz each way`)+cT(170,150,`${d.toFixed(1)} ÷ ${A} = ${m.toFixed(2)}`,'cnum2'),say:ok?'Index 1. This is the most you may use.':m>C.max?'Too wide for HF.':'Legal. Push a little more.',ok}}})};
+
+SCENES.xamps=(el,done)=>{const T=[['Imported','“It’s certified in another country.”','Certification somewhere else means nothing here.'],['Kit','“We put it together in the store.”','A dealer’s own assembly doesn’t count.'],['Homemade','“A local ham built it for his ham station.”','Right. A ham built it, for a ham station.'],['Low gain','“It hardly amplifies anything.”','Low gain alone is no exception.']];el.innerHTML=`<div class="cteam">${T.map((q,i)=>`<button data-a="${i}"><b>${q[0]}</b><span>${q[1]}</span></button>`).join('')}</div><p class="csay" aria-live="polite">Tap one.</p>`;
+  const say=el.querySelector('.csay');el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a;say.textContent=T[i][2];if(i===2){b.classList.add('sel');done()}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}})};
+
+/* ---- Unit 2: the fine print ---- */
+SCENES.xlinea=(el,done)=>lab(el,done,{alt:'A road north to the Canadian border, with Line A across it, and the 70 centimeter band',vb:[340,208],hold:.7,
+  ctl:[{k:'y',type:'range',label:'Drive north',min:0,max:100,val:4,fmt:()=>''}],
+  draw:s=>{const y=140-s.y*1.0,N=y<78;return{g:`<rect x="0" y="0" width="340" height="24" class="csea"/><rect x="0" y="24" width="340" height="124" class="cland"/>`+cT(10,17,'Canada','crow l')+cD('M0 24H340','cbr')+cT(330,42,'the border','crow e')+cD('M0 78Q170 70 340 78','cbd cdash')+cT(330,94,'Line A','crow e')+cD('M120 146V28','cln')+`<rect x="110" y="${y-8}" width="20" height="16" rx="4" class="cdot"/>`+cT(12,170,'70 cm','crow l')+`<rect x="62" y="156" width="${266/3}" height="22" class="cfl ${N?'r':'g'}" style="opacity:${N?.5:1}"/><rect x="${62+266/3}" y="156" width="${532/3}" height="22" class="cfl g"/>`+cT(62,198,'420','crow l')+cT(62+266/3,198,'430')+cT(328,198,'450 MHz','crow e')+(N?cD('M94 160l24 14m0 -14l-24 14','cxx'):''),say:N?'You crossed Line A. The bottom 10 MHz is gone.':'The whole band is yours here.',ok:N}}});
+
+/* ---- Unit 3: waves and sky ---- */
+SCENES.xem=(el,done)=>{const W={u:'Up is where the electric field points.',o:'That is the direction of the magnetic field.',r:'Along the only direction that is left.'};return lab(el,done,{alt:'An electric field going up and down and a magnetic field going toward you and away',vb:[340,190],anim:true,hold:1,
+  ctl:[{k:'d',type:'seg',label:'The wave travels',opts:[['u','Up'],['o','Toward you'],['r','To the right']],val:''}],
+  draw:(s,t)=>{const go=s.d==='r',p=go?t*3:0,E=[],H=[];let g='';for(let x=0;x<=250;x+=3){const v=Math.sin(x/80*2*Math.PI-p);E.push([50+x,95-52*v]);H.push([50+x-26*v,95+26*v])}for(let x=4;x<250;x+=12){const v=Math.sin(x/80*2*Math.PI-p);g+=cD(`M${50+x} 95V${95-52*v}`,'cbd thin')+cD(`M${50+x} 95L${50+x-26*v} ${95+26*v}`,'cwv thin')}
+    return{g:cD('M30 95H318','cln')+g+cD(cPath(E),'cbd')+cD(cPath(H),'cwv')+cT(20,24,'electric','tbad l')+cT(20,180,'magnetic','crow l')+(go?cD('M306 84l14 11l-14 11','cok k5'):s.d==='u'?cD('M306 60l11 -14l11 14M317 46V90','cxx'):s.d==='o'?cD('M312 100l-16 16m0 -13v13h13','cxx'):''),say:W[s.d]||'',ok:go}}})};
+
+SCENES.xrefr=(el,done)=>lab(el,done,{alt:'A wave entering a material where it moves more slowly',vb:[340,164],anim:true,hold:1,
+  ctl:[{k:'n',type:'range',label:'Index of refraction',min:10,max:30,val:10,fmt:v=>(v/10).toFixed(1)}],
+  draw:(s,t)=>{const n=s.n/10,o=[],w=2*Math.PI/46;for(let x=0;x<=340;x+=1.5){const ph=x<150?x*w:150*w+(x-150)*w*n;o.push([x,70-26*Math.sin(ph-t*4)])}const ok=s.n===20;return{g:`<rect x="150" y="20" width="190" height="100" class="csea"/>`+cT(10,16,'air','crow l')+cT(330,16,'the material','crow e')+cD(cPath(o),'cwv')+cT(245,148,`${Math.round(100/n)}% of light speed`,'cnum3'),say:ok?'Twice the index, half the speed.':s.n===10?'Same as empty space.':s.n<20?'Slower. The waves get shorter.':'Now slower than half.',ok}}});
+
+/* Two crossed waves and the path their tip draws. cfg {goal: degrees between them} */
+SCENES.xcirc=(el,done,{cfg:C})=>lab(el,done,{alt:'The path drawn by the tip of the electric field, seen from the front',vb:[340,176],anim:true,hold:1.4,
+  ctl:[{k:'p',type:'range',label:'Second wave runs late by',min:0,max:180,step:5,val:0,fmt:v=>v+'°'}],
+  draw:(s,t)=>{const r=62,p=s.p*Math.PI/180,o=[],at=a=>[100+r*Math.sin(a),88-r*Math.sin(a-p)],q=t*2.4,c=at(q),ok=s.p===C.goal;for(let i=0;i<=60;i++)o.push(at(i/60*6.2832));return{g:cD('M28 88H172M100 16V160','cln thin')+cD(cPath(o)+'Z',ok?'cok':'cwv')+cD(`M100 88L${c.join(' ')}`,'cndl k4')+`<circle cx="${c[0]}" cy="${c[1]}" r="6" class="cdot"/>`+cT(262,30,'wave 1')+cBar(262,38,60*Math.max(0,Math.sin(q)),12,1,'')+`<path d="M262 36v16" class="cln"/>`+cT(262,96,'wave 2')+cBar(262,104,60*Math.max(0,Math.sin(q-p)),12,1,'g')+cD('M262 102v16','cln'),say:s.p===0||s.p===180?'A straight line. Plain, linear polarization.':ok?'A circle. The field turns, and its strength never drops.':'An ellipse.',ok}}});
+
+SCENES.xsplit=(el,done)=>lab(el,done,{alt:'A signal going up into the ionosphere, where it splits in two',vb:[340,190],anim:true,hold:1.8,
+  ctl:[{k:'b',type:'range',label:'Earth’s magnetic field',min:0,max:100,val:0,fmt:v=>v<5?'off':v<60?'weak':'on'}],
+  draw:(s,t)=>{const k=s.b/100,E=(x,y,a,b,r,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="${a}" ry="${b}" class="${c}" style="fill:none"/><circle cx="${a*Math.cos(t*3)}" cy="${b*Math.sin(t*3)}" r="4" class="cdot"/></g>`;return{g:cD('M0 40H340','ciono on')+'<rect x="0" y="166" width="340" height="10" class="cland"/>'+cD('M36 166L150 56','cwv')+cD(`M150 56Q170 ${36-0*k} 190 56L${290-34*k} 166`,'cok')+(k>.04?cD(`M150 56Q${170+12*k} ${36-14*k} ${190+24*k} 56L${290+34*k} 166`,'cbd'):'')+E(84,120,16,.6,-60,'cwv')+(k>.04?E(222-10*k,104,14,2+7*k,40,'cok')+E(262+26*k,104,14,2+7*k,-40,'cbd'):E(240,112,16,.6,60,'cok'))+cT(36,188,'You'),say:k<.04?'One wave up, one wave down.':k<.6?'It is starting to come apart.':'Two waves now. Each field turns in an ellipse, in opposite directions.',ok:k>=.6}}});
+
+SCENES.xground=(el,done)=>lab(el,done,{alt:'How far the ground wave reaches',vb:[340,150],anim:true,hold:.8,
+  ctl:[{k:'f',type:'range',label:'Frequency',min:5,max:300,step:5,val:280,fmt:v=>(v/10).toFixed(1)+' MHz'}],
+  draw:(s,t)=>{const m=Math.min(260,190*Math.pow(s.f/10,-.9)+0),X=30+m*1.15,o=[];for(let x=30;x<=330;x+=2){const a=Math.exp(-(x-30)/(X-30)*1.6);o.push([x,96-26*a*Math.sin((x-30)/(6+40/Math.sqrt(s.f))-t*6)])}return{g:'<rect x="0" y="124" width="340" height="10" class="cland"/>'+cI('tower',30,124,'')+cD(cPath(o),'cwv')+cD(`M${X} 60V124`,'cndl')+cT(Math.min(300,X+4),52,`${Math.round(m)} miles`,'cnum3'),say:m>=100?'Down here it goes a long way.':s.f>100?'It dies almost at once.':'Farther. Keep going.',ok:m>=100}}});
+
+const xHop=(h,a)=>{const R=3959,q=a*Math.PI/180;return 2*R*(Math.acos(R*Math.cos(q)/(R+h))-q)};
+SCENES.xhopa=(el,done)=>lab(el,done,{alt:'A signal leaving at an angle, bending in the ionosphere and landing far away',vb:[340,170],hold:.8,
+  ctl:[{k:'a',type:'range',label:'Takeoff angle',min:3,max:60,val:45,fmt:v=>v+'°'}],
+  draw:s=>{const G=x=>140-24*(1-Math.pow((x-170)/170,2)),I=x=>G(x)-86,d=xHop(200,s.a),x=30+d*.128,m=(30+x)/2,e=[],b=[];for(let q=0;q<=340;q+=5){e.push([q,G(q)]);b.push([q,I(q)])}const ok=s.a<=5;return{g:`<path d="${cPath(e)}L340 170L0 170Z" class="cland"/>`+cD(cPath(b),'ciono on')+cD(`M30 ${G(30)}L${m} ${I(m)+6}L${x} ${G(x)}`,ok?'cok':'cwv')+cT(30,162,'You')+`<circle cx="${x}" cy="${G(x)}" r="6" class="cdot"/>`+cT(xClamp(x,110,280),166,`${xN(Math.round(d/50)*50)} miles`,'cnum3'),say:ok?'As far as one hop goes.':s.a>30?'It comes down close by.':'Farther. Go lower still.',ok}}});
+
+SCENES.xmufd=(el,done)=>{const B=[[15,21],[20,14],[40,7]];return lab(el,done,{alt:'The highest usable frequency falling through the evening, and your band',vb:[340,176],hold:.8,
+  ctl:[{k:'h',type:'range',label:'Time',min:160,max:210,val:160,fmt:v=>{const m=Math.round(v/10*4)*15;return`${Math.floor(m/60)-12}:${String(m%60).padStart(2,'0')} p.m.`}},{k:'b',type:'seg',label:'Your band',opts:B.map(b=>[b[1],b[0]+' m']),val:21}],
+  draw:s=>{const M=h=>26-16*(1/(1+Math.exp(-(h-18.6)*1.6))),X=h=>40+(h-16)*56,Y=f=>150-f*4.8,p=[];for(let h=16;h<=21;h+=.1)p.push([X(h),Y(M(h))]);const h=s.h/10,m=M(h),on=s.b<m;return{g:`<path d="${cPath(p)}L${X(21)} 150L40 150Z" class="cbo"/>`+cD(cPath(p),'cok')+cT(X(16.4),Y(M(16))-8,'MUF','cnum3')+B.map(b=>cD(`M40 ${Y(b[1])}H320`,s.b===b[1]?'cndl':'cln thin')+cT(34,Y(b[1])+5,b[0]+' m','crow e')).join('')+`<circle cx="${X(h)}" cy="${Y(s.b)}" r="7" class="${on?'cel':'cdot'}"/>`+cT(40,168,'4 p.m.')+cT(316,168,'9 p.m.'),say:!on?'Gone. The sky no longer bends this band.':h>=20.95?'Still talking at nine.':'Loud and clear. Move the clock ahead.',ok:on&&h>=20.95}}})};
+
+SCENES.xdark=(el,done)=>lab(el,done,{alt:'The path from New York to London in daylight or darkness',vb:[340,150],hold:.8,
+  ctl:[{k:'h',type:'range',label:'Time in New York',min:0,max:23,val:12,fmt:h=>h===0?'Midnight':h===12?'Noon':(h%12)+(h<12?' a.m.':' p.m.')}],
+  draw:s=>{let g='',lit=0;for(let i=0;i<30;i++){const lt=(s.h+5*i/29)%24,d=lt>7&&lt<17;if(d)lit++;g+=`<rect x="${20+i*10}" y="40" width="10.5" height="44" class="${d?'clamp':'gnight'}" style="stroke:none;opacity:${d?.55:.85}"/>`}const ok=!lit;return{g:g+cD('M20 62Q170 20 320 62',ok?'cok':'cbd cdash')+cT(20,106,'New York','crow l')+cT(320,106,'London','crow e')+cT(170,136,ok?'160 meters is open':'160 meters is dead',ok?'tok':'tbad'),say:ok?'Dark all the way across.':lit===30?'Daylight the whole way.':'Part of the path is still in the sun.',ok}}});
+
+SCENES.xflare=(el,done)=>lab(el,done,{alt:'Flare strength on a scale where each step is ten times stronger',vb:[340,170],hold:.6,
+  ctl:[{k:'x',type:'range',label:'Strength',min:0,max:50,val:8,fmt:()=>''}],
+  draw:s=>{const L='ABCMX',i=Math.min(4,Math.floor(s.x/10)),m=Math.min(9,1+Math.floor((s.x%10)*.9));return{g:L.split('').map((c,j)=>`<rect x="${20+j*61}" y="${120-(j+1)*20}" width="54" height="${(j+1)*20}" rx="4" class="cfl ${j===i?(i>2?'r':''):'m'}" style="opacity:${j===i?1:.35}"/>`+cT(47+j*61,140,c,'cnum3')+cT(47+j*61,160,j?'×'+xN(Math.pow(10,j)):'×1')).join(''),say:s.x>=50?'Class X10 and up.':`Class ${L[i]}${m}. `+(i<2?'Nobody notices.':i===2?'Small and common.':i===3?'Short blackouts near the poles.':'Blackouts over half the planet.'),ok:i===4}}});
+
+SCENES.xbz=(el,done)=>lab(el,done,{alt:'The sun’s field meeting the Earth’s field',vb:[340,186],anim:true,hold:1.4,
+  ctl:[{k:'b',type:'range',label:'Bz',min:-20,max:20,val:12,fmt:v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+(v>0?' north':v<0?' south':'')}],
+  draw:(s,t)=>{const u=s.b<0,k=Math.abs(s.b)/20,open=s.b<=-8;let g=`<circle cx="250" cy="92" r="24" class="cearth"/>`+[44,62,80].map((r,i)=>cD(`M250 68C${250-r*1.3} ${56-r*.5} ${250-r*1.3} ${128+r*.5} 250 116`,i===2&&open?'cln cdash':'cwv thin')).join('')+cT(250,97,'Earth');for(let i=0;i<4;i++){const x=16+((i*30+t*22)%110),L=16+30*k;if(s.b)g+=cD(`M${x} ${92+L/1}V${92-L}M${x-5} ${u?92+L-8:92-L+8}L${x} ${u?92+L:92-L}L${x+5} ${u?92+L-8:92-L+8}`,u?'cbd':'cok')}
+    for(let i=0;i<14;i++){const q=(i/14+t*.22)%1,y=40+(i*37%104);let x=q*330,yy=y;if(!open||i%3===0){const d=140;if(x>d){const z=(x-d)/190;yy=y<92?y-z*70:y+z*70}}else if(x>150){const z=Math.min(1,(x-150)/80);yy=y+(92+(y<92?-26:26)-y)*z;x=Math.min(x,232)}g+=`<circle cx="${x}" cy="${yy}" r="3" class="cdot"/>`}return{g,say:open?'The door is open. The storm begins.':u?'South, but only weakly. A few get in.':s.b===0?'Neither north nor south.':'Same direction as ours. The particles slide past.',ok:open}}});
+
+SCENES.xaurm=(el,done)=>{const M={ssb:['Voice (SSB)','“grrzz… hrrr… zzgh”','Every sound is smeared into the next.'],fm:['FM','“kssshhhhhh”','The receiver finds no carrier to lock on to.'],cw:['Morse','buzz  buzz-buzz  buzz','Rough, but long and short are still easy to tell apart.']};return lab(el,done,{alt:'A signal bouncing off a curtain of aurora',vb:[340,190],anim:true,hold:1,
+  ctl:[{k:'m',type:'seg',label:'Mode',opts:[['ssb','SSB'],['fm','FM'],['cw','Morse']],val:'ssb'}],
+  draw:(s,t)=>{let c='';for(let i=0;i<16;i++){const x=92+i*10+4*Math.sin(t+i),h=30+14*Math.sin(t*1.3+i*.9);c+=`<rect x="${x}" y="${8}" width="9" height="${h}" rx="4" class="cfl g" style="opacity:${.28+.2*Math.sin(t*2+i*1.7)}"/>`}const o=[];for(let x=20;x<=320;x+=2){const on=s.m!=='cw'||[1,1,0,1,0,1,0,0][Math.floor((x+t*40)/22)%8];o.push([x,140-(on?16:1.5)*Math.sin(x*.9+Math.sin(x*.31+t*9)*3)*(.5+.5*Math.sin(x*.17+t*5))])}
+    return{g:c+cD('M40 104L150 40','cwv')+cD('M190 40L300 104','cbd cdash')+cT(40,118,'You')+cT(300,118,'500 miles east')+cD(cPath(o),s.m==='cw'?'cok thin':'cbd thin')+cT(170,182,M[s.m][1],s.m==='cw'?'tok':'tbad'),say:M[s.m][2],ok:s.m==='cw'}}})};
+
+SCENES.xtep=(el,done)=>lab(el,done,{alt:'Two stations on both sides of the magnetic equator with the signal passing between two bulges',vb:[340,186],hold:.9,
+  ctl:[{k:'h',type:'range',label:'Local time',min:6,max:24,val:8,fmt:h=>h===12?'Noon':h===24?'Midnight':(h%12)+(h<12?' a.m.':' p.m.')},{k:'d',type:'range',label:'Miles between you',min:500,max:4500,step:100,val:900,fmt:v=>xN(v)}],
+  draw:s=>{const T=Math.exp(-Math.pow((s.h-17.5)/2.6,2)),D=s.d>=2000&&s.d<=3000?1:Math.exp(-Math.pow((s.d-(s.d<2000?2000:3000))/500,2)),q=T*D,ok=q>.8,x=s.d*.045,b=10+26*T;return{g:'<rect x="0" y="146" width="340" height="10" class="cland"/>'+cD(`M0 52C60 52 60 ${52-b} 100 ${52-b}S150 60 170 60S200 ${52-b} 240 ${52-b}S290 52 340 52`,'ciono on')+cD('M170 74V156','cbad cdash')+cT(170,176,'magnetic equator')+cI('ant',170-x,146,'').replace('<g ','<g ')+cI('ant',170+x,146,'')+(q>.15?cD(`M${170-x} 94L100 ${62-b}L240 ${62-b}L${170+x} 94`,ok?'cok':'cwv cdash'):'')+cT(30,138,'north','crow l')+cT(310,138,'south','crow e'),say:ok?'Loud on 6 meters.':q>.15?'Something is there. Keep adjusting.':T<.3?'The sky is not ready at this hour.':'The distance does not fit.',ok}}});
+
+SCENES.xchord=(el,done)=>{const seen=new Set();return lab(el,done,{alt:'Two ways around the curve of the Earth',vb:[340,190],anim:true,hold:.8,
+  ctl:[{k:'m',type:'seg',label:'Path',opts:[['g','Sky and ground'],['c','Sky to sky']],val:''}],on:(k,s)=>seen.add(s.m),
+  draw:(s,t)=>{const A=(r,d)=>[170+r*Math.sin(d),330-r*Math.cos(d)],arc=r=>{const p=[];for(let d=-.68;d<=.681;d+=.04)p.push(A(r,d));return cPath(p)},G=220,I=276,P=s.m==='g'?[A(G,-.62),A(I,-.465),A(G,-.31),A(I,-.155),A(G,0),A(I,.155),A(G,.31),A(I,.465),A(G,.62)]:[A(G,-.62),A(I,-.4),A(I,-.13),A(I,.13),A(I,.4),A(G,.62)],v=s.m==='g'?.25:.8;
+    return{g:cD(arc(I),'ciono on')+`<path d="${arc(G)}L340 190L0 190Z" class="cland"/>`+(s.m?cD(cPath(P),s.m==='g'?'cbd':'cok')+cRun(P,1,t*.22,'cdot',6):'')+(s.m?cT(82,184,'Signal that arrives','crow mid')+cBar(150,172,170,15,v,v>.5?'g':'r'):''),say:!s.m?'Pick a path.':s.m==='g'?'Three ground bounces, and each one takes a bite.':'It never touches the ground in between.',ok:seen.size===2}}})};
+
+SCENES.xes=(el,done)=>{const M='JFMAMJJASOND',V=(m,h)=>{const y=Math.exp(-Math.pow((m-5.4)/1.5,2))+.35*Math.exp(-Math.pow(Math.min(Math.abs(m-11),m+1)/.8,2))+.04,d=h>=6&&h<=20?.55+.45*Math.max(Math.exp(-Math.pow((h-11)/2.4,2)),.8*Math.exp(-Math.pow((h-18)/1.6,2))):.12;return y*d};return lab(el,done,{alt:'A calendar of months and hours, brighter where sporadic E is more likely',vb:[340,190],hold:.7,
+  ctl:[{k:'m',type:'range',label:'Month',min:0,max:11,val:2,fmt:v=>['January','February','March','April','May','June','July','August','September','October','November','December'][v]},{k:'h',type:'range',label:'Time',min:0,max:23,val:2,fmt:h=>h===0?'Midnight':h===12?'Noon':(h%12)+(h<12?' a.m.':' p.m.')}],
+  draw:s=>{let g='';for(let m=0;m<12;m++)for(let k=0;k<12;k++)g+=`<rect x="${70+m*21.5}" y="${150-k*12}" width="20" height="11" class="cfl g" style="opacity:${(.08+.92*V(m,k*2+1)).toFixed(2)}"/>`;const v=V(s.m,s.h),ok=v>.75;return{g:g+M.split('').map((c,i)=>cT(80+i*21.5,178,c)).join('')+cT(62,160,'midnight','crow e')+cT(62,94,'noon','crow e')+cT(62,26,'night','crow e')+`<rect x="${70+s.m*21.5-1.5}" y="${150-Math.floor(s.h/2)*12-1.5}" width="23" height="14" rx="3" fill="none" class="cndl"/>`,say:ok?'Six meters is full of signals.':v>.3?'A fair chance.':'Hardly ever.',ok}}})};
+
+SCENES.xhoriz=(el,done)=>lab(el,done,{alt:'An antenna on a curved Earth with the visible horizon and the radio horizon',vb:[340,170],hold:.7,
+  ctl:[{k:'h',type:'range',label:'Antenna height',min:20,max:600,step:10,val:50,fmt:v=>v+' feet'}],
+  draw:s=>{const v=1.225*Math.sqrt(s.h),r=v*1.15,G=x=>112+Math.pow(x-40,2)/1500,X=m=>40+m*8,e=[];for(let q=0;q<=340;q+=5)e.push([q,G(q)]);const y=112-s.h*.13-6;return{g:`<path d="${cPath(e)}L340 170L0 170Z" class="cland"/>`+cD(`M40 112V${y}`,'cl1 k5')+cD(`M40 ${y}L${X(v)} ${G(X(v))}`,'cln k5')+cD(`M40 ${y}Q${X(r)*.6+16} ${y+8} ${X(r)} ${G(X(r))}`,'cok')+`<circle cx="${X(v)}" cy="${G(X(v))}" r="5" class="cel"/><circle cx="${X(r)}" cy="${G(X(r))}" r="5" class="cdot"/>`+cT(332,20,`your eyes: ${v.toFixed(0)} miles`,'crow e')+cT(332,42,`your radio: ${r.toFixed(0)} miles`,'tok e'),say:r>=30?'Your signal bends a little and beats your eyes.':'Higher.',ok:r>=30}}});
+
+/* ---- Unit 4: moon, meteors and satellites ---- */
+SCENES.xmoonv=(el,done)=>lab(el,done,{alt:'The Earth with two stations, and the moon far to the right',vb:[340,190],hold:.8,
+  ctl:[{k:'d',type:'range',label:'Miles between the stations',min:1000,max:12400,step:200,val:2000,fmt:v=>xN(v)}],
+  draw:s=>{const a=s.d/12450*Math.PI/2,p=[90+62*Math.cos(a),95-62*Math.sin(a)],q=[90+62*Math.cos(a),95+62*Math.sin(a)],ok=s.d>=11800&&s.d<=12200,no=s.d>12200;return{g:`<circle cx="90" cy="95" r="62" class="cearth"/><circle cx="312" cy="95" r="15" class="cshd"/>`+cT(306,130,'moon')+cD(`M${p.join(' ')}L298 92M${q.join(' ')}L298 98`,no?'cbd cdash':'cok')+`<circle cx="${p[0]}" cy="${p[1]}" r="6" class="cdot"/><circle cx="${q[0]}" cy="${q[1]}" r="6" class="cdot"/>`+cT(210,28,no?'The moon has set for one of you':'Both can see the moon',no?'tbad':'tok'),say:no?'A little too far.':ok?'The moon sits on the horizon for both of you.':'Plenty of room. Move farther apart.',ok}}});
+
+SCENES.xperi=(el,done)=>lab(el,done,{alt:'The moon on its oval orbit around the Earth',vb:[340,190],hold:.8,
+  ctl:[{k:'d',type:'range',label:'Day of the orbit',min:0,max:27,val:3,fmt:v=>v}],
+  draw:s=>{const a=s.d/27.5*2*Math.PI,km=384400*(1+.055*Math.cos(a)),mi=km/1.609,L=40*Math.log10(km/363300),x=170-52+96*0+(-0)+108*Math.cos(a),y=92+74*Math.sin(a),ok=s.d>=13&&s.d<=15;return{g:`<ellipse cx="118" cy="92" rx="108" ry="74" class="corb" style="fill:none"/>`+`<circle cx="72" cy="92" r="17" class="cearth"/>`+`<circle cx="${x}" cy="${y}" r="10" class="cshd"/>`+cT(284,60,xN(Math.round(mi/1000)*1000),'cnum3')+cT(284,78,'miles away')+cT(284,120,ok?'least loss':`+${L.toFixed(1)} dB`,ok?'tok':'cnum3')+cT(284,138,ok?'':'extra loss')+cT(118,186,'not to scale'),say:ok?'Perigee. As close as it gets.':s.d<3||s.d>25?'Apogee. As far as it gets.':s.d<13?'Coming closer.':'Moving away again.',ok}}});
+
+SCENES.xavg=(el,done)=>{const N=60,S=[8,14,14,21,30,30,38,47,52],sum=Array(N).fill(0);let n=0;return lab(el,done,{alt:'A noisy trace in which a few peaks slowly stand out',vb:[340,150],hold:.8,
+  ctl:[{k:'go',type:'btn',label:'Receive one more cycle'}],on:()=>{const r=seeded(100+n*17);n++;for(let i=0;i<N;i++)sum[i]+=(r()+r()+r()-1.5)*1.25+(S.includes(i)?.75:0)},
+  draw:()=>{let g=cD('M20 118H320','cbr');if(n)for(let i=0;i<N;i++){const v=Math.max(.02,(sum[i]/n+1.1)/2.6);g+=`<rect x="${21+i*5}" y="${118-90*v}" width="4" height="${90*v}" class="cfl ${n>=6&&S.includes(i)?'g':n<6?'':'m'}"/>`}return{g:g+cT(170,142,n?`${n} cycle${n>1?'s':''} added together`:'Nothing received yet'),say:!n?'':n<3?'All you see is noise.':n<6?'Some of those peaks keep coming back.':'There it is.',ok:n>=6}}})};
+
+SCENES.xmet=(el,done)=>{const B={14:[.0,'The layers bend 20 meters anyway. A trail adds nothing.'],50:[1,'Long, strong pings.'],432:[.12,'The echoes are too short and too weak.']};return lab(el,done,{alt:'Meteors leaving trails that reflect a signal for a moment',vb:[340,186],anim:true,hold:2.6,
+  ctl:[{k:'f',type:'seg',label:'Frequency',opts:[[14,'14 MHz'],[50,'50 MHz'],[432,'432 MHz']],val:14}],
+  draw:(s,t)=>{const c=t%2.6,b=B[s.f][0],a=c>.5?Math.max(0,1-(c-.5)/(.25+b*1.3)):0,x=150+((Math.floor(t/2.6)*37)%50);let g='<rect x="0" y="150" width="340" height="10" class="cland"/>'+cD('M0 40H340','cln cdash')+cT(334,32,'60 miles up','crow e');if(c<.5)g+=cD(`M${x-60+c*120} ${-10+c*110}l-24 -22`,'cbolt');else if(a)g+=cD(`M${x} 44l-30 -27`,'cbolt').replace('/>',` style="opacity:${a}"/>`);if(a&&b)g+=`<g style="opacity:${b*a+.05}">`+cD(`M40 146L${x-12} 36L300 146`,'cok k5')+'</g>';return{g:g+cI('ant',40,150,'').replace('ant','ant')+cI('ant',300,150,'')+cT(40,178,'You')+cT(290,178,'900 miles')+cBar(80,166,170,14,a*b,'g'),say:B[s.f][1],ok:s.f===50}}})};
+
+SCENES.xorb=(el,done)=>lab(el,done,{alt:'The Earth turning, with a satellite above it',vb:[340,190],anim:true,hold:1.4,
+  ctl:[{k:'h',type:'range',label:'Height',min:400,max:42000,step:100,val:400,fmt:v=>xN(v)+' km'}],
+  draw:(s,t)=>{const a=6378+s.h,T=2*Math.PI*Math.sqrt(a*a*a/398600.4)/3600,w=2*Math.PI/8,we=w*23.93/24*1,ea=t*we,sa=t*w*23.93/T-1.57,r=22+s.h/42000*62,ok=Math.abs(T-23.93)<.35,cx=100,cy=95,X=(q,R)=>[cx+R*Math.cos(q),cy+R*Math.sin(q)],y=X(ea-1.57,22),z=X(sa,r);return{g:`<circle cx="${cx}" cy="${cy}" r="${r}" class="corb"/><circle cx="${cx}" cy="${cy}" r="22" class="cearth"/><circle cx="${y[0]}" cy="${y[1]}" r="5" class="cdot"/><rect x="${z[0]-7}" y="${z[1]-5}" width="14" height="10" rx="2" class="cel"/>`+(ok?cD(`M${y.join(' ')}L${z.join(' ')}`,'cok'):'')+cT(265,60,'One orbit takes','crow mid')+cT(265,92,T<3?Math.round(T*60)+' min':T.toFixed(1)+' h','cnum2')+cT(265,130,'red dot: you'),say:ok?'It turns with the Earth. From the ground it never moves.':T<23.5?'Faster than the Earth turns. It rises and sets.':'Slower than the Earth. It drifts away.',ok}}});
+
+SCENES.xinv=(el,done)=>lab(el,done,{alt:'Your uplink on one band and the flipped downlink on another',vb:[340,190],hold:.9,
+  ctl:[{k:'u',type:'range',label:'Your uplink',min:0,max:100,val:22,fmt:v=>(435.1+v/1000).toFixed(3)+' MHz'}],
+  draw:s=>{const X=v=>34+v*2.72,d=100-s.u,F=26,ok=Math.abs(d-F)<=1,sig=(x,y,dir,c)=>{let h='';for(let i=0;i<=8;i++)h+=`M${x+dir*i*3} ${y}V${y-10-(8-i)*2.6}`;return cD(h,c)};return{g:cT(8,18,'Up, 435.100 to 435.200','crow l')+cD('M34 64H306','cbr')+sig(X(s.u),64,-1,'cwv')+cT(X(s.u),80,'LSB')+cT(8,112,'Down, 145.900 to 146.000','crow l')+cD('M34 160H306','cbr')+cD(`M${X(F)} 160V122`,'cbad cdash')+sig(X(d),160,1,ok?'cok':'cbd')+cT(X(d),177,'USB')+(Math.abs(X(d)-X(F))>50?cT(X(F),177,'friend'):''),say:ok?`Down at ${(145.9+d/1000).toFixed(3)}. Your friend hears you.`:d>F?'Too high on the way down. So go which way with the uplink?':'Now you have passed them.',ok}}});
+
+SCENES.xspin=(el,done)=>{const H=[];return lab(el,done,{alt:'A spinning satellite and your signal meter over time',vb:[340,180],anim:true,hold:2.4,
+  ctl:[{k:'a',type:'seg',label:'Your antenna',opts:[['l','Linear'],['c','Circular']],val:'l'}],
+  draw:(s,t)=>{const v=s.a==='c'?.68:Math.abs(Math.cos(t*2.2));H.push(v);if(H.length>130)H.shift();const o=H.map((h,i)=>[200+i,150-h*76]);return{g:`<g transform="translate(90 56) rotate(${t*126})"><rect x="-9" y="-12" width="18" height="24" rx="3" class="cf1"/><path d="M-34 -8H-11V8H-34zM11 -8H34V8H11z" class="cl1"/></g>`+(s.a==='l'?cD('M90 168V112M68 122H112','cl1 k5'):cD('M90 168V112M72 122H108M80 138l20 -10M80 128l20 10','cl1 k5'))+cD('M200 70V150H332','cbr')+(o.length>1?cD(cPath(o),s.a==='c'?'cok':'cbd'):'')+cT(266,60,'signal over time')+cT(266,172,s.a==='c'?'steady':'fading in and out',s.a==='c'?'tok':'tbad'),say:s.a==='c'?'A little weaker at best, but it never drops out.':'Every quarter turn, the signal is gone.',ok:s.a==='c'}}})};
+/* ---- The course ----
+   courses/_course.json = the map (units, lessons, each lesson's exam questions); courses/<lesson>.json = one lesson's steps (format in SPEC.md).
+   Screens: the welcome (#start, and in place of home until hi is set; format in SPEC.md), the course home (no hash), a lesson (#lesson-<id>) and a unit checkpoint (#checkpoint-<unit>).
+   Progress is P.course = {done:{lesson:{t,s,n}}, at:{id,q,i,first}, cp:{unit:{t,s,n}}, tab, hi, from}
+   (hi: has chosen where to start; from: the unit the starting check suggested); answers to exam questions also go into P.h, so the
+   practice side's S-meter moves as you learn. */
+const COURSE=(()=>{
+  let C=null,T=null,LES={},ORDER=[],S=null,stop=null,tab=null,DOC={};
+  const pc=()=>{const c=P.course=P.course||{};c.done=c.done||{};c.cp=c.cp||{};c.at=c.at||null;return c}; // the same object every time: callers write to it
+  const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  const built=id=>LES[id]&&LES[id].built,unitOf=id=>C.units.find(u=>u.lessons.some(l=>l.id===id));
+  const doneN=()=>ORDER.filter(id=>pc().done[id]).length;
+  /* The next lesson: in order from the suggested unit, then back to anything before it. Units cleared at a checkpoint are skipped. */
+  const nextId=()=>{const p=pc(),i=p.from?ORDER.indexOf(unitById(p.from).lessons[0].id):0;return[...ORDER.slice(i),...ORDER.slice(0,i)].find(id=>built(id)&&!p.done[id]&&!(p.cp[unitOf(id).id]||{}).ok)};
+  const unitById=id=>C.units.find(u=>u.id===id)||C.units[0];
+  const halt=()=>{if(stop){try{stop()}catch(e){}stop=null}};
+  const pickTab=t=>{sec=t;tab=t;pc().tab=t;save();if(location.hash)history.replaceState(null,'',location.pathname+location.search);home();scrollTo(0,0)};
+  function init(map){C=map;T=C.text;C.units.forEach(u=>u.lessons.forEach(l=>{LES[l.id]=l;ORDER.push(l.id)}));
+    const p=pc();tab=p.tab||(Object.keys(P.h).length&&!Object.keys(p.done).length?'practice':'course')}
+
+  /* Progress along the whole course: one block per unit, as wide as its lessons. */
+  function dial(){return`<div class="cdial" role="img" aria-label="${doneN()} of ${ORDER.length} lessons done">${C.units.map(u=>{const n=u.lessons.length,d=(pc().cp[u.id]||{}).ok?n:u.lessons.filter(l=>pc().done[l.id]).length;return`<i class="${d===n?'dn':''}" style="--n:${n};--d:${(d/n).toFixed(3)}"></i>`}).join('')}</div>`}
+  /* ---- Where to start ----
+     Everyone sees this once, and it comes back on every visit until they choose. Later it is one tap away ("Help me choose"). */
+  const choose=(t,h)=>{sec=t;const p=pc();p.hi=1;p.tab=tab=t;save();if(h)location.hash=h;else{history.replaceState(null,'',location.pathname+location.search);home();scrollTo(0,0)}};
+  const goExam=()=>{choose('practice');startExam()};
+  const goTo=h=>()=>{location.hash=h};
+  function wireInstall(again){
+    if($('#instx'))$('#instx').onclick=()=>{try{localStorage.setItem(LS+'-tipdone','1')}catch(e){}again()};
+    if($('#inst'))$('#inst').onclick=async()=>{const e=window.__bip;if(!e)return;window.__bip=null;e.prompt();try{await e.userChoice}catch(x){}again()};
+  }
+  const txt=t=>rich(t.replace('{n}',ORDER.length)),way=(id,w)=>`<button id="${id}"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></button>`;
+  function welcome(){
+    view='course';R=null;S=null;halt();app.classList.remove('tabbed');
+    const p=pc(),prog=doneN()||p.at||Object.keys(P.h).length,nx=nextId();
+    app.innerHTML=`${hero(esc(CFG.name),prog?'Where to next?':'Find your starting point','',false)}<main class="cwel">
+    <p>${txt(T.welcome)}</p>
+    <dl><div><dt>Course</dt><dd><b>Teaches you.</b> ${txt(T.teaches)}</dd></div><div><dt>Practice exams</dt><dd><b>Test you.</b> Real exam questions with a score, but no lesson first.</dd></div></dl>
+    <h2>Which one sounds like you?</h2>
+    <div class="cways">${prog?`<button id="wgo"><b>I’ve been here before</b><span>${tab==='practice'?'Take me back to the practice exams.':`Take me back to the course${nx?`. Next lesson: ${esc(LES[nx].title)}`:''}.`}</span></button>`:''}
+    ${way('wnew',T.ways.new)}${way('wsome',T.ways.some)}${way('wtest',T.ways.test)}${T.none?way('wnone',T.ways.none):''}</div>
+    <p class="small mute">You can’t pick wrong. Both parts stay open, and you can switch whenever you like.</p></main>${prog?'':installTip()}`;
+    if(prog)$('#wgo').onclick=()=>choose(tab);
+    $('#wnew').onclick=goTo('start-new');$('#wsome').onclick=goTo('start-check');$('#wtest').onclick=goTo('start-exam');if(T.none)$('#wnone').onclick=goTo('start-none');wireInstall(welcome);scrollTo(0,0);
+  }
+  /* One suggestion, one big button. */
+  function suggest(h,ps,label,what,go,alt){
+    view='course';R=null;S=null;halt();app.classList.remove('tabbed');
+    app.innerHTML=`<main class="cwel"><p class="ctag">Our suggestion</p><h1>${esc(h)}</h1>${ps.map(x=>`<p>${rich(x)}</p>`).join('')}
+    <button class="pri cgo" id="sgo"><span>${esc(label)}</span><b>${esc(what)}</b></button>
+    <div class="calt">${alt?`<button class="clink" id="salt">${esc(alt[0])}</button>`:''}<button class="clink" id="sback">Choose something else</button></div></main>`;
+    $('#sgo').onclick=go;$('#sback').onclick=goTo('start');if(alt)$('#salt').onclick=alt[1];scrollTo(0,0);
+  }
+  const fromUnit=id=>()=>{const p=pc();if(id)p.from=id;else delete p.from;p.at=null;choose('course','lesson-'+(nextId()||ORDER[0]))};
+  const sugNew=()=>suggest('Start with the course',[T.lesson1,'Lessons take about 7 minutes each. Your place is saved on this device, so stop whenever you like.','When you’ve finished the lessons, the practice exams show you when you’re ready for the real one.'],'Start lesson 1',LES[ORDER[0]].title,fromUnit(null));
+  /* Someone who needs an earlier license first (only where the map's text has `none`). */
+  const sugNone=()=>suggest(T.none.h,T.none.p,T.none.label,T.none.what,()=>{location.href=CFG.web?T.none.web:T.none.url},[T.none.alt,goTo('start-new')]);
+  const sugExam=(h,ps)=>suggest(h||'Start with a practice exam',ps||[`It works like the real one: ${EX} questions, no hints, and ${PASS} right is a pass.`,'Afterward you see every question you missed, with the right answer and why.','If it goes badly, that’s fine. The course teaches all of it.'],'Start now',`Practice exam, ${EX} questions`,goExam);
+  /* Starting check: one question per unit, in course order. The third miss ends it, because by then the answer is known: start at the first unit missed. */
+  function startCheck(){
+    halt();R=null;S=null;view='lesson';const qs=C.units.map(u=>shuffle(u.check)[0]),res=[];
+    const answer=ok=>{record(qs[res.length],ok);save();res.push(ok);const miss=res.filter(x=>!x).length;if(miss===3||res.length===qs.length)end(miss);else next()};
+    const next=()=>{const k=res.length,q=BY[qs[k]];
+      shell(qs.length,k,'Starting check',`<p class="ctag">Finding your starting point</p><p class="q">${esc(q.q)}</p>${optHtml(q.a,shuffle([0,1,2,3]))}<button class="cidk">I don’t know this one</button>${k?'':'<p class="small mute">This isn’t a test. Guessing only gets you a worse suggestion, so say when you don’t know.</p>'}`);
+      app.querySelector('.cfoot').hidden=true;app.querySelector('.cx').setAttribute('aria-label','Stop and go back');app.querySelector('.cx').onclick=goTo('start');
+      app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k===q.c));app.querySelector('.cidk').onclick=()=>answer(false)};
+    const end=miss=>{const f=res.indexOf(false),got=res.filter(Boolean).length;
+      if(miss<3)return sugExam('You’re ready for a practice exam',[`You knew ${got} of ${qs.length}, across the whole course.`,`A practice exam is ${EX} questions, and ${PASS} right is a pass. Afterward you see what you missed and why.`,'The course is there for anything you want to look up.']);
+      if(!f)return suggest('Start at lesson 1',['The first idea in the course was new to you, and everything else builds on it.','Parts you already know will go quickly.'],'Start lesson 1',LES[ORDER[0]].title,fromUnit(null));
+      const u=C.units[f];suggest(`Start at unit ${f+1}`,[`You knew the question${f>1?'s':''} from ${f>1?`the first ${f} units`:'the first unit'}. **${u.title}** is where it got new.`,`We’ll take you there. The earlier lessons stay open if you want them.`],`Start unit ${f+1}`,LES[u.lessons[0].id].title,fromUnit(u.id),['Start from lesson 1 instead',fromUnit(null)])};
+    next();
+  }
+  function courseHome(){
+    view='course';R=null;S=null;halt();app.classList.remove('tabbed');
+    const p=pc(),nx=p.at&&built(p.at.id)&&!p.done[p.at.id]?p.at.id:nextId(),fresh=!doneN()&&!p.at&&!p.from,cov=new Set();
+    Object.keys(p.done).forEach(id=>LES[id]&&LES[id].questions.forEach(q=>cov.add(q)));
+    const nl=nx&&LES[nx],nu=nx&&unitOf(nx),mid=p.at&&p.at.id===nx&&(p.at.i>0||p.at.next>0);
+    app.innerHTML=`${hero('Teaches you',fresh?esc(T.fresh.h):esc(CFG.name)+' course',fresh?esc(T.fresh.sub):'')}<header class="chero">
+    <p>${fresh?txt(T.fresh.p):`<b>${doneN()}</b> of ${ORDER.length} lessons done. <b>${cov.size}</b> of ${POOL.qs.length} exam questions covered.`}</p>
+    ${fresh?'':dial()}
+    ${nl?`<button class="pri cgo" data-l="${nx}"><span>${fresh?'Start with lesson 1':mid?'Pick up where you left off':'Next lesson'}</span><b>${esc(nl.title)}</b></button>`:`<p class="cbuilt">You’ve been through the whole course. Now take practice exams until you pass every time.</p><button class="pri cgo" id="cex"><span>What to do next</span><b>Take a practice exam</b></button>`}
+    ${fresh?`<p class="small mute" style="margin:10px 0 0">${esc(T.fresh.foot)}</p>`:''}
+    <p class="chelp"><button class="clink" id="chelp">Not sure where to start? Help me choose</button></p></header>
+    ${C.preview?`<p class="cprev"><b>Being built.</b> ${esc(C.preview)}</p>`:''}
+    ${fresh?installTip():''}
+    <div class="lh"><h2>${C.units.length} units</h2><span class="small mute">${ORDER.length} lessons, in order</span></div>
+    ${C.units.map((u,i)=>{const d=u.lessons.filter(l=>p.done[l.id]).length,any=u.lessons.some(l=>l.built),open=u===nu||(any&&d>0&&d<u.lessons.length)||(fresh&&i===0),cp=p.cp[u.id],all=u.lessons.every(l=>l.built);
+      return`<details class="cunit ${(cp&&cp.ok)||d===u.lessons.length?'dn':u===nu?'cur':''}" ${open?'open':''}><summary><span class="cnum">${i+1}</span><span class="cut"><b>${esc(u.title)}</b><span>${esc(u.blurb)}</span></span><span class="cct">${cp&&cp.ok?'Cleared':d===u.lessons.length?'Done':d?`${d}/${u.lessons.length}`:`${u.lessons.length} lessons`}</span></summary>
+      <ol class="crail">${u.lessons.map(l=>{const dn=p.done[l.id],cur=l.id===nx;return`<li class="${dn?'dn':''} ${cur?'cur':''} ${l.built?'':'soon'}">${l.built?`<button data-l="${l.id}">`:'<div>'}<b>${esc(l.title)}</b><span>${dn?`Done · ${dn.s} of ${dn.n} right first try`:l.built?`About ${l.minutes} minutes · ${l.questions.length} exam questions`:`Planned · ${l.questions.length} exam questions`}</span>${l.built?'</button>':'</div>'}</li>`}).join('')}
+      ${all?`<li class="ck ${cp&&cp.ok?'dn':''}"><button data-cp="${u.id}"><b>Unit ${i+1} checkpoint</b><span>${cp?`Best: ${cp.s} of ${cp.n}`:'10 mixed questions. Know this already? Take it now and skip ahead.'}</span></button></li>`:''}</ol></details>`}).join('')}
+    <div class="cfinal"><b>Then: exam day</b><p>When the lessons are done, <button class="clink" data-ct="practice">Practice exams</button> gives you full mock exams until you pass every time. The exam is ${EX} questions, and ${PASS} right is a pass.</p></div>${tabbar('course')}`;
+    wireCall();
+    app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{location.hash='lesson-'+b.dataset.l});
+    app.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{location.hash='checkpoint-'+b.dataset.cp});
+    $('#chelp').onclick=goTo('start');if($('#cex'))$('#cex').onclick=goExam;wireInstall(courseHome);
+  }
+
+  /* ---- Lesson player ---- */
+  /* Warm-up: up to two exam questions from finished lessons, missed ones first, then the ones seen longest ago. */
+  function warmups(id){const p=pc(),ds=ORDER.filter(x=>x!==id&&p.done[x]).sort((a,b)=>p.done[a].t-p.done[b].t),out=[];
+    ds.flatMap(x=>shuffle(LES[x].questions)).sort((a,b)=>(last(a)==='0'?0:1)-(last(b)==='0'?0:1)).forEach(q=>{if(out.length<2)out.push('w:'+q)});return out}
+  async function lesson(id){
+    halt();R=null;view='lesson';app.innerHTML='<p class="mute">Loading…</p>';
+    let d=DOC[id];if(!d){try{d=DOC[id]=await fetch('courses/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){app.innerHTML='<p>This lesson didn\'t load. Check your connection and try again.</p><button id="cx">Back to the course</button>';$('#cx').onclick=leave;return}}
+    if(location.hash!=='#lesson-'+id)return;
+    const p=pc();
+    if(!p.at||p.at.id!==id||p.at.v!==d.steps.length)p.at={id,v:d.steps.length,q:[...warmups(id),...d.steps.map((_,i)=>String(i))],i:0,first:{}};
+    if(p.at.next>p.at.i)p.at.i=p.at.next; // left right after answering: don't ask it again
+    S={id,d,at:p.at};save();step();
+  }
+  const leave=()=>{halt();S=null;location.hash=''};
+  function shell(n,i,label,body){
+    app.classList.remove('tabbed');
+    app.innerHTML=`<div class="cbar"><button class="cx" aria-label="Leave and save my place">✕</button><div class="cprog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}" aria-label="${esc(label)}">${Array.from({length:n},(_,k)=>`<i class="${k<=i?'on':''} ${k===i?'nw':''}"></i>`).join('')}</div></div>
+    <main class="cstep">${body}</main><div class="cfoot"><div><button class="cback" ${i?'':'hidden'} aria-label="Back one step">Back</button><button class="pri cnext">Continue</button></div></div>`;
+    app.querySelector('.cx').onclick=leave;scrollTo(0,0);
+  }
+  const NEXT=()=>app.querySelector('.cnext');
+  function step(){
+    halt();const at=S.at,key=at.q[at.i];delete at.next;if(key===undefined)return finishLesson();
+    const m=key.match(/^([wr]):(.+)$/),st=m?{t:'pool',q:m[2],mode:m[1]}:S.d.steps[+key];
+    shell(at.q.length,at.i,'Lesson progress','');
+    app.querySelector('.cback').onclick=()=>{at.i--;save();step()};
+    const go=()=>{at.i++;save();step()};NEXT().onclick=go;
+    const box=app.querySelector('.cstep');({say:rSay,play:rPlay,ask:rAsk,pool:rPool,work:rWork,solve:rSolve})[st.t](box,st);
+    const h=box.querySelector('h2,.q');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  }
+  const paras=a=>(a||[]).map(x=>`<p>${rich(x)}</p>`).join('');
+  function rSay(box,s){
+    box.innerHTML=`<h2>${esc(s.h)}</h2>${paras(s.p)}${s.formula?`<div class="cform">${maths(s.formula)}</div>`:''}${s.table?`<table class="ctab">${s.table.map(r=>`<tr>${r.map((c,i)=>`<${i?'td':'th'}>${esc(c)}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`:''}${brush(s)}`;
+  }
+  /* An optional refresher from the license before this one, closed until asked for. */
+  const brush=s=>s.brush?`<details class="cbrush"><summary>${esc(s.brush.h)}</summary>${paras(s.brush.p)}</details>`:'';
+  /* A worked example, one line at a time. */
+  function rWork(box,s){
+    let i=0;const nx=NEXT(),go=nx.onclick;
+    box.innerHTML=`<h2>${esc(s.h)}</h2>${paras(s.p)}${brush(s)}<ol class="cwork" aria-live="polite"></ol><div class="cafter"></div>`;
+    const add=()=>{const[a,m]=s.lines[i++],li=document.createElement('li');li.innerHTML=`<span>${rich(a)}</span>${m?`<b>${maths(m)}</b>`:''}`;box.querySelector('.cwork').append(li);
+      if(i===s.lines.length){nx.textContent='Continue';nx.onclick=go;if(s.after){const a=box.querySelector('.cafter');a.innerHTML=`<p>${rich(s.after)}</p>`;reveal(a);return}}reveal(li)};
+    nx.textContent='Next step';nx.onclick=add;add();
+  }
+  /* Practice with numbers: a calculator, hints one at a time, and a fresh set of numbers on request. Our own problems, not exam questions. */
+  function rSolve(box,s){
+    let n=0,h=0,E='',won=false;const nx=NEXT(),fill=t=>t.replace(/\{(\w+)\}/g,(m,k)=>k in s.sets[n]?num(s.sets[n][k]):m),
+      num=v=>typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:6}):v,KEYS=['7','8','9','÷','√','4','5','6','×','²','1','2','3','−','(','0','.','⌫','+',')'],
+      SAY={'÷':'divided by','√':'square root','×':'times','²':'squared','−':'minus','⌫':'delete','+':'plus','(':'open parenthesis',')':'close parenthesis','.':'decimal point'};
+    const show=()=>{const v=calc(E);box.querySelector('.cx1').textContent=E||'0';box.querySelector('.cx2').textContent=E&&/[^\d.]/.test(E)&&isFinite(v)?'= '+num(+v.toPrecision(6)):'\u00a0'};
+    const press=k=>{if(k==='⌫')E=E.slice(0,-1);else if(k==='C')E='';else if(E.length<26)E+=k;show()};
+    const set=()=>{h=0;E='';const q=s.sets[n];
+      box.innerHTML=`<p class="ctag">Practice. Not on the exam.</p><h2>${esc(s.h)}</h2><p>${rich(fill(s.q))}</p><div class="ccalc"><div class="cdisp"><b class="cx1">0</b><span class="cx2">\u00a0</span></div><div class="ckeys">${KEYS.map(k=>`<button data-c="${k}"${SAY[k]?` aria-label="${SAY[k]}"`:''}>${k==='²'?'x²':k}</button>`).join('')}</div>
+      <div class="cseg cgoes"><button class="chint1">Give me a hint</button><button class="pri cgive">Is it right?</button></div></div><div class="chints" aria-live="polite"></div><div class="cafter" aria-live="polite"></div>${brush(s)}`;
+      box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>press(b.dataset.c));
+      const hb=box.querySelector('.chint1');hb.onclick=()=>{const d=document.createElement('p');d.innerHTML=hint(fill(s.hints[h++]));box.querySelector('.chints').append(d);if(h>=s.hints.length)hb.disabled=true;reveal(d)};
+      box.querySelector('.cgive').onclick=()=>{const v=calc(E),a=box.querySelector('.cafter');if(!E||!isFinite(v)){a.innerHTML='<p>Tap in your answer first. You can type the whole sum and let it do the math.</p>';return}
+        const ok=Math.abs(v-q.ans)<=Math.abs(q.ans)*(s.tol||.02),sl=!ok&&(s.slips||[]).find(x=>Math.abs(v-q[x[0]])<=Math.abs(q[x[0]])*.02);
+        a.innerHTML=ok?`<p><b>${num(q.ans)}${s.unit?' '+esc(s.unit):''}.</b> ${rich(fill(s.after))}</p>${s.sets.length>1?'<button class="cmore">Try one with different numbers</button>':''}`:`<p><b>Not yet.</b> ${sl?rich(fill(sl[1])):v>q.ans?'That’s too high.':'That’s too low.'}</p>`;
+        if(ok){won=true;nx.textContent='Continue';nx.classList.add('pri');box.querySelector('.ccalc').inert=true;hb.disabled=true;const m=a.querySelector('.cmore');if(m)m.onclick=()=>{n=(n+1)%s.sets.length;set();scrollTo(0,0)}}reveal(a)};show()};
+    const hint=t=>{const p=t.split('||');return rich(p[0])+(p[1]?`<b class="cmth">${maths(p[1])}</b>`:'')};
+    const key=e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest('button,summary')&&(e.key==='Enter'||e.key===' '))return;const k={'*':'×',x:'×','/':'÷','-':'−','^':'²',Backspace:'⌫',Escape:'C'}[e.key]||e.key;if(k==='Enter'){box.querySelector('.ccalc').inert||box.querySelector('.cgive').click();e.preventDefault()}else if(KEYS.includes(k)||k==='C'){press(k);e.preventDefault()}};
+    addEventListener('keydown',key);stop=()=>removeEventListener('keydown',key);nx.textContent='Skip this one';nx.classList.remove('pri');set();
+  }
+  /* The calculator's arithmetic: + − × ÷ √ ² and parentheses, usual order. NaN while the sum is unfinished. */
+  function calc(t){let i=0;const eat=c=>t[i]===c&&++i;
+    const atom=()=>{let v;if(eat('√'))return Math.sqrt(atom());if(eat('−'))return-atom();if(eat('(')){v=sum();if(!eat(')')&&i<t.length)return NaN}else{const m=t.slice(i).match(/^(\d+\.?\d*|\.\d+)/);if(!m)return NaN;i+=m[0].length;v=+m[0]}while(eat('²'))v*=v;return v};
+    const prod=()=>{let v=atom();for(;;){if(eat('×'))v*=atom();else if(eat('÷'))v/=atom();else if(t[i]==='('||t[i]==='√')v*=atom();else return v}};
+    const sum=()=>{let v=prod();for(;;){if(eat('+'))v+=prod();else if(eat('−'))v-=prod();else return v}};
+    const v=sum();return i<t.length?NaN:v}
+  function rPlay(box,s){
+    box.innerHTML=`<h2>${esc(s.h)}</h2>${paras(s.p)}${brush(s)}<p class="cgoal">${esc(s.goal)}</p><div class="cscene"></div><div class="cafter" aria-live="polite"></div>`;
+    const nx=NEXT();nx.textContent='Skip this one';nx.classList.remove('pri');
+    const done=()=>{if(!box.isConnected)return;nx.textContent='Continue';nx.classList.add('pri');box.querySelector('.cgoal').classList.add('ok');const a=box.querySelector('.cafter');a.innerHTML=`<p>${rich(s.after)}</p>`;reveal(a)};
+    try{stop=SCENES[s.scene](box.querySelector('.cscene'),done,s)||null}catch(e){done()}
+  }
+  function reveal(el){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),lim=innerHeight-96;if(r.bottom>lim)scrollBy({top:Math.min(r.bottom-lim,Math.max(0,r.top-70)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
+  function choices(box,opts,right,cb){
+    const nx=NEXT();nx.hidden=true;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===right;box.querySelectorAll('.opt').forEach(o=>{const kk=+o.dataset.k;o.disabled=true;if(kk===right)o.classList.add('right');else if(kk===k)o.classList.add('wrong')});cb(ok,k);nx.hidden=false;nx.focus({preventScroll:true})});
+  }
+  const optHtml=(a,ord)=>`<div class="copts">${ord.map((k,n)=>`<button class="opt" data-k="${k}"><span aria-hidden="true">${'ABCD'[n]}</span><em style="font-style:normal">${esc(a[k])}</em></button>`).join('')}</div><div class="cafter" aria-live="polite"></div>`;
+  function rAsk(box,s){
+    const g=s.kind==='guess';
+    box.innerHTML=`<p class="ctag">${g?'Take a guess. It doesn\'t count.':'Quick check. Not on the exam.'}</p><p class="q">${esc(s.q)}</p>${optHtml(s.a,s.a.map((_,i)=>i))}`;
+    choices(box,s.a,s.c,ok=>{const a=box.querySelector('.cafter');a.innerHTML=`<p><b>${ok?(g?'Good instinct.':'Right.'):(g?'A fair guess.':'Not this time.')}</b> ${rich(s.why)}</p>`;reveal(a)});
+  }
+  function rPool(box,s){
+    const id=s.q,q=BY[id],at=S.at,why=s.why||(Object.values(DOC).flatMap(d=>d.steps).find(x=>x.t==='pool'&&x.q===id)||{}).why||hookOf(id);
+    box.innerHTML=`<p class="ctag ex">${s.mode==='w'?'Warm-up from an earlier lesson':s.mode==='r'?'One more look at this one':'Real exam question'}<span>${id}</span></p><p class="q">${esc(q.q)}</p>
+    ${q.f?`<div class="fig"><img src="fig/${q.f}" alt="Figure ${esc(q.f.replace('.png','').toUpperCase())} from the question pool"></div>`:''}${optHtml(q.a,shuffle([0,1,2,3]))}`;
+    choices(box,q.a,q.c,ok=>{
+      record(id,ok);if(!s.mode&&at.first[id]===undefined)at.first[id]=ok;
+      if(!ok&&!at.q.slice(at.i+1).includes('r:'+id))at.q.push('r:'+id);
+      at.next=at.i+1;save();const a=box.querySelector('.cafter');a.innerHTML=`<p><b>${ok?'Right.':'Not quite.'}</b> ${rich(why)}</p>${ok?'':'<p class="small mute">You will see this one again before the lesson ends.</p>'}`;reveal(a)});
+  }
+  /* The QSL card: hams mail these postcards to confirm a contact; here one confirms a lesson. */
+  const qsl=(r,id)=>`<div class="qsl" role="img" aria-label="Lesson ${ORDER.indexOf(id)+1} confirmed">${ART}<div class="qc">${esc(P.call||'Lesson '+(ORDER.indexOf(id)+1))}</div><dl><div><dt>Confirmed</dt><dd>${new Date(r.t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</dd></div><div><dt>Lesson</dt><dd>${ORDER.indexOf(id)+1} of ${ORDER.length}</dd></div><div><dt>First try</dt><dd>${r.s} of ${r.n}</dd></div></dl></div>`;
+  function finishLesson(){
+    const p=pc(),id=S.id,L=LES[id],v=Object.values(S.at.first),s=v.filter(Boolean).length,n=v.length;
+    p.done[id]={t:Date.now(),s,n};p.at=null;save();
+    const u=unitOf(id),uDone=u.lessons.every(l=>p.done[l.id]),nx=nextId(),d=S.d;S=null;view='course';
+    const log=ORDER.filter(x=>p.done[x]).sort((a,b)=>p.done[b].t-p.done[a].t).slice(0,4);
+    app.innerHTML=`<main class="cstep cend">${qsl(p.done[id],id)}<h1>That's one for the logbook</h1><p>${s===n?`${n===1?'You got the exam question':`All ${n} exam questions`} right on the first try.`:`${s} of ${n} exam questions right on the first try, and you went back and fixed the rest.`}</p>
+    <h3>You now know</h3><ul>${d.recap.map(r=>`<li>${rich(r)}</li>`).join('')}</ul>
+    <table class="clog"><caption>Your logbook</caption><tr><th>Date</th><th>Lesson</th><th>First try</th></tr>${log.map(x=>`<tr><td>${new Date(p.done[x].t).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</td><td>${esc(LES[x].title)}</td><td>${p.done[x].s}/${p.done[x].n}</td></tr>`).join('')}</table>
+    ${L.page&&FAM[L.page]?`<button class="fambtn" data-fam="${L.page}"><span>Want to play with this some more?</span><b>${esc(FAM[L.page].title)}</b></button>`:''}</main>
+    <div class="cfoot"><div><button class="cback">Course</button>${uDone&&u.lessons.every(l=>l.built)&&!(p.cp[u.id]||{}).ok?`<button class="pri cnext" data-h="checkpoint-${u.id}">Take the unit checkpoint</button>`:nx?`<button class="pri cnext" data-h="lesson-${nx}">Next: ${esc(LES[nx].title)}</button>`:'<button class="pri cnext" data-h="">Back to the course</button>'}</div></div>`;
+    app.querySelector('.cback').onclick=leave;NEXT().onclick=e=>{location.hash=e.currentTarget.dataset.h};scrollTo(0,0);
+  }
+
+  /* ---- Unit checkpoint: 10 questions, no help until the end, 80% clears the unit ---- */
+  function checkpoint(uid){
+    halt();R=null;view='lesson';const u=C.units.find(x=>x.id===uid),i=C.units.indexOf(u)+1,qs=shuffle(u.lessons.flatMap(l=>l.questions)).slice(0,10),res=[];
+    const next=()=>{const k=res.length;if(k===qs.length)return end();const q=BY[qs[k]];
+      shell(qs.length,k,'Checkpoint progress',`<p class="ctag ex">Unit ${i} checkpoint<span>${q.id}</span></p><p class="q">${esc(q.q)}</p>${q.f?`<div class="fig"><img src="fig/${q.f}" alt="Figure from the question pool"></div>`:''}${optHtml(q.a,shuffle([0,1,2,3]))}`);
+      app.querySelector('.cfoot').hidden=true;app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const c=+b.dataset.k,ok=c===q.c;record(q.id,ok);save();res.push({id:q.id,c,ok});next()})};
+    const end=()=>{const s=res.filter(r=>r.ok).length,ok=s>=8,p=pc(),old=p.cp[uid];p.cp[uid]={t:Date.now(),s:Math.max(s,old?old.s:0),n:10,ok:ok||!!(old&&old.ok)};
+      const miss=res.filter(r=>!r.ok),back=[...new Set(miss.map(r=>u.lessons.find(l=>l.questions.includes(r.id))))];
+      save();view='course';
+      app.innerHTML=`<main class="cstep cend"><p class="cscore ${ok?'ok':''}"><b>${s}</b> of 10</p><h1>${ok?`Unit ${i} cleared`:'Close. A little more time on this unit'}</h1><p>${ok?'You would hold your own on these questions on exam day.':'8 of 10 clears the unit. Go back over what you missed, then try again. You will get a different mix.'}</p>
+      ${back.length?`<h3>Worth another look</h3>${back.map(l=>`<button class="fambtn" data-l="${l.id}"><span>Lesson</span><b>${esc(l.title)}</b></button>`).join('')}`:''}
+      ${miss.map(r=>`<div class="miss"><p style="margin:0">${esc(BY[r.id].q)}</p><div class="ans w">${esc(BY[r.id].a[r.c])}</div><div class="ans r">${esc(BY[r.id].a[BY[r.id].c])}</div><p class="small" style="margin:6px 0 0">${esc(hookOf(r.id))}</p></div>`).join('')}</main>
+      <div class="cfoot"><div><button class="cback">Course</button><button class="pri cnext">${ok?'Continue':'Try again'}</button></div></div>`;
+      app.querySelector('.cback').onclick=leave;NEXT().onclick=()=>ok?leave():checkpoint(uid);app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{location.hash='lesson-'+b.dataset.l});scrollTo(0,0)};
+    next();
+  }
+
+  return{init,
+    pick(t){pickTab(t)},
+    home(){if(!C)return false;if(!pc().hi){welcome();return true}if(sec==='topics'||sec==='more'||tab!=='course')return false;courseHome();return true},
+    /* Practice home: the tabs, then one line that says what this side is for and points to the course when that is the better next step. */
+    tabs(){if(!C)return;const p=pc(),nx=nextId(),go=nx&&(doneN()||p.at),ready=odds().pass>.5;
+      app.querySelector('.hero').insertAdjacentHTML('afterend',`<div class="chint"><p>${!nx?'<b>You’ve finished the course.</b> Take practice exams until you pass every time.':go?`<b>These questions test you. They don’t teach first.</b> Your next lesson is waiting in the course: ${esc(LES[nx].title)}.`:ready?'<b>These questions test you.</b> If a topic feels shaky, the course explains it.':'<b>These questions test you. They don’t teach first.</b> '+esc(T.hint)}</p>
+      <div class="row">${nx?`<button id="tgo">${go?'Next lesson':'Go to the course'}</button>`:''}<button class="clink" id="thelp">Help me choose</button></div></div>`);
+      if(nx)$('#tgo').onclick=()=>go?choose('course','lesson-'+(p.at&&built(p.at.id)&&!p.done[p.at.id]?p.at.id:nx)):pickTab('course');$('#thelp').onclick=goTo('start')},
+    /* After a failed mock exam: the first lesson, in course order, that teaches something they missed. */
+    after(d){if(!C||!d.exam||d.s>=PASS||!d.miss.length)return;const l=ORDER.find(id=>built(id)&&LES[id].questions.some(q=>d.miss.some(m=>m.id===q)));
+      app.querySelector('.card').insertAdjacentHTML('beforeend',`<button class="fambtn" id="aft"><span>The course teaches what you missed. Start here:</span><b>${esc(LES[l].title)}</b></button>`);$('#aft').onclick=()=>choose('course','lesson-'+l)},
+    route(){if(!C)return false;halt();const h=location.hash,s=h.match(/^#start(?:-(new|check|exam|none))?$/),l=h.match(/^#lesson-([a-z0-9-]+)$/),k=h.match(/^#checkpoint-([a-z0-9-]+)$/);
+      if(s){({new:sugNew,check:startCheck,exam:()=>sugExam(),none:T.none&&sugNone}[s[1]]||welcome)();return true}
+      if(l&&built(l[1])){lesson(l[1]);return true}if(k&&C.units.some(u=>u.id===k[1]&&u.lessons.every(x=>x.built))){checkpoint(k[1]);return true}return false}};
+})();
+return COURSE})();
 const REFS={};
 /* Words in a question and its answers, as the glossary check in tools/site.py sees them: whole tokens and their
    -/ parts, leading digits and trailing periods dropped (120V -> V, U.S. -> U.S). */

@@ -1,0 +1,120 @@
+{
+ "id": "band-corners",
+ "minutes": 7,
+ "recap": [
+  "Your radio shows the carrier. Your voice sits beside it.",
+  "LSB hangs below the dial. Stay 3 kHz above the lower edge.",
+  "USB sticks up above the dial. Stay 3 kHz below the upper edge."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "What you’ve been missing",
+   "p": [
+    "Extra unlocks slices at the bottom of 80, 40, 20 and 15 meters. They’re small, and they’re where rare stations like to sit.",
+    "New space means new edges. This lesson is about using all of it without falling off."
+   ],
+   "table": [
+    [
+     "New for voice",
+     "",
+     ""
+    ],
+    [
+     "75 m",
+     "3.600 to 3.800 MHz",
+     ""
+    ],
+    [
+     "40 m",
+     "7.125 to 7.175 MHz",
+     ""
+    ],
+    [
+     "20 m",
+     "14.150 to 14.225 MHz",
+     ""
+    ],
+    [
+     "15 m",
+     "21.200 to 21.275 MHz",
+     ""
+    ]
+   ],
+   "brush": {
+    "h": "LSB, USB, carrier?",
+    "p": [
+     "A single-sideband voice signal is about 3 kHz wide and lies on one side of its carrier. Lower sideband (LSB) is below, upper sideband (USB) is above. Voice uses LSB on 160, 75 and 40 meters, and USB on 20 meters and up."
+    ]
+   }
+  },
+  {
+   "t": "play",
+   "h": "The bottom of 75 meters",
+   "p": [
+    "Voice starts at 3.600 MHz. You’re on LSB, so your voice hangs **below** the number on the dial."
+   ],
+   "scene": "xedge",
+   "cfg": {
+    "edge": 3600,
+    "w": 3,
+    "side": "L",
+    "at": "lo",
+    "start": 14,
+    "zone": [
+     "Morse and data",
+     "voice"
+    ]
+   },
+   "goal": "Get as low as you can and stay legal.",
+   "after": "The carrier is 3 kHz above the edge, and your voice fills the space in between. Any lower and it spills into the data segment."
+  },
+  {
+   "t": "pool",
+   "q": "E1A02",
+   "why": "LSB reaches 3 kHz down from the dial. So the dial stops 3 kHz above the edge."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "You hear a station calling CQ on 3.601 MHz, LSB. Where is their voice?",
+   "a": [
+    "From 3.601 to 3.604 MHz",
+    "From 3.598 to 3.601 MHz"
+   ],
+   "c": 1,
+   "why": "Below the dial. Most of it is outside the voice segment, so they’re breaking the rules, and you would be too if you answered."
+  },
+  {
+   "t": "pool",
+   "q": "E1A04",
+   "why": "You’d transmit where they do, and your sideband would run down to 3.598. The voice segment starts at 3.600."
+  },
+  {
+   "t": "play",
+   "h": "The top of 20 meters",
+   "p": [
+    "Now USB, so your voice sticks up **above** the dial. The band ends at 14.350 MHz."
+   ],
+   "scene": "xedge",
+   "cfg": {
+    "edge": 14350,
+    "w": 3,
+    "side": "U",
+    "at": "hi",
+    "start": -14,
+    "zone": [
+     "voice",
+     "not a ham band"
+    ]
+   },
+   "goal": "Get as high as you can and stay legal.",
+   "after": "14.347. Everything above that pushes part of your voice out of the band."
+  },
+  {
+   "t": "pool",
+   "q": "E1A01",
+   "why": "14.348 plus 3 kHz is 14.351. The top 1 kHz is outside."
+  }
+ ]
+}
