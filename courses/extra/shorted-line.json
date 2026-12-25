@@ -1,0 +1,39 @@
+{
+ "id": "shorted-line",
+ "minutes": 8,
+ "recap": [
+  "Shorted, ¼ wave: very high impedance. ½ wave: very low, like the end itself.",
+  "Shorted, ⅛ wave: a coil."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Magic with a quarter wave",
+   "p": [
+    "Solder the end of a cable together. What does the transmitter see at the other end? A short circuit, of course. Or not?"
+   ],
+   "scene": "xstub",
+   "cfg": {
+    "end": "s",
+    "goal": "hi"
+   },
+   "goal": "Find the length that makes the short disappear.",
+   "after": "At the short, the voltage is zero. A **quarter wave** farther back, it’s at its peak, and hardly any current flows. So it looks like nothing is connected at all."
+  },
+  {
+   "t": "pool",
+   "q": "E9F09",
+   "why": "Very high. A quarter wave turns it around."
+  },
+  {
+   "t": "pool",
+   "q": "E9F04",
+   "why": "Very low. After half a wave, everything repeats."
+  },
+  {
+   "t": "pool",
+   "q": "E9F10",
+   "why": "Like a coil: an inductive reactance."
+  }
+ ]
+}

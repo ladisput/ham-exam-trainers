@@ -1,0 +1,65 @@
+{
+ "id": "ft8",
+ "minutes": 7,
+ "recap": [
+  "FT8 works in 15 second cycles, so your computer clock has to be right.",
+  "FT4: four tones, continuous phase.",
+  "WSPR isn’t for talking. It only shows who hears you."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Everyone at once, then silence",
+   "p": [
+    "On FT8, half of the world sends while the other half listens. After 15 seconds they swap."
+   ],
+   "scene": "xslot",
+   "goal": "Set your clock so that others can decode you.",
+   "after": "Half a second off is still fine. Two seconds, and you’re invisible. Let the internet or a GPS set your clock."
+  },
+  {
+   "t": "pool",
+   "q": "E2E06",
+   "why": "15 seconds."
+  },
+  {
+   "t": "pool",
+   "q": "E2E02",
+   "why": "The computer clocks."
+  },
+  {
+   "t": "say",
+   "h": "The relatives",
+   "p": [
+    "**FT4** is the fast one for contests: four tones, and the phase never jumps. **FST4** is made for the long and medium wave bands, and you can choose how long each transmission takes, up to half an hour. **WSPR** just sends out your call sign, your grid and your power, and others report hearing you."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2E03",
+   "why": "Four tones, continuous-phase FSK."
+  },
+  {
+   "t": "pool",
+   "q": "E2E04",
+   "why": "All of them."
+  },
+  {
+   "t": "pool",
+   "q": "E2E05",
+   "why": "WSPR is a beacon. There’s no typing back and forth."
+  },
+  {
+   "t": "say",
+   "h": "In a VHF contest",
+   "p": [
+    "On VHF, everybody collects grid squares. So the program sends the **grid** where the signal report would go."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2D02",
+   "why": "The grid square."
+  }
+ ]
+}

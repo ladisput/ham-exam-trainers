@@ -1,0 +1,47 @@
+{
+ "id": "aprs",
+ "minutes": 6,
+ "recap": [
+  "APRS uses the AX.25 protocol and unnumbered information frames.",
+  "Digipeaters repeat packets. WIDE3-1: three hops requested, one left."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "A postcard, not a phone call",
+   "p": [
+    "APRS shows positions, weather and short messages on a map. It uses the old packet radio protocol, **AX.25**. But nobody confirms anything: a packet is sent out like a postcard, and whoever hears it can read it. That’s an **unnumbered information** frame."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2D07",
+   "why": "AX.25."
+  },
+  {
+   "t": "pool",
+   "q": "E2D08",
+   "why": "Unnumbered information. No connection, no confirmation."
+  },
+  {
+   "t": "play",
+   "h": "Hop, hop, hop",
+   "p": [
+    "A **digipeater** hears a packet and sends it again. So that packets don’t run around forever, they carry a counter."
+   ],
+   "scene": "xwide",
+   "goal": "Send the packet on until its hops are used up.",
+   "after": "First number: how many hops were requested. Second number: how many are left."
+  },
+  {
+   "t": "pool",
+   "q": "E2D11",
+   "why": "Digipeaters pass the packets on."
+  },
+  {
+   "t": "pool",
+   "q": "E2D10",
+   "why": "Three were requested, one is left."
+  }
+ ]
+}

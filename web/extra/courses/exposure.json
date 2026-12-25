@@ -1,0 +1,48 @@
+{
+ "id": "exposure",
+ "minutes": 8,
+ "recap": [
+  "Most restrictive: 30 to 300 MHz, because that’s where the body absorbs best.",
+  "Neighbors: the uncontrolled limits, which are stricter.",
+  "SAR: how fast the body absorbs RF energy."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Your body is an antenna",
+   "p": [
+    "A standing person is about as long as half a wave in the VHF range. So the body picks up the most energy there, and the limits are the lowest."
+   ],
+   "scene": "xmpe",
+   "goal": "Find the range with the strictest limit.",
+   "after": "**MPE** means maximum permissible exposure. This curve is for people who don’t know about your transmitter: the **uncontrolled** limits."
+  },
+  {
+   "t": "pool",
+   "q": "E0A03",
+   "why": "30 to 300 MHz."
+  },
+  {
+   "t": "pool",
+   "q": "E0A02",
+   "why": "The uncontrolled limits. Exposure, not emission."
+  },
+  {
+   "t": "pool",
+   "q": "E0A08",
+   "why": "How fast the body absorbs RF energy."
+  },
+  {
+   "t": "say",
+   "h": "Two fields",
+   "p": [
+    "Far from the antenna, electric and magnetic fields go together. Close to it, on HF, one can be strong where the other is weak. So there are limits for both."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E0A06",
+   "why": "All of them."
+  }
+ ]
+}

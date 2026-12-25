@@ -1,0 +1,86 @@
+{
+ "id": "open-line",
+ "minutes": 7,
+ "recap": [
+  "Open, ¼ wave: very low impedance. ⅛ wave: a capacitor.",
+  "Every quarter wave turns it around. Every half wave repeats it."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Now leave it open",
+   "p": [],
+   "scene": "xstub",
+   "cfg": {
+    "end": "o",
+    "goal": "lo"
+   },
+   "goal": "Find the length where the open end looks like a short circuit.",
+   "after": "That’s a cheap filter! A quarter wave of open coax, in parallel with your line, shorts out exactly one frequency."
+  },
+  {
+   "t": "pool",
+   "q": "E9F12",
+   "why": "Very low."
+  },
+  {
+   "t": "pool",
+   "q": "E9F11",
+   "why": "Like a capacitor."
+  },
+  {
+   "t": "play",
+   "h": "A little trick to remember",
+   "p": [
+    "Shorter than a quarter wave: the **shorted** line is a loop, so it’s a **coil**. The **open** line is two plates facing each other, so it’s a **capacitor**."
+   ],
+   "scene": "sort",
+   "cfg": {
+    "unit": "What does the generator see?",
+    "hint": "A quarter wave turns it around, a half wave repeats it.",
+    "bins": [
+     [
+      "l",
+      "Very low"
+     ],
+     [
+      "h",
+      "Very high"
+     ],
+     [
+      "r",
+      "Reactance"
+     ]
+    ],
+    "items": [
+     [
+      "Shorted, ½ wave",
+      "l"
+     ],
+     [
+      "Open, ¼ wave",
+      "l"
+     ],
+     [
+      "Shorted, ⅛ wave",
+      "r"
+     ],
+     [
+      "Shorted, ¼ wave",
+      "h"
+     ],
+     [
+      "Open, ½ wave",
+      "h"
+     ],
+     [
+      "Open, ⅛ wave",
+      "r"
+     ]
+    ]
+   },
+   "goal": "Sort the pieces of line.",
+   "after": "Six cases, and only two rules."
+  }
+ ]
+}

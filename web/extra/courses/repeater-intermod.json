@@ -1,0 +1,46 @@
+{
+ "id": "repeater-intermod",
+ "minutes": 6,
+ "recap": [
+  "Two repeater signals mix in the final amplifier of one or both transmitters.",
+  "A circulator with a dummy load keeps the other signal out.",
+  "Capture effect: on FM, the stronger signal wins completely."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "It works backward",
+   "p": [
+    "A transmitting antenna also receives. The signal from the repeater next door comes down your cable, straight into the output of your final amplifier. And that’s a very nonlinear place."
+   ],
+   "scene": "xisol",
+   "goal": "Keep the neighbor out of your final.",
+   "after": "A **circulator** is a roundabout for RF. You always leave at the next exit. Whatever comes down from the antenna ends up in the resistor."
+  },
+  {
+   "t": "pool",
+   "q": "E4D03",
+   "why": "The signals mix in the final amplifier of one or both transmitters."
+  },
+  {
+   "t": "pool",
+   "q": "E4D04",
+   "why": "A properly terminated circulator at the output of your transmitter."
+  },
+  {
+   "t": "play",
+   "h": "The winner takes it all",
+   "p": [
+    "Two stations on the same frequency. On SSB you hear both. FM is different."
+   ],
+   "scene": "xcapt",
+   "goal": "Make your friend win.",
+   "after": "An FM receiver locks onto the stronger one and suppresses the other. That’s the **capture effect**. It’s why airplanes use AM: a second caller doesn’t vanish."
+  },
+  {
+   "t": "pool",
+   "q": "E4C03",
+   "why": "The capture effect."
+  }
+ ]
+}

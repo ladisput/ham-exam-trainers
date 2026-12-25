@@ -1,0 +1,58 @@
+{
+ "id": "constellations",
+ "minutes": 8,
+ "recap": [
+  "Symbol rate: how often the waveform changes. Symbol rate and baud are the same.",
+  "QAM: two carriers of the same frequency, 90 degrees apart, both changing in strength.",
+  "A constellation shows every possible phase and amplitude."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Steps and bits",
+   "p": [
+    "A digital signal changes in steps. Each step is a **symbol**, and the number of steps per second is the **symbol rate**, or **baud**. But one symbol can carry more than one bit."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E8C02",
+   "why": "How often the waveform changes."
+  },
+  {
+   "t": "pool",
+   "q": "E8C11",
+   "why": "The same thing."
+  },
+  {
+   "t": "play",
+   "h": "More dots, more data",
+   "p": [
+    "Take two carriers of the same frequency, 90 degrees apart. Give each its own strength. The two strengths are a point on a map. Agree on 16 points, and every symbol says one of 16 things. That’s **QAM**."
+   ],
+   "scene": "xqam",
+   "goal": "Get 6 bits per symbol through without errors.",
+   "after": "The map is called a **constellation**. More points mean more data in the same bandwidth, but the points move closer together."
+  },
+  {
+   "t": "pool",
+   "q": "E8C01",
+   "why": "Two carriers, same frequency, 90 degrees apart, both amplitude modulated."
+  },
+  {
+   "t": "pool",
+   "q": "E8C13",
+   "why": "Which phases and amplitudes a symbol can have."
+  },
+  {
+   "t": "pool",
+   "q": "E8C10",
+   "why": "A more efficient code. More bits per symbol, same width."
+  },
+  {
+   "t": "pool",
+   "q": "E2B07",
+   "why": "QAM and QPSK. Digital TV needs a lot of data in a narrow channel."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "sharing",
+ "minutes": 8,
+ "recap": [
+  "Frequency division: every stream gets its own slice of the band.",
+  "Time division: streams take turns in time slots.",
+  "OFDM: many subcarriers, spaced so they don’t disturb each other."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Slices or turns",
+   "p": [
+    "Three people want to use one table. Give each of them a corner, or let them take turns."
+   ],
+   "scene": "xmux",
+   "goal": "Let the three stations take turns.",
+   "after": "**FDM** splits the frequency, **TDM** splits the time. DMR repeaters fit two conversations into one channel this way."
+  },
+  {
+   "t": "pool",
+   "q": "E8B10",
+   "why": "Separate frequency bands for separate streams."
+  },
+  {
+   "t": "pool",
+   "q": "E8B11",
+   "why": "Two or more signals share time slots."
+  },
+  {
+   "t": "play",
+   "h": "Closer than allowed",
+   "p": [
+    "Normally, you leave a gap between carriers. But there’s one special distance where they may even overlap."
+   ],
+   "scene": "xofdm",
+   "goal": "Find the spacing where no carrier disturbs another.",
+   "after": "**Orthogonal** means exactly that: at the peak of each one, all the others are zero. Wi-Fi, digital TV and fast HF modes use it."
+  },
+  {
+   "t": "pool",
+   "q": "E8B08",
+   "why": "Subcarriers on frequencies where the symbols don’t get in each other’s way."
+  },
+  {
+   "t": "pool",
+   "q": "E8B07",
+   "why": "Digital modes."
+  }
+ ]
+}

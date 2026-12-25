@@ -1,0 +1,46 @@
+{
+ "id": "codes",
+ "minutes": 8,
+ "recap": [
+  "Gray code: only one bit changes from one value to the next.",
+  "Baudot: 5 bits, with shift codes for letters and figures. ASCII: 7 or 8 bits, no shift.",
+  "ASCII has uppercase and lowercase."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Four switches at once",
+   "p": [
+    "A rotary knob reports its position in binary. From 7 to 8, all four bits flip. If one is a little late, the number is nonsense for a moment."
+   ],
+   "scene": "xgray",
+   "goal": "Get from 7 to 8 with only one bit changing.",
+   "after": "**Gray code** is in rotary encoders and in many digital modes. A small error stays a small error."
+  },
+  {
+   "t": "pool",
+   "q": "E8C09",
+   "why": "Gray code."
+  },
+  {
+   "t": "play",
+   "h": "Too, too, too",
+   "p": [
+    "RTTY uses the **Baudot** code from the time of telegraph wires. Five bits only make 32 combinations. That isn’t enough for letters and numbers. So one special code says “letters from here on”, and another says “figures from here on”."
+   ],
+   "scene": "xbaudot",
+   "goal": "Your screen says TOO. Find out what they really sent.",
+   "after": "RTTY operators read TOO as 599 without blinking."
+  },
+  {
+   "t": "pool",
+   "q": "E8D10",
+   "why": "5 bits with two shift codes, against 7 or 8 bits without."
+  },
+  {
+   "t": "pool",
+   "q": "E8D11",
+   "why": "Uppercase and lowercase."
+  }
+ ]
+}

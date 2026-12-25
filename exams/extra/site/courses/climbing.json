@@ -1,0 +1,53 @@
+{
+ "id": "climbing",
+ "minutes": 7,
+ "recap": [
+  "100 percent tie-off: at least one lanyard attached at all times.",
+  "Attach to the tower legs, not to the rungs. The shock-absorbing one above your head."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Never without a hook",
+   "p": [
+    "**100 percent tie-off** means that at every single moment, at least one lanyard holds you. That’s why you wear two."
+   ],
+   "scene": "xclimb",
+   "goal": "Climb two sections without ever being loose.",
+   "after": "Unhook one, hook it higher, then the other, then climb. Slow, boring and alive."
+  },
+  {
+   "t": "pool",
+   "q": "E0A07",
+   "why": "At least one lanyard is attached at all times."
+  },
+  {
+   "t": "pool",
+   "q": "E0A11",
+   "why": "To the tower legs. Rungs can break off."
+  },
+  {
+   "t": "pool",
+   "q": "E0A12",
+   "why": "Above your head. Then a fall is short."
+  },
+  {
+   "t": "say",
+   "h": "That was everything",
+   "p": [
+    "You’ve now met all 599 questions of the Extra pool. Take a few practice exams. When you score above 85 percent every time, sign up for a session. There’s no higher license than this one."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Last question, not on any exam: what does an Extra do first after passing?",
+   "a": [
+    "Go on the air",
+    "Study for the next license"
+   ],
+   "c": 0,
+   "why": "There is no next one. See you at the bottom of the band."
+  }
+ ]
+}

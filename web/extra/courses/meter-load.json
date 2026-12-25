@@ -1,0 +1,70 @@
+{
+ "id": "meter-load",
+ "minutes": 7,
+ "recap": [
+  "Ohms per volt times full scale gives the meter’s input resistance.",
+  "The higher it is, the less the meter disturbs the circuit."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Checking the tire pressure",
+   "p": [
+    "Every time you check a tire, a little air escapes. A voltmeter does the same. It draws a bit of current from the circuit it measures."
+   ],
+   "scene": "xmload",
+   "goal": "Find the meter that shows the true value.",
+   "after": "Old needle meters are rated in **ohms per volt**. Multiply by the full scale of the range, and you have the resistance the circuit feels."
+  },
+  {
+   "t": "pool",
+   "q": "E4B02",
+   "why": "Full scale times ohms per volt is the input impedance."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "A meter has {s0} ohms per volt. You set the {v} volt range. What’s its resistance, in kilohms?",
+   "sets": [
+    {
+     "s0": 20000,
+     "v": 10,
+     "ans": 200,
+     "s": 2,
+     "n": 200000
+    },
+    {
+     "s0": 1000,
+     "v": 50,
+     "ans": 50,
+     "s": 0.02,
+     "n": 50000
+    },
+    {
+     "s0": 20000,
+     "v": 2.5,
+     "ans": 50,
+     "s": 8,
+     "n": 50000
+    }
+   ],
+   "calc": "s0*v/1000",
+   "unit": "kΩ",
+   "hints": [
+    "Multiply the rating by the range. Then turn ohms into kilohms.",
+    "||{{s0} × {v}|1,000}"
+   ],
+   "slips": [
+    [
+     "s",
+     "Multiply them, don’t divide."
+    ],
+    [
+     "n",
+     "That’s in ohms. Divide by 1,000."
+    ]
+   ],
+   "after": "Rating times range."
+  }
+ ]
+}

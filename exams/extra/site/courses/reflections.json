@@ -1,0 +1,68 @@
+{
+ "id": "reflections",
+ "minutes": 7,
+ "recap": [
+  "Power in the load: forward minus reflected.",
+  "The reflection coefficient describes how load and line get along."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "An echo in the cable",
+   "p": [
+    "Shout into a tunnel. If it goes on forever, nothing comes back. If it ends at a wall, you hear yourself. A cable works the same way: only a load of 50 ohms looks like an endless cable."
+   ],
+   "scene": "xrefl",
+   "goal": "Let exactly 25 of 100 watts come back.",
+   "after": "The **reflection coefficient** is the share of voltage that returns: here, one half. Half of the voltage is a quarter of the power."
+  },
+  {
+   "t": "pool",
+   "q": "E9E07",
+   "why": "The reflection coefficient."
+  },
+  {
+   "t": "pool",
+   "q": "E4B06",
+   "why": "100 − 25 = 75 watts."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "The wattmeter reads {f} watts forward and {r} watts reflected. How much goes into the load?",
+   "sets": [
+    {
+     "f": 100,
+     "r": 10,
+     "ans": 90,
+     "s": 110
+    },
+    {
+     "f": 1200,
+     "r": 150,
+     "ans": 1050,
+     "s": 1350
+    },
+    {
+     "f": 50,
+     "r": 4,
+     "ans": 46,
+     "s": 54
+    }
+   ],
+   "calc": "f-r",
+   "unit": "watts",
+   "hints": [
+    "What came back can’t be in the load.",
+    "||{f} − {r}"
+   ],
+   "slips": [
+    [
+     "s",
+     "The reflected part came back. Take it away."
+    ]
+   ],
+   "after": "Forward minus reflected."
+  }
+ ]
+}

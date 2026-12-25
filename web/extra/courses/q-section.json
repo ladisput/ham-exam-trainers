@@ -1,0 +1,77 @@
+{
+ "id": "q-section",
+ "minutes": 7,
+ "recap": [
+  "A quarter wave of cable turns impedances around: Z = √(Z1 × Z2).",
+  "A Wilkinson divider splits power between two 50 ohm loads, and still looks like 50 ohms."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "From 50 to 100",
+   "p": [
+    "A ramp instead of a step: put a **quarter wavelength** of another cable between line and antenna."
+   ],
+   "scene": "xq",
+   "goal": "Match the 100 ohm antenna to 50 ohm coax.",
+   "after": "No cable has exactly 71 ohms, but 75 ohm TV cable comes very close.",
+   "formula": "Z = √{Z1 × Z2}"
+  },
+  {
+   "t": "pool",
+   "q": "E9E06",
+   "why": "√(50 × 100) is 71. The closest is 75 ohms."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "You want to match a {a} ohm antenna to {b} ohm coax with a quarter wave of cable. What impedance should it have?",
+   "sets": [
+    {
+     "a": 200,
+     "b": 50,
+     "ans": 100,
+     "s": 125
+    },
+    {
+     "a": 112,
+     "b": 50,
+     "ans": 74.8,
+     "s": 81
+    },
+    {
+     "a": 32,
+     "b": 50,
+     "ans": 40,
+     "s": 41
+    }
+   ],
+   "calc": "sqrt(a*b)",
+   "unit": "ohms",
+   "tol": 0.01,
+   "hints": [
+    "Multiply them, then take the square root.",
+    "||√{{a} × {b}}"
+   ],
+   "slips": [
+    [
+     "s",
+     "That’s the average. Multiply, then take the square root."
+    ]
+   ],
+   "after": "Multiply, square root."
+  },
+  {
+   "t": "say",
+   "h": "Two antennas, one cable",
+   "p": [
+    "If you connect two 50 ohm antennas in parallel, the cable sees 25 ohms. The **Wilkinson divider** solves that with two quarter waves of 71 ohm line and one resistor."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9E08",
+   "why": "Equal power for two 50 ohm loads, and 50 ohms at the input."
+  }
+ ]
+}

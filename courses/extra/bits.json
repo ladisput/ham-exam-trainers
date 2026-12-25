@@ -1,0 +1,78 @@
+{
+ "id": "bits",
+ "minutes": 7,
+ "recap": [
+  "Every bit doubles the number of levels. 8 bits: 256.",
+  "10 bits give 1,024 levels: 1 millivolt steps over 1 volt."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "One bit more, twice as fine",
+   "p": [
+    "With one bit, you can only say “high” or “low”. With two bits you have four levels. Then 8, 16, 32…"
+   ],
+   "scene": "xbits",
+   "goal": "Measure 1 volt in steps of 1 millivolt or finer.",
+   "after": "You need 1,000 levels. 9 bits only give 512. **10 bits** give 1,024."
+  },
+  {
+   "t": "pool",
+   "q": "E7F06",
+   "why": "10 bits. 1,024 is the first power of two above 1,000."
+  },
+  {
+   "t": "pool",
+   "q": "E8A09",
+   "why": "2 multiplied by itself 8 times is 256."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "How many levels does a converter with {b} bits have?",
+   "sets": [
+    {
+     "b": 4,
+     "ans": 16,
+     "s": 8,
+     "n": 4
+    },
+    {
+     "b": 6,
+     "ans": 64,
+     "s": 12,
+     "n": 6
+    },
+    {
+     "b": 7,
+     "ans": 128,
+     "s": 14,
+     "n": 7
+    },
+    {
+     "b": 9,
+     "ans": 512,
+     "s": 18,
+     "n": 9
+    }
+   ],
+   "calc": "2**b",
+   "unit": "levels",
+   "hints": [
+    "Start with 2 and double it for every further bit.",
+    "2, 4, 8, 16, 32…"
+   ],
+   "slips": [
+    [
+     "s",
+     "That’s 2 times the bits. Double it again for every bit."
+    ],
+    [
+     "n",
+     "That’s the number of bits. Each one doubles the levels."
+    ]
+   ],
+   "after": "Double it once per bit."
+  }
+ ]
+}

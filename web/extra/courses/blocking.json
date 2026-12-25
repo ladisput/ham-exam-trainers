@@ -1,0 +1,101 @@
+{
+ "id": "blocking",
+ "minutes": 8,
+ "recap": [
+  "Desensitization: a strong signal nearby makes your receiver less sensitive.",
+  "Blocking dynamic range: from the noise floor to the level that costs you 1 dB of gain.",
+  "A narrow roofing filter keeps the strong neighbor out."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Someone turned down the volume",
+   "p": [
+    "A big station comes on, a few kilohertz away. You don’t hear them at all. But your weak station gets even weaker."
+   ],
+   "scene": "xblock",
+   "goal": "Find the level where your signal has lost exactly 1 dB.",
+   "after": "From the noise floor up to here is the **blocking dynamic range**. This receiver has 110 dB."
+  },
+  {
+   "t": "pool",
+   "q": "E4D06",
+   "why": "Desensitization. Many just say “desense”."
+  },
+  {
+   "t": "pool",
+   "q": "E4D01",
+   "why": "From the noise floor to the level that compresses the gain by 1 dB."
+  },
+  {
+   "t": "pool",
+   "q": "E4D02",
+   "why": "Strong neighbors make you deaf, and create signals that don’t exist."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "The noise floor is −{n} dBm. A signal of −{p} dBm causes 1 dB of compression. What’s the blocking dynamic range, in dB?",
+   "sets": [
+    {
+     "n": 130,
+     "p": 20,
+     "ans": 110,
+     "s": 150
+    },
+    {
+     "n": 128,
+     "p": 35,
+     "ans": 93,
+     "s": 163
+    },
+    {
+     "n": 135,
+     "p": 10,
+     "ans": 125,
+     "s": 145
+    }
+   ],
+   "calc": "n-p",
+   "unit": "dB",
+   "hints": [
+    "How far is it from the lower level up to the higher one?",
+    "||{n} − {p}"
+   ],
+   "slips": [
+    [
+     "s",
+     "Both are below zero. You want the distance between them."
+    ]
+   ],
+   "after": "The distance between the two levels."
+  },
+  {
+   "t": "say",
+   "h": "A roof over the rest",
+   "p": [
+    "What helps? Less of everything with an **attenuator** at the input. Or a narrow filter early on, so the neighbor never gets to the stages that choke."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4D07",
+   "why": "An attenuator in front of the first stage."
+  },
+  {
+   "t": "play",
+   "h": "Close the door earlier",
+   "p": [
+    "Some radios let you choose how wide that early filter is."
+   ],
+   "scene": "xroof",
+   "goal": "Protect the receiver from a station 2 kHz away.",
+   "after": "This **roofing filter** sits right behind the first mixer, and everything after it is under its roof."
+  },
+  {
+   "t": "pool",
+   "q": "E4C12",
+   "why": "It keeps strong signals near your frequency out of the later stages."
+  }
+ ]
+}

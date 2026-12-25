@@ -1,0 +1,88 @@
+{
+ "id": "read-elevation",
+ "minutes": 6,
+ "recap": [
+  "An elevation pattern shows a half circle over the ground.",
+  "The peak angle tells you how flat your signal leaves."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Cut through the cake",
+   "p": [
+    "Seen from above, it’s an **azimuth** pattern: a full circle. Cut from the side, it’s an **elevation** pattern. Below the horizon there’s only ground, so you see half a circle."
+   ],
+   "scene": "xpat",
+   "cfg": {
+    "pts": [
+     [
+      0,
+      -36
+     ],
+     [
+      10,
+      0
+     ],
+     [
+      22,
+      -14
+     ],
+     [
+      35,
+      -6
+     ],
+     [
+      50,
+      -24
+     ],
+     [
+      75,
+      -12
+     ],
+     [
+      105,
+      -30
+     ],
+     [
+      140,
+      -18
+     ],
+     [
+      160,
+      -34
+     ],
+     [
+      170,
+      -20
+     ],
+     [
+      180,
+      -40
+     ]
+    ],
+    "goal": 10,
+    "el": 1,
+    "start": 60,
+    "text": "The strongest signal leaves at 10 degrees.",
+    "near": "Look for the longest lobe."
+   },
+   "goal": "Find the angle where the signal is strongest.",
+   "after": "Flat lobes are for DX."
+  },
+  {
+   "t": "pool",
+   "q": "E9B05",
+   "why": "Half a circle above the ground: elevation."
+  },
+  {
+   "t": "pool",
+   "q": "E9B06",
+   "why": "The longest lobe sits between 0 and 15 degrees, at 7.5."
+  },
+  {
+   "t": "pool",
+   "q": "E9B04",
+   "why": "The biggest lobe on the back side reaches −28 dB."
+  }
+ ]
+}

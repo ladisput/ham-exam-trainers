@@ -1,0 +1,36 @@
+{
+ "id": "yagi",
+ "minutes": 7,
+ "recap": [
+  "Driven element: about half a wavelength.",
+  "Longer than resonance: reflector. Shorter: director. The length controls the phase.",
+  "Two elements: a reflector gives more gain."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Nobody feeds it",
+   "p": [
+    "Put a second rod next to a dipole, without any cable. It picks up energy and radiates it again, a bit early or a bit late. That depends on its length."
+   ],
+   "scene": "xpar",
+   "goal": "Turn the second element into a reflector.",
+   "after": "Longer is inductive, shorter is capacitive. That shifts the **phase**, and the phase decides where waves add up."
+  },
+  {
+   "t": "pool",
+   "q": "E9D12",
+   "why": "To control the phase shift."
+  },
+  {
+   "t": "pool",
+   "q": "E9D05",
+   "why": "Half a wavelength."
+  },
+  {
+   "t": "pool",
+   "q": "E9D11",
+   "why": "It has more gain that way."
+  }
+ ]
+}

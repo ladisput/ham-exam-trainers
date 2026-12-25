@@ -1281,6 +1281,1048 @@
     "E7H03",
     "E7E08"
    ]
+  },
+  {
+   "id": "software-radio",
+   "title": "Radio made of numbers",
+   "blurb": "Measure the antenna millions of times per second, and let a computer do the rest.",
+   "lessons": [
+    {
+     "id": "direct-sampling",
+     "title": "Straight from the antenna",
+     "questions": [
+      "E7F01",
+      "E8A08",
+      "E7F10",
+      "E7F11"
+     ],
+     "page": "sampling",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "alias",
+     "title": "The wheel that turns backward",
+     "questions": [
+      "E7F05",
+      "E4A06"
+     ],
+     "page": "sampling",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "decimation",
+     "title": "Throw most of it away",
+     "questions": [
+      "E7F08",
+      "E7F09"
+     ],
+     "page": "sampling",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "bits",
+     "title": "How fine is your ruler?",
+     "questions": [
+      "E7F06",
+      "E8A09"
+     ],
+     "page": "adc-bits",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "converters",
+     "title": "Guess the voltage",
+     "questions": [
+      "E8A02",
+      "E8A04",
+      "E8A10",
+      "E8A11"
+     ],
+     "page": "adc-bits",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "fourier",
+     "title": "The recipe, not the soup",
+     "questions": [
+      "E8A03",
+      "E7F07"
+     ],
+     "page": "dsp-filters",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "dsp-filters",
+     "title": "A filter made of delays",
+     "questions": [
+      "E7F13",
+      "E7F14",
+      "E7F12"
+     ],
+     "page": "dsp-filters",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "iq",
+     "title": "Cancel a sideband with math",
+     "questions": [
+      "E7F04",
+      "E7F03",
+      "E7F02"
+     ],
+     "page": "dsp-filters",
+     "built": true,
+     "minutes": 7
+    }
+   ],
+   "check": [
+    "E7F05",
+    "E7F06",
+    "E7F07"
+   ]
+  },
+  {
+   "id": "receivers-noise",
+   "title": "Hearing the weak ones",
+   "blurb": "What limits a receiver, and how to track down the noise in your house.",
+   "lessons": [
+    {
+     "id": "noise-floor",
+     "title": "The quietest place there is",
+     "questions": [
+      "E4C05",
+      "E4C06",
+      "E4C07",
+      "E4D14"
+     ],
+     "page": "noise-floor",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "noise-figure",
+     "title": "Whose noise is it?",
+     "questions": [
+      "E4C04",
+      "E4C11"
+     ],
+     "page": "noise-floor",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "right-width",
+     "title": "A window that fits",
+     "questions": [
+      "E4C10",
+      "E4C14"
+     ],
+     "page": "noise-floor",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "images",
+     "title": "The ghost on the other side",
+     "questions": [
+      "E4C09",
+      "E4D09",
+      "E4C02"
+     ],
+     "page": "strong-signals",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "blocking",
+     "title": "Too loud next door",
+     "questions": [
+      "E4D06",
+      "E4D01",
+      "E4D02",
+      "E4D07",
+      "E4C12"
+     ],
+     "page": "dynamic-range",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "intermod",
+     "title": "Signals that don’t exist",
+     "questions": [
+      "E4D08",
+      "E4D11",
+      "E4D10"
+     ],
+     "page": "dynamic-range",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "repeater-intermod",
+     "title": "Two repeaters on one hill",
+     "questions": [
+      "E4D03",
+      "E4D04",
+      "E4C03"
+     ],
+     "page": "dynamic-range",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "phase-noise",
+     "title": "When your own clock is dirty",
+     "questions": [
+      "E4C13",
+      "E4C01",
+      "E4C08"
+     ],
+     "page": "strong-signals",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "noise-tools",
+     "title": "Three buttons against noise",
+     "questions": [
+      "E4E03",
+      "E4E09",
+      "E4E01",
+      "E4E02"
+     ],
+     "page": "noise-tools",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "noise-hunt",
+     "title": "Who’s making that noise?",
+     "questions": [
+      "E4E12",
+      "E4E06",
+      "E4E10",
+      "E4E11"
+     ],
+     "page": "noise-hunt",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "stop-noise",
+     "title": "Stop it at the source",
+     "questions": [
+      "E4E08",
+      "E4E07",
+      "E4E04",
+      "E4E05"
+     ],
+     "page": "noise-hunt",
+     "built": true,
+     "minutes": 7
+    }
+   ],
+   "check": [
+    "E4C06",
+    "E4D01",
+    "E4E12"
+   ]
+  },
+  {
+   "id": "test-bench",
+   "title": "The test bench",
+   "blurb": "Scopes, analyzers and counters: what they show, and when they lie to you.",
+   "lessons": [
+    {
+     "id": "honest-scope",
+     "title": "Is the scope telling the truth?",
+     "questions": [
+      "E4A04",
+      "E4A09",
+      "E4A10",
+      "E4A01"
+     ],
+     "page": "oscilloscope",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "spectrum-analyzer",
+     "title": "See what you really transmit",
+     "questions": [
+      "E4A02",
+      "E4B10",
+      "E4A03"
+     ],
+     "page": "spectrum-counters",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "counters",
+     "title": "Nine digits, half of them true",
+     "questions": [
+      "E4B01",
+      "E4A05"
+     ],
+     "page": "spectrum-counters",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "meter-load",
+     "title": "The meter is in the way",
+     "questions": [
+      "E4B02"
+     ],
+     "page": "spectrum-counters",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "antenna-analyzer",
+     "title": "A tiny transmitter with a brain",
+     "questions": [
+      "E4A07",
+      "E4A11",
+      "E4A08"
+     ],
+     "page": "vna",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "reflections",
+     "title": "What comes back",
+     "questions": [
+      "E9E07",
+      "E4B06"
+     ],
+     "page": "vna",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "s-parameters",
+     "title": "Send here, listen there",
+     "questions": [
+      "E4B07",
+      "E4B03",
+      "E4B04",
+      "E4B05",
+      "E4B09",
+      "E4B11"
+     ],
+     "page": "vna",
+     "built": true,
+     "minutes": 8
+    }
+   ],
+   "check": [
+    "E4B03",
+    "E4B10",
+    "E4B05"
+   ]
+  },
+  {
+   "id": "modulation-data",
+   "title": "Shapes, symbols and bits",
+   "blurb": "How a signal carries information, how wide it gets, and how errors are caught.",
+   "lessons": [
+    {
+     "id": "wave-shapes",
+     "title": "What a square is made of",
+     "questions": [
+      "E8A01",
+      "E8A05",
+      "E8A06",
+      "E8A07"
+     ],
+     "page": "waveforms",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "mod-index",
+     "title": "How far does it swing?",
+     "questions": [
+      "E8B01",
+      "E8B03",
+      "E8B04",
+      "E8B02"
+     ],
+     "page": "mod-index",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "deviation-ratio",
+     "title": "The same thing at full volume",
+     "questions": [
+      "E8B09",
+      "E8B05",
+      "E8B06"
+     ],
+     "page": "mod-index",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "constellations",
+     "title": "A map of symbols",
+     "questions": [
+      "E8C02",
+      "E8C11",
+      "E8C01",
+      "E8C13",
+      "E8C10",
+      "E2B07"
+     ],
+     "page": "constellations",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "smooth-psk",
+     "title": "Flip it gently",
+     "questions": [
+      "E8C03",
+      "E8C04",
+      "E8D07",
+      "E8D08",
+      "E8D09"
+     ],
+     "page": "keying-bandwidth",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "cw-shape",
+     "title": "Why your keying clicks",
+     "questions": [
+      "E8D04",
+      "E8D05",
+      "E8C12",
+      "E8C05"
+     ],
+     "page": "keying-bandwidth",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "data-width",
+     "title": "How wide is data?",
+     "questions": [
+      "E8C07",
+      "E8C06"
+     ],
+     "page": "keying-bandwidth",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "sharing",
+     "title": "Many voices, one channel",
+     "questions": [
+      "E8B10",
+      "E8B11",
+      "E8B08",
+      "E8B07"
+     ],
+     "page": "multiplexing",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "spread",
+     "title": "Hide in plain sight",
+     "questions": [
+      "E8D03",
+      "E8D02",
+      "E8D01"
+     ],
+     "page": "multiplexing",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "codes",
+     "title": "Letters into bits",
+     "questions": [
+      "E8C09",
+      "E8D10",
+      "E8D11"
+     ],
+     "page": "codes-errors",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "errors",
+     "title": "Did you get that right?",
+     "questions": [
+      "E8D06",
+      "E8C08"
+     ],
+     "page": "codes-errors",
+     "built": true,
+     "minutes": 7
+    }
+   ],
+   "check": [
+    "E8B05",
+    "E8C07",
+    "E8C09"
+   ]
+  },
+  {
+   "id": "modes-contests",
+   "title": "Digital modes, pictures and contests",
+   "blurb": "What’s behind the sounds on the band, and how to behave in a pileup.",
+   "lessons": [
+    {
+     "id": "hf-digital",
+     "title": "Know them by name",
+     "questions": [
+      "E2E09",
+      "E2E10",
+      "E2E08",
+      "E2E13",
+      "E2E01",
+      "E2E11",
+      "E2E12"
+     ],
+     "page": "hf-digital",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "ft8",
+     "title": "Fifteen seconds",
+     "questions": [
+      "E2E06",
+      "E2E02",
+      "E2E03",
+      "E2E04",
+      "E2E05",
+      "E2D02"
+     ],
+     "page": "weak-signal-modes",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "aprs",
+     "title": "Pass it on",
+     "questions": [
+      "E2D07",
+      "E2D08",
+      "E2D11",
+      "E2D10"
+     ],
+     "page": "aprs",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "mesh",
+     "title": "A net that repairs itself",
+     "questions": [
+      "E2C09",
+      "E2C04",
+      "E8C15",
+      "E8C14",
+      "E1F09"
+     ],
+     "page": "mesh",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "fast-tv",
+     "title": "Your own TV station",
+     "questions": [
+      "E2B03",
+      "E2B02",
+      "E2B06",
+      "E2B05",
+      "E2B08",
+      "E2B01"
+     ],
+     "page": "fast-scan-tv",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "slow-tv",
+     "title": "Pictures by whistling",
+     "questions": [
+      "E2B10",
+      "E2B04",
+      "E2B11",
+      "E2B12",
+      "E2B09"
+     ],
+     "page": "sstv",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "contests",
+     "title": "Ready for the contest?",
+     "questions": [
+      "E2C03",
+      "E2C06",
+      "E2C02",
+      "E2C07",
+      "E2C08"
+     ],
+     "page": "contest-dx",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "pileups",
+     "title": "Three hundred people calling at once",
+     "questions": [
+      "E2C10",
+      "E2C11",
+      "E2C05"
+     ],
+     "page": "contest-dx",
+     "built": true,
+     "minutes": 7
+    }
+   ],
+   "check": [
+    "E2E10",
+    "E2B02",
+    "E2C07"
+   ]
+  },
+  {
+   "id": "antenna-theory",
+   "title": "What an antenna really does",
+   "blurb": "Gain, loss and patterns, and why the ground is part of your antenna.",
+   "lessons": [
+    {
+     "id": "gain-balloon",
+     "title": "Gain isn’t power",
+     "questions": [
+      "E9A01",
+      "E9B07",
+      "E9A12"
+     ],
+     "page": "antenna-basics",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "erp",
+     "title": "From the transmitter to the sky",
+     "questions": [
+      "E9A03",
+      "E9A06",
+      "E9A02",
+      "E9A07"
+     ],
+     "page": "db-chains",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "link-budget",
+     "title": "Will they hear me?",
+     "questions": [
+      "E4D13",
+      "E4D12"
+     ],
+     "page": "db-chains",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "ground",
+     "title": "The other half of your antenna",
+     "questions": [
+      "E9A10",
+      "E9A11",
+      "E9A09",
+      "E9A05",
+      "E9A04",
+      "E9A08"
+     ],
+     "page": "antenna-basics",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "read-azimuth",
+     "title": "Read it from above",
+     "questions": [
+      "E9B01",
+      "E9B02",
+      "E9B03"
+     ],
+     "page": "reading-patterns",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "read-elevation",
+     "title": "Read it from the side",
+     "questions": [
+      "E9B05",
+      "E9B06",
+      "E9B04"
+     ],
+     "page": "reading-patterns",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "takeoff",
+     "title": "Height is everything",
+     "questions": [
+      "E9C13",
+      "E9C14",
+      "E9C11"
+     ],
+     "page": "takeoff-angle",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "two-verticals",
+     "title": "Two are more than one",
+     "questions": [
+      "E9C02",
+      "E9E11",
+      "E9C03",
+      "E9C01"
+     ],
+     "page": "phased-verticals",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "modeling",
+     "title": "Build it in the computer first",
+     "questions": [
+      "E9B09",
+      "E9B10",
+      "E9B11",
+      "E9B08"
+     ],
+     "page": "antenna-modeling",
+     "built": true,
+     "minutes": 7
+    }
+   ],
+   "check": [
+    "E9B01",
+    "E9A06",
+    "E9C02"
+   ]
+  },
+  {
+   "id": "real-antennas",
+   "title": "Wires, beams and loops",
+   "blurb": "The antennas themselves: how they work, how to feed them, and how to find a hidden transmitter.",
+   "lessons": [
+    {
+     "id": "wire-zoo",
+     "title": "Wires with names",
+     "questions": [
+      "E9C05",
+      "E9C08",
+      "E9C07",
+      "E9C10",
+      "E9C12",
+      "E9C09"
+     ],
+     "page": "wire-antennas",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "long-wires",
+     "title": "As long as you can",
+     "questions": [
+      "E9C04",
+      "E9C06"
+     ],
+     "page": "wire-antennas",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "short-antennas",
+     "title": "Too short, on purpose",
+     "questions": [
+      "E9D10",
+      "E9D09",
+      "E9D04",
+      "E9D06",
+      "E9D03",
+      "E9D07"
+     ],
+     "page": "loaded-whips",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "yagi",
+     "title": "A little longer, a little shorter",
+     "questions": [
+      "E9D12",
+      "E9D05",
+      "E9D11"
+     ],
+     "page": "dish-yagi",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "crossed-dishes",
+     "title": "Twisted waves and big dishes",
+     "questions": [
+      "E9D02",
+      "E9D01"
+     ],
+     "page": "dish-yagi",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "matching",
+     "title": "Handshake with the coax",
+     "questions": [
+      "E9E02",
+      "E9E04",
+      "E9E09",
+      "E9E01",
+      "E9E05",
+      "E9E03"
+     ],
+     "page": "antenna-matching",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "q-section",
+     "title": "The step in between",
+     "questions": [
+      "E9E06",
+      "E9E08"
+     ],
+     "page": "antenna-matching",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "low-band-ears",
+     "title": "Ears for the low bands",
+     "questions": [
+      "E9H02",
+      "E9H07",
+      "E9H01",
+      "E9H06",
+      "E9H03"
+     ],
+     "page": "receiving-antennas",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "fox-hunt",
+     "title": "Find the hidden transmitter",
+     "questions": [
+      "E9H05",
+      "E9H08",
+      "E9H11",
+      "E9H04",
+      "E9H10",
+      "E9H09"
+     ],
+     "page": "receiving-antennas",
+     "built": true,
+     "minutes": 8
+    }
+   ],
+   "check": [
+    "E9D03",
+    "E9E06",
+    "E9H08"
+   ]
+  },
+  {
+   "id": "feed-lines",
+   "title": "Inside the feed line",
+   "blurb": "Why cable has a speed, how a piece of it becomes a coil, and how to read the famous round chart.",
+   "lessons": [
+    {
+     "id": "velocity",
+     "title": "Light goes slower in plastic",
+     "questions": [
+      "E9F01",
+      "E9F02",
+      "E9F03"
+     ],
+     "page": "velocity-factor",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "cut-to-length",
+     "title": "Cut it right",
+     "questions": [
+      "E9F06",
+      "E9F07",
+      "E9F08",
+      "E9F05"
+     ],
+     "page": "velocity-factor",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "shorted-line",
+     "title": "A short that isn’t one",
+     "questions": [
+      "E9F09",
+      "E9F04",
+      "E9F10"
+     ],
+     "page": "line-stubs",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "open-line",
+     "title": "An open end that shorts",
+     "questions": [
+      "E9F12",
+      "E9F11"
+     ],
+     "page": "line-stubs",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "smith-map",
+     "title": "A map for impedances",
+     "questions": [
+      "E9G02",
+      "E9G04",
+      "E9G10",
+      "E9G07",
+      "E9G06"
+     ],
+     "page": "smith-chart",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "smith-scale",
+     "title": "One chart for every cable",
+     "questions": [
+      "E9G08"
+     ],
+     "page": "smith-chart",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "smith-walk",
+     "title": "Walk along the cable",
+     "questions": [
+      "E9G01",
+      "E9G03",
+      "E9G09",
+      "E9G11",
+      "E9G05"
+     ],
+     "page": "smith-chart",
+     "built": true,
+     "minutes": 8
+    }
+   ],
+   "check": [
+    "E9F09",
+    "E9G07",
+    "E9F06"
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "Stay alive",
+   "blurb": "RF exposure, lightning and tower work: the most important unit of them all.",
+   "lessons": [
+    {
+     "id": "exposure",
+     "title": "How much is too much?",
+     "questions": [
+      "E0A03",
+      "E0A02",
+      "E0A08",
+      "E0A06"
+     ],
+     "page": "rf-safety",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "who-checks",
+     "title": "Who has to do the math?",
+     "questions": [
+      "E0A10",
+      "E0A09",
+      "E0A04",
+      "E0A05"
+     ],
+     "page": "rf-safety",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "lightning",
+     "title": "When lightning strikes",
+     "questions": [
+      "E4E14",
+      "E4E13",
+      "E0A01"
+     ],
+     "page": "tower-ground",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "climbing",
+     "title": "One hand for you",
+     "questions": [
+      "E0A07",
+      "E0A11",
+      "E0A12"
+     ],
+     "page": "tower-ground",
+     "built": true,
+     "minutes": 7
+    }
+   ],
+   "check": [
+    "E0A04",
+    "E0A12",
+    "E4E14"
+   ]
   }
  ]
 }

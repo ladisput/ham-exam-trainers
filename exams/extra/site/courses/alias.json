@@ -1,0 +1,79 @@
+{
+ "id": "alias",
+ "minutes": 7,
+ "recap": [
+  "Sample at least twice as fast as the highest frequency in the signal.",
+  "Slower than that, and you get a false low frequency: an alias."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "You’ve seen this in movies",
+   "p": [
+    "The stagecoach rolls forward, but its wheels seem to turn slowly backward. The camera takes too few pictures per turn. Your eye connects them the wrong way."
+   ],
+   "scene": "xalias",
+   "goal": "Measure fast enough to get the real 8 kHz tone.",
+   "after": "You need **at least twice** the highest frequency. Below that, a false tone appears that was never sent: an **alias**."
+  },
+  {
+   "t": "pool",
+   "q": "E7F05",
+   "why": "At least twice the highest frequency."
+  },
+  {
+   "t": "say",
+   "h": "On the oscilloscope too",
+   "p": [
+    "A digital scope also takes samples. Set the sweep too slow, and a fast signal turns into a slow, jittery one. You could spend an evening looking for a problem that doesn’t exist."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4A06",
+   "why": "A false, jittery low-frequency picture."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "A signal contains frequencies up to {f} kHz. What’s the lowest sample rate, in kHz?",
+   "sets": [
+    {
+     "f": 4,
+     "ans": 8,
+     "s": 4,
+     "n": 2
+    },
+    {
+     "f": 15,
+     "ans": 30,
+     "s": 15,
+     "n": 7.5
+    },
+    {
+     "f": 96,
+     "ans": 192,
+     "s": 96,
+     "n": 48
+    }
+   ],
+   "calc": "2*f",
+   "unit": "kHz",
+   "hints": [
+    "Two samples per wave, at least.",
+    "||2 × {f}"
+   ],
+   "slips": [
+    [
+     "s",
+     "That’s one sample per wave. You need two."
+    ],
+    [
+     "n",
+     "Times two, not divided."
+    ]
+   ],
+   "after": "Twice the highest frequency."
+  }
+ ]
+}

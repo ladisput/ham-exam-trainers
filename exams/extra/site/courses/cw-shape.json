@@ -1,0 +1,90 @@
+{
+ "id": "cw-shape",
+ "minutes": 7,
+ "recap": [
+  "CW bandwidth depends on speed, and on how sharp the edges are.",
+  "Edges that are too fast make key clicks. Longer rise and fall times cure them.",
+  "Rough rule: 4 hertz per word per minute."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Hard edges are wide",
+   "p": [
+    "Turn a signal on in no time, and for a moment it’s everywhere on the band. Stations 2 kHz away hear a click at every dit."
+   ],
+   "scene": "xclick",
+   "goal": "Get rid of the clicks without making the keying mushy.",
+   "after": "5 to 10 milliseconds is a good value. Most radios have a menu item for it."
+  },
+  {
+   "t": "pool",
+   "q": "E8D04",
+   "why": "Key clicks."
+  },
+  {
+   "t": "pool",
+   "q": "E8D05",
+   "why": "Longer rise and fall times."
+  },
+  {
+   "t": "pool",
+   "q": "E8C12",
+   "why": "Speed, and the shape of the edges."
+  },
+  {
+   "t": "say",
+   "h": "How wide is Morse?",
+   "p": [
+    "A rule of thumb: take the words per minute **times 4**, and you have the bandwidth in hertz."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E8C05",
+   "why": "13 × 4 is 52 hertz."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "You send {w} words per minute. About how wide is your signal, in hertz?",
+   "sets": [
+    {
+     "w": 20,
+     "ans": 80,
+     "s": 5,
+     "n": 20
+    },
+    {
+     "w": 25,
+     "ans": 100,
+     "s": 6.25,
+     "n": 25
+    },
+    {
+     "w": 35,
+     "ans": 140,
+     "s": 8.75,
+     "n": 35
+    }
+   ],
+   "calc": "4*w",
+   "unit": "Hz",
+   "hints": [
+    "Times 4.",
+    "||{w} × 4"
+   ],
+   "slips": [
+    [
+     "s",
+     "Times 4, not divided by 4."
+    ],
+    [
+     "n",
+     "That’s the speed. Now times 4."
+    ]
+   ],
+   "after": "And that’s why so many CW stations fit into the band."
+  }
+ ]
+}

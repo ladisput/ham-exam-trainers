@@ -1,0 +1,43 @@
+{
+ "id": "crossed-dishes",
+ "minutes": 7,
+ "recap": [
+  "Two crossed Yagis, fed 90 degrees apart, make circular polarization.",
+  "Dish: twice the frequency, 6 dB more gain."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A corkscrew for satellites",
+   "p": [
+    "Satellites tumble, and their polarization turns. So you mount two Yagis on one boom, one horizontal and one vertical. Same place, same signal, but one of them comes a little late."
+   ],
+   "scene": "xcirc",
+   "cfg": {
+    "goal": 90
+   },
+   "goal": "Turn it into a circle.",
+   "after": "A quarter of a cycle: **90 degrees**."
+  },
+  {
+   "t": "pool",
+   "q": "E9D02",
+   "why": "Same boom, at right angles, fed 90 degrees out of phase."
+  },
+  {
+   "t": "play",
+   "h": "The same dish, but sharper",
+   "p": [
+    "A dish measured in wavelengths grows with the frequency."
+   ],
+   "scene": "xdish",
+   "goal": "Get 6 dB more gain from the same dish.",
+   "after": "Twice the frequency: twice as wide and twice as high, in wavelengths. 2 × 2 is 4, and that’s **6 dB**."
+  },
+  {
+   "t": "pool",
+   "q": "E9D01",
+   "why": "6 dB."
+  }
+ ]
+}
