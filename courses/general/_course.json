@@ -132,6 +132,134 @@
     "G2A09",
     "G1C01"
    ]
+  },
+  {
+   "id": "how-hf-travels",
+   "title": "How HF travels",
+   "blurb": "The sky, the sun, and why a band is open now and dead in an hour.",
+   "lessons": [
+    {
+     "id": "layers",
+     "title": "Bouncing off the sky",
+     "questions": [
+      "G3C01",
+      "G3C03",
+      "G3B09",
+      "G3B10"
+     ],
+     "page": "ionosphere-regions"
+    },
+    {
+     "id": "day-night",
+     "title": "Day bands and night bands",
+     "questions": [
+      "G3C05",
+      "G3C11",
+      "G3B12"
+     ],
+     "page": "ionosphere-regions"
+    },
+    {
+     "id": "muf-luf",
+     "title": "The window: MUF and LUF",
+     "questions": [
+      "G3B08",
+      "G3B07",
+      "G3B05",
+      "G3B06",
+      "G3B03",
+      "G3B11",
+      "G3B02"
+     ],
+     "page": "muf-luf"
+    },
+    {
+     "id": "angles",
+     "title": "How steep is too steep?",
+     "questions": [
+      "G3C04",
+      "G3C02",
+      "G3C10",
+      "G9D01"
+     ],
+     "page": "ionosphere-regions"
+    },
+    {
+     "id": "skip-zone",
+     "title": "The ring where nobody hears you",
+     "questions": [
+      "G3C09",
+      "G3C08",
+      "G3C07",
+      "G3C06"
+     ],
+     "page": "scatter"
+    },
+    {
+     "id": "sunspots",
+     "title": "The eleven year tide",
+     "questions": [
+      "G3A01",
+      "G3A04",
+      "G3A07",
+      "G3A05",
+      "G3A10"
+     ],
+     "page": "solar-indices"
+    },
+    {
+     "id": "sun-storms",
+     "title": "When the sun throws a fit",
+     "questions": [
+      "G3A03",
+      "G3A11",
+      "G3A02",
+      "G3A06",
+      "G3A08",
+      "G3A09",
+      "G3A14"
+     ],
+     "page": "solar-weather"
+    },
+    {
+     "id": "is-it-open",
+     "title": "Is the band open?",
+     "questions": [
+      "G3A12",
+      "G3A13",
+      "G3B04",
+      "G8C02"
+     ],
+     "page": "solar-indices"
+    },
+    {
+     "id": "hf-beacons",
+     "title": "Lighthouses on the air",
+     "questions": [
+      "G1E10",
+      "G1B03",
+      "G1B02",
+      "G1B10",
+      "G1B09"
+     ],
+     "page": "beacons"
+    },
+    {
+     "id": "long-path",
+     "title": "The long way around",
+     "questions": [
+      "G2D04",
+      "G2D06",
+      "G3B01"
+     ],
+     "page": "long-path"
+    }
+   ],
+   "check": [
+    "G3C05",
+    "G3B03",
+    "G3A04"
+   ]
   }
  ]
 }

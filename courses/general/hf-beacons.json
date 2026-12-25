@@ -1,0 +1,61 @@
+{
+ "id": "hf-beacons",
+ "minutes": 5,
+ "recap": [
+  "Keep off 14.100, 18.110, 21.150, 24.930 and 28.200 MHz.",
+  "Beacons are for observing propagation. 100 watts at most, one per band per location.",
+  "Automatic HF beacons go between 28.20 and 28.30 MHz."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Listen around the world",
+   "p": [
+    "Eighteen beacons on six continents take turns on the same five frequencies, all day and night. Tune across them to see which bands are open."
+   ],
+   "scene": "bcn",
+   "goal": "Find the highest band where you hear another continent.",
+   "after": "In under a minute, you know where every band is going. That only works if nobody else transmits there."
+  },
+  {
+   "t": "say",
+   "h": "Leave these five alone",
+   "p": [
+    "The beacons sit on **14.100, 18.110, 21.150, 24.930 and 28.200 MHz**. If you call there, you cover up a signal that thousands of people are trying to hear."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1E10",
+   "why": "Those are the five beacon frequencies."
+  },
+  {
+   "t": "say",
+   "h": "You can run one too",
+   "p": [
+    "A beacon is a station that transmits so others can **observe propagation and reception**. That's the reason the FCC rules give.",
+    "A few limits apply. **100 watts** at most. Only **one beacon per band** from the same location. And if it runs by itself on HF, it has to be between **28.20 and 28.30 MHz**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1B03",
+   "why": "Beacons are for observing propagation and reception."
+  },
+  {
+   "t": "pool",
+   "q": "G1B02",
+   "why": "One per band from one place. Nobody has to approve or publish the frequency."
+  },
+  {
+   "t": "pool",
+   "q": "G1B10",
+   "why": "100 watts PEP. That's plenty for a beacon."
+  },
+  {
+   "t": "pool",
+   "q": "G1B09",
+   "why": "A small piece of 10 meters, 28.20 to 28.30 MHz."
+  }
+ ]
+}

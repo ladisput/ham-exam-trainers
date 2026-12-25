@@ -1,0 +1,78 @@
+{
+ "id": "angles",
+ "minutes": 7,
+ "recap": [
+  "Critical angle: the steepest angle that still comes back.",
+  "Critical frequency: the highest frequency that still comes back at a given angle.",
+  "NVIS goes almost straight up to cover nearby ground. Use a low horizontal dipole."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Aim higher and higher",
+   "p": [
+    "A signal that grazes the ionosphere bends back easily. One that hits it straight on may punch through."
+   ],
+   "scene": "takeoff",
+   "goal": "On 14 MHz, find the steepest angle that still comes back.",
+   "after": "A little steeper and it's gone. That limit is the **critical angle**.",
+   "cfg": {
+    "f": 14
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G3C04",
+   "why": "The highest angle that still comes back. Any steeper goes through."
+  },
+  {
+   "t": "say",
+   "h": "The same idea with frequency",
+   "p": [
+    "Now hold the angle still and raise the frequency instead. Somewhere there's a highest frequency that still comes back. That's the **critical frequency**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3C02",
+   "why": "Critical means the limit: the highest one that comes back."
+  },
+  {
+   "t": "play",
+   "h": "Straight up on purpose",
+   "p": [
+    "On 7 MHz the frequency is low enough that nothing is too steep. What good is that?"
+   ],
+   "scene": "takeoff",
+   "goal": "Send your signal straight up.",
+   "after": "It comes back down all around you, over hills and into valleys. This is called near vertical incidence skywave, or **NVIS**. It covers a few hundred miles with no gap.",
+   "cfg": {
+    "f": 7
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G3C10",
+   "why": "Near vertical means high angle, and the distance is short."
+  },
+  {
+   "t": "play",
+   "h": "Build an antenna for it",
+   "p": [
+    "A horizontal dipole's height decides where its signal goes. The heights here are in wavelengths."
+   ],
+   "scene": "dipht",
+   "goal": "Send most of your power straight up.",
+   "after": "Low is right for this job. Between **1/10 and 1/4 of a wavelength** high. On 40 meters that's about 13 to 33 feet.",
+   "cfg": {
+    "want": "up",
+    "start": 100
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G9D01",
+   "why": "Horizontal and low. Verticals send almost nothing straight up."
+  }
+ ]
+}

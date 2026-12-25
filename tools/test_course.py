@@ -126,18 +126,17 @@ async def lesson(g,l,pool):
       else: await g.click('.opt')
     await ov(g,f'{l} {n}');await g.click('.cnext')
   await g.screenshot(path=f'{O}/{l}-end.png');print(l,n,'screens',flush=True)
-async def unit(b,u,only,pool,dark,first):
+async def unit(b,u,L,check,pool,dark,first):
   c=await b.new_context(viewport={'width':390,'height':760},has_touch=True,is_mobile=True,service_workers='block',color_scheme='dark' if dark else 'light')
   ls=json.load(open(f'{ROOT}/exams/{EXAM}/exam.json'))['ls']  # past the welcome screen; test_start.py covers that
   await c.add_init_script(f"if(!localStorage.getItem('{ls}'))localStorage.setItem('{ls}',JSON.stringify({{course:{{hi:1}}}}))")
   g=await c.new_page();g.set_default_timeout(15000);g.on('pageerror',lambda e:note('page error',u['id'],e))
   await g.goto(U);await g.wait_for_selector('.chero')
   if first: await g.screenshot(path=O+'/home0.png',full_page=True)
-  L=[l['id'] for l in u['lessons'] if built(l['id']) and (not only or l['id'] in only)]
   for l in L:
     try: await lesson(g,l,pool)
     except Exception as e: note('stopped in',l,str(e)[:300])
-  if len(L)==len(u['lessons']):
+  if check:
     await g.evaluate("u=>location.hash='checkpoint-'+u",u['id']);await g.wait_for_selector('.opt')
     for i in range(10):
       q=pool[await g.inner_text('.ctag span')];await g.click(f'.opt[data-k="{(q["c"]+(i<1))%4}"]')
@@ -162,9 +161,13 @@ async def main():
       b=await p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'))
       pool={q['id']:q for q in json.load(open(f'{ROOT}/web/{EXAM}/pool.json'))['qs']}
       gate=asyncio.Semaphore(6)
-      async def go(k,u):
-        async with gate: await unit(b,u,only,pool,dark,k==0 and not only)
-      await asyncio.gather(*[go(k,u) for k,(_,u) in enumerate(units)])
+      jobs=[]  # a few lessons at a time, side by side; the last group of a unit also takes its checkpoint
+      for _,u in units:
+        L=[l['id'] for l in u['lessons'] if built(l['id']) and (not only or l['id'] in only)];n=[L[i:i+3] for i in range(0,len(L),3)]
+        jobs+=[(u,x,i==len(n)-1 and len(L)==len(u['lessons'])) for i,x in enumerate(n)]
+      async def go(k,u,L,check):
+        async with gate: await unit(b,u,L,check,pool,dark,k==0 and not only)
+      await asyncio.gather(*[go(k,*j) for k,j in enumerate(jobs)])
   finally: srv.kill()
   print('PASS' if not bad else f'{len(bad)} problem(s)');sys.exit(1 if bad else 0)
 asyncio.run(main())

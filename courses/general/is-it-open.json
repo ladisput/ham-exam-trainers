@@ -1,0 +1,68 @@
+{
+ "id": "is-it-open",
+ "minutes": 5,
+ "recap": [
+  "K index: short term. A index: long term. Both measure the Earth's magnetic field.",
+  "Automatic receivers on the internet show where you're being heard.",
+  "WSPR is the low power beacon mode for checking HF."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Two numbers for the weather up there",
+   "p": [
+    "Before calling, many hams glance at two numbers. Both say how steady the **Earth's magnetic field** is. Lower is calmer.",
+    "The **K index** covers the last three hours. The **A index** covers a whole day. A helper: K is for quick, and A is for average."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3A12",
+   "why": "K is the quick one: short term. And it's the Earth's field, not the sun's."
+  },
+  {
+   "t": "pool",
+   "q": "G3A13",
+   "why": "A is the long view of the same thing."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "K is 1, and A is 30. What does that tell you?",
+   "a": [
+    "It was stormy earlier, but it's calm now",
+    "It's calm, but a storm is starting",
+    "Nothing useful"
+   ],
+   "c": 0,
+   "why": "A remembers the whole day. K says what's happening now. Calm now, after a rough day."
+  },
+  {
+   "t": "play",
+   "h": "Or just ask the sky",
+   "p": [
+    "Receivers all over the world listen automatically and post what they hear on the internet. Transmit for a minute, then look."
+   ],
+   "scene": "wspr",
+   "goal": "Find the band that carries you farthest right now.",
+   "after": "No forecast needed. Those reports show where your own signal is landing, from your own antenna."
+  },
+  {
+   "t": "pool",
+   "q": "G3B04",
+   "why": "The A index is only a hint. The reporting network shows where you're actually heard."
+  },
+  {
+   "t": "say",
+   "h": "The mode made for this",
+   "p": [
+    "**WSPR**, said \"whisper\", sends your call sign, location and power, very slowly, with a tiny amount of power. Computers can dig it out from far below the noise. A fraction of a watt can cross an ocean."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8C02",
+   "why": "WSPR stands for Weak Signal Propagation Reporter."
+  }
+ ]
+}
