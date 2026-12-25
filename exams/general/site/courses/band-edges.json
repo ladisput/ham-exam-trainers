@@ -1,0 +1,106 @@
+{
+ "id": "band-edges",
+ "minutes": 7,
+ "recap": [
+  "The dial shows the suppressed carrier, not the middle of your voice.",
+  "LSB covers 3 kHz below the dial. USB covers 3 kHz above it.",
+  "Stay 3 kHz away from the edge your signal points at."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Your dial is not your signal",
+   "p": [
+    "An SSB radio displays the **carrier** frequency, the spot where the carrier was before it was removed. Your voice sits beside that number, about 3 kHz wide.",
+    "On USB it's all **above** the number on the dial. On LSB it's all **below**."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Get close to the bottom edge",
+   "p": [
+    "Your part of the 40 meter voice segment starts at 7.175 MHz. You're on lower sideband."
+   ],
+   "scene": "edge2",
+   "goal": "Tune as low as you can without going over the edge.",
+   "after": "7.178. Your voice reaches 3 kHz below the dial, so the dial has to stay at least 3 kHz above the edge.",
+   "cfg": {
+    "side": "L",
+    "edge": 7.175,
+    "lo": 1
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G4D08",
+   "why": "LSB hangs below: 7.178 minus 0.003 is 7.175."
+  },
+  {
+   "t": "pool",
+   "q": "G4D10",
+   "why": "The signal goes down 3 kHz, so stay 3 kHz up from the lower edge."
+  },
+  {
+   "t": "play",
+   "h": "Now the top edge",
+   "p": [
+    "20 meters ends at 14.350 MHz. You're on upper sideband."
+   ],
+   "scene": "edge2",
+   "goal": "Tune as high as you can without going over the edge.",
+   "after": "14.347. Upper sideband reaches 3 kHz above the dial.",
+   "cfg": {
+    "side": "U",
+    "edge": 14.35,
+    "lo": 0
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G4D09",
+   "why": "USB sits above: 14.347 plus 0.003 is 14.350."
+  },
+  {
+   "t": "pool",
+   "q": "G4D11",
+   "why": "The signal goes up 3 kHz, so stay 3 kHz down from the upper edge."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "You're on **lower sideband** with a 3 kHz wide signal. Your dial says {D} MHz. What is the lowest frequency your signal reaches, in MHz?",
+   "sets": [
+    {
+     "D": 7.2,
+     "ans": 7.197,
+     "up": 7.203
+    },
+    {
+     "D": 3.85,
+     "ans": 3.847,
+     "up": 3.853
+    },
+    {
+     "D": 1.9,
+     "ans": 1.897,
+     "up": 1.903
+    }
+   ],
+   "calc": "D-0.003",
+   "unit": "MHz",
+   "hints": [
+    "LSB goes below the dial. So subtract.",
+    "3 kHz is 0.003 MHz.",
+    "||{D} − 0.003"
+   ],
+   "after": "Three kilohertz is the third decimal place in MHz.",
+   "slips": [
+    [
+     "up",
+     "That's 3 kHz above the dial. LSB goes below."
+    ]
+   ],
+   "tol": 0.0002
+  }
+ ]
+}

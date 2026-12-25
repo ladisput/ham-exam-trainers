@@ -1,24 +1,27 @@
-"""Headless walk through every written Technician course lesson at phone size, plus the unit checkpoints, leaving and resuming,
+"""Headless walk through every written lesson of one exam's course at phone size, plus the unit checkpoints, leaving and resuming,
 and the practice tab. Usage: tools/web.py build, then
-  CHROME=/path python3 tools/test_course.py [dark] [unit numbers or lesson ids...]
-Screenshots of every scene (before and after) go to shots/course/. Shared scenes are solved from the lesson's cfg; a new one-off
-scene needs its winning moves in MOVES: 'k=v' taps a choice, 'k:v' sets a slider, '!k' presses a button, '~ms' waits.
+  CHROME=/path python3 tools/test_course.py [technician|general] [dark] [unit numbers or lesson ids...]
+Screenshots of every scene (before and after) go to shots/course/<exam>/. Shared scenes are solved from the lesson's cfg; a new one-off
+scene needs its winning moves in MOVES (tools/course_moves.json), under its name or, when a lesson sets it up its own way, under
+'lesson:scene' ('lesson:scene:2' the second time): 'k=v' taps a choice, 'k:v' sets a slider, '!k' presses a button, '~ms' waits.
 It also reports text in a scene that overlaps other text or runs outside its drawing."""
 import asyncio,json,os,re,subprocess,sys,time
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-O=ROOT+'/shots/course';os.makedirs(O,exist_ok=True)
-U='http://localhost:8799/technician/'
+EXAM=next((a for a in sys.argv[1:] if os.path.isdir(f'{ROOT}/courses/{a}')),'technician')
+U=f'http://localhost:8799/{EXAM}/'
 MOVES=json.load(open(ROOT+'/tools/course_moves.json'))
-MAP=json.load(open(ROOT+'/courses/technician/_course.json'))
-load=lambda l:json.load(open(f'{ROOT}/courses/technician/{l}.json'))
-built=lambda l:os.path.exists(f'{ROOT}/courses/technician/{l}.json')
+MAP=json.load(open(f'{ROOT}/courses/{EXAM}/_course.json'))
+load=lambda l:json.load(open(f'{ROOT}/courses/{EXAM}/{l}.json'))
+built=lambda l:os.path.exists(f'{ROOT}/courses/{EXAM}/{l}.json')
+O=f'{ROOT}/shots/course/{EXAM}';os.makedirs(O,exist_ok=True)
+RESUME={'technician':'radio-wave','general':'day-night'}[EXAM]  # this lesson is left and resumed
 bad=[]
 def note(*a): bad.append(' '.join(map(str,a)));print('PROBLEM',*a,flush=True)
 TEXTS="""()=>{const o=[],s=document.querySelector('.cscene svg.cs');if(!s)return o;const b=s.getBoundingClientRect(),t=[...s.querySelectorAll('text')].filter(e=>e.textContent.trim()&&!e.closest('svg svg')&&e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect(),h=r.height;return[e.textContent,{left:r.left,right:r.right,top:r.top+h*.22,bottom:r.bottom-h*.2,width:r.width}]}).filter(x=>x[1].width);
 for(const[i,x]of t.entries()){const r=x[1];if(r.left<b.left-1||r.right>b.right+1||r.top<b.top-2||r.bottom>b.bottom+2)o.push('outside: '+x[0]);for(const y of t.slice(i+1)){const q=y[1];if(Math.min(r.right,q.right)-Math.max(r.left,q.left)>2&&Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top)>1)o.push('overlap: '+x[0]+' / '+y[0])}}return o}"""
 async def setr(g,k,v): await g.evaluate("([k,v])=>{const i=document.querySelector(k?`.cscene [data-r=${k}]`:'.cscene input');i.value=v;i.dispatchEvent(new Event('input'))}",[k,v])
-async def solve(g,st):
+async def solve(g,st,l,d):
   sc,C=st['scene'],st.get('cfg',{})
   tap=lambda s:g.click('.cscene '+s,timeout=4000)
   if sc=='sort':
@@ -63,7 +66,8 @@ async def solve(g,st):
     for i in C['win']: await tap(f'[data-x="{i}"]')
   elif sc=='offset': await setr(g,'o',C['off'])
   else:
-    for m in MOVES[sc]:
+    n=[s for s in d['steps'] if s.get('scene')==sc].index(st)+1;key=f'{l}:{sc}'+(f':{n}' if n>1 else '')
+    for m in MOVES.get(key) or MOVES[sc]:
       if m[0]=='!': await tap(f'[data-b={m[1:]}]')
       elif m[0]=='~': await g.wait_for_timeout(int(m[1:]))
       elif m[0]=='@': await tap(m[1:])
@@ -72,6 +76,22 @@ async def solve(g,st):
         bx=await (await g.query_selector('.ptt')).bounding_box();await g.mouse.move(bx['x']+70,bx['y']+70);await g.mouse.down();await g.wait_for_timeout(900);await g.mouse.up()
       elif ':' in m: k,v=m.split(':');await setr(g,k,v)
       else: k,v=m.split('=');await tap(f'[data-k={k}][data-v="{v}"]')
+async def practice(g,st):  # a slip, every hint, then the right answer, for every set of numbers
+  async def enter(v):
+    await g.keyboard.press('Escape')
+    for c in f'{v:.8f}'.rstrip('0').rstrip('.'): await g.keyboard.press(c)
+    await g.click('.cgive')
+  for i,q in enumerate(st['sets']):
+    for k,m in st.get('slips',[]):
+      await enter(q[k])
+      if m[:12] not in await g.inner_text('.cafter'): note('slip not caught',st['h'],k)
+    await enter(q['ans']*1.5)
+    if 'Not yet' not in await g.inner_text('.cafter'): note('wrong answer accepted',st['h'])
+    for _ in st['hints']: await g.click('.chint1')
+    if '{' in await g.inner_text('.cstep'): note('unfilled number',st['h'],await g.inner_text('.cstep'))
+    await enter(q['ans'])
+    if 'Not yet' in await g.inner_text('.cafter'): note('right answer refused',st['h'],q)
+    if len(st['sets'])>1 and i<len(st['sets'])-1: await g.click('.cmore')
 async def ov(g,tag):
   w=await g.evaluate('document.documentElement.scrollWidth')
   if w>390: note('page is too wide',tag,w)
@@ -81,22 +101,25 @@ async def lesson(g,l,pool):
     await g.wait_for_timeout(60)
     if await g.query_selector('.clog'): break
     n+=1
-    if n>60: note('lesson never ends',l);break
+    if n>90: note('lesson never ends',l);break
     if await g.query_selector('.cgoal'):
       h=await g.inner_text('h2');i,st=next((i,s) for i,s in enumerate(d['steps']) if s['t']=='play' and s['h']==h);sc=st['scene'];f=f'{O}/{l}-{i:02d}-{sc}'
       await g.wait_for_timeout(250);await g.screenshot(path=f+'-0.png')
       for x in await g.evaluate(TEXTS): note(l,sc,'start',x)
-      try: await solve(g,st);await g.wait_for_selector('.cgoal.ok',timeout=12000)
+      try: await solve(g,st,l,d);await g.wait_for_selector('.cgoal.ok',timeout=12000)
       except Exception as e: note('NOT SOLVED',l,sc,str(e)[:160])
       await g.wait_for_timeout(450);await g.screenshot(path=f+'-1.png')
       for x in await g.evaluate(TEXTS): note(l,sc,'end',x)
+    elif await g.query_selector('.ccalc'):
+      h=await g.inner_text('h2');await practice(g,next(s for s in d['steps'] if s['t']=='solve' and s['h']==h));await g.wait_for_timeout(300);await g.screenshot(path=f'{O}/{l}-solve-{n:02d}.png',full_page=True)
+    elif await g.query_selector('.cwork') and await g.inner_text('.cnext')=='Continue': await g.screenshot(path=f'{O}/{l}-work-{n:02d}.png',full_page=True)
     elif await g.query_selector('.opt'):
       ex=await g.query_selector('.ctag.ex span')
       if ex:
         q=pool[await ex.inner_text()];k=q['c']
         if not missed: k=(k+1)%4;missed=True
         await g.click(f'.opt[data-k="{k}"]')
-        if l=='radio-wave' and k!=q['c']:  # leave right after answering, reload, resume
+        if l==RESUME and k!=q['c']:  # leave right after answering, reload, resume
           await g.click('.cx');await g.wait_for_selector('.chero');await g.reload();await g.wait_for_selector('.chero');await g.click('.cgo');await g.wait_for_selector('.cprog');await g.wait_for_timeout(200)
           if (await g.get_attribute('.cprog','aria-valuenow'))=='0': note('did not resume where it left off')
           continue
@@ -105,7 +128,7 @@ async def lesson(g,l,pool):
   await g.screenshot(path=f'{O}/{l}-end.png');print(l,n,'screens',flush=True)
 async def unit(b,u,only,pool,dark,first):
   c=await b.new_context(viewport={'width':390,'height':760},has_touch=True,is_mobile=True,service_workers='block',color_scheme='dark' if dark else 'light')
-  ls=json.load(open(ROOT+'/exams/technician/exam.json'))['ls']  # past the welcome screen; test_start.py covers that
+  ls=json.load(open(f'{ROOT}/exams/{EXAM}/exam.json'))['ls']  # past the welcome screen; test_start.py covers that
   await c.add_init_script(f"if(!localStorage.getItem('{ls}'))localStorage.setItem('{ls}',JSON.stringify({{course:{{hi:1}}}}))")
   g=await c.new_page();g.set_default_timeout(15000);g.on('pageerror',lambda e:note('page error',u['id'],e))
   await g.goto(U);await g.wait_for_selector('.chero')
@@ -124,11 +147,11 @@ async def unit(b,u,only,pool,dark,first):
   if first:
     await g.screenshot(path=O+'/home1.png',full_page=True);await ov(g,'home')
     await g.click('[data-ct=practice]');await g.wait_for_selector('.meter');await ov(g,'practice')
-    await g.evaluate("location.hash='band-T3'");await g.wait_for_selector('#back');await g.click('#back');await g.wait_for_selector('.meter')
+    await g.evaluate("location.hash='band-"+EXAM[0].upper()+"3'");await g.wait_for_selector('#back');await g.click('#back');await g.wait_for_selector('.meter')
     await g.click('[data-ct=topics]');await g.click('#app [data-fam]');await g.wait_for_selector('#fback');await g.click('#fback');await g.wait_for_selector('#app [data-fam]');await ov(g,'topics')
   await c.close()
 async def main():
-  args=sys.argv[1:];dark='dark' in args;args=[a for a in args if a!='dark']
+  args=sys.argv[1:];dark='dark' in args;args=[a for a in args if a not in('dark',EXAM)]
   units=[(i,u) for i,u in enumerate(MAP['units'],1) if any(built(l['id']) for l in u['lessons'])]
   only=[a for a in args if not a.isdigit()];nums=[int(a) for a in args if a.isdigit()]
   if nums: units=[x for x in units if x[0] in nums]
@@ -137,7 +160,7 @@ async def main():
   try:
     async with async_playwright() as p:
       b=await p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'))
-      pool={q['id']:q for q in json.load(open(ROOT+'/web/technician/pool.json'))['qs']}
+      pool={q['id']:q for q in json.load(open(f'{ROOT}/web/{EXAM}/pool.json'))['qs']}
       gate=asyncio.Semaphore(6)
       async def go(k,u):
         async with gate: await unit(b,u,only,pool,dark,k==0 and not only)

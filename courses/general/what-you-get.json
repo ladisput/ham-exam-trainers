@@ -1,0 +1,128 @@
+{
+ "id": "what-you-get",
+ "minutes": 7,
+ "recap": [
+  "General opens every HF band, plus 160 meters.",
+  "Extra keeps a slice of 80, 40, 20 and 15 meters.",
+  "In the voice segments, General gets the upper part."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Your world just got bigger",
+   "p": [
+    "Each row is one HF or MF band. The colored part is where you may transmit."
+   ],
+   "scene": "unlock",
+   "goal": "Switch from Technician to General.",
+   "after": "As a Technician you had voice on one small piece of 10 meters. General gives you voice around the world, on nearly every band."
+  },
+  {
+   "t": "say",
+   "h": "Almost everything, almost everywhere",
+   "p": [
+    "General opens all or most of **every** HF band. HF runs from 3 to 30 MHz. You also get 160 meters, which sits just below HF in a range called MF.",
+    "The parts still closed are small slices kept for Amateur Extra, the top license. Look for the striped pieces."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Find the closed slices",
+   "p": [
+    "Four bands have a slice that is only for Extra."
+   ],
+   "scene": "unlock",
+   "goal": "Tap the four bands where a General is shut out of part of the band.",
+   "after": "80, 40, 20 and 15 meters. Every other band is yours from edge to edge.",
+   "cfg": {
+    "pick": 1
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G1A01",
+   "why": "80, 40, 20 and 15. The other bands have no Extra-only slices."
+  },
+  {
+   "t": "pool",
+   "q": "G1A08",
+   "why": "The same four bands, asked the other way around."
+  },
+  {
+   "t": "play",
+   "h": "Tune for a voice spot",
+   "p": [
+    "Voice has its own part of each band, and Extra gets the first piece of it."
+   ],
+   "scene": "gband",
+   "goal": "Land on a voice frequency you may use, on all three bands.",
+   "after": "On every one of them, your piece was the **upper** part of the voice segment. Extra has the lower part.",
+   "cfg": {
+    "bands": [
+     "40",
+     "20",
+     "15"
+    ],
+    "want": 3
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G1A11",
+   "why": "Extra has the lower part of each voice segment. You have the rest, all the way up."
+  },
+  {
+   "t": "say",
+   "h": "The 40 meter example",
+   "p": [
+    "Voice on 40 meters runs from 7.125 to 7.300 MHz. Extra owns the first piece, **7.125 to 7.175**. Your part starts at 7.175."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1A05",
+   "why": "That's the Extra slice at the bottom of the 40 meter voice segment."
+  },
+  {
+   "t": "say",
+   "h": "Which band is that number on?",
+   "p": [
+    "Exam questions mix kHz and MHz. Move the decimal point three places: 21300 kHz is 21.300 MHz. The first digits tell you the band."
+   ],
+   "table": [
+    [
+     "14 MHz",
+     "",
+     "20 meters"
+    ],
+    [
+     "18 MHz",
+     "",
+     "17 meters"
+    ],
+    [
+     "21 MHz",
+     "",
+     "15 meters"
+    ],
+    [
+     "24.9 MHz",
+     "",
+     "12 meters"
+    ]
+   ],
+   "brush": {
+    "h": "Forgot how meters and MHz connect?",
+    "p": [
+     "Wavelength in meters is about **300 divided by the frequency in MHz**. 300 ÷ 21 is about 14, so 21 MHz is the 15 meter band.",
+     "Higher frequency, shorter wave."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G1A09",
+   "why": "21.300 MHz is on 15 meters. The other three are on 20, 17 and 12 meters."
+  }
+ ]
+}

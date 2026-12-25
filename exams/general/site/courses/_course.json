@@ -1,0 +1,149 @@
+{
+ "id": "general-course",
+ "exam": "general",
+ "title": "General course",
+ "text": {
+  "welcome": "This site gets you ready for the General exam, the second ham radio license. It has two parts.",
+  "teaches": "{n} short lessons that pick up where Technician left off and explain everything on the exam.",
+  "ways": {
+   "new": [
+    "I have my Technician license",
+    "New or ten years old. We’ll start at lesson 1."
+   ],
+   "some": [
+    "I already know some General material",
+    "Answer a few quick questions, and we’ll find the right lesson."
+   ],
+   "test": [
+    "I’ve studied for the exam",
+    "See if you’d pass today."
+   ],
+   "none": [
+    "I don’t have a license yet",
+    "The first exam is Technician. We’ll point you there."
+   ]
+  },
+  "lesson1": "Lesson 1 picks up where the Technician exam stopped. If something from back then has faded, look for the refreshers you can open inside the lessons.",
+  "fresh": {
+   "h": "Go around the world",
+   "sub": "Get your General license.",
+   "p": "{n} short lessons that take you from Technician to ready for the General exam. You turn the dials yourself, and you answer the real exam questions as you go.",
+   "foot": "The math comes one step at a time, with worked examples and a calculator built in. Your place is saved on this device."
+  },
+  "hint": "Not sure of the material yet? Take the course, then come back.",
+  "none": {
+   "h": "Start with Technician",
+   "p": [
+    "You need to pass the Technician exam before General counts, and this course assumes you know what’s on it.",
+    "The Technician course starts from zero. You can take both exams on the same day if you like."
+   ],
+   "label": "Go to the first license",
+   "what": "Technician course",
+   "web": "../technician/#start",
+   "url": "https://claude.ai/artifact/Sh4cJiGP3fLhWjVSZnyxTL",
+   "alt": "I’d rather look at General anyway"
+  }
+ },
+ "units": [
+  {
+   "id": "new-bands",
+   "title": "Your new bands",
+   "blurb": "What General unlocks, how much power you can use, and where the edges are.",
+   "lessons": [
+    {
+     "id": "what-you-get",
+     "title": "What opens up",
+     "questions": [
+      "G1A01",
+      "G1A08",
+      "G1A11",
+      "G1A05",
+      "G1A09"
+     ],
+     "page": "privileges-map",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "odd-bands",
+     "title": "The bands with special rules",
+     "questions": [
+      "G1A02",
+      "G1A03",
+      "G1A07",
+      "G1A10",
+      "G1C03",
+      "G1C04",
+      "G2B08"
+     ],
+     "page": "privileges-map",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "power-limits",
+     "title": "How much power you can use",
+     "questions": [
+      "G1C06",
+      "G1C05",
+      "G1C02",
+      "G1C01",
+      "G1C11",
+      "G1E08"
+     ],
+     "page": "power-limits",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "which-sideband",
+     "title": "Which sideband?",
+     "questions": [
+      "G2A05",
+      "G2A07",
+      "G2A06",
+      "G2A01",
+      "G2A02",
+      "G2A03",
+      "G2A04",
+      "G2A09"
+     ],
+     "page": "sidebands",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "band-edges",
+     "title": "Staying inside the edges",
+     "questions": [
+      "G4D08",
+      "G4D10",
+      "G4D09",
+      "G4D11"
+     ],
+     "page": "sidebands",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "sharing-bands",
+     "title": "Bands you share",
+     "questions": [
+      "G1A06",
+      "G1E04",
+      "G1E07",
+      "G1E06",
+      "G2B07"
+     ],
+     "built": true,
+     "minutes": 6
+    }
+   ],
+   "check": [
+    "G1A01",
+    "G2A09",
+    "G1C01"
+   ]
+  }
+ ]
+}
