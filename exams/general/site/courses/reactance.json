@@ -1,0 +1,97 @@
+{
+ "id": "reactance",
+ "minutes": 8,
+ "recap": [
+  "Reactance is opposition to AC from coils and capacitors. Letter X, unit ohm.",
+  "Coil: reactance goes up with frequency.",
+  "Capacitor: reactance goes down with frequency."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Resistors don't care. Coils and capacitors do",
+   "p": [
+    "A resistor treats DC and radio signals the same. A coil and a capacitor don't. How hard they resist depends on the **frequency**.",
+    "That kind of opposition is called **reactance**. It's measured in **ohms**, just like resistance, and its letter is **X**."
+   ],
+   "brush": {
+    "h": "What were coils and capacitors again?",
+    "p": [
+     "A **capacitor** is two plates with a gap. It stores energy in an electric field. An **inductor** is a coil of wire. It stores energy in a magnetic field."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G5A02",
+   "why": "Opposition to AC, caused by capacitance or inductance."
+  },
+  {
+   "t": "pool",
+   "q": "G5A09",
+   "why": "Ohms, because it's still opposition to current."
+  },
+  {
+   "t": "pool",
+   "q": "G5A11",
+   "why": "X for reactance. Z is something else, and it's coming up soon."
+  },
+  {
+   "t": "play",
+   "h": "Send AC through a coil",
+   "p": [
+    "A lamp and a coil in line. Low frequencies slip through."
+   ],
+   "scene": "xlc",
+   "goal": "Raise the frequency until the lamp goes dark.",
+   "after": "A coil hates change. The faster the current tries to swing, the harder the coil pushes back. **Higher frequency, more reactance.**",
+   "cfg": {
+    "part": "L"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G5A05",
+   "why": "Frequency up, reactance up. The size of the voltage has nothing to do with it."
+  },
+  {
+   "t": "play",
+   "h": "Now a capacitor",
+   "p": [
+    "Same lamp, but with a capacitor."
+   ],
+   "scene": "xlc",
+   "goal": "Raise the frequency until the lamp shines.",
+   "after": "A capacitor blocks a steady current, but lets fast changes through. **Higher frequency, less reactance.** It's the mirror image of the coil.",
+   "cfg": {
+    "part": "C"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G5A06",
+   "why": "Frequency up, reactance down. The opposite of a coil."
+  },
+  {
+   "t": "pool",
+   "q": "G5A03",
+   "why": "Both have the same name for it: reactance."
+  },
+  {
+   "t": "pool",
+   "q": "G5A04",
+   "why": "Reactance again. The other three words are there to distract you."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "You want to keep radio frequencies out of a wire but let DC through. What do you put in the wire?",
+   "a": [
+    "A coil",
+    "A capacitor"
+   ],
+   "c": 0,
+   "why": "DC goes through a coil easily. Fast changes don't. Coils used like this are called chokes."
+  }
+ ]
+}

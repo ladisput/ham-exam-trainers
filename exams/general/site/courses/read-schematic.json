@@ -1,0 +1,136 @@
+{
+ "id": "read-schematic",
+ "minutes": 5,
+ "recap": [
+  "FET: symbol 1. NPN transistor: symbol 2.",
+  "Zener diode: symbol 5.",
+  "Transformer: symbol 6. Tapped inductor: symbol 7."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Five questions, one drawing",
+   "p": [
+    "Five exam questions are about this one drawing. You won't have to explain the circuit, only recognize the parts.",
+    "Three are new since Technician. Here's how to spot them."
+   ],
+   "table": [
+    [
+     "FET",
+     "",
+     "one straight bar, arrow going in"
+    ],
+    [
+     "NPN",
+     "",
+     "arrow pointing out"
+    ],
+    [
+     "Zener",
+     "",
+     "a diode with bent ends"
+    ]
+   ],
+   "brush": {
+    "h": "What were the basic symbols?",
+    "p": [
+     "A zigzag is a resistor. Two plates with a gap are a capacitor. A row of bumps is a coil. A triangle against a bar is a diode."
+    ]
+   }
+  },
+  {
+   "t": "play",
+   "h": "Figure G7-1",
+   "p": [
+    "This is the real figure from the exam."
+   ],
+   "scene": "find",
+   "goal": "Find each part.",
+   "after": "**NPN**: the arrow is Not Pointing iN. That trick has helped a lot of people.",
+   "cfg": {
+    "fig": "g7-1.png",
+    "view": [
+     44,
+     57,
+     1.4
+    ],
+    "find": [
+     [
+      72.0,
+      58.9,
+      "NPN transistor",
+      "A circle with an arrow pointing out.",
+      2
+     ],
+     [
+      40.1,
+      60.0,
+      "field effect transistor",
+      "A circle with one straight bar, and an arrow into it.",
+      1
+     ],
+     [
+      51.5,
+      33.4,
+      "Zener diode",
+      "A diode whose bar has bent ends.",
+      5
+     ],
+     [
+      74.5,
+      44.7,
+      "solid core transformer",
+      "Two coils with straight lines between them.",
+      6
+     ],
+     [
+      19.0,
+      81.3,
+      "tapped inductor",
+      "A coil with an extra wire coming out of the middle.",
+      7
+     ],
+     [
+      13.8,
+      45.5,
+      "varactor diode",
+      "A diode with a capacitor plate on top.",
+      4
+     ],
+     [
+      29.3,
+      34.5,
+      "potentiometer",
+      "A zigzag with an arrow touching its side.",
+      11
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G7A09",
+   "why": "Symbol 1: one straight bar, arrow going in."
+  },
+  {
+   "t": "pool",
+   "q": "G7A10",
+   "why": "Symbol 5: bent ends on the bar."
+  },
+  {
+   "t": "pool",
+   "q": "G7A11",
+   "why": "Symbol 2: arrow Not Pointing iN."
+  },
+  {
+   "t": "pool",
+   "q": "G7A12",
+   "why": "Symbol 6: the straight lines are the solid core."
+  },
+  {
+   "t": "pool",
+   "q": "G7A13",
+   "why": "Symbol 7: the extra wire is the tap."
+  }
+ ]
+}

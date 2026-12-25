@@ -1,0 +1,66 @@
+{
+ "id": "transistors-tubes",
+ "minutes": 7,
+ "recap": [
+  "As a switch, a transistor is in saturation or cutoff.",
+  "A MOSFET's gate is insulated from the channel.",
+  "In a tube, the control grid regulates the electrons.",
+  "The screen grid reduces grid-to-plate capacitance."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A transistor as a switch",
+   "p": [
+    "A small current into the base controls a big current through the lamp."
+   ],
+   "scene": "satcut",
+   "goal": "Switch the lamp fully off, then fully on, and keep the transistor cool.",
+   "after": "Fully off is called **cutoff**. Fully on is **saturation**. In between, the transistor itself gets hot, so a good switch never stays there."
+  },
+  {
+   "t": "pool",
+   "q": "G6A07",
+   "why": "All the way on or all the way off: saturation and cutoff."
+  },
+  {
+   "t": "say",
+   "h": "MOSFETs",
+   "p": [
+    "A **MOSFET** is controlled by voltage instead of current. Its gate doesn't even touch the rest. There's a very thin layer of **insulation** in between. That's why static electricity can kill one: it punches a hole in that layer."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G6A09",
+   "why": "The insulating layer is between the gate and the channel."
+  },
+  {
+   "t": "play",
+   "h": "Now the grandparent",
+   "p": [
+    "A vacuum tube does the same job with no silicon at all. A hot cathode boils off electrons, and the plate attracts them."
+   ],
+   "scene": "tube",
+   "goal": "Use the control grid to stop the flow, then let it run.",
+   "after": "The **control grid** sits in the way. A small voltage on it controls a big flow. Many powerful HF amplifiers still use tubes."
+  },
+  {
+   "t": "pool",
+   "q": "G6A10",
+   "why": "The control grid regulates the flow."
+  },
+  {
+   "t": "say",
+   "h": "One more grid",
+   "p": [
+    "The control grid and the plate sit close together, like the plates of a small capacitor. That can feed the output back into the input and make the tube misbehave. A **screen grid** between them **reduces that capacitance**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G6A12",
+   "why": "It shields the control grid from the plate, which lowers the capacitance between them."
+  }
+ ]
+}

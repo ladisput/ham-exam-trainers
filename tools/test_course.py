@@ -95,7 +95,7 @@ async def practice(g,st):  # a slip, every hint, then the right answer, for ever
     if len(st['sets'])>1 and i<len(st['sets'])-1: await g.wait_for_timeout(450);await g.click('.cmore')
 async def ov(g,tag):
   w=await g.evaluate('document.documentElement.scrollWidth')
-  if w>390: note('page is too wide',tag,w)
+  if w>390: note('page is too wide',tag,w,await g.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>391&&!e.closest('svg')).slice(0,4).map(e=>e.tagName+'.'+e.className+' '+e.textContent.slice(0,40)).join(' | ')"))
 async def lesson(g,l,pool):
   d=load(l);await g.evaluate("l=>location.hash='lesson-'+l",l);await g.wait_for_selector('.cprog');missed=False;n=sums=0
   while True:
@@ -161,7 +161,7 @@ async def main():
     async with async_playwright() as p:
       b=await p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'))
       pool={q['id']:q for q in json.load(open(f'{ROOT}/web/{EXAM}/pool.json'))['qs']}
-      gate=asyncio.Semaphore(6)
+      gate=asyncio.Semaphore(9)
       jobs=[]  # a few lessons at a time, side by side; the last group of a unit also takes its checkpoint
       for _,u in units:
         L=[l['id'] for l in u['lessons'] if built(l['id']) and (not only or l['id'] in only)];n=[L[i:i+3] for i in range(0,len(L),3)]

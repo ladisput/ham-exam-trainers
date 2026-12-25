@@ -1,0 +1,80 @@
+{
+ "id": "chips-logic",
+ "minutes": 7,
+ "recap": [
+  "An op amp is analog.",
+  "CMOS uses less power than TTL.",
+  "AND: high only if both inputs are high.",
+  "A 3-bit counter has 8 states. A shift register passes data along in steps."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Thousands of transistors in one piece",
+   "p": [
+    "An integrated circuit packs a whole circuit onto a chip. There are two worlds.",
+    "**Analog** chips handle signals that change smoothly. An operational amplifier, or **op amp**, is one of these. **Digital** chips only know high and low, 1 and 0."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G6B06",
+   "why": "An op amp amplifies smooth signals, so it's analog."
+  },
+  {
+   "t": "pool",
+   "q": "G6B02",
+   "why": "Monolithic means made from one piece. It's used for microwaves."
+  },
+  {
+   "t": "pool",
+   "q": "G6B03",
+   "why": "CMOS sips power. It's why your watch battery lasts for years."
+  },
+  {
+   "t": "play",
+   "h": "Two switches, one lamp",
+   "p": [
+    "This is an **AND** gate. It has two inputs."
+   ],
+   "scene": "andg",
+   "goal": "Light the lamp. Try all four combinations on the way.",
+   "after": "High output only when **both** inputs are high. Read it aloud: this one AND that one."
+  },
+  {
+   "t": "pool",
+   "q": "G7B03",
+   "why": "Both, and nothing less."
+  },
+  {
+   "t": "play",
+   "h": "Count in ones and zeros",
+   "p": [
+    "Three lamps count your presses. Each lamp is one bit."
+   ],
+   "scene": "counter",
+   "goal": "Press until the lamps are back where they started.",
+   "after": "Eight presses, eight different patterns. Each added bit doubles it: 2 × 2 × 2 = **8**."
+  },
+  {
+   "t": "pool",
+   "q": "G7B05",
+   "why": "Three bits: 2 × 2 × 2 = 8. Not 3, and not 2 × 3."
+  },
+  {
+   "t": "play",
+   "h": "Pass it along",
+   "p": [
+    "A row of boxes. On every tick of the clock, each box hands its value to the next."
+   ],
+   "scene": "shiftr",
+   "goal": "Get a 1 all the way to the last box.",
+   "after": "That's a **shift register**. It moves data along in **steps**."
+  },
+  {
+   "t": "pool",
+   "q": "G7B06",
+   "why": "Clocked, and passing data in steps along a row."
+  }
+ ]
+}

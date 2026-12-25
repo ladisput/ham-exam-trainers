@@ -1,0 +1,107 @@
+{
+ "id": "transformers",
+ "minutes": 7,
+ "recap": [
+  "Mutual inductance: the primary's changing field pushes a voltage into the secondary.",
+  "Voltage follows the turns.",
+  "A 4:1 step-down run backward multiplies by 4.",
+  "The low voltage side carries more current and uses thicker wire."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Wind your own",
+   "p": [
+    "120 volts AC goes into the primary, which has 500 turns. You choose the turns on the secondary."
+   ],
+   "scene": "xfmr",
+   "goal": "Get 360 volts out.",
+   "after": "Three times the turns, three times the volts. The voltage follows the **turns**."
+  },
+  {
+   "t": "say",
+   "h": "No wires connect the two sides",
+   "p": [
+    "The changing current in the primary makes a changing magnetic field. The field passes through the secondary and pushes a voltage into it. That's **mutual inductance**. It only works with AC, since a steady field pushes nothing."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5C01",
+   "why": "One magnetic field shared by two coils: mutual inductance."
+  },
+  {
+   "t": "pool",
+   "q": "G5C06",
+   "why": "1500 ÷ 500 is 3, and 3 × 120 is 360."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "A transformer has {P} turns on the primary and {S} on the secondary. You put in {V} volts AC. What comes out?",
+   "sets": [
+    {
+     "P": 400,
+     "S": 100,
+     "V": 120,
+     "ans": 30,
+     "s": 480
+    },
+    {
+     "P": 200,
+     "S": 1000,
+     "V": 24,
+     "ans": 120,
+     "s": 4.8
+    },
+    {
+     "P": 600,
+     "S": 60,
+     "V": 120,
+     "ans": 12,
+     "s": 1200
+    }
+   ],
+   "calc": "V*S/P",
+   "unit": "volts",
+   "hints": [
+    "Find the ratio of the turns first.",
+    "||{{S}|{P}} × {V}"
+   ],
+   "after": "More turns, more volts. Fewer turns, fewer volts.",
+   "slips": [
+    [
+     "s",
+     "You turned the ratio around. Divide the secondary turns by the primary turns."
+    ]
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Run one backward",
+   "p": [
+    "This transformer steps voltage **down** by 4 to 1. But a transformer doesn't know which side is which."
+   ],
+   "scene": "xfback",
+   "goal": "Feed the signal into the other side.",
+   "after": "Now it steps **up** by 4."
+  },
+  {
+   "t": "pool",
+   "q": "G5C02",
+   "why": "Backward, down by 4 becomes up by 4."
+  },
+  {
+   "t": "say",
+   "h": "Nothing is free",
+   "p": [
+    "Power out can't be more than power in. If the voltage goes up by 3, the current goes down by 3. So in a step-up transformer, the **primary** carries the bigger current, and it needs the thicker wire."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5C05",
+   "why": "More current on the primary, so thicker wire."
+  }
+ ]
+}
