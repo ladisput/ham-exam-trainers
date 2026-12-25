@@ -1,0 +1,117 @@
+{
+ "id": "receiver-tools",
+ "minutes": 9,
+ "recap": [
+  "Notch filter: removes a steady carrier.",
+  "Noise blanker: turns the gain down during each pulse.",
+  "Too much noise reduction distorts the signal.",
+  "Attenuator: stops a strong signal from overloading the receiver."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A whistle on top of a voice",
+   "p": [
+    "Someone's steady carrier makes a loud tone in your speaker. A **notch filter** cuts out one narrow slice of what you hear."
+   ],
+   "scene": "notch",
+   "goal": "Move the notch until the whistle is gone.",
+   "after": "The whistle vanishes. The voice loses only a sliver."
+  },
+  {
+   "t": "pool",
+   "q": "G4A01",
+   "why": "One steady carrier, one narrow cut."
+  },
+  {
+   "t": "play",
+   "h": "Now it's a ticking noise",
+   "p": [
+    "An electric fence nearby makes sharp clicks. Each is very short but very loud."
+   ],
+   "scene": "blank",
+   "goal": "Turn on the noise blanker until the clicks are gone.",
+   "after": "It turns the receiver's gain **down for an instant** during each click. The gap is too short for you to notice."
+  },
+  {
+   "t": "pool",
+   "q": "G4A03",
+   "why": "It reduces the gain during the pulse. It doesn't clip or redirect anything."
+  },
+  {
+   "t": "play",
+   "h": "And a steady hiss",
+   "p": [
+    "Noise reduction uses a computer to guess which parts are voice."
+   ],
+   "scene": "nrlev",
+   "goal": "Get rid of the hiss, then see what happens if you go too far.",
+   "after": "A little helps a lot. Too much and the voice sounds like it's under water."
+  },
+  {
+   "t": "pool",
+   "q": "G4A07",
+   "why": "Turned up too far, it damages the signal you want."
+  },
+  {
+   "t": "play",
+   "h": "Fit the filter to the signal",
+   "p": [
+    "A wide filter lets in noise you don't need. A narrow one cuts off part of the voice."
+   ],
+   "scene": "filt",
+   "goal": "Pick the filter that suits a voice signal.",
+   "after": "All of the signal, and no more noise than you must have. That gives the best **signal-to-noise ratio**."
+  },
+  {
+   "t": "pool",
+   "q": "G8B09",
+   "why": "Match the width and you get the best signal-to-noise ratio."
+  },
+  {
+   "t": "play",
+   "h": "A monster next door",
+   "p": [
+    "A very strong station overloads your receiver, and phantom signals appear everywhere."
+   ],
+   "scene": "atten",
+   "goal": "Add attenuation until the phantoms are gone.",
+   "after": "The **attenuator** makes everything weaker, including the monster. The receiver settles down, and the real signals are still there."
+  },
+  {
+   "t": "pool",
+   "q": "G4A13",
+   "why": "It protects the receiver from signals that are too strong."
+  },
+  {
+   "t": "say",
+   "h": "Two more tricks",
+   "p": [
+    "**Reverse sideband for Morse.** Your radio can listen to Morse from either side. If a neighbor is bothering you, flip sides. The neighbor lands somewhere else in your audio, often outside your filter.",
+    "**Two VFOs.** A VFO is the tuning dial. With two of them, you can transmit on one frequency and listen on another. Rare stations often work this way, so their callers don't cover them up."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4A02",
+   "why": "Same signal, seen from the other side. The interference may fall outside your filter."
+  },
+  {
+   "t": "pool",
+   "q": "G4A12",
+   "why": "Talk on one, listen on the other. It's not both at the same time."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "A neighbor's electric fence goes tick, tick, tick in your headphones. Which tool do you reach for?",
+   "a": [
+    "Notch filter",
+    "Noise blanker",
+    "Attenuator"
+   ],
+   "c": 1,
+   "why": "Short, sharp pulses are the noise blanker's job. The notch is for steady tones."
+  }
+ ]
+}

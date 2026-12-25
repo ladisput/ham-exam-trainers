@@ -1,0 +1,103 @@
+{
+ "id": "abroad-third-party",
+ "minutes": 6,
+ "recap": [
+  "You may contact hams in any country that hasn't objected through the ITU.",
+  "Third-party messages abroad: amateur radio, personal remarks, or emergencies.",
+  "Someone whose license was revoked can't be a third party."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Almost everyone is fair game",
+   "p": [
+    "You can talk to hams in **any country**, unless that country's government has told the ITU that it objects. The ITU is the United Nations agency for radio. At the moment you're very unlikely to run into one."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1B08",
+   "why": "Any country, except those that have objected. You don't need a special agreement just to talk to a ham."
+  },
+  {
+   "t": "say",
+   "h": "Passing messages for others is different",
+   "p": [
+    "When someone without a license talks through your station, or you deliver a message for them, that's **third-party** traffic. To send it abroad, the two countries need a third-party agreement.",
+    "Even with an agreement, only some subjects are allowed."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Which messages may go?",
+   "p": [
+    "The other country has an agreement with the US. Your neighbors line up at your radio."
+   ],
+   "scene": "sort",
+   "goal": "Sort the messages.",
+   "after": "Three kinds may go: about **amateur radio**, **personal remarks**, and **emergencies or disaster relief**.",
+   "cfg": {
+    "unit": "",
+    "bins": [
+     [
+      "y",
+      "Send it"
+     ],
+     [
+      "n",
+      "Not allowed"
+     ]
+    ],
+    "items": [
+     [
+      "Happy birthday, Grandma!",
+      "y",
+      "That's a remark of a personal character."
+     ],
+     [
+      "Please ship 40 boxes by Friday",
+      "n",
+      "That's business."
+     ],
+     [
+      "My new antenna works great",
+      "y",
+      "It's about amateur radio."
+     ],
+     [
+      "The flood took the bridge. Send tents",
+      "y",
+      "Disaster relief is allowed."
+     ],
+     [
+      "Sell my shares today",
+      "n",
+      "That's business. A phone call is the right tool."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G1E05",
+   "why": "Amateur radio, personal remarks, or emergencies and disaster relief."
+  },
+  {
+   "t": "say",
+   "h": "Who may be the third party?",
+   "p": [
+    "Almost anyone: any citizenship, any language, any age, with you at the controls. The exception is a person whose own amateur license was **revoked** and not given back. They can't come in through your side door."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1E01",
+   "why": "Losing your license for breaking rules shuts you out. Language and citizenship don't."
+  },
+  {
+   "t": "pool",
+   "q": "G1E12",
+   "why": "A remote station follows the same third-party rules as any other."
+  }
+ ]
+}

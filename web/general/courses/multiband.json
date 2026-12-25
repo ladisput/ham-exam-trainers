@@ -1,0 +1,58 @@
+{
+ "id": "multiband",
+ "minutes": 5,
+ "recap": [
+  "Traps let one antenna work on several bands.",
+  "Multiband antennas have poor harmonic rejection.",
+  "A log-periodic has wide bandwidth. Its lengths and spacing change logarithmically."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A wire with gates in it",
+   "p": [
+    "A **trap** is a coil and a capacitor. On its own frequency, it blocks the current, as if the wire ended there."
+   ],
+   "scene": "trapd",
+   "goal": "Use this antenna on all three bands.",
+   "after": "On a high band the trap closes the gate, and the antenna is short. On a low band everything gets through, and it's long. **Traps enable multiband operation.**"
+  },
+  {
+   "t": "pool",
+   "q": "G9D04",
+   "why": "More than one band from one antenna."
+  },
+  {
+   "t": "say",
+   "h": "The drawback",
+   "p": [
+    "An antenna that's happy on many bands is also happy to radiate your **harmonics**, the unwanted multiples of your frequency. It doesn't filter them out for you."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9D11",
+   "why": "Poor harmonic rejection: it radiates them well."
+  },
+  {
+   "t": "play",
+   "h": "The antenna shaped like a Christmas tree",
+   "p": [
+    "A **log-periodic** has many elements. Lengths and spacing change step by step along the boom, by the same factor each time. Mathematicians call that **logarithmic**."
+   ],
+   "scene": "logper",
+   "goal": "Sweep across its whole range.",
+   "after": "At each frequency, a different few elements do the work. That's why it has such a **wide bandwidth**."
+  },
+  {
+   "t": "pool",
+   "q": "G9D06",
+   "why": "Wide bandwidth. It has less gain for its size than a Yagi."
+  },
+  {
+   "t": "pool",
+   "q": "G9D07",
+   "why": "Element length and spacing vary logarithmically along the boom."
+  }
+ ]
+}

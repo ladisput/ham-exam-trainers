@@ -1,0 +1,101 @@
+{
+ "id": "wire-length",
+ "minutes": 6,
+ "recap": [
+  "Half-wave dipole: 468 ÷ MHz, in feet.",
+  "Quarter-wave vertical: 234 ÷ MHz, in feet."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "One number to remember",
+   "p": [
+    "A half-wave dipole is about **468** divided by the frequency in MHz. The answer is in feet."
+   ],
+   "formula": "feet = {468|MHz}",
+   "brush": {
+    "h": "Why not exactly half a wave?",
+    "p": [
+     "A half wave in empty space is 492 ÷ MHz. A real wire comes out about 5 percent shorter, because its ends act like small capacitors."
+    ]
+   }
+  },
+  {
+   "t": "play",
+   "h": "Cut a dipole for 20 meters",
+   "p": [
+    "You want it to work best on 14.250 MHz."
+   ],
+   "scene": "cutd",
+   "goal": "Trim the wire until it is tuned to 14.250 MHz.",
+   "after": "About **33 feet**. Cut it a bit long at first. You can always trim a wire, but you can't stretch it.",
+   "cfg": {
+    "f": 14.25,
+    "start": 400
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G9B10",
+   "why": "468 ÷ 14.25 is 32.8 feet."
+  },
+  {
+   "t": "pool",
+   "q": "G9B11",
+   "why": "468 ÷ 3.55 is 131.8 feet. An 80 meter dipole needs a big yard."
+  },
+  {
+   "t": "say",
+   "h": "And a quarter wave?",
+   "p": [
+    "A vertical is half as long as a dipole. So use half the number: **234** divided by the frequency."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9B12",
+   "why": "234 ÷ 28.5 is 8.2 feet. If you use 468, you get 16, which is also offered."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "How long is a **{N}** for {F} MHz, in feet?",
+   "sets": [
+    {
+     "N": "half-wave dipole",
+     "F": 7.2,
+     "K": 468,
+     "ans": 65,
+     "s": 32.5
+    },
+    {
+     "N": "quarter-wave vertical",
+     "F": 14.2,
+     "K": 234,
+     "ans": 16.48,
+     "s": 32.96
+    },
+    {
+     "N": "half-wave dipole",
+     "F": 21.3,
+     "K": 468,
+     "ans": 21.97,
+     "s": 10.99
+    }
+   ],
+   "calc": "K/F",
+   "unit": "feet",
+   "hints": [
+    "468 for a half wave. 234 for a quarter wave.",
+    "||{{K}|{F}}"
+   ],
+   "after": "Pick the right number, then divide.",
+   "slips": [
+    [
+     "s",
+     "You used the number for the other antenna."
+    ]
+   ]
+  }
+ ]
+}

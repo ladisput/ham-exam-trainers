@@ -1,0 +1,51 @@
+{
+ "id": "yagi-match",
+ "minutes": 4,
+ "recap": [
+  "Beta or hairpin match: a shorted stub at the feed point.",
+  "Gamma match: no need to insulate the driven element from the boom."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Too low for the coax",
+   "p": [
+    "The other elements pull the driven element's impedance far below 50 ohms, so a Yagi usually needs a matching device. Here are the two on the exam."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Look at both",
+   "p": [],
+   "scene": "cards",
+   "goal": "Open both cards.",
+   "after": "A **hairpin** has the shape of its name. A **gamma** uses a rod alongside the element.",
+   "cfg": {
+    "cards": [
+     [
+      "Beta",
+      "or hairpin",
+      "Beta match",
+      "A short piece of transmission line, shorted at the far end, connected across the feed point. It looks just like a hairpin."
+     ],
+     [
+      "Gamma",
+      "a rod",
+      "Gamma match",
+      "A rod runs next to one half of the driven element. The center of the element can be bolted straight to the metal boom, so no insulator is needed."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G9C11",
+   "why": "A shorted stub at the feed point."
+  },
+  {
+   "t": "pool",
+   "q": "G9C12",
+   "why": "The driven element doesn't have to be insulated from the boom."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "real-parts",
+ "minutes": 7,
+ "recap": [
+  "Wire-wound resistors act like coils at RF.",
+  "Electrolytic: high capacitance for its size. Ceramic: low cost.",
+  "A ferrite core's mix decides which frequencies it suits.",
+  "Ferrite beads block common-mode current by adding impedance."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The perfect part doesn't exist",
+   "p": [
+    "In a drawing, a resistor is only a resistor. In your hand, it's also a bit of a coil and a bit of a capacitor. At DC nobody notices. At radio frequencies it matters."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "A resistor in disguise",
+   "p": [
+    "A **wire-wound** resistor is made by winding thin wire around a rod. What else is made that way?"
+   ],
+   "scene": "wwres",
+   "goal": "Find the case where a 50 ohm resistor is no longer 50 ohms.",
+   "after": "It's a **coil**. At high frequencies its inductance adds reactance, and your circuit does something you didn't plan."
+  },
+  {
+   "t": "pool",
+   "q": "G6A06",
+   "why": "Wound wire is an inductor, so it's unpredictable at RF."
+  },
+  {
+   "t": "say",
+   "h": "Two kinds of capacitor",
+   "p": [
+    ""
+   ],
+   "table": [
+    [
+     "Electrolytic",
+     "",
+     "a lot of capacitance in a small can"
+    ],
+    [
+     "Ceramic",
+     "",
+     "cheap, and small"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G6A04",
+   "why": "Lots of capacitance for its size. Tolerance and leakage are its weak points."
+  },
+  {
+   "t": "pool",
+   "q": "G6A08",
+   "why": "The low voltage ceramic kind costs almost nothing."
+  },
+  {
+   "t": "say",
+   "h": "Doughnuts made of ferrite",
+   "p": [
+    "Wind wire around a ring of **ferrite**, and you get a lot of inductance from a few turns. The ring is called a **toroid**. The magnetic field stays inside it, so it doesn't disturb its neighbors.",
+    "Ferrite comes in different recipes. Each **mix** works best over a different range of frequencies."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G6B05",
+   "why": "Lots of inductance, a mix for your frequency, and a field that stays put. All three."
+  },
+  {
+   "t": "pool",
+   "q": "G6B01",
+   "why": "The recipe, called the mix."
+  },
+  {
+   "t": "play",
+   "h": "Stop current on the outside of your coax",
+   "p": [
+    "Unwanted RF can travel back along the **outside** of the shield and into your shack. This is called common-mode current."
+   ],
+   "scene": "choke",
+   "goal": "Add ferrite beads until the current is stopped.",
+   "after": "The beads put an **impedance** in its path. The signal inside the coax doesn't notice."
+  },
+  {
+   "t": "pool",
+   "q": "G6B10",
+   "why": "It creates an impedance in the way. It doesn't cancel or convert anything."
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "mains",
+ "minutes": 7,
+ "recap": [
+  "The National Electrical Code covers electrical safety.",
+  "AWG 12 for 20 amps. AWG 14 for 15 amps.",
+  "Fuses and breakers go in the hot wires only.",
+  "A GFCI trips when current flows from hot to ground."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The rule book",
+   "p": [
+    "In the US, the **National Electrical Code** covers the electrical safety of your station: wires, breakers and grounding. It has nothing to do with radio signals."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G0B06",
+   "why": "Electrical safety only. RF exposure is the FCC's job."
+  },
+  {
+   "t": "play",
+   "h": "Wire and breaker",
+   "p": [
+    "Your big amplifier draws 19 amps."
+   ],
+   "scene": "brkw",
+   "goal": "Choose a wire and a breaker that are safe and keep it running.",
+   "after": "AWG **14** wire goes with **15** amps. AWG **12** goes with **20**. A smaller number means a thicker wire. The breaker is there to protect the wire."
+  },
+  {
+   "t": "pool",
+   "q": "G0B02",
+   "why": "20 amps, AWG 12."
+  },
+  {
+   "t": "pool",
+   "q": "G0B03",
+   "why": "AWG 14, 15 amps. A bigger one would let the wire overheat."
+  },
+  {
+   "t": "play",
+   "h": "Which wire gets the fuse?",
+   "p": [
+    "The tool broke, and the fuse has blown."
+   ],
+   "scene": "fusew",
+   "goal": "Put the fuse where it makes the tool safe.",
+   "after": "Only in the **hot** wire. Open the neutral, and the power is still there, waiting. A 240 volt circuit has **two** hot wires, and both get a breaker."
+  },
+  {
+   "t": "pool",
+   "q": "G0B01",
+   "why": "Hot wires only. Never the neutral, never the ground."
+  },
+  {
+   "t": "play",
+   "h": "The outlet that guards you",
+   "p": [
+    "A **GFCI** compares the current going out with the current coming back."
+   ],
+   "scene": "gfci",
+   "goal": "See what makes it trip.",
+   "after": "If some goes missing, it's flowing **to ground** by another path, maybe through a person. The GFCI cuts the power in a fraction of a second."
+  },
+  {
+   "t": "pool",
+   "q": "G0B05",
+   "why": "Hot to ground. Hot to neutral is just normal use."
+  }
+ ]
+}

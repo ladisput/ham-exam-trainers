@@ -1,0 +1,71 @@
+{
+ "id": "remote-auto-hf",
+ "minutes": 7,
+ "recap": [
+  "The country where the transmitter sits sets the rules.",
+  "A 10 meter repeater can relay a Technician if its control operator is General or higher.",
+  "Automatic digital stations: 6 meters and up, plus limited HF segments.",
+  "Elsewhere, the station that starts the contact needs a person in control."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Whose rules?",
+   "p": [
+    "You can run a station from anywhere through the internet. Choose where you are and where the station is."
+   ],
+   "scene": "remote",
+   "goal": "Try all four combinations.",
+   "after": "The transmitter decides. Its location tells you **whose rules** apply. A US station needs a US license, wherever you're sitting."
+  },
+  {
+   "t": "pool",
+   "q": "G1D05",
+   "why": "It's a US station, so your US license is all you need. There's no special permit."
+  },
+  {
+   "t": "pool",
+   "q": "G1D12",
+   "why": "The signal comes from South America, so that country's rules apply, and only those."
+  },
+  {
+   "t": "play",
+   "h": "A Technician comes out on 10 meters",
+   "p": [
+    "This 10 meter repeater also listens on 2 meters and repeats what it hears. A Technician is talking on 2 meters."
+   ],
+   "scene": "relay10",
+   "goal": "Give the repeater a control operator who makes this legal.",
+   "after": "The signal on 10 meters belongs to the repeater. So the **repeater's** control operator needs the privileges: General or higher."
+  },
+  {
+   "t": "pool",
+   "q": "G1E02",
+   "why": "What counts is the license of the 10 meter repeater's control operator."
+  },
+  {
+   "t": "say",
+   "h": "Robots talking to robots",
+   "p": [
+    "Some digital stations run by themselves. When **two** automatic stations talk to each other with nobody watching, they must stay in certain places: anywhere on **6 meters or shorter wavelengths**, and small parts of some HF bands."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1E11",
+   "why": "All of 6 meters and up, plus limited pieces of some HF bands."
+  },
+  {
+   "t": "say",
+   "h": "A person can call a robot",
+   "p": [
+    "Outside those places, an automatic station may still answer. But then the station that **starts** the contact needs a person in control, at the radio or remotely."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1E03",
+   "why": "Somebody has to be in charge, and it's the one who starts."
+  }
+ ]
+}

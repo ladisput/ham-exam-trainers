@@ -1,0 +1,95 @@
+{
+ "id": "fm-multiplier",
+ "minutes": 5,
+ "recap": [
+  "A multiplier stage makes a harmonic to reach a higher frequency.",
+  "The deviation is multiplied too.",
+  "Oscillator deviation = final deviation ÷ multiplication."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Start low, end high",
+   "p": [
+    "It's hard to build a good FM oscillator at 146 MHz. So many transmitters start around 12 MHz and use **multiplier** stages. A multiplier picks out a harmonic: twice, three times, or more."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8B04",
+   "why": "Making a harmonic of a lower frequency is a multiplier's job."
+  },
+  {
+   "t": "play",
+   "h": "Something else gets multiplied",
+   "p": [
+    "This transmitter multiplies by 12. It takes 12.21 MHz up to 146.52."
+   ],
+   "scene": "multch",
+   "goal": "Set the oscillator so that the signal on the air swings 5 kHz.",
+   "after": "The **deviation** is multiplied by 12, too. So the oscillator should only swing about **417 hertz**."
+  },
+  {
+   "t": "work",
+   "h": "With numbers",
+   "p": [],
+   "lines": [
+    [
+     "How much is it multiplied?",
+     "{146.52|12.21} = 12"
+    ],
+    [
+     "Divide the final deviation by that.",
+     "{5,000 Hz|12} = 416.7 Hz"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8B07",
+   "why": "5 kHz ÷ 12. If you multiply instead, you get 60 kHz, which is one of the wrong answers."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "An oscillator at {F} MHz is multiplied up to {O} MHz. You want {D} kHz deviation on the air. What deviation does the oscillator need, in **hertz**?",
+   "sets": [
+    {
+     "F": 18.25,
+     "O": 146,
+     "D": 5,
+     "ans": 625,
+     "s": 40000
+    },
+    {
+     "F": 9.125,
+     "O": 146,
+     "D": 5,
+     "ans": 312.5,
+     "s": 80000
+    },
+    {
+     "F": 37,
+     "O": 444,
+     "D": 3,
+     "ans": 250,
+     "s": 36000
+    }
+   ],
+   "calc": "D*1000/(O/F)",
+   "unit": "hertz",
+   "hints": [
+    "How many times is it multiplied?",
+    "||{{O}|{F}}",
+    "Divide the deviation by that. {D} kHz is {D} × 1,000 hertz."
+   ],
+   "after": "Divide by the multiplication.",
+   "slips": [
+    [
+     "s",
+     "You multiplied. The oscillator comes first, so its swing is smaller. Divide."
+    ]
+   ]
+  }
+ ]
+}

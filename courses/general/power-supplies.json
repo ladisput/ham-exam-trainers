@@ -1,0 +1,69 @@
+{
+ "id": "power-supplies",
+ "minutes": 6,
+ "recap": [
+  "Filters use capacitors and inductors.",
+  "A bleeder resistor discharges the filter capacitors.",
+  "An interlock cuts the high voltage when the cabinet opens.",
+  "Switchmode supplies run at high frequency, so their parts are smaller."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Fill the gaps",
+   "p": [
+    "After the rectifier you have bumps. A capacitor stores charge at each bump and gives it back in the gap. A coil smooths the current."
+   ],
+   "scene": "smooth",
+   "goal": "Make the output almost flat.",
+   "after": "**Capacitors and inductors**: those are the filter."
+  },
+  {
+   "t": "pool",
+   "q": "G7A02",
+   "why": "Capacitors and inductors. The diodes come before the filter."
+  },
+  {
+   "t": "play",
+   "h": "Switch it off. Is it safe?",
+   "p": [
+    "Big filter capacitors stay charged after you pull the plug."
+   ],
+   "scene": "bleed",
+   "goal": "Make the voltage go away by itself after the power is off.",
+   "after": "A **bleeder resistor** drains the capacitors. It uses up a little power all day long, and it may save your life."
+  },
+  {
+   "t": "pool",
+   "q": "G7A01",
+   "why": "It discharges the capacitors when the power is removed."
+  },
+  {
+   "t": "say",
+   "h": "And if someone opens the box?",
+   "p": [
+    "Tube amplifiers hold thousands of volts. Many have an **interlock**, a switch on the cover. Open the cabinet, and the high voltage goes off."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G0B12",
+   "why": "It protects you when the cabinet is opened."
+  },
+  {
+   "t": "play",
+   "h": "Why modern supplies are so light",
+   "p": [
+    "An old power supply has a transformer the size of a brick. A **switchmode** supply first chops the power into very fast pulses."
+   ],
+   "scene": "smps",
+   "goal": "Raise the frequency and shrink the transformer.",
+   "after": "At a high frequency, a tiny transformer can do the same work. The filter parts shrink too."
+  },
+  {
+   "t": "pool",
+   "q": "G7A08",
+   "why": "High frequency, small parts. It isn't simpler. It actually has more parts."
+  }
+ ]
+}

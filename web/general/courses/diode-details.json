@@ -1,0 +1,48 @@
+{
+ "id": "diode-details",
+ "minutes": 4,
+ "recap": [
+  "Silicon turns on at about 0.7 volts, germanium at about 0.3.",
+  "An LED lights when it's forward biased."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Turn up the voltage slowly",
+   "p": [
+    "A diode doesn't conduct until you push hard enough."
+   ],
+   "scene": "knee",
+   "goal": "Find the voltage where each kind turns on.",
+   "after": "**Silicon** needs about **0.7 volts**. **Germanium**, an older material, needs only about **0.3**."
+  },
+  {
+   "t": "pool",
+   "q": "G6A05",
+   "why": "Silicon: 0.7."
+  },
+  {
+   "t": "pool",
+   "q": "G6A03",
+   "why": "Germanium: 0.3. It's easier to turn on, which is why crystal radios used it."
+  },
+  {
+   "t": "play",
+   "h": "Light an LED",
+   "p": [
+    "A light-emitting diode is still a diode."
+   ],
+   "scene": "diode",
+   "goal": "Turn the LED so that it lights.",
+   "after": "Current has to flow through it, so it must be **forward biased**. Turned around, it stays dark.",
+   "cfg": {
+    "led": 1
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G6B08",
+   "why": "Forward biased, like any diode that's conducting."
+  }
+ ]
+}

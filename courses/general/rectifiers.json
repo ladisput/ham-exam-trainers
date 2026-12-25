@@ -1,0 +1,53 @@
+{
+ "id": "rectifiers",
+ "minutes": 7,
+ "recap": [
+  "Half-wave: one diode, 180 degrees of the cycle.",
+  "Full-wave: 360 degrees, pulses at twice the AC frequency.",
+  "Two diodes need a center-tapped transformer. A bridge uses four."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Three ways to do it",
+   "p": [
+    "Diodes only let current go one way. That's how AC becomes DC."
+   ],
+   "scene": "rect",
+   "goal": "Try all three circuits and compare the output.",
+   "after": "**Half-wave** throws half of every cycle away. The other two flip the bottom half up, so you get twice as many pulses."
+  },
+  {
+   "t": "pool",
+   "q": "G7A04",
+   "why": "One diode does it. That's the only nice thing about it."
+  },
+  {
+   "t": "pool",
+   "q": "G7A05",
+   "why": "Half of a full 360 degree cycle is 180."
+  },
+  {
+   "t": "pool",
+   "q": "G7A06",
+   "why": "All of it: 360 degrees."
+  },
+  {
+   "t": "say",
+   "h": "Two kinds of full-wave",
+   "p": [
+    "With a **center-tapped** transformer, one with a connection in the middle of its winding, you need only **two** diodes. Without the tap you need **four**, and that's called a **bridge**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G7A03",
+   "why": "Two diodes and a center tap is plain full-wave. A bridge has four diodes."
+  },
+  {
+   "t": "pool",
+   "q": "G7A07",
+   "why": "Pulses, not steady DC yet. There are two for every AC cycle, so twice the frequency."
+  }
+ ]
+}

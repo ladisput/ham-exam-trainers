@@ -2,6 +2,32 @@
  "id": "technician-course",
  "exam": "technician",
  "title": "Technician course",
+ "text": {
+  "welcome": "This site gets you ready for the Technician exam, the first ham radio license. It has two parts.",
+  "teaches": "{n} short lessons that start from zero and explain everything on the exam.",
+  "ways": {
+   "new": [
+    "I’m new to this",
+    "Or you’re not sure. We’ll start at the very beginning."
+   ],
+   "some": [
+    "I know some of it",
+    "Answer a few quick questions, and we’ll find the right lesson."
+   ],
+   "test": [
+    "I’ve studied for the exam",
+    "See if you’d pass today."
+   ]
+  },
+  "lesson1": "Lesson 1 assumes you know nothing about radio. You learn by trying things, and the real exam questions come up as you go.",
+  "fresh": {
+   "h": "Start from zero",
+   "sub": "Get your first ham radio license.",
+   "p": "{n} short lessons that take you from “what is a radio wave?” to ready for the Technician exam. You learn by doing things, and you answer the real exam questions as you go.",
+   "foot": "No experience, equipment or math background needed. Your place is saved on this device."
+  },
+  "hint": "New to radio? Take the course, then come back."
+ },
  "units": [
   {
    "id": "waves",

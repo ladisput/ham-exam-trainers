@@ -1,0 +1,1260 @@
+{
+ "id": "general-course",
+ "exam": "general",
+ "title": "General course",
+ "text": {
+  "welcome": "This site gets you ready for the General exam, the second ham radio license. It has two parts.",
+  "teaches": "{n} short lessons that pick up where Technician left off and explain everything on the exam.",
+  "ways": {
+   "new": [
+    "I have my Technician license",
+    "New or ten years old. We’ll start at lesson 1."
+   ],
+   "some": [
+    "I already know some General material",
+    "Answer a few quick questions, and we’ll find the right lesson."
+   ],
+   "test": [
+    "I’ve studied for the exam",
+    "See if you’d pass today."
+   ],
+   "none": [
+    "I don’t have a license yet",
+    "The first exam is Technician. We’ll point you there."
+   ]
+  },
+  "lesson1": "Lesson 1 picks up where the Technician exam stopped. If something from back then has faded, look for the refreshers you can open inside the lessons.",
+  "fresh": {
+   "h": "Go around the world",
+   "sub": "Get your General license.",
+   "p": "{n} short lessons that take you from Technician to ready for the General exam. You turn the dials yourself, and you answer the real exam questions as you go.",
+   "foot": "The math comes one step at a time, with worked examples and a calculator built in. Your place is saved on this device."
+  },
+  "hint": "Not sure of the material yet? Take the course, then come back.",
+  "none": {
+   "h": "Start with Technician",
+   "p": [
+    "You need to pass the Technician exam before General counts, and this course assumes you know what’s on it.",
+    "The Technician course starts from zero. You can take both exams on the same day if you like."
+   ],
+   "label": "Go to the first license",
+   "what": "Technician course",
+   "web": "../technician/#start",
+   "url": "https://claude.ai/artifact/Sh4cJiGP3fLhWjVSZnyxTL",
+   "alt": "I’d rather look at General anyway"
+  }
+ },
+ "units": [
+  {
+   "id": "new-bands",
+   "title": "Your new bands",
+   "blurb": "What General unlocks, how much power you can use, and where the edges are.",
+   "lessons": [
+    {
+     "id": "what-you-get",
+     "title": "What opens up",
+     "questions": [
+      "G1A01",
+      "G1A08",
+      "G1A11",
+      "G1A05",
+      "G1A09"
+     ],
+     "page": "privileges-map"
+    },
+    {
+     "id": "odd-bands",
+     "title": "The bands with special rules",
+     "questions": [
+      "G1A02",
+      "G1A03",
+      "G1A07",
+      "G1A10",
+      "G1C03",
+      "G1C04",
+      "G2B08"
+     ],
+     "page": "privileges-map"
+    },
+    {
+     "id": "power-limits",
+     "title": "How much power you can use",
+     "questions": [
+      "G1C06",
+      "G1C05",
+      "G1C02",
+      "G1C01",
+      "G1C11",
+      "G1E08"
+     ],
+     "page": "power-limits"
+    },
+    {
+     "id": "which-sideband",
+     "title": "Which sideband?",
+     "questions": [
+      "G2A05",
+      "G2A07",
+      "G2A06",
+      "G2A01",
+      "G2A02",
+      "G2A03",
+      "G2A04",
+      "G2A09"
+     ],
+     "page": "sidebands"
+    },
+    {
+     "id": "band-edges",
+     "title": "Staying inside the edges",
+     "questions": [
+      "G4D08",
+      "G4D10",
+      "G4D09",
+      "G4D11"
+     ],
+     "page": "sidebands"
+    },
+    {
+     "id": "sharing-bands",
+     "title": "Bands you share",
+     "questions": [
+      "G1A06",
+      "G1E04",
+      "G1E07",
+      "G1E06",
+      "G2B07"
+     ]
+    }
+   ],
+   "check": [
+    "G1A01",
+    "G2A09",
+    "G1C01"
+   ]
+  },
+  {
+   "id": "how-hf-travels",
+   "title": "How HF travels",
+   "blurb": "The sky, the sun, and why a band is open now and dead in an hour.",
+   "lessons": [
+    {
+     "id": "layers",
+     "title": "Bouncing off the sky",
+     "questions": [
+      "G3C01",
+      "G3C03",
+      "G3B09",
+      "G3B10"
+     ],
+     "page": "ionosphere-regions"
+    },
+    {
+     "id": "day-night",
+     "title": "Day bands and night bands",
+     "questions": [
+      "G3C05",
+      "G3C11",
+      "G3B12"
+     ],
+     "page": "ionosphere-regions"
+    },
+    {
+     "id": "muf-luf",
+     "title": "The window: MUF and LUF",
+     "questions": [
+      "G3B08",
+      "G3B07",
+      "G3B05",
+      "G3B06",
+      "G3B03",
+      "G3B11",
+      "G3B02"
+     ],
+     "page": "muf-luf"
+    },
+    {
+     "id": "angles",
+     "title": "How steep is too steep?",
+     "questions": [
+      "G3C04",
+      "G3C02",
+      "G3C10",
+      "G9D01"
+     ],
+     "page": "ionosphere-regions"
+    },
+    {
+     "id": "skip-zone",
+     "title": "The ring where nobody hears you",
+     "questions": [
+      "G3C09",
+      "G3C08",
+      "G3C07",
+      "G3C06"
+     ],
+     "page": "scatter"
+    },
+    {
+     "id": "sunspots",
+     "title": "The eleven year tide",
+     "questions": [
+      "G3A01",
+      "G3A04",
+      "G3A07",
+      "G3A05",
+      "G3A10"
+     ],
+     "page": "solar-indices"
+    },
+    {
+     "id": "sun-storms",
+     "title": "When the sun throws a fit",
+     "questions": [
+      "G3A03",
+      "G3A11",
+      "G3A02",
+      "G3A06",
+      "G3A08",
+      "G3A09",
+      "G3A14"
+     ],
+     "page": "solar-weather"
+    },
+    {
+     "id": "is-it-open",
+     "title": "Is the band open?",
+     "questions": [
+      "G3A12",
+      "G3A13",
+      "G3B04",
+      "G8C02"
+     ],
+     "page": "solar-indices"
+    },
+    {
+     "id": "hf-beacons",
+     "title": "Lighthouses on the air",
+     "questions": [
+      "G1E10",
+      "G1B03",
+      "G1B02",
+      "G1B10",
+      "G1B09"
+     ],
+     "page": "beacons"
+    },
+    {
+     "id": "long-path",
+     "title": "The long way around",
+     "questions": [
+      "G2D04",
+      "G2D06",
+      "G3B01"
+     ],
+     "page": "long-path"
+    }
+   ],
+   "check": [
+    "G3C05",
+    "G3B03",
+    "G3A04"
+   ]
+  },
+  {
+   "id": "on-the-air-hf",
+   "title": "On the air on HF",
+   "blurb": "Call CQ, get along with everyone, clean up a noisy signal, and read some Morse.",
+   "lessons": [
+    {
+     "id": "first-cq",
+     "title": "Your first CQ on HF",
+     "questions": [
+      "G2B06",
+      "G2D05",
+      "G2D11",
+      "G2D07",
+      "G2A08",
+      "G2A11"
+     ],
+     "page": "on-air"
+    },
+    {
+     "id": "manners",
+     "title": "Sharing the air",
+     "questions": [
+      "G2B01",
+      "G2B02",
+      "G2B05",
+      "G2B04",
+      "G2B03"
+     ],
+     "page": "on-air"
+    },
+    {
+     "id": "receiver-tools",
+     "title": "Clean up what you hear",
+     "questions": [
+      "G4A01",
+      "G4A03",
+      "G4A07",
+      "G8B09",
+      "G4A13",
+      "G4A02",
+      "G4A12"
+     ],
+     "page": "receiver-tools"
+    },
+    {
+     "id": "sound-good-hf",
+     "title": "Sound good, not just loud",
+     "questions": [
+      "G2A12",
+      "G8A10",
+      "G8A08",
+      "G4A05",
+      "G4D02",
+      "G4D01",
+      "G4D03",
+      "G2A10"
+     ],
+     "page": "speech-alc"
+    },
+    {
+     "id": "cw-codes",
+     "title": "Morse shorthand",
+     "questions": [
+      "G2C04",
+      "G2C02",
+      "G2C11",
+      "G2C09",
+      "G2C10",
+      "G2D10"
+     ],
+     "page": "cw-procedures"
+    },
+    {
+     "id": "cw-skills",
+     "title": "A Morse contact",
+     "questions": [
+      "G2C06",
+      "G2C05",
+      "G4A10",
+      "G2C01",
+      "G2C08",
+      "G2C03",
+      "G2C07"
+     ],
+     "page": "cw-procedures"
+    },
+    {
+     "id": "nets-drills",
+     "title": "Contests, nets and drills",
+     "questions": [
+      "G2D09",
+      "G2D08",
+      "G2B10",
+      "G2B09",
+      "G2B11"
+     ],
+     "page": "on-air"
+    },
+    {
+     "id": "volunteer-monitors",
+     "title": "Hams who listen for trouble",
+     "questions": [
+      "G2D01",
+      "G2D02",
+      "G2D03"
+     ],
+     "page": "on-air"
+    }
+   ],
+   "check": [
+    "G2B06",
+    "G2B05",
+    "G4A01"
+   ]
+  },
+  {
+   "id": "rules-general",
+   "title": "Rules for a bigger world",
+   "blurb": "What you may send, who else may talk, remote stations, and your upgrade.",
+   "lessons": [
+    {
+     "id": "what-you-may-send",
+     "title": "What you may send",
+     "questions": [
+      "G1B05",
+      "G1B04",
+      "G1B07",
+      "G1C07",
+      "G1B11"
+     ]
+    },
+    {
+     "id": "antenna-rules",
+     "title": "How tall can it be?",
+     "questions": [
+      "G1B01",
+      "G1B06"
+     ]
+    },
+    {
+     "id": "abroad-third-party",
+     "title": "Talking to other countries",
+     "questions": [
+      "G1B08",
+      "G1E05",
+      "G1E01",
+      "G1E12"
+     ],
+     "page": "remote-third-party"
+    },
+    {
+     "id": "remote-auto-hf",
+     "title": "Remote and automatic stations",
+     "questions": [
+      "G1D05",
+      "G1D12",
+      "G1E02",
+      "G1E11",
+      "G1E03"
+     ],
+     "page": "remote-third-party"
+    },
+    {
+     "id": "upgrade",
+     "title": "The day you pass",
+     "questions": [
+      "G1D03",
+      "G1D06",
+      "G1D09",
+      "G1D01",
+      "G1D11"
+     ],
+     "page": "ve-licensing"
+    },
+    {
+     "id": "give-exams",
+     "title": "Give exams yourself",
+     "questions": [
+      "G1D07",
+      "G1D04",
+      "G1D10",
+      "G1D08",
+      "G1D02"
+     ],
+     "page": "ve-licensing"
+    }
+   ],
+   "check": [
+    "G1E05",
+    "G1D06",
+    "G1B06"
+   ]
+  },
+  {
+   "id": "radio-math",
+   "title": "The math, one step at a time",
+   "blurb": "Power, decibels, peak voltage and combining parts. A calculator is allowed.",
+   "lessons": [
+    {
+     "id": "power-three-ways",
+     "title": "Power, three ways",
+     "questions": [
+      "G5B04",
+      "G5B03",
+      "G5B05"
+     ],
+     "page": "power-formulas"
+    },
+    {
+     "id": "decibels-2",
+     "title": "Decibels and the S meter",
+     "questions": [
+      "G5B01",
+      "G5B10",
+      "G4D04",
+      "G4D06",
+      "G4D07",
+      "G4D05"
+     ],
+     "page": "decibels"
+    },
+    {
+     "id": "rms-peak",
+     "title": "What does 120 volts AC mean?",
+     "questions": [
+      "G5B07",
+      "G5B09",
+      "G5B08"
+     ],
+     "page": "rms-peak-pep"
+    },
+    {
+     "id": "pep",
+     "title": "Peak envelope power",
+     "questions": [
+      "G5B11",
+      "G5B13",
+      "G5B06",
+      "G5B14",
+      "G5B12"
+     ],
+     "page": "rms-peak-pep"
+    },
+    {
+     "id": "parallel-resistors",
+     "title": "Resistors side by side",
+     "questions": [
+      "G5B02",
+      "G5C04",
+      "G5C03"
+     ],
+     "page": "combining-parts"
+    },
+    {
+     "id": "caps-coils",
+     "title": "Combining capacitors and coils",
+     "questions": [
+      "G5C13",
+      "G5C14",
+      "G5C11",
+      "G5C10",
+      "G5C09",
+      "G5C12",
+      "G5C08"
+     ],
+     "page": "combining-parts"
+    }
+   ],
+   "check": [
+    "G5B06",
+    "G5C04",
+    "G4D07"
+   ]
+  },
+  {
+   "id": "ac-circuits",
+   "title": "Circuits that care about frequency",
+   "blurb": "Reactance, resonance, transformers and matching.",
+   "lessons": [
+    {
+     "id": "reactance",
+     "title": "The part that fights back",
+     "questions": [
+      "G5A02",
+      "G5A09",
+      "G5A11",
+      "G5A05",
+      "G5A06",
+      "G5A03",
+      "G5A04"
+     ],
+     "page": "reactance-resonance"
+    },
+    {
+     "id": "resonance",
+     "title": "When they cancel",
+     "questions": [
+      "G5A12",
+      "G5A01",
+      "G7B09",
+      "G6A11"
+     ],
+     "page": "reactance-resonance"
+    },
+    {
+     "id": "transformers",
+     "title": "Transformers",
+     "questions": [
+      "G5C01",
+      "G5C06",
+      "G5C02",
+      "G5C05"
+     ],
+     "page": "transformers"
+    },
+    {
+     "id": "impedance",
+     "title": "Impedance and matching",
+     "questions": [
+      "G5A08",
+      "G5A07",
+      "G5C07",
+      "G5A10",
+      "G7C03"
+     ],
+     "page": "transformers"
+    }
+   ],
+   "check": [
+    "G5A06",
+    "G5A12",
+    "G5C07"
+   ]
+  },
+  {
+   "id": "parts-general",
+   "title": "A closer look at the parts",
+   "blurb": "Diodes, transistors, tubes, chips, and the power supply that feeds them.",
+   "lessons": [
+    {
+     "id": "real-parts",
+     "title": "Real resistors, capacitors and coils",
+     "questions": [
+      "G6A06",
+      "G6A04",
+      "G6A08",
+      "G6B05",
+      "G6B01",
+      "G6B10"
+     ],
+     "page": "parts-types"
+    },
+    {
+     "id": "diode-details",
+     "title": "How much push a diode needs",
+     "questions": [
+      "G6A05",
+      "G6A03",
+      "G6B08"
+     ],
+     "page": "semiconductors"
+    },
+    {
+     "id": "transistors-tubes",
+     "title": "Transistors and tubes",
+     "questions": [
+      "G6A07",
+      "G6A09",
+      "G6A10",
+      "G6A12"
+     ],
+     "page": "semiconductors"
+    },
+    {
+     "id": "chips-logic",
+     "title": "Chips and logic",
+     "questions": [
+      "G6B06",
+      "G6B02",
+      "G6B03",
+      "G7B03",
+      "G7B05",
+      "G7B06"
+     ],
+     "page": "logic"
+    },
+    {
+     "id": "read-schematic",
+     "title": "Read figure G7-1",
+     "questions": [
+      "G7A09",
+      "G7A10",
+      "G7A11",
+      "G7A12",
+      "G7A13"
+     ],
+     "page": "schematic-symbols"
+    },
+    {
+     "id": "rectifiers",
+     "title": "From AC to DC",
+     "questions": [
+      "G7A04",
+      "G7A05",
+      "G7A06",
+      "G7A03",
+      "G7A07"
+     ],
+     "page": "rectifiers"
+    },
+    {
+     "id": "power-supplies",
+     "title": "Smooth it, and make it safe",
+     "questions": [
+      "G7A02",
+      "G7A01",
+      "G0B12",
+      "G7A08"
+     ],
+     "page": "rectifiers"
+    }
+   ],
+   "check": [
+    "G6A05",
+    "G7A07",
+    "G7A12"
+   ]
+  },
+  {
+   "id": "inside-the-radio",
+   "title": "Inside the radio",
+   "blurb": "Amplifiers, oscillators, mixers, filters, and radios made of software.",
+   "lessons": [
+    {
+     "id": "amp-classes",
+     "title": "How hard does an amplifier work?",
+     "questions": [
+      "G7B04",
+      "G7B02",
+      "G7B10",
+      "G7B11",
+      "G7B08"
+     ],
+     "page": "amp-classes"
+    },
+    {
+     "id": "tube-amps",
+     "title": "Tune up a big amplifier",
+     "questions": [
+      "G4A04",
+      "G4A08",
+      "G4A09",
+      "G7B01"
+     ],
+     "page": "amp-classes"
+    },
+    {
+     "id": "oscillators",
+     "title": "Making a signal from nothing",
+     "questions": [
+      "G7B07",
+      "G7C05"
+     ],
+     "page": "sdr-iq"
+    },
+    {
+     "id": "mixers-2",
+     "title": "Moving signals around",
+     "questions": [
+      "G8B11",
+      "G8B03",
+      "G8B01",
+      "G8B02"
+     ],
+     "page": "mixers-images"
+    },
+    {
+     "id": "ssb-inside",
+     "title": "How SSB is made",
+     "questions": [
+      "G7C02",
+      "G7C01",
+      "G7C04"
+     ],
+     "page": "mixers-images"
+    },
+    {
+     "id": "filters",
+     "title": "Filters by the numbers",
+     "questions": [
+      "G7C12",
+      "G7C14",
+      "G7C07",
+      "G7C13",
+      "G7C06"
+     ],
+     "page": "filters"
+    },
+    {
+     "id": "sdr",
+     "title": "A radio made of software",
+     "questions": [
+      "G7C11",
+      "G7C09",
+      "G7C10"
+     ],
+     "page": "sdr-iq"
+    },
+    {
+     "id": "link-budget",
+     "title": "Will it get through?",
+     "questions": [
+      "G7C08",
+      "G8A13",
+      "G8A14"
+     ],
+     "page": "link-budget"
+    }
+   ],
+   "check": [
+    "G7B02",
+    "G8B02",
+    "G7C12"
+   ]
+  },
+  {
+   "id": "signals-test-gear",
+   "title": "Signals and test gear",
+   "blurb": "How a signal carries your voice, how wide it gets, and how to see it.",
+   "lessons": [
+    {
+     "id": "am-fm-pm",
+     "title": "Three ways to carry a voice",
+     "questions": [
+      "G8A05",
+      "G8A03",
+      "G8A02",
+      "G8A11",
+      "G8A04"
+     ],
+     "page": "modulation"
+    },
+    {
+     "id": "signal-width",
+     "title": "How wide is your signal?",
+     "questions": [
+      "G8A07",
+      "G8B06",
+      "G8B10"
+     ],
+     "page": "signal-width"
+    },
+    {
+     "id": "fm-multiplier",
+     "title": "Multiply your way up",
+     "questions": [
+      "G8B04",
+      "G8B07"
+     ],
+     "page": "fm-deviation"
+    },
+    {
+     "id": "intermod",
+     "title": "Signals that shouldn't exist",
+     "questions": [
+      "G8B12",
+      "G8B05",
+      "G8B13",
+      "G4B07",
+      "G4B08"
+     ],
+     "page": "intermod"
+    },
+    {
+     "id": "oscilloscope",
+     "title": "See your signal",
+     "questions": [
+      "G4B01",
+      "G4B02",
+      "G4B03",
+      "G4B04"
+     ]
+    },
+    {
+     "id": "meters",
+     "title": "Which meter?",
+     "questions": [
+      "G4B05",
+      "G4B06",
+      "G4B09"
+     ]
+    }
+   ],
+   "check": [
+    "G8B06",
+    "G8B13",
+    "G4B02"
+   ]
+  },
+  {
+   "id": "digital-hf",
+   "title": "Computers on the air",
+   "blurb": "FT8, RTTY, PSK31, error correction and radio email.",
+   "lessons": [
+    {
+     "id": "waterfall",
+     "title": "Read the waterfall",
+     "questions": [
+      "G8C14",
+      "G8C13",
+      "G4A11",
+      "G8B08",
+      "G2E08"
+     ],
+     "page": "waterfall-ft8"
+    },
+    {
+     "id": "ft8",
+     "title": "FT8",
+     "questions": [
+      "G8A09",
+      "G8C07",
+      "G2E07",
+      "G2E04",
+      "G2E05",
+      "G2E15",
+      "G8C15"
+     ],
+     "page": "waterfall-ft8"
+    },
+    {
+     "id": "rtty",
+     "title": "RTTY, the old teleprinter",
+     "questions": [
+      "G8C11",
+      "G8C04",
+      "G2E06",
+      "G2E01",
+      "G2E14",
+      "G8A01"
+     ],
+     "page": "rtty-fsk"
+    },
+    {
+     "id": "psk",
+     "title": "PSK31",
+     "questions": [
+      "G8C12",
+      "G8C08",
+      "G8A12",
+      "G8A06"
+     ],
+     "page": "psk"
+    },
+    {
+     "id": "arq-fec",
+     "title": "Getting it right",
+     "questions": [
+      "G8C03",
+      "G8C05",
+      "G8C06",
+      "G8C10",
+      "G2E09",
+      "G2E03"
+     ],
+     "page": "arq-fec"
+    },
+    {
+     "id": "winlink-mesh",
+     "title": "Email and networks by radio",
+     "questions": [
+      "G2E12",
+      "G2E02",
+      "G2E13",
+      "G2E10",
+      "G8C09",
+      "G2E11",
+      "G8C16"
+     ],
+     "page": "winlink-mesh"
+    }
+   ],
+   "check": [
+    "G2E04",
+    "G2E06",
+    "G8C10"
+   ]
+  },
+  {
+   "id": "antennas-general",
+   "title": "Antennas for HF",
+   "blurb": "Cut a dipole, hang it well, build a beam, and cover several bands.",
+   "lessons": [
+    {
+     "id": "wire-length",
+     "title": "Cut a wire to length",
+     "questions": [
+      "G9B10",
+      "G9B11",
+      "G9B12"
+     ],
+     "page": "antenna-length"
+    },
+    {
+     "id": "dipole-pattern",
+     "title": "Where a dipole sends its power",
+     "questions": [
+      "G9B04",
+      "G9B05",
+      "G9B09",
+      "G9D12"
+     ],
+     "page": "patterns"
+    },
+    {
+     "id": "feed-impedance",
+     "title": "Where you feed it matters",
+     "questions": [
+      "G9B08",
+      "G9D02",
+      "G9B07"
+     ],
+     "page": "dipole-feed"
+    },
+    {
+     "id": "verticals",
+     "title": "Verticals and random wires",
+     "questions": [
+      "G9B03",
+      "G9B02",
+      "G9B06",
+      "G9B01"
+     ],
+     "page": "dipole-feed"
+    },
+    {
+     "id": "yagi-parts",
+     "title": "Build a beam",
+     "questions": [
+      "G9C02",
+      "G9C03",
+      "G9C05",
+      "G9C08",
+      "G9C07"
+     ],
+     "page": "yagi"
+    },
+    {
+     "id": "yagi-more",
+     "title": "Get more from a beam",
+     "questions": [
+      "G9C04",
+      "G9C09",
+      "G9D05",
+      "G9C10",
+      "G9C01"
+     ],
+     "page": "yagi"
+    },
+    {
+     "id": "yagi-match",
+     "title": "Two ways to match a beam",
+     "questions": [
+      "G9C11",
+      "G9C12"
+     ],
+     "page": "yagi"
+    },
+    {
+     "id": "multiband",
+     "title": "One antenna, many bands",
+     "questions": [
+      "G9D04",
+      "G9D11",
+      "G9D06",
+      "G9D07"
+     ],
+     "page": "short-antennas"
+    },
+    {
+     "id": "special-antennas",
+     "title": "Three odd ones",
+     "questions": [
+      "G9D03",
+      "G9D09",
+      "G9D10"
+     ],
+     "page": "patterns"
+    }
+   ],
+   "check": [
+    "G9B10",
+    "G9B07",
+    "G9C03"
+   ]
+  },
+  {
+   "id": "feed-lines-general",
+   "title": "Feed lines and SWR",
+   "blurb": "Where your power goes on its way to the antenna.",
+   "lessons": [
+    {
+     "id": "feed-lines",
+     "title": "Two kinds of feed line",
+     "questions": [
+      "G9A01",
+      "G9A03",
+      "G9A05",
+      "G9A06"
+     ],
+     "page": "feed-lines"
+    },
+    {
+     "id": "swr-math",
+     "title": "SWR, in one division",
+     "questions": [
+      "G9A04",
+      "G9A07",
+      "G9A09",
+      "G9A10"
+     ],
+     "page": "swr"
+    },
+    {
+     "id": "tuner-truth",
+     "title": "What a tuner really does",
+     "questions": [
+      "G9A08",
+      "G4A06",
+      "G9A02",
+      "G9A11"
+     ],
+     "page": "swr"
+    },
+    {
+     "id": "measuring",
+     "title": "Measure it",
+     "questions": [
+      "G4B10",
+      "G4B11",
+      "G4B13",
+      "G4B12"
+     ],
+     "page": "swr"
+    },
+    {
+     "id": "connectors",
+     "title": "Connectors",
+     "questions": [
+      "G6B04",
+      "G6B07",
+      "G6B11",
+      "G6B12"
+     ],
+     "page": "connectors"
+    }
+   ],
+   "check": [
+    "G9A05",
+    "G9A08",
+    "G9A10"
+   ]
+  },
+  {
+   "id": "station-safety-general",
+   "title": "Your station and your safety",
+   "blurb": "Cars, batteries, interference, grounding, wiring, lightning and RF exposure.",
+   "lessons": [
+    {
+     "id": "hf-car",
+     "title": "HF in the car",
+     "questions": [
+      "G4E03",
+      "G4E04",
+      "G4E07"
+     ],
+     "page": "station-power"
+    },
+    {
+     "id": "mobile-antennas",
+     "title": "Making a short antenna work",
+     "questions": [
+      "G4E05",
+      "G9D08",
+      "G4E01",
+      "G4E06",
+      "G4E02"
+     ],
+     "page": "short-antennas"
+    },
+    {
+     "id": "solar-battery",
+     "title": "Sun and batteries",
+     "questions": [
+      "G4E09",
+      "G4E08",
+      "G4E10",
+      "G4E11",
+      "G6A01",
+      "G6A02"
+     ],
+     "page": "station-power"
+    },
+    {
+     "id": "rfi",
+     "title": "Interference at home",
+     "questions": [
+      "G4C03",
+      "G4C04",
+      "G4C08",
+      "G4C01",
+      "G4C02"
+     ],
+     "page": "rfi-grounds"
+    },
+    {
+     "id": "rf-grounds",
+     "title": "A good ground",
+     "questions": [
+      "G4C05",
+      "G4C06",
+      "G4C11",
+      "G4C10",
+      "G4C09",
+      "G4C12"
+     ],
+     "page": "rfi-grounds"
+    },
+    {
+     "id": "mains",
+     "title": "House wiring",
+     "questions": [
+      "G0B06",
+      "G0B02",
+      "G0B03",
+      "G0B01",
+      "G0B05"
+     ],
+     "page": "ac-lightning"
+    },
+    {
+     "id": "lightning",
+     "title": "Lightning",
+     "questions": [
+      "G0B13",
+      "G0B04",
+      "G0B11",
+      "G4C07"
+     ],
+     "page": "ac-lightning"
+    },
+    {
+     "id": "towers-tools",
+     "title": "Towers, generators and solder",
+     "questions": [
+      "G0B07",
+      "G0B08",
+      "G0B09",
+      "G0B10"
+     ]
+    },
+    {
+     "id": "rf-exposure",
+     "title": "RF and your body",
+     "questions": [
+      "G0A01",
+      "G0A02",
+      "G0A04",
+      "G0A07",
+      "G0A12"
+     ],
+     "page": "rf-exposure"
+    },
+    {
+     "id": "exposure-action",
+     "title": "Checking your own station",
+     "questions": [
+      "G0A06",
+      "G0A03",
+      "G0A09",
+      "G0A10",
+      "G0A08",
+      "G0A05",
+      "G0A11"
+     ],
+     "page": "rf-exposure"
+    }
+   ],
+   "check": [
+    "G4E03",
+    "G4C09",
+    "G0B01",
+    "G0A07"
+   ]
+  }
+ ]
+}

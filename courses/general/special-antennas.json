@@ -1,0 +1,50 @@
+{
+ "id": "special-antennas",
+ "minutes": 5,
+ "recap": [
+  "Halo: omnidirectional in the plane of the ring.",
+  "Beverage: directional receiving on the low bands.",
+  "Small loop: nulls broadside to the loop."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The halo",
+   "p": [
+    "Bend a dipole into a horizontal circle, and you have a **halo**. It's popular on cars for 6 and 2 meters. It radiates equally in **every direction around the ring**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9D03",
+   "why": "All around, in the plane of the halo."
+  },
+  {
+   "t": "say",
+   "h": "The Beverage",
+   "p": [
+    "This is a very long wire, just a few feet above the ground. It's terrible for transmitting. But for **receiving** on 160 and 80 meters it's wonderful, because it hears one direction and ignores noise from the rest."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9D09",
+   "why": "Directional receiving on the low bands."
+  },
+  {
+   "t": "play",
+   "h": "Silence a noisy neighbor",
+   "p": [
+    "A **small loop** hears best along its edge. In two directions it hears nothing. Those are its **nulls**."
+   ],
+   "scene": "loopn",
+   "goal": "Turn the loop until the noise disappears.",
+   "after": "The null is **broadside**, straight through the hole. People use these to track down noise and hidden transmitters."
+  },
+  {
+   "t": "pool",
+   "q": "G9D10",
+   "why": "The nulls are broadside to the loop."
+  }
+ ]
+}

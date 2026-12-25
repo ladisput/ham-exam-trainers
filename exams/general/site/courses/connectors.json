@@ -1,0 +1,76 @@
+{
+ "id": "connectors",
+ "minutes": 5,
+ "recap": [
+  "BNC: up to 4 GHz.",
+  "Type N: moisture-resistant, up to 10 GHz.",
+  "SMA: small, threaded, several GHz.",
+  "RCA phono: low frequency and DC signals."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "How high can they go?",
+   "p": [
+    "Every connector has a limit. Above it, the connector itself causes reflections."
+   ],
+   "scene": "connf",
+   "goal": "Find a frequency where only two are left.",
+   "after": "**BNC** to about **4 GHz**. **Type N** to about **10 GHz**. **SMA** for several GHz too."
+  },
+  {
+   "t": "pool",
+   "q": "G6B04",
+   "why": "BNC: 4 GHz."
+  },
+  {
+   "t": "say",
+   "h": "Tell them apart",
+   "p": [
+    ""
+   ],
+   "table": [
+    [
+     "PL-259",
+     "",
+     "big, HF and VHF"
+    ],
+    [
+     "BNC",
+     "",
+     "push and twist"
+    ],
+    [
+     "Type N",
+     "",
+     "keeps out moisture"
+    ],
+    [
+     "SMA",
+     "",
+     "tiny, with a thread"
+    ],
+    [
+     "RCA phono",
+     "",
+     "audio and DC"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G6B07",
+   "why": "Type N: moisture-resistant, to 10 GHz. The push-and-twist one is the BNC."
+  },
+  {
+   "t": "pool",
+   "q": "G6B11",
+   "why": "Small and threaded. You'll see it on many handheld radios."
+  },
+  {
+   "t": "pool",
+   "q": "G6B12",
+   "why": "RCA phono: the plug from old stereos. For audio, keying and DC, not for your antenna."
+  }
+ ]
+}

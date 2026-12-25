@@ -1,0 +1,199 @@
+{
+ "id": "pep",
+ "minutes": 10,
+ "recap": [
+  "PEP is the power at the highest crest of the signal.",
+  "With no modulation, PEP equals average power.",
+  "Peak-to-peak: take half, then × 0.707, then square and divide by R.",
+  "Going backward: E = √(P × R)."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A voice is never steady",
+   "p": [
+    "Power limits are given in **PEP**, for peak envelope power. That's the power at the highest crest of your signal."
+   ],
+   "scene": "pepwave",
+   "goal": "Find a signal whose peak power and average power are the same.",
+   "after": "A plain carrier with no voice on it never changes, so there's nothing to tell apart. The ratio is **1.00**."
+  },
+  {
+   "t": "pool",
+   "q": "G5B11",
+   "why": "Steady signal, so peak and average are the same number."
+  },
+  {
+   "t": "pool",
+   "q": "G5B13",
+   "why": "Nothing to calculate. No modulation, so PEP is the average: 1060 watts."
+  },
+  {
+   "t": "say",
+   "h": "PEP from a voltage",
+   "p": [
+    "The exam gives you a peak-to-peak voltage, because that's what you see on an oscilloscope screen. The formula P = E² ÷ R needs **RMS** volts. So there are three steps."
+   ],
+   "table": [
+    [
+     "1",
+     "",
+     "Half of peak-to-peak is the peak"
+    ],
+    [
+     "2",
+     "",
+     "Peak × 0.707 is RMS"
+    ],
+    [
+     "3",
+     "",
+     "RMS² ÷ R is the power"
+    ]
+   ]
+  },
+  {
+   "t": "work",
+   "h": "Walk through it",
+   "p": [
+    "200 volts peak-to-peak across a 50 ohm dummy load."
+   ],
+   "lines": [
+    [
+     "Half, to get the peak.",
+     "200 ÷ 2 = 100"
+    ],
+    [
+     "Peak to RMS.",
+     "100 × 0.707 = 70.7"
+    ],
+    [
+     "Square it.",
+     "70.7 × 70.7 = 5,000"
+    ],
+    [
+     "Divide by the resistance.",
+     "{5,000|50} = 100 watts"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5B06",
+   "why": "100 peak, 70.7 RMS, 100 watts. If you skip a step you land on 400."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "You see {V} volts **peak-to-peak** across 50 ohms. What is the PEP?",
+   "sets": [
+    {
+     "V": 100,
+     "ans": 25,
+     "a": 50,
+     "b": 200,
+     "c": 100
+    },
+    {
+     "V": 300,
+     "ans": 225,
+     "a": 450,
+     "b": 1800,
+     "c": 900
+    },
+    {
+     "V": 400,
+     "ans": 400,
+     "a": 800,
+     "b": 3200,
+     "c": 1600
+    }
+   ],
+   "calc": "(V/2)**2/2/50",
+   "unit": "watts",
+   "hints": [
+    "Half of peak-to-peak is the peak.",
+    "Multiply the peak by 0.707 to get RMS.",
+    "Square the RMS voltage, then divide by 50."
+   ],
+   "after": "Half, then 0.707, then square and divide.",
+   "slips": [
+    [
+     "a",
+     "You used the peak voltage. Multiply by 0.707 first."
+    ],
+    [
+     "b",
+     "You used the peak-to-peak voltage. Take half, then multiply by 0.707."
+    ],
+    [
+     "c",
+     "You turned peak-to-peak into RMS without taking half first."
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5B14",
+   "why": "250 peak, 176.8 RMS, 625 watts."
+  },
+  {
+   "t": "say",
+   "h": "The same road backward",
+   "p": [
+    "What if you know the power and want the voltage? Multiply by the resistance, then take the square root."
+   ],
+   "formula": "E = √{P × R}",
+   "brush": {
+    "h": "What does a square root do?",
+    "p": [
+     "It undoes squaring. 5 × 5 is 25, so the square root of 25 is 5. On a calculator it's the √ key."
+    ]
+   }
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "A {R} ohm load is using {P} watts. What is the RMS voltage?",
+   "sets": [
+    {
+     "R": 50,
+     "P": 200,
+     "ans": 100,
+     "s": 10000
+    },
+    {
+     "R": 50,
+     "P": 800,
+     "ans": 200,
+     "s": 40000
+    },
+    {
+     "R": 50,
+     "P": 1000,
+     "ans": 223.6,
+     "s": 50000
+    }
+   ],
+   "calc": "sqrt(P*R)",
+   "unit": "volts",
+   "hints": [
+    "||E = √{P × R}",
+    "Multiply first: {P} × {R}.",
+    "Then press √ in front of it. Use parentheses."
+   ],
+   "after": "Multiply, then take the square root.",
+   "slips": [
+    [
+     "s",
+     "You're almost there. Now take the square root of that."
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5B12",
+   "why": "1200 × 50 is 60,000. The square root is 245 volts, already RMS."
+  }
+ ]
+}

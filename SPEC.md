@@ -206,14 +206,16 @@ changes the other exams' sites, and two people can build different pages without
 Older widgets: each is a function in the `WIDGETS` registry in `app/template.html`: `WIDGETS[type](el, config, family)` fills
 the card `el`. A page whose widget type isn't built yet shows no widget card.
 
-## The course (approved 2026-12-24; all 11 units built the same day)
+## The course (Technician 2026-12-24, General 2026-12-25)
 
-A guided path for someone who knows nothing: units, short lessons that mix teaching with questions, unit checkpoints, then the
+A guided path through a whole license, Technician from zero (11 units, 69 lessons) and General from a rusty Technician (13 units, 91 lessons): units, short lessons that mix teaching with questions, unit checkpoints, then the
 existing mock exams. An exam has a course when `courses/<exam>/_course.json` exists; only then does `site.py build` add `app/course/`.
 
 - `_course.json` is the map: `units` of `lessons` (`id`, `title`, `questions`, optional `page` = the family page offered at the end).
   Every pool question is in exactly one lesson; `site.py check` enforces it. An optional `preview` is a "Being built" note on the course home.
-  Each unit's `check` lists one or more of its own questions for the starting check.
+  Each unit's `check` lists one or more of its own questions for the starting check. `text` holds every sentence on the welcome and
+  course home that differs between exams; its optional `none` is the "I don't have a license yet" choice, which General uses to
+  send people to the Technician course.
 - **Where to start** (`#start`): shown instead of home until the person chooses (`P.course.hi`), and afterward from "Help me choose" on both sides.
   It explains the two parts, then suggests one: new = lesson 1; knows some = a check of one question per unit that ends at the third miss and
   starts them at the first unit missed (`P.course.from`), or at a practice exam with two or fewer misses; studied = a practice exam.
@@ -221,15 +223,21 @@ existing mock exams. An exam has a course when `courses/<exam>/_course.json` exi
 - `courses/<exam>/<lesson>.json` is a written lesson: `minutes`, `recap`, and `steps`, one idea per screen:
   `say` (`h`, `p`, optional `formula` or `table`), `play` (a hands-on `scene` with a `goal` and an `after`), `ask` (`kind` guess or
   check: our own question, labelled as not on the exam) and `pool` (a real exam question, `why` shown after answering).
+  For the math there are two more: `work` (a worked example, one line at a time) and `solve` (practice with a calculator built in:
+  `sets` of numbers, a new set each try, `calc` which `site.py check` uses to verify every answer, `hints` and `slips`, the wrong answers
+  worth a specific reply). Any step can carry a `brush`, a refresher from the earlier license that stays folded until opened.
   A lesson must ask exactly its own map questions. `**bold**` is the only markup.
 - Scenes: `SCENES.name(el, done, step)` in `app/course/`, calling `done()` when the goal is met. `scenes-kit.js` has the shared
   ones, set up from the step's `cfg` (the comment above each says what goes in it): `sort`, `talk`, `lock`, `path`, `gap`, `order`,
   `wires`, `find` (parts of an exam figure), `cards`, `units`, `tri`. Try these first. `scenes-units.js` has the one-offs in unit
-  order, mostly a drawing function handed to `lab()`. A new one-off needs its winning moves in `tools/course_moves.json`.
+  order, mostly a drawing function handed to `lab()`; `scenes-<exam>.js`
+  holds the ones for one exam and is only shipped with it. A new one-off needs its winning moves in `tools/course_moves.json`.
 - Unlike family pages, lessons may use examples that aren't on the exam, as long as they are labelled.
 - A missed exam question comes back at the end of the lesson. Each lesson opens with up to two questions from earlier ones.
 - Progress is `P.course` inside the exam's normal saved progress; exam questions answered here also count toward readiness.
-- `tools/test_course.py` plays every written lesson at phone size, and reports overlapping or cut-off text in the pictures.
+- `tools/test_course.py <exam>` plays every written lesson at phone size (or another, such as `320x568`), and reports overlapping or
+  cut-off text in the pictures. Name units to run a few at a time; two runs side by side is about right for four cores.
+- The General pool is valid until June 30, 2027. When the next pool comes out, the General lessons need the same review as the trainer.
 
 ## Reference pages
 

@@ -147,3 +147,24 @@ button.sel{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 .cwel .cgo{margin-top:24px}.calt{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}.calt .clink,.chelp .clink,.chint .clink{min-height:44px}
 .chelp{font-size:15px!important;margin:6px 0 0!important}.cidk{width:100%;min-height:56px;background:none;border-style:dashed;border-radius:17px}
 .cbuilt+.cgo{margin-top:12px}
+
+/* Harder math: refreshers, worked examples, practice with a calculator */
+.cbrush{margin:4px 0 16px;border:1px dashed var(--line);border-radius:16px;padding:0 16px;font-size:16.5px}.cbrush summary{min-height:50px;display:flex;align-items:center;font-weight:600;color:var(--accink);cursor:pointer}.cbrush summary::-webkit-details-marker{display:none}.cbrush summary:after{content:"+";margin-left:auto;font:600 24px/1 var(--disp)}.cbrush[open] summary:after{content:"−"}.cbrush p{margin:0 0 12px}
+.cwork{list-style:none;margin:6px 0 0;padding:0;counter-reset:w}.cwork li{counter-increment:w;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line)}.cwork li:before{content:counter(w);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--face);color:var(--accink);font:700 16px/30px var(--disp);text-align:center}
+.cwork b{display:block;font:700 24px/1.4 "Barlow Condensed",sans-serif;margin-top:4px}.cwork span b{display:inline;font:inherit;font-weight:600;margin:0}.cwork b span{font:inherit}
+@media(prefers-reduced-motion:no-preference){.cwork li{animation:rise .35s var(--ease)}}
+.ccalc .cdisp{flex-direction:column;align-items:flex-end;gap:2px;padding:12px 16px;min-height:92px;justify-content:center}.ccalc .cdisp b{font-size:clamp(25px,8vw,36px);max-width:100%;overflow-wrap:anywhere;text-align:right}
+.ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:12px}.ckeys button{min-height:50px;padding:0;font:600 23px/1 "Barlow Condensed",sans-serif;touch-action:manipulation}.ckeys button:nth-child(5n),.ckeys button:nth-child(5n-1),.ckeys button:nth-child(18){background:var(--face)}
+.cgoes{--n:2}.chints p{background:var(--face);border-radius:14px;padding:12px 15px;margin:0 0 10px;font-size:16.5px}.cmth{display:block;font:700 23px/1.35 "Barlow Condensed",sans-serif;margin-top:4px}.cmore{width:100%;margin-top:12px}
+.cform .mfr{font-size:.82em}
+/* scenes: the General course */
+.gubs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gubs button{min-height:64px;padding:8px 12px;text-align:left}.gubs b{font:600 20px/1 "Barlow Condensed",sans-serif}.gubs i{display:flex;gap:2px;height:12px;margin-top:8px}.gubs u{background:var(--ok);border-radius:2px}.gubs u.x{background:repeating-linear-gradient(115deg,var(--red) 0 3px,var(--card) 3px 6px)}.gubs .ok{opacity:1;border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.gnight{fill:light-dark(#1b2a4a,#000)}.gdlay{fill:light-dark(#b8321f40,#ff7a6340)}.gaur{stroke:var(--ok)}
+.cbx3{fill:var(--card);stroke:var(--line)}.cthick{stroke-width:9}
+.cbxok{fill:light-dark(#dff5e4,#173322);stroke:var(--ok);stroke-width:2}
+.cteam{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cteam button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:76px;padding:10px 14px;text-align:left}.cteam b{font-size:18px}.cteam span{font-size:14px;color:var(--mute)}.cteam .sel{background:light-dark(#dff5e4,#173322);border-color:var(--ok)}.cteam .sel span{color:inherit}
+.gcore{stroke:light-dark(#b4bbb3,#46504b);stroke-width:20;stroke-linejoin:round}.cwhot2{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round}.thin2{stroke-width:3}
+.cscr{fill:light-dark(#12221a,#0b140f);stroke:var(--line)}.cscg{fill:none;stroke:#7fe0a030;stroke-width:1}.cscw{fill:none;stroke:#7bf0a4;stroke-width:2.4;stroke-linejoin:round}
+.cwf{fill:#ffd75e}
+.cbig.g{fill:var(--ok)}
+@media(max-width:360px){.ctab td:last-child{white-space:normal}}

@@ -1,0 +1,68 @@
+{
+ "id": "rf-exposure",
+ "minutes": 6,
+ "recap": [
+  "RF heats body tissue.",
+  "Exposure depends on power density, frequency and duty cycle.",
+  "Time averaging: total exposure averaged over a certain period.",
+  "The rules cover every station that averages more than 1 milliwatt."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "It heats",
+   "p": [
+    "Radio waves aren't like X-rays. They can't damage your cells directly. What they can do is **heat** tissue, like a microwave oven does."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G0A01",
+   "why": "Heating. Not radiation poisoning."
+  },
+  {
+   "t": "say",
+   "h": "Three things decide how much",
+   "p": [
+    "**Power density**, or how strong the field is where you stand. The **frequency**, because your body absorbs some better than others. And the **duty cycle**, how much of the time you're at full power."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G0A02",
+   "why": "All three matter."
+  },
+  {
+   "t": "play",
+   "h": "It is the average that counts",
+   "p": [
+    "The rules look at your **average** over a period of time, here 30 minutes."
+   ],
+   "scene": "tavg",
+   "goal": "Get under the limit without lowering the power.",
+   "after": "This is **time averaging**. If you spend more time listening, or use a mode with a **lower duty cycle**, you're allowed **more power**."
+  },
+  {
+   "t": "pool",
+   "q": "G0A04",
+   "why": "The total exposure, averaged over a certain time."
+  },
+  {
+   "t": "pool",
+   "q": "G0A07",
+   "why": "Lower duty cycle, more power allowed."
+  },
+  {
+   "t": "say",
+   "h": "Does this apply to me?",
+   "p": [
+    "Yes. Nearly everybody: any station that averages more than **one milliwatt**. Most small stations turn out to be fine, but you're expected to check."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G0A12",
+   "why": "More than one milliwatt, averaged over time. Hams aren't exempt."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "hf-car",
+ "minutes": 5,
+ "recap": [
+  "Connect a 100 watt radio directly to the battery, with heavy wire and a fuse.",
+  "The auxiliary socket's wiring may be inadequate.",
+  "Charging, fuel and computer systems can all cause noise."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Twenty amps",
+   "p": [
+    "A 100 watt radio needs about 20 amps when it transmits. Where will you plug it in?"
+   ],
+   "scene": "carv",
+   "goal": "Transmit with the full 100 watts.",
+   "after": "Straight to the **battery**, with **heavy wire** and a fuse. The socket's thin wiring was made for a phone charger."
+  },
+  {
+   "t": "pool",
+   "q": "G4E03",
+   "why": "The battery itself, and heavy-gauge wire. Not the alternator."
+  },
+  {
+   "t": "pool",
+   "q": "G4E04",
+   "why": "The socket's wiring may be too thin for the current."
+  },
+  {
+   "t": "say",
+   "h": "What is all that noise?",
+   "p": [
+    "A modern car is full of electronics. The **charging system**, the **fuel pump and injectors**, and the **computers** can all make noise in your receiver.",
+    "To find the source, switch things off one at a time."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4E07",
+   "why": "Every one of them can be the culprit."
+  }
+ ]
+}

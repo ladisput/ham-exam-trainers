@@ -76,7 +76,7 @@ def earlier_terms(exam):
     return out
 
 
-CALC = {k: getattr(math, k) for k in ("sqrt", "pi", "log10", "log2", "exp", "atan", "degrees", "ceil")}
+CALC = {"max": max, "min": min} | {k: getattr(math, k) for k in ("sqrt", "pi", "log10", "log2", "exp", "atan", "degrees", "ceil")}
 
 
 def check_formulas(ref, rid, exam, BY):
@@ -409,13 +409,29 @@ def render(exam, extra=None):
     # the course (app/course/) goes only into exams that have one
     part = lambda n: open(os.path.join(ROOT, "app", "course", n), encoding="utf-8").read().strip() + "\n"
     html = html.replace("/*COURSE-CSS*/\n", part("course.css") if course else "")
-    html = html.replace("/*COURSE-MODULE*/\n", "".join(part(n) for n in course_scenes()) + part("course.js") if course else "")
+    html = html.replace("/*COURSE-MODULE*/\n", "".join(part(n) for n in course_scenes(exam)) + part("course.js") if course else "")
     return html
 
 
-def course_scenes():
-    """scenes.js first (the registry), then the shared kit, then the units' own scenes."""
-    return ["scenes.js", "scenes-kit.js", "scenes-units.js"]
+def course_scenes(exam):
+    """scenes.js first (the registry), then the shared kit, then the Technician units' scenes (later exams reuse some), then the exam's own."""
+    own = f"scenes-{exam}.js"
+    return ["scenes.js", "scenes-kit.js", "scenes-units.js"] + ([own] if os.path.exists(os.path.join(ROOT, "app", "course", own)) else [])
+
+
+def check_solve(at, s):
+    """A practice problem's answers (`calc` run on each set's numbers), its slips, and every {name} it prints."""
+    bad = []
+    for v in s["sets"]:
+        got = eval(s["calc"], {"__builtins__": {}}, {**CALC, **v})  # our own committed files, numbers and CALC only
+        if abs(got - v["ans"]) > abs(got) * 0.006:
+            bad.append(f"{at}: {s['calc']} = {got:g}, but the answer says {v['ans']}")
+        for t in [s["q"], s["after"], *s["hints"], *[x[1] for x in s.get("slips", [])]]:
+            bad += [f"{at}: no number for {{{k}}}" for k in re.findall(r"(?<![\^_√])\{(\w+)\}", t) if k not in v]
+        for k, _ in s.get("slips", []):
+            if k not in v or abs(v[k] - v["ans"]) <= abs(v["ans"]) * s.get("tol", 0.02):
+                bad.append(f"{at}: slip '{k}' is missing or as good as right")
+    return bad
 
 
 def check_course(exam, BY):
@@ -441,7 +457,7 @@ def check_course(exam, BY):
                 seen[q] = l["id"]
     bad += [f"course: {q} is not in any lesson" for q in sorted(set(BY) - set(seen))]
     bad += [f"course: {q} is not in the pool" for q in sorted(set(seen) - set(BY))]
-    code = "".join(open(os.path.join(ROOT, "app", "course", n), encoding="utf-8").read() for n in course_scenes())
+    code = "".join(open(os.path.join(ROOT, "app", "course", n), encoding="utf-8").read() for n in course_scenes(exam))
     names = re.findall(r"^SCENES\.([a-z0-9]+)=", code, re.M)
     scenes = set(names)
     bad += [f"course: scene '{n}' is defined twice" for n in sorted(scenes) if names.count(n) > 1]
@@ -461,6 +477,10 @@ def check_course(exam, BY):
                 bad.append(f"course {lid}: no scene '{s['scene']}'")
             if s["t"] == "ask" and not 0 <= s["c"] < len(s["a"]):
                 bad.append(f"course {lid}: '{s['q'][:40]}' has no right answer")
+            if s["t"] == "solve":
+                bad += check_solve(f"course {lid}, {s['h']}", s)
+            if s["t"] not in ("say", "play", "ask", "pool", "work", "solve"):
+                bad.append(f"course {lid}: no step type '{s['t']}'")
     return bad
 
 

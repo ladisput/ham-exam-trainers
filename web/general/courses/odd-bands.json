@@ -1,0 +1,118 @@
+{
+ "id": "odd-bands",
+ "minutes": 8,
+ "recap": [
+  "30 meters: Morse and data only. No voice, no pictures.",
+  "Morse is allowed across every band. Repeaters on 10 meters are above 29.5 MHz.",
+  "60 meters: 2.8 kHz wide at most, and record your antenna gain unless it's a dipole.",
+  "50.100 to 50.125 MHz is for contacts outside the lower 48."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Try to talk on 30 meters",
+   "p": [],
+   "scene": "gband",
+   "goal": "Search both bands for a place to use your voice.",
+   "after": "There isn't one on 30 meters. The whole band is 50 kHz wide, room for about 16 voices, so it's kept for Morse and data.",
+   "cfg": {
+    "bands": [
+     "30",
+     "17"
+    ],
+    "want": 1,
+    "sweep": "30"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G1A02",
+   "why": "30 meters has no voice at all. The other three do."
+  },
+  {
+   "t": "pool",
+   "q": "G1A03",
+   "why": "Pictures are as wide as voices, so they're out on 30 meters too."
+  },
+  {
+   "t": "say",
+   "h": "Morse goes everywhere",
+   "p": [
+    "CW is allowed on **every** frequency you're licensed for, even in the middle of the voice segment. People mostly stay in the lower part out of courtesy and habit, not because of the rules."
+   ],
+   "brush": {
+    "h": "What was CW again?",
+    "p": [
+     "CW is another name for Morse code sent by switching a carrier on and off. It stands for continuous wave."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G1A07",
+   "why": "The whole band. The other choices describe where people usually send it."
+  },
+  {
+   "t": "play",
+   "h": "Repeaters on 10 meters",
+   "p": [
+    "10 meters is wide enough for FM repeaters. They live near the top."
+   ],
+   "scene": "gband",
+   "goal": "Tune to the repeater part of the band.",
+   "after": "Above **29.5 MHz**. A 10 meter repeater can sometimes be heard from across the ocean.",
+   "cfg": {
+    "bands": [
+     "10"
+    ],
+    "zone": [
+     29500,
+     29700,
+     "Repeaters"
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G1A10",
+   "why": "Repeaters go at the top, above 29.5 MHz."
+  },
+  {
+   "t": "say",
+   "h": "60 meters plays by its own rules",
+   "p": [
+    "Hams share 60 meters with government stations, so everything is tighter there.",
+    "On its upper sideband channels, your signal can be no wider than **2.8 kHz**. Power is counted as what your antenna radiates, compared with a dipole. So if you use anything other than a dipole, you must keep a record of your antenna's gain."
+   ],
+   "brush": {
+    "h": "Dipole? Gain?",
+    "p": [
+     "A **dipole** is a simple wire antenna, half a wave long, fed in the middle. **Gain** says how much an antenna concentrates your power in one direction compared with another antenna."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G1C03",
+   "why": "60 meters is the tight one: 2.8 kHz, not the usual 3."
+  },
+  {
+   "t": "pool",
+   "q": "G1C04",
+   "why": "The rule cares about radiated power, and antenna gain changes that."
+  },
+  {
+   "t": "say",
+   "h": "A quiet window on 6 meters",
+   "p": [
+    "Between **50.100 and 50.125 MHz**, US stations in the lower 48 states leave room for faraway signals. By agreement, you only use it to contact stations **outside** the lower 48.",
+    "This is a band plan, which is a voluntary agreement and not a law. Hams take it seriously anyway."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2B08",
+   "why": "It's the DX window. DX means far away, so local contacts go somewhere else."
+  }
+ ]
+}

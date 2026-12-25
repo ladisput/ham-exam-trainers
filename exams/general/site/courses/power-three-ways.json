@@ -1,0 +1,190 @@
+{
+ "id": "power-three-ways",
+ "minutes": 8,
+ "recap": [
+  "P = E × I",
+  "P = E² ÷ R, when you know voltage and resistance.",
+  "P = I² × R, when you know current and resistance.",
+  "Change milliamps to amps before you start."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Three facts and you're set",
+   "p": [
+    "You may use a calculator in the exam. And there are only a few formulas. Let's build them one at a time.",
+    "You know the first one from Technician: power is voltage times current."
+   ],
+   "formula": "P = E × I",
+   "brush": {
+    "h": "Which letter is which?",
+    "p": [
+     "**P** is power, in watts. **E** is voltage, in volts. **I** is current, in amps. **R** is resistance, in ohms.",
+     "Ohm's Law ties three of them together: E = I × R. So I = E ÷ R."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G5B04",
+   "why": "12 × 0.2 = 2.4 watts."
+  },
+  {
+   "t": "play",
+   "h": "What if nobody tells you the current?",
+   "p": [
+    "All you know is the voltage and the resistance."
+   ],
+   "scene": "pload",
+   "goal": "Set the load to 800 ohms and find the voltage that gives 200 watts.",
+   "after": "Look at what you did: 400 × 400, then ÷ 800. You can skip the current completely."
+  },
+  {
+   "t": "work",
+   "h": "Where the shortcut comes from",
+   "p": [
+    "Same numbers: 400 volts across 800 ohms."
+   ],
+   "lines": [
+    [
+     "Find the current first.",
+     "I = {400|800} = 0.5"
+    ],
+    [
+     "Then the power.",
+     "P = 400 × 0.5 = 200"
+    ],
+    [
+     "Now do both at once. The voltage gets used twice.",
+     "P = {E^{2}|R}"
+    ],
+    [
+     "Check it.",
+     "{400 × 400|800} = {160,000|800} = 200"
+    ]
+   ],
+   "after": "Same answer. Use whichever way you like better."
+  },
+  {
+   "t": "pool",
+   "q": "G5B03",
+   "why": "400 × 400 is 160,000. Divide by 800 and you get 200 watts."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "{E} volts are connected to a {R} ohm load. How many watts?",
+   "sets": [
+    {
+     "E": 100,
+     "R": 50,
+     "ans": 200,
+     "s": 2
+    },
+    {
+     "E": 300,
+     "R": 600,
+     "ans": 150,
+     "s": 0.5
+    },
+    {
+     "E": 24,
+     "R": 8,
+     "ans": 72,
+     "s": 3
+    }
+   ],
+   "calc": "E**2/R",
+   "unit": "watts",
+   "hints": [
+    "You have E and R. Use the formula with those two letters.",
+    "||P = {E^{2}|R}",
+    "||{E} × {E} ÷ {R}"
+   ],
+   "after": "The voltage counts twice.",
+   "slips": [
+    [
+     "s",
+     "That's the current in amps. Multiply it by the voltage to get power."
+    ]
+   ]
+  },
+  {
+   "t": "say",
+   "h": "The third one uses current",
+   "p": [
+    "If you know the current and the resistance, the current gets used twice."
+   ],
+   "formula": "P = I^{2} × R"
+  },
+  {
+   "t": "work",
+   "h": "Watch the milliamps",
+   "p": [
+    "7 milliamps flow through 1,250 ohms."
+   ],
+   "lines": [
+    [
+     "Turn milliamps into amps. Move the point three places left.",
+     "7 mA = 0.007 A"
+    ],
+    [
+     "Square the current.",
+     "0.007 × 0.007 = 0.000049"
+    ],
+    [
+     "Multiply by the resistance.",
+     "0.000049 × 1,250 = 0.061 watts"
+    ],
+    [
+     "Back to milliwatts. Three places right.",
+     "0.061 W = 61 mW"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5B05",
+   "why": "0.061 watts is 61 **milli**watts. Read the unit on each answer."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "{I} milliamps flow through {R} ohms. How many **milliwatts**?",
+   "sets": [
+    {
+     "I": 20,
+     "R": 500,
+     "ans": 200,
+     "s": 0.2
+    },
+    {
+     "I": 5,
+     "R": 2000,
+     "ans": 50,
+     "s": 0.05
+    },
+    {
+     "I": 10,
+     "R": 330,
+     "ans": 33,
+     "s": 0.033
+    }
+   ],
+   "calc": "(I/1000)**2*R*1000",
+   "unit": "milliwatts",
+   "hints": [
+    "Change milliamps to amps first: divide by 1,000.",
+    "||P = I^{2} × R",
+    "Your answer is in watts. Multiply by 1,000 to get milliwatts."
+   ],
+   "after": "Amps in, watts out. Then change the unit.",
+   "slips": [
+    [
+     "s",
+     "That's in watts, and it's right. Now turn it into milliwatts."
+    ]
+   ]
+  }
+ ]
+}

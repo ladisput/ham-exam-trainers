@@ -1,0 +1,79 @@
+{
+ "id": "waterfall",
+ "minutes": 7,
+ "recap": [
+  "Waterfall: frequency across, time down, strength as brightness.",
+  "Lines beside a data signal mean overmodulation.",
+  "Keep ALC inactive on data modes.",
+  "High duty cycle modes need less power.",
+  "20 meter digital: 14.070 to 14.100 MHz."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "A picture of the band",
+   "p": [
+    "Digital programs show the band as a **waterfall**. Left to right is **frequency**. New lines appear at the top and slide down, so up and down is **time**. **Brightness** is how strong the signal is."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8C14",
+   "why": "Frequency across, time down, strength as brightness."
+  },
+  {
+   "t": "play",
+   "h": "One of these signals is yours",
+   "p": [
+    "It's the one with extra lines on both sides. Those lines are a sign of too much audio."
+   ],
+   "scene": "wfall",
+   "goal": "Turn your audio down until your signal is clean.",
+   "after": "Extra lines beside a data signal mean **overmodulation**. Your neighbors see them, too."
+  },
+  {
+   "t": "pool",
+   "q": "G8C13",
+   "why": "Lines on both sides: overmodulated."
+  },
+  {
+   "t": "say",
+   "h": "Keep the ALC out of it",
+   "p": [
+    "With voice, you let the ALC move a little. With data, you want it to do **nothing**. The ALC changes your signal's strength as it works, and that **distorts** the data. Turn the audio down until the ALC meter stays still."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4A11",
+   "why": "ALC action distorts the signal."
+  },
+  {
+   "t": "play",
+   "h": "Your radio is working harder than you think",
+   "p": [
+    "Voice has pauses. Many digital modes transmit at full power the whole time. The share of time spent at full power is called the **duty cycle**."
+   ],
+   "scene": "dutyh",
+   "goal": "Switch to FT8, and find a power level that is safe.",
+   "after": "This radio is rated for 100 watts of voice, but only about 50 watts on average. High **duty cycle** modes need less power."
+  },
+  {
+   "t": "pool",
+   "q": "G8B08",
+   "why": "A high duty cycle can go over the average power rating."
+  },
+  {
+   "t": "say",
+   "h": "Where do I find these signals?",
+   "p": [
+    "On 20 meters, look between **14.070 and 14.100 MHz**. That's just below the beacons."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2E08",
+   "why": "14.070 to 14.100."
+  }
+ ]
+}

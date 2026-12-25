@@ -1,0 +1,143 @@
+{
+ "id": "intermod",
+ "minutes": 7,
+ "recap": [
+  "Intermodulation: signals mixing in a circuit that isn't linear.",
+  "Odd-order products land closest to the original signals.",
+  "2F₁ − F₂ is odd-order, because 2 + 1 = 3.",
+  "A two-tone test checks linearity."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Push it too hard",
+   "p": [
+    "Two clean signals go into an amplifier."
+   ],
+   "scene": "imd",
+   "goal": "Raise the drive until unwanted signals appear.",
+   "after": "When a circuit is **not linear**, signals mix inside it and make new ones. That's **intermodulation**."
+  },
+  {
+   "t": "pool",
+   "q": "G8B12",
+   "why": "Two signals, a circuit that isn't linear, and unwanted results."
+  },
+  {
+   "t": "say",
+   "h": "Why these are the nasty ones",
+   "p": [
+    "Some of the new signals land far away, and a filter removes them. But some land right **next** to yours. Those are the **odd-order** products.",
+    "How can you tell? Add the numbers in front. In 2F₁ − F₂, that's 2 + 1 = 3. Three is odd."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8B05",
+   "why": "Odd-order lands next door, where a filter can't help."
+  },
+  {
+   "t": "play",
+   "h": "Odd or even?",
+   "p": [
+    "Add the numbers in front of F₁ and F₂. A lonely F counts as 1."
+   ],
+   "scene": "sort",
+   "goal": "Sort the products.",
+   "after": "Add, then look: odd or even.",
+   "cfg": {
+    "unit": "",
+    "hint": "Add the numbers in front.",
+    "bins": [
+     [
+      "o",
+      "Odd-order"
+     ],
+     [
+      "e",
+      "Even-order"
+     ]
+    ],
+    "items": [
+     [
+      "2F₁ − F₂",
+      "o",
+      "2 + 1 = 3."
+     ],
+     [
+      "F₁ + F₂",
+      "e",
+      "1 + 1 = 2."
+     ],
+     [
+      "3F₁ − 2F₂",
+      "o",
+      "3 + 2 = 5."
+     ],
+     [
+      "3F₁ − F₂",
+      "e",
+      "3 + 1 = 4."
+     ],
+     [
+      "5F₁ − 3F₂",
+      "e",
+      "5 + 3 = 8. Two odd numbers add up to an even one."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G8B13",
+   "why": "2 + 1 = 3, odd. The others add up to 8 and 4."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "Two strong stations are on {A} and {B} kHz. Where is the product 2F₁ − F₂?",
+   "sets": [
+    {
+     "A": 7200,
+     "B": 7210,
+     "ans": 7190
+    },
+    {
+     "A": 14250,
+     "B": 14230,
+     "ans": 14270
+    },
+    {
+     "A": 146520,
+     "B": 146550,
+     "ans": 146490
+    }
+   ],
+   "calc": "2*A-B",
+   "unit": "kHz",
+   "hints": [
+    "F₁ is {A} and F₂ is {B}.",
+    "||2 × {A} − {B}"
+   ],
+   "after": "Right next to the first one.",
+   "tol": 0.0003
+  },
+  {
+   "t": "say",
+   "h": "Test your own transmitter",
+   "p": [
+    "To see if your transmitter is clean, feed it **two audio tones** at the same time. They must not be harmonically related, so one can't be a multiple of the other. Then look at what comes out. This **two-tone test** checks **linearity**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4B07",
+   "why": "Two tones, not harmonically related."
+  },
+  {
+   "t": "pool",
+   "q": "G4B08",
+   "why": "Linearity: does the output keep the shape of the input?"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "cw-codes",
+ "minutes": 7,
+ "recap": [
+  "QRL? Is this frequency in use?",
+  "QRS: slower. QRV: ready. QSL: received. QRN: static.",
+  "QRP means low power."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Do I need to learn Morse?",
+   "p": [
+    "No. There's no Morse test. But the exam asks what some of the shorthand means, and you'll hear hams say these codes on voice, too."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Ask if the frequency is busy",
+   "p": [
+    "In Morse, one short code does the whole job."
+   ],
+   "scene": "paddles",
+   "goal": "Send QRL.",
+   "after": "With a question mark, QRL? means **is this frequency in use?**",
+   "cfg": {
+    "word": "QRL",
+    "end": "You just sent it. Anyone there would answer."
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G2C04",
+   "why": "The question you ask before you use a frequency."
+  },
+  {
+   "t": "play",
+   "h": "Five more to know",
+   "p": [
+    "Look at the last letter for a hint."
+   ],
+   "scene": "wires",
+   "goal": "Join each code to its meaning.",
+   "after": "S for slower, N for noise from nature, V for very ready, L for all received.",
+   "cfg": {
+    "heads": [
+     "Code",
+     "Meaning"
+    ],
+    "pairs": [
+     [
+      "QRS",
+      "Send slower",
+      "S for slower."
+     ],
+     [
+      "QRV",
+      "I am ready",
+      "V for very ready."
+     ],
+     [
+      "QSL",
+      "I have received and understood",
+      "Hams say this one on voice too."
+     ],
+     [
+      "QRN",
+      "I hear static",
+      "N for natural noise."
+     ],
+     [
+      "QRP",
+      "Low power",
+      "P for power, and not much of it."
+     ]
+    ],
+    "shuffle": [
+     3,
+     0,
+     4,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G2C02",
+   "why": "They're asking you to slow down, so slow down."
+  },
+  {
+   "t": "pool",
+   "q": "G2C11",
+   "why": "Ready to receive."
+  },
+  {
+   "t": "pool",
+   "q": "G2C09",
+   "why": "Got it, all of it."
+  },
+  {
+   "t": "pool",
+   "q": "G2C10",
+   "why": "Static, from storms and nature. Its cousin QRM is interference from people."
+  },
+  {
+   "t": "pool",
+   "q": "G2D10",
+   "why": "QRP is a low power station. For many hams that's the fun of it."
+  }
+ ]
+}

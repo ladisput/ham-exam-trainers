@@ -1,0 +1,95 @@
+{
+ "id": "long-path",
+ "minutes": 5,
+ "recap": [
+  "An azimuthal map shows true bearings and distances from one place.",
+  "Long path is 180 degrees from short path.",
+  "If both are open, you may hear a slight echo."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "A map with you in the middle",
+   "p": [
+    "On an ordinary map, straight lines lie. Radio takes the shortest route over a round Earth.",
+    "An **azimuthal projection map** is drawn around one place: yours. From the center, every direction and every distance is true."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Point your beam",
+   "p": [
+    "You're in Kansas. Turn the antenna toward Tokyo."
+   ],
+   "scene": "azmap",
+   "goal": "Aim along the short path to Tokyo.",
+   "after": "Northwest, over Alaska. Most people guess west, across the Pacific.",
+   "cfg": {
+    "city": "Tokyo"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G2D04",
+   "why": "True bearings and distances from one specific place."
+  },
+  {
+   "t": "play",
+   "h": "Now go the other way",
+   "p": [
+    "The Earth is round, so there's always a second route. Sometimes it's the better one."
+   ],
+   "scene": "azmap",
+   "goal": "Aim along the long path to Tokyo.",
+   "after": "Exactly the opposite direction. Whatever the short path heading is, the long path is **180 degrees** from it.",
+   "cfg": {
+    "city": "Tokyo",
+    "long": 1
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G2D06",
+   "why": "Turn around: 180 degrees from the short path."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "The short path to a station is {S} degrees. What heading do you use for the long path?",
+   "sets": [
+    {
+     "S": 45,
+     "ans": 225
+    },
+    {
+     "S": 30,
+     "ans": 210
+    },
+    {
+     "S": 160,
+     "ans": 340
+    }
+   ],
+   "calc": "S+180",
+   "unit": "degrees",
+   "hints": [
+    "Long path is the opposite direction.",
+    "Half of a full circle is 180 degrees.",
+    "||{S} + 180"
+   ],
+   "after": "If adding 180 takes you past 360, subtract 180 instead."
+  },
+  {
+   "t": "say",
+   "h": "Hearing double",
+   "p": [
+    "Sometimes both routes are open at once. The long one is thousands of miles longer, so it arrives a fraction of a second later. You hear a faint **echo** behind the voice."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3B01",
+   "why": "Two routes, two arrival times: a slight echo."
+  }
+ ]
+}

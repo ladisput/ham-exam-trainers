@@ -1,0 +1,99 @@
+{
+ "id": "ft8",
+ "minutes": 8,
+ "recap": [
+  "FT8: 8-tone frequency shift keying, for very weak signals.",
+  "Your clock must be right to about 1 second.",
+  "Answer on a clear frequency in the alternate slot.",
+  "USB, and 14.074 to 14.077 on 20 meters."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The most popular mode on HF",
+   "p": [
+    "FT8 sends tiny messages, just call signs, a grid square and a report, using **8 tones**. Moving between tones to carry data is called **frequency shift keying**.",
+    "It works when signals are so weak that you can't hear them at all."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8A09",
+   "why": "8 tones, shifted: 8-tone frequency shift keying."
+  },
+  {
+   "t": "pool",
+   "q": "G8C07",
+   "why": "FT8 is the one for very low signal-to-noise ratios."
+  },
+  {
+   "t": "play",
+   "h": "Everybody shares one clock",
+   "p": [
+    "Everyone transmits in turns of 15 seconds, all starting together. Your computer has to know the time."
+   ],
+   "scene": "ft8clk",
+   "goal": "Correct your clock until you can decode.",
+   "after": "Within about **1 second**. If your FT8 screen stays empty, check the clock first."
+  },
+  {
+   "t": "pool",
+   "q": "G2E07",
+   "why": "It needs an accurate clock, not a special modem."
+  },
+  {
+   "t": "play",
+   "h": "Answer a CQ",
+   "p": [
+    "JA1XYZ is calling in the **first** time slot. Choose your slot, and a place on the waterfall."
+   ],
+   "scene": "ft8s",
+   "goal": "Pick the right slot and a clear frequency.",
+   "after": "If you transmit at the same time as JA1XYZ, neither of you hears the other. So use the **alternate** slot. And a **clear** frequency is better than calling right on top of them."
+  },
+  {
+   "t": "pool",
+   "q": "G2E04",
+   "why": "Clear frequency, alternate slot."
+  },
+  {
+   "t": "say",
+   "h": "Three facts to keep",
+   "p": [
+    ""
+   ],
+   "table": [
+    [
+     "Sideband",
+     "",
+     "USB, on every band"
+    ],
+    [
+     "On 20 meters",
+     "",
+     "14.074 to 14.077"
+    ],
+    [
+     "Report of +3",
+     "",
+     "3 dB above the noise"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2E05",
+   "why": "Always USB for these modes, even on 40 and 80 meters."
+  },
+  {
+   "t": "pool",
+   "q": "G2E15",
+   "why": "Set the dial to 14.074."
+  },
+  {
+   "t": "pool",
+   "q": "G8C15",
+   "why": "It's a signal-to-noise ratio, in decibels, measured in a 2.5 kHz width."
+  }
+ ]
+}

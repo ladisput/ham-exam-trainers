@@ -1,0 +1,52 @@
+{
+ "id": "feed-impedance",
+ "minutes": 5,
+ "recap": [
+  "Feed point toward the end: impedance rises steadily.",
+  "End-fed half-wave: very high impedance.",
+  "Lower to 1/10 wavelength: impedance falls steadily."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Slide the feed point",
+   "p": [
+    "In the center of a dipole there's a lot of current and little voltage. At the ends it's the opposite."
+   ],
+   "scene": "feedz",
+   "goal": "Move the feed point from the center all the way to the end.",
+   "after": "Impedance is voltage ÷ current. So it climbs **steadily**, from about 73 ohms to several **thousand**.",
+   "cfg": {
+    "m": "pos"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G9B08",
+   "why": "Toward the ends: more voltage, less current, higher impedance."
+  },
+  {
+   "t": "pool",
+   "q": "G9D02",
+   "why": "Fed at the end: very high. That's why end-fed antennas come with a matching transformer."
+  },
+  {
+   "t": "play",
+   "h": "Now lower the antenna",
+   "p": [
+    "The feed point is in the center, and the wire gets closer to the ground."
+   ],
+   "scene": "feedz",
+   "goal": "Bring it down to 1/10 of a wavelength.",
+   "after": "The impedance **drops** the whole way down.",
+   "cfg": {
+    "m": "ht"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G9B07",
+   "why": "Closer to the ground, lower impedance."
+  }
+ ]
+}
