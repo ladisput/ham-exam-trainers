@@ -1,6 +1,6 @@
 """Headless walk through every written lesson of one exam's course at phone size, plus the unit checkpoints, leaving and resuming,
 and the practice tab. Usage: tools/web.py build, then
-  CHROME=/path python3 tools/test_course.py [technician|general] [dark] [unit numbers or lesson ids...]
+  CHROME=/path python3 tools/test_course.py [technician|general] [dark] [320x568] [unit numbers or lesson ids...]
 Screenshots of every scene (before and after) go to shots/course/<exam>/. Shared scenes are solved from the lesson's cfg; a new one-off
 scene needs its winning moves in MOVES (tools/course_moves.json), under its name or, when a lesson sets it up its own way, under
 'lesson:scene' ('lesson:scene:2' the second time): 'k=v' taps a choice, 'k:v' sets a slider, '!k' presses a button, '~ms' waits.
@@ -8,6 +8,7 @@ It also reports text in a scene that overlaps other text or runs outside its dra
 import asyncio,json,os,re,subprocess,sys,time,socket
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SIZE=next(([int(n) for n in a.split('x')] for a in sys.argv if re.fullmatch(r'\d+x\d+',a)),[390,760])
 EXAM=next((a for a in sys.argv[1:] if os.path.isdir(f'{ROOT}/courses/{a}')),'technician')
 with socket.socket() as k: k.bind(('',0));PORT=k.getsockname()[1]  # its own port, so several runs can go side by side
 U=f'http://localhost:{PORT}/{EXAM}/'
@@ -96,7 +97,7 @@ async def practice(g,st):  # a slip, every hint, then the right answer, for ever
     if len(st['sets'])>1 and i<len(st['sets'])-1: await g.wait_for_timeout(450);await g.click('.cmore')
 async def ov(g,tag):
   w=await g.evaluate('document.documentElement.scrollWidth')
-  if w>390: note('page is too wide',tag,w,await g.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>391&&!e.closest('svg')).slice(0,4).map(e=>e.tagName+'.'+e.className+' '+e.textContent.slice(0,40)).join(' | ')"))
+  if w>SIZE[0]: note('page is too wide',tag,w,await g.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&!e.closest('svg')).slice(0,4).map(e=>e.tagName+'.'+e.className+' '+e.textContent.slice(0,40)).join(' | ')"))
 async def lesson(g,l,pool):
   d=load(l);await g.evaluate("l=>location.hash='lesson-'+l",l);await g.wait_for_selector('.cprog');missed=False;n=sums=0
   while True:
@@ -129,7 +130,7 @@ async def lesson(g,l,pool):
     await ov(g,f'{l} {n}');await g.click('.cnext')
   await g.screenshot(path=f'{O}/{l}-end.png');print(l,n,'screens',flush=True)
 async def unit(b,u,L,check,pool,dark,first):
-  c=await b.new_context(viewport={'width':390,'height':760},has_touch=True,is_mobile=True,service_workers='block',color_scheme='dark' if dark else 'light')
+  c=await b.new_context(viewport={'width':SIZE[0],'height':SIZE[1]},has_touch=True,is_mobile=True,service_workers='block',color_scheme='dark' if dark else 'light')
   ls=json.load(open(f'{ROOT}/exams/{EXAM}/exam.json'))['ls']  # past the welcome screen; test_start.py covers that
   await c.add_init_script(f"if(!localStorage.getItem('{ls}'))localStorage.setItem('{ls}',JSON.stringify({{course:{{hi:1}}}}))")
   g=await c.new_page();g.set_default_timeout(15000);g.on('pageerror',lambda e:note('page error',u['id'],e))
