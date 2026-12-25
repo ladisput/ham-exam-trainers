@@ -206,16 +206,16 @@ changes the other exams' sites, and two people can build different pages without
 Older widgets: each is a function in the `WIDGETS` registry in `app/template.html`: `WIDGETS[type](el, config, family)` fills
 the card `el`. A page whose widget type isn't built yet shows no widget card.
 
-## The course (Technician 2026-12-24, General 2026-12-25)
+## The course (Technician 2026-12-24, General and Extra 2026-12-25)
 
-A guided path through a whole license, Technician from zero (11 units, 69 lessons) and General from a rusty Technician (13 units, 91 lessons): units, short lessons that mix teaching with questions, unit checkpoints, then the
+A guided path through a whole license, Technician from zero (11 units, 69 lessons), General from a rusty Technician (13 units, 91 lessons) and Extra from a rusty General (20 units, 160 lessons): units, short lessons that mix teaching with questions, unit checkpoints, then the
 existing mock exams. An exam has a course when `courses/<exam>/_course.json` exists; only then does `site.py build` add `app/course/`.
 
 - `_course.json` is the map: `units` of `lessons` (`id`, `title`, `questions`, optional `page` = the family page offered at the end).
   Every pool question is in exactly one lesson; `site.py check` enforces it. An optional `preview` is a "Being built" note on the course home.
   Each unit's `check` lists one or more of its own questions for the starting check. `text` holds every sentence on the welcome and
-  course home that differs between exams; its optional `none` is the "I don't have a license yet" choice, which General uses to
-  send people to the Technician course.
+  course home that differs between exams; its optional `none` is the choice for people without the earlier license: General
+  sends them to the Technician course, Extra to the General course.
 - **Where to start** (`#start`): shown instead of home until the person chooses (`P.course.hi`), and afterward from "Help me choose" on both sides.
   It explains the two parts, then suggests one: new = lesson 1; knows some = a check of one question per unit that ends at the third miss and
   starts them at the first unit missed (`P.course.from`), or at a practice exam with two or fewer misses; studied = a practice exam.
@@ -231,7 +231,8 @@ existing mock exams. An exam has a course when `courses/<exam>/_course.json` exi
   ones, set up from the step's `cfg` (the comment above each says what goes in it): `sort`, `talk`, `lock`, `path`, `gap`, `order`,
   `wires`, `find` (parts of an exam figure), `cards`, `units`, `tri`. Try these first. `scenes-units.js` has the one-offs in unit
   order, mostly a drawing function handed to `lab()`; `scenes-<exam>.js`
-  holds the ones for one exam and is only shipped with it. A new one-off needs its winning moves in `tools/course_moves.json`.
+  holds the ones for one exam and is only shipped with it. In an exam whose family pages use widget modules (Extra), `site.py`
+  gives the course code its own scope, because both sides have a helper called `lab()`. A new one-off needs its winning moves in `tools/course_moves.json`.
 - Unlike family pages, lessons may use examples that aren't on the exam, as long as they are labelled.
 - A missed exam question comes back at the end of the lesson. Each lesson opens with up to two questions from earlier ones.
 - Progress is `P.course` inside the exam's normal saved progress; exam questions answered here also count toward readiness.
