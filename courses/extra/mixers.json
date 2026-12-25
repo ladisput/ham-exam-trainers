@@ -1,0 +1,50 @@
+{
+ "id": "mixers",
+ "minutes": 7,
+ "recap": [
+  "A mixer puts out both inputs, their sum and their difference.",
+  "Too much input makes extra, unwanted products.",
+  "Baseband: the band your message fills before modulation."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Two in, four out",
+   "p": [
+    "Put two frequencies into a **mixer**. Out come both of them, plus their sum, plus their difference."
+   ],
+   "scene": "xmix",
+   "goal": "Bring a 14.2 MHz signal to the 9 MHz filter.",
+   "after": "Two settings do it, 5.2 and 23.2. The difference is 9 both times."
+  },
+  {
+   "t": "pool",
+   "q": "E7E08",
+   "why": "The two inputs, the sum and the difference."
+  },
+  {
+   "t": "say",
+   "h": "Not so loud",
+   "p": [
+    "A mixer is a delicate thing. Overdrive it, and it also mixes the harmonics of everything with everything else."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7E09",
+   "why": "It makes spurious mixer products."
+  },
+  {
+   "t": "say",
+   "h": "Before it goes on the air",
+   "p": [
+    "Your voice covers 300 to 3,000 hertz before anything happens to it. That’s its **baseband**. A mixer moves it up."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7E07",
+   "why": "The frequencies of the message before modulation."
+  }
+ ]
+}

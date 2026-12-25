@@ -1,0 +1,30 @@
+{
+ "id": "comparators",
+ "minutes": 6,
+ "recap": [
+  "A comparator changes its output when the input crosses the threshold.",
+  "Hysteresis keeps noise from making it flicker."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Make up your mind",
+   "p": [
+    "A **comparator** compares two voltages. Above the threshold it says 1, below it says 0. Now imagine the input has a little noise on it, right at the threshold."
+   ],
+   "scene": "xhyst",
+   "goal": "Make it switch only once on the way up and once on the way down.",
+   "after": "**Hysteresis** means two thresholds: a higher one for going up and a lower one for going down. Your thermostat has it too."
+  },
+  {
+   "t": "pool",
+   "q": "E6C02",
+   "why": "The output changes its state."
+  },
+  {
+   "t": "pool",
+   "q": "E6C01",
+   "why": "Noise can’t make the output flicker."
+  }
+ ]
+}

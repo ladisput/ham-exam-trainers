@@ -1,0 +1,50 @@
+{
+ "id": "parallel-resonance",
+ "minutes": 6,
+ "recap": [
+  "Parallel: at resonance the input current is lowest.",
+  "The current circulating between coil and capacitor is highest.",
+  "The impedance equals the circuit’s resistance."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Side by side",
+   "p": [
+    "Now put the coil and the capacitor next to each other. At resonance they hand the same energy back and forth, like a child on a swing. The source only gives it a little push."
+   ],
+   "scene": "xres",
+   "cfg": {
+    "type": "p"
+   },
+   "goal": "Tune to resonance.",
+   "after": "Hardly any current goes **in**, but a lot goes around inside."
+  },
+  {
+   "t": "pool",
+   "q": "E5A07",
+   "why": "Minimum. The circuit hardly needs any help."
+  },
+  {
+   "t": "pool",
+   "q": "E5A06",
+   "why": "Maximum. That’s the swing."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Coil and capacitor cancel each other completely. What’s left between the terminals?",
+   "a": [
+    "A short circuit",
+    "The resistor"
+   ],
+   "c": 1,
+   "why": "In parallel, the two reactances add up to an open circuit. Only the resistor still carries current."
+  },
+  {
+   "t": "pool",
+   "q": "E5A04",
+   "why": "About the circuit’s resistance. The same answer as for a series circuit, but here it’s the highest it gets."
+  }
+ ]
+}

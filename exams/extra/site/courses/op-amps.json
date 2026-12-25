@@ -1,0 +1,66 @@
+{
+ "id": "op-amps",
+ "minutes": 7,
+ "recap": [
+  "Op-amp: huge gain, very high input impedance, very low output impedance.",
+  "It amplifies the difference between two inputs.",
+  "An ideal op-amp has the same gain at every frequency. A real one doesn’t.",
+  "Gain-bandwidth: where the open-loop gain has fallen to one."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Takes nothing, gives everything",
+   "p": [
+    "An **op-amp** amplifies the difference between its two inputs, 100,000 times or more. It hardly loads what comes before it, and it can drive whatever comes after."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7G12",
+   "why": "High gain, direct-coupled, differential."
+  },
+  {
+   "t": "pool",
+   "q": "E7G03",
+   "why": "Very high. It hardly takes any current."
+  },
+  {
+   "t": "pool",
+   "q": "E7G01",
+   "why": "Very low, so the load doesn’t matter much."
+  },
+  {
+   "t": "play",
+   "h": "You can’t have both",
+   "p": [
+    "The book says an ideal op-amp works the same at every frequency. A real one makes a deal with you: lots of gain, or lots of bandwidth."
+   ],
+   "scene": "xgbw",
+   "goal": "Get at least 200 kHz of bandwidth.",
+   "after": "Gain times bandwidth stays the same. Where the gain has fallen to **1**, you read off the **gain-bandwidth**."
+  },
+  {
+   "t": "pool",
+   "q": "E7G08",
+   "why": "The ideal one doesn’t vary at all. That word “ideal” matters."
+  },
+  {
+   "t": "pool",
+   "q": "E7G06",
+   "why": "The frequency where the open-loop gain is one."
+  },
+  {
+   "t": "say",
+   "h": "Not quite zero",
+   "p": [
+    "With both inputs at the same voltage, the output should be zero. In a real op-amp it’s slightly off. The tiny voltage you need between the inputs to make it zero is the **offset voltage**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7G04",
+   "why": "The input difference that brings the output to zero."
+  }
+ ]
+}

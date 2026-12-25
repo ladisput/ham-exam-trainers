@@ -1,0 +1,42 @@
+{
+ "id": "fast-materials",
+ "minutes": 5,
+ "recap": [
+  "Gallium arsenide: electrons move faster. Good for UHF and microwaves.",
+  "Gallium nitride goes highest in frequency for MMICs."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A race",
+   "p": [
+    "A transistor can only be as fast as its electrons."
+   ],
+   "scene": "xrace",
+   "goal": "Which electrons get across first?",
+   "after": "In **gallium arsenide**, electrons move about six times as easily. It’s called higher **electron mobility**."
+  },
+  {
+   "t": "pool",
+   "q": "E6E01",
+   "why": "Higher electron mobility."
+  },
+  {
+   "t": "pool",
+   "q": "E6A01",
+   "why": "In microwave circuits."
+  },
+  {
+   "t": "say",
+   "h": "And faster still",
+   "p": [
+    "**Gallium nitride** can take high voltage and heat as well. You’ll find it in phone chargers, and in microwave power amplifiers."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6E03",
+   "why": "Gallium nitride. Silicon nitride and silicon dioxide are insulators."
+  }
+ ]
+}

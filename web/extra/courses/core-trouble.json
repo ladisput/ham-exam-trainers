@@ -1,0 +1,66 @@
+{
+ "id": "core-trouble",
+ "minutes": 7,
+ "recap": [
+  "Too much magnetic flux saturates a core.",
+  "Thin layers reduce eddy currents.",
+  "A toroid keeps its field inside.",
+  "Ferrite beads stop VHF and UHF parasitic oscillations."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Full is full",
+   "p": [
+    "A core can only hold so much magnetism. Push more current through the coil, and at some point nothing more goes in. The core is **saturated**."
+   ],
+   "scene": "xsat",
+   "goal": "Turn up the current until the core gives up.",
+   "after": "The inductance collapses, and the signal gets distorted. The cause is too much **magnetic flux**."
+  },
+  {
+   "t": "pool",
+   "q": "E6D12",
+   "why": "Too much magnetic flux."
+  },
+  {
+   "t": "play",
+   "h": "Little whirlpools",
+   "p": [
+    "The changing field also makes currents run in circles inside the core itself. They’re called **eddy currents**, and all they do is make heat."
+   ],
+   "scene": "xlam",
+   "goal": "Get the loss below 5 percent.",
+   "after": "Cut the core into **thin layers** with insulation in between, and the circles have no room."
+  },
+  {
+   "t": "pool",
+   "q": "E6D04",
+   "why": "Less loss from eddy currents."
+  },
+  {
+   "t": "say",
+   "h": "A coil that keeps to itself",
+   "p": [
+    "Bend the core into a ring and you have a **toroid**. The field runs around the ring and stays there. You can put it close to other parts without them noticing."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6D10",
+   "why": "The field stays inside the core."
+  },
+  {
+   "t": "say",
+   "h": "Beads",
+   "p": [
+    "Transistor amplifiers for HF sometimes start to oscillate at VHF, all by themselves. A small **ferrite bead** on the lead stops it. HF passes, and VHF turns to heat."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6D09",
+   "why": "Ferrite beads. Steel is useless at these frequencies."
+  }
+ ]
+}

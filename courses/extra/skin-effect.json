@@ -1,0 +1,51 @@
+{
+ "id": "skin-effect",
+ "minutes": 6,
+ "recap": [
+  "Skin effect: at higher frequencies the current stays near the surface.",
+  "Less copper in use means more resistance.",
+  "It’s also the main loss in film capacitors at RF.",
+  "A thicker conductor is electrically longer."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A wire with an empty middle",
+   "p": [
+    "Direct current uses the whole wire. RF doesn’t. The faster it changes, the more it crowds toward the outside. This is the **skin effect**."
+   ],
+   "scene": "xskin",
+   "goal": "Raise the frequency until only one tenth of this wire is still in use.",
+   "after": "Less copper in use, so **more resistance**. That’s why big transmitter coils are made of hollow tubing. Nobody misses the middle."
+  },
+  {
+   "t": "pool",
+   "q": "E5D01",
+   "why": "Higher frequency, thinner skin, more resistance."
+  },
+  {
+   "t": "say",
+   "h": "Even inside a capacitor",
+   "p": [
+    "A film capacitor is made of two very thin layers of metal. Its plastic film hardly wastes anything. The thin metal does, because of the skin effect."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E5D08",
+   "why": "Skin effect, in the thin metal layers."
+  },
+  {
+   "t": "say",
+   "h": "Fat antennas",
+   "p": [
+    "A thick antenna element is resonant when it’s a little **shorter** than a thin one. So for the same physical length, the thick one behaves as if it were longer."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E5D10",
+   "why": "It increases. That’s why you trim a thick element shorter."
+  }
+ ]
+}

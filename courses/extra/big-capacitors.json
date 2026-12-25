@@ -1,0 +1,40 @@
+{
+ "id": "big-capacitors",
+ "minutes": 6,
+ "recap": [
+  "Step-start: charge the filter capacitors slowly, through a resistor.",
+  "Equal resistors across series capacitors share the voltage, drain them, and give the supply a small load."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "The first tenth of a second",
+   "p": [
+    "An empty capacitor looks like a short circuit. Switch on a high-voltage supply, and the filter capacitors try to fill all at once."
+   ],
+   "scene": "xstep",
+   "goal": "Switch it on without blowing the fuse.",
+   "after": "With a **step-start**, a resistor limits the current for the first second or two. Then a relay takes it out of the way."
+  },
+  {
+   "t": "pool",
+   "q": "E7D15",
+   "why": "The capacitors charge gradually."
+  },
+  {
+   "t": "play",
+   "h": "Sharing fairly",
+   "p": [
+    "Two capacitors in series can handle twice the voltage. But only if they split it evenly, and real ones never do."
+   ],
+   "scene": "xshare",
+   "goal": "The capacitors are rated for 450 volts each. Keep both of them safe.",
+   "after": "Equal **resistors** across them force an equal split. They also empty the capacitors after you switch off, and they give the supply a small steady load."
+  },
+  {
+   "t": "pool",
+   "q": "E7D14",
+   "why": "All three: equal voltage, safe discharge, and a minimum load."
+  }
+ ]
+}

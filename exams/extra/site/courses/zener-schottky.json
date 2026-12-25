@@ -1,0 +1,114 @@
+{
+ "id": "zener-schottky",
+ "minutes": 7,
+ "recap": [
+  "Zener: holds a steady voltage while the current changes.",
+  "Schottky: metal on semiconductor, with a low forward voltage.",
+  "Schottky diodes work as power rectifiers and as VHF/UHF mixers."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Steady as a rock",
+   "p": [],
+   "scene": "xzen",
+   "goal": "Turn the input all the way up and watch the output.",
+   "after": "Past a certain voltage, a **Zener** diode lets through just as much current as needed to hold its voltage. The rest is dropped by the resistor."
+  },
+  {
+   "t": "pool",
+   "q": "E6B01",
+   "why": "Constant voltage while the current varies."
+  },
+  {
+   "t": "pool",
+   "q": "E7D03",
+   "why": "A Zener diode."
+  },
+  {
+   "t": "say",
+   "h": "Metal meets silicon",
+   "p": [
+    "A **Schottky** diode has no P-type material. A piece of metal does the job. That saves about half of the voltage drop, and it switches very fast."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "A supply delivers 20 amps through a diode. How much heat do you save if it drops 0.4 volts instead of 0.7?",
+   "a": [
+    "0.3 watts",
+    "6 watts",
+    "14 watts"
+   ],
+   "c": 1,
+   "why": "0.3 volts times 20 amps."
+  },
+  {
+   "t": "pool",
+   "q": "E6B08",
+   "why": "A junction of metal and semiconductor."
+  },
+  {
+   "t": "pool",
+   "q": "E6B02",
+   "why": "A lower forward voltage drop, so less heat."
+  },
+  {
+   "t": "pool",
+   "q": "E6B06",
+   "why": "As a mixer or detector at VHF and UHF, because it’s fast."
+  },
+  {
+   "t": "play",
+   "h": "Tell them apart",
+   "p": [],
+   "scene": "find",
+   "cfg": {
+    "fig": "e6-2.png",
+    "view": [
+     49,
+     52.0,
+     0.98
+    ],
+    "find": [
+     [
+      35,
+      72.1,
+      "Schottky diode",
+      "The bar has square hooks, like an S.",
+      6
+     ],
+     [
+      59,
+      31.4,
+      "Zener diode",
+      "The bar has bent ends, like a Z.",
+      3
+     ],
+     [
+      13,
+      72.1,
+      "LED",
+      "Arrows leave it: light.",
+      5
+     ],
+     [
+      84,
+      31.4,
+      "ordinary diode",
+      "Just a triangle and a bar.",
+      4
+     ]
+    ]
+   },
+   "goal": "Find four diodes.",
+   "after": "**S** for Schottky, **Z** for Zener. Somebody was thinking of us."
+  },
+  {
+   "t": "pool",
+   "q": "E6B10",
+   "why": "Square hooks like an S: 6."
+  }
+ ]
+}

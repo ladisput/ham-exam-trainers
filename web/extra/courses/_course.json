@@ -489,6 +489,798 @@
     "E2A03",
     "E1D01"
    ]
+  },
+  {
+   "id": "impedance-math",
+   "title": "Drawing impedance",
+   "blurb": "Turn resistance and reactance into a picture, and the phase questions almost answer themselves.",
+   "lessons": [
+    {
+     "id": "leads-lags",
+     "title": "Which comes first?",
+     "questions": [
+      "E5B09",
+      "E5B10"
+     ],
+     "page": "phase-angle",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "impedance-map",
+     "title": "A map of impedance",
+     "questions": [
+      "E5C09",
+      "E5C06",
+      "E5C01",
+      "E5C07"
+     ],
+     "page": "impedance-plane",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "polar-form",
+     "title": "How far, and which way?",
+     "questions": [
+      "E5C02",
+      "E5C03",
+      "E5C08",
+      "E5C05"
+     ],
+     "page": "impedance-plane",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "phase-angle-math",
+     "title": "Finding the phase angle",
+     "questions": [
+      "E5B07",
+      "E5B08",
+      "E5B11"
+     ],
+     "page": "phase-angle",
+     "built": true,
+     "minutes": 9
+    },
+    {
+     "id": "plot-points",
+     "title": "Which point is it?",
+     "questions": [
+      "E5C10",
+      "E5C11",
+      "E5C12"
+     ],
+     "page": "impedance-plane",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "admittance",
+     "title": "Turn it upside down",
+     "questions": [
+      "E5B12",
+      "E5B03",
+      "E5B02",
+      "E5B06",
+      "E5B05"
+     ],
+     "page": "admittance",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "reactive-power",
+     "title": "Power that does nothing",
+     "questions": [
+      "E5D03",
+      "E5D09",
+      "E5D12",
+      "E5D11"
+     ],
+     "page": "reactive-power",
+     "built": true,
+     "minutes": 6
+    }
+   ],
+   "check": [
+    "E5B10",
+    "E5C06",
+    "E5B08"
+   ]
+  },
+  {
+   "id": "resonance",
+   "title": "Resonance and timing",
+   "blurb": "Where coils and capacitors cancel, how sharply they do it, and how long charging takes.",
+   "lessons": [
+    {
+     "id": "series-resonance",
+     "title": "Everything cancels",
+     "questions": [
+      "E5A03",
+      "E5A08",
+      "E5A01",
+      "E5A13"
+     ],
+     "page": "resonance",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "parallel-resonance",
+     "title": "The current that goes in circles",
+     "questions": [
+      "E5A07",
+      "E5A06",
+      "E5A04"
+     ],
+     "page": "resonance",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "resonant-frequency",
+     "title": "Find the frequency",
+     "questions": [
+      "E5A02",
+      "E5A10"
+     ],
+     "page": "resonance",
+     "built": true,
+     "minutes": 9
+    },
+    {
+     "id": "what-is-q",
+     "title": "How sharp is it?",
+     "questions": [
+      "E5A05",
+      "E9D08",
+      "E5A09",
+      "E5C04"
+     ],
+     "page": "q-bandwidth",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "half-power",
+     "title": "Bandwidth from Q",
+     "questions": [
+      "E4B08",
+      "E5A11",
+      "E5A12"
+     ],
+     "page": "q-bandwidth",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "time-constant",
+     "title": "Wait for the capacitor",
+     "questions": [
+      "E5B01",
+      "E5B04"
+     ],
+     "page": "time-constants",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "big-capacitors",
+     "title": "Handle big capacitors gently",
+     "questions": [
+      "E7D15",
+      "E7D14"
+     ],
+     "page": "time-constants",
+     "built": true,
+     "minutes": 6
+    }
+   ],
+   "check": [
+    "E5A03",
+    "E5A12",
+    "E5B04"
+   ]
+  },
+  {
+   "id": "real-parts",
+   "title": "Parts at radio frequency",
+   "blurb": "A wire is also a coil, a coil is also a capacitor, and what the package does to your signal.",
+   "lessons": [
+    {
+     "id": "skin-effect",
+     "title": "RF only uses the surface",
+     "questions": [
+      "E5D01",
+      "E5D08",
+      "E5D10"
+     ],
+     "page": "rf-parts",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "short-leads",
+     "title": "Keep it short",
+     "questions": [
+      "E5D02",
+      "E5D04"
+     ],
+     "page": "rf-parts",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "self-resonance",
+     "title": "A coil that thinks it’s a capacitor",
+     "questions": [
+      "E5D06",
+      "E5D07",
+      "E5D05"
+     ],
+     "page": "rf-parts",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "core-material",
+     "title": "What’s inside the coil?",
+     "questions": [
+      "E6D06",
+      "E6D05",
+      "E6D11",
+      "E6D08"
+     ],
+     "page": "cores",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "core-trouble",
+     "title": "Too much of a good thing",
+     "questions": [
+      "E6D12",
+      "E6D04",
+      "E6D10",
+      "E6D09"
+     ],
+     "page": "cores",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "crystals",
+     "title": "Squeeze a stone",
+     "questions": [
+      "E6D01",
+      "E6D03",
+      "E6D02",
+      "E7H12",
+      "E7C09"
+     ],
+     "page": "crystals",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "chip-packages",
+     "title": "Legs or no legs?",
+     "questions": [
+      "E6E11",
+      "E6E02",
+      "E6E12",
+      "E6E09",
+      "E6E10"
+     ],
+     "page": "mmic-packages",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "mmics",
+     "title": "An amplifier the size of a crumb",
+     "questions": [
+      "E6E06",
+      "E6E04",
+      "E6E08",
+      "E6E07",
+      "E6E05"
+     ],
+     "page": "mmic-packages",
+     "built": true,
+     "minutes": 6
+    }
+   ],
+   "check": [
+    "E5D01",
+    "E6D05",
+    "E6E09"
+   ]
+  },
+  {
+   "id": "semiconductors",
+   "title": "Semiconductors",
+   "blurb": "Diodes and transistors from the inside, plus everything that has to do with light.",
+   "lessons": [
+    {
+     "id": "doping",
+     "title": "A pinch of something else",
+     "questions": [
+      "E6A02",
+      "E6A04",
+      "E6A03"
+     ],
+     "page": "doping",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "fast-materials",
+     "title": "Faster than silicon",
+     "questions": [
+      "E6E01",
+      "E6A01",
+      "E6E03"
+     ],
+     "page": "doping",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "transistor-on",
+     "title": "How a transistor turns on",
+     "questions": [
+      "E6A07",
+      "E6A06",
+      "E6A08"
+     ],
+     "page": "transistors",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "fets",
+     "title": "Transistors with a gate",
+     "questions": [
+      "E6A05",
+      "E6A09",
+      "E6A12",
+      "E6A10",
+      "E6A11"
+     ],
+     "page": "transistors",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "zener-schottky",
+     "title": "Diodes with a special talent",
+     "questions": [
+      "E6B01",
+      "E7D03",
+      "E6B08",
+      "E6B02",
+      "E6B06",
+      "E6B10"
+     ],
+     "page": "diodes",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "odd-diodes",
+     "title": "More unusual diodes",
+     "questions": [
+      "E6B04",
+      "E6B11",
+      "E6B05",
+      "E6B09",
+      "E6B07"
+     ],
+     "page": "diodes",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "light-out-in",
+     "title": "Light out, light in",
+     "questions": [
+      "E6B03",
+      "E6F02",
+      "E6F06",
+      "E6F11",
+      "E6F01",
+      "E6F04",
+      "E6F09",
+      "E6F10"
+     ],
+     "page": "opto",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "light-as-wire",
+     "title": "A wire made of light",
+     "questions": [
+      "E6F03",
+      "E6F08",
+      "E6F07",
+      "E6F05"
+     ],
+     "page": "opto",
+     "built": true,
+     "minutes": 5
+    }
+   ],
+   "check": [
+    "E6A04",
+    "E6B02",
+    "E6F08"
+   ]
+  },
+  {
+   "id": "logic",
+   "title": "Logic and digital chips",
+   "blurb": "Ones, zeros and the small circuits that count them.",
+   "lessons": [
+    {
+     "id": "gates",
+     "title": "Little decisions",
+     "questions": [
+      "E7A10",
+      "E7A08",
+      "E7A07",
+      "E7A09",
+      "E7A11"
+     ],
+     "page": "gates",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "gate-symbols",
+     "title": "Read the gate symbols",
+     "questions": [
+      "E6C08",
+      "E6C10",
+      "E6C11"
+     ],
+     "page": "extra-symbols",
+     "built": true,
+     "minutes": 4
+    },
+    {
+     "id": "flip-flops",
+     "title": "Circuits that remember",
+     "questions": [
+      "E7A01",
+      "E7A03",
+      "E7A04",
+      "E7A02"
+     ],
+     "page": "flip-flops",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "multivibrators",
+     "title": "One shot, or on and on",
+     "questions": [
+      "E7A06",
+      "E7A05"
+     ],
+     "page": "flip-flops",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "comparators",
+     "title": "Which one is higher?",
+     "questions": [
+      "E6C02",
+      "E6C01"
+     ],
+     "page": "comparators-logic",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "logic-families",
+     "title": "Inside the chips",
+     "questions": [
+      "E6C05",
+      "E6C06",
+      "E6C04",
+      "E6C07",
+      "E6C03",
+      "E6C09"
+     ],
+     "page": "comparators-logic",
+     "built": true,
+     "minutes": 7
+    }
+   ],
+   "check": [
+    "E7A07",
+    "E7A04",
+    "E6C01"
+   ]
+  },
+  {
+   "id": "amplifiers",
+   "title": "Amplifiers and power supplies",
+   "blurb": "Make it bigger, keep it clean, and give it steady power.",
+   "lessons": [
+    {
+     "id": "amp-classes",
+     "title": "How long does it work?",
+     "questions": [
+      "E7B01",
+      "E7B04",
+      "E7B07"
+     ],
+     "page": "extra-amp-classes",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "switching-amps",
+     "title": "On, off, on, off",
+     "questions": [
+      "E7B02",
+      "E7B08",
+      "E7B03"
+     ],
+     "page": "extra-amp-classes",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "amp-habits",
+     "title": "Good and bad habits",
+     "questions": [
+      "E7B09",
+      "E7B06",
+      "E7B05"
+     ],
+     "page": "amp-circuits",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "read-amplifier",
+     "title": "Read an amplifier",
+     "questions": [
+      "E7B12",
+      "E7B10",
+      "E7B11"
+     ],
+     "page": "amp-circuits",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "op-amps",
+     "title": "The almost perfect amplifier",
+     "questions": [
+      "E7G12",
+      "E7G03",
+      "E7G01",
+      "E7G08",
+      "E7G06",
+      "E7G04"
+     ],
+     "page": "op-amps",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "op-amp-gain",
+     "title": "Two resistors set the gain",
+     "questions": [
+      "E7G07",
+      "E7G10",
+      "E7G11",
+      "E7G09"
+     ],
+     "page": "op-amps",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "op-amp-filters",
+     "title": "An op-amp as a filter",
+     "questions": [
+      "E7G02",
+      "E7G05"
+     ],
+     "page": "op-amps",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "linear-regulators",
+     "title": "Steady voltage, warm heat sink",
+     "questions": [
+      "E7D01",
+      "E7D12",
+      "E7D04",
+      "E7D05",
+      "E7D13"
+     ],
+     "page": "regulators",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "read-regulator",
+     "title": "Read a regulator",
+     "questions": [
+      "E7D08",
+      "E7D06",
+      "E7D07"
+     ],
+     "page": "regulators",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "switch-mode",
+     "title": "Smaller, lighter, cooler",
+     "questions": [
+      "E7D02",
+      "E7D10",
+      "E7D11",
+      "E7D09"
+     ],
+     "page": "power-conversion",
+     "built": true,
+     "minutes": 7
+    }
+   ],
+   "check": [
+    "E7B08",
+    "E7G10",
+    "E7D13"
+   ]
+  },
+  {
+   "id": "signal-circuits",
+   "title": "Filters, oscillators and mixers",
+   "blurb": "The building blocks that make a signal, move it, and clean it up.",
+   "lessons": [
+    {
+     "id": "matching-networks",
+     "title": "Pi, T and one more L",
+     "questions": [
+      "E7C01",
+      "E7C07",
+      "E7C03",
+      "E7C02",
+      "E7C04"
+     ],
+     "page": "matching-networks",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "filter-shapes",
+     "title": "Every filter has a temper",
+     "questions": [
+      "E7C05",
+      "E7C06",
+      "E7C11"
+     ],
+     "page": "filter-types",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "vhf-filters",
+     "title": "Pipes and spirals",
+     "questions": [
+      "E7C08",
+      "E7C10"
+     ],
+     "page": "filter-types",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "oscillators",
+     "title": "A signal out of nothing",
+     "questions": [
+      "E7H01",
+      "E7H04",
+      "E7H05"
+     ],
+     "page": "oscillators",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "steady-oscillators",
+     "title": "Don’t bump the table",
+     "questions": [
+      "E7H02",
+      "E7H07",
+      "E7H08",
+      "E7H13"
+     ],
+     "page": "oscillators",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "pll",
+     "title": "Chasing a reference",
+     "questions": [
+      "E7H03",
+      "E7H06"
+     ],
+     "page": "pll-dds",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "dds",
+     "title": "A wave from a table",
+     "questions": [
+      "E7H10",
+      "E7H09",
+      "E7H11"
+     ],
+     "page": "pll-dds",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "mixers",
+     "title": "Plus and minus",
+     "questions": [
+      "E7E08",
+      "E7E09",
+      "E7E07"
+     ],
+     "page": "mixers-detectors",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "make-fm",
+     "title": "Make FM, and hear it again",
+     "questions": [
+      "E7E02",
+      "E7E01",
+      "E7E05",
+      "E7E06",
+      "E7E03"
+     ],
+     "page": "fm-circuits",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "detectors",
+     "title": "Get the voice back out",
+     "questions": [
+      "E7E10",
+      "E7E11",
+      "E7E04"
+     ],
+     "page": "mixers-detectors",
+     "built": true,
+     "minutes": 7
+    }
+   ],
+   "check": [
+    "E7C06",
+    "E7H03",
+    "E7E08"
+   ]
   }
  ]
 }

@@ -1,0 +1,40 @@
+{
+ "id": "op-amp-filters",
+ "minutes": 5,
+ "recap": [
+  "A capacitor across the feedback resistor makes a low-pass filter.",
+  "To avoid ringing, limit both gain and Q."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "One more part",
+   "p": [
+    "Put a capacitor across RF. At high frequencies, it lets the feedback around the resistor. More feedback, less gain."
+   ],
+   "scene": "xopf",
+   "goal": "Keep the voice, get rid of the hiss.",
+   "after": "Low tones pass, high ones don’t: a **low-pass filter**."
+  },
+  {
+   "t": "pool",
+   "q": "E7G02",
+   "why": "Low-pass."
+  },
+  {
+   "t": "play",
+   "h": "Too sharp",
+   "p": [
+    "Turn up the gain and the Q, and the filter gets narrow. It also starts to **ring**, like a wine glass, after every dit."
+   ],
+   "scene": "xring",
+   "goal": "Get rid of the ringing.",
+   "after": "Less Q, less ringing. The same goes for the gain."
+  },
+  {
+   "t": "pool",
+   "q": "E7G05",
+   "why": "Keep both gain and Q in check."
+  }
+ ]
+}

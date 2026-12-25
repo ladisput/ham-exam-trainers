@@ -1,0 +1,73 @@
+{
+ "id": "gate-symbols",
+ "minutes": 4,
+ "recap": [
+  "Flat back: AND. Curved back: OR. Triangle: NOT.",
+  "A small circle on the output flips it."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "The little circle",
+   "p": [
+    "Only two things to look at. The **shape** of the body, and whether there’s a small circle at the output. The circle means “not”."
+   ],
+   "scene": "find",
+   "cfg": {
+    "fig": "e6-3.png",
+    "view": [
+     50,
+     52.6,
+     0.97
+    ],
+    "find": [
+     [
+      46,
+      28.3,
+      "NAND",
+      "Flat back like an AND, plus a circle.",
+      2
+     ],
+     [
+      13,
+      81.0,
+      "NOR",
+      "Curved back like an OR, plus a circle.",
+      4
+     ],
+     [
+      48,
+      81.0,
+      "NOT",
+      "A triangle with a circle.",
+      5
+     ],
+     [
+      13,
+      28.3,
+      "AND",
+      "Flat back and no circle.",
+      1
+     ]
+    ]
+   },
+   "goal": "Find the gates.",
+   "after": "Number 6 is no gate at all. It’s an **amplifier**, a big triangle with inputs on its curved side."
+  },
+  {
+   "t": "pool",
+   "q": "E6C08",
+   "why": "Flat back and a circle: 2."
+  },
+  {
+   "t": "pool",
+   "q": "E6C10",
+   "why": "Curved back and a circle: 4."
+  },
+  {
+   "t": "pool",
+   "q": "E6C11",
+   "why": "Triangle and a circle: 5."
+  }
+ ]
+}

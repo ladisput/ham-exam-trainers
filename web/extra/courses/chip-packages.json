@@ -1,0 +1,82 @@
+{
+ "id": "chip-packages",
+ "minutes": 5,
+ "recap": [
+  "DIP: two rows of pins that go through the board.",
+  "Surface-mount parts have the least stray inductance and capacitance.",
+  "Smaller area, shorter traces, better at RF."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Through the board, or on top?",
+   "p": [
+    "Older parts have long legs that go through holes. Surface-mount parts sit flat on the board and hardly have any legs at all."
+   ],
+   "scene": "sort",
+   "cfg": {
+    "unit": "How is it mounted?",
+    "hint": "DIP, and anything with long wires, goes through holes.",
+    "bins": [
+     [
+      "t",
+      "Through holes"
+     ],
+     [
+      "s",
+      "On the surface"
+     ]
+    ],
+    "items": [
+     [
+      "DIP",
+      "t"
+     ],
+     [
+      "SOT",
+      "s"
+     ],
+     [
+      "BGA",
+      "s"
+     ],
+     [
+      "Resistor with leads",
+      "t"
+     ],
+     [
+      "PLCC",
+      "s"
+     ]
+    ]
+   },
+   "goal": "Sort the packages.",
+   "after": "**DIP** is the old-school chip with two rows of legs. BGA has little balls of solder underneath."
+  },
+  {
+   "t": "pool",
+   "q": "E6E11",
+   "why": "Two rows of pins, one on each side. Dual in-line."
+  },
+  {
+   "t": "pool",
+   "q": "E6E02",
+   "why": "DIP."
+  },
+  {
+   "t": "pool",
+   "q": "E6E12",
+   "why": "The leads are too long. You know what a lead does at UHF."
+  },
+  {
+   "t": "pool",
+   "q": "E6E09",
+   "why": "Surface mount."
+  },
+  {
+   "t": "pool",
+   "q": "E6E10",
+   "why": "All of them. Smaller, shorter, and less stray inductance and capacitance."
+  }
+ ]
+}

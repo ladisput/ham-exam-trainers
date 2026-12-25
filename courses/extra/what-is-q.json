@@ -1,0 +1,76 @@
+{
+ "id": "what-is-q",
+ "minutes": 7,
+ "recap": [
+  "Q says how sharp a resonance is. High Q: narrow.",
+  "Parallel circuit: Q = R divided by X.",
+  "A higher Q means less bandwidth, for a matching circuit and for an antenna.",
+  "Frequency response is usually drawn on a logarithmic scale."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Ring the bell",
+   "p": [
+    "Hit a bell and it rings for a long time at one exact note. That’s high **Q**. Hit a pillow and you get a thud. That’s low Q."
+   ],
+   "scene": "xqbw",
+   "cfg": {
+    "goal": 50
+   },
+   "goal": "Make the circuit let through only 50 kHz.",
+   "after": "High Q, **narrow** peak. Great for picking out one station. Not so great if you’d like to move around the band."
+  },
+  {
+   "t": "pool",
+   "q": "E5A05",
+   "why": "The match works over a narrower range."
+  },
+  {
+   "t": "pool",
+   "q": "E9D08",
+   "why": "The same for antennas: a narrower SWR bandwidth."
+  },
+  {
+   "t": "say",
+   "h": "Series or parallel?",
+   "p": [
+    "Q compares resistance and reactance. In a parallel circuit, the resistor steals energy when it’s **small**. So a big resistor means a high Q."
+   ],
+   "table": [
+    [
+     "parallel",
+     "{R",
+     "X}",
+     ""
+    ],
+    [
+     "series",
+     "{X",
+     "R}",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E5A09",
+   "why": "In parallel: resistance divided by reactance. The upside-down version is for series circuits."
+  },
+  {
+   "t": "play",
+   "h": "See the small stuff",
+   "p": [
+    "A filter can weaken a signal by a factor of a million. On a normal graph, everything below 1 percent looks like zero."
+   ],
+   "scene": "xlog",
+   "goal": "Find the hidden signal.",
+   "after": "On a **logarithmic** scale, each step means ten times more. Small and big fit on one page. A scale in decibels does the same."
+  },
+  {
+   "t": "pool",
+   "q": "E5C04",
+   "why": "Logarithmic."
+  }
+ ]
+}

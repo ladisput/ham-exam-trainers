@@ -1,0 +1,68 @@
+{
+ "id": "oscillators",
+ "minutes": 7,
+ "recap": [
+  "An oscillator feeds some of its output back, in step.",
+  "Colpitts: capacitive divider. Hartley: tapped coil. Pierce: quartz crystal."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Hold the microphone to the speaker",
+   "p": [
+    "You know that howl. The sound goes around and gets amplified every time. An oscillator does the same thing on purpose."
+   ],
+   "scene": "xosc",
+   "goal": "Give it just enough feedback to keep going.",
+   "after": "Too little, and it dies. Too much, and it’s distorted. This is **positive feedback**."
+  },
+  {
+   "t": "play",
+   "h": "Three family names",
+   "p": [],
+   "scene": "wires",
+   "cfg": {
+    "heads": [
+     "Oscillator",
+     "Feedback through"
+    ],
+    "pairs": [
+     [
+      "Colpitts",
+      "Two capacitors"
+     ],
+     [
+      "Hartley",
+      "A tapped coil"
+     ],
+     [
+      "Pierce",
+      "A crystal"
+     ]
+    ],
+    "shuffle": [
+     1,
+     2,
+     0
+    ]
+   },
+   "goal": "Match them up.",
+   "after": "**C**olpitts: **c**apacitors. **H**artley: **h**enries, so a coil. **P**ierce: **p**iezo, so a crystal."
+  },
+  {
+   "t": "pool",
+   "q": "E7H01",
+   "why": "Colpitts, Hartley and Pierce."
+  },
+  {
+   "t": "pool",
+   "q": "E7H04",
+   "why": "A capacitive divider. C for Colpitts and capacitor."
+  },
+  {
+   "t": "pool",
+   "q": "E7H05",
+   "why": "A quartz crystal."
+  }
+ ]
+}

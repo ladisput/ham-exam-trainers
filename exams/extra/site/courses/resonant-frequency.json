@@ -1,0 +1,116 @@
+{
+ "id": "resonant-frequency",
+ "minutes": 9,
+ "recap": [
+  "f in MHz = 159 divided by the square root of (µH × pF).",
+  "The resistor doesn’t change the resonant frequency.",
+  "Four times the capacitance means half the frequency."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Bigger parts, lower notes",
+   "p": [
+    "Make the coil or the capacitor bigger, and the resonant frequency goes down, like a longer organ pipe."
+   ],
+   "scene": "xlcf",
+   "goal": "Tune the circuit to 7.1 MHz.",
+   "after": "Four times the capacitance only **halves** the frequency. That’s the square root at work."
+  },
+  {
+   "t": "say",
+   "h": "The formula, made friendly",
+   "p": [
+    "The textbook formula has 2 times pi and lots of zeros. If you use **microhenries**, **picofarads** and **megahertz**, it all shrinks to this."
+   ],
+   "formula": "f = {159|√{L × C}}",
+   "brush": {
+    "h": "The textbook version?",
+    "p": [
+     "f = 1 ÷ (2π × √(L × C)), with henries, farads and hertz. All the powers of ten and the 2π together make 159."
+    ]
+   }
+  },
+  {
+   "t": "work",
+   "h": "One from the exam",
+   "p": [
+    "R is 22 ohms, L is 50 microhenries, C is 40 picofarads."
+   ],
+   "lines": [
+    [
+     "Ignore the resistor.",
+     "L and C only"
+    ],
+    [
+     "Multiply.",
+     "50 × 40 = 2,000"
+    ],
+    [
+     "Take the square root.",
+     "√{2,000} = 44.7"
+    ],
+    [
+     "Divide it into 159.",
+     "{159|44.7} = 3.56 MHz"
+    ]
+   ],
+   "after": "One of the wrong answers on the exam is 44.72. That’s for people who stop too early."
+  },
+  {
+   "t": "pool",
+   "q": "E5A02",
+   "why": "50 × 40 is 2,000, the square root is 44.7, and 159 ÷ 44.7 is 3.56 MHz."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "L is {L} microhenries and C is {C} picofarads. What’s the resonant frequency, in MHz?",
+   "sets": [
+    {
+     "L": 20,
+     "C": 20,
+     "ans": 7.96,
+     "s": 20
+    },
+    {
+     "L": 10,
+     "C": 40,
+     "ans": 7.96,
+     "s": 20
+    },
+    {
+     "L": 4,
+     "C": 25,
+     "ans": 15.92,
+     "s": 10
+    },
+    {
+     "L": 25,
+     "C": 64,
+     "ans": 3.98,
+     "s": 40
+    }
+   ],
+   "calc": "159.155/sqrt(L*C)",
+   "unit": "MHz",
+   "tol": 0.01,
+   "hints": [
+    "Multiply L and C, then take the square root.",
+    "||{159|√{{L} × {C}}}"
+   ],
+   "slips": [
+    [
+     "s",
+     "That’s the square root. Now divide 159 by it."
+    ]
+   ],
+   "after": "Multiply, square root, divide."
+  },
+  {
+   "t": "pool",
+   "q": "E5A10",
+   "why": "50 × 10 is 500, the square root is 22.4, and 159 ÷ 22.4 is 7.1 MHz."
+  }
+ ]
+}

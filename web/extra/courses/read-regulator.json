@@ -1,0 +1,74 @@
+{
+ "id": "read-regulator",
+ "minutes": 5,
+ "recap": [
+  "Q1 controls the current so the output stays constant.",
+  "D1 is the reference. C2 keeps ripple away from it.",
+  "It’s a linear regulator."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "From 25 to 12",
+   "p": [
+    "The Zener diode holds a fixed voltage at the base of the transistor. The output follows it."
+   ],
+   "scene": "find",
+   "cfg": {
+    "fig": "e7-2.png",
+    "view": [
+     50,
+     70.6,
+     0.78
+    ],
+    "find": [
+     [
+      51,
+      40.3,
+      "pass transistor",
+      "In line, between input and output.",
+      "Q1"
+     ],
+     [
+      51,
+      94.5,
+      "voltage reference",
+      "A Zener diode, from the base to ground.",
+      "D1"
+     ],
+     [
+      30,
+      95.8,
+      "ripple filter for the reference",
+      "A capacitor next to the Zener.",
+      "C2"
+     ],
+     [
+      30,
+      50.4,
+      "resistor that feeds the Zener",
+      "From the input down to the Zener.",
+      "R1"
+     ]
+    ]
+   },
+   "goal": "Find the parts.",
+   "after": "No coil and no switching transistor, so it’s **linear**."
+  },
+  {
+   "t": "pool",
+   "q": "E7D08",
+   "why": "A linear voltage regulator."
+  },
+  {
+   "t": "pool",
+   "q": "E7D06",
+   "why": "It adjusts the current so the output voltage stays the same."
+  },
+  {
+   "t": "pool",
+   "q": "E7D07",
+   "why": "It keeps the ripple from the rectifier away from D1."
+  }
+ ]
+}
