@@ -138,7 +138,7 @@ async def unit(b,u,L,check,pool,dark,first):
   if first: await g.screenshot(path=O+'/home0.png',full_page=True)
   for l in L:
     try: await lesson(g,l,pool)
-    except Exception as e: note('stopped in',l,str(e)[:300])
+    except Exception as e: note('stopped in',l,str(e)[:900])
   if check:
     await g.evaluate("u=>location.hash='checkpoint-'+u",u['id']);await g.wait_for_selector('.opt')
     for i in range(10):
@@ -153,7 +153,7 @@ async def unit(b,u,L,check,pool,dark,first):
     await g.click('[data-ct=topics]');await g.click('#app [data-fam]');await g.wait_for_selector('#fback');await g.click('#fback');await g.wait_for_selector('#app [data-fam]');await ov(g,'topics')
   await c.close()
 async def main():
-  args=sys.argv[1:];dark='dark' in args;args=[a for a in args if a not in('dark',EXAM)]
+  args=sys.argv[1:];dark='dark' in args;args=[a for a in args if a not in('dark',EXAM) and not re.fullmatch(r'\d+x\d+',a)]
   units=[(i,u) for i,u in enumerate(MAP['units'],1) if any(built(l['id']) for l in u['lessons'])]
   only=[a for a in args if not a.isdigit()];nums=[int(a) for a in args if a.isdigit()]
   if nums: units=[x for x in units if x[0] in nums]
@@ -168,6 +168,7 @@ async def main():
       for _,u in units:
         L=[l['id'] for l in u['lessons'] if built(l['id']) and (not only or l['id'] in only)];n=[L[i:i+3] for i in range(0,len(L),3)]
         jobs+=[(u,x,i==len(n)-1 and len(L)==len(u['lessons'])) for i,x in enumerate(n)]
+      if not jobs: note('no lessons match',*args)
       async def go(k,u,L,check):
         async with gate: await unit(b,u,L,check,pool,dark,k==0 and not only)
       await asyncio.gather(*[go(k,*j) for k,j in enumerate(jobs)])
