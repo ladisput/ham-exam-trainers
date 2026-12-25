@@ -1,0 +1,75 @@
+{
+ "id": "filters",
+ "minutes": 7,
+ "recap": [
+  "Cutoff frequency: where half the power gets through.",
+  "Bandwidth: between the two half-power points.",
+  "Insertion loss is inside the passband. Ultimate rejection is outside it.",
+  "DSP filters can have almost any width and shape."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Where does a filter begin?",
+   "p": [
+    "This **low-pass** filter lets low frequencies through. It doesn't cut off like a wall. It slopes."
+   ],
+   "scene": "cutoff",
+   "goal": "Find the frequency where exactly half the power gets through.",
+   "after": "That's the **cutoff frequency**. Half the power is 3 dB down."
+  },
+  {
+   "t": "pool",
+   "q": "G7C12",
+   "why": "Half power marks the cutoff frequency."
+  },
+  {
+   "t": "play",
+   "h": "How wide is it?",
+   "p": [
+    "A **band-pass** filter passes a range. Its width is measured between the two half-power points."
+   ],
+   "scene": "bandw",
+   "goal": "Put a marker on each half-power point.",
+   "after": "The distance between them is the **bandwidth**."
+  },
+  {
+   "t": "pool",
+   "q": "G7C14",
+   "why": "From the lower half-power point to the upper one."
+  },
+  {
+   "t": "say",
+   "h": "How good is it?",
+   "p": [
+    "Two more numbers describe a filter. **Insertion loss** is what it costs you inside the passband. No filter is perfectly clear.",
+    "**Ultimate rejection** is how well it blocks at its very best, far outside the passband."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G7C07",
+   "why": "The small loss you pay just for inserting the filter."
+  },
+  {
+   "t": "pool",
+   "q": "G7C13",
+   "why": "The most it can ever reject."
+  },
+  {
+   "t": "play",
+   "h": "Filters made of math",
+   "p": [
+    "In a **digital** filter, the shape is just numbers."
+   ],
+   "scene": "dspf",
+   "goal": "Shape a filter that keeps the voice and shuts out the neighbor.",
+   "after": "Any width, any steepness, whenever you want. An analog filter would need new parts."
+  },
+  {
+   "t": "pool",
+   "q": "G7C06",
+   "why": "Nearly any width and shape, by changing software."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "ssb-inside",
+ "minutes": 5,
+ "recap": [
+  "Balanced modulator: two sidebands, no carrier.",
+  "Filter: keeps one sideband.",
+  "Product detector: turns SSB back into sound."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Three steps from voice to SSB",
+   "p": [
+    "Follow your voice through the transmitter."
+   ],
+   "scene": "ssbmake",
+   "goal": "Step through all three stages.",
+   "after": "The **balanced modulator** gets rid of the carrier and leaves two sidebands. The **filter** removes one of them."
+  },
+  {
+   "t": "pool",
+   "q": "G7C02",
+   "why": "Both sidebands, no carrier: double sideband."
+  },
+  {
+   "t": "pool",
+   "q": "G7C01",
+   "why": "A filter picks the sideband."
+  },
+  {
+   "t": "say",
+   "h": "And back again",
+   "p": [
+    "SSB leaves the carrier out, so the receiver has to put one back. A **product detector** mixes the signal with a local carrier, and your friend's voice comes out. That's why the pitch goes funny when you're slightly off frequency."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G7C04",
+   "why": "It recovers the audio from a single sideband signal."
+  }
+ ]
+}

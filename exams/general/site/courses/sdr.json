@@ -1,0 +1,43 @@
+{
+ "id": "sdr",
+ "minutes": 5,
+ "recap": [
+  "Software does the filtering, detection and modulation in an SDR.",
+  "I and Q are 90 degrees apart.",
+  "With I and Q you can make any kind of modulation."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "What if the radio were a program?",
+   "p": [
+    "In a **software-defined radio**, or SDR, the signal is turned into numbers as early as possible. After that, software does the **filtering**, the **detection** and the **modulation**. A new mode is only an update away."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G7C11",
+   "why": "All of those are done in software."
+  },
+  {
+   "t": "play",
+   "h": "Two numbers describe any signal",
+   "p": [
+    "An SDR measures the signal twice, a quarter cycle apart. Call them **I** and **Q**. Together, they're the position of a dot."
+   ],
+   "scene": "iqspin",
+   "goal": "See how the dot moves for three kinds of modulation.",
+   "after": "In and out is strength. Around the circle is phase. With those two, you can make **any** kind of modulation."
+  },
+  {
+   "t": "pool",
+   "q": "G7C09",
+   "why": "A quarter of a cycle: 90 degrees."
+  },
+  {
+   "t": "pool",
+   "q": "G7C10",
+   "why": "If you control the dot, you can create every type of modulation."
+  }
+ ]
+}

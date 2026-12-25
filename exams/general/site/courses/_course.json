@@ -782,6 +782,205 @@
     "G7A07",
     "G7A12"
    ]
+  },
+  {
+   "id": "inside-the-radio",
+   "title": "Inside the radio",
+   "blurb": "Amplifiers, oscillators, mixers, filters, and radios made of software.",
+   "lessons": [
+    {
+     "id": "amp-classes",
+     "title": "How hard does an amplifier work?",
+     "questions": [
+      "G7B04",
+      "G7B02",
+      "G7B10",
+      "G7B11",
+      "G7B08"
+     ],
+     "page": "amp-classes",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "tube-amps",
+     "title": "Tune up a big amplifier",
+     "questions": [
+      "G4A04",
+      "G4A08",
+      "G4A09",
+      "G7B01"
+     ],
+     "page": "amp-classes",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "oscillators",
+     "title": "Making a signal from nothing",
+     "questions": [
+      "G7B07",
+      "G7C05"
+     ],
+     "page": "sdr-iq",
+     "built": true,
+     "minutes": 4
+    },
+    {
+     "id": "mixers-2",
+     "title": "Moving signals around",
+     "questions": [
+      "G8B11",
+      "G8B03",
+      "G8B01",
+      "G8B02"
+     ],
+     "page": "mixers-images",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "ssb-inside",
+     "title": "How SSB is made",
+     "questions": [
+      "G7C02",
+      "G7C01",
+      "G7C04"
+     ],
+     "page": "mixers-images",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "filters",
+     "title": "Filters by the numbers",
+     "questions": [
+      "G7C12",
+      "G7C14",
+      "G7C07",
+      "G7C13",
+      "G7C06"
+     ],
+     "page": "filters",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "sdr",
+     "title": "A radio made of software",
+     "questions": [
+      "G7C11",
+      "G7C09",
+      "G7C10"
+     ],
+     "page": "sdr-iq",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "link-budget",
+     "title": "Will it get through?",
+     "questions": [
+      "G7C08",
+      "G8A13",
+      "G8A14"
+     ],
+     "page": "link-budget",
+     "built": true,
+     "minutes": 5
+    }
+   ],
+   "check": [
+    "G7B02",
+    "G8B02",
+    "G7C12"
+   ]
+  },
+  {
+   "id": "signals-test-gear",
+   "title": "Signals and test gear",
+   "blurb": "How a signal carries your voice, how wide it gets, and how to see it.",
+   "lessons": [
+    {
+     "id": "am-fm-pm",
+     "title": "Three ways to carry a voice",
+     "questions": [
+      "G8A05",
+      "G8A03",
+      "G8A02",
+      "G8A11",
+      "G8A04"
+     ],
+     "page": "modulation",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "signal-width",
+     "title": "How wide is your signal?",
+     "questions": [
+      "G8A07",
+      "G8B06",
+      "G8B10"
+     ],
+     "page": "signal-width",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "fm-multiplier",
+     "title": "Multiply your way up",
+     "questions": [
+      "G8B04",
+      "G8B07"
+     ],
+     "page": "fm-deviation",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "intermod",
+     "title": "Signals that shouldn't exist",
+     "questions": [
+      "G8B12",
+      "G8B05",
+      "G8B13",
+      "G4B07",
+      "G4B08"
+     ],
+     "page": "intermod",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "oscilloscope",
+     "title": "See your signal",
+     "questions": [
+      "G4B01",
+      "G4B02",
+      "G4B03",
+      "G4B04"
+     ],
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "meters",
+     "title": "Which meter?",
+     "questions": [
+      "G4B05",
+      "G4B06",
+      "G4B09"
+     ],
+     "built": true,
+     "minutes": 5
+    }
+   ],
+   "check": [
+    "G8B06",
+    "G8B13",
+    "G4B02"
+   ]
   }
  ]
 }
