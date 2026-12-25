@@ -155,14 +155,31 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .core td:first-child,.core th:first-child{color:var(--mute);font-size:16px}
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
 .cmp div{background:var(--face);border-radius:16px;padding:13px 14px}.cmp b{display:block;font:700 17px/1.2 Barlow,sans-serif;margin-bottom:3px}
-/* Reference pages (look-up pages not tied to questions): glossary */
+/* Reference pages (look-up pages not tied to questions): search, closed groups, A to Z; then glossary rows and formulas */
+.rfh{margin:6px 2px 16px}.rfh h2{font-size:30px}.rfh p{margin:6px 0 0}
+.rfv{display:flex;gap:8px;margin:12px 0}.rfv button{flex:1}.rfv button[aria-pressed=true],.rfl button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1420)}
+.rfl{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-bottom:12px}.rfl button{min-height:44px;padding:0;font:600 18px/1 var(--cond)}
+.rfn{margin:10px 2px}.card>.rfn{margin:0 0 4px}
+#fam .find{margin-bottom:12px}
+.card.rfgs{padding-top:4px;padding-bottom:4px}.rfg{border-top:1px solid var(--line)}.rfg:first-child{border-top:0}
+.rfg>summary{gap:12px;min-height:62px;padding:9px 0;list-style:none}.rfg>summary::-webkit-details-marker{display:none}
+.rfg>summary>span{flex:1;min-width:0;display:block}.rfg>summary b{display:block;font:600 17px/1.25 Barlow,sans-serif}
+.rfp{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 15px/1.3 var(--cond);color:var(--mute);margin-top:2px}.rfg[open] .rfp{display:none}
+.rfg>summary i{flex:none;font:600 16px/1 var(--cond);color:var(--mute)}
+.rfg>summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 4px 0 0;border:solid var(--accink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.rfg[open]>summary::after{transform:rotate(-135deg);margin-top:5px}
+.rfb{padding-bottom:12px}
 .gl{display:grid;grid-template-columns:minmax(4.2em,max-content) 1em minmax(0,1fr);gap:0 6px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
 .gl:first-of-type{border-top:0}.gl b{font:700 20px/1.15 var(--cond);overflow-wrap:anywhere}.gl i{font-style:normal;color:var(--mute);text-align:center}
 .gl .gn{grid-column:3;font-size:14px;color:var(--mute);margin-top:2px}
-.glh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.glb{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin-left:auto}
+.glb{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
 .glb button{min-height:44px;min-width:44px;padding:4px 12px;border-radius:99px;color:var(--accink);font:600 16px/1 var(--cond);white-space:nowrap}
 .glb button span{color:var(--mute);font-weight:500;margin-left:4px}
+.rfm{padding:16px 0 10px;border-top:1px solid var(--line)}.rfm h4{margin:0;font:600 15px/1.3 Barlow,sans-serif;color:var(--mute)}
+.fmx{font:650 25px/1.35 Barlow,sans-serif;margin:8px 0 10px;overflow-wrap:break-word}.fmx sub,.fmx sup{font-size:.62em;line-height:0}
+.mfr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em}.mfr>span:first-child{border-bottom:2px solid currentColor;padding:0 .25em .08em}.mfr>span:last-child{padding:.08em .25em 0}.mfr .mfr{font-size:.78em}
+.mrt{display:inline-flex;align-items:stretch;vertical-align:middle}.mrt>span:first-child{align-self:center}.mrt>span:last-child{border-top:2px solid currentColor;padding:.05em .15em 0}
+.fmv{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0 0 6px;font-size:15px}.fmv sub,.fmn sup,.fmw sup{font-size:.7em;line-height:0}.fmn{margin:0 0 4px;font-size:15px;color:var(--mute)}
+.fme summary::before{content:"";width:7px;height:7px;margin:0 11px 0 3px;border:solid;border-width:0 2px 2px 0;transform:rotate(-45deg)}.fme[open] summary::before{transform:rotate(45deg)}.fme summary{list-style:none;font-weight:600;font-size:15px;color:var(--accink)}.fme p{margin:0 0 8px;line-height:1.45}.fme .fmw{font-weight:600}.fme .tq{font:600 14px/1 var(--cond);color:var(--mute);margin-right:6px}
 .trap s{color:var(--red);text-decoration-thickness:1px}.trap .tq{font:600 14px/1 var(--cond);color:var(--mute);margin-right:6px}
 .fq{border-top:1px solid var(--line)}.fq:first-of-type{border-top:0}
 .fq summary{gap:10px;padding:11px 0;line-height:1.4;align-items:flex-start}
@@ -5602,7 +5619,8 @@ async function showFam(id){
 }
 /* ---- Reference pages ----
    Look-up pages that are not tied to any question (no "Still confused?" button, no drill). references/_index.json lists them;
-   each page is references/<id>.json with a `kind`; REFS[kind](doc) returns its cards. Shown in #fam like a family page. */
+   each page is references/<id>.json with a `kind`; REFS[kind] says how its entries look. showRef() gives every kind the same shell:
+   a search box, then the groups closed, so the whole page can be scanned at once. Shown in #fam like a family page. */
 /* Course scenes: the hands-on pictures inside lessons. SCENES[name](el, done, step) fills el and calls done() once the learner has
    done what the step's `goal` asks; it returns a function that stops any animation. Colours come from the page's CSS variables. */
 const SCENES={};
@@ -6445,10 +6463,56 @@ function glBands(g){
   POOL.qs.forEach(q=>{if(terms.some(t=>on(t,q.id)&&(W[q.id].has(t)||t.length>1&&W[q.id].has(t+'s')))){const b=q.id.slice(0,2);n[b]=(n[b]||0)+1}});
   return Object.entries(n).sort((a,b)=>b[1]-a[1]||BANDS.indexOf(a[0])-BANDS.indexOf(b[0]));
 }
-REFS.glossary=f=>(f.groups||[]).map(g=>`<div class="sp"></div><div class="card"><div class="glh"><h3>${esc(g.title)}</h3>
-  <div class="glb">${glBands(g).map(([b,n])=>`<button data-gb="${b}" aria-label="${n} question${n>1?'s':''} in band ${b}: ${esc(POOL.subs[b])}">${b}<span>${n}</span></button>`).join('')}</div></div>
-  ${g.items.map(([t,m,n])=>`<div class="gl"><b>${esc(t)}</b><i>=</i><span>${esc(m)}</span>${n?`<span class="gn">${esc(n)}</span>`:''}</div>`).join('')}</div>`).join('');
-function openRef(id){if(!REF[id])return;famScroll=scrollY;famPrev=location.hash;famPushed=true;location.hash='ref-'+id}
+/* Formula markup: {top|bottom} fraction, √{...} square root, _{...} below, ^{...} above; the rest is plain text. */
+function maths(t){
+  let i=0;
+  const run=stop=>{let o='';while(i<t.length&&!stop.includes(t[i])){
+    const c=t[i],two=t.slice(i,i+2);
+    if(two==='√{'||two==='_{'||two==='^{'){i+=2;const x=run('}');i++;o+=c==='√'?`<span class="mrt"><span>√</span><span>${x}</span></span>`:c==='_'?`<sub>${x}</sub>`:`<sup>${x}</sup>`}
+    else if(c==='{'){i++;const x=run('|}');if(t[i]==='|'){i++;const y=run('}');i++;o+=`<span class="mfr"><span>${x}</span><span>${y}</span></span>`}else{i++;o+=x}}
+    else{o+=esc(c);i++}}return o};
+  return run('');
+}
+const plain=t=>t.replace(/[{}_^]/g,'').replace(/\|/g,' ');
+/* Each kind: `ph` search placeholder, `text(item)` what search looks through, `peek(item)` its name on a closed group,
+   `row(item)` its HTML, `head(group)` anything above the rows. `term(item)` adds the A to Z view. */
+const glRow=(t,m,n)=>`<div class="gl"><b>${esc(t)}</b><i>=</i><span>${esc(m)}</span>${n?`<span class="gn">${esc(n)}</span>`:''}</div>`;
+REFS.glossary={ph:'Search abbreviations',term:it=>it[0],peek:it=>it[0],text:it=>it.join(' '),row:it=>glRow(...it),
+  head:g=>`<div class="glb">${glBands(g).map(([b,n])=>`<button data-gb="${b}" aria-label="${n} question${n>1?'s':''} in band ${b}: ${esc(POOL.subs[b])}">${b}<span>${n}</span></button>`).join('')}</div>`};
+REFS.formulas={ph:'Search formulas',peek:it=>it.name,text:it=>[it.name,plain(it.f),it.say,...(it.vars||[]).flat().map(plain),it.note||'',it.ex.q].join(' '),
+  row:it=>{const Q=BY[it.ex.q];return`<div class="rfm"><h4>${esc(it.name)}</h4><div class="fmx" role="img" aria-label="${esc(it.say)}">${maths(it.f)}</div>
+  ${it.vars?`<p class="fmv">${it.vars.map(([k,v])=>`<span><b>${maths(k)}</b> ${esc(v)}</span>`).join('')}</p>`:''}${it.note?`<p class="fmn">${maths(it.note)}</p>`:''}
+  ${Q?`<details class="fme"><summary>Exam example</summary><p><span class="tq">${it.ex.q}</span>${esc(Q.q)}</p><p class="fmw">${maths(it.ex.work)}</p><div class="ans r">${esc(Q.a[Q.c])}</div>
+  ${FAM[it.fam]?`<button class="fambtn" data-rf="${esc(it.fam)}"><span>Try it yourself</span><b>${esc(FAM[it.fam].title)}</b></button>`:''}</details>`:''}</div>`}};
+/* What the reader left open or typed, kept while they visit a page linked from here. */
+const REFST={};let refBack=null;
+const words=t=>t.toLowerCase().replace(/[^a-z0-9.]+/g,' ').trim().split(' ').filter(Boolean);
+/* Every typed word has to start a word of the item; items whose own name starts with the search come first. */
+function refFind(items,K,q){
+  const w=words(q),lead=it=>words((K.peek)(it)).join(' ').startsWith(w.join(' '));
+  const hit=w.length?items.filter(it=>{const t=words(K.text(it));return w.length===1&&w[0].length===1&&K.term?words(K.term(it)).join('').startsWith(w[0]):w.every(x=>t.some(y=>y.startsWith(x)))}):[];
+  return[...hit.filter(lead),...hit.filter(it=>!lead(it))];
+}
+const licence=e=>e[0].toUpperCase()+e.slice(1);
+function refBody(f,K,st){
+  const all=f.groups.flatMap(g=>g.items),known=f.known||[],from=[...new Set(known.map(k=>licence(k[2])))].join(' and ');
+  if(st.q.trim()){
+    const a=refFind(all,K,st.q),b=known.length?refFind(known.map(k=>k.slice(0,2)),K,st.q):[];
+    return`${a.length?`<div class="card"><p class="small mute rfn">${a.length} match${a.length>1?'es':''}</p>${a.map(K.row).join('')}</div>`:''}
+    ${b.length?`${a.length?'<div class="sp"></div>':''}<div class="card" id="rknown"><p class="small mute rfn">Learned for ${from}</p>${b.map(K.row).join('')}</div>`:''}
+    ${a.length+b.length?'':`<p class="mute" id="rnone">Nothing here matches that. Try one word, or fewer letters.</p>`}`;
+  }
+  const left=known.length?`<p class="small mute rfn">Not listed: ${known.length} you learned for ${from}. Search still finds them.</p>`:'';
+  if(st.az){
+    const by={};all.forEach(it=>{const c=K.term(it)[0].toUpperCase();(by[/[A-Z]/.test(c)?c:'#']=by[/[A-Z]/.test(c)?c:'#']||[]).push(it)});
+    const L=Object.keys(by).sort();if(!by[st.l])st.l=L.find(x=>x!=='#');
+    return`<div class="rfl" role="group" aria-label="First letter">${L.map(x=>`<button data-rl="${x}" aria-pressed="${x===st.l}">${x}</button>`).join('')}</div>
+    <div class="card">${by[st.l].sort((a,b)=>K.term(a).localeCompare(K.term(b))).map(K.row).join('')}</div>${left}`;
+  }
+  return`<div class="card rfgs">${f.groups.map((g,i)=>`<details class="rfg" data-i="${i}"${st.open.has(i)?' open':''}><summary><span><b>${esc(g.title)}</b><span class="rfp">${g.items.map(K.peek).map(esc).join(', ')}</span></span><i>${g.items.length}</i></summary>
+  <div class="rfb">${K.head?K.head(g):''}${g.items.map(K.row).join('')}</div></details>`).join('')}</div>${left}`;
+}
+function openRef(id){if(!REF[id])return;delete REFST[id];refBack=null;famScroll=scrollY;famPrev=location.hash;famPushed=true;location.hash='ref-'+id}
 function refHash(){const m=location.hash.match(/^#ref-([a-z0-9-]+)$/);return m&&REF[m[1]]?m[1]:null}
 async function showRef(id){
   const box=$('#fam');famOpen='ref-'+id;app.hidden=true;box.hidden=false;
@@ -6457,13 +6521,26 @@ async function showRef(id){
   if(!f){try{f=REFDOC[id]=await fetch('references/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){f=null}}
   if(famOpen!=='ref-'+id)return;
   if(!f||!REFS[f.kind]){REFDOC[id]=undefined;box.innerHTML=`<button id="fback" class="bk">← Back</button><div class="card"><p>This page didn't load. Check your connection and try again.</p></div>`;$('#fback').onclick=famBack;return}
+  const K=REFS[f.kind],st=REFST[id]=REFST[id]||{q:'',az:false,l:'',open:new Set()},back=refBack&&refBack.id===id?refBack:null;
+  if(back){famPushed=back.pushed;famPrev=back.prev;famScroll=back.scroll}refBack=null;
   box.innerHTML=`<button id="fback" class="bk">← Back</button>
-  <div class="card"><p class="mute" style="margin:0 0 4px;font-weight:500">Reference</p><h2>${esc(f.title)}</h2>${f.idea?`<p class="idea">${esc(f.idea)}</p>`:''}</div>
-  ${REFS[f.kind](f)}<div class="sp"></div><button id="fback2" style="width:100%">← Back</button>`;
+  <div class="rfh"><h2>${esc(f.title)}</h2>${f.idea?`<p class="mute">${esc(f.idea)}</p>`:''}</div>
+  <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="rfind" type="search" placeholder="${K.ph}" aria-label="${K.ph}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  ${K.term?`<div class="rfv" role="group" aria-label="Order"><button data-rv="">By topic</button><button data-rv="1">A to Z</button></div>`:''}
+  <div id="rbody" aria-live="polite"></div><div class="sp"></div><button id="fback2" style="width:100%">← Back</button>`;
+  const body=box.querySelector('#rbody'),find=box.querySelector('#rfind');find.value=st.q;
+  const draw=()=>{body.innerHTML=refBody(f,K,st);
+    box.querySelectorAll('[data-rv]').forEach(b=>b.setAttribute('aria-pressed',!st.q.trim()&&!!b.dataset.rv===st.az));
+    body.querySelectorAll('.rfg').forEach(d=>d.ontoggle=()=>st.open[d.open?'add':'delete'](+d.dataset.i))};
+  find.oninput=()=>{st.q=find.value;draw()};
+  box.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{st.az=!!b.dataset.rv;st.q=find.value='';draw()});
+  body.onclick=e=>{const el=e.target.closest('[data-rl],[data-gb],[data-rf]');if(!el)return;const d=el.dataset;
+    if(d.rl){st.l=d.rl;draw();body.querySelector(`[data-rl="${d.rl}"]`).focus()}
+    if(d.rf){refBack={id,y:scrollY,pushed:famPushed,prev:famPrev,scroll:famScroll};famPushed=true;location.hash='family-'+d.rf}
+    if(d.gb){history.replaceState(null,'',location.pathname+location.search+(famPushed?famPrev:''));
+      box.hidden=true;box.innerHTML='';app.hidden=false;famOpen=null;location.hash='band-'+d.gb;scrollTo(0,0)}};
   $('#fback').onclick=famBack;$('#fback2').onclick=famBack;
-  box.querySelectorAll('[data-gb]').forEach(el=>el.onclick=()=>{history.replaceState(null,'',location.pathname+location.search+(famPushed?famPrev:''));
-    box.hidden=true;box.innerHTML='';app.hidden=false;famOpen=null;location.hash='band-'+el.dataset.gb;scrollTo(0,0)});
-  scrollTo(0,0);
+  draw();scrollTo(0,back?back.y:0);
 }
 function startFam(id){R={mode:'run',band:null,fam:id,kind:'Drill: '+FAM[id].title,hooks:true,qs:shuffle(famQs(id)),i:0,res:[]};view='run';ask()}
 function famHash(){const m=location.hash.match(/^#family-([a-z0-9-]+)$/);return m&&FAM[m[1]]?m[1]:null}

@@ -1,0 +1,609 @@
+{
+ "id": "formulas",
+ "exam": "general",
+ "kind": "formulas",
+ "title": "Formulas",
+ "idea": "The formulas on the General exam, each with a real question worked out.",
+ "groups": [
+  {
+   "title": "Power",
+   "items": [
+    {
+     "name": "From volts and amps",
+     "f": "P = E × I",
+     "say": "P equals E times I",
+     "vars": [
+      [
+       "P",
+       "watts"
+      ],
+      [
+       "E",
+       "volts"
+      ],
+      [
+       "I",
+       "amperes"
+      ]
+     ],
+     "ex": {
+      "q": "G5B04",
+      "work": "12 × 0.2 = 2.4 watts",
+      "calc": "12*0.2"
+     },
+     "fam": "power-formulas"
+    },
+    {
+     "name": "From volts and ohms",
+     "f": "P = {E^{2}|R}",
+     "say": "P equals E squared divided by R",
+     "vars": [
+      [
+       "P",
+       "watts"
+      ],
+      [
+       "E",
+       "volts"
+      ],
+      [
+       "R",
+       "ohms"
+      ]
+     ],
+     "ex": {
+      "q": "G5B03",
+      "work": "400 × 400 ÷ 800 = 200 watts",
+      "calc": "400**2/800"
+     },
+     "fam": "power-formulas"
+    },
+    {
+     "name": "From amps and ohms",
+     "f": "P = I^{2} × R",
+     "say": "P equals I squared times R",
+     "vars": [
+      [
+       "P",
+       "watts"
+      ],
+      [
+       "I",
+       "amperes"
+      ],
+      [
+       "R",
+       "ohms"
+      ]
+     ],
+     "note": "Turn milliamperes into amperes first.",
+     "ex": {
+      "q": "G5B05",
+      "work": "0.007 × 0.007 × 1,250 = 0.061 watts = 61 milliwatts",
+      "calc": "0.007**2*1250*1000"
+     },
+     "fam": "power-formulas"
+    },
+    {
+     "name": "Volts from watts and ohms",
+     "f": "E = √{P × R}",
+     "say": "E equals the square root of P times R",
+     "vars": [
+      [
+       "E",
+       "volts (RMS)"
+      ],
+      [
+       "P",
+       "watts"
+      ],
+      [
+       "R",
+       "ohms"
+      ]
+     ],
+     "ex": {
+      "q": "G5B12",
+      "work": "√(1200 × 50) = √60,000 = 245 volts",
+      "calc": "sqrt(1200*50)"
+     },
+     "fam": "power-formulas"
+    }
+   ]
+  },
+  {
+   "title": "Peak, RMS and PEP",
+   "items": [
+    {
+     "name": "RMS from peak",
+     "f": "RMS = 0.707 × peak",
+     "say": "RMS equals 0.707 times peak",
+     "ex": {
+      "q": "G5B09",
+      "work": "0.707 × 17 = 12 volts",
+      "calc": "0.707*17"
+     },
+     "fam": "rms-peak-pep"
+    },
+    {
+     "name": "Peak-to-peak from RMS",
+     "f": "peak-to-peak = 2.828 × RMS",
+     "say": "peak to peak equals 2.828 times RMS",
+     "note": "That is 1.414 to reach the peak, then doubled.",
+     "ex": {
+      "q": "G5B08",
+      "work": "2.828 × 120 = 339.4 volts",
+      "calc": "2*sqrt(2)*120"
+     },
+     "fam": "rms-peak-pep"
+    },
+    {
+     "name": "PEP from peak-to-peak",
+     "f": "PEP = {(0.707 × {V_{PP}|2})^{2}|R}",
+     "say": "P E P equals 0.707 times half the peak to peak voltage, squared, divided by R",
+     "vars": [
+      [
+       "V_{PP}",
+       "volts peak-to-peak"
+      ],
+      [
+       "R",
+       "ohms"
+      ]
+     ],
+     "note": "Three steps: halve it, times 0.707, then E² ÷ R.",
+     "ex": {
+      "q": "G5B06",
+      "work": "Half of 200 is 100 peak. 100 × 0.707 = 70.7 RMS. 70.7 × 70.7 ÷ 50 = 100 watts",
+      "calc": "(200/2/sqrt(2))**2/50"
+     },
+     "fam": "rms-peak-pep"
+    },
+    {
+     "name": "PEP of a steady carrier",
+     "f": "PEP = average power",
+     "say": "P E P equals average power",
+     "note": "The ratio is 1.00.",
+     "ex": {
+      "q": "G5B13",
+      "work": "No modulation, so 1060 watts average is 1060 watts PEP",
+      "calc": "1060"
+     },
+     "fam": "rms-peak-pep"
+    }
+   ]
+  },
+  {
+   "title": "Decibels and the S meter",
+   "items": [
+    {
+     "name": "Double or half",
+     "f": "±3 dB = 2 × or {1|2}",
+     "say": "plus 3 decibels is twice the power, minus 3 decibels is half the power",
+     "ex": {
+      "q": "G5B01",
+      "work": "Twice the power is about 3 dB",
+      "calc": "10*log10(2)"
+     },
+     "fam": "decibels"
+    },
+    {
+     "name": "Power lost",
+     "f": "% lost = 100 × (1 − 10^{−dB/10})",
+     "say": "percent lost equals 100 times, 1 minus 10 to the power of minus decibels over 10",
+     "note": "Worth just remembering: 1 dB is 20.6 percent.",
+     "ex": {
+      "q": "G5B10",
+      "work": "10 to the −0.1 is 0.794 kept, so 20.6 percent is lost",
+      "calc": "100*(1-10**(-1/10))"
+     },
+     "fam": "decibels"
+    },
+    {
+     "name": "One S unit",
+     "f": "1 S unit = 6 dB = 4 × power",
+     "say": "one S unit equals 6 decibels, 4 times the power",
+     "ex": {
+      "q": "G4D07",
+      "work": "S8 to S9 is one S unit: 2 × 2 = 4 times the power",
+      "calc": "10**(6/10)"
+     },
+     "fam": "decibels"
+    },
+    {
+     "name": "Over S9",
+     "f": "20 dB = 10 × 10 = 100 × power",
+     "say": "20 decibels equals 100 times the power",
+     "ex": {
+      "q": "G4D05",
+      "work": "Each 10 dB is 10 times: 10 × 10 = 100 times",
+      "calc": "10**(20/10)"
+     },
+     "fam": "decibels"
+    }
+   ]
+  },
+  {
+   "title": "Combining parts",
+   "items": [
+    {
+     "name": "Resistors in parallel",
+     "f": "R = {1|{1|R_{1}} + {1|R_{2}} + {1|R_{3}}}",
+     "say": "R equals 1 divided by the sum of 1 over each resistor",
+     "vars": [
+      [
+       "R",
+       "ohms"
+      ]
+     ],
+     "note": "The total is always less than the smallest one.",
+     "ex": {
+      "q": "G5C03",
+      "work": "1 ÷ (1/10 + 1/20 + 1/50) = 1 ÷ 0.17 = 5.9 ohms",
+      "calc": "1/(1/10+1/20+1/50)"
+     },
+     "fam": "combining-parts"
+    },
+    {
+     "name": "Two resistors in parallel",
+     "f": "R = {R_{1} × R_{2}|R_{1} + R_{2}}",
+     "say": "R equals R 1 times R 2, divided by R 1 plus R 2",
+     "vars": [
+      [
+       "R",
+       "ohms"
+      ]
+     ],
+     "ex": {
+      "q": "G5C04",
+      "work": "(100 × 200) ÷ (100 + 200) = 67 ohms",
+      "calc": "100*200/300"
+     },
+     "fam": "combining-parts"
+    },
+    {
+     "name": "Capacitors in parallel",
+     "f": "C = C_{1} + C_{2} + C_{3}",
+     "say": "C equals the sum of the capacitors",
+     "note": "Same units first: 750 pF is 0.750 nF.",
+     "ex": {
+      "q": "G5C08",
+      "work": "5.0 + 5.0 + 0.750 = 10.750 nanofarads",
+      "calc": "5+5+.75"
+     },
+     "fam": "combining-parts"
+    },
+    {
+     "name": "Capacitors in series",
+     "f": "C = {C_{1} × C_{2}|C_{1} + C_{2}}",
+     "say": "C equals C 1 times C 2, divided by C 1 plus C 2",
+     "note": "Equal ones: divide one by how many. Three 100 µF make 33.3 µF.",
+     "ex": {
+      "q": "G5C12",
+      "work": "(20 × 50) ÷ (20 + 50) = 14.3 microfarads",
+      "calc": "20*50/70"
+     },
+     "fam": "combining-parts"
+    },
+    {
+     "name": "Inductors in series",
+     "f": "L = L_{1} + L_{2}",
+     "say": "L equals the sum of the inductors",
+     "ex": {
+      "q": "G5C11",
+      "work": "20 + 50 = 70 millihenries",
+      "calc": "20+50"
+     },
+     "fam": "combining-parts"
+    },
+    {
+     "name": "Equal inductors in parallel",
+     "f": "L = {L_{1}|n}",
+     "say": "L equals one inductor divided by how many there are",
+     "vars": [
+      [
+       "n",
+       "how many"
+      ]
+     ],
+     "note": "Inductors combine like resistors. Capacitors are the other way around.",
+     "ex": {
+      "q": "G5C10",
+      "work": "10 ÷ 3 = 3.3 millihenries",
+      "calc": "10/3"
+     },
+     "fam": "combining-parts"
+    }
+   ]
+  },
+  {
+   "title": "Transformers",
+   "items": [
+    {
+     "name": "Output voltage",
+     "f": "E_{S} = E_{P} × {N_{S}|N_{P}}",
+     "say": "secondary voltage equals primary voltage times secondary turns over primary turns",
+     "vars": [
+      [
+       "S",
+       "secondary"
+      ],
+      [
+       "P",
+       "primary"
+      ],
+      [
+       "N",
+       "turns"
+      ]
+     ],
+     "ex": {
+      "q": "G5C06",
+      "work": "120 × 1500 ÷ 500 = 360 volts",
+      "calc": "120*1500/500"
+     },
+     "fam": "transformers"
+    },
+    {
+     "name": "Matching two impedances",
+     "f": "turns ratio = √{{Z_{1}|Z_{2}}}",
+     "say": "turns ratio equals the square root of Z 1 over Z 2",
+     "vars": [
+      [
+       "Z",
+       "impedance in ohms"
+      ]
+     ],
+     "note": "Volts follow the turns. Impedance follows the turns squared.",
+     "ex": {
+      "q": "G5C07",
+      "work": "√(600 ÷ 50) = √12 = 3.5 to 1",
+      "calc": "sqrt(600/50)"
+     },
+     "fam": "transformers"
+    }
+   ]
+  },
+  {
+   "title": "Impedance, reactance and SWR",
+   "items": [
+    {
+     "name": "Impedance",
+     "f": "Z = {E|I}",
+     "say": "Z equals E divided by I",
+     "vars": [
+      [
+       "Z",
+       "ohms"
+      ],
+      [
+       "E",
+       "volts"
+      ],
+      [
+       "I",
+       "amperes"
+      ]
+     ],
+     "ex": {
+      "q": "G5A08",
+      "work": "Voltage divided by current, like Ohm's law for AC",
+      "nocalc": "the question asks for the ratio itself"
+     },
+     "fam": "reactance-resonance"
+    },
+    {
+     "name": "Reactance of a coil",
+     "f": "X_{L} = 2πfL",
+     "say": "X L equals 2 pi f L",
+     "vars": [
+      [
+       "X_{L}",
+       "ohms"
+      ],
+      [
+       "f",
+       "hertz"
+      ],
+      [
+       "L",
+       "henries"
+      ]
+     ],
+     "ex": {
+      "q": "G5A05",
+      "work": "f is on top, so more frequency means more reactance",
+      "nocalc": "General asks only which way it goes"
+     },
+     "fam": "reactance-resonance"
+    },
+    {
+     "name": "Reactance of a capacitor",
+     "f": "X_{C} = {1|2πfC}",
+     "say": "X C equals 1 divided by 2 pi f C",
+     "vars": [
+      [
+       "X_{C}",
+       "ohms"
+      ],
+      [
+       "f",
+       "hertz"
+      ],
+      [
+       "C",
+       "farads"
+      ]
+     ],
+     "ex": {
+      "q": "G5A06",
+      "work": "f is on the bottom, so more frequency means less reactance",
+      "nocalc": "General asks only which way it goes"
+     },
+     "fam": "reactance-resonance"
+    },
+    {
+     "name": "SWR from two impedances",
+     "f": "SWR = {bigger|smaller}",
+     "say": "S W R equals the bigger impedance divided by the smaller",
+     "note": "Always the bigger one on top: 50 ohms into 10 ohms is 5:1.",
+     "ex": {
+      "q": "G9A09",
+      "work": "200 ÷ 50 = 4, so 4:1",
+      "calc": "200/50"
+     },
+     "fam": "swr"
+    }
+   ]
+  },
+  {
+   "title": "FM, sidebands and mixing",
+   "items": [
+    {
+     "name": "FM bandwidth",
+     "f": "BW = 2 × (deviation + audio)",
+     "say": "bandwidth equals 2 times, deviation plus highest audio frequency",
+     "note": "Known as Carson's rule.",
+     "ex": {
+      "q": "G8B06",
+      "work": "2 × (5 + 3) = 16 kHz",
+      "calc": "2*(5+3)"
+     },
+     "fam": "fm-deviation"
+    },
+    {
+     "name": "Deviation before a multiplier",
+     "f": "oscillator deviation = {final deviation|multiplier}",
+     "say": "oscillator deviation equals final deviation divided by the multiplier",
+     "ex": {
+      "q": "G8B07",
+      "work": "146.52 ÷ 12.21 = 12 times. 5,000 ÷ 12 = 416.7 Hz",
+      "calc": "5000/(146.52/12.21)"
+     },
+     "fam": "fm-deviation"
+    },
+    {
+     "name": "Space an LSB signal fills",
+     "f": "carrier − width to carrier",
+     "say": "from the carrier minus the width, up to the carrier",
+     "note": "3 kHz is 0.003 MHz.",
+     "ex": {
+      "q": "G4D08",
+      "work": "7.178 − 0.003 = 7.175, so 7.175 to 7.178 MHz",
+      "calc": "7.178-0.003"
+     },
+     "fam": "sidebands"
+    },
+    {
+     "name": "Space a USB signal fills",
+     "f": "carrier to carrier + width",
+     "say": "from the carrier, up to the carrier plus the width",
+     "ex": {
+      "q": "G4D09",
+      "work": "14.347 + 0.003 = 14.350, so 14.347 to 14.350 MHz",
+      "calc": "14.347+0.003"
+     },
+     "fam": "sidebands"
+    },
+    {
+     "name": "Mixer output",
+     "f": "f_{out} = LO + RF and LO − RF",
+     "say": "the output is the sum and the difference of L O and R F",
+     "vars": [
+      [
+       "LO",
+       "local oscillator"
+      ],
+      [
+       "RF",
+       "incoming signal"
+      ]
+     ],
+     "ex": {
+      "q": "G8B11",
+      "work": "A mixer puts out the sum and the difference",
+      "nocalc": "no numbers in this one"
+     },
+     "fam": "mixers-images"
+    },
+    {
+     "name": "Odd-order intermod",
+     "f": "2F_{1} − F_{2}",
+     "say": "2 F 1 minus F 2",
+     "note": "These land right beside the signals you want.",
+     "ex": {
+      "q": "G8B13",
+      "work": "2 + 1 = 3, and 3 is odd",
+      "nocalc": "the answer is the formula itself"
+     },
+     "fam": "intermod"
+    }
+   ]
+  },
+  {
+   "title": "Antennas and counters",
+   "items": [
+    {
+     "name": "Half-wave dipole",
+     "f": "L = {468|f}",
+     "say": "length equals 468 divided by frequency",
+     "vars": [
+      [
+       "L",
+       "length in feet"
+      ],
+      [
+       "f",
+       "frequency in MHz"
+      ]
+     ],
+     "ex": {
+      "q": "G9B10",
+      "work": "468 ÷ 14.250 = about 33 feet",
+      "calc": "468/14.25"
+     },
+     "fam": "antenna-length"
+    },
+    {
+     "name": "Quarter-wave vertical",
+     "f": "L = {234|f}",
+     "say": "length equals 234 divided by frequency",
+     "vars": [
+      [
+       "L",
+       "length in feet"
+      ],
+      [
+       "f",
+       "frequency in MHz"
+      ]
+     ],
+     "note": "Half of 468.",
+     "ex": {
+      "q": "G9B12",
+      "work": "234 ÷ 28.5 = about 8 feet",
+      "calc": "234/28.5"
+     },
+     "fam": "antenna-length"
+    },
+    {
+     "name": "Binary counter states",
+     "f": "states = 2^{n}",
+     "say": "states equals 2 to the power n",
+     "vars": [
+      [
+       "n",
+       "number of bits"
+      ]
+     ],
+     "ex": {
+      "q": "G7B05",
+      "work": "2 × 2 × 2 = 8 states",
+      "calc": "2**3"
+     },
+     "fam": "logic"
+    }
+   ]
+  }
+ ]
+}

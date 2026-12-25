@@ -6,6 +6,12 @@
    "title": "Abbreviations",
    "kind": "glossary",
    "idea": "Every abbreviation in the Technician pool, grouped with the ones it gets mixed up with."
+  },
+  {
+   "id": "formulas",
+   "title": "Formulas",
+   "kind": "formulas",
+   "idea": "The formulas on the Technician exam, each with a real question worked out."
   }
  ]
 }
