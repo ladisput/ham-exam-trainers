@@ -1,0 +1,61 @@
+{
+ "id": "rfi",
+ "minutes": 6,
+ "recap": [
+  "SSB interference sounds like distorted speech. CW sounds like humming or clicking.",
+  "A ferrite choke blocks common-mode current on a cable.",
+  "A bypass capacitor keeps RF out of audio circuits.",
+  "Arcing makes noise over a wide range."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Your neighbor hears you",
+   "p": [
+    "Your signal gets into the wires of their computer speakers. The wires work as an antenna."
+   ],
+   "scene": "rfspk",
+   "goal": "Listen in both modes, then silence it.",
+   "after": "Voice turns into **distorted speech**. Morse makes **humming or clicking**, on and off. A **ferrite choke** blocks the RF current on the outside of the cable."
+  },
+  {
+   "t": "pool",
+   "q": "G4C03",
+   "why": "SSB without a proper detector sounds like garbled speech."
+  },
+  {
+   "t": "pool",
+   "q": "G4C04",
+   "why": "There's no tone, because nothing in there makes one. Just hum or clicks."
+  },
+  {
+   "t": "pool",
+   "q": "G4C08",
+   "why": "The choke stops common-mode current."
+  },
+  {
+   "t": "say",
+   "h": "Another cure",
+   "p": [
+    "A **bypass capacitor** gives RF an easy way to ground. Audio frequencies are so low that the capacitor hardly lets them through, so the sound isn't affected."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4C01",
+   "why": "A capacitor passes RF to ground and leaves the audio alone."
+  },
+  {
+   "t": "say",
+   "h": "When you are the one with noise",
+   "p": [
+    "If the noise is on every band at once, think of **sparks**. A loose connection that **arcs**, in a power line or a switch, is like a tiny transmitter on all frequencies."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4C02",
+   "why": "Arcing covers a wide range of frequencies."
+  }
+ ]
+}

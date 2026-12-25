@@ -534,6 +534,26 @@ button.sel{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 .cwel .cgo{margin-top:24px}.calt{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}.calt .clink,.chelp .clink,.chint .clink{min-height:44px}
 .chelp{font-size:15px!important;margin:6px 0 0!important}.cidk{width:100%;min-height:56px;background:none;border-style:dashed;border-radius:17px}
 .cbuilt+.cgo{margin-top:12px}
+
+/* Harder math: refreshers, worked examples, practice with a calculator */
+.cbrush{margin:4px 0 16px;border:1px dashed var(--line);border-radius:16px;padding:0 16px;font-size:16.5px}.cbrush summary{min-height:50px;display:flex;align-items:center;font-weight:600;color:var(--accink);cursor:pointer}.cbrush summary::-webkit-details-marker{display:none}.cbrush summary:after{content:"+";margin-left:auto;font:600 24px/1 var(--disp)}.cbrush[open] summary:after{content:"−"}.cbrush p{margin:0 0 12px}
+.cwork{list-style:none;margin:6px 0 0;padding:0;counter-reset:w}.cwork li{counter-increment:w;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line)}.cwork li:before{content:counter(w);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--face);color:var(--accink);font:700 16px/30px var(--disp);text-align:center}
+.cwork b{display:block;font:700 24px/1.4 "Barlow Condensed",sans-serif;margin-top:4px}.cwork span b{display:inline;font:inherit;font-weight:600;margin:0}.cwork b span{font:inherit}
+@media(prefers-reduced-motion:no-preference){.cwork li{animation:rise .35s var(--ease)}}
+.ccalc .cdisp{flex-direction:column;align-items:flex-end;gap:2px;padding:12px 16px;min-height:92px;justify-content:center}.ccalc .cdisp b{font-size:clamp(25px,8vw,36px);max-width:100%;overflow-wrap:anywhere;text-align:right}
+.ckeys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:12px}.ckeys button{min-height:50px;padding:0;font:600 23px/1 "Barlow Condensed",sans-serif;touch-action:manipulation}.ckeys button:nth-child(5n),.ckeys button:nth-child(5n-1),.ckeys button:nth-child(18){background:var(--face)}
+.cgoes{--n:2}.chints p{background:var(--face);border-radius:14px;padding:12px 15px;margin:0 0 10px;font-size:16.5px}.cmth{display:block;font:700 23px/1.35 "Barlow Condensed",sans-serif;margin-top:4px}.cmore{width:100%;margin-top:12px}
+.cform .mfr{font-size:.82em}
+/* scenes: the General course */
+.gubs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gubs button{min-height:64px;padding:8px 12px;text-align:left}.gubs b{font:600 20px/1 "Barlow Condensed",sans-serif}.gubs i{display:flex;gap:2px;height:12px;margin-top:8px}.gubs u{background:var(--ok);border-radius:2px}.gubs u.x{background:repeating-linear-gradient(115deg,var(--red) 0 3px,var(--card) 3px 6px)}.gubs .ok{opacity:1;border-color:var(--ok);background:var(--okbg);color:var(--ink)}
+.gnight{fill:light-dark(#1b2a4a,#000)}.gdlay{fill:light-dark(#b8321f40,#ff7a6340)}.gaur{stroke:var(--ok)}
+.cbx3{fill:var(--card);stroke:var(--line)}.cthick{stroke-width:9}
+.cbxok{fill:light-dark(#dff5e4,#173322);stroke:var(--ok);stroke-width:2}
+.cteam{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cteam button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:76px;padding:10px 14px;text-align:left}.cteam b{font-size:18px}.cteam span{font-size:14px;color:var(--mute)}.cteam .sel{background:light-dark(#dff5e4,#173322);border-color:var(--ok)}.cteam .sel span{color:inherit}
+.gcore{stroke:light-dark(#b4bbb3,#46504b);stroke-width:20;stroke-linejoin:round}.cwhot2{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round}.thin2{stroke-width:3}
+.cscr{fill:light-dark(#12221a,#0b140f);stroke:var(--line)}.cscg{fill:none;stroke:#7fe0a030;stroke-width:1}.cscw{fill:none;stroke:#7bf0a4;stroke-width:2.4;stroke-linejoin:round}
+.cwf{fill:#ffd75e}
+.cbig.g{fill:var(--ok)}
 </style>
 <script>if(location.hash)document.documentElement.classList.add('deep')</script>
 </head>
@@ -6241,7 +6261,7 @@ SCENES.hunt=(el,done)=>{const T=[232,54],S={a:[56,150],b:[288,156]},F={};return 
    (hi: has chosen where to start; from: the unit the starting check suggested); answers to exam questions also go into P.h, so the
    practice side's S-meter moves as you learn. */
 const COURSE=(()=>{
-  let C=null,LES={},ORDER=[],S=null,stop=null,tab=null,DOC={};
+  let C=null,T=null,LES={},ORDER=[],S=null,stop=null,tab=null,DOC={};
   const pc=()=>{const c=P.course=P.course||{};c.done=c.done||{};c.cp=c.cp||{};c.at=c.at||null;return c}; // the same object every time: callers write to it
   const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   const built=id=>LES[id]&&LES[id].built,unitOf=id=>C.units.find(u=>u.lessons.some(l=>l.id===id));
@@ -6251,7 +6271,7 @@ const COURSE=(()=>{
   const unitById=id=>C.units.find(u=>u.id===id)||C.units[0];
   const halt=()=>{if(stop){try{stop()}catch(e){}stop=null}};
   const pickTab=t=>{sec=t;tab=t;pc().tab=t;save();if(location.hash)history.replaceState(null,'',location.pathname+location.search);home();scrollTo(0,0)};
-  function init(map){C=map;C.units.forEach(u=>u.lessons.forEach(l=>{LES[l.id]=l;ORDER.push(l.id)}));
+  function init(map){C=map;T=C.text;C.units.forEach(u=>u.lessons.forEach(l=>{LES[l.id]=l;ORDER.push(l.id)}));
     const p=pc();tab=p.tab||(Object.keys(P.h).length&&!Object.keys(p.done).length?'practice':'course')}
 
   /* Progress along the whole course: one block per unit, as wide as its lessons. */
@@ -6265,20 +6285,19 @@ const COURSE=(()=>{
     if($('#instx'))$('#instx').onclick=()=>{try{localStorage.setItem(LS+'-tipdone','1')}catch(e){}again()};
     if($('#inst'))$('#inst').onclick=async()=>{const e=window.__bip;if(!e)return;window.__bip=null;e.prompt();try{await e.userChoice}catch(x){}again()};
   }
+  const txt=t=>rich(t.replace('{n}',ORDER.length)),way=(id,w)=>`<button id="${id}"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></button>`;
   function welcome(){
     view='course';R=null;S=null;halt();app.classList.remove('tabbed');
     const p=pc(),prog=doneN()||p.at||Object.keys(P.h).length,nx=nextId();
     app.innerHTML=`${hero(esc(CFG.name),prog?'Where to next?':'Find your starting point','',false)}<main class="cwel">
-    <p>This site gets you ready for the Technician exam, the first ham radio license. It has two parts.</p>
-    <dl><div><dt>Course</dt><dd><b>Teaches you.</b> ${ORDER.length} short lessons that start from zero and explain everything on the exam.</dd></div><div><dt>Practice exams</dt><dd><b>Test you.</b> Real exam questions with a score, but no lesson first.</dd></div></dl>
+    <p>${txt(T.welcome)}</p>
+    <dl><div><dt>Course</dt><dd><b>Teaches you.</b> ${txt(T.teaches)}</dd></div><div><dt>Practice exams</dt><dd><b>Test you.</b> Real exam questions with a score, but no lesson first.</dd></div></dl>
     <h2>Which one sounds like you?</h2>
     <div class="cways">${prog?`<button id="wgo"><b>I’ve been here before</b><span>${tab==='practice'?'Take me back to the practice exams.':`Take me back to the course${nx?`. Next lesson: ${esc(LES[nx].title)}`:''}.`}</span></button>`:''}
-    <button id="wnew"><b>I’m new to this</b><span>Or you’re not sure. We’ll start at the very beginning.</span></button>
-    <button id="wsome"><b>I know some of it</b><span>Answer a few quick questions, and we’ll find the right lesson.</span></button>
-    <button id="wtest"><b>I’ve studied for the exam</b><span>See if you’d pass today.</span></button></div>
+    ${way('wnew',T.ways.new)}${way('wsome',T.ways.some)}${way('wtest',T.ways.test)}${T.none?way('wnone',T.ways.none):''}</div>
     <p class="small mute">You can’t pick wrong. Both parts stay open, and you can switch whenever you like.</p></main>${prog?'':installTip()}`;
     if(prog)$('#wgo').onclick=()=>choose(tab);
-    $('#wnew').onclick=goTo('start-new');$('#wsome').onclick=goTo('start-check');$('#wtest').onclick=goTo('start-exam');wireInstall(welcome);scrollTo(0,0);
+    $('#wnew').onclick=goTo('start-new');$('#wsome').onclick=goTo('start-check');$('#wtest').onclick=goTo('start-exam');if(T.none)$('#wnone').onclick=goTo('start-none');wireInstall(welcome);scrollTo(0,0);
   }
   /* One suggestion, one big button. */
   function suggest(h,ps,label,what,go,alt){
@@ -6289,7 +6308,9 @@ const COURSE=(()=>{
     $('#sgo').onclick=go;$('#sback').onclick=goTo('start');if(alt)$('#salt').onclick=alt[1];scrollTo(0,0);
   }
   const fromUnit=id=>()=>{const p=pc();if(id)p.from=id;else delete p.from;p.at=null;choose('course','lesson-'+(nextId()||ORDER[0]))};
-  const sugNew=()=>suggest('Start with the course',['Lesson 1 assumes you know nothing about radio. You learn by trying things, and the real exam questions come up as you go.','Lessons take about 7 minutes each. Your place is saved on this device, so stop whenever you like.','When you’ve finished the lessons, the practice exams show you when you’re ready for the real one.'],'Start lesson 1',LES[ORDER[0]].title,fromUnit(null));
+  const sugNew=()=>suggest('Start with the course',[T.lesson1,'Lessons take about 7 minutes each. Your place is saved on this device, so stop whenever you like.','When you’ve finished the lessons, the practice exams show you when you’re ready for the real one.'],'Start lesson 1',LES[ORDER[0]].title,fromUnit(null));
+  /* Someone who needs an earlier license first (only where the map's text has `none`). */
+  const sugNone=()=>suggest(T.none.h,T.none.p,T.none.label,T.none.what,()=>{location.href=CFG.web?T.none.web:T.none.url},[T.none.alt,goTo('start-new')]);
   const sugExam=(h,ps)=>suggest(h||'Start with a practice exam',ps||[`It works like the real one: ${EX} questions, no hints, and ${PASS} right is a pass.`,'Afterward you see every question you missed, with the right answer and why.','If it goes badly, that’s fine. The course teaches all of it.'],'Start now',`Practice exam, ${EX} questions`,goExam);
   /* Starting check: one question per unit, in course order. The third miss ends it, because by then the answer is known: start at the first unit missed. */
   function startCheck(){
@@ -6310,11 +6331,11 @@ const COURSE=(()=>{
     const p=pc(),nx=p.at&&built(p.at.id)&&!p.done[p.at.id]?p.at.id:nextId(),fresh=!doneN()&&!p.at&&!p.from,cov=new Set();
     Object.keys(p.done).forEach(id=>LES[id]&&LES[id].questions.forEach(q=>cov.add(q)));
     const nl=nx&&LES[nx],nu=nx&&unitOf(nx),mid=p.at&&p.at.id===nx&&(p.at.i>0||p.at.next>0);
-    app.innerHTML=`${hero('Teaches you',fresh?'Start from zero':esc(CFG.name)+' course',fresh?'Get your first ham radio license.':'')}<header class="chero">
-    <p>${fresh?`${ORDER.length} short lessons that take you from “what is a radio wave?” to ready for the Technician exam. You learn by doing things, and you answer the real exam questions as you go.`:`<b>${doneN()}</b> of ${ORDER.length} lessons done. <b>${cov.size}</b> of ${POOL.qs.length} exam questions covered.`}</p>
+    app.innerHTML=`${hero('Teaches you',fresh?esc(T.fresh.h):esc(CFG.name)+' course',fresh?esc(T.fresh.sub):'')}<header class="chero">
+    <p>${fresh?txt(T.fresh.p):`<b>${doneN()}</b> of ${ORDER.length} lessons done. <b>${cov.size}</b> of ${POOL.qs.length} exam questions covered.`}</p>
     ${fresh?'':dial()}
     ${nl?`<button class="pri cgo" data-l="${nx}"><span>${fresh?'Start with lesson 1':mid?'Pick up where you left off':'Next lesson'}</span><b>${esc(nl.title)}</b></button>`:`<p class="cbuilt">You’ve been through the whole course. Now take practice exams until you pass every time.</p><button class="pri cgo" id="cex"><span>What to do next</span><b>Take a practice exam</b></button>`}
-    ${fresh?'<p class="small mute" style="margin:10px 0 0">No experience, equipment or math background needed. Your place is saved on this device.</p>':''}
+    ${fresh?`<p class="small mute" style="margin:10px 0 0">${esc(T.fresh.foot)}</p>`:''}
     <p class="chelp"><button class="clink" id="chelp">Not sure where to start? Help me choose</button></p></header>
     ${C.preview?`<p class="cprev"><b>Being built.</b> ${esc(C.preview)}</p>`:''}
     ${fresh?installTip():''}
@@ -6357,15 +6378,51 @@ const COURSE=(()=>{
     shell(at.q.length,at.i,'Lesson progress','');
     app.querySelector('.cback').onclick=()=>{at.i--;save();step()};
     const go=()=>{at.i++;save();step()};NEXT().onclick=go;
-    const box=app.querySelector('.cstep');({say:rSay,play:rPlay,ask:rAsk,pool:rPool})[st.t](box,st);
+    const box=app.querySelector('.cstep');({say:rSay,play:rPlay,ask:rAsk,pool:rPool,work:rWork,solve:rSolve})[st.t](box,st);
     const h=box.querySelector('h2,.q');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
   }
   const paras=a=>(a||[]).map(x=>`<p>${rich(x)}</p>`).join('');
   function rSay(box,s){
-    box.innerHTML=`<h2>${esc(s.h)}</h2>${paras(s.p)}${s.formula?`<div class="cform">${esc(s.formula)}</div>`:''}${s.table?`<table class="ctab">${s.table.map(r=>`<tr>${r.map((c,i)=>`<${i?'td':'th'}>${esc(c)}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`:''}`;
+    box.innerHTML=`<h2>${esc(s.h)}</h2>${paras(s.p)}${s.formula?`<div class="cform">${maths(s.formula)}</div>`:''}${s.table?`<table class="ctab">${s.table.map(r=>`<tr>${r.map((c,i)=>`<${i?'td':'th'}>${esc(c)}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`:''}${brush(s)}`;
   }
+  /* An optional refresher from the license before this one, closed until asked for. */
+  const brush=s=>s.brush?`<details class="cbrush"><summary>${esc(s.brush.h)}</summary>${paras(s.brush.p)}</details>`:'';
+  /* A worked example, one line at a time. */
+  function rWork(box,s){
+    let i=0;const nx=NEXT(),go=nx.onclick;
+    box.innerHTML=`<h2>${esc(s.h)}</h2>${paras(s.p)}${brush(s)}<ol class="cwork" aria-live="polite"></ol><div class="cafter"></div>`;
+    const add=()=>{const[a,m]=s.lines[i++],li=document.createElement('li');li.innerHTML=`<span>${rich(a)}</span>${m?`<b>${maths(m)}</b>`:''}`;box.querySelector('.cwork').append(li);
+      if(i===s.lines.length){nx.textContent='Continue';nx.onclick=go;if(s.after){const a=box.querySelector('.cafter');a.innerHTML=`<p>${rich(s.after)}</p>`;reveal(a);return}}reveal(li)};
+    nx.textContent='Next step';nx.onclick=add;add();
+  }
+  /* Practice with numbers: a calculator, hints one at a time, and a fresh set of numbers on request. Our own problems, not exam questions. */
+  function rSolve(box,s){
+    let n=0,h=0,E='',won=false;const nx=NEXT(),fill=t=>t.replace(/\{(\w+)\}/g,(m,k)=>k in s.sets[n]?num(s.sets[n][k]):m),
+      num=v=>typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:6}):v,KEYS=['7','8','9','÷','√','4','5','6','×','²','1','2','3','−','(','0','.','⌫','+',')'],
+      SAY={'÷':'divided by','√':'square root','×':'times','²':'squared','−':'minus','⌫':'delete','+':'plus','(':'open parenthesis',')':'close parenthesis','.':'decimal point'};
+    const show=()=>{const v=calc(E);box.querySelector('.cx1').textContent=E||'0';box.querySelector('.cx2').textContent=E&&/[^\d.]/.test(E)&&isFinite(v)?'= '+num(+v.toPrecision(6)):'\u00a0'};
+    const press=k=>{if(k==='⌫')E=E.slice(0,-1);else if(k==='C')E='';else if(E.length<26)E+=k;show()};
+    const set=()=>{h=0;E='';const q=s.sets[n];
+      box.innerHTML=`<p class="ctag">Practice. Not on the exam.</p><h2>${esc(s.h)}</h2><p>${rich(fill(s.q))}</p><div class="ccalc"><div class="cdisp"><b class="cx1">0</b><span class="cx2">\u00a0</span></div><div class="ckeys">${KEYS.map(k=>`<button data-c="${k}"${SAY[k]?` aria-label="${SAY[k]}"`:''}>${k==='²'?'x²':k}</button>`).join('')}</div>
+      <div class="cseg cgoes"><button class="chint1">Give me a hint</button><button class="pri cgive">Is it right?</button></div></div><div class="chints" aria-live="polite"></div><div class="cafter" aria-live="polite"></div>${brush(s)}`;
+      box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>press(b.dataset.c));
+      const hb=box.querySelector('.chint1');hb.onclick=()=>{const d=document.createElement('p');d.innerHTML=hint(fill(s.hints[h++]));box.querySelector('.chints').append(d);if(h>=s.hints.length)hb.disabled=true;reveal(d)};
+      box.querySelector('.cgive').onclick=()=>{const v=calc(E),a=box.querySelector('.cafter');if(!E||!isFinite(v)){a.innerHTML='<p>Tap in your answer first. You can type the whole sum and let it do the math.</p>';return}
+        const ok=Math.abs(v-q.ans)<=Math.abs(q.ans)*(s.tol||.02),sl=!ok&&(s.slips||[]).find(x=>Math.abs(v-q[x[0]])<=Math.abs(q[x[0]])*.02);
+        a.innerHTML=ok?`<p><b>${num(q.ans)}${s.unit?' '+esc(s.unit):''}.</b> ${rich(fill(s.after))}</p>${s.sets.length>1?'<button class="cmore">Try one with different numbers</button>':''}`:`<p><b>Not yet.</b> ${sl?rich(fill(sl[1])):v>q.ans?'That’s too high.':'That’s too low.'}</p>`;
+        if(ok){won=true;nx.textContent='Continue';nx.classList.add('pri');box.querySelector('.ccalc').inert=true;hb.disabled=true;const m=a.querySelector('.cmore');if(m)m.onclick=()=>{n=(n+1)%s.sets.length;set();scrollTo(0,0)}}reveal(a)};show()};
+    const hint=t=>{const p=t.split('||');return rich(p[0])+(p[1]?`<b class="cmth">${maths(p[1])}</b>`:'')};
+    const key=e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest('button,summary')&&(e.key==='Enter'||e.key===' '))return;const k={'*':'×',x:'×','/':'÷','-':'−','^':'²',Backspace:'⌫',Escape:'C'}[e.key]||e.key;if(k==='Enter'){box.querySelector('.ccalc').inert||box.querySelector('.cgive').click();e.preventDefault()}else if(KEYS.includes(k)||k==='C'){press(k);e.preventDefault()}};
+    addEventListener('keydown',key);stop=()=>removeEventListener('keydown',key);nx.textContent='Skip this one';nx.classList.remove('pri');set();
+  }
+  /* The calculator's arithmetic: + − × ÷ √ ² and parentheses, usual order. NaN while the sum is unfinished. */
+  function calc(t){let i=0;const eat=c=>t[i]===c&&++i;
+    const atom=()=>{let v;if(eat('√'))return Math.sqrt(atom());if(eat('−'))return-atom();if(eat('(')){v=sum();if(!eat(')')&&i<t.length)return NaN}else{const m=t.slice(i).match(/^(\d+\.?\d*|\.\d+)/);if(!m)return NaN;i+=m[0].length;v=+m[0]}while(eat('²'))v*=v;return v};
+    const prod=()=>{let v=atom();for(;;){if(eat('×'))v*=atom();else if(eat('÷'))v/=atom();else if(t[i]==='('||t[i]==='√')v*=atom();else return v}};
+    const sum=()=>{let v=prod();for(;;){if(eat('+'))v+=prod();else if(eat('−'))v-=prod();else return v}};
+    const v=sum();return i<t.length?NaN:v}
   function rPlay(box,s){
-    box.innerHTML=`<h2>${esc(s.h)}</h2>${paras(s.p)}<p class="cgoal">${esc(s.goal)}</p><div class="cscene"></div><div class="cafter" aria-live="polite"></div>`;
+    box.innerHTML=`<h2>${esc(s.h)}</h2>${paras(s.p)}${brush(s)}<p class="cgoal">${esc(s.goal)}</p><div class="cscene"></div><div class="cafter" aria-live="polite"></div>`;
     const nx=NEXT();nx.textContent='Skip this one';nx.classList.remove('pri');
     const done=()=>{if(!box.isConnected)return;nx.textContent='Continue';nx.classList.add('pri');box.querySelector('.cgoal').classList.add('ok');const a=box.querySelector('.cafter');a.innerHTML=`<p>${rich(s.after)}</p>`;reveal(a)};
     try{stop=SCENES[s.scene](box.querySelector('.cscene'),done,s)||null}catch(e){done()}
@@ -6427,14 +6484,14 @@ const COURSE=(()=>{
     home(){if(!C)return false;if(!pc().hi){welcome();return true}if(sec==='topics'||sec==='more'||tab!=='course')return false;courseHome();return true},
     /* Practice home: the tabs, then one line that says what this side is for and points to the course when that is the better next step. */
     tabs(){if(!C)return;const p=pc(),nx=nextId(),go=nx&&(doneN()||p.at),ready=odds().pass>.5;
-      app.querySelector('.hero').insertAdjacentHTML('afterend',`<div class="chint"><p>${!nx?'<b>You’ve finished the course.</b> Take practice exams until you pass every time.':go?`<b>These questions test you. They don’t teach first.</b> Your next lesson is waiting in the course: ${esc(LES[nx].title)}.`:ready?'<b>These questions test you.</b> If a topic feels shaky, the course explains it.':'<b>These questions test you. They don’t teach first.</b> New to radio? Take the course, then come back.'}</p>
+      app.querySelector('.hero').insertAdjacentHTML('afterend',`<div class="chint"><p>${!nx?'<b>You’ve finished the course.</b> Take practice exams until you pass every time.':go?`<b>These questions test you. They don’t teach first.</b> Your next lesson is waiting in the course: ${esc(LES[nx].title)}.`:ready?'<b>These questions test you.</b> If a topic feels shaky, the course explains it.':'<b>These questions test you. They don’t teach first.</b> '+esc(T.hint)}</p>
       <div class="row">${nx?`<button id="tgo">${go?'Next lesson':'Go to the course'}</button>`:''}<button class="clink" id="thelp">Help me choose</button></div></div>`);
       if(nx)$('#tgo').onclick=()=>go?choose('course','lesson-'+(p.at&&built(p.at.id)&&!p.done[p.at.id]?p.at.id:nx)):pickTab('course');$('#thelp').onclick=goTo('start')},
     /* After a failed mock exam: the first lesson, in course order, that teaches something they missed. */
     after(d){if(!C||!d.exam||d.s>=PASS||!d.miss.length)return;const l=ORDER.find(id=>built(id)&&LES[id].questions.some(q=>d.miss.some(m=>m.id===q)));
       app.querySelector('.card').insertAdjacentHTML('beforeend',`<button class="fambtn" id="aft"><span>The course teaches what you missed. Start here:</span><b>${esc(LES[l].title)}</b></button>`);$('#aft').onclick=()=>choose('course','lesson-'+l)},
-    route(){if(!C)return false;halt();const h=location.hash,s=h.match(/^#start(?:-(new|check|exam))?$/),l=h.match(/^#lesson-([a-z0-9-]+)$/),k=h.match(/^#checkpoint-([a-z0-9-]+)$/);
-      if(s){({new:sugNew,check:startCheck,exam:()=>sugExam()}[s[1]]||welcome)();return true}
+    route(){if(!C)return false;halt();const h=location.hash,s=h.match(/^#start(?:-(new|check|exam|none))?$/),l=h.match(/^#lesson-([a-z0-9-]+)$/),k=h.match(/^#checkpoint-([a-z0-9-]+)$/);
+      if(s){({new:sugNew,check:startCheck,exam:()=>sugExam(),none:T.none&&sugNone}[s[1]]||welcome)();return true}
       if(l&&built(l[1])){lesson(l[1]);return true}if(k&&C.units.some(u=>u.id===k[1]&&u.lessons.every(x=>x.built))){checkpoint(k[1]);return true}return false}};
 })();
 const REFS={};

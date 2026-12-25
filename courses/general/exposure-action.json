@@ -1,0 +1,91 @@
+{
+ "id": "exposure-action",
+ "minutes": 7,
+ "recap": [
+  "If you're not exempt, evaluate with FCC OET Bulletin 65.",
+  "Calculate, model or measure. Measuring needs calibrated equipment.",
+  "Keep people out of high exposure areas, and the beam away from neighbors.",
+  "With an indoor antenna, check the rooms people use."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Start with the easy check",
+   "p": [
+    "The FCC has a simple formula. If your station passes, it's **exempt**, and you're done. If not, you need a real **evaluation**, using a document called **OET Bulletin 65**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G0A06",
+   "why": "Not exempt? Do an evaluation with OET Bulletin 65."
+  },
+  {
+   "t": "say",
+   "h": "Three ways to do it",
+   "p": [
+    "You can **calculate** with Bulletin 65, use a **computer model**, or **measure** the field. Most hams use a free calculator on the web.",
+    "To measure, you need a **calibrated field strength meter** with a **calibrated antenna**. An SWR meter won't do."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G0A03",
+   "why": "Any of the three is fine."
+  },
+  {
+   "t": "pool",
+   "q": "G0A09",
+   "why": "Both the meter and its antenna have to be calibrated."
+  },
+  {
+   "t": "play",
+   "h": "The neighbor's yard",
+   "p": [
+    "Your beam's **main lobe** is too strong at their place."
+   ],
+   "scene": "beamnb",
+   "goal": "Turn the beam to a safe direction.",
+   "after": "When they're outside, make sure the antenna **can't be pointed at them**."
+  },
+  {
+   "t": "pool",
+   "q": "G0A10",
+   "why": "Keep the beam from pointing at them while they're there."
+  },
+  {
+   "t": "say",
+   "h": "If there is a problem",
+   "p": [
+    "**Keep people away** from the strong spots. You can put up a fence, raise the antenna, or use less power. There's no form to send, and a neighbor's permission doesn't change the limit."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G0A08",
+   "why": "Evaluate, then keep people out of high exposure areas."
+  },
+  {
+   "t": "pool",
+   "q": "G0A05",
+   "why": "Take action so that nobody is exposed."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You live in an apartment and put your antenna in the living room. What should worry you most?",
+   "a": [
+    "People are very close to it",
+    "It will scratch the wall",
+    "It won't receive anything"
+   ],
+   "c": 0,
+   "why": "Up close, even modest power makes a strong field."
+  },
+  {
+   "t": "pool",
+   "q": "G0A11",
+   "why": "Check that the limits aren't exceeded in the rooms where people are."
+  }
+ ]
+}

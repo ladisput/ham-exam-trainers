@@ -5,11 +5,12 @@ Screenshots of every scene (before and after) go to shots/course/<exam>/. Shared
 scene needs its winning moves in MOVES (tools/course_moves.json), under its name or, when a lesson sets it up its own way, under
 'lesson:scene' ('lesson:scene:2' the second time): 'k=v' taps a choice, 'k:v' sets a slider, '!k' presses a button, '~ms' waits.
 It also reports text in a scene that overlaps other text or runs outside its drawing."""
-import asyncio,json,os,re,subprocess,sys,time
+import asyncio,json,os,re,subprocess,sys,time,socket
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXAM=next((a for a in sys.argv[1:] if os.path.isdir(f'{ROOT}/courses/{a}')),'technician')
-U=f'http://localhost:8799/{EXAM}/'
+with socket.socket() as k: k.bind(('',0));PORT=k.getsockname()[1]  # its own port, so several runs can go side by side
+U=f'http://localhost:{PORT}/{EXAM}/'
 MOVES=json.load(open(ROOT+'/tools/course_moves.json'))
 MAP=json.load(open(f'{ROOT}/courses/{EXAM}/_course.json'))
 load=lambda l:json.load(open(f'{ROOT}/courses/{EXAM}/{l}.json'))
@@ -156,7 +157,7 @@ async def main():
   only=[a for a in args if not a.isdigit()];nums=[int(a) for a in args if a.isdigit()]
   if nums: units=[x for x in units if x[0] in nums]
   if only: units=[x for x in units if any(l['id'] in only for l in x[1]['lessons'])]
-  srv=subprocess.Popen([sys.executable,'-m','http.server','8799'],cwd=ROOT+'/web',stdout=-3,stderr=-3);time.sleep(1)
+  srv=subprocess.Popen([sys.executable,'-m','http.server',str(PORT)],cwd=ROOT+'/web',stdout=-3,stderr=-3);time.sleep(1)
   try:
     async with async_playwright() as p:
       b=await p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'))

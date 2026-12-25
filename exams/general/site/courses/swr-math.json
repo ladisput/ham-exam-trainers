@@ -1,0 +1,94 @@
+{
+ "id": "swr-math",
+ "minutes": 7,
+ "recap": [
+  "Power reflects when the antenna and the line don't match.",
+  "No standing waves means the antenna matches the line.",
+  "SWR = bigger impedance ÷ smaller impedance."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Watch the waves come back",
+   "p": [
+    "A signal travels to the antenna. If the antenna's impedance is different from the line's, part of the power is **reflected**."
+   ],
+   "scene": "reflz",
+   "goal": "Change the antenna until nothing comes back.",
+   "after": "The waves going out and coming back add up to **standing waves** on the line. When the antenna **matches** the line, there are none."
+  },
+  {
+   "t": "pool",
+   "q": "G9A04",
+   "why": "A mismatch between the line and the antenna."
+  },
+  {
+   "t": "pool",
+   "q": "G9A07",
+   "why": "Match the feed point to the line. The length of the line doesn't matter."
+  },
+  {
+   "t": "work",
+   "h": "How bad is the mismatch?",
+   "p": [
+    "For a plain resistance it's just one division: the bigger number over the smaller one."
+   ],
+   "lines": [
+    [
+     "200 ohms on a 50 ohm line",
+     "200 ÷ 50 = 4, so 4:1"
+    ],
+    [
+     "10 ohms on a 50 ohm line",
+     "50 ÷ 10 = 5, so 5:1"
+    ]
+   ],
+   "after": "SWR is never below 1. If an answer says 1:4, cross it out."
+  },
+  {
+   "t": "pool",
+   "q": "G9A09",
+   "why": "200 ÷ 50 = 4. And the bigger number goes first."
+  },
+  {
+   "t": "pool",
+   "q": "G9A10",
+   "why": "50 ÷ 10 = 5."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "A 50 ohm line feeds an antenna of {Z} ohms. The SWR is how much to 1?",
+   "sets": [
+    {
+     "Z": 150,
+     "ans": 3,
+     "s": 0.333
+    },
+    {
+     "Z": 25,
+     "ans": 2,
+     "s": 0.5
+    },
+    {
+     "Z": 300,
+     "ans": 6,
+     "s": 0.167
+    }
+   ],
+   "calc": "max(Z,50)/min(Z,50)",
+   "unit": "to 1",
+   "hints": [
+    "Which is bigger, {Z} or 50?",
+    "Divide the bigger one by the smaller one."
+   ],
+   "after": "Bigger divided by smaller.",
+   "slips": [
+    [
+     "s",
+     "Upside down. SWR is always 1 or more."
+    ]
+   ]
+  }
+ ]
+}

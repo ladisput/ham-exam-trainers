@@ -981,6 +981,462 @@
     "G8B13",
     "G4B02"
    ]
+  },
+  {
+   "id": "digital-hf",
+   "title": "Computers on the air",
+   "blurb": "FT8, RTTY, PSK31, error correction and radio email.",
+   "lessons": [
+    {
+     "id": "waterfall",
+     "title": "Read the waterfall",
+     "questions": [
+      "G8C14",
+      "G8C13",
+      "G4A11",
+      "G8B08",
+      "G2E08"
+     ],
+     "page": "waterfall-ft8",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "ft8",
+     "title": "FT8",
+     "questions": [
+      "G8A09",
+      "G8C07",
+      "G2E07",
+      "G2E04",
+      "G2E05",
+      "G2E15",
+      "G8C15"
+     ],
+     "page": "waterfall-ft8",
+     "built": true,
+     "minutes": 8
+    },
+    {
+     "id": "rtty",
+     "title": "RTTY, the old teleprinter",
+     "questions": [
+      "G8C11",
+      "G8C04",
+      "G2E06",
+      "G2E01",
+      "G2E14",
+      "G8A01"
+     ],
+     "page": "rtty-fsk",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "psk",
+     "title": "PSK31",
+     "questions": [
+      "G8C12",
+      "G8C08",
+      "G8A12",
+      "G8A06"
+     ],
+     "page": "psk",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "arq-fec",
+     "title": "Getting it right",
+     "questions": [
+      "G8C03",
+      "G8C05",
+      "G8C06",
+      "G8C10",
+      "G2E09",
+      "G2E03"
+     ],
+     "page": "arq-fec",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "winlink-mesh",
+     "title": "Email and networks by radio",
+     "questions": [
+      "G2E12",
+      "G2E02",
+      "G2E13",
+      "G2E10",
+      "G8C09",
+      "G2E11",
+      "G8C16"
+     ],
+     "page": "winlink-mesh",
+     "built": true,
+     "minutes": 7
+    }
+   ],
+   "check": [
+    "G2E04",
+    "G2E06",
+    "G8C10"
+   ]
+  },
+  {
+   "id": "antennas-general",
+   "title": "Antennas for HF",
+   "blurb": "Cut a dipole, hang it well, build a beam, and cover several bands.",
+   "lessons": [
+    {
+     "id": "wire-length",
+     "title": "Cut a wire to length",
+     "questions": [
+      "G9B10",
+      "G9B11",
+      "G9B12"
+     ],
+     "page": "antenna-length",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "dipole-pattern",
+     "title": "Where a dipole sends its power",
+     "questions": [
+      "G9B04",
+      "G9B05",
+      "G9B09",
+      "G9D12"
+     ],
+     "page": "patterns",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "feed-impedance",
+     "title": "Where you feed it matters",
+     "questions": [
+      "G9B08",
+      "G9D02",
+      "G9B07"
+     ],
+     "page": "dipole-feed",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "verticals",
+     "title": "Verticals and random wires",
+     "questions": [
+      "G9B03",
+      "G9B02",
+      "G9B06",
+      "G9B01"
+     ],
+     "page": "dipole-feed",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "yagi-parts",
+     "title": "Build a beam",
+     "questions": [
+      "G9C02",
+      "G9C03",
+      "G9C05",
+      "G9C08",
+      "G9C07"
+     ],
+     "page": "yagi",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "yagi-more",
+     "title": "Get more from a beam",
+     "questions": [
+      "G9C04",
+      "G9C09",
+      "G9D05",
+      "G9C10",
+      "G9C01"
+     ],
+     "page": "yagi",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "yagi-match",
+     "title": "Two ways to match a beam",
+     "questions": [
+      "G9C11",
+      "G9C12"
+     ],
+     "page": "yagi",
+     "built": true,
+     "minutes": 4
+    },
+    {
+     "id": "multiband",
+     "title": "One antenna, many bands",
+     "questions": [
+      "G9D04",
+      "G9D11",
+      "G9D06",
+      "G9D07"
+     ],
+     "page": "short-antennas",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "special-antennas",
+     "title": "Three odd ones",
+     "questions": [
+      "G9D03",
+      "G9D09",
+      "G9D10"
+     ],
+     "page": "patterns",
+     "built": true,
+     "minutes": 5
+    }
+   ],
+   "check": [
+    "G9B10",
+    "G9B07",
+    "G9C03"
+   ]
+  },
+  {
+   "id": "feed-lines-general",
+   "title": "Feed lines and SWR",
+   "blurb": "Where your power goes on its way to the antenna.",
+   "lessons": [
+    {
+     "id": "feed-lines",
+     "title": "Two kinds of feed line",
+     "questions": [
+      "G9A01",
+      "G9A03",
+      "G9A05",
+      "G9A06"
+     ],
+     "page": "feed-lines",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "swr-math",
+     "title": "SWR, in one division",
+     "questions": [
+      "G9A04",
+      "G9A07",
+      "G9A09",
+      "G9A10"
+     ],
+     "page": "swr",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "tuner-truth",
+     "title": "What a tuner really does",
+     "questions": [
+      "G9A08",
+      "G4A06",
+      "G9A02",
+      "G9A11"
+     ],
+     "page": "swr",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "measuring",
+     "title": "Measure it",
+     "questions": [
+      "G4B10",
+      "G4B11",
+      "G4B13",
+      "G4B12"
+     ],
+     "page": "swr",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "connectors",
+     "title": "Connectors",
+     "questions": [
+      "G6B04",
+      "G6B07",
+      "G6B11",
+      "G6B12"
+     ],
+     "page": "connectors",
+     "built": true,
+     "minutes": 5
+    }
+   ],
+   "check": [
+    "G9A05",
+    "G9A08",
+    "G9A10"
+   ]
+  },
+  {
+   "id": "station-safety-general",
+   "title": "Your station and your safety",
+   "blurb": "Cars, batteries, interference, grounding, wiring, lightning and RF exposure.",
+   "lessons": [
+    {
+     "id": "hf-car",
+     "title": "HF in the car",
+     "questions": [
+      "G4E03",
+      "G4E04",
+      "G4E07"
+     ],
+     "page": "station-power",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "mobile-antennas",
+     "title": "Making a short antenna work",
+     "questions": [
+      "G4E05",
+      "G9D08",
+      "G4E01",
+      "G4E06",
+      "G4E02"
+     ],
+     "page": "short-antennas",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "solar-battery",
+     "title": "Sun and batteries",
+     "questions": [
+      "G4E09",
+      "G4E08",
+      "G4E10",
+      "G4E11",
+      "G6A01",
+      "G6A02"
+     ],
+     "page": "station-power",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "rfi",
+     "title": "Interference at home",
+     "questions": [
+      "G4C03",
+      "G4C04",
+      "G4C08",
+      "G4C01",
+      "G4C02"
+     ],
+     "page": "rfi-grounds",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "rf-grounds",
+     "title": "A good ground",
+     "questions": [
+      "G4C05",
+      "G4C06",
+      "G4C11",
+      "G4C10",
+      "G4C09",
+      "G4C12"
+     ],
+     "page": "rfi-grounds",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "mains",
+     "title": "House wiring",
+     "questions": [
+      "G0B06",
+      "G0B02",
+      "G0B03",
+      "G0B01",
+      "G0B05"
+     ],
+     "page": "ac-lightning",
+     "built": true,
+     "minutes": 7
+    },
+    {
+     "id": "lightning",
+     "title": "Lightning",
+     "questions": [
+      "G0B13",
+      "G0B04",
+      "G0B11",
+      "G4C07"
+     ],
+     "page": "ac-lightning",
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "towers-tools",
+     "title": "Towers, generators and solder",
+     "questions": [
+      "G0B07",
+      "G0B08",
+      "G0B09",
+      "G0B10"
+     ],
+     "built": true,
+     "minutes": 5
+    },
+    {
+     "id": "rf-exposure",
+     "title": "RF and your body",
+     "questions": [
+      "G0A01",
+      "G0A02",
+      "G0A04",
+      "G0A07",
+      "G0A12"
+     ],
+     "page": "rf-exposure",
+     "built": true,
+     "minutes": 6
+    },
+    {
+     "id": "exposure-action",
+     "title": "Checking your own station",
+     "questions": [
+      "G0A06",
+      "G0A03",
+      "G0A09",
+      "G0A10",
+      "G0A08",
+      "G0A05",
+      "G0A11"
+     ],
+     "page": "rf-exposure",
+     "built": true,
+     "minutes": 7
+    }
+   ],
+   "check": [
+    "G4E03",
+    "G4C09",
+    "G0B01",
+    "G0A07"
+   ]
   }
  ]
 }

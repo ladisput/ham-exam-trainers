@@ -76,7 +76,7 @@ def earlier_terms(exam):
     return out
 
 
-CALC = {k: getattr(math, k) for k in ("sqrt", "pi", "log10", "log2", "exp", "atan", "degrees", "ceil")}
+CALC = {"max": max, "min": min} | {k: getattr(math, k) for k in ("sqrt", "pi", "log10", "log2", "exp", "atan", "degrees", "ceil")}
 
 
 def check_formulas(ref, rid, exam, BY):

@@ -1,0 +1,76 @@
+{
+ "id": "rtty",
+ "minutes": 7,
+ "recap": [
+  "The two tones are mark and space, 170 Hz apart.",
+  "Baudot: 5 bits plus start and stop bits.",
+  "RTTY is normally sent on LSB.",
+  "Direct FSK changes the oscillator's frequency."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Two tones and five bits",
+   "p": [
+    "**RTTY** is short for radioteletype. It began with mechanical typewriters. It's still a favorite in contests, and it's simple: one tone means 1, the other means 0. They're called **mark** and **space**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8C11",
+   "why": "Mark and space."
+  },
+  {
+   "t": "play",
+   "h": "Send a letter",
+   "p": [
+    "RTTY uses the **Baudot** code. Each letter is five bits. A start bit and a stop bit go around it."
+   ],
+   "scene": "baudot",
+   "goal": "Set the five bits to send the letter Y: 1 0 1 0 1.",
+   "after": "Five bits for the letter, plus **start and stop** bits, so the other machine knows where each letter begins."
+  },
+  {
+   "t": "pool",
+   "q": "G8C04",
+   "why": "5 bits, with extra start and stop bits."
+  },
+  {
+   "t": "play",
+   "h": "Tune one in",
+   "p": [
+    "Your screen shows nonsense. The two peaks have to line up with your two markers."
+   ],
+   "scene": "rttyt",
+   "goal": "Tune until you can read it. Check the sideband as well.",
+   "after": "The markers are **170 Hz** apart, the usual shift on HF. And RTTY is normally sent on **LSB**. On USB, mark and space trade places."
+  },
+  {
+   "t": "pool",
+   "q": "G2E06",
+   "why": "170 Hz."
+  },
+  {
+   "t": "pool",
+   "q": "G2E01",
+   "why": "LSB, unlike almost every other digital mode."
+  },
+  {
+   "t": "pool",
+   "q": "G2E14",
+   "why": "Reversed tones, wrong speed, wrong sideband. Each one gives you nonsense."
+  },
+  {
+   "t": "say",
+   "h": "Two ways to make the tones",
+   "p": [
+    "With **AFSK**, your computer plays two sounds into the microphone input. With **direct FSK**, a digital signal changes the radio's **oscillator** itself."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8A01",
+   "why": "Direct means the control signal moves the oscillator."
+  }
+ ]
+}
