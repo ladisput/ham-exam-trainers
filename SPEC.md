@@ -316,6 +316,11 @@ license is a place your signal reaches, and each trainer opens on a picture of i
   the host serves it as is, with no build step. Never hand-edit it.
 - The template's `<!--fonts-->`, `<!--web-head-->` and `<!--web-body-->` markers are filled only by the web build, which
   also sets `CFG.web` (shows the "Put it on your home screen" card). The artifact build leaves them as comments.
+- `app/web/update.html` = the "New version ready" message, added to every trainer by the web build only. It needs no step per
+  release: `web.py` stamps each page and service worker with a version made from the files, a new copy downloads in the
+  background and waits, and the message shows while that version differs from the page's own. It shows on the tab bar
+  screens only, never over a question, lesson or topic page. Tapping Update, or closing and reopening, brings the new version in.
+- `tools/test_update.py` = headless check of that message: deploys pretend new versions into a scratch copy of `web/`.
 - `tools/test_web.py` = headless check of `web/`: hub, manifest and icons, service worker, fonts, then offline: opens,
   answers, family page with figures, progress kept across a reload. `SITE=web/<exam> tools/test_app.py <exam>` walks the
   web build with the normal test.
@@ -340,7 +345,7 @@ On iPhone the home screen app and Safari keep separate storage, so the install c
    every formula result recomputed in code; scope rule re-read against the family's questions.
 4. `python3 tools/site.py build <exam>`, then `python3 tools/test_app.py <exam>` (and `tools/test_presets.py <exam>` for widget modules): no page errors; look at the screenshots at 390px wide.
 5. Publish with `publish_files` (mode `patch`) to the slug in `ARTIFACTS.md`, then update `TRACKER.md`.
-6. Website: `python3 tools/web.py build`, then `python3 tools/test_web.py` (all checks pass), and commit `web/`.
+6. Website: `python3 tools/web.py build`, then `python3 tools/test_web.py` and `python3 tools/test_update.py` (all checks pass), and commit `web/`.
    Merging to `main` updates the public site; every PR branch gets its own preview link from Cloudflare Pages.
 
 ## Session workflow

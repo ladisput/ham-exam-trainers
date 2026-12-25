@@ -6637,9 +6637,39 @@ Promise.all([fetch('pool.json').then(r=>r.json()),fetch('hooks.json').then(r=>r.
 })();
 }
 </script>
+<style>
+/* "New version ready": sits just above the tab bar, on the main screens only, so it never covers a question, a lesson or a topic page. */
+#upd{display:none;position:fixed;z-index:6;left:50%;translate:-50% 0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 78px);width:min(440px,calc(100vw - 24px));align-items:center;gap:4px;padding:10px 6px 10px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 6px light-dark(#0000001a,#0008),0 18px 40px -12px light-dark(#1a14105c,#000c)}
+#app.tabbed:not([hidden])~#upd.on{display:flex}
+#app.tabbed:has(~#upd.on){padding-bottom:calc(196px + env(safe-area-inset-bottom))}
+#upd p{flex:1;margin:0;font-size:14px;line-height:1.3;color:var(--mute)}#upd b{display:block;font-size:16px;color:var(--ink)}
+#upd .x{border:0;background:none;padding:0;width:44px;flex:none;color:var(--mute)}#upd svg{display:block;margin:auto;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media(min-width:900px){#upd{bottom:20px}#app.tabbed:has(~#upd.on){padding-bottom:120px}}
+@media(prefers-reduced-motion:no-preference){#upd.on{animation:rise .42s var(--ease)}}
+</style>
+<div id="upd" role="status"></div>
 <script>
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+/* Offline copy and updates. A new version downloads in the background and waits (see SW in tools/web.py); the message shows
+   only when the waiting or running copy differs from the version this page was built as, so a current page never sees it. */
+if('serviceWorker' in navigator)addEventListener('load',async()=>{
+  const PAGE='67dfa91f9a2c@technician',sw=navigator.serviceWorker,box=document.getElementById('upd');let reg,going=false,later=false;
+  const ask=w=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=e=>r(e.data);w.postMessage('version',[c.port2])});
+  const check=async()=>{const w=reg&&reg.waiting||sw.controller;if(!w||going)return;const v=await ask(w);if(going)return;
+    const on=v!==PAGE&&!later;if(on===box.classList.contains('on'))return;box.classList.toggle('on',on);
+    box.innerHTML=on?'<p><b>New version ready</b>Your progress is kept.</p><button class="pri">Update</button><button class="x" aria-label="Not now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>':'';
+    if(!on)return;
+    box.querySelector('.x').onclick=()=>{later=true;check()};
+    box.querySelector('.pri').onclick=e=>{going=true;e.target.disabled=true;e.target.textContent='Updating…';
+      if(!reg.waiting)return location.reload();reg.waiting.postMessage('update');setTimeout(()=>location.reload(),5000)}};
+  sw.addEventListener('controllerchange',()=>going?location.reload():check());
+  try{reg=await sw.register('sw.js')}catch(e){}if(!reg)return;
+  const watch=w=>w&&w.addEventListener('statechange',check);
+  watch(reg.installing);reg.addEventListener('updatefound',()=>watch(reg.installing));check();
+  // An installed app is usually brought back to the front, not reloaded, so look for a new version then too.
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){later=false;check();reg.update().catch(()=>{})}});
+});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
+
 </body>
 </html>
