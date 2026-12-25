@@ -100,7 +100,30 @@ async def main():
                 assert "#ref-" + r["id"] in pg.url and await pg.is_hidden("#app")
                 if doc["kind"] == "glossary":
                     n = sum(len(g["items"]) for g in doc["groups"])
-                    assert await pg.locator("#fam .gl").count() == n, "the glossary should show every entry"
+                    G = pg.locator("#fam .rfg")
+                    # browsing: every group closed, titles and terms on view; a tap opens one
+                    assert await G.count() == len(doc["groups"]) and await pg.locator("#fam .rfg[open]").count() == 0, "groups should start closed"
+                    h = await pg.evaluate("document.documentElement.scrollHeight / innerHeight")
+                    assert h < 2.5, f"closed groups should fit about two screens, not {h:.1f}"
+                    await G.first.locator("summary").click(); assert await pg.locator("#fam .gl:visible").count() == len(doc["groups"][0]["items"])
+                    # search: finds a term by name, puts it first, finds the ones left off the page, and says when nothing matches
+                    t = doc["groups"][-1]["items"][0][0]
+                    await pg.fill("#rfind", t); assert await pg.locator("#fam .gl b").first.text_content() == t
+                    if doc.get("known"):
+                        t, m, _ = doc["known"][0]
+                        assert t not in [it[0] for g in doc["groups"] for it in g["items"]]
+                        await pg.fill("#rfind", t); assert m in await pg.locator("#rknown").text_content(), "search should find an earlier exam's term"
+                    await pg.fill("#rfind", "zzqq"); assert await pg.locator("#rnone").is_visible()
+                    # A to Z: the letters together hold every entry
+                    await pg.click('[data-rv="1"]'); assert await pg.input_value("#rfind") == ""
+                    az = 0
+                    for li in range(await pg.locator("[data-rl]").count()):
+                        await pg.locator("[data-rl]").nth(li).click(); az += await pg.locator("#fam .gl").count()
+                    assert az == n, "A to Z should hold every entry"
+                    await pg.click('[data-rv=""]')
+                    assert await pg.locator("#fam .rfg[open]").count() == 1, "the open group should still be open"
+                    await pg.evaluate("document.querySelectorAll('#fam .rfg').forEach(d => d.open = true)")
+                    assert await pg.locator("#fam .gl:visible").count() == n, "the glossary should show every entry"
                     assert await pg.locator("#fam .fambtn, #fam #fdrill").count() == 0, "a reference page has no question links"
                     # band buttons on each group: counts recomputed here the way site.py's check reads the pool, most first
                     import re
@@ -115,7 +138,7 @@ async def main():
                         n = {}
                         for qi in BY:
                             if any((t in W[qi] or len(t) > 1 and t + "s" in W[qi]) and qi.startswith(tuple(g.get("only", {}).get(t, [""]))) for t in terms): n[qi[:2]] = n.get(qi[:2], 0) + 1
-                        got = await pg.locator("#fam .card").nth(gi + 1).locator("[data-gb]").all_text_contents()
+                        got = await G.nth(gi).locator("[data-gb]").all_text_contents()
                         got = [x.replace(" ", "") for x in got]; cnt = [int(x[2:]) for x in got]
                         assert sorted(got) == sorted(f"{b_}{c}" for b_, c in n.items()) and cnt == sorted(cnt, reverse=True), (g["title"], got, n)
                     # tapping a band button opens that band
@@ -124,10 +147,22 @@ async def main():
                     assert "#band-" + fb in pg.url and await pg.is_hidden("#fam")
                     await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html"); await pg.wait_for_selector(".band"); await pg.click("[data-ct=topics]");
                     await pg.locator('#app button[data-ref]').nth(i).click(); await pg.wait_for_selector("#fback2")
+                if doc["kind"] == "formulas":
+                    F_ = [it for g in doc["groups"] for it in g["items"]]
+                    await pg.evaluate("document.querySelectorAll('#fam details').forEach(d => d.open = true)")
+                    assert await pg.locator("#fam .rfm").count() == len(F_), "every formula should show"
+                    assert await pg.locator("#fam .fme .ans").all_text_contents() == [BY[it["ex"]["q"]]["a"][BY[it["ex"]["q"]]["c"]] for it in F_]
+                    assert not set("{}|_^") & set("".join(await pg.locator("#fam .fmx").all_text_contents())), "raw formula markup is showing"
+                    assert await pg.locator("#fam [data-rf]").count() == sum(1 for it in F_ if it.get("fam")), "a formula's practice page is missing"
+                    await pg.fill("#rfind", F_[-1]["name"]); assert await pg.locator("#fam .rfm h4").first.text_content() == F_[-1]["name"]
+                    # its practice page opens, back returns to the same search, back again to Topics
+                    await pg.evaluate("document.querySelectorAll('#fam details').forEach(d => d.open = true)")
+                    await pg.locator("#fam [data-rf]").first.click(); await pg.wait_for_selector("#fdrill"); await pg.click("#fback")
+                    await pg.wait_for_selector("#rfind"); assert await pg.input_value("#rfind") == F_[-1]["name"]
                 await pg.screenshot(path=f"{out}/{exam}-ref-{r['id']}.png", full_page=True)
                 await pg.click("#fback2"); await pg.wait_for_selector("#app [data-ref]")
                 assert await pg.is_hidden("#fam") and "#ref-" not in pg.url
-                await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html#ref-{r['id']}"); await pg.wait_for_selector("#fam .gl, #fback2")
+                await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html#ref-{r['id']}"); await pg.wait_for_selector("#rfind")
                 await pg.click("#fback"); await pg.wait_for_selector("#app .band")
                 await pg.goto("about:blank"); await pg.goto(f"http://localhost:{PORT}/index.html"); await pg.wait_for_selector(".band"); await pg.click("[data-ct=topics]");
             # every real family page: loads, its widget card renders (not dropped by an error), every preset chip works

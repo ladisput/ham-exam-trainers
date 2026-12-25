@@ -235,19 +235,28 @@ existing mock exams. An exam has a course when `courses/<exam>/_course.json` exi
 
 Look-up pages that are not part of the family system: no question links to them, no "Still confused?" button, no drill,
 no readiness. The Topics tab lists them under "Reference" (above the family pages); they open over the current view
-like a family page (hash route `#ref-<id>`, back returns). Each exam has one so far: `abbreviations`.
+like a family page (hash route `#ref-<id>`, back returns). Each exam has two: `abbreviations` and `formulas`.
 
 - Files: `references/<exam>/<id>.json` with `id`, `exam`, `title`, optional `idea`, and `kind`. `tools/site.py build`
   copies them to `exams/<exam>/site/references/` and writes its `_index.json`; `check` validates them.
-- Each kind is a renderer in the `REFS` registry in `app/template.html` (`REFS[kind](doc)` returns the page's cards),
-  listed in `REF_KINDS` in `tools/site.py`. Add a new kind in both places.
-- `glossary`: each group card shows band buttons (top right, most questions first): how many questions in that band use any of the group's terms, counted in the page from the pool; tapping one opens the band. `groups` of `{title, items}`, each item `[term, meaning]` or `[term, meaning, note]` (shown as
+- Every kind shares one shell (`showRef` in `app/template.html`): a search box, then the groups closed with a peek at what is
+  inside, so nobody has to scroll past entries to find one. Kinds are listed in `REFS` there (what search reads, how an entry
+  looks) and in `REF_KINDS` in `tools/site.py`. Add a new kind in both places.
+- `glossary`: also has an A to Z view. Each opened group shows band buttons (most questions first): how many questions in that band use any of the group's terms, counted in the page from the pool; tapping one opens the band. `groups` of `{title, items}`, each item `[term, meaning]` or `[term, meaning, note]` (shown as
   "HF = High Frequency"). Groups follow related ideas (RACES beside ARES), not the alphabet. A term may list variants
   as "a.m., p.m.". `skip` maps pool tokens that look like abbreviations but aren't listed (call signs, figure labels,
   misspellings in wrong answers) to the reason. `check` fails if a term isn't in the exam's pool (scope rule) or if
   an abbreviation in the pool is neither listed nor skipped (completeness). Plurals count as the term (SDRs is SDR).
   A group may have `only`, `{term: [question id prefixes]}`, so a short term counts only the questions where it has this
   meaning (B = susceptance in `E5B`, not amplifier Class B); `check` fails if a prefix has no question using the term.
+- A glossary lists what is new at its level. `known` holds the pool terms someone already learned for an earlier license
+  (General: Technician; Extra: both). They count as covered, aren't shown, and the page's search still finds them; `build`
+  copies in their meanings and `check` fails if no earlier glossary explains one. Keep a term listed when its meaning
+  changes at the new level or it belongs to a set being learned (LEO beside HEO).
+- `formulas`: items of `{name, f, say, vars, note, ex, fam}`. `f` uses `{top|bottom}`, `√{...}`, `_{...}` and `^{...}`; `say` is
+  the spoken version. `ex` is one real pool question `q`, its `work`, and `calc`, an expression `check` runs and compares with
+  the pool's correct answer (rounded as printed there; `tol` percent for "closest" questions, `ans` when the answer isn't the
+  number). No `calc` needs a `nocalc` reason. `fam` links to the "Still confused?" page to practice on.
 
 ## Extra family map
 

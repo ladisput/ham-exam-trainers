@@ -11,7 +11,7 @@ Usage (run from the repo root):
 Never hand-edit exams/<exam>/site/index.html: edit app/template.html (shared) or exam.json (per exam), then build.
 Never change an exam's "ls" key once it is live, or saved progress is lost.
 """
-import glob, json, os, re, shutil, sys
+import glob, json, math, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REQUIRED = ["title", "name", "tagline", "heading", "element", "source", "letter", "ex", "pass", "ls", "callSize", "callWidth"]
@@ -34,7 +34,7 @@ def reference_files(exam):
     return sorted(p for p in glob.glob(os.path.join(d, "*.json")) if not os.path.basename(p).startswith("_"))
 
 
-REF_KINDS = ("glossary",)  # page kinds the template can show (REFS in app/template.html)
+REF_KINDS = ("glossary", "formulas")  # page kinds the template can show (REFS in app/template.html)
 # lowercase or one-capital abbreviations the token scan below can't spot by their capitals
 LOWER_ABBR = {"Hz", "dc", "km", "a.m", "p.m", "khz"}
 
@@ -60,6 +60,57 @@ def question_words(q):
     return out
 
 
+EARLIER = {"general": ["technician"], "extra": ["technician", "general"]}  # exams passed before this one
+
+
+def earlier_terms(exam):
+    """{term: [term, meaning, exam]} from the glossaries of the exams passed before this one (where it was first learned)."""
+    out = {}
+    for e in EARLIER.get(exam, []):
+        for p in reference_files(e):
+            ref = load(p)
+            if ref.get("kind") == "glossary":
+                for g in ref["groups"]:
+                    for it in g["items"]:
+                        out.setdefault(it[0], [it[0], it[1], e])
+    return out
+
+
+CALC = {k: getattr(math, k) for k in ("sqrt", "pi", "log10", "log2", "exp", "atan", "degrees", "ceil")}
+
+
+def check_formulas(ref, rid, exam, BY):
+    """Every formula names a pool question; its worked result is recomputed and must round to the pool's correct answer."""
+    bad = []
+    fams = {os.path.basename(p)[:-5] for p in family_files(exam)}
+    for g in ref.get("groups", []):
+        for it in g.get("items", []):
+            at = f"reference {rid}: {it.get('name')}"
+            bad += [f"{at}: missing '{k}'" for k in ("name", "f", "say", "ex") if not it.get(k)]
+            ex = it.get("ex", {})
+            if it.get("fam") and it["fam"] not in fams:
+                bad.append(f"{at}: no family page {it['fam']}")
+            for s in [it.get("f", ""), ex.get("work", ""), it.get("note", "")]:
+                if s.count("{") != s.count("}"):
+                    bad.append(f"{at}: unbalanced braces in {s!r}")
+            if ex.get("q") not in BY:
+                bad.append(f"{at}: question {ex.get('q')} is not in the pool")
+                continue
+            if "calc" not in ex:
+                if not ex.get("nocalc"):
+                    bad.append(f"{at}: needs 'calc', or 'nocalc' with why")
+                continue
+            got = eval(ex["calc"], {"__builtins__": {}}, CALC)  # our own committed files, numbers and CALC only
+            q = BY[ex["q"]]
+            nums = re.findall(r"-?\d[\d,]*(?:\.\d+)?", ex.get("ans") or q["a"][q["c"]])
+            # right when it rounds to a number in the answer as printed there; 'tol' (percent) for "closest" questions
+            ok = any(abs(got - float(n.replace(",", ""))) <= (abs(got) * ex["tol"] / 100 if "tol" in ex else
+                     0.501 * 10 ** -len(n.partition(".")[2])) for n in nums)
+            if not ok:
+                bad.append(f"{at}: {ex['calc']} = {got:g}, but {ex['q']} says {ex.get('ans') or q['a'][q['c']]}")
+    return bad
+
+
 def check_refs(exam, BY):
     bad = []
     texts = [t for q in BY.values() for t in [q["q"]] + q["a"]]
@@ -77,6 +128,8 @@ def check_refs(exam, BY):
             bad.append(f"reference {rid}: exam '{ref.get('exam')}' should be '{exam}'")
         if ref.get("kind") not in REF_KINDS:
             bad.append(f"reference {rid}: kind '{ref.get('kind')}' is not one of {', '.join(REF_KINDS)}")
+        if ref.get("kind") == "formulas":
+            bad += check_formulas(ref, rid, exam, BY)
         if ref.get("kind") == "glossary":
             # scope rule: every listed abbreviation is in this exam's pool; completeness: every one in the pool is listed
             # (or in "skip", with the reason it isn't an abbreviation)
@@ -94,7 +147,11 @@ def check_refs(exam, BY):
                         if v not in words and v + "s" not in words and not any(v in w.replace("-", " ").replace("/", " ").split() for w in words):
                             bad.append(f"reference {rid}: {v} does not appear in the {exam} pool")
             skip = {k.rstrip(".") for k in ref.get("skip", {})}
-            known = terms | skip
+            # terms learned for an earlier license aren't listed, but the earlier glossary really has to explain them
+            before, old = earlier_terms(exam), set(ref.get("known", []))
+            bad += [f"reference {rid}: 'known' has {t}, which no earlier glossary explains" for t in sorted(old - set(before))]
+            bad += [f"reference {rid}: {t} is both listed and in 'known'" for t in sorted(old & terms)]
+            known = terms | skip | old | {t + "s" for t in old if len(t) > 1}
             known |= {t + "s" for t in terms if len(t) > 1}  # plurals: SDRs, QSOs
             for g in ref.get("groups", []):  # "only" limits which questions count toward a term's band buttons
                 gt = {v.rstrip(".") for it in g.get("items", []) for v in it[0].split(", ")}
@@ -436,7 +493,11 @@ def build(exam):
     for p in reference_files(exam):
         ref = load(p)
         os.makedirs(rout, exist_ok=True)
-        shutil.copy(p, os.path.join(rout, os.path.basename(p)))
+        if ref.get("known"):  # spell out the terms left off the page, so its search can still find them
+            before = earlier_terms(exam)
+            ref["known"] = [before[t] for t in ref["known"] if t in before]
+        with open(os.path.join(rout, os.path.basename(p)), "w", encoding="utf-8") as f:
+            json.dump(ref, f, ensure_ascii=False, indent=1)
         refs.append({"id": ref["id"], "title": ref["title"], "kind": ref["kind"], "idea": ref.get("idea", "")})
     if refs:
         with open(os.path.join(rout, "_index.json"), "w", encoding="utf-8") as f:

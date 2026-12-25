@@ -73,6 +73,9 @@ Families already built on a calculator, ladder, triangle, circuit or band chart 
 | R1 | Technician | Abbreviations glossary (`references/technician/abbreviations.json`), plus the reusable reference-page type | done |
 | R2 | General | Abbreviations glossary (`references/general/abbreviations.json`) | done |
 | R3 | Extra | Abbreviations glossary (`references/extra/abbreviations.json`) | done |
+| R4 | General, Extra | Glossaries list only what is new since the earlier exams (`known`) | done |
+| R5 | All | Search, closed groups and A to Z on the glossaries | done |
+| R6 | All | Formulas pages (`references/<exam>/formulas.json`), worked results checked against the pool | done |
 
 ## General
 
@@ -174,6 +177,7 @@ All 599 questions are in a family (none in more than two). Question lists and ea
 
 ## Log
 
+- 2026-12-24 (reference pages, round two): Brooke asked for General and Extra abbreviations without the basics already learned for earlier exams, a formulas reference, and browsing without scrolling past everything. General now lists 73 terms (47 left to Technician) and Extra 105 (81 left to the earlier exams); search still finds those. Both pages open with search and closed groups, abbreviations also have A to Z, and all three trainers have a Formulas page with a real question worked for each formula.
 - 2026-12-24 (new look): Brooke asked for a site-wide visual and UX upgrade, style only, lessons unchanged. New front page with a tuning dial, a picture and color per license, a tab bar (Course, Practice, Topics, More), topic search, new question, result and lesson-finish screens, new icons. Saved progress, questions, lessons and widgets are the same. See "Look and feel" in SPEC.md. Not tried on a real iPhone.
 - 2026-12-24 (where to start): Brooke asked that a fresh install or refresh explain the course versus the practice exams and suggest a start based on what the person knows. Added the welcome, the starting check, clearer tabs, and next-step hints.
 - 2026-12-24 (Technician course): Brooke tried the preview, called it excellent and asked for the rest. Lessons go live a few units at a time: units 1 to 4 first (PR technician-course), then 5 to 7, then 8 to 11. Units 1 to 4 went live in PR 45, 5 to 7 in PR 46, 8 to 11 in the PR after it, so all 69 lessons (409 questions, each once) are built. `tools/test_course.py` plays the whole course. Plan: https://claude.ai/artifact/Wxeu3mMpM6L4pvPZKrFoGg. `courses/technician/_course.json` is the map; a lesson is built once its own file exists.
