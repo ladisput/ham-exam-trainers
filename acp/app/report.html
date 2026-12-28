@@ -1,0 +1,6 @@
+<script>
+/* ACP.us app only: tell the server about errors on this page (errors.go), at most five per visit. */
+{let left=5;const send=(message,stack)=>{if(left-->0)navigator.sendBeacon('/errors',JSON.stringify({message:String(message).slice(0,500),stack:String(stack||'').slice(0,4000),page:location.pathname}))};
+addEventListener('error',e=>{if(e.message)send(e.message,e.error&&e.error.stack)});
+addEventListener('unhandledrejection',e=>send(e.reason&&e.reason.message||e.reason,e.reason&&e.reason.stack))}
+</script>

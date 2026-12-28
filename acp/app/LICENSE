@@ -1,0 +1,124 @@
+American Communist Party Internal Platform License, Version 1.0
+SPDX-License-Identifier: LicenseRef-ACP-Internal-Platform-1.0
+
+PROVISIONAL: This License has not yet been reviewed by counsel or approved by
+the Organization, and its text may change before final adoption.
+
+Copyright (c) 2026 Brooke
+
+1. Definitions
+
+"Organization" means the American Communist Party, its chapters, regional
+bodies, and affiliates, and its successors and assigns. An affiliate is any
+entity that controls, is controlled by, or is under common control with the
+American Communist Party.
+
+"Software" means the source code, compiled or packaged forms, documentation,
+configuration, and other materials in the project that contains this License,
+including every version and update an Author makes available to the
+Organization.
+
+"Author" means each copyright holder named above and each person who
+contributes material to the Software.
+
+"Platform" means the Organization's internal app platform, including the app
+registry and the services operated at acp.us and its subdomains, and any
+successor system the Organization operates.
+
+2. Copyright license
+
+Each Author grants the Organization a perpetual, irrevocable, worldwide,
+non-exclusive, fully paid-up, royalty-free license under the Author's
+copyrights in the Software to:
+
+(a) use, run, copy, and reproduce the Software;
+
+(b) modify, adapt, translate, and create derivative works of the Software;
+
+(c) host, deploy, and operate the Software and derivative works on the
+    Platform or any other infrastructure, and make them available over a
+    network;
+
+(d) display, perform, and distribute the Software and derivative works, in
+    source or any other form; and
+
+(e) sublicense any of these rights through multiple tiers, including to
+    contractors and service providers acting for the Organization.
+
+3. Patent license
+
+Each Author grants the Organization a perpetual, irrevocable, worldwide,
+non-exclusive, fully paid-up, royalty-free license to make, have made, use,
+sell, offer to sell, import, and otherwise transfer the Software and
+derivative works. This license covers every patent claim the Author owns or
+can license that would be infringed by the Software as the Author provided
+it, alone or combined with the rest of the Software.
+
+4. Modifications by the Organization
+
+The Organization has no obligation to share, license back, or attribute
+modifications or derivative works it creates. Subject to the Authors' rights
+in the original Software, the Organization owns the modifications it creates.
+
+5. No rights for others; reservation
+
+This License grants rights to the Organization only. No other person or
+entity receives any right in the Software under this License. Each Author
+keeps all rights not granted here, including the right to license the
+Software to others.
+
+6. Relationship to other agreements
+
+This License does not reduce any right the Organization holds in the Software
+under law, under the Organization's Constitution or other governing
+documents, or under another agreement, including an employment, contractor,
+volunteer, membership, or intellectual property assignment agreement. Where
+the Organization already owns the Software, including as a work made for hire
+under the United States Copyright Act, this License confirms the
+Organization's rights and limits none of them.
+
+7. Duration
+
+The rights granted in sections 2 and 3 continue without end. They survive an
+Author's departure from the Organization, the end of an Author's membership
+for any reason (including suspension or termination by the Organization),
+removal of the Software from the Platform, and retirement of the Platform. To
+the extent the law allows, each Author waives any right to terminate the
+grants in sections 2 and 3, including under 17 U.S.C. section 203.
+
+8. Author assurances
+
+Each Author states that, to the best of the Author's knowledge: (a) the
+Author has the right to grant this License; and (b) any third-party material
+in the Software is identified in the project, together with its license
+terms, and those terms permit the Organization to exercise the rights granted
+here.
+
+9. Moral rights
+
+To the extent the law allows, each Author waives, and agrees not to assert,
+moral rights or similar rights against the Organization's exercise of this
+License, including rights of attribution and integrity under 17 U.S.C.
+section 106A and any comparable state or foreign law.
+
+10. No warranty; limit of liability
+
+Apart from the assurances in section 8, the Software is provided as is, with
+no warranty of any kind, whether express or implied, including warranties of
+merchantability, fitness for a particular purpose, and non-infringement. To
+the extent the law allows, no Author is liable to the Organization for any
+damages arising from this License or from use of the Software, except for
+damages caused by that Author's deliberate misconduct.
+
+11. General
+
+This License is governed by the federal laws of the United States of America
+and, where state law applies, the laws of the State of Nevada, without regard
+to conflict of laws rules. If a court finds any provision unenforceable, that
+provision applies to the greatest extent permitted and the rest of this
+License stays in effect. The Organization may transfer its rights under this
+License without consent.
+
+12. Contact
+
+Questions about this License contact legal@acp.us.
