@@ -135,7 +135,11 @@ async def walk(exam, part, parts):
                 await c.clear_cookies()  # and without a connection, or when signing in fails, the saved page still opens
                 await c.set_offline(True); await g.reload(); await g.wait_for_timeout(500)
                 if len(await g.inner_text("body")) < 100: bad.append("doesn't open offline after the sign-in ran out")
-                await c.set_offline(False); await g.goto(url.rsplit("/", 2)[0] + "/"); await g.goto(url)
+                await c.set_offline(False); await c.route("**/authorize?*", lambda r: r.abort())
+                await g.reload(); await g.wait_for_timeout(1500)  # the party's sign-in is down: back to the saved page, which stays put
+                await g.goto(url); await g.wait_for_timeout(1500)
+                if g.url != url or len(await g.inner_text("body")) < 100: bad.append(f"sign-in down: at {g.url}")
+                await c.unroute("**/authorize?*"); await g.goto(url.rsplit("/", 2)[0] + "/"); await g.goto(url)
                 await g.evaluate("setTimeout(()=>{throw new Error('test error')})"); await g.wait_for_timeout(500)
                 if not any(s == 204 and "test error" in e for s, e in errors_posted): bad.append(f"the page error didn't arrive: {errors_posted}")
             elif errors_posted: bad.append(f"errors reported: {errors_posted[:3]}")

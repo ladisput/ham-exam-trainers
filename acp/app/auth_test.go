@@ -130,6 +130,9 @@ func TestSignIn(t *testing.T) {
 	if w := get(h, "/auth/session", "Cookie", cookie); w.Code != http.StatusNoContent {
 		t.Errorf("session: %d", w.Code)
 	}
+	if w := get(h, "/auth/oidc/callback?code=good&state="+state, "Cookie", cookie); w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/" {
+		t.Errorf("callback again when signed in: %d", w.Code)
+	}
 	// A cookie of one kind can't stand in for the other
 	if w := get(h, "/auth/session", "Cookie", sessionCookie+"="+strings.TrimPrefix(flow, flowCookie+"=")); w.Code != http.StatusUnauthorized {
 		t.Errorf("flow cookie as a session: %d", w.Code)
@@ -193,12 +196,15 @@ func TestRefusedSignIns(t *testing.T) {
 		"another issuer":  func(url.Values) bool { p.claims["iss"] = "https://example.org"; return true },
 		"expired token":   func(url.Values) bool { p.claims["exp"] = 1; return true },
 	} {
-		flow, state := p.begin(t, h, "/")
+		flow, state := p.begin(t, h, "/extra/")
 		q := url.Values{"code": {"good"}, "state": {state}}
 		if !change(q) {
 			flow = ""
 		}
 		w := get(h, "/auth/oidc/callback?"+q.Encode(), "Cookie", flow)
+		if want := `<a href="/extra/">`; flow != "" && !strings.Contains(w.Body.String(), want) {
+			t.Errorf("%s: no way back to the offline copy", name)
+		}
 		if w.Code != http.StatusBadRequest || sessionFrom(w) != "" {
 			t.Errorf("%s: %d", name, w.Code)
 		}
@@ -210,6 +216,13 @@ func TestRefusedSignIns(t *testing.T) {
 		t.Errorf("another key: %d", w.Code)
 	}
 	p.key = key
+}
+
+func TestNoticeWhenTheProviderIsDown(t *testing.T) {
+	w := get(members(t, "http://127.0.0.1:1"), "/auth/oidc?return_to=/general/%22%3E")
+	if w.Code != http.StatusBadGateway || !strings.Contains(w.Body.String(), `<a href="/general/&#34;&gt;">`) {
+		t.Errorf("%d %s", w.Code, w.Body)
+	}
 }
 
 func TestReturnToStaysOnThisSite(t *testing.T) {

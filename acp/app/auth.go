@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"log"
 	"net/http"
 	"net/url"
@@ -160,17 +161,18 @@ func (a *auth) discover(ctx context.Context) (*oidc.Provider, *oauth2.Config, er
 // start sends the browser to the provider. ?return_to=/path is where the person lands afterwards.
 func (a *auth) start(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
+	returnTo := localPath(r.URL.Query().Get("return_to"))
 	_, config, err := a.discover(r.Context())
 	if err != nil {
 		log.Print("sign-in failed: the identity provider is unreachable")
-		notice(w, http.StatusBadGateway, "Sign-in isn’t answering", "The party’s sign-in can’t be reached right now. Try again in a minute.")
+		notice(w, http.StatusBadGateway, "Sign-in isn’t answering", "The party’s sign-in can’t be reached right now. Try again in a minute.", returnTo)
 		return
 	}
 	f := flow{
 		State:    rand.Text(),
 		Nonce:    rand.Text(),
 		Verifier: oauth2.GenerateVerifier(),
-		ReturnTo: localPath(r.URL.Query().Get("return_to")),
+		ReturnTo: returnTo,
 		Expires:  time.Now().Add(flowLifetime),
 	}
 	a.write(w, flowCookie, f, flowLifetime)
@@ -180,7 +182,7 @@ func (a *auth) start(w http.ResponseWriter, r *http.Request) {
 // callback finishes the sign-in when the provider sends the person back with a code.
 func (a *auth) callback(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
-	var f flow
+	f := flow{ReturnTo: "/"}
 	err := a.read(r, flowCookie, &f)
 	http.SetCookie(w, cookie(flowCookie, "", -1))
 	if err != nil || time.Now().After(f.Expires) {
@@ -188,10 +190,15 @@ func (a *auth) callback(w http.ResponseWriter, r *http.Request) {
 	} else {
 		err = a.verify(r, f)
 	}
+	if err != nil && a.signedIn(r) {
+		// Two tabs signed in at once and the other one finished, or someone reloaded this address
+		http.Redirect(w, r, f.ReturnTo, http.StatusSeeOther)
+		return
+	}
 	if err != nil {
 		// verify returns fixed texts: provider errors can echo the code or tokens
 		log.Printf("sign-in failed: %v", err)
-		notice(w, http.StatusBadRequest, "That didn’t sign you in", "Ham Trainers is for party members. Sign in with your ACP account.")
+		notice(w, http.StatusBadRequest, "That didn’t sign you in", "Ham Trainers is for party members. Sign in with your ACP account.", f.ReturnTo)
 		return
 	}
 	a.write(w, sessionCookie, session{Expires: time.Now().Add(sessionLifetime)}, sessionLifetime)
@@ -286,9 +293,9 @@ func cookie(name, value string, maxAge int) *http.Cookie {
 	}
 }
 
-// notice is a page of its own, with a way back in. The home screen app has no address bar to retry
-// from.
-func notice(w http.ResponseWriter, status int, title, text string) {
+// notice is a page of its own, with a link to returnTo: that opens the offline copy, or starts the
+// sign-in again when there is none. The home screen app has no address bar to retry from.
+func notice(w http.ResponseWriter, status int, title, text, returnTo string) {
 	header := w.Header()
 	header.Set("Content-Type", "text/html; charset=utf-8")
 	header.Set("Content-Security-Policy", policyFor(nil))
@@ -306,7 +313,7 @@ a{padding:14px 24px;border-radius:20px;background:#2a0f1e;color:#ff9e45;font-wei
 </style>
 <h1>%[1]s</h1>
 <p>%[2]s</p>
-<a href="/">Sign in again</a>
+<a href="%[3]s">Open Ham Trainers</a>
 </html>
-`, title, text)
+`, title, text, html.EscapeString(returnTo))
 }

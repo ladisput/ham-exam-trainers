@@ -15,6 +15,7 @@ Courses, practice runs and mock exams for the Technician, General and Extra amat
   people: the session is an encrypted cookie with an expiry, and progress stays on each person's device. No database, egress or grants.
 - A sign-in lasts 7 days, longer than the template's 12 hours, because people open it from the home screen with weak or no signal.
   An offline copy on the device keeps working after that. I can shorten it if you'd rather.
+  There is no sign-out button, as the app shows nothing personal.
 - No `assets` package, since nginx would serve those files without a sign-in. The app serves them itself.
 - The app sends its own `script-src` (hashes of its inline scripts) and `style-src`.
 - Page errors go to GlitchTip through the app (`POST /errors`, size and rate limited). The pages use a few lines of their own

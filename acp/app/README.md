@@ -16,7 +16,7 @@ That's why there is no assets package: the platform's nginx would serve its file
 
 A trainer keeps an offline copy on the device after the first visit. It opens without a connection, and also
 after the sign-in has run out. With a connection, the page then sends the person to sign in again, once per visit
-(`report.html`, which the export puts in every page). New versions only download while signed in.
+until it works (`report.html`, which the export puts in every page). New versions only download while signed in.
 
 ## Running it
 
