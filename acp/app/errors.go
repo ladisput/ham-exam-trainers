@@ -11,7 +11,7 @@ import (
 )
 
 // pageError is an unhandled error in a trainer page. The browser can't reach GlitchTip itself, so
-// each page posts its errors here (see report.html). Nothing in it identifies the person.
+// each page posts its errors here (see report.html). It carries no account, address or headers.
 type pageError struct {
 	Message string `json:"message"`
 	Stack   string `json:"stack"`
@@ -19,7 +19,7 @@ type pageError struct {
 }
 
 const (
-	maxErrorBytes      = 8 << 10
+	maxErrorBytes      = 16 << 10
 	maxErrorsPerMinute = 30
 )
 

@@ -16,6 +16,7 @@ _: {
 
   assets = {
     package = "static";
+    # Everything but the pages and service workers, which the app sends with their own policy
     paths = {
       "/extra/apple-touch-icon.png" = "revalidate";
       "/extra/courses/" = "revalidate";

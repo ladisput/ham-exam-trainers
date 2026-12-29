@@ -74,6 +74,9 @@ func TestPagePolicyFitsTheRegistry(t *testing.T) {
 		if strings.Count(w.Body.String(), "<script") != strings.Count(w.Header().Get("Content-Security-Policy"), "sha256-") {
 			t.Errorf("%s: a script has no hash", page)
 		}
+		if strings.Contains(strings.ToLower(w.Body.String()), "claude") {
+			t.Errorf("%s: has code for the copies on claude.ai", page)
+		}
 		if !strings.Contains(w.Body.String(), "sendBeacon('/errors'") {
 			t.Errorf("%s: doesn't report its errors", page)
 		}

@@ -27,6 +27,18 @@ def write(path, text):
         f.write(text)
 
 
+def without_claude(html):
+    """Drops progress syncing, which only works in the copies on claude.ai, and comments that name files in this project."""
+    start = "\n(async()=>{\n  try{\n    if(!window.claude"
+    if start in html:
+        i = html.index(start)
+        end = "\n  }catch(e){}\n})();\n"
+        html = html[:i] + html[html.index(end, i) + len(end) - 1:]
+    html = re.sub(r"/\*(?:(?!\*/).)*\*/\n?", lambda m: "" if re.search(r"tools/\w+\.py|SPEC\.md|\(S3\)|TWC-", m[0]) else m[0], html, flags=re.S)
+    assert "claude" not in html.lower()
+    return html
+
+
 def export(out):
     site = os.path.join(out, "site")
     if os.path.isdir(site):
@@ -45,11 +57,12 @@ def export(out):
         page = os.path.join(d, "index.html")
         html = read(page)
         assert "<script>" in html, page
+        html = without_claude(html)
         html = html.replace("<script>", report + "<script>", 1)
         if "sw.js" in files:
             worker = read(os.path.join(d, "sw.js"))
             old, exam = re.search(r'const VERSION = "([0-9a-f]{12})@(\w+)"', worker).groups()
-            new = hashlib.sha256((old + report).encode()).hexdigest()[:12]
+            new = hashlib.sha256((old + html).encode()).hexdigest()[:12]
             assert f"{old}@{exam}" in html, page
             html = html.replace(f"{old}@{exam}", f"{new}@{exam}")
             write(os.path.join(d, "sw.js"), worker.replace(f"{old}@{exam}", f"{new}@{exam}"))
