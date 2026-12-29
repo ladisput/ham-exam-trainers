@@ -4,18 +4,25 @@ Courses, practice runs and mock exams for the three US amateur radio licenses (T
 Amateur Extra), at `ham-trainers.acp.us`. They work on a phone, install to the home screen and work offline.
 
 The trainers run entirely in the browser. Progress stays on the person's own device, so the app has no
-sign-in, no database and no secrets. A small Go server:
+database. A small Go server:
 
+- signs people in with their ACP account (`auth.go`), which only active members have. It keeps nothing about
+  who they are: the session is an encrypted cookie that holds only when it ends, after 7 days
 - sends the pages with a `Content-Security-Policy` that allows only their own inline scripts, by hash
 - passes unhandled page errors to GlitchTip (`errors.go`), without anything about the person
 
-Lesson files, pictures and fonts are in the `static` package, which the platform's nginx serves itself.
+Everything needs a sign-in except the manifests and home screen icons, which browsers fetch without cookies.
+That's why there is no assets package: the platform's nginx would serve its files to anyone.
+
+A trainer keeps an offline copy on the device after the first visit. It opens without a connection, and also
+after the sign-in has run out. With a connection, the page then sends the person to sign in again, once per visit
+(`report.html`, which the export puts in every page). New versions only download while signed in.
 
 ## Running it
 
 ```sh
 nix develop
-go run .    # http://localhost:8080
+go run .    # http://localhost:8080, without sign-in unless ACP_OIDC_ISSUER is set
 go test ./...
 nix flake check    # builds the app as the platform does, and runs the tests
 ```

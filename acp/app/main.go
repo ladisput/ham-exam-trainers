@@ -1,7 +1,7 @@
 // Ham Trainers: serves the exam trainers in site/ as an ACP.us app.
 //
 // The trainers run entirely in the browser and keep progress on each person's device, so the server
-// has no sign-in and no database. It sends the pages with a Content Security Policy that allows
+// has no database. It signs members in, sends the pages with a Content Security Policy that allows
 // exactly their own inline scripts, and passes page errors on to the platform's GlitchTip.
 package main
 
@@ -45,7 +45,14 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	handler, err := newHandler(site, reportToSentry)
+	// Only a local run, which listens on this computer alone, may go without sign-in
+	var signIn *auth
+	if os.Getenv("SOCKET_PATH") != "" || os.Getenv("ACP_OIDC_ISSUER") != "" {
+		if signIn, err = newAuth(os.Getenv); err != nil {
+			return err
+		}
+	}
+	handler, err := newHandler(site, reportToSentry, signIn)
 	if err != nil {
 		return err
 	}

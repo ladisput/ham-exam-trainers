@@ -96,13 +96,28 @@ func policyFor(page []byte) string {
 	return strings.Join(scripts, " ") + "; style-src 'self' 'unsafe-inline'"
 }
 
-func newHandler(site fs.FS, report func(pageError)) (http.Handler, error) {
+// isPublic reports whether a file is served without signing in. Browsers fetch the manifest and the
+// home screen icons without cookies. They hold only the trainer's name and picture.
+func isPublic(name string) bool {
+	return path.Ext(name) == ".webmanifest" || path.Ext(name) == ".png" && strings.Contains(path.Base(name), "icon")
+}
+
+// newHandler serves the site to people who are signed in, or to everyone when signIn is nil.
+func newHandler(site fs.FS, report func(pageError), signIn *auth) (http.Handler, error) {
 	files, err := loadSite(site)
 	if err != nil {
 		return nil, err
 	}
 	mux := http.NewServeMux()
-	mux.Handle("POST /errors", errorHandler(report))
+	reports := errorHandler(report)
+	mux.HandleFunc("POST /errors", func(w http.ResponseWriter, r *http.Request) {
+		if signIn == nil || signIn.require(w, r) {
+			reports.ServeHTTP(w, r)
+		}
+	})
+	if signIn != nil {
+		signIn.routes(mux)
+	}
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		f, found := files[r.URL.Path]
 		if !found {
@@ -113,7 +128,9 @@ func newHandler(site fs.FS, report func(pageError)) (http.Handler, error) {
 			http.NotFound(w, r)
 			return
 		}
-		f.serve(w, r)
+		if signIn == nil || isPublic(r.URL.Path) || signIn.require(w, r) {
+			f.serve(w, r)
+		}
 	})
 	return recoverPanics(mux), nil
 }
@@ -123,7 +140,7 @@ func (f *file) serve(w http.ResponseWriter, r *http.Request) {
 	header.Set("Content-Type", f.contentType)
 	header.Set("X-Content-Type-Options", "nosniff")
 	// Always ask whether there's a newer copy. The ETag makes the answer a tiny "not modified"
-	header.Set("Cache-Control", "no-cache")
+	header.Set("Cache-Control", "private, no-cache")
 	if f.policy != "" {
 		header.Set("Content-Security-Policy", f.policy)
 	}

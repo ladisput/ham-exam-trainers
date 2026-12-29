@@ -23,7 +23,7 @@
           pname = "ham-trainers";
           version = self.shortRev or "dirty";
           src = ./.;
-          vendorHash = "sha256-eZYQJCX4OXLHyWWPDXZ6VdTZ/YOnoNtgnTxEwoBrfqg=";
+          vendorHash = "sha256-p34bz5CJ9r7XZ1yByiLCCa7XrpGIuCMFOB773+w4Rzc=";
           env.CGO_ENABLED = "0";
           ldflags = [
             "-s"
@@ -31,24 +31,6 @@
           ];
           meta.mainProgram = "ham-trainers";
         };
-
-        # Lesson files, pictures and fonts, which the platform's nginx serves itself. The pages stay
-        # with the app, because each needs its own Content Security Policy
-        static =
-          pkgs.runCommand "ham-trainers-static"
-            {
-              nativeBuildInputs = [
-                pkgs.brotli
-                pkgs.gzip
-              ];
-            }
-            ''
-              cp -r ${./site} $out
-              chmod -R u+w $out
-              find $out \( -name '*.html' -o -name 'sw.js' -o -name '*.webmanifest' \) -delete
-              find $out -type f \( -name '*.json' -o -name '*.css' -o -name '*.txt' \) \
-                -exec gzip -9 -n -k {} + -exec brotli -q 11 -k {} +
-            '';
       });
 
       checks = eachSystem (pkgs: self.packages.${pkgs.stdenv.hostPlatform.system});

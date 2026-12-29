@@ -1,4 +1,5 @@
-_: {
+{ app, lib, ... }:
+{
   id = "75220ee8-48ae-4976-947d-46a1ae2b4ebe";
 
   name = "Ham Trainers";
@@ -11,43 +12,31 @@ _: {
   source.repository = "ham-trainers";
   package = "ham-trainers";
 
-  # Progress stays on each person's device, so there's nothing to sign in to or store
+  # Progress stays on each person's device, so there's nothing to store
   database.engine = "none";
 
-  assets = {
-    package = "static";
-    # Everything but the pages and service workers, which the app sends with their own policy
-    paths = {
-      "/extra/apple-touch-icon.png" = "revalidate";
-      "/extra/courses/" = "revalidate";
-      "/extra/families/" = "revalidate";
-      "/extra/fig/" = "revalidate";
-      "/extra/hooks.json" = "revalidate";
-      "/extra/icon-192.png" = "revalidate";
-      "/extra/icon-512.png" = "revalidate";
-      "/extra/pool.json" = "revalidate";
-      "/extra/references/" = "revalidate";
-      "/fonts/" = "revalidate";
-      "/general/apple-touch-icon.png" = "revalidate";
-      "/general/courses/" = "revalidate";
-      "/general/families/" = "revalidate";
-      "/general/fig/" = "revalidate";
-      "/general/hooks.json" = "revalidate";
-      "/general/icon-192.png" = "revalidate";
-      "/general/icon-512.png" = "revalidate";
-      "/general/pool.json" = "revalidate";
-      "/general/references/" = "revalidate";
-      "/technician/apple-touch-icon.png" = "revalidate";
-      "/technician/courses/" = "revalidate";
-      "/technician/families/" = "revalidate";
-      "/technician/fig/" = "revalidate";
-      "/technician/hooks.json" = "revalidate";
-      "/technician/icon-192.png" = "revalidate";
-      "/technician/icon-512.png" = "revalidate";
-      "/technician/pool.json" = "revalidate";
-      "/technician/references/" = "revalidate";
-    };
+  # Any member can sign in. No `assets`, because nginx would serve those files without a sign-in
+  oidc.enable = true;
+
+  # Nobody can see anyone else's data: the app has none
+  scope = {
+    cadreOnly = false;
+    tenancy = "chapter";
   };
 
-  service.command = [ "bin/ham-trainers" ];
+  secrets = {
+    ACP_OIDC_CLIENT_SECRET.platform = "oidc-client-secret";
+    SESSION_KEY.generate.bytes = 64;
+  };
+
+  service = {
+    command = [ "bin/ham-trainers" ];
+
+    environment = {
+      ACP_OIDC_CLIENT_ID = app.oidc.clientId;
+      ACP_OIDC_ISSUER = app.oidc.issuer;
+      ACP_OIDC_REDIRECT_URI = app.oidc.redirectUri;
+      ACP_OIDC_SCOPES = lib.concatStringsSep " " app.oidc.scopes;
+    };
+  };
 }
