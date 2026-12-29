@@ -84,7 +84,7 @@ func listen() (net.Listener, error) {
 		if port == "" {
 			port = "8080"
 		}
-		return net.Listen("tcp", "localhost:"+port)
+		return net.Listen("tcp", "127.0.0.1:"+port)
 	}
 	// A socket left behind by a crash would block the next start
 	if err := os.Remove(socket); err != nil && !errors.Is(err, fs.ErrNotExist) {

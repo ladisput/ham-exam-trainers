@@ -2,11 +2,11 @@ _: {
   id = "75220ee8-48ae-4976-947d-46a1ae2b4ebe";
 
   name = "Ham Trainers";
-  description = "Courses and practice exams for the Technician, General and Extra ham radio licenses";
+  description = "Ham radio courses and practice exams";
   icon = ./icon.svg;
   language = "go";
   license = "LicenseRef-ACP-Internal-Platform-1.0";
-  maintainers = [ "ladisput" ];
+  maintainers = [ "bionicredneck316" ];
 
   source.repository = "ham-trainers";
   package = "ham-trainers";

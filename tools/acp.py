@@ -33,6 +33,11 @@ def export(out):
         shutil.rmtree(site)
     shutil.copytree(APP, out, dirs_exist_ok=True)
     shutil.copytree(WEB, site, ignore=shutil.ignore_patterns("_headers"))  # Cloudflare's settings
+    for exam in ("general", "extra"):  # the pages use "web" here; "url" is for the copy on claude.ai
+        path = os.path.join(site, exam, "courses", "_course.json")
+        text, n = re.subn(r'\n *"url": "https://claude\.ai/[^"]*",', "", read(path))
+        assert n == 1, path
+        write(path, text)
     report = read(os.path.join(APP, "report.html"))
     for d, _, files in os.walk(site):
         if "index.html" not in files:

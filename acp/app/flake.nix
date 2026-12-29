@@ -54,7 +54,12 @@
       checks = eachSystem (pkgs: self.packages.${pkgs.stdenv.hostPlatform.system});
 
       devShells = eachSystem (pkgs: {
-        default = pkgs.mkShell { packages = [ pkgs.go ]; };
+        default = pkgs.mkShell {
+          packages = [
+            pkgs.go
+            pkgs.govulncheck
+          ];
+        };
       });
 
       formatter = eachSystem (pkgs: pkgs.nixfmt);
