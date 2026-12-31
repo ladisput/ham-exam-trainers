@@ -1,5 +1,5 @@
 /* Offline copy of the front pages. VERSION changes whenever any of them does. Each course keeps its own copy (its sw.js). */
-const VERSION = "e3351608e236";
+const VERSION = "616dad1a7d7e";
 const CACHE = 'home-' + VERSION;
 const FILES = [
 "./",
@@ -23,7 +23,8 @@ const FILES = [
 "radio/fonts/barlow-latin-400-normal.woff2",
 "radio/fonts/barlow-latin-500-normal.woff2",
 "radio/fonts/barlow-latin-600-normal.woff2",
-"radio/fonts/fonts.css"
+"radio/fonts/fonts.css",
+"radio/fonts/inter.woff2"
 ];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'no-cache'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('home-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

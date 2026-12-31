@@ -1,5 +1,5 @@
 /* Offline copy of this trainer. VERSION changes whenever any file changes. */
-const VERSION = "65e0024816aa@general";
+const VERSION = "0dcb1241a937@general";
 const CACHE = 'trainer-' + VERSION;
 const FILES = [
 "./",
@@ -167,7 +167,8 @@ const FILES = [
 "../fonts/barlow-condensed-latin-500-normal.woff2",
 "../fonts/barlow-condensed-latin-600-normal.woff2",
 "../fonts/barlow-condensed-latin-700-normal.woff2",
-"../fonts/fonts.css"
+"../fonts/fonts.css",
+"../fonts/inter.woff2"
 ];
 const SCOPE_ID = "general";
 self.addEventListener('install', e => e.waitUntil((async () => {
