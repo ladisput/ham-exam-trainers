@@ -1,5 +1,5 @@
 /* Offline copy of the front pages. VERSION changes whenever any of them does. Each course keeps its own copy (its sw.js). */
-const VERSION = "616dad1a7d7e";
+const VERSION = "42b4f592aab5";
 const CACHE = 'home-' + VERSION;
 const FILES = [
 "./",

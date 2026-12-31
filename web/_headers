@@ -11,19 +11,19 @@
   Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
   X-Robots-Tag: noindex
 /radio/
-  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-K6Pkr3wVNZ7/cjITp4GXktqXCntDSnlvN2UFgygg1kY=' 'sha256-tGEDc4NhuqBKQM2j120PGw4kDKFw3QAwZA14zo8cxac='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-pe4oe6ts0kqUnqc6k3EjFeBCQZObncW5Y8gOhmh1ZMk=' 'sha256-tGEDc4NhuqBKQM2j120PGw4kDKFw3QAwZA14zo8cxac='; style-src 'self' 'unsafe-inline'
   Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
   X-Robots-Tag: noindex
 /radio/technician/
-  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-doQD+1eod5FuPKbF3BWV9KBRz8x73+e1YWtMJ6ENUXY=' 'sha256-ynhHdNvraqbgwDvLKRUMLoLhGEiDksZbtJCFf9GMXC4=' 'sha256-s7QcLCPhyCKdts+yfXWYa4RdBTr9ckQas80ugztFyRk=' 'sha256-03tJNNN20RzyS0HKMHvwnLsPbBH/5Cy8rWzctgsQ7QY='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-doQD+1eod5FuPKbF3BWV9KBRz8x73+e1YWtMJ6ENUXY=' 'sha256-ynhHdNvraqbgwDvLKRUMLoLhGEiDksZbtJCFf9GMXC4=' 'sha256-s7QcLCPhyCKdts+yfXWYa4RdBTr9ckQas80ugztFyRk=' 'sha256-37z+wGqP/BuRrZhj9VN8bAQX6v0W6Nbl1jMpC1usrHI='; style-src 'self' 'unsafe-inline'
   Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
   X-Robots-Tag: noindex
 /radio/general/
-  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-doQD+1eod5FuPKbF3BWV9KBRz8x73+e1YWtMJ6ENUXY=' 'sha256-ynhHdNvraqbgwDvLKRUMLoLhGEiDksZbtJCFf9GMXC4=' 'sha256-+QhRK/27mG4tRG+6O46Y5ozWKsROJUSKDXlULnbYBao=' 'sha256-bXagqqQ2+xHdZoL40b4bUlcaHxX6W0pC4lorX+IQ+rA='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-doQD+1eod5FuPKbF3BWV9KBRz8x73+e1YWtMJ6ENUXY=' 'sha256-ynhHdNvraqbgwDvLKRUMLoLhGEiDksZbtJCFf9GMXC4=' 'sha256-+QhRK/27mG4tRG+6O46Y5ozWKsROJUSKDXlULnbYBao=' 'sha256-fXBj3iwXmJ4M/dEDE/JIOOlEhTseq9YpdTQIJIT8nZo='; style-src 'self' 'unsafe-inline'
   Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
   X-Robots-Tag: noindex
 /radio/extra/
-  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-doQD+1eod5FuPKbF3BWV9KBRz8x73+e1YWtMJ6ENUXY=' 'sha256-ynhHdNvraqbgwDvLKRUMLoLhGEiDksZbtJCFf9GMXC4=' 'sha256-ywEmebz835GwVk1/D8KqxQFSFpssmI54Pvr5YInTG4g=' 'sha256-0l3l6IR1dctXUK/orEX0D++vBVcK4A8yWHe3h0hxBPY='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-doQD+1eod5FuPKbF3BWV9KBRz8x73+e1YWtMJ6ENUXY=' 'sha256-ynhHdNvraqbgwDvLKRUMLoLhGEiDksZbtJCFf9GMXC4=' 'sha256-ywEmebz835GwVk1/D8KqxQFSFpssmI54Pvr5YInTG4g=' 'sha256-W7FaLAUuKCyrP+y0NTQfIXnNqCEw5oenVcTf4/weqRQ='; style-src 'self' 'unsafe-inline'
   Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
   X-Robots-Tag: noindex
 /sw.js

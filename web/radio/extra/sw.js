@@ -1,5 +1,5 @@
 /* Offline copy of this trainer. VERSION changes whenever any file changes. */
-const VERSION = "53dc8edde5e8@extra";
+const VERSION = "7e8e10f48873@extra";
 const CACHE = 'trainer-' + VERSION;
 const FILES = [
 "./",
