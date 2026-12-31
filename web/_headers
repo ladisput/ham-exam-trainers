@@ -1,9 +1,9 @@
 /
-  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-+pLj9bVleDtySX9VB+mRBTGU0seulcm6vNsJ8NM3lu0='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-VoquiDw3MBpvqjJuX5sqYKOV3L5/FbD+Gv3IJUoYU20='; style-src 'self' 'unsafe-inline'
   Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
   X-Robots-Tag: noindex
 /landing/
-  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-+pLj9bVleDtySX9VB+mRBTGU0seulcm6vNsJ8NM3lu0='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-VoquiDw3MBpvqjJuX5sqYKOV3L5/FbD+Gv3IJUoYU20='; style-src 'self' 'unsafe-inline'
   Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
   X-Robots-Tag: noindex
 /radio/
