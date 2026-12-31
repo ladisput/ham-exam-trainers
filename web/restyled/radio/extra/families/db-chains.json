@@ -1,0 +1,125 @@
+{
+ "id": "db-chains",
+ "exam": "extra",
+ "title": "ERP, EIRP and link margin",
+ "idea": "Turn everything into dB, add the gains, subtract the losses, and convert to watts once at the end.",
+ "core": {
+  "type": "formula",
+  "text": "Watts out = watts in x 10^(net dB / 10)",
+  "lines": [
+   "ERP: antenna gain in dBd",
+   "EIRP: antenna gain in dBi",
+   "Link margin = received level - (MDS + required SNR)"
+  ]
+ },
+ "widget": {
+  "type": "x-db-chains",
+  "config": {
+   "presets": [
+    {
+     "q": "E9A02",
+     "tab": "erp",
+     "w": 150,
+     "l1": 2,
+     "l2": 2.2,
+     "l3": 0,
+     "g": 7,
+     "u": "dBd"
+    },
+    {
+     "q": "E9A06",
+     "tab": "erp",
+     "w": 200,
+     "l1": 4,
+     "l2": 3.2,
+     "l3": 0.8,
+     "g": 10,
+     "u": "dBd"
+    },
+    {
+     "q": "E9A07",
+     "tab": "erp",
+     "w": 200,
+     "l1": 2,
+     "l2": 2.8,
+     "l3": 1.2,
+     "g": 7,
+     "u": "dBi"
+    },
+    {
+     "q": "E9A03",
+     "tab": "erp"
+    },
+    {
+     "q": "E4D13",
+     "tab": "link",
+     "tx": 40,
+     "ga": 9,
+     "cl": 0,
+     "pl": 100
+    },
+    {
+     "q": "E4D12",
+     "tab": "link",
+     "tx": 40,
+     "ga": 10,
+     "cl": 3,
+     "pl": 136,
+     "mds": -103,
+     "snr": 6
+    },
+    {
+     "q": "E9A12",
+     "tab": "ref",
+     "gi": 6
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "dBi",
+   "how": "Compared to an isotropic radiator. Bigger number."
+  },
+  {
+   "term": "dBd",
+   "how": "Compared to a dipole. 2.15 dB smaller."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E9A06",
+   "wrong": "2,000 watts",
+   "why": "That uses the 10 dB antenna gain and forgets 8 dB of losses."
+  },
+  {
+   "q": "E9A07",
+   "wrong": "159 watts",
+   "why": "That is 1 dB down instead of 1 dB up. The 7 dB gain beats the 6 dB of losses."
+  },
+  {
+   "q": "E9A12",
+   "wrong": "8.15 dB",
+   "why": "That adds 2.15. Compared to a dipole you subtract it."
+  },
+  {
+   "q": "E4D12",
+   "wrong": "+14dB",
+   "why": "That forgets the 6 dB signal-to-noise you still need."
+  },
+  {
+   "q": "E4D13",
+   "wrong": "-57 dBm",
+   "why": "That subtracts the receive antenna gain. Both antennas add."
+  }
+ ],
+ "questions": [
+  "E4D12",
+  "E4D13",
+  "E9A02",
+  "E9A03",
+  "E9A06",
+  "E9A07",
+  "E9A12"
+ ]
+}

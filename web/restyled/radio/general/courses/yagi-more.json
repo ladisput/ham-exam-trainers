@@ -1,0 +1,98 @@
+{
+ "id": "yagi-more",
+ "minutes": 6,
+ "recap": [
+  "dBi is 2.15 dB more than dBd.",
+  "Two stacked Yagis: about 3 dB more, and a narrower lobe in elevation.",
+  "Boom length, number of elements and spacing are all adjustable.",
+  "Larger-diameter elements give more bandwidth."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Two ways to brag",
+   "p": [
+    "Gain is always compared with something. **dBd** compares with a dipole. **dBi** compares with an imaginary antenna that radiates equally in all directions. A dipole itself has 2.15 dBi, so the dBi number is always **2.15 higher**.",
+    "Read the ads carefully. 10 dBi and 7.85 dBd are the same antenna."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9C04",
+   "why": "Same antenna, but dBi reads 2.15 dB higher."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "An ad says {D} dBd. What is that in dBi?",
+   "sets": [
+    {
+     "D": 6,
+     "ans": 8.15,
+     "s": 3.85
+    },
+    {
+     "D": 10,
+     "ans": 12.15,
+     "s": 7.85
+    },
+    {
+     "D": 3.5,
+     "ans": 5.65,
+     "s": 1.35
+    }
+   ],
+   "calc": "D+2.15",
+   "unit": "dBi",
+   "hints": [
+    "dBi is always the bigger number.",
+    "||{D} + 2.15"
+   ],
+   "after": "dBi is 2.15 higher.",
+   "slips": [
+    [
+     "s",
+     "You subtracted. dBi is the bigger number."
+    ]
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Two beams, one on top of the other",
+   "p": [
+    "Seen from the side."
+   ],
+   "scene": "stack2",
+   "goal": "Add a second Yagi half a wavelength above the first.",
+   "after": "Twice the antenna, twice the power in that direction: about **3 dB** more. The lobe gets **narrower up and down**, but not from side to side."
+  },
+  {
+   "t": "pool",
+   "q": "G9C09",
+   "why": "Double is 3 dB."
+  },
+  {
+   "t": "pool",
+   "q": "G9D05",
+   "why": "Stacked up and down, narrower up and down. That's called elevation."
+  },
+  {
+   "t": "say",
+   "h": "Fine-tuning",
+   "p": [
+    "A designer can change the length of the boom, the number of elements, and the space between them. Each one changes the gain, the front-to-back ratio and the SWR.",
+    "And **thicker** elements make the antenna work over a **wider** range of frequencies."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9C10",
+   "why": "All of them matter."
+  },
+  {
+   "t": "pool",
+   "q": "G9C01",
+   "why": "Fatter elements, wider bandwidth."
+  }
+ ]
+}

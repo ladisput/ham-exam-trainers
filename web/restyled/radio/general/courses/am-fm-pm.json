@@ -1,0 +1,60 @@
+{
+ "id": "am-fm-pm",
+ "minutes": 6,
+ "recap": [
+  "AM changes strength, FM changes frequency, PM changes phase.",
+  "The envelope connects the peaks of an AM signal.",
+  "A reactance modulator makes phase modulation."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Change one thing",
+   "p": [
+    "A plain carrier says nothing. To carry a message, you change something about it."
+   ],
+   "scene": "modwave",
+   "goal": "Look at all three kinds of modulation.",
+   "after": "**AM** changes the strength. **FM** changes the frequency. **PM** changes the phase, which is where the wave is in its cycle."
+  },
+  {
+   "t": "pool",
+   "q": "G8A05",
+   "why": "Amplitude is strength, so it's the power that changes from moment to moment."
+  },
+  {
+   "t": "pool",
+   "q": "G8A03",
+   "why": "Frequency changes: frequency modulation."
+  },
+  {
+   "t": "pool",
+   "q": "G8A02",
+   "why": "Phase changes: phase modulation."
+  },
+  {
+   "t": "say",
+   "h": "The outline has a name",
+   "p": [
+    "In the AM picture, the dashed line joined the tops of the waves. That outline is the **modulation envelope**, and it has the shape of your voice."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8A11",
+   "why": "Connect the peaks and you see the envelope."
+  },
+  {
+   "t": "say",
+   "h": "A way to make PM",
+   "p": [
+    "A circuit called a **reactance modulator** nudges the signal's phase back and forth. Hook it to an amplifier stage, and you get phase modulation. An FM receiver can't tell the difference."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8A04",
+   "why": "Reactance modulator on an amplifier: phase modulation."
+  }
+ ]
+}

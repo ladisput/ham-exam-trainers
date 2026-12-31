@@ -1,0 +1,54 @@
+{
+ "id": "day-night",
+ "minutes": 5,
+ "recap": [
+  "The D region forms in daylight and absorbs signals below about 10 MHz.",
+  "160 to 40 meters: long distance at night.",
+  "Summer thunderstorms fill the low bands with static."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Wait for the right hour",
+   "p": [
+    "The D region only exists while the sun shines on it. It doesn't bend low frequencies. It soaks them up."
+   ],
+   "scene": "dayband",
+   "goal": "Get an 80 meter signal across the country.",
+   "after": "At night the D region disappears, and the low bands come alive. On the high bands it's the other way around: they need the sun."
+  },
+  {
+   "t": "pool",
+   "q": "G3C05",
+   "why": "The D region absorbs them. F is the one that brings signals back."
+  },
+  {
+   "t": "pool",
+   "q": "G3C11",
+   "why": "D again. Below about 10 MHz, daylight means absorption."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "It's noon and you want to talk to someone 1,500 miles away. Which band do you try first?",
+   "a": [
+    "80 meters",
+    "20 meters"
+   ],
+   "c": 1,
+   "why": "At noon the D region swallows 80 meters. 20 meters is high enough to get through it and still bend back."
+  },
+  {
+   "t": "say",
+   "h": "The sound of summer",
+   "p": [
+    "Lightning makes radio noise that travels just like signals do. In summer, thunderstorms all over the continent fill the low bands with crashes of **static**. Winter nights are the best time for 80 and 160 meters."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3B12",
+   "why": "Summer storms, so lots of static on the low bands."
+  }
+ ]
+}

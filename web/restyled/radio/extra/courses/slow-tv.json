@@ -1,0 +1,91 @@
+{
+ "id": "slow-tv",
+ "minutes": 7,
+ "recap": [
+  "SSTV: the pitch of the tone is the brightness.",
+  "Colors come one after the other. The VIS code says which mode it is.",
+  "Special tones start each new line."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Can you hear the picture?",
+   "p": [
+    "**Slow-scan TV** turns a picture into a melody that fits through any SSB radio. It takes a minute or two for one picture."
+   ],
+   "scene": "xsstv",
+   "goal": "Go from black to white.",
+   "after": "**Pitch**, not volume. So fading doesn’t make the picture darker."
+  },
+  {
+   "t": "pool",
+   "q": "E2B10",
+   "why": "The frequency of the tone."
+  },
+  {
+   "t": "play",
+   "h": "Red, green, blue",
+   "p": [
+    "For color, each line is sent several times, once for each color. Between lines there’s a short tone at 1,200 hertz: carriage return. And right at the start comes a code, called **VIS**, that tells the receiver which of the many SSTV modes this is."
+   ],
+   "scene": "order",
+   "cfg": {
+    "items": [
+     [
+      "VIS code",
+      "which mode is it?"
+     ],
+     [
+      "Sync tone",
+      "a new line starts"
+     ],
+     [
+      "Green part of the line",
+      "tone by tone"
+     ],
+     [
+      "Blue part, then red",
+      "the same line again"
+     ]
+    ],
+    "shuffle": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "start": "A picture begins. What comes first?",
+    "hint": "First the name of the mode, then line by line."
+   },
+   "goal": "Send the beginning of a color picture.",
+   "after": "The colors come **one after the other**."
+  },
+  {
+   "t": "pool",
+   "q": "E2B04",
+   "why": "The color lines are sent one after the other."
+  },
+  {
+   "t": "pool",
+   "q": "E2B11",
+   "why": "It says which SSTV mode is used."
+  },
+  {
+   "t": "pool",
+   "q": "E2B12",
+   "why": "Certain tone frequencies."
+  },
+  {
+   "t": "say",
+   "h": "Digital pictures",
+   "p": [
+    "There’s also digital SSTV, based on the broadcast standard DRM. It fits into a voice channel, so you need nothing special."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2B09",
+   "why": "An ordinary SSB receiver."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "mobile-antennas",
+ "minutes": 6,
+ "recap": [
+  "The main limit of mobile HF is the efficiency of the short antenna.",
+  "A capacitance hat makes it electrically longer.",
+  "A screwdriver antenna changes its base loading coil.",
+  "Short antennas have a narrow bandwidth.",
+  "A corona ball prevents discharge from the tip."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Too short by a mile",
+   "p": [
+    "A quarter wave on 40 meters is 33 feet tall. Your car's antenna is about 8. An antenna that's electrically short has poor **efficiency**. Most of the power turns into heat in the coil and the ground. This is what limits mobile HF the most."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4E05",
+   "why": "The short antenna's efficiency. Your radio is fine."
+  },
+  {
+   "t": "play",
+   "h": "Fool the radio waves",
+   "p": [
+    "A **coil** or a **capacitance hat** makes a short antenna act longer."
+   ],
+   "scene": "screwd",
+   "goal": "Add turns of the coil until it is tuned to 7.2 MHz.",
+   "after": "A **screwdriver antenna** does exactly this, with a small motor that changes how much of the **coil at its base** is in use."
+  },
+  {
+   "t": "pool",
+   "q": "G9D08",
+   "why": "It changes the base loading inductance."
+  },
+  {
+   "t": "pool",
+   "q": "G4E01",
+   "why": "The hat makes it electrically longer."
+  },
+  {
+   "t": "pool",
+   "q": "G4E06",
+   "why": "You saw how narrow the dip is. Move a little on the band, and you have to tune again."
+  },
+  {
+   "t": "say",
+   "h": "The little ball on top",
+   "p": [
+    "At the tip of a mobile antenna, the voltage is very high. A sharp point can leak electricity into the air, a glow called **corona**. A round **corona ball** prevents it."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4E02",
+   "why": "The ball reduces the discharge from the tip."
+  }
+ ]
+}

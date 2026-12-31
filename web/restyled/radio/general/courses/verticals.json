@@ -1,0 +1,63 @@
+{
+ "id": "verticals",
+ "minutes": 6,
+ "recap": [
+  "A ground-plane vertical is omnidirectional.",
+  "Sloping the radials down brings it close to 50 ohms.",
+  "Ground radials go on the surface or a few inches deep.",
+  "A random wire puts RF current on your equipment."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Half an antenna and a mirror",
+   "p": [
+    "A quarter-wave vertical needs something underneath to act as the missing half. Usually that's a set of wires called **radials**. It sends the same in **every compass direction**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9B03",
+   "why": "Same in all directions around you: omnidirectional in azimuth."
+  },
+  {
+   "t": "play",
+   "h": "Fix the match without a tuner",
+   "p": [
+    "This vertical sits up on a pole. With flat radials, its impedance is about 35 ohms."
+   ],
+   "scene": "droop",
+   "goal": "Bend the radials until it matches 50 ohm coax.",
+   "after": "Slope them **down**, to about 45 degrees."
+  },
+  {
+   "t": "pool",
+   "q": "G9B02",
+   "why": "Slope the radials downward."
+  },
+  {
+   "t": "say",
+   "h": "And on the ground?",
+   "p": [
+    "If the vertical stands on the ground, lay the radials **on the surface**, or bury them just a few inches deep. More radials waste less power."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9B06",
+   "why": "On the surface, or a few inches down."
+  },
+  {
+   "t": "say",
+   "h": "The random wire",
+   "p": [
+    "You can also connect any old piece of wire straight to the radio. It may work surprisingly well. But the radio becomes part of the antenna, and **RF current flows on your equipment**. You may feel it in the microphone."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9B01",
+   "why": "RF in the shack is the price of simplicity."
+  }
+ ]
+}

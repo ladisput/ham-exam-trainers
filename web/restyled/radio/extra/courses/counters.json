@@ -1,0 +1,78 @@
+{
+ "id": "counters",
+ "minutes": 7,
+ "recap": [
+  "The accuracy of a counter depends on its time base.",
+  "A prescaler divides the frequency down into the counter’s range."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "How long is a second?",
+   "p": [
+    "A counter opens a gate for one second and counts waves. If its second is a bit too long, it counts too many."
+   ],
+   "scene": "xtb",
+   "goal": "Get a reading you can believe.",
+   "after": "The **time base** is everything. Extra digits on the display don’t make it accurate."
+  },
+  {
+   "t": "pool",
+   "q": "E4B01",
+   "why": "The accuracy of the time base."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "The time base may be off by {p} parts per million. By how many hertz can a reading of {f} MHz be off?",
+   "sets": [
+    {
+     "p": 1,
+     "f": 146.52,
+     "ans": 146.52,
+     "s": 146520
+    },
+    {
+     "p": 0.1,
+     "f": 10000,
+     "ans": 1000,
+     "s": 100000
+    },
+    {
+     "p": 2,
+     "f": 28.4,
+     "ans": 56.8,
+     "s": 14.2
+    }
+   ],
+   "calc": "p*f",
+   "unit": "Hz",
+   "hints": [
+    "One part per million of 1 MHz is 1 hertz.",
+    "||{p} × {f}"
+   ],
+   "slips": [
+    [
+     "s",
+     "1 ppm of 1 MHz is 1 hertz. So just multiply."
+    ]
+   ],
+   "after": "Parts per million times megahertz gives hertz. Very handy."
+  },
+  {
+   "t": "play",
+   "h": "Too fast to count",
+   "p": [
+    "Your counter goes up to 50 MHz, and you want to measure a 440 MHz handheld."
+   ],
+   "scene": "xpre",
+   "goal": "Get the signal into the counter’s range.",
+   "after": "The **prescaler** divides by an exact number. You multiply it back in your head."
+  },
+  {
+   "t": "pool",
+   "q": "E4A05",
+   "why": "It lowers the frequency until the counter can handle it."
+  }
+ ]
+}

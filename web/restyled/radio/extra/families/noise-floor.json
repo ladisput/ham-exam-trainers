@@ -1,0 +1,100 @@
+{
+ "id": "noise-floor",
+ "exam": "extra",
+ "title": "Noise floor, noise figure and MDS",
+ "idea": "A perfect receiver has a floor of -174 dBm in 1 Hz. Bandwidth and the receiver's own noise raise it from there.",
+ "core": {
+  "type": "formula",
+  "text": "Noise floor = -174 dBm + 10 log(bandwidth) + noise figure",
+  "lines": [
+   "Wider by a factor of 20 = 13 dB more noise",
+   "-90 dBm = 1 picowatt, -100 dBm = 0.1 picowatt"
+  ]
+ },
+ "widget": {
+  "type": "x-noise-floor",
+  "config": {
+   "presets": [
+    {
+     "q": "E4C05",
+     "tab": "floor",
+     "bw": 1,
+     "nf": 0
+    },
+    {
+     "q": "E4C06",
+     "tab": "floor",
+     "bw": 1000,
+     "nf": 10
+    },
+    {
+     "q": "E4C04",
+     "tab": "floor",
+     "nf": 20
+    },
+    {
+     "q": "E4C07",
+     "tab": "floor"
+    },
+    {
+     "q": "E4C10",
+     "tab": "match",
+     "sig": "cw",
+     "fw": 150
+    },
+    {
+     "q": "E4C11",
+     "tab": "att",
+     "band": 80,
+     "att": 15
+    },
+    {
+     "q": "E4D14",
+     "tab": "dbm",
+     "p": -100
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E4C06",
+   "wrong": "10 dB",
+   "why": "10 dB is ten times wider. 50 to 1000 is twenty times: 13 dB."
+  },
+  {
+   "q": "E4D14",
+   "wrong": "0.001 microwatts",
+   "why": "That is a nanowatt, -60 dBm. -100 is ten thousand times less."
+  },
+  {
+   "q": "E4C04",
+   "wrong": "The ratio in dB of the noise generated in the receiver to atmospheric noise",
+   "why": "It is compared with the theoretical minimum, not with the band noise."
+  },
+  {
+   "q": "E4C05",
+   "wrong": "The noise figure of a 1 Hz bandwidth receiver",
+   "why": "A noise figure is in dB. -174 dBm is a power level."
+  },
+  {
+   "q": "E4C11",
+   "wrong": "Signals are attenuated separately from the noise",
+   "why": "They drop together. That is why the ratio hardly changes."
+  },
+  {
+   "q": "E4C07",
+   "wrong": "The maximum detectable spectrum",
+   "why": "MDS is about the weakest signal: minimum discernible signal."
+  }
+ ],
+ "questions": [
+  "E4C04",
+  "E4C05",
+  "E4C06",
+  "E4C07",
+  "E4C10",
+  "E4C11",
+  "E4D14"
+ ]
+}

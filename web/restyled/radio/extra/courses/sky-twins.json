@@ -1,0 +1,51 @@
+{
+ "id": "sky-twins",
+ "minutes": 5,
+ "recap": [
+  "The ionosphere splits a wave into two: ordinary and extraordinary.",
+  "Both are elliptically polarized, and they go their own ways.",
+  "Ground waves are vertical, and they reach farther on lower frequencies."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "One goes up, two come down",
+   "p": [
+    "The Earth’s magnetic field does something strange in the ionosphere. It splits your signal into two waves. They’re called **ordinary** and **extraordinary**, though neither one is rare."
+   ],
+   "scene": "xsplit",
+   "goal": "Send the signal through the magnetic field.",
+   "after": "Two waves, on slightly different paths, each with its field turning in an **ellipse**. It hardly matters any more whether your antenna is horizontal or vertical."
+  },
+  {
+   "t": "pool",
+   "q": "E3B04",
+   "why": "Two separate waves with elliptical polarization, made in the ionosphere."
+  },
+  {
+   "t": "say",
+   "h": "The one that hugs the ground",
+   "p": [
+    "Some of your signal follows the ground instead. A horizontal field lies along the ground, and the ground shorts it out. A **vertical** one survives. That’s why AM broadcast towers stand up straight."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E3B13",
+   "why": "Vertical."
+  },
+  {
+   "t": "play",
+   "h": "How far along the ground?",
+   "p": [],
+   "scene": "xground",
+   "goal": "Make the ground wave reach 100 miles.",
+   "after": "The **lower** the frequency, the farther it goes. On 10 meters it dies within a few miles."
+  },
+  {
+   "t": "pool",
+   "q": "E3B08",
+   "why": "Higher frequency, shorter ground wave."
+  }
+ ]
+}

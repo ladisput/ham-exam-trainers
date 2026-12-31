@@ -1,0 +1,99 @@
+{
+ "id": "signal-width",
+ "minutes": 7,
+ "recap": [
+  "SSB is the narrowest voice mode.",
+  "FM width = 2 × (deviation + audio).",
+  "Higher symbol rates need more bandwidth."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Thinnest wins",
+   "p": [
+    "SSB sends one sideband and nothing else. That makes it the **narrowest** of the voice modes: about 3 kHz. AM needs 6, and FM needs even more."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8A07",
+   "why": "One sideband, no carrier. Nothing in voice is narrower."
+  },
+  {
+   "t": "play",
+   "h": "Work out an FM signal",
+   "p": [
+    "Two things make FM wide: how far the frequency swings, called **deviation**, and the highest tone in the voice."
+   ],
+   "scene": "carson",
+   "goal": "Set 5 kHz deviation and 3 kHz audio.",
+   "after": "Add them, then double: 2 × (5 + 3) = **16 kHz**."
+  },
+  {
+   "t": "say",
+   "h": "Carson's rule",
+   "p": [
+    "Your signal swings both up and down, so you double."
+   ],
+   "formula": "width = 2 × (deviation + audio)"
+  },
+  {
+   "t": "pool",
+   "q": "G8B06",
+   "why": "5 + 3 is 8, and twice that is 16. If you forget to double, 8 is waiting for you."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "An FM signal has {D} kHz deviation and {A} kHz audio. How wide is it?",
+   "sets": [
+    {
+     "D": 2.5,
+     "A": 3,
+     "ans": 11,
+     "s": 5.5
+    },
+    {
+     "D": 5,
+     "A": 2.5,
+     "ans": 15,
+     "s": 7.5
+    },
+    {
+     "D": 75,
+     "A": 15,
+     "ans": 180,
+     "s": 90
+    }
+   ],
+   "calc": "2*(D+A)",
+   "unit": "kHz",
+   "hints": [
+    "Add the two numbers.",
+    "||2 × ({D} + {A})"
+   ],
+   "after": "Add, then double.",
+   "slips": [
+    [
+     "s",
+     "You added them. Now double it: the signal swings both ways."
+    ]
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Speed costs width",
+   "p": [
+    "Digital signals send **symbols**. More symbols each second means more data."
+   ],
+   "scene": "symrate",
+   "goal": "Send faster and watch the width.",
+   "after": "Faster symbols, **wider** signal. That's why slow modes can hide in a sliver of the band."
+  },
+  {
+   "t": "pool",
+   "q": "G8B10",
+   "why": "Faster means wider."
+  }
+ ]
+}

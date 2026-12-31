@@ -1,0 +1,65 @@
+{
+ "id": "psk",
+ "minutes": 6,
+ "recap": [
+  "PSK31 uses Varicode. Capital letters are slower.",
+  "QPSK: four phases, two bits at a time.",
+  "QPSK31 corrects errors, has the same width, and cares about the sideband."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Typing across the ocean",
+   "p": [
+    "**PSK31** is for typing back and forth. The signal is only 31 Hz wide. It carries data by flipping its **phase**."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Don't shout",
+   "p": [
+    "PSK31 uses **Varicode**. Common letters get short codes, and rare ones get long codes, like in Morse."
+   ],
+   "scene": "varic",
+   "goal": "Send the same words in small letters and in capitals.",
+   "after": "Capitals are considered rare, so their codes are **longer**. Typing in capitals makes everything slower."
+  },
+  {
+   "t": "pool",
+   "q": "G8C12",
+   "why": "Varicode: a code with varying lengths."
+  },
+  {
+   "t": "pool",
+   "q": "G8C08",
+   "why": "Longer codes for capitals, so it's slower. There's no error correction in plain PSK31."
+  },
+  {
+   "t": "play",
+   "h": "Four directions instead of two",
+   "p": [
+    "Flipping between two phases sends one bit at a time. With four phases, each step can carry **two** bits."
+   ],
+   "scene": "qpskd",
+   "goal": "Send all four pairs of bits.",
+   "after": "0, 90, 180 and 270 degrees. This is **QPSK**. The Q is for quadrature, which means four."
+  },
+  {
+   "t": "pool",
+   "q": "G8A12",
+   "why": "Four phase shifts, each standing for a pair of bits."
+  },
+  {
+   "t": "say",
+   "h": "QPSK31",
+   "p": [
+    "It uses the extra bit to **correct errors**. It takes about the same width as the ordinary kind, **BPSK31**. One catch: it matters which **sideband** you use. On the wrong one, the phases run backward."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8A06",
+   "why": "Sideband sensitive, error correction, same width. All three."
+  }
+ ]
+}

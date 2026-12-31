@@ -1,0 +1,96 @@
+{
+ "id": "nets-drills",
+ "minutes": 6,
+ "recap": [
+  "In a contest you identify exactly as usual.",
+  "A log isn't required, but it helps if the FCC has questions.",
+  "A net should have a backup frequency.",
+  "RACES: licensed operators only, and drills up to 1 hour a week."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Contests",
+   "p": [
+    "In a contest, everybody tries to make as many contacts as possible in a weekend. It's a wonderful way to fill your log, and you can join for ten minutes.",
+    "The FCC rules stay the same. You still **identify** as usual. You don't have to send in your log or mail any cards."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2D09",
+   "why": "Normal identification is the only thing that's required."
+  },
+  {
+   "t": "say",
+   "h": "Should you keep a log?",
+   "p": [
+    "It isn't required. But if the FCC writes to ask what your station was doing last Tuesday, a log gives you an answer."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2D08",
+   "why": "No rule asks for one. It helps you answer the FCC."
+  },
+  {
+   "t": "play",
+   "h": "Run a net",
+   "p": [
+    "You're net control, and tonight's frequency is getting crowded."
+   ],
+   "scene": "talk",
+   "goal": "Keep the net going.",
+   "after": "Good nets agree on a **backup frequency** ahead of time.",
+   "cfg": {
+    "freq": "3.920 MHz, lower sideband",
+    "turns": [
+     {
+      "who": "W1AAA",
+      "hear": "KF1ABC, I can barely copy you. There is a lot of interference."
+     },
+     {
+      "pick": [
+       "All stations, we will move to our backup, 3.935",
+       "This is a net! Everyone else leave the frequency",
+       "I will read the full list of members again"
+      ],
+      "c": 0,
+      "no": [
+       "",
+       "Nets don't have priority. Nobody owes you the frequency.",
+       "That uses up time and doesn't fix the interference."
+      ]
+     },
+     {
+      "who": "W1AAA",
+      "hear": "Copy, moving to 3.935."
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G2B10",
+   "why": "A backup frequency saves the net when conditions fall apart."
+  },
+  {
+   "t": "say",
+   "h": "RACES",
+   "p": [
+    "**RACES** is an amateur service used by civil defense organizations in an emergency. Two facts are on the exam.",
+    "The control operator must hold an **FCC amateur license**. A government job title doesn't count. And routine practice drills are limited to **1 hour per week**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2B09",
+   "why": "Licensed amateurs only, even in a disaster."
+  },
+  {
+   "t": "pool",
+   "q": "G2B11",
+   "why": "One hour a week."
+  }
+ ]
+}

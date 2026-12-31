@@ -1,0 +1,82 @@
+{
+ "id": "link-budget",
+ "minutes": 5,
+ "recap": [
+  "Sensitivity depends on gain, noise figure and bandwidth.",
+  "Link budget: transmit power + antenna gains − losses.",
+  "Link margin: received level − the minimum needed."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "What makes a receiver sensitive?",
+   "p": [
+    "Three things. **Gain** in the first amplifier. How little **noise** that amplifier adds, which is called its noise figure. And **bandwidth**, because a narrow filter lets in less noise."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G7C08",
+   "why": "All three matter."
+  },
+  {
+   "t": "play",
+   "h": "Add it all up",
+   "p": [
+    "Sending a signal is like handling money. Power and antenna gain are income. Losses are expenses."
+   ],
+   "scene": "linkb",
+   "goal": "Get the signal 10 dB above what the receiver needs.",
+   "after": "The total is your **link budget**. What's left over is your **link margin**. It's your cushion for a bad day."
+  },
+  {
+   "t": "pool",
+   "q": "G8A13",
+   "why": "Power plus gains, minus losses, as it arrives at the receiver."
+  },
+  {
+   "t": "pool",
+   "q": "G8A14",
+   "why": "What you receive, minus the least you need."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "A signal arrives at −{R} dBm. The receiver needs at least −{M} dBm. What is the link margin?",
+   "sets": [
+    {
+     "R": 95,
+     "M": 110,
+     "ans": 15,
+     "s": 205
+    },
+    {
+     "R": 80,
+     "M": 121,
+     "ans": 41,
+     "s": 201
+    },
+    {
+     "R": 102,
+     "M": 108,
+     "ans": 6,
+     "s": 210
+    }
+   ],
+   "calc": "M-R",
+   "unit": "dB",
+   "hints": [
+    "These are negative numbers. −95 is stronger than −110.",
+    "How far apart are they?",
+    "||{M} − {R}"
+   ],
+   "after": "That's your cushion.",
+   "slips": [
+    [
+     "s",
+     "You added them. The margin is the distance between the two."
+    ]
+   ]
+  }
+ ]
+}

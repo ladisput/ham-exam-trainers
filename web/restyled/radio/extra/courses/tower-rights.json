@@ -1,0 +1,92 @@
+{
+ "id": "tower-rights",
+ "minutes": 5,
+ "recap": [
+  "PRB-1 is about state and local rules, not homeowners associations.",
+  "It says they must make reasonable accommodation for ham antennas.",
+  "Near a public airport, check with the FAA and the FCC first."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Can the town say no?",
+   "p": [
+    "In 1985 the FCC told cities and states they can’t simply ban ham antennas. The ruling is called **PRB-1**. It says they have to make **reasonable accommodation** for ham radio. They can still set limits, as long as the limits are reasonable."
+   ],
+   "scene": "sort",
+   "cfg": {
+    "unit": "Does PRB-1 help you here?",
+    "hint": "PRB-1 binds governments, not private agreements.",
+    "bins": [
+     [
+      "y",
+      "Yes",
+      "state and local rules"
+     ],
+     [
+      "n",
+      "No",
+      "something else"
+     ]
+    ],
+    "items": [
+     [
+      "City zoning caps masts at 15 feet",
+      "y"
+     ],
+     [
+      "The homeowners association bans antennas",
+      "n"
+     ],
+     [
+      "The county wants a hearing about your tower",
+      "y"
+     ],
+     [
+      "Your landlord says no",
+      "n"
+     ],
+     [
+      "A state law about tower size",
+      "y"
+     ]
+    ]
+   },
+   "goal": "Sort the arguments.",
+   "after": "It covers **governments**: towns, counties, states. A homeowners association is a private contract that you signed."
+  },
+  {
+   "t": "pool",
+   "q": "E1B07",
+   "why": "State and local zoning."
+  },
+  {
+   "t": "pool",
+   "q": "E1B11",
+   "why": "Reasonable accommodation. It isn’t a blank check."
+  },
+  {
+   "t": "say",
+   "h": "When planes come low",
+   "p": [
+    "Near a public airport, a tower can be a danger at a height that’s fine anywhere else. You may have to tell the **FAA**, and then register the tower with the **FCC**."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "The FAA has to know about your tower. Who do you register it with?",
+   "a": [
+    "The airport",
+    "The FCC"
+   ],
+   "c": 1,
+   "why": "Notify the FAA, register with the FCC. That’s Part 17 of the FCC rules."
+  },
+  {
+   "t": "pool",
+   "q": "E1B06",
+   "why": "Notify the FAA and register with the FCC, under Part 17."
+  }
+ ]
+}

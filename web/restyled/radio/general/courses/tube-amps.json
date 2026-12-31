@@ -1,0 +1,82 @@
+{
+ "id": "tube-amps",
+ "minutes": 6,
+ "recap": [
+  "TUNE for a dip in plate current.",
+  "LOAD for the power you want, within the plate current limit.",
+  "A short delay lets the relay switch the antenna.",
+  "Neutralizing stops self-oscillation."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Two knobs and a meter",
+   "p": [
+    "Many powerful amplifiers use tubes, and you adjust them by hand. The meter shows **plate current**, the current through the tube."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "First knob: TUNE",
+   "p": [
+    "Swing the TUNE control and watch the plate current."
+   ],
+   "scene": "platedip",
+   "goal": "Find the correct setting.",
+   "after": "The current **dips** sharply. That's the point where the output circuit is resonant."
+  },
+  {
+   "t": "pool",
+   "q": "G4A04",
+   "why": "Tune for the dip."
+  },
+  {
+   "t": "play",
+   "h": "Second knob: LOAD",
+   "p": [
+    "Now ask it for more power. More power means more plate current, and the tube has a limit."
+   ],
+   "scene": "plateload",
+   "goal": "Get as much power as you can without passing the limit.",
+   "after": "The power you want, but **never above the maximum plate current**."
+  },
+  {
+   "t": "pool",
+   "q": "G4A08",
+   "why": "Get your power, and respect the plate current limit."
+  },
+  {
+   "t": "play",
+   "h": "Give the relay a moment",
+   "p": [
+    "When you transmit, a relay in the amplifier has to switch the antenna over. That takes a few thousandths of a second."
+   ],
+   "scene": "relaydly",
+   "goal": "Set a delay so that no power arrives before the switch is done.",
+   "after": "Without the delay, full power hits a switch that's still moving. That burns the contacts."
+  },
+  {
+   "t": "pool",
+   "q": "G4A09",
+   "why": "The delay lets the amplifier finish switching the antenna."
+  },
+  {
+   "t": "play",
+   "h": "When an amplifier starts to sing",
+   "p": [
+    "If some of the output leaks back into the input, the amplifier can start making a signal of its own."
+   ],
+   "scene": "fbosc",
+   "goal": "Cancel the leak until it goes quiet.",
+   "after": "Canceling that leak is called **neutralizing**. It stops **self-oscillation**.",
+   "cfg": {
+    "want": "off"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G7B01",
+   "why": "It keeps the amplifier from oscillating on its own."
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "id": "feed-lines",
+ "exam": "general",
+ "title": "Feed line types and loss",
+ "idea": "A parallel line's impedance comes from its geometry: spacing and wire size. Window line is about 450 ohms. Coax loss rises with frequency and is quoted in dB per 100 feet.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Question",
+    "Answer"
+   ],
+   [
+    "Sets a parallel line's Z0",
+    "Spacing between centers and conductor radius"
+   ],
+   [
+    "Window line",
+    "About 450 ohms"
+   ],
+   [
+    "Coax loss as frequency rises",
+    "Increases"
+   ],
+   [
+    "Loss is quoted in",
+    "Decibels per 100 feet"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "line-builder",
+  "config": {
+   "presets": [
+    {
+     "q": "G9A01",
+     "tab": "par",
+     "D": 1,
+     "d": 0.08,
+     "focus": "z"
+    },
+    {
+     "q": "G9A03",
+     "tab": "par",
+     "D": 1.4,
+     "d": 0.065,
+     "focus": "win"
+    },
+    {
+     "q": "G9A05",
+     "tab": "coax",
+     "f": 144,
+     "focus": "f"
+    },
+    {
+     "q": "G9A06",
+     "tab": "coax",
+     "f": 14,
+     "len": 200,
+     "focus": "units"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Spacing and wire size",
+   "how": "Change the impedance."
+  },
+  {
+   "term": "Length and frequency",
+   "how": "Change the loss, not the impedance."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G9A01",
+   "wrong": "The distance between the centers of the conductors and the length of the line",
+   "why": "Length doesn't change Z0."
+  },
+  {
+   "q": "G9A01",
+   "wrong": "The radius of the conductors and the frequency of the signal",
+   "why": "Frequency doesn't change Z0."
+  },
+  {
+   "q": "G9A03",
+   "wrong": "75 ohms",
+   "why": "75 ohms is coax territory; window line is about 450 ohms."
+  },
+  {
+   "q": "G9A05",
+   "wrong": "Attenuation decreases",
+   "why": "Coax loss goes up with frequency."
+  },
+  {
+   "q": "G9A06",
+   "wrong": "Ohms per 1,000 feet",
+   "why": "Loss is in decibels, per 100 feet."
+  }
+ ],
+ "questions": [
+  "G9A01",
+  "G9A03",
+  "G9A05",
+  "G9A06"
+ ]
+}

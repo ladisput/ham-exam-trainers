@@ -1,0 +1,95 @@
+{
+ "id": "oscilloscope",
+ "exam": "extra",
+ "title": "Using an oscilloscope",
+ "idea": "A scope draws voltage against time. It tells the truth only if the probe is trimmed, the sampling is fast enough and the trigger holds still.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Job",
+    "Do this"
+   ],
+   [
+    "Trim the probe",
+    "Square wave, make the tops flat"
+   ],
+   [
+    "Avoid false waves",
+    "Sample at more than twice the signal"
+   ],
+   [
+    "Measure power supply ripple",
+    "Trigger on Line"
+   ],
+   [
+    "Connect the probe",
+    "Shortest ground lead you can"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-oscilloscope",
+  "config": {
+   "presets": [
+    {
+     "q": "E4A04",
+     "tab": "probe",
+     "trim": 0
+    },
+    {
+     "q": "E4A09",
+     "tab": "probe",
+     "trim": 0,
+     "long": true
+    },
+    {
+     "q": "E4A01",
+     "tab": "samp",
+     "f": 4,
+     "fs": 50
+    },
+    {
+     "q": "E4A06",
+     "tab": "samp",
+     "f": 20,
+     "fs": 21
+    },
+    {
+     "q": "E4A10",
+     "tab": "trig",
+     "mode": "line"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E4A04",
+   "wrong": "A high frequency sine wave is displayed, and the probe is adjusted for maximum amplitude",
+   "why": "A sine hides the problem. Only a square wave has flat parts to judge."
+  },
+  {
+   "q": "E4A10",
+   "wrong": "Edge",
+   "why": "Small noisy ripple has no clean edge. It does keep step with the power line."
+  },
+  {
+   "q": "E4A01",
+   "wrong": "Q of the circuit",
+   "why": "The circuit is not the limit. The scope's sampling rate is."
+  },
+  {
+   "q": "E4A06",
+   "wrong": "The waveform DC offset will be inaccurate",
+   "why": "Aliasing changes the frequency you see, not the level."
+  }
+ ],
+ "questions": [
+  "E4A01",
+  "E4A04",
+  "E4A06",
+  "E4A09",
+  "E4A10"
+ ]
+}

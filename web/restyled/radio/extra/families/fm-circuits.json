@@ -1,0 +1,98 @@
+{
+ "id": "fm-circuits",
+ "exam": "extra",
+ "title": "FM circuits: modulator to discriminator",
+ "idea": "FM rides on frequency. Change a capacitance to move the oscillator, then turn the movement back into voltage.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Circuit",
+    "Job"
+   ],
+   [
+    "Reactance modulator",
+    "Varies a capacitance to make FM or PM"
+   ],
+   [
+    "Pre-emphasis",
+    "Boosts highs before transmitting"
+   ],
+   [
+    "De-emphasis",
+    "Takes the boost out on receive"
+   ],
+   [
+    "Frequency discriminator",
+    "Detects FM"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-fm-circuits",
+  "config": {
+   "presets": [
+    {
+     "q": "E7E02",
+     "tab": "mod",
+     "lvl": 8
+    },
+    {
+     "q": "E7E01",
+     "tab": "mod",
+     "lvl": 6
+    },
+    {
+     "q": "E7E05",
+     "tab": "emph",
+     "pre": true,
+     "de": false
+    },
+    {
+     "q": "E7E06",
+     "tab": "emph",
+     "pre": true,
+     "de": true
+    },
+    {
+     "q": "E7E03",
+     "tab": "det"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7E02",
+   "wrong": "Produce PM or FM signals by varying a resistance",
+   "why": "Reactance is the clue. Capacitance has reactance, resistance does not."
+  },
+  {
+   "q": "E7E01",
+   "wrong": "Reactance modulation of the final amplifier",
+   "why": "Too late there. The oscillator sets the frequency."
+  },
+  {
+   "q": "E7E01",
+   "wrong": "Balanced modulation of a local oscillator",
+   "why": "Balanced modulators are for sideband."
+  },
+  {
+   "q": "E7E05",
+   "wrong": "A de-emphasis network",
+   "why": "That cuts the highs. Pre comes before the transmission and boosts."
+  },
+  {
+   "q": "E7E03",
+   "wrong": "An FM generator circuit",
+   "why": "It is at the other end: it detects FM."
+  }
+ ],
+ "questions": [
+  "E7E01",
+  "E7E02",
+  "E7E03",
+  "E7E05",
+  "E7E06"
+ ]
+}

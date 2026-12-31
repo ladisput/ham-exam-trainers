@@ -1,0 +1,103 @@
+{
+ "id": "flip-flops",
+ "exam": "extra",
+ "title": "Flip-flops, counters and multivibrators",
+ "idea": "A flip-flop has two stable states and divides by two. Chain them and the division multiplies: 2, 4, 8, 16.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Circuit",
+    "What it does"
+   ],
+   [
+    "Flip-flop (bistable)",
+    "Stays put until triggered. Divides by 2"
+   ],
+   [
+    "Monostable",
+    "One timed pulse per trigger"
+   ],
+   [
+    "Astable",
+    "Runs on its own, forever"
+   ],
+   [
+    "Decade counter",
+    "One pulse out for every 10 in"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-flip-flops",
+  "config": {
+   "presets": [
+    {
+     "q": "E7A03",
+     "tab": "div",
+     "n": 1
+    },
+    {
+     "q": "E7A04",
+     "tab": "div",
+     "n": 4
+    },
+    {
+     "q": "E7A02",
+     "tab": "dec",
+     "p": 20
+    },
+    {
+     "q": "E7A01",
+     "tab": "mv",
+     "k": "bi"
+    },
+    {
+     "q": "E7A06",
+     "tab": "mv",
+     "k": "mono"
+    },
+    {
+     "q": "E7A05",
+     "tab": "mv",
+     "k": "astable"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7A04",
+   "wrong": "8",
+   "why": "Eight would divide by 256. Each one doubles the division: 2, 4, 8, 16."
+  },
+  {
+   "q": "E7A02",
+   "wrong": "It produces 10 output pulses for every input pulse",
+   "why": "Backwards. It divides by ten."
+  },
+  {
+   "q": "E7A05",
+   "wrong": "Monostable multivibrator",
+   "why": "Mono waits for a trigger. Astable never waits."
+  },
+  {
+   "q": "E7A06",
+   "wrong": "It produces a continuous square wave",
+   "why": "That is the astable one."
+  },
+  {
+   "q": "E7A02",
+   "wrong": "It decodes a decimal number for display on a seven-segment LED display",
+   "why": "A decoder does that. A counter counts."
+  }
+ ],
+ "questions": [
+  "E7A01",
+  "E7A02",
+  "E7A03",
+  "E7A04",
+  "E7A05",
+  "E7A06"
+ ]
+}

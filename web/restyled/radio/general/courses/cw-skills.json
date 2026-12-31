@@ -1,0 +1,108 @@
+{
+ "id": "cw-skills",
+ "minutes": 9,
+ "recap": [
+  "Zero beat: match your frequency to the station you hear.",
+  "Answer no faster than the CQ.",
+  "QSK lets you hear between your own dots and dashes.",
+  "AR ends a message. KN means only the station I'm working. C after a report means chirp."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Get on their frequency",
+   "p": [
+    "Your radio plays a tone for your own signal. When it matches the other station's tone, you're both on the same frequency."
+   ],
+   "scene": "zerob",
+   "goal": "Tune until the two tones are the same.",
+   "after": "That's **zero beat**. As the tones get close, they throb. The throbbing slows, and then it stops."
+  },
+  {
+   "t": "pool",
+   "q": "G2C06",
+   "why": "Same frequency. It has nothing to do with speed."
+  },
+  {
+   "t": "say",
+   "h": "How fast should you answer?",
+   "p": [
+    "If someone calls CQ at 12 words a minute and you can handle 20, answer at 12. If you can only handle 8, answer at 8. They'll slow down for you."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2C05",
+   "why": "A speed you can copy, and never faster than their CQ."
+  },
+  {
+   "t": "play",
+   "h": "Dots and dashes made for you",
+   "p": [
+    "An **electronic keyer** makes perfectly timed dots and dashes while you squeeze a paddle."
+   ],
+   "scene": "qsk",
+   "goal": "Send with the keyer, and switch on full break-in.",
+   "after": "With **full break-in**, or QSK, your receiver opens up between the dots and dashes. If the other station needs to stop you, you'll hear it."
+  },
+  {
+   "t": "pool",
+   "q": "G4A10",
+   "why": "It generates the dots and dashes. You just steer."
+  },
+  {
+   "t": "pool",
+   "q": "G2C01",
+   "why": "You can hear between the individual pieces of your own characters."
+  },
+  {
+   "t": "say",
+   "h": "Endings",
+   "p": [
+    "These are sent as one symbol, with no gap between the letters."
+   ],
+   "table": [
+    [
+     "AR",
+     "",
+     "end of a message"
+    ],
+    [
+     "KN",
+     "",
+     "go ahead, but only the station I'm talking to"
+    ],
+    [
+     "SK",
+     "",
+     "end of the whole contact"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2C08",
+   "why": "AR ends the message. SK would end the contact."
+  },
+  {
+   "t": "pool",
+   "q": "G2C03",
+   "why": "N for no one else, please."
+  },
+  {
+   "t": "play",
+   "h": "Grade the signal",
+   "p": [
+    "A Morse report has three numbers for how readable, how strong and how clean the tone is. If the pitch slides as each dot or dash starts, you add a letter."
+   ],
+   "scene": "chirp",
+   "goal": "Give the station enough current to cure the chirp.",
+   "after": "A weak power supply sagged each time the key went down, and the frequency slid with it. The report would be 579**C**, with C for **chirp**."
+  },
+  {
+   "t": "pool",
+   "q": "G2C07",
+   "why": "C for chirpy: the signal isn't stable."
+  }
+ ]
+}

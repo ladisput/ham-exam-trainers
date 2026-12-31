@@ -1,0 +1,131 @@
+{
+ "id": "antenna-matching",
+ "exam": "extra",
+ "title": "Gamma, hairpin, stub and Q-section matches",
+ "idea": "Each match has one identifying detail. Learn the detail and the name follows.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Clue in the question",
+    "Answer"
+   ],
+   [
+    "Element insulated from the boom, capacitive",
+    "Beta or hairpin"
+   ],
+   [
+    "Shield to center, conductor to one side; grounded tower",
+    "Gamma"
+   ],
+   [
+    "Short line in parallel with the feed line",
+    "Stub"
+   ],
+   [
+    "Quarter-wave section, 100 to 50 ohms",
+    "75 ohms, from √(50 x 100)"
+   ],
+   [
+    "Equal power to two 50-ohm loads",
+    "Wilkinson divider"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-antenna-matching",
+  "config": {
+   "presets": [
+    {
+     "q": "E9E02",
+     "tab": "gam",
+     "tp": 10,
+     "xc": 60
+    },
+    {
+     "q": "E9E04",
+     "tab": "gam",
+     "tp": 10,
+     "xc": 60
+    },
+    {
+     "q": "E9E09",
+     "tab": "gam",
+     "on": "tower",
+     "tp": 10,
+     "xc": 60
+    },
+    {
+     "q": "E9E01",
+     "tab": "hp",
+     "el": -1.9,
+     "xl": 50
+    },
+    {
+     "q": "E9E05",
+     "tab": "hp",
+     "el": -1.9,
+     "xl": 50
+    },
+    {
+     "q": "E9E03",
+     "tab": "stub",
+     "d": 0.152,
+     "l": 0.152
+    },
+    {
+     "q": "E9E06",
+     "tab": "q",
+     "z": 75,
+     "zl": 100
+    },
+    {
+     "q": "E9E08",
+     "tab": "wil"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9E01",
+   "wrong": "Gamma",
+   "why": "The gamma match is the one that lets you leave the element bolted to the boom."
+  },
+  {
+   "q": "E9E04",
+   "wrong": "To provide DC isolation between the feed line and the antenna",
+   "why": "It does block DC, but the job is tuning out the rod's inductance."
+  },
+  {
+   "q": "E9E05",
+   "wrong": "Inductive (driven element electrically longer than 1/2 wavelength)",
+   "why": "The hairpin is already the inductor. The element must be the capacitor."
+  },
+  {
+   "q": "E9E06",
+   "wrong": "62 ohms",
+   "why": "Multiply, then take the square root: 70.7. 75 is nearer."
+  },
+  {
+   "q": "E9E09",
+   "wrong": "All these choices are correct",
+   "why": "A hairpin needs an insulated, split element. A grounded tower is neither."
+  },
+  {
+   "q": "E9E08",
+   "wrong": "To divide the operating frequency of a transmitter signal so it can be used on a lower frequency band",
+   "why": "It divides power, not frequency."
+  }
+ ],
+ "questions": [
+  "E9E01",
+  "E9E02",
+  "E9E03",
+  "E9E04",
+  "E9E05",
+  "E9E06",
+  "E9E08",
+  "E9E09"
+ ]
+}

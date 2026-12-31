@@ -1,0 +1,135 @@
+{
+ "id": "ships-abroad",
+ "exam": "extra",
+ "title": "Ships, planes and operating abroad",
+ "idea": "Aboard ship the captain has to agree and any FCC amateur license will do. Abroad, the paper depends on where you are: CEPT for Europe, IARP for the Americas.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Where",
+    "What you need"
+   ],
+   [
+    "Ship or aircraft",
+    "The captain's approval and any FCC amateur license"
+   ],
+   [
+    "Many European countries",
+    "CEPT: carry FCC Public Notice DA 16-1048"
+   ],
+   [
+    "Certain countries of the Americas",
+    "An IARP"
+   ],
+   [
+    "A Canadian in the US",
+    "Their own license, capped at Extra privileges"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-ships-abroad",
+  "config": {
+   "presets": [
+    {
+     "q": "E1A10",
+     "tab": "ship",
+     "cap": true
+    },
+    {
+     "q": "E1A05",
+     "tab": "ship",
+     "cap": true,
+     "op": "rec"
+    },
+    {
+     "q": "E1A11",
+     "tab": "ship",
+     "cap": true,
+     "sea": "intl"
+    },
+    {
+     "q": "E1C11",
+     "tab": "abr",
+     "to": "eu",
+     "doc": "cept"
+    },
+    {
+     "q": "E1C06",
+     "tab": "abr",
+     "to": "eu",
+     "doc": "cept"
+    },
+    {
+     "q": "E1C04",
+     "tab": "abr",
+     "to": "am",
+     "doc": "iarp"
+    },
+    {
+     "q": "E1F02",
+     "tab": "abr",
+     "to": "us"
+    },
+    {
+     "q": "E1C02",
+     "tab": "talk",
+     "msg": "chat"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "CEPT",
+   "how": "Europe. Works both ways."
+  },
+  {
+   "term": "IARP",
+   "how": "The Americas. A permit you carry."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E1A05",
+   "wrong": "Only a person named in an amateur station license grant",
+   "why": "A visitor with reciprocal permission counts too."
+  },
+  {
+   "q": "E1A11",
+   "wrong": "Any amateur license with an FCC Marine or Aircraft endorsement",
+   "why": "There is no such endorsement for amateurs."
+  },
+  {
+   "q": "E1C06",
+   "wrong": "You must append \"/CEPT\" to your call sign",
+   "why": "What you need is the public notice in your bag."
+  },
+  {
+   "q": "E1C11",
+   "wrong": "IARP",
+   "why": "That one is for the Americas."
+  },
+  {
+   "q": "E1F02",
+   "wrong": "None, they must obtain a US license",
+   "why": "Their Canadian license is honored here."
+  },
+  {
+   "q": "E1C02",
+   "wrong": "All transmissions must be in English",
+   "why": "Any language is allowed."
+  }
+ ],
+ "questions": [
+  "E1A05",
+  "E1A10",
+  "E1A11",
+  "E1C02",
+  "E1C04",
+  "E1C06",
+  "E1C11",
+  "E1F02"
+ ]
+}

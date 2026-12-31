@@ -1,0 +1,158 @@
+{
+ "id": "smith-chart",
+ "exam": "extra",
+ "title": "The Smith chart",
+ "idea": "A map of every impedance. Circles are resistance, arcs are reactance, and moving along a line just turns you around the center.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "On the chart",
+    "It is"
+   ],
+   [
+    "Circles",
+    "Constant resistance"
+   ],
+   [
+    "Arcs",
+    "Constant reactance"
+   ],
+   [
+    "Only straight line",
+    "Resistance axis"
+   ],
+   [
+    "Large outer circle",
+    "Reactance axis"
+   ],
+   [
+    "Center",
+    "Prime center; reassign its value to normalize"
+   ],
+   [
+    "Rim scale",
+    "Fractions of the line's electrical wavelength"
+   ],
+   [
+    "Often added",
+    "Constant-SWR circles"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-smith-chart",
+  "config": {
+   "presets": [
+    {
+     "q": "E9G04",
+     "tab": "z"
+    },
+    {
+     "q": "E9G10",
+     "tab": "z",
+     "r": 50,
+     "x": 100
+    },
+    {
+     "q": "E9G08",
+     "tab": "z",
+     "z0": 75
+    },
+    {
+     "q": "E9G02",
+     "tab": "part",
+     "pt": "cir"
+    },
+    {
+     "q": "E9G06",
+     "tab": "part",
+     "pt": "out"
+    },
+    {
+     "q": "E9G07",
+     "tab": "part",
+     "pt": "str"
+    },
+    {
+     "q": "E9G01",
+     "tab": "line",
+     "l": 0.1
+    },
+    {
+     "q": "E9G03",
+     "tab": "line",
+     "r": 100,
+     "x": 0,
+     "l": 0.125
+    },
+    {
+     "q": "E9G09",
+     "tab": "line",
+     "l": 0.2
+    },
+    {
+     "q": "E9G11",
+     "tab": "line",
+     "l": 0.25
+    },
+    {
+     "q": "E9G05",
+     "tab": "stub",
+     "d": 0.098,
+     "s": 0.098
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9G07",
+   "wrong": "The reactance axis",
+   "why": "That is the big outer circle. The straight line is resistance."
+  },
+  {
+   "q": "E9G10",
+   "wrong": "Points with constant resistance",
+   "why": "Those are the full circles."
+  },
+  {
+   "q": "E9G08",
+   "wrong": "Reassign the reactance axis with resistance values",
+   "why": "The axes stay as they are. You only change what the center is worth."
+  },
+  {
+   "q": "E9G09",
+   "wrong": "Transmission line length circles",
+   "why": "Line length is the scale around the rim. The added circles are SWR."
+  },
+  {
+   "q": "E9G11",
+   "wrong": "In fractions of antenna electrical wavelength",
+   "why": "The chart is about the line, not the antenna."
+  },
+  {
+   "q": "E9G05",
+   "wrong": "Determine the impedance of a transmission line, given the physical dimensions",
+   "why": "That is a formula with diameters and spacing."
+  },
+  {
+   "q": "E9G02",
+   "wrong": "Voltage circles and current arcs",
+   "why": "Impedance only: resistance and reactance."
+  }
+ ],
+ "questions": [
+  "E9G01",
+  "E9G02",
+  "E9G03",
+  "E9G04",
+  "E9G05",
+  "E9G06",
+  "E9G07",
+  "E9G08",
+  "E9G09",
+  "E9G10",
+  "E9G11"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "short-leads",
+ "minutes": 5,
+ "recap": [
+  "Every lead is a small coil.",
+  "At VHF and up, keep leads short to keep that reactance low.",
+  "On microwaves, short connections also prevent phase shift."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "An inch of wire",
+   "p": [
+    "An inch of thin wire has about 20 nanohenries of inductance. On HF you’ll never notice. Move up."
+   ],
+   "scene": "xlead",
+   "goal": "You’re on 440 MHz. Keep the lead’s reactance under 10 ohms.",
+   "after": "A normal lead has more reactance up here than your whole antenna has impedance."
+  },
+  {
+   "t": "pool",
+   "q": "E5D02",
+   "why": "To keep the inductive reactance small."
+  },
+  {
+   "t": "say",
+   "h": "Too long to be a wire",
+   "p": [
+    "At 10 GHz a whole wave is only 3 centimeters long. Along a connection of 1.5 centimeters, the signal is already half a cycle behind."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E5D04",
+   "why": "Less phase shift along the way."
+  }
+ ]
+}

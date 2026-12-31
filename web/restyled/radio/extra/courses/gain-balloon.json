@@ -1,0 +1,80 @@
+{
+ "id": "gain-balloon",
+ "minutes": 7,
+ "recap": [
+  "Isotropic radiator: imaginary, lossless, the same in every direction. It’s the reference for gain.",
+  "Gain only moves power around. The total stays the same.",
+  "dBd = dBi − 2.15."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Squeeze the balloon",
+   "p": [
+    "Imagine an antenna in the middle of a round balloon, shining equally in all directions. Nobody can build one, but it’s a wonderful ruler. It’s called an **isotropic radiator**. Now squeeze the balloon."
+   ],
+   "scene": "xballoon",
+   "goal": "Reach a gain of 6 dBi.",
+   "after": "No air was added. **Gain** in one direction is taken from the others."
+  },
+  {
+   "t": "pool",
+   "q": "E9A01",
+   "why": "An imaginary, lossless antenna, equal in all directions."
+  },
+  {
+   "t": "pool",
+   "q": "E9B07",
+   "why": "The same. Gain doesn’t make power."
+  },
+  {
+   "t": "say",
+   "h": "Two rulers",
+   "p": [
+    "You can also compare with a real dipole. A dipole itself has 2.15 dBi. So numbers in dBd are smaller, for the very same antenna."
+   ],
+   "formula": "dBd = dBi − 2.15"
+  },
+  {
+   "t": "pool",
+   "q": "E9A12",
+   "why": "6 − 2.15 is 3.85."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "The ad says {g} dBi. How many dBd is that?",
+   "sets": [
+    {
+     "g": 8.15,
+     "ans": 6,
+     "s": 10.3
+    },
+    {
+     "g": 12.5,
+     "ans": 10.35,
+     "s": 14.65
+    },
+    {
+     "g": 5,
+     "ans": 2.85,
+     "s": 7.15
+    }
+   ],
+   "calc": "g-2.15",
+   "unit": "dBd",
+   "tol": 0.01,
+   "hints": [
+    "The dipole already has 2.15 dB. Take them away.",
+    "||{g} − 2.15"
+   ],
+   "slips": [
+    [
+     "s",
+     "The other way around: dBd is always the smaller number."
+    ]
+   ],
+   "after": "Watch the unit when you compare antennas in a catalog."
+  }
+ ]
+}

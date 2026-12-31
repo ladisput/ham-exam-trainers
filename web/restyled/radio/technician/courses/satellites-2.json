@@ -1,0 +1,101 @@
+{
+ "id": "satellites-2",
+ "minutes": 8,
+ "recap": [
+  "Doppler shift: the frequency changes because the satellite is moving relative to you.",
+  "Tracking programs use Keplerian elements and give you maps, times and Doppler.",
+  "Beacons report the satellite's health, and anyone may listen.",
+  "Use just enough power that your downlink matches the beacon. Too much blocks others.",
+  "Spin fading comes from the satellite rotating."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Ride along with a pass",
+   "p": [
+    "The satellite sends on 145.800 MHz. That isn't always what you hear."
+   ],
+   "scene": "doppler",
+   "goal": "Find the moment when the frequency is exactly right.",
+   "after": "You know this from an ambulance: high as it comes, low as it leaves. That's **Doppler shift**."
+  },
+  {
+   "t": "pool",
+   "q": "T8B07",
+   "why": "Motion between you and the satellite. The satellite itself never changes frequency."
+  },
+  {
+   "t": "say",
+   "h": "Knowing when to look up",
+   "p": [
+    "A **tracking program** shows where every satellite is on a map, when it rises and sets, where to point, and how far Doppler has shifted it.",
+    "What it needs from you is a short set of numbers describing each orbit: the **Keplerian elements**, named after the astronomer Kepler. The program can download them."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8B03",
+   "why": "All of it."
+  },
+  {
+   "t": "pool",
+   "q": "T8B06",
+   "why": "Keplerian elements describe the orbit. Power and Doppler don't."
+  },
+  {
+   "t": "say",
+   "h": "The satellite's heartbeat",
+   "p": [
+    "Many satellites send a steady **beacon** with their battery voltage, temperature and so on. Sending measurements like that is called **telemetry**.",
+    "It isn't secret. **Anyone** may receive it, license or not. Schools do."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8B05",
+   "why": "A transmission with status information."
+  },
+  {
+   "t": "pool",
+   "q": "T8B01",
+   "why": "Health and status."
+  },
+  {
+   "t": "pool",
+   "q": "T8B11",
+   "why": "Anyone. There is no key."
+  },
+  {
+   "t": "play",
+   "h": "Just enough power",
+   "p": [
+    "Several people are using this satellite at once. The dashed line is the beacon."
+   ],
+   "scene": "uplink",
+   "goal": "Set your power so everyone gets a share.",
+   "after": "The satellite has only a little power to share. If your signal is about as strong as the beacon, you're using your part."
+  },
+  {
+   "t": "pool",
+   "q": "T8B12",
+   "why": "About the same as the beacon."
+  },
+  {
+   "t": "pool",
+   "q": "T8B02",
+   "why": "The strongest signal takes the power, and the others are shut out."
+  },
+  {
+   "t": "say",
+   "h": "Why does it fade in and out?",
+   "p": [
+    "Many satellites tumble slowly. As their antennas turn away from you and back, the signal swells and fades. That's **spin fading**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8B09",
+   "why": "The satellite and its antennas are rotating."
+  }
+ ]
+}

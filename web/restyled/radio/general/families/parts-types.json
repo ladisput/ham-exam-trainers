@@ -1,0 +1,124 @@
+{
+ "id": "parts-types",
+ "exam": "general",
+ "title": "Capacitor, resistor and ferrite types",
+ "idea": "Each part type has one fact the exam asks: electrolytics pack capacitance, low-voltage ceramics are cheap, wire-wound resistors are coils, and a ferrite's mix sets its frequency range.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Part",
+    "The fact"
+   ],
+   [
+    "Electrolytic capacitor",
+    "High capacitance for a given volume"
+   ],
+   [
+    "Low-voltage ceramic capacitor",
+    "Comparatively low cost"
+   ],
+   [
+    "Wire-wound resistor",
+    "Its inductance upsets RF circuits"
+   ],
+   [
+    "Ferrite core",
+    "Mix of materials sets the frequency range"
+   ],
+   [
+    "Ferrite toroid",
+    "Large L, tunable mix, field kept in the core"
+   ],
+   [
+    "Ferrite bead on coax",
+    "Adds impedance in the common-mode path"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "parts-bench",
+  "config": {
+   "presets": [
+    {
+     "q": "G6A04",
+     "part": "elec",
+     "focus": "elec"
+    },
+    {
+     "q": "G6A08",
+     "part": "cer",
+     "focus": "cer"
+    },
+    {
+     "q": "G6A06",
+     "part": "ww",
+     "f": 14,
+     "focus": "ww"
+    },
+    {
+     "q": "G6B01",
+     "part": "mix",
+     "f": 30,
+     "focus": "mix"
+    },
+    {
+     "q": "G6B05",
+     "part": "tor",
+     "focus": "tor"
+    },
+    {
+     "q": "G6B10",
+     "part": "bead",
+     "bead": true,
+     "focus": "bead"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Electrolytic",
+   "how": "Lots of capacitance in a small can."
+  },
+  {
+   "term": "Ceramic (low voltage)",
+   "how": "Cheap."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G6A04",
+   "wrong": "Tight tolerance",
+   "why": "Electrolytics have loose tolerance; their strength is capacitance per volume."
+  },
+  {
+   "q": "G6A08",
+   "wrong": "High capacitance for given volume",
+   "why": "That is the electrolytic's trait. Ceramics are cheap."
+  },
+  {
+   "q": "G6A06",
+   "wrong": "The resistor could overheat",
+   "why": "The problem at RF is the coil's inductance."
+  },
+  {
+   "q": "G6B01",
+   "wrong": "Its thickness",
+   "why": "The material mix decides the frequency range."
+  },
+  {
+   "q": "G6B10",
+   "wrong": "It converts common-mode current to differential mode current",
+   "why": "It simply adds impedance in the current's path."
+  }
+ ],
+ "questions": [
+  "G6A04",
+  "G6A06",
+  "G6A08",
+  "G6B01",
+  "G6B05",
+  "G6B10"
+ ]
+}

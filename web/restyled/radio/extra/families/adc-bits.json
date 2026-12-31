@@ -1,0 +1,105 @@
+{
+ "id": "adc-bits",
+ "exam": "extra",
+ "title": "Bits, dither and converters",
+ "idea": "Each bit doubles the number of levels a converter can tell apart. Smaller steps mean weaker signals can be heard and less distortion.",
+ "core": {
+  "type": "formula",
+  "text": "Levels = 2 to the power of the bits",
+  "lines": [
+   "8 bits = 256 levels",
+   "10 bits = 1024 levels",
+   "Smallest step = reference voltage / levels"
+  ]
+ },
+ "widget": {
+  "type": "x-adc-bits",
+  "config": {
+   "presets": [
+    {
+     "q": "E8A09",
+     "tab": "step",
+     "n": 8
+    },
+    {
+     "q": "E7F06",
+     "tab": "step",
+     "n": 10,
+     "vr": 1
+    },
+    {
+     "q": "E7F11",
+     "tab": "step",
+     "n": 12
+    },
+    {
+     "q": "E8A04",
+     "tab": "dith",
+     "di": true
+    },
+    {
+     "q": "E8A11",
+     "tab": "dith",
+     "di": false
+    },
+    {
+     "q": "E8A02",
+     "tab": "adc",
+     "kind": "sar"
+    },
+    {
+     "q": "E8A08",
+     "tab": "adc",
+     "kind": "flash"
+    },
+    {
+     "q": "E8A10",
+     "tab": "dac",
+     "lp": true
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7F06",
+   "wrong": "8 bits",
+   "why": "256 levels over 1 volt is about 4 millivolts a step. Too coarse."
+  },
+  {
+   "q": "E8A09",
+   "wrong": "8",
+   "why": "8 is the number of bits. The levels are 2 multiplied by itself 8 times."
+  },
+  {
+   "q": "E8A04",
+   "wrong": "An error caused by irregular quantization step size",
+   "why": "Dither is added on purpose, and it helps."
+  },
+  {
+   "q": "E8A08",
+   "wrong": "Very low power consumption decreases frequency drift",
+   "why": "Flash converters are chosen for speed. All those comparators use more power, not less."
+  },
+  {
+   "q": "E7F11",
+   "wrong": "Sample clock phase noise",
+   "why": "That matters near strong signals. The smallest step comes from the reference voltage and the bits."
+  },
+  {
+   "q": "E8A11",
+   "wrong": "Reciprocal mixing",
+   "why": "That is a receiver problem caused by a noisy oscillator."
+  }
+ ],
+ "questions": [
+  "E7F06",
+  "E7F11",
+  "E8A02",
+  "E8A04",
+  "E8A08",
+  "E8A09",
+  "E8A10",
+  "E8A11"
+ ]
+}

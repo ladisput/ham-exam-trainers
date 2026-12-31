@@ -1,0 +1,76 @@
+{
+ "id": "admittance",
+ "minutes": 7,
+ "recap": [
+  "Admittance is 1 divided by impedance. Its letter is Y.",
+  "Magnitude: take the reciprocal. Angle: change the sign.",
+  "Susceptance (B) is the imaginary part of admittance."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "How easily does it flow?",
+   "p": [
+    "Impedance says how hard it is for current to flow. Flip it over and you know how **easy** it is. That’s **admittance**, measured in siemens. It’s handy for parallel circuits, because parallel admittances simply add."
+   ],
+   "scene": "xflip",
+   "goal": "Build an admittance of 20 millisiemens at +30 degrees.",
+   "after": "1 divided by 50 ohms is 20 millisiemens. The angle just changes its **sign**."
+  },
+  {
+   "t": "pool",
+   "q": "E5B12",
+   "why": "The inverse of impedance. The inverse of reactance alone has another name, and it’s coming up."
+  },
+  {
+   "t": "pool",
+   "q": "E5B03",
+   "why": "Reciprocal of the size, opposite sign for the angle."
+  },
+  {
+   "t": "say",
+   "h": "Everything gets a twin",
+   "p": [
+    "Each part of impedance has a partner on the other side."
+   ],
+   "table": [
+    [
+     "R resistance",
+     "G conductance",
+     ""
+    ],
+    [
+     "X reactance",
+     "B susceptance",
+     ""
+    ],
+    [
+     "Z impedance",
+     "Y admittance",
+     ""
+    ]
+   ],
+   "brush": {
+    "h": "How do I remember B?",
+    "p": [
+     "G for conductance and Y for admittance sound like nothing either. Try this: a susceptance might **B** reactive."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "E5B02",
+   "why": "B."
+  },
+  {
+   "t": "pool",
+   "q": "E5B06",
+   "why": "The imaginary, reactive part of admittance."
+  },
+  {
+   "t": "pool",
+   "q": "E5B05",
+   "why": "Flipped over, like everything else here: the reciprocal."
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "id": "polarization",
+ "exam": "technician",
+ "title": "Polarization",
+ "idea": "A radio wave is an electric field and a magnetic field at right angles. Polarization is the direction the electric field points.",
+ "core": {
+  "type": "list",
+  "items": [
+   [
+    "A radio wave is",
+    "Electric and magnetic fields, at right angles"
+   ],
+   [
+    "Polarization is",
+    "The orientation of the electric field"
+   ],
+   [
+    "Long-distance CW and SSB on VHF/UHF",
+    "Horizontal"
+   ],
+   [
+    "Cross-polarized, line of sight",
+    "Received signal strength is reduced"
+   ],
+   [
+    "Via the ionosphere",
+    "Elliptical: either antenna works"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "wave-pol",
+  "config": {
+   "presets": [
+    {
+     "q": "T3A03",
+     "tab": "dx",
+     "use": "ssb",
+     "focus": "hz"
+    },
+    {
+     "q": "T3A04",
+     "tab": "los",
+     "tx": 0,
+     "rx": 90,
+     "focus": "cross"
+    },
+    {
+     "q": "T3A09",
+     "tab": "iono",
+     "tx": 0,
+     "rx": 90,
+     "focus": "ell"
+    },
+    {
+     "q": "T3B01",
+     "tab": "wave",
+     "tx": 0,
+     "focus": "right"
+    },
+    {
+     "q": "T3B02",
+     "tab": "wave",
+     "tx": 90,
+     "focus": "pol"
+    },
+    {
+     "q": "T3B03",
+     "tab": "wave",
+     "tx": 0,
+     "focus": "two"
+    },
+    {
+     "q": "T9A03",
+     "tab": "wave",
+     "tx": 45,
+     "focus": "pol"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Electric field",
+   "how": "Its direction is the polarization."
+  },
+  {
+   "term": "Magnetic field",
+   "how": "At right angles to the electric field. Not what defines polarization."
+  }
+ ],
+ "traps": [
+  {
+   "q": "T3B02",
+   "wrong": "The orientation of the magnetic field",
+   "why": "Close, but polarization is set by the electric field."
+  },
+  {
+   "q": "T9A03",
+   "wrong": "By the orientation of the magnetic field",
+   "why": "Antenna polarization is the orientation of the electric field."
+  },
+  {
+   "q": "T3B01",
+   "wrong": "They are in parallel",
+   "why": "The two fields are at right angles to each other."
+  },
+  {
+   "q": "T3A03",
+   "wrong": "Vertical",
+   "why": "Vertical is for FM and repeaters. Long-distance CW and SSB on VHF/UHF use horizontal."
+  },
+  {
+   "q": "T3A04",
+   "wrong": "Nothing significant will happen",
+   "why": "Cross-polarized antennas on a line-of-sight path give a weaker received signal."
+  },
+  {
+   "q": "T3A09",
+   "wrong": "Both the transmitting and receiving antennas must be of the same polarization",
+   "why": "Ionospheric signals are elliptically polarized, so either antenna works."
+  },
+  {
+   "q": "T3B03",
+   "wrong": "Voltage and current",
+   "why": "A radio wave's two parts are the electric and magnetic fields."
+  }
+ ],
+ "questions": [
+  "T3A03",
+  "T3A04",
+  "T3A09",
+  "T3B01",
+  "T3B02",
+  "T3B03",
+  "T9A03"
+ ]
+}

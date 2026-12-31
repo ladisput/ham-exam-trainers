@@ -1,0 +1,106 @@
+{
+ "id": "winlink-mesh",
+ "minutes": 7,
+ "recap": [
+  "Winlink: email by radio, on HF and VHF. VARA is a protocol for it.",
+  "A gateway is a Remote Message Server. Send a connect message on its published frequency.",
+  "AREDN mesh: fast data for emergencies and events, with alternate paths.",
+  "Digital voice: DMR, D-STAR, System Fusion."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Email with no internet",
+   "p": [
+    "**Winlink** sends and receives real email by radio. It works on **VHF and HF**, and packet radio is one way to use it. Sailors use it in the middle of the ocean, and so do emergency teams."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2E12",
+   "why": "All of those are true."
+  },
+  {
+   "t": "pool",
+   "q": "G2E02",
+   "why": "VARA is one of the protocols that carries Winlink."
+  },
+  {
+   "t": "play",
+   "h": "From the boat to the inbox",
+   "p": [],
+   "scene": "path",
+   "goal": "Send your email.",
+   "after": "The station in the middle is a Remote Message Server, also called a **gateway**. To reach one, look up its **published frequency** and send a **connect** message.",
+   "cfg": {
+    "routes": [
+     {
+      "name": "",
+      "nodes": [
+       [
+        "rig",
+        "Your boat"
+       ],
+       [
+        "tower",
+        "Gateway"
+       ],
+       [
+        "net",
+        "Internet"
+       ],
+       [
+        "pc",
+        "Inbox"
+       ]
+      ],
+      "note": "Delivered. The first part went by radio."
+     }
+    ],
+    "btn": "Send the email"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G2E13",
+   "why": "It's the gateway between radio and the internet."
+  },
+  {
+   "t": "pool",
+   "q": "G2E10",
+   "why": "Call it on its published frequency."
+  },
+  {
+   "t": "play",
+   "h": "A network that heals itself",
+   "p": [
+    "In a **mesh** network, every station passes data along for the others. **AREDN** is a fast one that hams build for emergencies and community events."
+   ],
+   "scene": "meshn",
+   "goal": "Break one of the stations that the message is using.",
+   "after": "The message finds **another way**. No single station can bring the whole network down."
+  },
+  {
+   "t": "pool",
+   "q": "G8C09",
+   "why": "If one node fails, there may be another path."
+  },
+  {
+   "t": "pool",
+   "q": "G2E11",
+   "why": "High-speed data for emergencies and community events."
+  },
+  {
+   "t": "say",
+   "h": "Digital voice",
+   "p": [
+    "Computers can carry your voice, too. The three systems to recognize are **DMR**, **D-STAR** and **System Fusion**. You'll hear them mostly on repeaters."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8C16",
+   "why": "Those three carry voice. The other choices only carry data."
+  }
+ ]
+}

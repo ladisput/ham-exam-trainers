@@ -1,0 +1,41 @@
+{
+ "id": "oscillators",
+ "minutes": 4,
+ "recap": [
+  "An oscillator is an amplifier and a filter in a feedback loop.",
+  "A DDS tunes anywhere with the stability of a crystal."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Now do it on purpose",
+   "p": [
+    "You've just stopped an amplifier from oscillating. An **oscillator** is an amplifier that you want to do that."
+   ],
+   "scene": "fbosc",
+   "goal": "Feed back enough signal to start it, and keep it going.",
+   "after": "An **amplifier**, a **filter** to choose the frequency, and a **feedback loop**. That's every sine wave oscillator.",
+   "cfg": {
+    "want": "on"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G7B07",
+   "why": "Amplifier, filter, feedback."
+  },
+  {
+   "t": "say",
+   "h": "The best of both",
+   "p": [
+    "A **crystal** is extremely stable, but it makes just one frequency. A coil and capacitor can tune anywhere, but they drift.",
+    "A **direct digital synthesizer**, or DDS, builds the wave step by step from numbers, timed by a crystal. You get any frequency you like, as steady as the crystal."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G7C05",
+   "why": "Tunable like a VFO, stable like a crystal."
+  }
+ ]
+}

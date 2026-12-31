@@ -1,0 +1,44 @@
+{
+ "id": "self-resonance",
+ "minutes": 6,
+ "recap": [
+  "Every part has hidden (parasitic) reactance.",
+  "A coil has capacitance between its turns, and a capacitor has inductance.",
+  "Where the two are equal, the part resonates by itself.",
+  "Electrolytic capacitors have too much inductance for RF."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "What’s between the turns?",
+   "p": [
+    "Two wires side by side make a small capacitor. A coil is full of wires side by side. So hidden inside every coil is a little capacitance nobody asked for."
+   ],
+   "scene": "xself",
+   "goal": "Find the frequency where the coil resonates all by itself.",
+   "after": "Below it, the coil acts like a coil. Above it, it acts like a **capacitor**. Stay well below."
+  },
+  {
+   "t": "pool",
+   "q": "E5D06",
+   "why": "The capacitance between the turns."
+  },
+  {
+   "t": "pool",
+   "q": "E5D07",
+   "why": "The part’s own reactance, plus the hidden one."
+  },
+  {
+   "t": "say",
+   "h": "It works the other way too",
+   "p": [
+    "An electrolytic capacitor is a long strip of foil, rolled up. Rolled up like a coil. At RF that inductance wins, and the capacitor stops being one. That’s why you see a small ceramic capacitor right next to the big one."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E5D05",
+   "why": "Inductance."
+  }
+ ]
+}

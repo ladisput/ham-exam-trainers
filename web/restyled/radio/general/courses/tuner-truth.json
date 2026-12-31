@@ -1,0 +1,65 @@
+{
+ "id": "tuner-truth",
+ "minutes": 7,
+ "recap": [
+  "A tuner helps the radio send power into the line. The line's SWR stays the same.",
+  "High SWR increases loss in a lossy line.",
+  "A lossy line makes the SWR look lower at the radio's end."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "It has the wrong name",
+   "p": [
+    "An **antenna tuner** doesn't tune the antenna. It sits next to your radio and makes the radio see 50 ohms, so that the radio can deliver **more of its power to the feed line**."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Tune it",
+   "p": [
+    "The antenna has an SWR of 5:1. There's a meter on each side of the tuner."
+   ],
+   "scene": "tunert",
+   "goal": "Turn both knobs until the radio sees 1:1.",
+   "after": "The radio's side changed. The coax is **still at 5:1**. The tuner can't do anything about the antenna at the other end."
+  },
+  {
+   "t": "pool",
+   "q": "G9A08",
+   "why": "The line keeps its 5:1. Only the radio sees 1:1."
+  },
+  {
+   "t": "pool",
+   "q": "G4A06",
+   "why": "Better power transfer into the line. It doesn't lower the SWR on the line."
+  },
+  {
+   "t": "say",
+   "h": "Why it matters",
+   "p": [
+    "With a high SWR, power bounces back and forth, and every trip through the coax **loses a little more**. In a line with low loss, that's no problem. In a lossy one, it adds up."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9A02",
+   "why": "High SWR makes a lossy line lose even more."
+  },
+  {
+   "t": "play",
+   "h": "The meter that lies",
+   "p": [
+    "The antenna is bad: 3:1. You measure at the radio's end of the cable."
+   ],
+   "scene": "lossyl",
+   "goal": "Get a reading of 1.5 without touching the antenna.",
+   "after": "The reflected power is lost on the way back, so your meter hardly sees it. **More loss makes the SWR look better.** Be suspicious of a long old cable with a perfect SWR."
+  },
+  {
+   "t": "pool",
+   "q": "G9A11",
+   "why": "Loss hides the reflections, so the reading goes down."
+  }
+ ]
+}

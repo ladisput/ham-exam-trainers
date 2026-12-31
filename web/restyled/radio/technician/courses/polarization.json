@@ -1,0 +1,82 @@
+{
+ "id": "polarization",
+ "minutes": 6,
+ "recap": [
+  "Polarization is the direction of the electric field.",
+  "Both antennas should match. If one is upright and one is flat, the signal drops a lot.",
+  "Repeaters use vertical. Long-distance SSB and CW on VHF and UHF use horizontal.",
+  "Signals off the ionosphere arrive mixed, so either will do."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Lean your antenna",
+   "p": [
+    "The repeater's antenna stands upright. Yours is lying flat."
+   ],
+   "scene": "polar",
+   "goal": "Tilt it until the repeater hears you best.",
+   "after": "The wave leaves with the same tilt as your antenna. The other antenna picks up best when it's lined up the same way."
+  },
+  {
+   "t": "say",
+   "h": "The name for that tilt",
+   "p": [
+    "Remember that a radio wave has an electric field and a magnetic field? The direction of the **electric** field is the **polarization**.",
+    "Upright antenna, vertical polarization. Flat antenna, horizontal."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3B02",
+   "why": "The electric field. That's the blue one from the first unit."
+  },
+  {
+   "t": "pool",
+   "q": "T9A03",
+   "why": "Same answer, asked about the antenna."
+  },
+  {
+   "t": "say",
+   "h": "When they don't match",
+   "p": [
+    "One vertical and one horizontal is called **cross-polarized**. Between two stations in plain sight of each other, you can lose 99 percent of the signal.",
+    "So don't hold your handheld sideways, no matter what they do in the movies."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3A04",
+   "why": "Weaker. Nothing odd happens to the sound."
+  },
+  {
+   "t": "say",
+   "h": "Who uses which?",
+   "p": [
+    "FM and repeaters are **vertical**, because a whip on a car stands up.",
+    "People who chase distant stations with SSB and Morse on VHF and UHF chose **horizontal** long ago, and everyone matches."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3A03",
+   "why": "Weak signals, long distance: horizontal."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "On HF, signals bounce off a layer of the sky. After that tumble, which way are they polarized?",
+   "a": [
+    "Still exactly as they left",
+    "All mixed up"
+   ],
+   "c": 1,
+   "why": "The sky twists them. The proper name is elliptical polarization."
+  },
+  {
+   "t": "pool",
+   "q": "T3A09",
+   "why": "They arrive mixed, so either kind of antenna picks them up."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "id": "sunspots",
+ "minutes": 7,
+ "recap": [
+  "More sunspots, better high bands. Fewer, and 15, 12 and 10 meters fade.",
+  "20 meters works by day at any point in the cycle.",
+  "Solar flux is the sun's radiation at 10.7 cm.",
+  "Conditions repeat every 26 to 28 days as the sun turns."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Travel through a solar cycle",
+   "p": [
+    "Dark spots on the sun come and go in a cycle of about 11 years. More spots mean more radiation, and a thicker ionosphere."
+   ],
+   "scene": "cycle11",
+   "goal": "See the high bands closed, and then see them open.",
+   "after": "Lots of sunspots open 15, 12 and 10 meters. At the bottom of the cycle those three go quiet for months."
+  },
+  {
+   "t": "pool",
+   "q": "G3A01",
+   "why": "More spots make the higher bands more likely to open."
+  },
+  {
+   "t": "pool",
+   "q": "G3A04",
+   "why": "The highest bands need the most help from the sun. 15, 12 and 10 meters go first."
+  },
+  {
+   "t": "say",
+   "h": "The dependable one",
+   "p": [
+    "Did you notice that 20 meters never closed? Whatever the sun is doing, 20 meters usually reaches around the world **during the day**. If you build one HF antenna, this is a good band to build it for."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3A07",
+   "why": "Any point in the cycle. That's why 20 meters is always busy."
+  },
+  {
+   "t": "say",
+   "h": "Another way to measure the sun",
+   "p": [
+    "Counting spots takes a telescope. There's also the **solar flux index**. It measures the sun's own radio noise at a wavelength of **10.7 centimeters**. More noise means a more active sun."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3A05",
+   "why": "It's a measurement of radiation, not a count of spots."
+  },
+  {
+   "t": "play",
+   "h": "Same sunspot, back again",
+   "p": [
+    "The sun spins. A busy group of spots turns away from us and later comes back."
+   ],
+   "scene": "sunspin",
+   "goal": "Bring the spot around until it faces Earth again.",
+   "after": "About 27 days. If the bands are great this week, mark your calendar for four weeks from now."
+  },
+  {
+   "t": "pool",
+   "q": "G3A10",
+   "why": "The sun's surface takes about 27 days to go around."
+  }
+ ]
+}

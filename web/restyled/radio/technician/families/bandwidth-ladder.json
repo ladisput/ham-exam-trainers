@@ -1,0 +1,126 @@
+{
+ "id": "bandwidth-ladder",
+ "exam": "technician",
+ "title": "Bandwidth ladder",
+ "idea": "From narrowest to widest: CW, SSB, FM, fast-scan TV. Each step up is a big jump.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Signal",
+    "About how wide"
+   ],
+   [
+    "CW",
+    "150 Hz"
+   ],
+   [
+    "SSB voice",
+    "3 kHz (best receive filter: 2400 Hz)"
+   ],
+   [
+    "FM voice on repeaters",
+    "10 to 15 kHz"
+   ],
+   [
+    "AM fast-scan TV",
+    "6 MHz"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "sig-width",
+  "config": {
+   "presets": [
+    {
+     "q": "T8A05",
+     "tab": "lad",
+     "m": "cw",
+     "focus": "cw"
+    },
+    {
+     "q": "T8A07",
+     "tab": "lad",
+     "m": "fm",
+     "focus": "vs"
+    },
+    {
+     "q": "T8A08",
+     "tab": "lad",
+     "m": "ssb",
+     "focus": "ssb"
+    },
+    {
+     "q": "T8A09",
+     "tab": "lad",
+     "m": "fm",
+     "focus": "fm"
+    },
+    {
+     "q": "T8A10",
+     "tab": "lad",
+     "m": "tv",
+     "focus": "tv"
+    },
+    {
+     "q": "T8A11",
+     "tab": "lad",
+     "m": "cw",
+     "focus": "cw"
+    },
+    {
+     "q": "T4B10",
+     "tab": "filt",
+     "fw": 2400,
+     "focus": "filt"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "T8A05",
+   "wrong": "SSB voice",
+   "why": "SSB is narrow, but CW is narrower still."
+  },
+  {
+   "q": "T8A07",
+   "wrong": "SSB signals are easier to tune in correctly",
+   "why": "The difference the exam wants: SSB has a narrower bandwidth than FM."
+  },
+  {
+   "q": "T8A08",
+   "wrong": "6 kHz",
+   "why": "SSB voice is about 3 kHz."
+  },
+  {
+   "q": "T8A09",
+   "wrong": "About 150 kHz",
+   "why": "FM voice on repeaters is 10 to 15 kHz. 150 is a CW number, in Hz."
+  },
+  {
+   "q": "T8A10",
+   "wrong": "About 3 MHz",
+   "why": "AM fast-scan TV is about 6 MHz."
+  },
+  {
+   "q": "T8A11",
+   "wrong": "2.4 kHz",
+   "why": "2.4 kHz is the SSB filter. CW needs about 150 Hz."
+  },
+  {
+   "q": "T4B10",
+   "wrong": "500 Hz",
+   "why": "500 Hz would cut off SSB voice. 2400 Hz matches the signal for the best signal-to-noise."
+  }
+ ],
+ "questions": [
+  "T8A05",
+  "T8A07",
+  "T8A08",
+  "T8A09",
+  "T8A10",
+  "T8A11",
+  "T4B10"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "solar-battery",
+ "minutes": 7,
+ "recap": [
+  "A silicon cell gives about 0.5 volts. Panels are wired series-parallel.",
+  "A series diode stops the battery discharging at night.",
+  "Lithium iron phosphate needs a charge controller.",
+  "Don't take a lead-acid battery below 10.5 volts.",
+  "Low internal resistance means high discharge current."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Build a solar panel",
+   "p": [
+    "One silicon cell gives only about **half a volt**, no matter how big it is."
+   ],
+   "scene": "cells",
+   "goal": "Get at least 18 volts and 6 amps.",
+   "after": "Cells in **series** add up their volts. Several of those chains in **parallel** add up their amps. Together, it's **series-parallel**."
+  },
+  {
+   "t": "pool",
+   "q": "G4E09",
+   "why": "About 0.5 volts for each cell."
+  },
+  {
+   "t": "pool",
+   "q": "G4E08",
+   "why": "Series for voltage, parallel for current."
+  },
+  {
+   "t": "play",
+   "h": "What happens at night?",
+   "p": [],
+   "scene": "nightd",
+   "goal": "Look at midnight without a diode, and then protect the battery.",
+   "after": "The **series diode** stops the battery from **discharging back** through the dark panel."
+  },
+  {
+   "t": "pool",
+   "q": "G4E10",
+   "why": "It keeps the battery from draining into the panel at night. It doesn't regulate anything."
+  },
+  {
+   "t": "say",
+   "h": "Two kinds of battery",
+   "p": [
+    "A **lithium iron phosphate** battery is light and lasts for years, but it must be charged correctly. Between it and a solar panel you need a **charge controller**.",
+    "A 12 volt **lead-acid** battery is cheap and heavy. Stop using it at **10.5 volts**, or it will wear out early."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4E11",
+   "why": "The controller protects it from overcharging."
+  },
+  {
+   "t": "pool",
+   "q": "G6A01",
+   "why": "10.5 volts is the lowest you should go."
+  },
+  {
+   "t": "say",
+   "h": "Inside the battery",
+   "p": [
+    "Every battery has some resistance of its own. With **low internal resistance**, it can deliver a **high current** without its voltage dropping. That's what you want for a transmitter."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G6A02",
+   "why": "Low resistance inside, high current out."
+  }
+ ]
+}

@@ -1,0 +1,747 @@
+{
+ "id": "formulas",
+ "exam": "extra",
+ "kind": "formulas",
+ "title": "Formulas",
+ "idea": "The formulas on the Extra exam, each with a real question worked out.",
+ "groups": [
+  {
+   "title": "Resonance and Q",
+   "items": [
+    {
+     "name": "Resonant frequency",
+     "f": "f = {1|2π√{LC}}",
+     "say": "f equals 1 divided by, 2 pi times the square root of L C",
+     "vars": [
+      [
+       "f",
+       "hertz"
+      ],
+      [
+       "L",
+       "henries"
+      ],
+      [
+       "C",
+       "farads"
+      ]
+     ],
+     "note": "R never matters here. It is in the question as a decoy.",
+     "ex": {
+      "q": "E5A02",
+      "work": "1 ÷ (2π × √(50 µH × 40 pF)) = 3.56 MHz",
+      "calc": "1/(2*pi*sqrt(50e-6*40e-12))/1e6"
+     },
+     "fam": "resonance"
+    },
+    {
+     "name": "Half-power bandwidth",
+     "f": "BW = {f|Q}",
+     "say": "bandwidth equals frequency divided by Q",
+     "vars": [
+      [
+       "f",
+       "resonant frequency"
+      ],
+      [
+       "Q",
+       "quality factor"
+      ]
+     ],
+     "note": "Turn MHz into kHz first.",
+     "ex": {
+      "q": "E5A11",
+      "work": "7,100 kHz ÷ 150 = 47.3 kHz",
+      "calc": "7100/150"
+     },
+     "fam": "q-bandwidth"
+    },
+    {
+     "name": "Q of a parallel circuit",
+     "f": "Q = {R|X}",
+     "say": "Q equals R divided by X",
+     "vars": [
+      [
+       "R",
+       "resistance"
+      ],
+      [
+       "X",
+       "reactance of L or C"
+      ]
+     ],
+     "ex": {
+      "q": "E5A09",
+      "work": "Parallel: resistance over reactance",
+      "nocalc": "the answer is the formula itself"
+     },
+     "fam": "q-bandwidth"
+    },
+    {
+     "name": "Q of a series circuit",
+     "f": "Q = {X|R}",
+     "say": "Q equals X divided by R",
+     "vars": [
+      [
+       "X",
+       "reactance of L or C"
+      ],
+      [
+       "R",
+       "resistance"
+      ]
+     ],
+     "note": "The upside-down twin of the parallel one, and the trap in this question.",
+     "ex": {
+      "q": "E5A09",
+      "work": "Series is the wrong answer here: reactance over resistance",
+      "nocalc": "shown as the wrong answer to the parallel question"
+     },
+     "fam": "q-bandwidth"
+    }
+   ]
+  },
+  {
+   "title": "Reactance and impedance",
+   "items": [
+    {
+     "name": "Reactance of a coil",
+     "f": "X_{L} = 2πfL",
+     "say": "X L equals 2 pi f L",
+     "vars": [
+      [
+       "X_{L}",
+       "ohms"
+      ],
+      [
+       "f",
+       "hertz"
+      ],
+      [
+       "L",
+       "henries"
+      ]
+     ],
+     "ex": {
+      "q": "E5C11",
+      "work": "2π × 3.505 MHz × 18 µH = about 400 ohms, so 300 + j400",
+      "calc": "2*pi*3.505e6*18e-6",
+      "ans": "400",
+      "tol": 5
+     },
+     "fam": "impedance-plane"
+    },
+    {
+     "name": "Reactance of a capacitor",
+     "f": "X_{C} = {1|2πfC}",
+     "say": "X C equals 1 divided by 2 pi f C",
+     "vars": [
+      [
+       "X_{C}",
+       "ohms"
+      ],
+      [
+       "f",
+       "hertz"
+      ],
+      [
+       "C",
+       "farads"
+      ]
+     ],
+     "ex": {
+      "q": "E5C10",
+      "work": "1 ÷ (2π × 14 MHz × 38 pF) = about 300 ohms, so 400 − j300",
+      "calc": "1/(2*pi*14e6*38e-12)",
+      "ans": "300",
+      "tol": 5
+     },
+     "fam": "impedance-plane"
+    },
+    {
+     "name": "Impedance, rectangular",
+     "f": "Z = R + jX",
+     "say": "Z equals R plus j X",
+     "vars": [
+      [
+       "R",
+       "resistance"
+      ],
+      [
+       "+j",
+       "coil"
+      ],
+      [
+       "−j",
+       "capacitor"
+      ]
+     ],
+     "ex": {
+      "q": "E5C01",
+      "work": "No resistance, 100 ohms of capacitor: 0 − j100",
+      "nocalc": "a notation question"
+     },
+     "fam": "impedance-plane"
+    },
+    {
+     "name": "Phase angle",
+     "f": "θ = arctan {X_{L} − X_{C}|R}",
+     "say": "theta equals the arctangent of, X L minus X C, over R",
+     "vars": [
+      [
+       "θ",
+       "degrees"
+      ],
+      [
+       "X",
+       "reactance"
+      ],
+      [
+       "R",
+       "resistance"
+      ]
+     ],
+     "note": "Positive: voltage leads the current. Negative: it lags.",
+     "ex": {
+      "q": "E5B11",
+      "work": "(75 − 25) ÷ 100 = 0.5, and arctan 0.5 = 27 degrees, voltage leading",
+      "calc": "degrees(atan((75-25)/100))"
+     },
+     "fam": "phase-angle"
+    },
+    {
+     "name": "Admittance",
+     "f": "Y = {1|Z}",
+     "say": "Y equals 1 divided by Z",
+     "vars": [
+      [
+       "Y",
+       "admittance"
+      ],
+      [
+       "Z",
+       "impedance"
+      ]
+     ],
+     "note": "In polar form, flip the size and change the sign of the angle.",
+     "ex": {
+      "q": "E5B12",
+      "work": "The inverse of impedance",
+      "nocalc": "a definition question"
+     },
+     "fam": "admittance"
+    },
+    {
+     "name": "Susceptance",
+     "f": "B = {1|X}",
+     "say": "B equals 1 divided by X, in size",
+     "vars": [
+      [
+       "B",
+       "susceptance"
+      ],
+      [
+       "X",
+       "reactance"
+      ]
+     ],
+     "note": "This gives the size only.",
+     "ex": {
+      "q": "E5B05",
+      "work": "Replace it with its reciprocal",
+      "nocalc": "a definition question"
+     },
+     "fam": "admittance"
+    }
+   ]
+  },
+  {
+   "title": "Time constants",
+   "items": [
+    {
+     "name": "Time constant",
+     "f": "τ = R × C",
+     "say": "tau equals R times C",
+     "vars": [
+      [
+       "τ",
+       "seconds"
+      ],
+      [
+       "R",
+       "ohms (or megohms)"
+      ],
+      [
+       "C",
+       "farads (or microfarads)"
+      ]
+     ],
+     "note": "Megohms times microfarads gives seconds directly.",
+     "ex": {
+      "q": "E5B04",
+      "work": "Two 1 MΩ in parallel = 0.5. Two 220 µF in parallel = 440. 0.5 × 440 = 220 seconds",
+      "calc": "0.5*440"
+     },
+     "fam": "time-constants"
+    },
+    {
+     "name": "Charge after one time constant",
+     "f": "1 − {1|e} = 63.2%",
+     "say": "1 minus 1 over e equals 63.2 percent",
+     "ex": {
+      "q": "E5B01",
+      "work": "Charged to 63.2%, or discharged to 36.8%, takes one time constant",
+      "calc": "100*(1-exp(-1))",
+      "ans": "63.2"
+     },
+     "fam": "time-constants"
+    }
+   ]
+  },
+  {
+   "title": "Decibels, ERP and links",
+   "items": [
+    {
+     "name": "ERP or EIRP",
+     "f": "ERP = P × 10^{dB/10}",
+     "say": "E R P equals power times 10 to the power of net decibels over 10",
+     "vars": [
+      [
+       "P",
+       "transmitter watts"
+      ],
+      [
+       "dB",
+       "antenna gain minus all losses"
+      ]
+     ],
+     "note": "Gain in dBd gives ERP. Gain in dBi gives EIRP.",
+     "ex": {
+      "q": "E9A02",
+      "work": "7 − 2 − 2.2 = +2.8 dB. 150 × 10^{0.28} = 286 watts",
+      "calc": "150*10**((7-2-2.2)/10)"
+     },
+     "fam": "db-chains"
+    },
+    {
+     "name": "Gain over a dipole",
+     "f": "dBd = dBi − 2.15",
+     "say": "d B d equals d B i minus 2.15",
+     "ex": {
+      "q": "E9A12",
+      "work": "6 − 2.15 = 3.85 dB",
+      "calc": "6-2.15"
+     },
+     "fam": "db-chains"
+    },
+    {
+     "name": "Received level",
+     "f": "received = transmit + gains − losses",
+     "say": "received level equals transmit level plus gains minus losses",
+     "vars": [
+      [
+       "levels",
+       "dBm"
+      ],
+      [
+       "gains and losses",
+       "dB"
+      ]
+     ],
+     "ex": {
+      "q": "E4D13",
+      "work": "40 + 6 + 3 − 100 = −51 dBm",
+      "calc": "40+6+3-100"
+     },
+     "fam": "db-chains"
+    },
+    {
+     "name": "Link margin",
+     "f": "margin = received − (MDS + SNR)",
+     "say": "margin equals received level minus, M D S plus required signal to noise ratio",
+     "vars": [
+      [
+       "MDS",
+       "weakest signal the receiver can hear"
+      ],
+      [
+       "SNR",
+       "signal-to-noise needed"
+      ]
+     ],
+     "ex": {
+      "q": "E4D12",
+      "work": "Received: 40 + 10 − 3 − 136 = −89. Needed: −103 + 6 = −97. Margin: +8 dB",
+      "calc": "(40+10-3-136)-(-103+6)"
+     },
+     "fam": "db-chains"
+    },
+    {
+     "name": "Noise floor change",
+     "f": "dB = 10 log {BW_{2}|BW_{1}}",
+     "say": "decibels equals 10 log of the new bandwidth over the old",
+     "ex": {
+      "q": "E4C06",
+      "work": "10 log (1,000 ÷ 50) = 10 log 20 = 13 dB",
+      "calc": "10*log10(1000/50)"
+     },
+     "fam": "noise-floor"
+    },
+    {
+     "name": "dBm to milliwatts",
+     "f": "mW = 10^{dBm/10}",
+     "say": "milliwatts equals 10 to the power of d B m over 10",
+     "note": "Count down in thirties: −30 is 1 µW, −60 is 1 nW, −90 is 1 pW.",
+     "ex": {
+      "q": "E4D14",
+      "work": "10 to the −10 milliwatts = 0.1 picowatts",
+      "calc": "10**(-100/10)*1e9"
+     },
+     "fam": "noise-floor"
+    }
+   ]
+  },
+  {
+   "title": "Power, supplies and batteries",
+   "items": [
+    {
+     "name": "Real power",
+     "f": "P = I^{2} × R",
+     "say": "P equals I squared times R",
+     "vars": [
+      [
+       "P",
+       "watts"
+      ],
+      [
+       "I",
+       "amperes"
+      ],
+      [
+       "R",
+       "resistance only"
+      ]
+     ],
+     "note": "Leave the reactance out. It stores energy but burns none.",
+     "ex": {
+      "q": "E5D11",
+      "work": "1 × 1 × 100 = 100 watts",
+      "calc": "1**2*100"
+     },
+     "fam": "reactive-power"
+    },
+    {
+     "name": "Power absorbed by the load",
+     "f": "P = forward − reflected",
+     "say": "power absorbed equals forward minus reflected",
+     "ex": {
+      "q": "E4B06",
+      "work": "100 − 25 = 75 watts",
+      "calc": "100-25"
+     },
+     "fam": "spectrum-counters"
+    },
+    {
+     "name": "PEP of ordinary SSB voice",
+     "f": "PEP = 2.5 × average",
+     "say": "P E P is about 2.5 times average power",
+     "ex": {
+      "q": "E8A06",
+      "work": "About 2.5 to 1",
+      "calc": "2.5"
+     },
+     "fam": "waveforms"
+    },
+    {
+     "name": "Heat in a linear regulator",
+     "f": "P = (V_{in} − V_{out}) × I_{out}",
+     "say": "P equals V in minus V out, times output current",
+     "ex": {
+      "q": "E7D13",
+      "work": "The volts it drops, times the current through it",
+      "nocalc": "the answer is the formula itself"
+     },
+     "fam": "regulators"
+    },
+    {
+     "name": "Battery run time",
+     "f": "hours = {amp-hours|average amps}",
+     "say": "hours equals amp hours divided by average amps",
+     "ex": {
+      "q": "E7D09",
+      "work": "For example, 100 Ah ÷ 5 A = 20 hours",
+      "nocalc": "the answer is the formula itself"
+     },
+     "fam": "power-conversion"
+    }
+   ]
+  },
+  {
+   "title": "FM and bandwidth",
+   "items": [
+    {
+     "name": "Modulation index",
+     "f": "index = {deviation|modulating frequency}",
+     "say": "modulation index equals deviation divided by modulating frequency",
+     "ex": {
+      "q": "E8B03",
+      "work": "3000 ÷ 1000 = 3",
+      "calc": "3000/1000"
+     },
+     "fam": "mod-index"
+    },
+    {
+     "name": "Deviation ratio",
+     "f": "ratio = {max deviation|max audio frequency}",
+     "say": "deviation ratio equals maximum deviation divided by maximum audio frequency",
+     "note": "The same division, using the highest values of both.",
+     "ex": {
+      "q": "E8B05",
+      "work": "5 ÷ 3 = 1.67",
+      "calc": "5/3"
+     },
+     "fam": "mod-index"
+    },
+    {
+     "name": "CW bandwidth",
+     "f": "BW = 4 × WPM",
+     "say": "bandwidth in hertz equals 4 times words per minute",
+     "vars": [
+      [
+       "BW",
+       "hertz"
+      ],
+      [
+       "WPM",
+       "words per minute"
+      ]
+     ],
+     "ex": {
+      "q": "E8C05",
+      "work": "4 × 13 = 52 Hz",
+      "calc": "4*13"
+     },
+     "fam": "keying-bandwidth"
+    },
+    {
+     "name": "FSK bandwidth",
+     "f": "BW = baud + 1.2 × shift",
+     "say": "bandwidth equals baud plus 1.2 times shift",
+     "vars": [
+      [
+       "BW",
+       "hertz"
+      ],
+      [
+       "shift",
+       "hertz"
+      ]
+     ],
+     "ex": {
+      "q": "E8C07",
+      "work": "9,600 + 1.2 × 4,800 = 15,360 Hz = 15.36 kHz",
+      "calc": "(9600+1.2*4800)/1000"
+     },
+     "fam": "keying-bandwidth"
+    },
+    {
+     "name": "Highest USB carrier",
+     "f": "carrier = top edge − signal width",
+     "say": "highest carrier equals the top edge of the segment minus the signal width",
+     "note": "USB spreads upward from the carrier, so leave room for it.",
+     "ex": {
+      "q": "E1A03",
+      "work": "14.150 − 0.0028 = 14.1472 MHz",
+      "calc": "14.150-0.0028"
+     },
+     "fam": "band-edges"
+    }
+   ]
+  },
+  {
+   "title": "Op-amps and digital",
+   "items": [
+    {
+     "name": "Op-amp gain",
+     "f": "gain = {R_{F}|R_{1}}",
+     "say": "gain equals R F divided by R 1",
+     "vars": [
+      [
+       "R_{F}",
+       "feedback resistor"
+      ],
+      [
+       "R_{1}",
+       "input resistor"
+      ]
+     ],
+     "ex": {
+      "q": "E7G07",
+      "work": "470 ÷ 10 = 47",
+      "calc": "470/10"
+     },
+     "fam": "op-amps"
+    },
+    {
+     "name": "Op-amp output",
+     "f": "V_{out} = −V_{in} × {R_{F}|R_{1}}",
+     "say": "V out equals minus V in, times R F over R 1",
+     "note": "The minus sign is there because this circuit inverts.",
+     "ex": {
+      "q": "E7G09",
+      "work": "−0.23 × (10,000 ÷ 1,000) = −2.3 volts",
+      "calc": "-0.23*10000/1000"
+     },
+     "fam": "op-amps"
+    },
+    {
+     "name": "Converter levels",
+     "f": "levels = 2^{n}",
+     "say": "levels equals 2 to the power n",
+     "vars": [
+      [
+       "n",
+       "bits"
+      ]
+     ],
+     "ex": {
+      "q": "E8A09",
+      "work": "2 multiplied by itself 8 times = 256",
+      "calc": "2**8"
+     },
+     "fam": "adc-bits"
+    },
+    {
+     "name": "Bits you need",
+     "f": "2^{n} ≥ {range|step}",
+     "say": "2 to the power n must be at least the range divided by the step",
+     "vars": [
+      [
+       "n",
+       "bits"
+      ]
+     ],
+     "ex": {
+      "q": "E7F06",
+      "work": "1 V ÷ 1 mV = 1,000 steps. 2^{10} = 1,024, so 10 bits",
+      "calc": "ceil(log2(1/0.001))"
+     },
+     "fam": "adc-bits"
+    },
+    {
+     "name": "Dividing with flip-flops",
+     "f": "divide by 2^{n}",
+     "say": "n flip flops divide the frequency by 2 to the power n",
+     "vars": [
+      [
+       "n",
+       "flip-flops"
+      ]
+     ],
+     "ex": {
+      "q": "E7A04",
+      "work": "2 × 2 × 2 × 2 = 16, so 4 flip-flops",
+      "calc": "log2(16)"
+     },
+     "fam": "flip-flops"
+    },
+    {
+     "name": "Sampling rate",
+     "f": "rate ≥ 2 × highest frequency",
+     "say": "sampling rate must be at least 2 times the highest frequency",
+     "ex": {
+      "q": "E7F05",
+      "work": "At least twice the highest frequency in the signal",
+      "nocalc": "the answer is the formula itself"
+     },
+     "fam": "sampling"
+    }
+   ]
+  },
+  {
+   "title": "Antennas and lines",
+   "items": [
+    {
+     "name": "Quarter-wave matching section",
+     "f": "Z = √{Z_{1} × Z_{2}}",
+     "say": "Z equals the square root of Z 1 times Z 2",
+     "vars": [
+      [
+       "Z",
+       "line impedance"
+      ],
+      [
+       "Z_{1}, Z_{2}",
+       "the two sides to match"
+      ]
+     ],
+     "ex": {
+      "q": "E9E06",
+      "work": "√(100 × 50) = about 71 ohms, and 75-ohm line is the closest",
+      "calc": "sqrt(100*50)",
+      "tol": 7
+     },
+     "fam": "antenna-matching"
+    },
+    {
+     "name": "Velocity factor",
+     "f": "VF = {speed in the line|speed of light}",
+     "say": "velocity factor equals speed in the line divided by the speed of light",
+     "ex": {
+      "q": "E9F01",
+      "work": "A fraction of the speed of light, less than 1",
+      "nocalc": "a definition question"
+     },
+     "fam": "velocity-factor"
+    },
+    {
+     "name": "Half-wave line length",
+     "f": "L = {150|f} × VF",
+     "say": "length equals 150 divided by frequency, times velocity factor",
+     "vars": [
+      [
+       "L",
+       "meters"
+      ],
+      [
+       "f",
+       "MHz"
+      ],
+      [
+       "VF",
+       "about 1 for air"
+      ]
+     ],
+     "ex": {
+      "q": "E9F06",
+      "work": "150 ÷ 14.10 × 1 = 10.6 meters",
+      "calc": "150/14.10"
+     },
+     "fam": "velocity-factor"
+    },
+    {
+     "name": "Antenna efficiency",
+     "f": "efficiency = {radiation resistance|total resistance}",
+     "say": "efficiency equals radiation resistance divided by total resistance",
+     "ex": {
+      "q": "E9A09",
+      "work": "Useful resistance over all of it",
+      "nocalc": "the answer is the formula itself"
+     },
+     "fam": "antenna-basics"
+    },
+    {
+     "name": "Dish gain",
+     "f": "2 × frequency = +6 dB",
+     "say": "doubling the frequency adds 6 decibels of gain",
+     "ex": {
+      "q": "E9D01",
+      "work": "Twice the frequency is 4 times the gain, or 6 dB",
+      "calc": "20*log10(2)"
+     },
+     "fam": "dish-yagi"
+    }
+   ]
+  }
+ ]
+}

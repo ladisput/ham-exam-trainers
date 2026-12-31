@@ -1,0 +1,93 @@
+{
+ "id": "orbits",
+ "minutes": 6,
+ "recap": [
+  "Ascending pass: from south to north.",
+  "Geostationary satellites stay in one spot in the sky.",
+  "Keplerian elements describe an orbit.",
+  "Store-and-forward: the satellite holds messages until someone downloads them."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Higher is slower",
+   "p": [
+    "Low satellites race around the Earth. High ones take their time. The Earth turns once a day. So what if a satellite does too?"
+   ],
+   "scene": "xorb",
+   "goal": "Find the height where the satellite stands still in the sky.",
+   "after": "About 36,000 kilometers up, one orbit takes one day. That’s **geostationary**. The dish on your neighbor’s roof points at one."
+  },
+  {
+   "t": "pool",
+   "q": "E2A10",
+   "why": "Geostationary. LEO means low Earth orbit, and those cross the sky in minutes."
+  },
+  {
+   "t": "say",
+   "h": "Up or down?",
+   "p": [
+    "The map has north at the top. A satellite moving **up** the map, from south to north, is on an **ascending** pass. Its height doesn’t change."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2A01",
+   "why": "South to north."
+  },
+  {
+   "t": "say",
+   "h": "Seven numbers and a clock",
+   "p": [
+    "To know when a satellite comes by, your software needs its **Keplerian elements**: a small set of numbers for the size, shape and tilt of the orbit, and where the satellite is on it. They’re named after Johannes Kepler, who worked out how planets move."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2A06",
+   "why": "The numbers that define an orbit."
+  },
+  {
+   "t": "play",
+   "h": "A mailbox in space",
+   "p": [
+    "A low satellite can only see part of the Earth at a time. So how do you get a message to Australia?"
+   ],
+   "scene": "path",
+   "cfg": {
+    "btn": "Send a message",
+    "routes": [
+     {
+      "name": "",
+      "nodes": [
+       [
+        "ant",
+        "You"
+       ],
+       [
+        "sat",
+        "stores it"
+       ],
+       [
+        "sat",
+        "45 min later"
+       ],
+       [
+        "ant",
+        "Australia"
+       ]
+      ],
+      "note": "Picked up when the satellite came by."
+     }
+    ]
+   },
+   "goal": "Send one.",
+   "after": "The satellite **stores** it, flies on, and hands it over later."
+  },
+  {
+   "t": "pool",
+   "q": "E2A12",
+   "why": "Hold the messages and let someone download them later."
+  }
+ ]
+}

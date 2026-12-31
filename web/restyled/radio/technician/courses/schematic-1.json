@@ -1,0 +1,110 @@
+{
+ "id": "schematic-1",
+ "minutes": 6,
+ "recap": [
+  "A schematic is a diagram made of standard symbols. It shows how parts connect.",
+  "It doesn't show wire lengths or what the parts look like.",
+  "In figure T-1: 1 resistor, 2 transistor, 3 lamp, 4 battery."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "A map of the wires",
+   "p": [
+    "A **schematic** is to a circuit what a subway map is to a city. It shows what connects to what.",
+    "It doesn't show how long the wires are, or how big the parts are, or what they look like."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6C01",
+   "why": "Standard symbols: schematic."
+  },
+  {
+   "t": "pool",
+   "q": "T6C12",
+   "why": "The connections, and only those."
+  },
+  {
+   "t": "play",
+   "h": "Your first real schematic",
+   "p": [
+    "The exam hands you this drawing. Tap the numbered part that matches."
+   ],
+   "scene": "find",
+   "goal": "Find each part by its symbol.",
+   "after": "That is figure T-1 from the exam. It'll be printed there exactly like this.",
+   "cfg": {
+    "fig": "t-1.png",
+    "view": [
+     53,
+     43,
+     2.1
+    ],
+    "find": [
+     [
+      67.1,
+      45.8,
+      "battery",
+      "Long and short lines, stacked.",
+      4
+     ],
+     [
+      40.3,
+      49.2,
+      "resistor",
+      "A zigzag line, like a bumpy road.",
+      1
+     ],
+     [
+      62.2,
+      32.1,
+      "lamp",
+      "A dome with a loop inside.",
+      3
+     ],
+     [
+      53.1,
+      49.2,
+      "transistor",
+      "A circle with a bar inside and an arrow on one wire.",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T6C02",
+   "why": "The zigzag. Current has to struggle through it."
+  },
+  {
+   "t": "pool",
+   "q": "T6C03",
+   "why": "A circle with a bar and an arrow."
+  },
+  {
+   "t": "pool",
+   "q": "T6C04",
+   "why": "The dome shape with a loop, like an old light bulb."
+  },
+  {
+   "t": "pool",
+   "q": "T6C05",
+   "why": "Long and short lines, stacked like the cells inside."
+  },
+  {
+   "t": "say",
+   "h": "So what does this circuit do?",
+   "p": [
+    "A small signal comes in on the left, through the resistor, to the transistor. The transistor lets the battery's current through, and the lamp lights.",
+    "You read a schematic. Really."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6D10",
+   "why": "Part 2 is the transistor, and it controls the flow of current."
+  }
+ ]
+}

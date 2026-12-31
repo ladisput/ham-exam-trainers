@@ -1,0 +1,86 @@
+{
+ "id": "voice-modes",
+ "minutes": 8,
+ "recap": [
+  "Repeaters and VHF packet use FM or PM. Weak-signal, long-distance voice uses SSB.",
+  "SSB is a form of amplitude modulation with the carrier and one sideband removed.",
+  "10 meters and above use the upper sideband.",
+  "With FM you only hear the strongest signal."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Two ways to carry a voice",
+   "p": [
+    "In **FM**, your voice shifts the signal's frequency. In **AM**, it changes the signal's strength.",
+    "Aircraft use AM. Your car radio has both. Hams mostly use FM, plus a clever trimmed-down kind of AM called **SSB**."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Trim an AM signal",
+   "p": [
+    "This is an AM signal laid out by frequency: a strong carrier in the middle, and your voice on both sides of it, as mirror images."
+   ],
+   "scene": "sideband",
+   "goal": "Take away everything you don't need.",
+   "after": "You are left with one side: **single sideband**, or SSB. It's still amplitude modulation, minus the waste."
+  },
+  {
+   "t": "pool",
+   "q": "T8A01",
+   "why": "SSB is AM with parts removed. The rest have nothing to do with AM."
+  },
+  {
+   "t": "say",
+   "h": "Which side do you keep?",
+   "p": [
+    "Either would work, but both stations have to choose the same one. By custom, 10 meters and everything above it uses the **upper sideband**, USB.",
+    "Down on 160, 80 and 40 meters, voice uses the lower one."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8A06",
+   "why": "Higher bands, upper side."
+  },
+  {
+   "t": "play",
+   "h": "Two people at once",
+   "p": [
+    "Ann and Ben both press the button at the same time."
+   ],
+   "scene": "capture",
+   "goal": "On FM, make the second station stronger than the first and see who you hear.",
+   "after": "FM locks onto the strongest signal and hides the other. That is great for quiet audio. It's bad when someone weaker needs help."
+  },
+  {
+   "t": "pool",
+   "q": "T8A12",
+   "why": "The strongest wins and the rest vanish."
+  },
+  {
+   "t": "say",
+   "h": "So who uses what?",
+   "p": [
+    "**FM** (or its close cousin **PM**) sounds clean and is easy to tune. Local repeaters use it, and so does packet radio on VHF, a way to send text between computers.",
+    "**SSB** squeezes all its power into a narrow signal, so it reaches much farther. That's what people use when signals are weak."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8A04",
+   "why": "Local voice through repeaters: FM or PM."
+  },
+  {
+   "t": "pool",
+   "q": "T8A02",
+   "why": "Packet on VHF travels over ordinary FM radios."
+  },
+  {
+   "t": "pool",
+   "q": "T8A03",
+   "why": "Weak and distant: SSB."
+  }
+ ]
+}

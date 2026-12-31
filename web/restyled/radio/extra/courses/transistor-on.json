@@ -1,0 +1,60 @@
+{
+ "id": "transistor-on",
+ "minutes": 6,
+ "recap": [
+  "Silicon NPN is on at about 0.6 to 0.7 volts from base to emitter.",
+  "Beta: how much the collector current changes for a change in base current.",
+  "Alpha cutoff: grounded-base gain has dropped to 0.7 of its value at 1 kHz."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Six tenths of a volt",
+   "p": [],
+   "scene": "xbeta",
+   "goal": "Turn the transistor on, but keep the collector current under 50 milliamps.",
+   "after": "Below **0.6 volts** nothing happens. Then a tiny base current controls a big collector current."
+  },
+  {
+   "t": "pool",
+   "q": "E6A07",
+   "why": "0.6 to 0.7 volts between base and emitter. It’s volts, not ohms."
+  },
+  {
+   "t": "say",
+   "h": "How much does it amplify?",
+   "p": [
+    "The base current goes up by 0.1 milliamps, and the collector current goes up by 10. That’s a **beta** of 100."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6A06",
+   "why": "Change in collector current for a change in base current."
+  },
+  {
+   "t": "say",
+   "h": "When it gets too fast",
+   "p": [
+    "Every transistor runs out of breath somewhere. Two names for that point: **alpha cutoff** if the base is grounded, **beta cutoff** if the emitter is."
+   ],
+   "table": [
+    [
+     "alpha",
+     "grounded base",
+     ""
+    ],
+    [
+     "beta",
+     "grounded emitter",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6A08",
+   "why": "Grounded base, so alpha. And it’s a cutoff frequency."
+  }
+ ]
+}

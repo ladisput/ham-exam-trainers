@@ -1,0 +1,105 @@
+{
+ "id": "morse-aprs-mesh",
+ "minutes": 7,
+ "recap": [
+  "CW is another name for Morse code. An electronic keyer helps you send it by hand.",
+  "APRS shows stations on a map in real time, and carries positions, texts and weather.",
+  "A mesh network is a ham data network built from Wi-Fi gear with changed firmware."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Send CQ in Morse",
+   "p": [
+    "Two paddles: one makes dits, the other makes dahs. Turn your sound on if you like."
+   ],
+   "scene": "paddles",
+   "goal": "Tap out CQ.",
+   "after": "You just called the world in Morse. dah-di-dah-dit, dah-dah-di-dah. Hams have been sending that since the early 1900s.",
+   "cfg": {
+    "word": "CQ",
+    "end": "CQ. Any station, please answer."
+   }
+  },
+  {
+   "t": "say",
+   "h": "Why is it called CW?",
+   "p": [
+    "The transmitter sends a plain steady signal, a **continuous wave**, and you switch it on and off. So hams say **CW** when they mean Morse.",
+    "The gadget that makes perfectly timed dits and dahs when you squeeze the paddles is an **electronic keyer**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8D09",
+   "why": "CW is Morse code."
+  },
+  {
+   "t": "pool",
+   "q": "T4A12",
+   "why": "You still choose each dit and dah. The keyer gets the timing right."
+  },
+  {
+   "t": "say",
+   "h": "You don't need Morse for the license",
+   "p": [
+    "The FCC dropped the Morse test in 2007. People still learn it, because it gets through when voices can't, and because it's fun."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "A living map",
+   "p": [
+    "Stations near you are sending short bursts of data. Your radio puts them on a map."
+   ],
+   "scene": "cards",
+   "goal": "Open every station on the map.",
+   "after": "All of it arrives by radio, with no phone network. The system is called **APRS**, the Automatic Packet Reporting System.",
+   "cfg": {
+    "cards": [
+     [
+      "Truck",
+      "K2XYZ-9",
+      "Position from GPS",
+      "Search team 2, heading north on Ridge Road at 25 mph."
+     ],
+     [
+      "House",
+      "W1DNA",
+      "A text message",
+      "\"Water and blankets are at the school.\""
+     ],
+     [
+      "Weather",
+      "N1WX",
+      "Weather data",
+      "38 degrees, wind 14 mph, rain starting."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T8D03",
+   "why": "Position, texts and weather: all three."
+  },
+  {
+   "t": "pool",
+   "q": "T8D05",
+   "why": "Live communication plus a map of who is where."
+  },
+  {
+   "t": "say",
+   "h": "A network of your own",
+   "p": [
+    "Ordinary Wi-Fi routers use frequencies right next to a ham band. Load different software, called **firmware**, and they can link up with each other across a whole town, no internet company needed.",
+    "That's a **mesh network**. If one link goes down, the data finds another way around."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8D12",
+   "why": "Store-bought Wi-Fi gear, changed firmware, ham data network."
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "id": "impedance-map",
+ "minutes": 7,
+ "recap": [
+  "R + jX: resistance goes right, reactance goes up or down.",
+  "+j is inductive, −j is capacitive.",
+  "A pure resistance sits on the horizontal axis."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Two numbers, one dot",
+   "p": [
+    "Impedance has two parts. **Resistance** uses up power. **Reactance** only pushes it back. You can’t just add them, but you can draw them: resistance goes to the right, reactance goes up or down."
+   ],
+   "brush": {
+    "h": "What was reactance again?",
+    "p": [
+     "The opposition of a coil or a capacitor to AC. A coil’s grows with frequency, and a capacitor’s shrinks. Both are in ohms."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "E5C09",
+   "why": "X axis: resistance. Y axis: reactance. It’s a bit unfair, because reactance is called X."
+  },
+  {
+   "t": "play",
+   "h": "Up for coils, down for capacitors",
+   "p": [
+    "The letter **j** marks the reactive part. **+j** goes up, and that’s a coil. **−j** goes down, and that’s a capacitor."
+   ],
+   "scene": "xplane",
+   "cfg": {
+    "R": [
+     0,
+     150,
+     100
+    ],
+    "X": [
+     -100,
+     100,
+     60
+    ],
+    "goal": [
+     50,
+     -25
+    ]
+   },
+   "goal": "Put the dot on 50 − j25.",
+   "after": "50 ohms of **resistance**, with 25 ohms of **capacitive** reactance in series."
+  },
+  {
+   "t": "pool",
+   "q": "E5C06",
+   "why": "The first number is the resistance. The minus sign says capacitor."
+  },
+  {
+   "t": "pool",
+   "q": "E5C01",
+   "why": "No resistance, so 0 comes first. A capacitor, so −j."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Your antenna shows 72 + j0 ohms. Where’s the dot?",
+   "a": [
+    "On the vertical axis",
+    "On the horizontal axis"
+   ],
+   "c": 1,
+   "why": "No reactance, so it doesn’t go up or down. For an antenna, that means it’s resonant."
+  },
+  {
+   "t": "pool",
+   "q": "E5C07",
+   "why": "On the horizontal axis."
+  }
+ ]
+}

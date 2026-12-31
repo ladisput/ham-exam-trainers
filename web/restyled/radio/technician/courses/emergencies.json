@@ -1,0 +1,102 @@
+{
+ "id": "emergencies",
+ "minutes": 6,
+ "recap": [
+  "ARES: hams who volunteer their skills and equipment for public service.",
+  "RACES: an FCC service for civil defense. It requires certification by a civil defense organization.",
+  "You may go outside your license privileges only when life or property is in immediate danger."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You're hiking and find someone badly hurt. No phone signal. The only stations you hear are on a frequency your license doesn't cover. Do you call?",
+   "a": [
+    "No, it's against the rules",
+    "Yes"
+   ],
+   "c": 1,
+   "why": "A life comes first, and the rules say so."
+  },
+  {
+   "t": "say",
+   "h": "The emergency exception",
+   "p": [
+    "When there's **immediate** danger to human life or to property, and nothing else will do, you may use any frequency and any means you have.",
+    "It covers real emergencies only. Being part of an official plan doesn't extend it."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2C09",
+   "why": "Immediate safety of life or protection of property. FEMA and RACES plans don't change your privileges."
+  },
+  {
+   "t": "say",
+   "h": "Two groups with similar names",
+   "p": [
+    "**ARES** is the Amateur Radio Emergency Service. Licensed hams sign up, list their skills and gear, and help at marathons as well as in floods.",
+    "**RACES** is the Radio Amateur Civil Emergency Service. It's written into the FCC rules and works for **civil defense** agencies in national emergencies."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "ARES or RACES?",
+   "p": [],
+   "scene": "sort",
+   "goal": "Sort the facts.",
+   "after": "The **C** in RACES is for Civil. Civil defense, with certification to match.",
+   "cfg": {
+    "hint": "RACES is the government one, with certification. ARES is volunteers signing up.",
+    "bins": [
+     [
+      "a",
+      "ARES"
+     ],
+     [
+      "r",
+      "RACES"
+     ]
+    ],
+    "items": [
+     [
+      "You volunteer and list your gear",
+      "a"
+     ],
+     [
+      "Written into FCC Part 97",
+      "r"
+     ],
+     [
+      "Civil defense must certify you",
+      "r"
+     ],
+     [
+      "Helps at the city marathon",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2C06",
+   "why": "Volunteers who registered. They aren't in the military and it isn't a class."
+  },
+  {
+   "t": "pool",
+   "q": "T2C04",
+   "why": "Civil defense, in Part 97. The word \"races\" has nothing to do with speed."
+  },
+  {
+   "t": "pool",
+   "q": "T2C12",
+   "why": "Only RACES requires it."
+  },
+  {
+   "t": "pool",
+   "q": "T1A10",
+   "why": "Two things: your license, and enrollment certified by a civil defense organization."
+  }
+ ]
+}

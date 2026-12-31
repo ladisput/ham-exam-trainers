@@ -1,0 +1,116 @@
+{
+ "id": "control-types",
+ "exam": "technician",
+ "title": "Local vs. remote vs. automatic control",
+ "idea": "Remote control is running your station from somewhere else, like over the internet. Automatic control is a repeater running on its own. Either way there's a control operator.",
+ "core": {
+  "type": "list",
+  "items": [
+   [
+    "Remote control",
+    "Operating the station over the internet. Any station may be remotely controlled"
+   ],
+   [
+    "Automatic control",
+    "Repeater operation"
+   ],
+   [
+    "Control point",
+    "Where the control operator function is performed"
+   ],
+   [
+    "Auxiliary station",
+    "The one-way link from a remote repeater receiver to the main repeater transmitter"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "station-roles",
+  "config": {
+   "presets": [
+    {
+     "q": "T1E05",
+     "tab": "ctl",
+     "mode": "local",
+     "focus": "cp"
+    },
+    {
+     "q": "T1E08",
+     "tab": "ctl",
+     "mode": "auto",
+     "focus": "auto"
+    },
+    {
+     "q": "T1E09",
+     "tab": "ctl",
+     "mode": "remote",
+     "kind": "rpt",
+     "focus": "any"
+    },
+    {
+     "q": "T1E10",
+     "tab": "ctl",
+     "mode": "remote",
+     "focus": "rem"
+    },
+    {
+     "q": "T1D07",
+     "tab": "aux",
+     "focus": "aux"
+    }
+   ],
+   "tabs": [
+    "ctl",
+    "aux"
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Remote",
+   "how": "You run the station from elsewhere. Example: over the internet."
+  },
+  {
+   "term": "Automatic",
+   "how": "The station runs itself. Example: a repeater."
+  },
+  {
+   "term": "Control point",
+   "how": "Where you are controlling it, not where the antenna or radio is."
+  }
+ ],
+ "traps": [
+  {
+   "q": "T1E05",
+   "wrong": "The location of the station’s transmitting antenna",
+   "why": "The control point is where the control operator function is performed, not where the antenna is."
+  },
+  {
+   "q": "T1E08",
+   "wrong": "Controlling a station over the internet",
+   "why": "That's remote control. The automatic-control example is repeater operation."
+  },
+  {
+   "q": "T1E09",
+   "wrong": "Only repeater stations",
+   "why": "Any station may be remotely controlled."
+  },
+  {
+   "q": "T1E10",
+   "wrong": "A software defined radio (SDR)",
+   "why": "An SDR is a kind of radio. Remote control means operating the station over the internet."
+  },
+  {
+   "q": "T1D07",
+   "wrong": "A backup radio for emergency use in case the main station radio fails",
+   "why": "An auxiliary station is the one-way link from a remote repeater receiver to the main transmitter."
+  }
+ ],
+ "questions": [
+  "T1E05",
+  "T1E08",
+  "T1E09",
+  "T1E10",
+  "T1D07"
+ ]
+}

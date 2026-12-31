@@ -1,0 +1,103 @@
+{
+ "id": "keying-bandwidth",
+ "exam": "extra",
+ "title": "Bandwidth of CW and data, and key clicks",
+ "idea": "Speed and sharp edges make a signal wide. Soft edges keep it narrow.",
+ "core": {
+  "type": "formula",
+  "text": "CW bandwidth ≈ 4 x WPM",
+  "lines": [
+   "FSK bandwidth = baud + 1.2 x shift",
+   "FT8 = 50 Hz",
+   "Key clicks: lengthen the rise and fall times"
+  ]
+ },
+ "widget": {
+  "type": "x-keying-bandwidth",
+  "config": {
+   "presets": [
+    {
+     "q": "E8C05",
+     "tab": "cw",
+     "wpm": 13
+    },
+    {
+     "q": "E8C12",
+     "tab": "cw",
+     "wpm": 25,
+     "rise": 3
+    },
+    {
+     "q": "E8D04",
+     "tab": "cw",
+     "rise": 0.4
+    },
+    {
+     "q": "E8D05",
+     "tab": "cw",
+     "rise": 8
+    },
+    {
+     "q": "E8C07",
+     "tab": "fsk",
+     "baud": 9600,
+     "shift": 4800
+    },
+    {
+     "q": "E8C03",
+     "tab": "psk"
+    },
+    {
+     "q": "E8C04",
+     "tab": "psk"
+    },
+    {
+     "q": "E8C06",
+     "tab": "ft8"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E8C05",
+   "wrong": "26 Hz",
+   "why": "That is 2 x 13. The rule is 4 x WPM: 52 Hz."
+  },
+  {
+   "q": "E8C07",
+   "wrong": "9.6 kHz",
+   "why": "That is only the baud. Add 1.2 times the shift."
+  },
+  {
+   "q": "E8D05",
+   "wrong": "Reduce keying waveform rise and fall times",
+   "why": "Shorter edges are what make the clicks."
+  },
+  {
+   "q": "E8D05",
+   "wrong": "Insert low-pass filters at the transmitter output",
+   "why": "Those stop harmonics. Clicks are right next to your frequency."
+  },
+  {
+   "q": "E8D04",
+   "wrong": "The generation of RF harmonics",
+   "why": "Sharp keying spreads the signal around its own frequency. It is not a harmonic problem."
+  },
+  {
+   "q": "E8C04",
+   "wrong": "Use of linear data pulses",
+   "why": "Straight ramps still have corners. Sine-shaped pulses don't."
+  }
+ ],
+ "questions": [
+  "E8C03",
+  "E8C04",
+  "E8C05",
+  "E8C06",
+  "E8C07",
+  "E8C12",
+  "E8D04",
+  "E8D05"
+ ]
+}

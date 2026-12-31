@@ -1,0 +1,139 @@
+{
+ "id": "parallel-resistors",
+ "minutes": 8,
+ "recap": [
+  "In parallel, branch currents add up.",
+  "The total is smaller than the smallest resistor.",
+  "Two: product ÷ sum.",
+  "More: 1 ÷ (1/R₁ + 1/R₂ + 1/R₃)."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Open more doors",
+   "p": [
+    "Three resistors hang across a 10 volt battery, each on its own path. Turn paths on one at a time."
+   ],
+   "scene": "branches",
+   "goal": "Turn on all three paths.",
+   "after": "Each path adds its own current. More paths, **more** total current, so the battery sees **less** resistance."
+  },
+  {
+   "t": "pool",
+   "q": "G5B02",
+   "why": "The branch currents simply add up."
+  },
+  {
+   "t": "say",
+   "h": "A quick check that catches most mistakes",
+   "p": [
+    "The total is always **smaller than the smallest** resistor. If your answer is bigger, you added them as if they were in series."
+   ]
+  },
+  {
+   "t": "say",
+   "h": "Two in parallel",
+   "p": [
+    "Multiply them, and divide by their sum."
+   ],
+   "formula": "R = {R_{1} × R_{2}|R_{1} + R_{2}}"
+  },
+  {
+   "t": "work",
+   "h": "100 and 200 ohms",
+   "p": [],
+   "lines": [
+    [
+     "Multiply.",
+     "100 × 200 = 20,000"
+    ],
+    [
+     "Add.",
+     "100 + 200 = 300"
+    ],
+    [
+     "Divide.",
+     "{20,000|300} = 67 ohms"
+    ]
+   ],
+   "after": "Smaller than 100. Good."
+  },
+  {
+   "t": "pool",
+   "q": "G5C04",
+   "why": "20,000 ÷ 300 is about 67 ohms."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "What is {A} ohms in parallel with {B} ohms?",
+   "sets": [
+    {
+     "A": 30,
+     "B": 60,
+     "ans": 20,
+     "s": 90
+    },
+    {
+     "A": 100,
+     "B": 100,
+     "ans": 50,
+     "s": 200
+    },
+    {
+     "A": 75,
+     "B": 150,
+     "ans": 50,
+     "s": 225
+    }
+   ],
+   "calc": "A*B/(A+B)",
+   "unit": "ohms",
+   "hints": [
+    "Multiply on top, add on the bottom.",
+    "||{{A} × {B}|{A} + {B}}",
+    "On the calculator, put parentheses around the sum."
+   ],
+   "after": "Smaller than the smaller one, as it should be.",
+   "slips": [
+    [
+     "s",
+     "That's the total in series. Side by side, it has to be smaller than either one."
+    ]
+   ]
+  },
+  {
+   "t": "say",
+   "h": "Three or more",
+   "p": [
+    "Take 1 ÷ each resistor, add those up, then take 1 ÷ the result. That's what the paths did: each one added its share."
+   ],
+   "formula": "R = {1|{1|R_{1}} + {1|R_{2}} + {1|R_{3}}}"
+  },
+  {
+   "t": "work",
+   "h": "10, 20 and 50 ohms",
+   "p": [],
+   "lines": [
+    [
+     "One divided by each.",
+     "0.1   0.05   0.02"
+    ],
+    [
+     "Add them.",
+     "0.1 + 0.05 + 0.02 = 0.17"
+    ],
+    [
+     "One divided by that.",
+     "1 ÷ 0.17 = 5.9 ohms"
+    ]
+   ],
+   "after": "If you forget the last step you get 0.17. It's waiting for you among the answers."
+  },
+  {
+   "t": "pool",
+   "q": "G5C03",
+   "why": "Don't stop at 0.17. The last step gives 5.9 ohms."
+  }
+ ]
+}

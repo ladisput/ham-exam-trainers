@@ -1,0 +1,140 @@
+{
+ "id": "phase-angle-math",
+ "minutes": 9,
+ "recap": [
+  "Net reactance: XL − XC. Then divide by R.",
+  "0.25 is 14 degrees, 0.5 is 27, 1 is 45, 2 is 63.",
+  "More XL: voltage leads. More XC: voltage lags."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "They pull in opposite directions",
+   "p": [
+    "A coil pulls the arrow up, a capacitor pulls it down. Only the **difference** counts."
+   ],
+   "scene": "xtri",
+   "goal": "The resistance is 100 ohms. Make the voltage lag by 27 degrees.",
+   "after": "You need 50 ohms more XC than XL. How much of each doesn’t matter, only the difference."
+  },
+  {
+   "t": "say",
+   "h": "Four angles are enough",
+   "p": [
+    "You need one ratio: the net reactance divided by the resistance. The exam only uses three of these."
+   ],
+   "formula": "{XL − XC|R}",
+   "table": [
+    [
+     "0.25",
+     "14 degrees",
+     ""
+    ],
+    [
+     "0.5",
+     "27 degrees",
+     ""
+    ],
+    [
+     "1",
+     "45 degrees",
+     ""
+    ],
+    [
+     "2",
+     "63 degrees",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "work",
+   "h": "One from the exam",
+   "p": [
+    "A series circuit has XC = 500 ohms, R = 1,000 ohms and XL = 250 ohms."
+   ],
+   "lines": [
+    [
+     "Find the net reactance.",
+     "250 − 500 = −250"
+    ],
+    [
+     "Divide by the resistance.",
+     "{−250|1,000} = −0.25"
+    ],
+    [
+     "Look up 0.25.",
+     "14 degrees"
+    ],
+    [
+     "It’s negative: the capacitor wins.",
+     "voltage lags"
+    ]
+   ],
+   "after": "With a calculator on the exam, you can also press tan⁻¹ of 0.25."
+  },
+  {
+   "t": "pool",
+   "q": "E5B07",
+   "why": "Net 250 capacitive over 1,000. That’s 0.25, so 14 degrees, and the voltage lags."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn: the ratio",
+   "q": "R is {R} ohms, XL is {L} ohms and XC is {C} ohms. What’s the net reactance divided by the resistance? Keep the minus sign if there is one.",
+   "sets": [
+    {
+     "R": 200,
+     "L": 300,
+     "C": 100,
+     "ans": 1,
+     "s": -1,
+     "n": 200
+    },
+    {
+     "R": 400,
+     "L": 150,
+     "C": 350,
+     "ans": -0.5,
+     "s": 0.5,
+     "n": -200
+    },
+    {
+     "R": 50,
+     "L": 160,
+     "C": 60,
+     "ans": 2,
+     "s": -2,
+     "n": 100
+    }
+   ],
+   "calc": "(L-C)/R",
+   "unit": "",
+   "hints": [
+    "XL minus XC first.",
+    "||{{L} − {C}|{R}}"
+   ],
+   "slips": [
+    [
+     "s",
+     "The other way around: XL minus XC."
+    ],
+    [
+     "n",
+     "That’s the net reactance. Now divide it by R."
+    ]
+   ],
+   "after": "Positive means the voltage leads. Negative means it lags."
+  },
+  {
+   "t": "pool",
+   "q": "E5B08",
+   "why": "100 − 300 is −200, over 100 is −2. That’s 63 degrees, lagging."
+  },
+  {
+   "t": "pool",
+   "q": "E5B11",
+   "why": "75 − 25 is +50, over 100 is 0.5. That’s 27 degrees, leading."
+  }
+ ]
+}

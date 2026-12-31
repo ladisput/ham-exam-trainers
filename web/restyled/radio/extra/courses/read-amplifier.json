@@ -1,0 +1,81 @@
+{
+ "id": "read-amplifier",
+ "minutes": 6,
+ "recap": [
+  "The emitter is common to input and output: common emitter.",
+  "R1 and R2: voltage divider bias.",
+  "R3 in the emitter: self bias."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Follow the signal",
+   "p": [
+    "In goes to the **base**, out comes from the **collector**. What’s left is the emitter, so it’s a **common emitter** amplifier."
+   ],
+   "scene": "find",
+   "cfg": {
+    "fig": "e7-1.png",
+    "view": [
+     50,
+     68.6,
+     0.78
+    ],
+    "find": [
+     [
+      30,
+      44.5,
+      "upper bias resistor",
+      "From the plus line to the base.",
+      "R1"
+     ],
+     [
+      30,
+      86.4,
+      "lower bias resistor",
+      "From the base to ground.",
+      "R2"
+     ],
+     [
+      60,
+      102.9,
+      "self-bias resistor",
+      "Between the emitter and ground.",
+      "R3"
+     ],
+     [
+      72,
+      53.3,
+      "output capacitor",
+      "On the collector, on the way out.",
+      "C2"
+     ]
+    ]
+   },
+   "goal": "Find the parts.",
+   "after": "The capacitors only let the signal pass and keep the DC in."
+  },
+  {
+   "t": "pool",
+   "q": "E7B12",
+   "why": "Input at the base, output at the collector: common emitter."
+  },
+  {
+   "t": "say",
+   "h": "Two that divide, one that corrects",
+   "p": [
+    "R1 and R2 split the supply voltage and hold the base at a fixed point. **R3** is cleverer. If the transistor gets hot and draws more current, the voltage across R3 rises, and that turns the transistor down again."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7B10",
+   "why": "Voltage divider bias."
+  },
+  {
+   "t": "pool",
+   "q": "E7B11",
+   "why": "Self bias. The transistor corrects itself."
+  }
+ ]
+}

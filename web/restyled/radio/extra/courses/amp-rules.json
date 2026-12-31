@@ -1,0 +1,56 @@
+{
+ "id": "amp-rules",
+ "minutes": 5,
+ "recap": [
+  "An amplifier sold for use below 144 MHz normally needs FCC certification.",
+  "Exception: one that a ham built or modified for a ham station.",
+  "To be certified, it has to be clean at 1,500 watts or at full power, whichever is less."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Why there are rules at all",
+   "p": [
+    "Years ago, amplifiers sold “for ham radio” were ending up on CB. So the FCC made a rule. An amplifier that works below 144 MHz has to be **certified** before a dealer may sell it. CB is at 27 MHz."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "At the hamfest",
+   "p": [
+    "You run a small radio store. Four amplifiers are on your table. None of them has a certification."
+   ],
+   "scene": "xamps",
+   "goal": "Find the one you may sell without a certification.",
+   "after": "The one a **ham** built for a **ham station**. The other excuses don’t count, even the one about low gain."
+  },
+  {
+   "t": "pool",
+   "q": "E1F03",
+   "why": "Built or modified by a ham, for a ham station."
+  },
+  {
+   "t": "say",
+   "h": "What the lab checks",
+   "p": [
+    "To be certified, an amplifier has to meet the FCC’s limits on spurious emissions at full power. If it can do more than 1,500 watts, they test it at 1,500, since that’s all a ham may use."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "An amplifier can put out 800 watts. At what power does it have to be clean?",
+   "a": [
+    "800 watts",
+    "1,500 watts"
+   ],
+   "c": 0,
+   "why": "The smaller of the two numbers."
+  },
+  {
+   "t": "pool",
+   "q": "E1F11",
+   "why": "Clean at the lesser of 1,500 watts or its full power."
+  }
+ ]
+}

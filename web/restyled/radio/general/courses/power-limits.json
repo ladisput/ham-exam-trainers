@@ -1,0 +1,84 @@
+{
+ "id": "power-limits",
+ "minutes": 6,
+ "recap": [
+  "The normal limit is 1500 watts PEP.",
+  "30 meters (10.1 MHz) is 200 watts.",
+  "Spread spectrum is 10 watts.",
+  "The rules measure PEP at the transmitter output."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "What do you think the usual power limit is for a General?",
+   "a": [
+    "200 watts",
+    "1500 watts",
+    "5000 watts"
+   ],
+   "c": 1,
+   "why": "1500 watts is the most any US ham may use. As a Technician you had 200 watts on HF."
+  },
+  {
+   "t": "play",
+   "h": "Find the limit on each band",
+   "p": [],
+   "scene": "plimit",
+   "goal": "Turn each band up to the most it allows, and no further.",
+   "after": "Three bands let you go to 1500 watts. One stops at 200."
+  },
+  {
+   "t": "pool",
+   "q": "G1C06",
+   "why": "1.8 MHz is 160 meters. It gets the normal limit."
+  },
+  {
+   "t": "pool",
+   "q": "G1C05",
+   "why": "28 MHz is 10 meters. The 200 watt cap was for Technicians. You get the full 1500."
+  },
+  {
+   "t": "pool",
+   "q": "G1C02",
+   "why": "12 meters is a normal band: 1500 watts."
+  },
+  {
+   "t": "say",
+   "h": "The exception to remember",
+   "p": [
+    "30 meters stops at **200 watts**. It runs from 10.100 to 10.150 MHz, so any question that starts with 10.1 is about 30 meters."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1C01",
+   "why": "10.140 is on 30 meters, the 200 watt band."
+  },
+  {
+   "t": "say",
+   "h": "Measured how, and where?",
+   "p": [
+    "A voice jumps up and down, so your power does too. The rules look at the **highest moment**, called peak envelope power, or **PEP**.",
+    "And they look at what comes **out of the transmitter**, not what reaches the antenna."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1C11",
+   "why": "PEP, at the transmitter's output. Two choices name the right place with the wrong measurement, or the reverse."
+  },
+  {
+   "t": "say",
+   "h": "One more odd limit",
+   "p": [
+    "**Spread spectrum** smears a signal thinly over a wide range of frequencies. It can land on top of other people, so it's held to **10 watts**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1E08",
+   "why": "Spread spectrum: 10 watts."
+  }
+ ]
+}

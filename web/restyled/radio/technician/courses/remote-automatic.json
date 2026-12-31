@@ -1,0 +1,164 @@
+{
+ "id": "remote-automatic",
+ "minutes": 7,
+ "recap": [
+  "Local control: you are at the radio. Remote: you run it from somewhere else. Automatic: it runs with nobody at the controls.",
+  "A repeater is the standard example of automatic control. Any station may be run remotely.",
+  "A local volunteer, the frequency coordinator, recommends repeater channels.",
+  "If a repeater passes on something illegal, the person who sent it is accountable."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Three ways to run a station",
+   "p": [
+    "You met the control operator already: the licensed person in charge. Now, where are they?",
+    "**Local control**: at the radio. **Remote control**: somewhere else, working it over a link. **Automatic control**: nobody is at the controls, and the equipment follows its settings."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Where is the operator?",
+   "p": [],
+   "scene": "sort",
+   "goal": "Sort these stations.",
+   "after": "Remote still has a person working the radio, only from far away. Automatic doesn't.",
+   "cfg": {
+    "hint": "Is a person working the controls right now? If so, are they beside the radio?",
+    "bins": [
+     [
+      "l",
+      "Local"
+     ],
+     [
+      "r",
+      "Remote"
+     ],
+     [
+      "a",
+      "Automatic"
+     ]
+    ],
+    "items": [
+     [
+      "You, at your desk, turning the dial",
+      "l"
+     ],
+     [
+      "You, in a hotel, running your home station by laptop",
+      "r"
+     ],
+     [
+      "A hilltop repeater at 3 in the morning",
+      "a"
+     ],
+     [
+      "A friend in Florida using a station in Maine",
+      "r"
+     ],
+     [
+      "A beacon that sends all day",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T1E08",
+   "why": "A computer sending Morse for you is still you, in control. A repeater works alone."
+  },
+  {
+   "t": "pool",
+   "q": "T1E10",
+   "why": "A person is running it from another place. Controlling a model car isn't controlling a station."
+  },
+  {
+   "t": "pool",
+   "q": "T1E09",
+   "why": "Any of them. Yours too."
+  },
+  {
+   "t": "say",
+   "h": "A helper station",
+   "p": [
+    "Some repeaters listen from several places. A receiver in the next valley may hear you better than the main one does. It has to pass your signal along to the main transmitter.",
+    "The little station that does this is an **auxiliary station**."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "The link in the middle",
+   "p": [],
+   "scene": "path",
+   "goal": "Follow your voice through the auxiliary station.",
+   "after": "It only goes one way, from the far receiver to the main transmitter. It's plumbing.",
+   "cfg": {
+    "btn": "Talk",
+    "routes": [
+     {
+      "name": "",
+      "nodes": [
+       [
+        "ht",
+        "You"
+       ],
+       [
+        "box",
+        "Receiver|in the valley"
+       ],
+       [
+        "tower",
+        "Main|repeater"
+       ],
+       [
+        "ht",
+        "Friend"
+       ]
+      ],
+      "note": "The step from the valley to the repeater is the auxiliary station's job."
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T1D07",
+   "why": "The one-way link between repeater sites. It isn't a backup radio."
+  },
+  {
+   "t": "say",
+   "h": "Who hands out repeater channels?",
+   "p": [
+    "If two repeaters in the same area picked the same channel, both would be useless. So local hams choose a volunteer to keep a list and suggest open channels.",
+    "That volunteer is the **frequency coordinator**. The FCC stays out of it. The coordinator is picked by hams who could run repeaters themselves."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1A08",
+   "why": "A volunteer that local hams recognize. The FCC doesn't appoint anyone."
+  },
+  {
+   "t": "pool",
+   "q": "T1A09",
+   "why": "The local hams whose stations could be repeaters or auxiliary stations."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Someone swears on a repeater at midnight while its owner is asleep. Who has broken the rules?",
+   "a": [
+    "The repeater's owner",
+    "The person who was swearing"
+   ],
+   "c": 1,
+   "why": "The repeater only repeated it. The one who sent it in the first place answers for it."
+  },
+  {
+   "t": "pool",
+   "q": "T1F10",
+   "why": "Look for \"originating station\": the one where it started."
+  }
+ ]
+}

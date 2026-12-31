@@ -1,0 +1,107 @@
+{
+ "id": "fets",
+ "minutes": 8,
+ "recap": [
+  "FET gates have very high input impedance.",
+  "Depletion mode: on with no gate voltage. Enhancement mode: off.",
+  "Zener diodes at the gate protect it from static.",
+  "N-channel: the arrow points in."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "A gate nobody walks through",
+   "p": [
+    "In a bipolar transistor, some current has to flow into the base. A **field-effect transistor** only needs voltage on its gate. Almost no current flows, so its input impedance is **very high**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6A05",
+   "why": "Higher."
+  },
+  {
+   "t": "play",
+   "h": "On or off?",
+   "p": [],
+   "scene": "xdep",
+   "goal": "Take the FET that’s already on, and turn it off.",
+   "after": "**Depletion mode** conducts with nothing on the gate. You need voltage to turn it off. Enhancement mode is the other way around."
+  },
+  {
+   "t": "pool",
+   "q": "E6A09",
+   "why": "Current flows with no gate voltage."
+  },
+  {
+   "t": "say",
+   "h": "Don’t shuffle your feet",
+   "p": [
+    "The gate is insulated by a layer thinner than a soap bubble. A spark from your finger goes right through it. So many MOSFETs have small **Zener diodes** built in that carry the spark away."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6A12",
+   "why": "To protect the gate from static."
+  },
+  {
+   "t": "play",
+   "h": "Read the symbols",
+   "p": [
+    "Two things to look for. How many gates are there? And which way does the arrow point? **N points iN**, toward the bar."
+   ],
+   "scene": "find",
+   "cfg": {
+    "fig": "e6-1.png",
+    "view": [
+     52,
+     53.4,
+     0.92
+    ],
+    "find": [
+     [
+      14,
+      80.6,
+      "N-channel dual-gate MOSFET",
+      "Two gates, and the arrow points in.",
+      4
+     ],
+     [
+      14,
+      25.6,
+      "P-channel junction FET",
+      "No gap between gate and bar. The arrow points out.",
+      1
+     ],
+     [
+      88,
+      80.6,
+      "N-channel junction FET",
+      "No gap, and the arrow points in.",
+      6
+     ],
+     [
+      51,
+      80.6,
+      "P-channel dual-gate MOSFET",
+      "Two gates, and the arrow points out.",
+      5
+     ]
+    ]
+   },
+   "goal": "Find four of them.",
+   "after": "A MOSFET has a **gap** between gate and channel: the insulation. A junction FET doesn’t."
+  },
+  {
+   "t": "pool",
+   "q": "E6A10",
+   "why": "Two gates, arrow in: 4."
+  },
+  {
+   "t": "pool",
+   "q": "E6A11",
+   "why": "No gap, arrow out: 1."
+  }
+ ]
+}

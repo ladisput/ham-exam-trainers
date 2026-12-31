@@ -1,0 +1,86 @@
+{
+ "id": "resistors-switches",
+ "minutes": 7,
+ "recap": [
+  "A resistor opposes current.",
+  "A potentiometer is a variable resistor. Volume knobs are potentiometers.",
+  "SPDT: one circuit switched between two others.",
+  "A relay is a switch worked by electricity."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The parts bin",
+   "p": [
+    "Open any radio and you'll find hundreds of parts, but only a handful of kinds. Learn what each one does and the inside stops being a mystery.",
+    "First up: the **resistor**. It does what its name says, and opposes current. You've been using them since Ohm's law."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6A01",
+   "why": "It resists. The name gives it away."
+  },
+  {
+   "t": "play",
+   "h": "Inside a volume knob",
+   "p": [
+    "Now a resistor you can adjust."
+   ],
+   "scene": "pot",
+   "goal": "Turn it up.",
+   "after": "The knob slides a contact along a strip of resistive material. Less strip in the way, more signal, more sound."
+  },
+  {
+   "t": "say",
+   "h": "The long name for it",
+   "p": [
+    "That adjustable resistor is a **potentiometer**, or \"pot\" for short. Hams call volume knobs pots all the time."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6A02",
+   "why": "The knob you just turned."
+  },
+  {
+   "t": "pool",
+   "q": "T6A03",
+   "why": "It changes resistance. The volume changes as a result."
+  },
+  {
+   "t": "play",
+   "h": "Flip a switch",
+   "p": [],
+   "scene": "throwsw",
+   "goal": "Flip both switches a couple of times.",
+   "after": "The left one is on or off. The right one always sends the current somewhere: here or there."
+  },
+  {
+   "t": "say",
+   "h": "Decoding switch names",
+   "p": [
+    "**Pole** is how many circuits the switch handles. **Throw** is how many places it can send each one.",
+    "So **SPDT**, single pole double throw, is one circuit with two choices."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6A08",
+   "why": "Single pole: one circuit. Double throw: two places to go."
+  },
+  {
+   "t": "play",
+   "h": "A switch with no finger",
+   "p": [],
+   "scene": "relay",
+   "goal": "Use the small switch to turn on the big lamp.",
+   "after": "The little current never touches the big one. It only runs a magnet. That part is a **relay**."
+  },
+  {
+   "t": "pool",
+   "q": "T6D02",
+   "why": "Electrically controlled, but still a switch. It doesn't amplify."
+  }
+ ]
+}

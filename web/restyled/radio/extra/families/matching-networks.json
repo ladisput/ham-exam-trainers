@@ -1,0 +1,100 @@
+{
+ "id": "matching-networks",
+ "exam": "extra",
+ "title": "Pi, T and Pi-L networks",
+ "idea": "Series coil with capacitors to ground passes lows. Series capacitors with a coil to ground passes highs. The shape of the letter tells you how many legs.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Network",
+    "Parts",
+    "Response"
+   ],
+   [
+    "Pi",
+    "C to ground, series L, C to ground",
+    "Low-pass"
+   ],
+   [
+    "Pi-L",
+    "Pi plus a series L at the output",
+    "Low-pass, better on harmonics"
+   ],
+   [
+    "T",
+    "Series C, L to ground, series C",
+    "High-pass"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-matching-networks",
+  "config": {
+   "presets": [
+    {
+     "q": "E7C01",
+     "tab": "net",
+     "k": "pi"
+    },
+    {
+     "q": "E7C02",
+     "tab": "net",
+     "k": "t",
+     "f": 0.5
+    },
+    {
+     "q": "E7C07",
+     "tab": "net",
+     "k": "pil"
+    },
+    {
+     "q": "E7C03",
+     "tab": "net",
+     "k": "pil",
+     "f": 2
+    },
+    {
+     "q": "E7C04",
+     "tab": "match",
+     "can": true,
+     "tr": true
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7C02",
+   "wrong": "Low-pass",
+   "why": "That is the Pi. Here the capacitors are in series, and capacitors block lows."
+  },
+  {
+   "q": "E7C01",
+   "wrong": "Two inductors are in series between the input and output, and a capacitor is connected between the two inductors and ground",
+   "why": "One leg to ground makes a T. A Pi has two legs."
+  },
+  {
+   "q": "E7C03",
+   "wrong": "Greater transformation range",
+   "why": "Tempting, but the exam wants harmonic suppression."
+  },
+  {
+   "q": "E7C07",
+   "wrong": "A Phase Inverter Load network",
+   "why": "Invented words. Pi is the shape, L is the extra inductor."
+  },
+  {
+   "q": "E7C04",
+   "wrong": "Reactive currents are dissipated in matched resistances",
+   "why": "A matching network cancels reactance. It should not burn power."
+  }
+ ],
+ "questions": [
+  "E7C01",
+  "E7C02",
+  "E7C03",
+  "E7C04",
+  "E7C07"
+ ]
+}

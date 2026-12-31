@@ -1,0 +1,53 @@
+{
+ "id": "meters",
+ "minutes": 5,
+ "recap": [
+  "High input impedance keeps a voltmeter from loading the circuit.",
+  "Digital: more precise.",
+  "Analog: better when you're adjusting for a maximum or minimum."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "The meter that changes the answer",
+   "p": [
+    "A meter has to take a little current to measure anything. In a delicate circuit, even that can pull the voltage down."
+   ],
+   "scene": "mload",
+   "goal": "Choose a meter that reads the true voltage.",
+   "after": "A **high input impedance** takes almost no current, so the circuit doesn't notice."
+  },
+  {
+   "t": "pool",
+   "q": "G4B05",
+   "why": "High impedance means less loading on the circuit."
+  },
+  {
+   "t": "say",
+   "h": "Digits or a needle?",
+   "p": [
+    "A digital multimeter reads **more precisely**. That's usually what you want. But not always."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4B06",
+   "why": "Precision: more digits, no guessing."
+  },
+  {
+   "t": "play",
+   "h": "Tune for the highest reading",
+   "p": [
+    "You're adjusting a circuit for its maximum. Try it with each meter."
+   ],
+   "scene": "needle",
+   "goal": "Find the peak while watching the needle.",
+   "after": "A **needle** shows you at a glance if you're going up or down. Changing digits only blur."
+  },
+  {
+   "t": "pool",
+   "q": "G4B09",
+   "why": "For a maximum or a minimum, a needle is easier to follow."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "matching",
+ "minutes": 8,
+ "recap": [
+  "Gamma match: shield to the center, conductor to a rod at the side. A series capacitor cancels its inductance.",
+  "Beta or hairpin: the driven element is insulated and a bit short, so it’s capacitive.",
+  "Stub match: a short piece of line in parallel."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A rod along the side",
+   "p": [
+    "In the middle of a Yagi’s driven element, the impedance is very low. A few inches to the side, it’s higher. The **gamma match** taps in there with a rod."
+   ],
+   "scene": "xgamma",
+   "goal": "Get exactly 50 ohms.",
+   "after": "Nothing has to be insulated from the boom. That’s why the gamma also works on a grounded **tower**."
+  },
+  {
+   "t": "pool",
+   "q": "E9E02",
+   "why": "Gamma match. Shield to the center, conductor to one side."
+  },
+  {
+   "t": "pool",
+   "q": "E9E04",
+   "why": "It cancels the inductance of the rod."
+  },
+  {
+   "t": "pool",
+   "q": "E9E09",
+   "why": "A gamma match."
+  },
+  {
+   "t": "say",
+   "h": "The hairpin",
+   "p": [
+    "The **beta** or **hairpin** match goes the other way. You make the driven element a bit too short, so it’s **capacitive**. A bent piece of wire across the feed point is the coil. Together they lift the impedance. But the element has to be split in the middle and insulated."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9E01",
+   "why": "Beta or hairpin."
+  },
+  {
+   "t": "pool",
+   "q": "E9E05",
+   "why": "Capacitive. The element is a bit short."
+  },
+  {
+   "t": "say",
+   "h": "A piece of cable as a component",
+   "p": [
+    "Or you hang a short piece of feed line in parallel, near the feed point. It works like a coil or a capacitor. You’ll see why in the next unit."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9E03",
+   "why": "A stub match."
+  }
+ ]
+}

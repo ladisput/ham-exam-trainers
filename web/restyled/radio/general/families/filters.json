@@ -1,0 +1,135 @@
+{
+ "id": "filters",
+ "exam": "general",
+ "title": "Filter words: passband, cutoff, rejection",
+ "idea": "A filter passes a band and cuts the rest. Insertion loss is what it costs inside the passband, cutoff is the half-power point, ultimate rejection is the floor outside.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Term",
+    "Where on the curve"
+   ],
+   [
+    "Insertion loss",
+    "Attenuation inside the passband"
+   ],
+   [
+    "Cutoff frequency",
+    "Output down to half power (3 dB)"
+   ],
+   [
+    "Bandwidth",
+    "Between the upper and lower half-power points"
+   ],
+   [
+    "Ultimate rejection",
+    "Most it can reject outside the passband (the floor)"
+   ],
+   [
+    "Notch filter",
+    "Removes a carrier inside the receiver passband"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "filter-curve",
+  "config": {
+   "presets": [
+    {
+     "q": "G4A01",
+     "kind": "bp",
+     "notch": true,
+     "nf": 1800,
+     "focus": "notch"
+    },
+    {
+     "q": "G7C06",
+     "kind": "bp",
+     "dsp": true,
+     "lo": 600,
+     "hi": 2200,
+     "ord": 16,
+     "focus": "dsp"
+    },
+    {
+     "q": "G7C07",
+     "focus": "il"
+    },
+    {
+     "q": "G7C12",
+     "kind": "lp",
+     "fc": 30,
+     "focus": "cut"
+    },
+    {
+     "q": "G7C13",
+     "focus": "ult"
+    },
+    {
+     "q": "G7C14",
+     "kind": "bp",
+     "focus": "bw"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Insertion loss",
+   "how": "Loss inside the passband."
+  },
+  {
+   "term": "Ultimate rejection",
+   "how": "Best rejection outside the passband."
+  },
+  {
+   "term": "Notch filter",
+   "how": "Removes a steady carrier."
+  },
+  {
+   "term": "Noise blanker",
+   "how": "Removes impulse noise (not the notch's job)."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G4A01",
+   "wrong": "To eliminate receiver interference from impulse noise sources",
+   "why": "Impulse noise is the noise blanker's job."
+  },
+  {
+   "q": "G7C07",
+   "wrong": "Ultimate rejection",
+   "why": "Ultimate rejection is outside the passband, not inside."
+  },
+  {
+   "q": "G7C12",
+   "wrong": "Rolloff frequency",
+   "why": "Rolloff is how steeply the skirt falls, not a frequency."
+  },
+  {
+   "q": "G7C13",
+   "wrong": "Insertion loss",
+   "why": "Insertion loss is inside the passband."
+  },
+  {
+   "q": "G7C14",
+   "wrong": "Cutoff and rolloff",
+   "why": "Bandwidth runs between the two half-power points."
+  },
+  {
+   "q": "G7C06",
+   "wrong": "Fewer digital components are required",
+   "why": "The advantage is flexibility: any width and shape."
+  }
+ ],
+ "questions": [
+  "G4A01",
+  "G7C06",
+  "G7C07",
+  "G7C12",
+  "G7C13",
+  "G7C14"
+ ]
+}

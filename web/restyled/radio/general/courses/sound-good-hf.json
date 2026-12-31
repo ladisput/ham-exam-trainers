@@ -1,0 +1,100 @@
+{
+ "id": "sound-good-hf",
+ "minutes": 9,
+ "recap": [
+  "Set microphone gain so the ALC barely moves on peaks.",
+  "Too much audio causes flat-topping and a signal that's too wide.",
+  "A speech processor raises average power, not peak power.",
+  "VOX means hands-free transmitting."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The most common mistake on HF",
+   "p": [
+    "New operators turn the microphone gain all the way up, hoping to be heard. It does the opposite. The voice gets rough, and the neighbors get splattered."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Set your microphone gain",
+   "p": [
+    "The **ALC** meter, for automatic level control, shows when the radio is holding back your loudest peaks."
+   ],
+   "scene": "almic",
+   "goal": "Set the gain so the ALC just barely moves on your loudest words.",
+   "after": "Just a flicker is what you want."
+  },
+  {
+   "t": "pool",
+   "q": "G2A12",
+   "why": "ALC responds to how much audio you feed in, so you set it with the microphone gain."
+  },
+  {
+   "t": "say",
+   "h": "What went wrong at the top",
+   "p": [
+    "When you drive a transmitter too hard, it runs out of room and the peaks get cut off flat. That's **flat-topping**. Those sharp corners are extra frequencies, so your signal spreads out into the neighbors. Hams call it **splatter**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8A10",
+   "why": "Too much drive or too much speech cuts the tops flat."
+  },
+  {
+   "t": "pool",
+   "q": "G8A08",
+   "why": "Overdone audio makes a signal that's too wide."
+  },
+  {
+   "t": "say",
+   "h": "ALC protects amplifiers too",
+   "p": [
+    "If you add a power amplifier, a wire carries the ALC signal back to the radio. When the amplifier gets close to its limit, the radio eases off."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4A05",
+   "why": "It keeps the amplifier from being driven too hard."
+  },
+  {
+   "t": "play",
+   "h": "The speech processor",
+   "p": [
+    "Your voice has tall peaks and a lot of quiet in between. The peaks set the limit, so most of the time you're far below full power."
+   ],
+   "scene": "procs",
+   "goal": "Raise the average power without raising the peaks. Then go too far.",
+   "after": "The quiet parts came up and the peaks stayed put. That's why you sound **louder**. Too much, and you sound awful."
+  },
+  {
+   "t": "pool",
+   "q": "G4D02",
+   "why": "Average power goes up. Peak power stays where it was."
+  },
+  {
+   "t": "pool",
+   "q": "G4D01",
+   "why": "It makes you seem louder. It doesn't make you sound more natural."
+  },
+  {
+   "t": "pool",
+   "q": "G4D03",
+   "why": "Distortion, splatter and noise between words. All of those."
+  },
+  {
+   "t": "say",
+   "h": "Hands off",
+   "p": [
+    "**PTT** is push to talk: you press a button. **VOX** listens to the microphone and transmits when you speak. Your hands are free to take notes, and nothing about your signal changes."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2A10",
+   "why": "Hands free. That's the whole difference."
+  }
+ ]
+}

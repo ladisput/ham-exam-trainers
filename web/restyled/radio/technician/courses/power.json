@@ -1,0 +1,89 @@
+{
+ "id": "power",
+ "minutes": 7,
+ "recap": [
+  "Power is the rate at which electrical energy is used. It is measured in watts.",
+  "P = I × E. Remember the word PIE.",
+  "To find current, divide: watts ÷ volts."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Watts are an area",
+   "p": [
+    "One side is the voltage. The other is the current. The rectangle they make is the **power**."
+   ],
+   "scene": "watts",
+   "goal": "Get 120 watts out of a 12 volt battery.",
+   "after": "Watts are volts times amps, the area of that rectangle. From a low voltage, big power needs big current. That is why car radios have thick power wires."
+  },
+  {
+   "t": "say",
+   "h": "What power means",
+   "p": [
+    "**Power** is how fast energy is being used. A 100 watt lamp uses it ten times faster than a 10 watt one.",
+    "The unit is the **watt**. Your electric bill shows watt-hours, which add up over time. That is energy, not power."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5A10",
+   "why": "\"Rate\" is the clue: how fast energy is used."
+  },
+  {
+   "t": "pool",
+   "q": "T5A02",
+   "why": "Watts. Watt-hours measure the total energy."
+  },
+  {
+   "t": "play",
+   "h": "Another triangle",
+   "p": [],
+   "scene": "tri",
+   "goal": "Cover each letter once.",
+   "after": "P on top, and read across: **P, I, E**. Easy to remember.",
+   "cfg": {
+    "top": "P",
+    "left": "I",
+    "right": "E",
+    "names": {
+     "P": "Power (P)",
+     "I": "Current (I)",
+     "E": "Voltage (E)"
+    }
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T5C08",
+   "why": "P = I × E."
+  },
+  {
+   "t": "pool",
+   "q": "T5C09",
+   "why": "13.8 × 10 = 138. That is roughly what a 50 watt mobile radio takes while transmitting."
+  },
+  {
+   "t": "pool",
+   "q": "T5C10",
+   "why": "12 × 2.5 = 30."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "You know the watts and the volts, and you want the amps. What do you do?",
+   "a": [
+    "Multiply them",
+    "Divide watts by volts",
+    "Add them"
+   ],
+   "c": 1,
+   "why": "Cover I in the triangle. P sits above E, so divide."
+  },
+  {
+   "t": "pool",
+   "q": "T5C11",
+   "why": "120 ÷ 12 = 10. You built this exact one with the rectangle."
+  }
+ ]
+}

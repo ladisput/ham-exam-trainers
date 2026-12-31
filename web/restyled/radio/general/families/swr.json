@@ -1,0 +1,140 @@
+{
+ "id": "swr",
+ "exam": "general",
+ "title": "SWR, mismatch and line loss",
+ "idea": "SWR comes from a mismatch between the line and the antenna: bigger impedance over smaller. Line loss hides it at the radio and high SWR adds to the loss. A tuner fixes what the radio sees, not the line.",
+ "core": {
+  "type": "formula",
+  "text": "SWR = bigger Z / smaller Z",
+  "lines": [
+   "50-ohm line, 200-ohm load: 4:1. 50-ohm line, 10-ohm load: 5:1.",
+   "Tuner at the radio: transmitter sees 1:1, feed line keeps its SWR."
+  ]
+ },
+ "widget": {
+  "type": "feedline-sim",
+  "config": {
+   "presets": [
+    {
+     "q": "G9A09",
+     "r": 200,
+     "focus": "ratio"
+    },
+    {
+     "q": "G9A10",
+     "r": 10,
+     "focus": "ratio"
+    },
+    {
+     "q": "G9A04",
+     "r": 120,
+     "focus": "refl"
+    },
+    {
+     "q": "G9A07",
+     "r": 50,
+     "focus": "refl"
+    },
+    {
+     "q": "G9A02",
+     "r": 200,
+     "loss": 3,
+     "focus": "loss"
+    },
+    {
+     "q": "G9A11",
+     "r": 250,
+     "loss": 6,
+     "focus": "input"
+    },
+    {
+     "q": "G9A08",
+     "r": 250,
+     "tuner": true,
+     "focus": "tuner"
+    },
+    {
+     "q": "G4A06",
+     "r": 150,
+     "tuner": true,
+     "focus": "xfer"
+    },
+    {
+     "q": "G4B10",
+     "r": 100,
+     "focus": "watt"
+    },
+    {
+     "q": "G4B11",
+     "r": 100,
+     "an": true,
+     "focus": "an"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "SWR on the feed line",
+   "how": "Set by the antenna and the line. A tuner doesn't change it."
+  },
+  {
+   "term": "SWR at the radio",
+   "how": "What the transmitter sees: lower with loss, 1:1 with a tuner."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G9A09",
+   "wrong": "1:4",
+   "why": "SWR is written bigger number first: 4:1."
+  },
+  {
+   "q": "G9A10",
+   "wrong": "1:5",
+   "why": "Bigger over smaller: 5:1."
+  },
+  {
+   "q": "G9A08",
+   "wrong": "1:1",
+   "why": "1:1 is only what the transmitter sees; the line stays 5:1."
+  },
+  {
+   "q": "G9A11",
+   "wrong": "Higher loss increases SWR measured at the input to the line",
+   "why": "Backwards: loss makes the input SWR look lower."
+  },
+  {
+   "q": "G9A02",
+   "wrong": "High SWR reduces the relative effect of transmission line loss",
+   "why": "High SWR increases the loss."
+  },
+  {
+   "q": "G4A06",
+   "wrong": "Reduce the SWR in the feed line to the antenna",
+   "why": "A tuner can't change the line's SWR."
+  },
+  {
+   "q": "G9A04",
+   "wrong": "Operating an antenna at its resonant frequency",
+   "why": "Reflection comes from an impedance mismatch."
+  },
+  {
+   "q": "G4B11",
+   "wrong": "Transmitter",
+   "why": "The analyzer makes its own signal; it needs the antenna and feed line."
+  }
+ ],
+ "questions": [
+  "G4A06",
+  "G4B10",
+  "G4B11",
+  "G9A02",
+  "G9A04",
+  "G9A07",
+  "G9A08",
+  "G9A09",
+  "G9A10",
+  "G9A11"
+ ]
+}

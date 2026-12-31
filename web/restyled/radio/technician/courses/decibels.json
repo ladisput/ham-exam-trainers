@@ -1,0 +1,101 @@
+{
+ "id": "decibels",
+ "minutes": 6,
+ "recap": [
+  "Decibels compare two power levels.",
+  "Double is +3 dB. Half is −3 dB. Ten times is +10 dB.",
+  "Decibels add up: a quarter is half of a half, so −6 dB."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Why hams don't say \"times\"",
+   "p": [
+    "A signal can arrive a trillion times weaker than it left. Numbers like that are miserable to work with.",
+    "So hams use **decibels**, dB. When the power multiplies, decibels just add."
+   ]
+  },
+  {
+   "t": "say",
+   "h": "Only three to learn",
+   "p": [
+    "That's all the exam needs."
+   ],
+   "table": [
+    [
+     "Double the power",
+     "",
+     "+3 dB"
+    ],
+    [
+     "Half the power",
+     "",
+     "−3 dB"
+    ],
+    [
+     "Ten times the power",
+     "",
+     "+10 dB"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5B09",
+   "why": "5 to 10 is double: 3 dB."
+  },
+  {
+   "t": "play",
+   "h": "From 12 watts to 3",
+   "p": [],
+   "scene": "dbsteps",
+   "goal": "Get from 12 watts down to 3 watts.",
+   "after": "Half, then half again. Two steps of −3 make **−6 dB**.",
+   "cfg": {
+    "start": 12,
+    "goal": 3,
+    "win": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T5B10",
+   "why": "12 to 6 to 3. Two halvings, −6 dB."
+  },
+  {
+   "t": "play",
+   "h": "Now go up",
+   "p": [],
+   "scene": "dbsteps",
+   "goal": "Get from 20 watts to 200.",
+   "after": "Ten times is one step of 10. You can also get close with doubles: 20, 40, 80, 160 is +9 dB, and you're nearly there.",
+   "cfg": {
+    "start": 20,
+    "goal": 200,
+    "win": [
+     2
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T5B11",
+   "why": "Ten times the power: 10 dB."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "Your friend says, \"You came up 3 dB.\" What did you probably do?",
+   "a": [
+    "Doubled your power",
+    "Added 3 watts",
+    "Tripled your power"
+   ],
+   "c": 0,
+   "why": "3 dB always means double, whether that's 5 to 10 watts or 500 to 1000."
+  }
+ ]
+}

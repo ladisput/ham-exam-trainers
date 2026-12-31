@@ -1,0 +1,70 @@
+{
+ "id": "reactive-power",
+ "exam": "extra",
+ "title": "Real power vs. reactive power",
+ "idea": "Coils and capacitors borrow energy and give it back. Only resistance uses it up.",
+ "core": {
+  "type": "formula",
+  "text": "Real power = I² x R",
+  "lines": [
+   "Reactance uses none",
+   "Purely reactive: voltage and current 90° apart"
+  ]
+ },
+ "widget": {
+  "type": "x-reactive-power",
+  "config": {
+   "presets": [
+    {
+     "q": "E5D11",
+     "R": 100,
+     "X": 100,
+     "I": 1
+    },
+    {
+     "q": "E5D03",
+     "R": 0,
+     "X": 100
+    },
+    {
+     "q": "E5D12",
+     "R": 0,
+     "X": 100
+    },
+    {
+     "q": "E5D09",
+     "R": 0,
+     "X": 100
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E5D11",
+   "wrong": "141.4 watts",
+   "why": "That multiplies by the total impedance. Only the 100-ohm resistor counts."
+  },
+  {
+   "q": "E5D11",
+   "wrong": "200 watts",
+   "why": "That adds the reactance as if it burned power. It does not."
+  },
+  {
+   "q": "E5D12",
+   "wrong": "The power consumed in inductors and capacitors",
+   "why": "They do not consume it. They store it and hand it back."
+  },
+  {
+   "q": "E5D03",
+   "wrong": "They are out of phase",
+   "why": "True but not specific enough. The answer is 90 degrees."
+  }
+ ],
+ "questions": [
+  "E5D03",
+  "E5D09",
+  "E5D11",
+  "E5D12"
+ ]
+}

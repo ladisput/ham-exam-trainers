@@ -1,0 +1,50 @@
+{
+ "id": "aurora-bounce",
+ "minutes": 5,
+ "recap": [
+  "Strong geomagnetic storms make aurora.",
+  "Aurora reflects VHF, but it tears up the sound. Use Morse.",
+  "HF paths through the auroral oval get absorbed when A or K is high."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Point north and buzz",
+   "p": [
+    "In a strong storm, the northern lights can reflect 2 meter signals. You and a station 500 miles away both point your beams north and bounce off the curtain."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E3A12",
+   "why": "Severe geomagnetic storms."
+  },
+  {
+   "t": "play",
+   "h": "It comes back shredded",
+   "p": [
+    "The curtain moves fast, and every part of it shifts your signal by a different amount."
+   ],
+   "scene": "xaurm",
+   "goal": "Find a mode that gets through.",
+   "after": "Voice turns into a growl, and FM falls apart. With **Morse** you only need to know if the signal is there or not."
+  },
+  {
+   "t": "pool",
+   "q": "E3A13",
+   "why": "Morse. It sounds like a buzz saw, but you can read it."
+  },
+  {
+   "t": "say",
+   "h": "Bad news for HF",
+   "p": [
+    "A ring of aurora sits around each magnetic pole. It’s called the **auroral oval**. When A and K are high, HF signals that cross it get swallowed. Go around it, or wait."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E3C03",
+   "why": "Through the auroral oval."
+  }
+ ]
+}

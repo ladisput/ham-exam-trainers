@@ -1,0 +1,105 @@
+{
+ "id": "frequency-wavelength",
+ "minutes": 8,
+ "recap": [
+  "Frequency is how many cycles happen each second, measured in hertz.",
+  "Higher frequency means a shorter wave.",
+  "Wavelength in meters = 300 divided by the frequency in megahertz.",
+  "Ham bands are named after their wavelength, like 2 meters."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Count the cycles",
+   "p": [
+    "Watch the dot. Each trip up, down and back to the middle is one cycle."
+   ],
+   "scene": "cycle",
+   "goal": "Set it to 3 cycles per second.",
+   "after": "That is 3 **hertz**. One hertz is one complete cycle, up, down and back, every second. The number of cycles per second is the **frequency**."
+  },
+  {
+   "t": "say",
+   "h": "Alternating current",
+   "p": [
+    "Electricity that swings back and forth like that dot is called **alternating current**. Feed it to an antenna and it makes a radio wave with the same frequency.",
+    "The exam asks about frequency using those words, so don't let them throw you."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5A04",
+   "why": "How many cycles in a second = frequency."
+  },
+  {
+   "t": "pool",
+   "q": "T5A06",
+   "why": "Hertz, after Heinrich Hertz, who first proved that radio waves exist."
+  },
+  {
+   "t": "play",
+   "h": "How long is one wave?",
+   "p": [
+    "**Wavelength** is the length of one full cycle. Slide the frequency and measure the wave against a person about 6 feet tall."
+   ],
+   "scene": "ruler",
+   "goal": "Find a frequency whose wave is about 2 meters long.",
+   "after": "Around 150 MHz. When you went up in frequency the wave got **shorter**, and when you went down it got **longer**."
+  },
+  {
+   "t": "pool",
+   "q": "T3B05",
+   "why": "More cycles have to fit into the same distance, so each one is shorter."
+  },
+  {
+   "t": "say",
+   "h": "The one formula to keep",
+   "p": [
+    "A wave covers 300 million meters in a second. At 150 MHz, 150 million cycles share that distance. So each one gets 300 / 150 = 2 meters."
+   ],
+   "formula": "meters = 300 / MHz"
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "A signal is on 50 MHz. About how long is one wave?",
+   "a": [
+    "6 meters",
+    "50 meters",
+    "15,000 meters"
+   ],
+   "c": 0,
+   "why": "300 / 50 = 6 meters."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "Truckers' CB radios are near 27 MHz. About how long is a CB wave?",
+   "a": [
+    "About 3 meters",
+    "About 11 meters",
+    "About 27 meters"
+   ],
+   "c": 1,
+   "why": "300 / 27 is about 11. You will hear people call CB the 11 meter band. It isn't a ham band, but the math works everywhere."
+  },
+  {
+   "t": "pool",
+   "q": "T3B06",
+   "why": "300 goes on top, and the frequency has to be in megahertz."
+  },
+  {
+   "t": "say",
+   "h": "Why hams say 2 meters",
+   "p": [
+    "Hams name each band by its rough wavelength. The band around 146 MHz is called **2 meters**, because 300 / 146 is about 2.",
+    "So 2 meters is not a distance to anything. It is a name for a slice of frequencies."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T3B07",
+   "why": "2 meters, 6 meters, 70 centimeters: all approximate wavelengths."
+  }
+ ]
+}

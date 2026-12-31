@@ -1,0 +1,127 @@
+{
+ "id": "rms-peak",
+ "minutes": 8,
+ "recap": [
+  "RMS is the AC voltage that heats like the same DC voltage.",
+  "RMS = 0.707 × peak. Peak = 1.414 × RMS.",
+  "Peak-to-peak is twice the peak."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Two identical lamps",
+   "p": [
+    "The left lamp runs on 12 volts DC. The right one runs on AC, which goes up and down all the time."
+   ],
+   "scene": "rmsheat",
+   "goal": "Raise the AC peak until both lamps are equally bright.",
+   "after": "It takes a peak of about **17 volts** to do the work of a steady 12. That's because the AC spends much of its time near zero."
+  },
+  {
+   "t": "say",
+   "h": "The honest number",
+   "p": [
+    "The steady voltage that would do the same heating is called the **RMS** value. When someone says \"120 volts AC\", they mean RMS."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5B07",
+   "why": "RMS is defined by heat: same power in a resistor as that much DC."
+  },
+  {
+   "t": "say",
+   "h": "Two numbers to go back and forth",
+   "p": [
+    ""
+   ],
+   "formula": "RMS = 0.707 × peak",
+   "table": [
+    [
+     "Peak to RMS",
+     "",
+     "× 0.707"
+    ],
+    [
+     "RMS to peak",
+     "",
+     "× 1.414"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5B09",
+   "why": "17 × 0.707 is 12. You just saw it with the lamps."
+  },
+  {
+   "t": "play",
+   "h": "Three ways to measure one wave",
+   "p": [
+    "**Peak** is from the middle to the top. **Peak-to-peak** is from the very bottom to the very top."
+   ],
+   "scene": "wavev",
+   "goal": "Set the wave to 120 volts RMS, like a wall outlet.",
+   "after": "The wire in your wall swings 339 volts from bottom to top, 60 times each second."
+  },
+  {
+   "t": "work",
+   "h": "From RMS to peak-to-peak",
+   "p": [
+    "The wall outlet again: 120 volts RMS."
+   ],
+   "lines": [
+    [
+     "RMS to peak.",
+     "120 × 1.414 = 169.7"
+    ],
+    [
+     "Peak to peak-to-peak. Double it.",
+     "169.7 × 2 = 339.4"
+    ]
+   ],
+   "after": "If you stop after the first line, you get 169.7. That's one of the wrong answers on the exam."
+  },
+  {
+   "t": "pool",
+   "q": "G5B08",
+   "why": "169.7 is the peak. Peak-to-peak is twice that."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "A sine wave measures {V} volts RMS. What is it **peak-to-peak**?",
+   "sets": [
+    {
+     "V": 10,
+     "ans": 28.28,
+     "s": 14.14
+    },
+    {
+     "V": 50,
+     "ans": 141.4,
+     "s": 70.7
+    },
+    {
+     "V": 240,
+     "ans": 678.8,
+     "s": 339.4
+    }
+   ],
+   "calc": "V*sqrt(2)*2",
+   "unit": "volts",
+   "hints": [
+    "Go to the peak first.",
+    "||peak = {V} × 1.414",
+    "Then double it, to cover the bottom half too."
+   ],
+   "after": "First 1.414, then 2.",
+   "slips": [
+    [
+     "s",
+     "That's the peak. Peak-to-peak is twice as much."
+    ]
+   ]
+  }
+ ]
+}

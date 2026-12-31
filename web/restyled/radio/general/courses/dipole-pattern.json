@@ -1,0 +1,66 @@
+{
+ "id": "dipole-pattern",
+ "minutes": 6,
+ "recap": [
+  "A dipole's pattern is a figure eight at right angles to the wire.",
+  "Less than half a wavelength high, it's almost omnidirectional.",
+  "Horizontal antennas have lower ground losses.",
+  "One center support makes an inverted V."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A figure eight",
+   "p": [
+    "In free space, a dipole radiates best off its sides, and hardly at all off its ends."
+   ],
+   "scene": "aim",
+   "goal": "Turn the wire to reach your friend.",
+   "after": "The pattern looks like an 8, at **right angles** to the wire."
+  },
+  {
+   "t": "pool",
+   "q": "G9B04",
+   "why": "A figure eight, at right angles to the antenna. Not off the ends."
+  },
+  {
+   "t": "play",
+   "h": "Bring it down to earth",
+   "p": [
+    "A real dipole hangs over the ground, and that changes the 8. This is the pattern at the angle where it sends most of its power."
+   ],
+   "scene": "dipaz",
+   "goal": "Lower the antenna until the direction hardly matters.",
+   "after": "Below **half a wavelength** high, most of the power goes up steeply, and the pattern is nearly **round**. A low dipole doesn't care which way it points."
+  },
+  {
+   "t": "pool",
+   "q": "G9B05",
+   "why": "Low dipole, high angles: almost the same in every direction."
+  },
+  {
+   "t": "say",
+   "h": "Why horizontal?",
+   "p": [
+    "A vertical antenna uses the earth as its other half, and poor soil wastes a lot of power. A **horizontal** antenna doesn't need the earth that way, so its **ground losses** are lower."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9B09",
+   "why": "Less power is lost in the ground."
+  },
+  {
+   "t": "say",
+   "h": "Only one tree?",
+   "p": [
+    "Hang the middle of the dipole from one tall support, and let both ends slope down. From the side it looks like an upside-down V, and that's its name: **inverted V**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9D12",
+   "why": "One support in the center: inverted V."
+  }
+ ]
+}

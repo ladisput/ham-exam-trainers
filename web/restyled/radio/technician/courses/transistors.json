@@ -1,0 +1,143 @@
+{
+ "id": "transistors",
+ "minutes": 8,
+ "recap": [
+  "A transistor lets a small signal control a larger current. It can switch, and it can amplify.",
+  "It has three regions. A bipolar one has emitter, base and collector.",
+  "A field effect transistor (FET) has gate, drain and source.",
+  "Gain compares output with input: voltage, current or power. An integrated circuit packs many parts into one package."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A tiny signal in charge",
+   "p": [
+    "This is a **transistor**. Think of it as a tap, and the small signal as the hand on the handle."
+   ],
+   "scene": "gate",
+   "goal": "Use the small signal to turn the lamp all the way on.",
+   "after": "A few volts on the gate, with almost no current, controlled 5 amps. Halfway open it **amplifies**. All the way, it's a **switch**."
+  },
+  {
+   "t": "pool",
+   "q": "T6B03",
+   "why": "No moving parts, and it can switch millions of times a second."
+  },
+  {
+   "t": "say",
+   "h": "Getting more out than you put in",
+   "p": [
+    "A transistor can turn a weak signal into a strong copy. The extra comes from the power supply.",
+    "How much bigger the copy is, is called **gain**. You can compare voltage, current or power."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6B10",
+   "why": "It adds power from a supply. A transformer can raise the voltage, but never the power."
+  },
+  {
+   "t": "pool",
+   "q": "T6B11",
+   "why": "Output compared with input, whichever of the three you measure."
+  },
+  {
+   "t": "say",
+   "h": "Three layers, two families",
+   "p": [
+    "A transistor is a sandwich of **three regions** of semiconductor. There are two families, and their legs have different names."
+   ],
+   "table": [
+    [
+     "Field effect (FET)",
+     "gate, drain, source",
+     ""
+    ],
+    [
+     "Bipolar junction",
+     "emitter, base, collector",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6B04",
+   "why": "Three regions of semiconductor. The triode and pentode are vacuum tubes."
+  },
+  {
+   "t": "pool",
+   "q": "T6B08",
+   "why": "Field effect transistor. A field at the gate does the work."
+  },
+  {
+   "t": "play",
+   "h": "Whose legs are these?",
+   "p": [],
+   "scene": "sort",
+   "goal": "Put each one with its transistor.",
+   "after": "Gate, drain, source: like plumbing, and that's the FET. The other three are bipolar.",
+   "cfg": {
+    "hint": "The plumbing words, like gate and drain, belong to the FET.",
+    "bins": [
+     [
+      "f",
+      "Field effect"
+     ],
+     [
+      "b",
+      "Bipolar"
+     ]
+    ],
+    "items": [
+     [
+      "Gate",
+      "f"
+     ],
+     [
+      "Base",
+      "b"
+     ],
+     [
+      "Drain",
+      "f"
+     ],
+     [
+      "Collector",
+      "b"
+     ],
+     [
+      "Source",
+      "f"
+     ],
+     [
+      "Emitter",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T6B05",
+   "why": "Gate, drain, source: field effect."
+  },
+  {
+   "t": "pool",
+   "q": "T6B12",
+   "why": "Emitter, base, collector."
+  },
+  {
+   "t": "say",
+   "h": "Billions in one package",
+   "p": [
+    "Put many transistors, resistors and other parts on one chip and you have an **integrated circuit**, an IC. The processor in your phone holds billions."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6D09",
+   "why": "Several components in one package."
+  }
+ ]
+}

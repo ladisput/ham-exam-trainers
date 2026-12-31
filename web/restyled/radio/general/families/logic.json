@@ -1,0 +1,132 @@
+{
+ "id": "logic",
+ "exam": "general",
+ "title": "Digital logic: gates, counters, shift registers",
+ "idea": "Digital circuits deal in highs and lows: a gate decides, a counter counts through 2^n states, a shift register moves bits along on each clock pulse. An op amp is the odd one out: analog.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Part",
+    "What to know"
+   ],
+   [
+    "AND gate",
+    "Output high only when both inputs are high"
+   ],
+   [
+    "3-bit counter",
+    "2 x 2 x 2 = 8 states"
+   ],
+   [
+    "Shift register",
+    "Clocked array that passes data in steps along the array"
+   ],
+   [
+    "CMOS vs. TTL",
+    "CMOS: low power consumption"
+   ],
+   [
+    "Op amp",
+    "Analog device"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "logic",
+  "config": {
+   "presets": [
+    {
+     "q": "G7B03",
+     "tab": "and",
+     "a": true,
+     "b": true,
+     "focus": "and"
+    },
+    {
+     "q": "G7B05",
+     "tab": "cnt",
+     "bits": 3,
+     "n": 7,
+     "focus": "states"
+    },
+    {
+     "q": "G7B06",
+     "tab": "sr",
+     "reg": "1011",
+     "focus": "sr"
+    },
+    {
+     "q": "G6B03",
+     "tab": "ic",
+     "chip": "cmos",
+     "focus": "cmos"
+    },
+    {
+     "q": "G6B06",
+     "tab": "ic",
+     "chip": "opamp",
+     "focus": "opamp"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "AND",
+   "how": "High out only when every input is high."
+  },
+  {
+   "term": "Counter",
+   "how": "Counts through 2^n states, then wraps."
+  },
+  {
+   "term": "Shift register",
+   "how": "Moves stored bits one step per clock pulse."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G7B03",
+   "wrong": "Output is high when either or both inputs are low",
+   "why": "Any low input holds an AND gate's output low."
+  },
+  {
+   "q": "G7B03",
+   "wrong": "Output is low only when both inputs are high",
+   "why": "That describes NAND, the opposite of AND."
+  },
+  {
+   "q": "G7B05",
+   "wrong": "6",
+   "why": "3 bits give 2 x 2 x 2, not 2 x 3."
+  },
+  {
+   "q": "G7B05",
+   "wrong": "16",
+   "why": "16 states takes 4 bits."
+  },
+  {
+   "q": "G7B06",
+   "wrong": "A digital mixer",
+   "why": "A shift register stores and moves bits; it mixes nothing."
+  },
+  {
+   "q": "G6B03",
+   "wrong": "Better suited for RF amplification",
+   "why": "CMOS is digital logic; its advantage is low power."
+  },
+  {
+   "q": "G6B06",
+   "wrong": "Digital",
+   "why": "An op amp's output varies smoothly: analog."
+  }
+ ],
+ "questions": [
+  "G6B03",
+  "G6B06",
+  "G7B03",
+  "G7B05",
+  "G7B06"
+ ]
+}

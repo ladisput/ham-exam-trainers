@@ -1,0 +1,40 @@
+{
+ "id": "errors",
+ "minutes": 7,
+ "recap": [
+  "A parity bit detects some errors.",
+  "ARQ: if there’s an error, ask for the packet again."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "One extra bit",
+   "p": [
+    "Count the ones. Add one more bit so that the count is always even. If it’s odd when it arrives, something went wrong."
+   ],
+   "scene": "xparity",
+   "goal": "Fool the parity check.",
+   "after": "**Parity** finds one wrong bit, but not two, and it can’t repair anything."
+  },
+  {
+   "t": "pool",
+   "q": "E8D06",
+   "why": "Some errors can be detected. Only some."
+  },
+  {
+   "t": "play",
+   "h": "Say again?",
+   "p": [
+    "On the phone you do it without thinking. In digital modes it’s called **ARQ**, automatic repeat request."
+   ],
+   "scene": "xarq",
+   "goal": "Get the packet across.",
+   "after": "PACTOR and packet radio work this way. FT8 doesn’t. It sends extra bits along, so the receiver can repair errors itself."
+  },
+  {
+   "t": "pool",
+   "q": "E8C08",
+   "why": "It asks for the packet again."
+  }
+ ]
+}

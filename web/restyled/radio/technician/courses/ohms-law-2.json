@@ -1,0 +1,79 @@
+{
+ "id": "ohms-law-2",
+ "minutes": 7,
+ "recap": [
+  "Find what the question gives you, cover the letter it asks for, then do one step of math.",
+  "Resistance: volts ÷ amps. Current: volts ÷ ohms.",
+  "The wrong answers are usually what you get by multiplying when you should divide."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "What's in the box?",
+   "p": [
+    "A resistor is sealed inside this box. You can't see it, but you can test it."
+   ],
+   "scene": "mystery",
+   "goal": "Apply a voltage, read the current, and work out the resistor.",
+   "after": "That is how you measure resistance: push with a known voltage and see how much gets through."
+  },
+  {
+   "t": "say",
+   "h": "The three step routine",
+   "p": [
+    "**One.** Write down what the question gives you.",
+    "**Two.** Cover the letter it wants.",
+    "**Three.** Multiply or divide. That's it, one step of arithmetic."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5D04",
+   "why": "R = 90 ÷ 3 = 30. The 270 is what you get by multiplying."
+  },
+  {
+   "t": "pool",
+   "q": "T5D05",
+   "why": "12 ÷ 1.5 = 8. A check: 8 × 1.5 is 12 again."
+  },
+  {
+   "t": "pool",
+   "q": "T5D06",
+   "why": "12 ÷ 4 = 3."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "A toaster has about 12 ohms of resistance and plugs into 120 volts. How much current does it draw?",
+   "a": [
+    "10 amps",
+    "132 amps",
+    "1440 amps"
+   ],
+   "c": 0,
+   "why": "120 ÷ 12 = 10 amps. A radio on the same outlet would draw far less."
+  },
+  {
+   "t": "say",
+   "h": "Now for current",
+   "p": [
+    "Same triangle, different letter. Cover **I** and you have E over R: volts divided by ohms."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T5D07",
+   "why": "120 ÷ 80 = 1.5. If you got 0.667, you divided the wrong way round."
+  },
+  {
+   "t": "pool",
+   "q": "T5D08",
+   "why": "200 ÷ 100 = 2."
+  },
+  {
+   "t": "pool",
+   "q": "T5D09",
+   "why": "240 ÷ 24 = 10."
+  }
+ ]
+}

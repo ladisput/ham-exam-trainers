@@ -1,0 +1,88 @@
+{
+ "id": "muf-luf",
+ "minutes": 8,
+ "recap": [
+  "MUF: the highest frequency that works between two points. LUF: the lowest.",
+  "Below the LUF signals are absorbed. Above the MUF they go to space.",
+  "Just below the MUF is the sweet spot.",
+  "If the LUF is above the MUF, the path is closed."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Go looking for the best frequency",
+   "p": [
+    "It's noon. You want to reach one station 2,000 miles away. Too low and the D region eats your signal. Too high and it slips through into space."
+   ],
+   "scene": "mufwin",
+   "goal": "Find the strongest signal.",
+   "after": "The best spot is right near the top, just before your signal is lost to space.",
+   "cfg": {
+    "m": "best"
+   }
+  },
+  {
+   "t": "say",
+   "h": "Those two edges have names",
+   "p": [
+    "The top edge is the **MUF**, the Maximum Usable Frequency. The bottom edge is the **LUF**, the Lowest Usable Frequency.",
+    "Both belong to one path, **between two particular points**, right now. A different friend has a different window."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3B08",
+   "why": "Maximum, and between two points."
+  },
+  {
+   "t": "pool",
+   "q": "G3B07",
+   "why": "Lowest, and between two points. Not a day's record and not a distance."
+  },
+  {
+   "t": "pool",
+   "q": "G3B05",
+   "why": "Inside the window, signals are bent back to Earth. That's what usable means."
+  },
+  {
+   "t": "pool",
+   "q": "G3B06",
+   "why": "Below the window, they're absorbed before they arrive. Above it, they'd go through to space."
+  },
+  {
+   "t": "pool",
+   "q": "G3B03",
+   "why": "Absorption shrinks as you go up, so the best place is just under the MUF."
+  },
+  {
+   "t": "play",
+   "h": "Close the window",
+   "p": [
+    "A solar flare makes the D region thicker, which pushes the LUF up."
+   ],
+   "scene": "mufwin",
+   "goal": "Turn up the flare until no frequency works.",
+   "after": "When the LUF passes the MUF, there's no window left. The path is closed to ordinary skywave until things calm down.",
+   "cfg": {
+    "m": "flare"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G3B11",
+   "why": "No window, no skywave on that path."
+  },
+  {
+   "t": "say",
+   "h": "What moves the MUF?",
+   "p": [
+    "Everything about the path and the sky. Where the two ends are and how far apart. The time of day and the season. How active the sun is, and whether it's stormy."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3B02",
+   "why": "All of them move it."
+  }
+ ]
+}

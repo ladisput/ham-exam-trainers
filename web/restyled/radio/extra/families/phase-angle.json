@@ -1,0 +1,86 @@
+{
+ "id": "phase-angle",
+ "exam": "extra",
+ "title": "Phase angle: who leads whom",
+ "idea": "In an inductor voltage gets there first. In a capacitor current does. In a mix, the bigger reactance wins, and the arctangent says by how much.",
+ "core": {
+  "type": "formula",
+  "text": "angle = arctan((XL - XC) / R)",
+  "lines": [
+   "ELI: in an inductor (L), voltage (E) leads current (I)",
+   "ICE: in a capacitor (C), current (I) leads voltage (E)"
+  ]
+ },
+ "widget": {
+  "type": "x-phase-angle",
+  "config": {
+   "presets": [
+    {
+     "q": "E5B11",
+     "R": 100,
+     "XL": 75,
+     "XC": 25
+    },
+    {
+     "q": "E5B08",
+     "R": 100,
+     "XL": 100,
+     "XC": 300
+    },
+    {
+     "q": "E5B07",
+     "R": 1000,
+     "XL": 250,
+     "XC": 500
+    },
+    {
+     "q": "E5B10",
+     "part": "l"
+    },
+    {
+     "q": "E5B09",
+     "part": "c"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Voltage leading",
+   "how": "XL is bigger. The circuit acts like an inductor."
+  },
+  {
+   "term": "Voltage lagging",
+   "how": "XC is bigger. The circuit acts like a capacitor."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E5B07",
+   "wrong": "14.0 degrees with the voltage leading the current",
+   "why": "Right size, wrong direction. XC is bigger, so voltage lags."
+  },
+  {
+   "q": "E5B08",
+   "wrong": "27 degrees with the voltage lagging the current",
+   "why": "The fraction is upside down. It is X over R (200 / 100), not R over X."
+  },
+  {
+   "q": "E5B11",
+   "wrong": "63 degrees with the voltage leading the current",
+   "why": "Upside down again: 50 / 100 gives 27 degrees."
+  },
+  {
+   "q": "E5B09",
+   "wrong": "Voltage leads current by 90 degrees",
+   "why": "That is the inductor (ELI). For a capacitor use ICE."
+  }
+ ],
+ "questions": [
+  "E5B07",
+  "E5B08",
+  "E5B09",
+  "E5B10",
+  "E5B11"
+ ]
+}

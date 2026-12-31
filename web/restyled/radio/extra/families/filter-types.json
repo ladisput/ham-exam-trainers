@@ -1,0 +1,105 @@
+{
+ "id": "filter-types",
+ "exam": "extra",
+ "title": "Filter types and shape factor",
+ "idea": "Every filter trades one thing for another. Learn the giveaway: ripple, notches, or a metal box.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Filter",
+    "Giveaway"
+   ],
+   [
+    "Butterworth",
+    "Flat, gentle slope"
+   ],
+   [
+    "Chebyshev",
+    "Ripple in the passband, sharp cutoff"
+   ],
+   [
+    "Elliptical",
+    "Notches in the stop band, sharpest cutoff"
+   ],
+   [
+    "Helical",
+    "Inside VHF and UHF radios"
+   ],
+   [
+    "Cavity",
+    "2-meter repeater duplexer"
+   ],
+   [
+    "Shape factor",
+    "Measures adjacent channel rejection"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-filter-types",
+  "config": {
+   "presets": [
+    {
+     "q": "E7C05",
+     "tab": "curve",
+     "k": "cheb"
+    },
+    {
+     "q": "E7C06",
+     "tab": "curve",
+     "k": "ellip"
+    },
+    {
+     "q": "E7C08",
+     "tab": "dup",
+     "res": "hel"
+    },
+    {
+     "q": "E7C10",
+     "tab": "dup",
+     "res": "cav"
+    },
+    {
+     "q": "E7C11",
+     "tab": "shape",
+     "n": 6
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7C05",
+   "wrong": "A Butterworth filter",
+   "why": "Butterworth is as smooth as butter: no ripple."
+  },
+  {
+   "q": "E7C06",
+   "wrong": "Extremely flat response over its pass band with gradually rounded stop-band corners",
+   "why": "That describes a Butterworth."
+  },
+  {
+   "q": "E7C10",
+   "wrong": "A crystal filter",
+   "why": "Great for narrow filters inside a receiver, but it can't take a repeater transmitter's power."
+  },
+  {
+   "q": "E7C08",
+   "wrong": "A finite impulse response filter",
+   "why": "That is software, a digital filter. The question wants a metal one."
+  },
+  {
+   "q": "E7C11",
+   "wrong": "Passband ripple",
+   "why": "Ripple is about the top of the curve. Neighbors are kept out by the sides."
+  }
+ ],
+ "questions": [
+  "E7C05",
+  "E7C06",
+  "E7C08",
+  "E7C10",
+  "E7C11"
+ ]
+}

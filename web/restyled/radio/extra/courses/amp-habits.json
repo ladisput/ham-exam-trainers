@@ -1,0 +1,50 @@
+{
+ "id": "amp-habits",
+ "minutes": 6,
+ "recap": [
+  "Emitter follower: output in phase with the input.",
+  "Grounded grid: low input impedance.",
+  "Parasitic suppressors and neutralization stop oscillation."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Three ways to connect a transistor",
+   "p": [
+    "Which leg do the input and output share? That one gives the circuit its name."
+   ],
+   "scene": "xfollow",
+   "goal": "Find the circuit whose output rises when the input rises.",
+   "after": "In an **emitter follower**, the output follows the input. No voltage gain, but it can drive heavy loads."
+  },
+  {
+   "t": "pool",
+   "q": "E7B09",
+   "why": "Input and output are in phase."
+  },
+  {
+   "t": "say",
+   "h": "Tubes still matter",
+   "p": [
+    "Many big HF amplifiers use a tube with its grid grounded, and the signal goes into the cathode. This **grounded-grid** amplifier has a **low input impedance**, not far from 50 ohms, and it’s very stable."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7B06",
+   "why": "Low input impedance."
+  },
+  {
+   "t": "say",
+   "h": "When it sings on its own",
+   "p": [
+    "Some of the output always finds its way back to the input. If it arrives in step, the amplifier oscillates. **Parasitic suppressors** kill VHF oscillations. **Neutralizing** feeds back an equal but opposite bit, so the two cancel."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7B05",
+   "why": "Parasitic suppressors, neutralization, or both."
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "data-width",
+ "minutes": 6,
+ "recap": [
+  "FSK bandwidth: baud rate plus 1.2 times the shift.",
+  "FT8: 8 tones, 50 hertz."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Two things make it wide",
+   "p": [
+    "An FSK signal jumps between tones. How far apart they are makes it wide. How quickly it jumps makes it wide too."
+   ],
+   "formula": "Bandwidth = baud rate + 1.2 × shift"
+  },
+  {
+   "t": "work",
+   "h": "One from the exam",
+   "p": [
+    "4,800 hertz of shift, at 9,600 baud."
+   ],
+   "lines": [
+    [
+     "The shift part.",
+     "1.2 × 4,800 = 5,760"
+    ],
+    [
+     "Add the baud rate.",
+     "5,760 + 9,600 = 15,360 Hz"
+    ],
+    [
+     "In kilohertz.",
+     "15.36 kHz"
+    ]
+   ],
+   "after": "5.76 is one of the wrong answers. That’s only half of the way."
+  },
+  {
+   "t": "pool",
+   "q": "E8C07",
+   "why": "1.2 × 4,800 plus 9,600 is 15,360 hertz."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "A shift of {s0} Hz at {b} baud. What’s the bandwidth, in hertz?",
+   "sets": [
+    {
+     "s0": 170,
+     "b": 45,
+     "ans": 249,
+     "s": 204,
+     "n": 215
+    },
+    {
+     "s0": 1000,
+     "b": 1200,
+     "ans": 2400,
+     "s": 1200,
+     "n": 2200
+    },
+    {
+     "s0": 850,
+     "b": 75,
+     "ans": 1095,
+     "s": 1020,
+     "n": 925
+    }
+   ],
+   "calc": "1.2*s0+b",
+   "unit": "Hz",
+   "hints": [
+    "First 1.2 times the shift, then add the baud rate.",
+    "||1.2 × {s0} + {b}"
+   ],
+   "slips": [
+    [
+     "s",
+     "Now add the baud rate."
+    ],
+    [
+     "n",
+     "The shift counts 1.2 times."
+    ]
+   ],
+   "after": "The first of these is ordinary RTTY, by the way: 249 hertz."
+  },
+  {
+   "t": "say",
+   "h": "The narrow champion",
+   "p": [
+    "FT8 uses eight tones, only 6.25 hertz apart. 8 × 6.25 makes 50 hertz."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E8C06",
+   "why": "50 hertz."
+  }
+ ]
+}

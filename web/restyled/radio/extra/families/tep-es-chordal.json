@@ -1,0 +1,114 @@
+{
+ "id": "tep-es-chordal",
+ "exam": "extra",
+ "title": "TEP, sporadic E and chordal hops",
+ "idea": "Three unusual paths. TEP jumps the equator, sporadic E is a summer daytime patch, and a chordal hop skips the ground.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Path",
+    "Where and when"
+   ],
+   [
+    "TEP",
+    "Across the geomagnetic equator, 2,000 to 3,000 miles (5,000 at most), afternoon or early evening"
+   ],
+   [
+    "Sporadic E",
+    "Around the solstices, summer above all, sunrise to sunset"
+   ],
+   [
+    "Chordal hop",
+    "Ionosphere to ionosphere, no ground bounce, so less loss"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-tep-es-chordal",
+  "config": {
+   "presets": [
+    {
+     "q": "E3B01",
+     "tab": "tep",
+     "d": 2500,
+     "hr": 17
+    },
+    {
+     "q": "E3B02",
+     "tab": "tep",
+     "d": 5000,
+     "hr": 17
+    },
+    {
+     "q": "E3B03",
+     "tab": "tep",
+     "hr": 18
+    },
+    {
+     "q": "E3B09",
+     "tab": "es",
+     "mo": 6,
+     "hr": 12
+    },
+    {
+     "q": "E3B11",
+     "tab": "es",
+     "mo": 7,
+     "hr": 10
+    },
+    {
+     "q": "E3B12",
+     "tab": "hop",
+     "way": "chord"
+    },
+    {
+     "q": "E3B10",
+     "tab": "hop",
+     "way": "chord"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E3B01",
+   "wrong": "Between points located 1,500 miles to 2,000 miles apart on the geomagnetic equator",
+   "why": "The stations sit either side of the equator, not on it."
+  },
+  {
+   "q": "E3B02",
+   "wrong": "2,500 miles",
+   "why": "That is the usual distance. The question asks for the maximum."
+  },
+  {
+   "q": "E3B09",
+   "wrong": "Around the equinoxes, especially the spring equinox",
+   "why": "Those are the gaps between the two sporadic-E seasons."
+  },
+  {
+   "q": "E3B09",
+   "wrong": "Around the solstices, especially the winter solstice",
+   "why": "Right pair, wrong favorite. Summer is the big one."
+  },
+  {
+   "q": "E3B11",
+   "wrong": "Between sunset and midnight",
+   "why": "TEP is the evening one. Sporadic E is mostly daytime."
+  },
+  {
+   "q": "E3B12",
+   "wrong": "Propagation across the geomagnetic equator",
+   "why": "That defines TEP. Chordal hop is about skipping the ground."
+  }
+ ],
+ "questions": [
+  "E3B01",
+  "E3B02",
+  "E3B03",
+  "E3B09",
+  "E3B10",
+  "E3B11",
+  "E3B12"
+ ]
+}

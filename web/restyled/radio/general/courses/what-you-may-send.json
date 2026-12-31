@@ -1,0 +1,118 @@
+{
+ "id": "what-you-may-send",
+ "minutes": 5,
+ "recap": [
+  "One-way Morse practice is allowed.",
+  "You may occasionally relay US government weather and propagation forecasts.",
+  "Abbreviations are fine if they don't hide the meaning.",
+  "New digital modes must be publicly documented first."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "You know most of this",
+   "p": [
+    "The rules you learned for Technician still apply: no secret codes, no business, always identify. General adds a few details."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Allowed or not?",
+   "p": [
+    "You're the control operator. Decide on each one."
+   ],
+   "scene": "sort",
+   "goal": "Sort all seven transmissions.",
+   "after": "Helping people learn is always welcome. Secrecy, selling as a routine and skipping your call sign are not.",
+   "cfg": {
+    "unit": "",
+    "bins": [
+     [
+      "y",
+      "Allowed"
+     ],
+     [
+      "n",
+      "Not allowed"
+     ]
+    ],
+    "items": [
+     [
+      "Morse practice for anyone listening",
+      "y",
+      "It's one-way, but it's on the short list of exceptions."
+     ],
+     [
+      "A 5 second test, no call sign",
+      "n",
+      "Every test needs your call sign. There's no short-test exception."
+     ],
+     [
+      "A weather forecast from a US government station, now and then",
+      "y",
+      "Occasional is fine. It just can't be a regular broadcast."
+     ],
+     [
+      "A scrambled message to a friend",
+      "n",
+      "Hiding the meaning isn't allowed, even for innocent messages."
+     ],
+     [
+      "A weekly list of radios for sale",
+      "n",
+      "Now and then is all right. Regular ads are not."
+     ],
+     [
+      "Saying \"QSL\" and \"73\"",
+      "y",
+      "Everybody knows what those mean."
+     ],
+     [
+      "Your regular station repeating others automatically",
+      "n",
+      "Only certain stations may, such as repeaters."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G1B05",
+   "why": "Teaching Morse is a permitted one-way transmission."
+  },
+  {
+   "t": "pool",
+   "q": "G1B04",
+   "why": "Occasional government weather and propagation forecasts. The other three break the rules."
+  },
+  {
+   "t": "pool",
+   "q": "G1B07",
+   "why": "Short is fine. Secret is not."
+  },
+  {
+   "t": "say",
+   "h": "Invented a new digital mode?",
+   "p": [
+    "Go ahead and use it. First, **publish** how it works, so that anyone can decode it. You don't need the FCC's permission."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1C07",
+   "why": "Publish the technical details. If anyone can decode it, it isn't a secret code."
+  },
+  {
+   "t": "say",
+   "h": "When the rules don't say",
+   "p": [
+    "No rule book covers everything. For everything else, the rules ask for \"good engineering and good amateur practice\". And if people disagree about what that means, the **FCC** decides."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1B11",
+   "why": "The FCC has the last word."
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "id": "short-antennas",
+ "minutes": 8,
+ "recap": [
+  "A short whip has little radiation resistance and lots of capacitive reactance.",
+  "A loading coil cancels the reactance. It should have high Q, and it narrows the bandwidth.",
+  "Best place for the coil: near the center. A top hat is better still."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Eight feet on 40 meters",
+   "p": [
+    "On a car, there’s no room for a quarter wave. The whip is much too short: low radiation resistance, and a lot of **capacitive** reactance."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9D10",
+   "why": "It goes down."
+  },
+  {
+   "t": "play",
+   "h": "Cancel it",
+   "p": [
+    "You can’t make the whip longer. But you can put a coil in series with it."
+   ],
+   "scene": "xwhip",
+   "goal": "Make the antenna resonant.",
+   "after": "The **loading coil** cancels the capacitance. It doesn’t make the antenna any longer, though."
+  },
+  {
+   "t": "pool",
+   "q": "E9D09",
+   "why": "It cancels the capacitive reactance."
+  },
+  {
+   "t": "pool",
+   "q": "E9D04",
+   "why": "For efficiency. The coil should store, not heat."
+  },
+  {
+   "t": "pool",
+   "q": "E9D06",
+   "why": "It gets narrower."
+  },
+  {
+   "t": "play",
+   "h": "Where does the coil go?",
+   "p": [
+    "What radiates is current. And the current should flow through as much of the whip as possible."
+   ],
+   "scene": "xcoilpos",
+   "goal": "Get the best current along the whole whip.",
+   "after": "The coil in the **center** is the best spot for a coil. A **hat** of wires at the top is better still, because it needs less coil."
+  },
+  {
+   "t": "pool",
+   "q": "E9D03",
+   "why": "Near the center."
+  },
+  {
+   "t": "pool",
+   "q": "E9D07",
+   "why": "Better radiation efficiency."
+  }
+ ]
+}

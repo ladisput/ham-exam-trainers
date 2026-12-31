@@ -1,0 +1,17 @@
+{
+ "exam": "extra",
+ "references": [
+  {
+   "id": "abbreviations",
+   "title": "Abbreviations",
+   "kind": "glossary",
+   "idea": "What the Extra pool adds, grouped with the ones it gets mixed up with."
+  },
+  {
+   "id": "formulas",
+   "title": "Formulas",
+   "kind": "formulas",
+   "idea": "The formulas on the Extra exam, each with a real question worked out."
+  }
+ ]
+}

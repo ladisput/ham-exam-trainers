@@ -1,0 +1,44 @@
+{
+ "id": "volunteer-monitors",
+ "minutes": 4,
+ "recap": [
+  "Volunteer Monitors are formally enlisted to listen for violations.",
+  "The goal is for hams to regulate themselves.",
+  "Beam headings from different places cross at the source."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "We mostly look after ourselves",
+   "p": [
+    "The FCC can't listen to every band. So a group of trained amateurs does. They're **formally enlisted** to listen for rule violations, and they also thank people who operate well.",
+    "It's called the **Volunteer Monitor Program**. The goal is for hams to regulate themselves and follow the rules."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2D01",
+   "why": "They monitor the air. They don't give exams, that's volunteer examiners."
+  },
+  {
+   "t": "pool",
+   "q": "G2D02",
+   "why": "The aim is self-regulation."
+  },
+  {
+   "t": "play",
+   "h": "Track down a stuck transmitter",
+   "p": [
+    "A repeater is jammed by a steady signal. Three monitors with beam antennas each turn for the strongest signal from their own home."
+   ],
+   "scene": "cross",
+   "goal": "Turn each beam until the lines meet.",
+   "after": "One bearing gives you a line. Two or three give you a **place**. They listen on the repeater's input, since that's where the stuck station is transmitting."
+  },
+  {
+   "t": "pool",
+   "q": "G2D03",
+   "why": "Compare beam headings from several homes. The lines cross at the source."
+  }
+ ]
+}

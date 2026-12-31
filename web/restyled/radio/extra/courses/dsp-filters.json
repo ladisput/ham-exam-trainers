@@ -1,0 +1,42 @@
+{
+ "id": "dsp-filters",
+ "minutes": 7,
+ "recap": [
+  "Taps are small delays. More taps make a sharper filter.",
+  "A FIR filter can delay all frequencies equally, so the shape of the signal survives."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Average your neighbors",
+   "p": [
+    "Take the last few samples, multiply each by a number, add them up. That’s a digital filter. Every sample it looks back at is called a **tap**."
+   ],
+   "scene": "xtaps",
+   "goal": "Make the filter steep enough to stop the neighbor.",
+   "after": "More **taps**, sharper edge. The price: more arithmetic and more delay."
+  },
+  {
+   "t": "pool",
+   "q": "E7F13",
+   "why": "Small steps of delay for the filter to work with."
+  },
+  {
+   "t": "pool",
+   "q": "E7F14",
+   "why": "More taps."
+  },
+  {
+   "t": "say",
+   "h": "Everybody arrives together",
+   "p": [
+    "This kind is called **FIR**, finite impulse response. It has a lovely property. It can delay every frequency by the **same** time, so nothing gets smeared. Coils and capacitors can’t do that."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7F12",
+   "why": "All frequencies can be delayed by the same amount."
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "mod-index",
+ "minutes": 7,
+ "recap": [
+  "Modulation index: frequency deviation divided by the audio frequency.",
+  "The carrier frequency doesn’t matter."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Two numbers",
+   "p": [
+    "In FM, a loud voice swings the carrier far, and a soft one only a little. That’s the **deviation**. How fast it swings back and forth is the **pitch** of your voice. Divide one by the other."
+   ],
+   "scene": "xindex",
+   "cfg": {
+    "max": 2,
+    "audio": 2
+   },
+   "goal": "Set a modulation index of 2.",
+   "after": "Deviation divided by audio frequency. Nothing else goes in."
+  },
+  {
+   "t": "pool",
+   "q": "E8B01",
+   "why": "Deviation divided by the modulating frequency."
+  },
+  {
+   "t": "work",
+   "h": "One from the exam",
+   "p": [
+    "The carrier swings 3,000 hertz to either side. The audio is 1,000 hertz."
+   ],
+   "lines": [
+    [
+     "Take one side only.",
+     "3,000 Hz"
+    ],
+    [
+     "Divide by the audio.",
+     "{3,000|1,000} = 3"
+    ]
+   ],
+   "after": "“Either side” is a trap. Don’t double it."
+  },
+  {
+   "t": "pool",
+   "q": "E8B03",
+   "why": "3,000 ÷ 1,000 is 3."
+  },
+  {
+   "t": "pool",
+   "q": "E8B04",
+   "why": "6 ÷ 2 is 3. Plus or minus counts only once."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You move the same FM signal from 6 meters to 70 centimeters. Deviation and audio stay the same. What does the modulation index do?",
+   "a": [
+    "It goes up",
+    "It stays the same"
+   ],
+   "c": 1,
+   "why": "The carrier frequency isn’t in the formula. That’s true for phase modulation too."
+  },
+  {
+   "t": "pool",
+   "q": "E8B02",
+   "why": "It doesn’t depend on the carrier frequency."
+  }
+ ]
+}

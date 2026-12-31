@@ -1,0 +1,101 @@
+{
+ "id": "getting-licensed",
+ "minutes": 8,
+ "recap": [
+  "You may transmit once your license shows up in the FCC's ULS database, not before.",
+  "The FCC emails you a link to your license. Keep that email address current.",
+  "A license lasts ten years. You can renew from 90 days before it expires.",
+  "After it expires there is a two year grace period to renew, but no transmitting until the renewal goes through."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You walk out of the exam room holding a certificate that says you passed. A friend hands you a radio. Can you transmit?",
+   "a": [
+    "Yes, you passed",
+    "Not yet"
+   ],
+   "c": 1,
+   "why": "The certificate proves you passed a test. The license itself comes from the FCC a little later, often within days."
+  },
+  {
+   "t": "say",
+   "h": "What happens after you pass",
+   "p": [
+    "The examiners send your results to the FCC. The FCC gives you a call sign and adds you to its public license database, called **ULS**.",
+    "That entry **is** your license. When your name shows up there, you can go on the air."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1A05",
+   "why": "The database entry is the proof. Certificates and emails are only paperwork about it."
+  },
+  {
+   "t": "pool",
+   "q": "T1C10",
+   "why": "The FCC database again. Not the certificate, not the ARRL's site, not the mail."
+  },
+  {
+   "t": "say",
+   "h": "Nothing comes in the mail",
+   "p": [
+    "The FCC writes to you by **email**, with a link where you can download your license.",
+    "It expects to be able to reach you there from then on. If email to you bounces, the FCC can revoke your station license or suspend your operator license."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1A04",
+   "why": "Email from the FCC with a link. The examiners don't send it."
+  },
+  {
+   "t": "pool",
+   "q": "T1C04",
+   "why": "It's a real rule with a real penalty. Update your address when it changes."
+  },
+  {
+   "t": "play",
+   "h": "Ten years in one slide",
+   "p": [
+    "This bar runs from passing your exam to well after your license runs out."
+   ],
+   "scene": "term",
+   "goal": "Drag to the 90 days when you can renew and still be on the air.",
+   "after": "That window is the comfortable time to renew. Miss it and you go quiet until the renewal is done."
+  },
+  {
+   "t": "pool",
+   "q": "T1C08",
+   "why": "Ten years, for every class."
+  },
+  {
+   "t": "pool",
+   "q": "T1C07",
+   "why": "90 days before it expires. That is about three months."
+  },
+  {
+   "t": "pool",
+   "q": "T1C09",
+   "why": "Two years to renew with no new exam."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "Your license expired last month. You sent in the renewal this morning. Can you get on tonight's net?",
+   "a": [
+    "Yes, you're in the grace period",
+    "Yes, you've applied",
+    "No, not until it's renewed"
+   ],
+   "c": 2,
+   "why": "The grace period saves you from another exam. It doesn't let you transmit."
+  },
+  {
+   "t": "pool",
+   "q": "T1C11",
+   "why": "Expired means off the air. Wait until the database shows it renewed."
+  }
+ ]
+}

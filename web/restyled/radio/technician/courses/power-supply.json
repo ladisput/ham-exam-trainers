@@ -1,0 +1,63 @@
+{
+ "id": "power-supply",
+ "minutes": 6,
+ "recap": [
+  "A transformer changes 120 volt AC to a lower AC voltage.",
+  "A rectifier turns AC into varying DC.",
+  "A regulator holds the output voltage steady.",
+  "Shielded wire keeps unwanted signals from getting in or out."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "The wall gives 120 volts AC. Your radio wants about 13.8 volts DC. What happens if you wire it straight to the wall?",
+   "a": [
+    "It works, but faster",
+    "It is destroyed"
+   ],
+   "c": 1,
+   "why": "Too high, and going the wrong way half the time. You need a **power supply** in between."
+  },
+  {
+   "t": "play",
+   "h": "Build a power supply",
+   "p": [
+    "The line shows the voltage coming out. You want it flat."
+   ],
+   "scene": "supply",
+   "goal": "Add the four stages in an order that works.",
+   "after": "Lower it, make it one-way, smooth it, hold it steady. Nearly every plug-in supply does those four jobs."
+  },
+  {
+   "t": "pool",
+   "q": "T6D06",
+   "why": "The **transformer** changes one AC voltage to another."
+  },
+  {
+   "t": "pool",
+   "q": "T6D01",
+   "why": "The **rectifier**. It's made of diodes, the one-way parts. \"Varying\" is the bumpy stage you saw."
+  },
+  {
+   "t": "pool",
+   "q": "T6D05",
+   "why": "The **regulator** keeps the voltage where it belongs."
+  },
+  {
+   "t": "play",
+   "h": "Keep the noise out",
+   "p": [
+    "The cable runs past a cheap power adapter."
+   ],
+   "scene": "shield",
+   "goal": "Get rid of the buzz in this microphone cable.",
+   "after": "A braided metal sleeve around the wire keeps outside signals out, and inside signals in."
+  },
+  {
+   "t": "pool",
+   "q": "T6D03",
+   "why": "It's about unwanted signals. It carries no extra current."
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "light-out-in",
+ "minutes": 7,
+ "recap": [
+  "An LED’s band gap sets its color and voltage.",
+  "Photoconductive: light lowers the resistance.",
+  "Photovoltaic: light becomes electricity. Electrons absorb the energy.",
+  "A silicon solar cell gives about 0.5 volts."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Why a blue LED needs more volts",
+   "p": [],
+   "scene": "xgap",
+   "goal": "Make a blue LED.",
+   "after": "An electron falls across the **band gap** and gives off light. A bigger gap means bluer light, and more volts to lift the electron up again."
+  },
+  {
+   "t": "pool",
+   "q": "E6B03",
+   "why": "The band gap."
+  },
+  {
+   "t": "say",
+   "h": "In reverse",
+   "p": [
+    "Light can also push electrons up. In some materials that just makes current flow more easily: the **resistance drops**. That’s photoconductive. It’s how a night-light knows it’s dark."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6F02",
+   "why": "Resistance decreases."
+  },
+  {
+   "t": "pool",
+   "q": "E6F06",
+   "why": "A crystalline semiconductor."
+  },
+  {
+   "t": "play",
+   "h": "A panel, cell by cell",
+   "p": [
+    "In a solar cell, the freed **electrons** go around through your radio. One silicon cell gives about half a volt, no matter how big it is."
+   ],
+   "scene": "xpv",
+   "goal": "Build a panel with 18 volts, enough to charge a 12 volt battery.",
+   "after": "36 cells of **0.5 volts** each, in series. Count the squares on a small panel sometime."
+  },
+  {
+   "t": "pool",
+   "q": "E6F11",
+   "why": "About 0.5 volts. 0.7 is the forward drop of a silicon diode."
+  },
+  {
+   "t": "pool",
+   "q": "E6F01",
+   "why": "Electrons."
+  },
+  {
+   "t": "pool",
+   "q": "E6F04",
+   "why": "Light to electrical energy."
+  },
+  {
+   "t": "pool",
+   "q": "E6F09",
+   "why": "How much of the light turns into current."
+  },
+  {
+   "t": "pool",
+   "q": "E6F10",
+   "why": "Silicon, by far."
+  }
+ ]
+}

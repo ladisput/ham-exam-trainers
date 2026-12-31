@@ -1,0 +1,170 @@
+{
+ "id": "first-cq",
+ "minutes": 7,
+ "recap": [
+  "Ask if the frequency is in use before you call.",
+  "CQ a few times, your call sign a few times, then listen.",
+  "To join a contact, say your call sign once.",
+  "CQ DX from the lower 48 is for stations outside the lower 48."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "No repeater, no channels",
+   "p": [
+    "On HF you pick any open frequency and call. Whoever hears you, anywhere, may answer.",
+    "The one thing you can't do is start talking on top of someone. Propagation is odd: you may hear only one side of a contact, or neither, on a frequency that's busy."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Call CQ on 20 meters",
+   "p": [
+    "You've found a quiet spot on 14.250 MHz."
+   ],
+   "scene": "talk",
+   "goal": "Get an answer to your CQ.",
+   "after": "Ask, listen, call, listen. Do it in that order every time.",
+   "cfg": {
+    "freq": "14.250 MHz, upper sideband",
+    "turns": [
+     {
+      "who": "14.250",
+      "hear": "(only noise)"
+     },
+     {
+      "pick": [
+       "CQ CQ CQ, this is KF1ABC",
+       "Is this frequency in use? KF1ABC",
+       "Break, break, this is KF1ABC"
+      ],
+      "c": 1,
+      "no": [
+       "Not yet. Someone may be using it where you can't hear them. Ask first.",
+       "",
+       "That's a habit from CB radio. Ask whether the frequency is in use."
+      ]
+     },
+     {
+      "who": "14.250",
+      "hear": "(silence)"
+     },
+     {
+      "pick": [
+       "CQ CQ CQ, this is KF1ABC, KF1ABC, KF1ABC, calling CQ and standing by",
+       "KF1ABC, listening",
+       "QTC, this is KF1ABC"
+      ],
+      "c": 0,
+      "no": [
+       "",
+       "That works on a repeater. On HF, people are tuning past, so give them more to catch.",
+       "QTC means you have messages to pass along."
+      ]
+     },
+     {
+      "who": "W7XYZ",
+      "hear": "KF1ABC, this is Whiskey Seven X-ray Yankee Zulu. You're 5 7 in Oregon."
+     },
+     {
+      "pick": [
+       "W7XYZ, thanks. You're 5 5 in Vermont, with some fading",
+       "W7XYZ, what do you do for work?"
+      ],
+      "c": 0,
+      "no": [
+       "",
+       "Give them a signal report first. It tells them how well they're getting through."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G2B06",
+   "why": "On Morse it's QRL?, on voice it's a plain question. Either way, add your call sign."
+  },
+  {
+   "t": "pool",
+   "q": "G2D05",
+   "why": "CQ a few times, call sign a few times, then listen."
+  },
+  {
+   "t": "pool",
+   "q": "G2D11",
+   "why": "If you're weak, they'll slow down and repeat. If you're loud, they can relax."
+  },
+  {
+   "t": "say",
+   "h": "Spell it like everyone else",
+   "p": [
+    "The standard alphabet starts **Alpha, Bravo, Charlie, Delta**. It was built so that people with different accents can tell the words apart."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2D07",
+   "why": "The others are old or made up."
+  },
+  {
+   "t": "play",
+   "h": "Two other situations",
+   "p": [],
+   "scene": "talk",
+   "goal": "Join a contact, then decide who may answer a call.",
+   "after": "To join a contact, just your call sign, **once**, between transmissions. And **CQ DX** means the caller wants far away stations.",
+   "cfg": {
+    "freq": "14.285 MHz, upper sideband",
+    "turns": [
+     {
+      "who": "W1AAA",
+      "hear": "...so that is how I fixed the antenna. Back to you, Bob."
+     },
+     {
+      "pick": [
+       "CQ W1AAA, CQ W1AAA",
+       "Breaker breaker",
+       "KF1ABC"
+      ],
+      "c": 2,
+      "no": [
+       "CQ is for calling anyone. They're already talking.",
+       "Not on the ham bands.",
+       ""
+      ]
+     },
+     {
+      "who": "W1AAA",
+      "hear": "KF1ABC, come on in!"
+     },
+     {
+      "who": "Later, K5DEF in Texas",
+      "hear": "CQ DX, CQ DX, this is K5DEF"
+     },
+     {
+      "pick": [
+       "Answer: you are in Vermont",
+       "Stay quiet: they want stations outside the lower 48"
+      ],
+      "c": 1,
+      "no": [
+       "They're hoping for stations outside the lower 48 states. Let the far ones through.",
+       ""
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G2A08",
+   "why": "One call sign, then wait."
+  },
+  {
+   "t": "pool",
+   "q": "G2A11",
+   "why": "From the lower 48, DX means anywhere outside the lower 48."
+  }
+ ]
+}

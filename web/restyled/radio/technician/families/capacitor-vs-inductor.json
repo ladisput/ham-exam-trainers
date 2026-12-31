@@ -1,0 +1,129 @@
+{
+ "id": "capacitor-vs-inductor",
+ "exam": "technician",
+ "title": "Capacitor vs. inductor",
+ "idea": "Both store energy. A capacitor stores it in an electric field, an inductor in a magnetic field.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "",
+    "Capacitor",
+    "Inductor"
+   ],
+   [
+    "Stores energy in",
+    "An electric field",
+    "A magnetic field"
+   ],
+   [
+    "Built as",
+    "Conductive surfaces with an insulator between",
+    "A coil of wire"
+   ],
+   [
+    "Property",
+    "Capacitance",
+    "Inductance"
+   ],
+   [
+    "Unit",
+    "Farad",
+    "Henry"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "store-lab",
+  "config": {
+   "presets": [
+    {
+     "q": "T5C01",
+     "tab": "cap",
+     "focus": "ab"
+    },
+    {
+     "q": "T5C03",
+     "tab": "coil",
+     "focus": "ab"
+    },
+    {
+     "q": "T6A04",
+     "tab": "cap",
+     "focus": "cap"
+    },
+    {
+     "q": "T6A05",
+     "tab": "cap",
+     "focus": "build"
+    },
+    {
+     "q": "T6A06",
+     "tab": "coil",
+     "focus": "coil"
+    },
+    {
+     "q": "T6A07",
+     "tab": "coil",
+     "focus": "build"
+    },
+    {
+     "q": "T6D08",
+     "tab": "lc",
+     "mate": "cap",
+     "focus": "lc"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Electric field",
+   "how": "Capacitor. Capacitance, farads."
+  },
+  {
+   "term": "Magnetic field",
+   "how": "Inductor. Inductance, henrys."
+  },
+  {
+   "term": "Together",
+   "how": "An inductor and a capacitor make a resonant (tuned) circuit."
+  }
+ ],
+ "traps": [
+  {
+   "q": "T5C01",
+   "wrong": "Inductance",
+   "why": "Inductance is the magnetic one. An electric field is capacitance."
+  },
+  {
+   "q": "T5C03",
+   "wrong": "Capacitance",
+   "why": "Capacitance is the electric one. A magnetic field is inductance."
+  },
+  {
+   "q": "T6A04",
+   "wrong": "Inductor",
+   "why": "An inductor stores energy in a magnetic field, not an electric one."
+  },
+  {
+   "q": "T6A07",
+   "wrong": "Capacitor",
+   "why": "A capacitor is plates and an insulator. A coil of wire is an inductor."
+  },
+  {
+   "q": "T6D08",
+   "wrong": "Resistor",
+   "why": "A resonant circuit needs both kinds of storage: an inductor and a capacitor."
+  }
+ ],
+ "questions": [
+  "T5C01",
+  "T5C03",
+  "T6A04",
+  "T6A05",
+  "T6A06",
+  "T6A07",
+  "T6D08"
+ ]
+}

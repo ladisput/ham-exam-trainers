@@ -1,0 +1,54 @@
+{
+ "id": "spectrum-analyzer",
+ "minutes": 8,
+ "recap": [
+  "Spectrum analyzer: amplitude up, frequency across.",
+  "It shows spurs and intermodulation.",
+  "Two-tone test: two audio tones that aren’t harmonically related."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Turn the picture around",
+   "p": [
+    "A scope shows **when**. A spectrum analyzer shows **where**. Every signal is a line at its frequency, and the height tells you how strong it is."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4A02",
+   "why": "Signal strength up, frequency across."
+  },
+  {
+   "t": "play",
+   "h": "Whistle two notes at once",
+   "p": [
+    "How do you find out if your SSB signal is clean? A voice is too messy to judge. So you feed the microphone input two pure tones. Anything on the screen besides two lines is your transmitter’s own work."
+   ],
+   "scene": "xtwo",
+   "goal": "Bring the products 30 dB below the tones, and stay strong.",
+   "after": "You know these products: 2A − B and 2B − A. On the air, they’re **splatter** on your neighbors."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Why shouldn’t one tone be exactly double the other?",
+   "a": [
+    "Then you can’t tell products from harmonics",
+    "It would hurt the microphone"
+   ],
+   "c": 0,
+   "why": "With 700 and 1,900 hertz, every product has its own place."
+  },
+  {
+   "t": "pool",
+   "q": "E4B10",
+   "why": "Two audio tones, not harmonically related, and a spectrum analyzer at the output."
+  },
+  {
+   "t": "pool",
+   "q": "E4A03",
+   "why": "A spectrum analyzer."
+  }
+ ]
+}

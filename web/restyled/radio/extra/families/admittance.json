@@ -1,0 +1,89 @@
+{
+ "id": "admittance",
+ "exam": "extra",
+ "title": "Admittance and susceptance: flip it over",
+ "idea": "Admittance is impedance turned upside down. Every impedance word has a partner on the other side.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Hard to push through (ohms)",
+    "Easy to push through (siemens)"
+   ],
+   [
+    "Impedance Z",
+    "Admittance Y"
+   ],
+   [
+    "Resistance R",
+    "Conductance G"
+   ],
+   [
+    "Reactance X",
+    "Susceptance B"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-admittance",
+  "config": {
+   "presets": [
+    {
+     "q": "E5B12"
+    },
+    {
+     "q": "E5B03",
+     "m": 50,
+     "a": 30
+    },
+    {
+     "q": "E5B02",
+     "a": 60
+    },
+    {
+     "q": "E5B06",
+     "a": 60
+    },
+    {
+     "q": "E5B05",
+     "m": 100,
+     "a": 90
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E5B02",
+   "wrong": "Y",
+   "why": "Y is admittance, the whole thing. B is only its imaginary part."
+  },
+  {
+   "q": "E5B02",
+   "wrong": "G",
+   "why": "G is conductance, the real part."
+  },
+  {
+   "q": "E5B03",
+   "wrong": "Take the reciprocal of the angle and change the sign of the magnitude",
+   "why": "Swapped. The magnitude gets the reciprocal; the angle changes sign."
+  },
+  {
+   "q": "E5B12",
+   "wrong": "The inverse of reactance",
+   "why": "That is susceptance. Admittance is the inverse of impedance."
+  },
+  {
+   "q": "E5B05",
+   "wrong": "The sign is reversed",
+   "why": "The question asks about magnitude, and that becomes one over itself."
+  }
+ ],
+ "questions": [
+  "E5B02",
+  "E5B03",
+  "E5B05",
+  "E5B06",
+  "E5B12"
+ ]
+}

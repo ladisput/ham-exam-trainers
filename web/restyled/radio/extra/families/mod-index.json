@@ -1,0 +1,94 @@
+{
+ "id": "mod-index",
+ "exam": "extra",
+ "title": "Modulation index and deviation ratio",
+ "idea": "One division: how far the carrier swings, over how fast the audio is.",
+ "core": {
+  "type": "formula",
+  "text": "deviation / audio frequency",
+  "lines": [
+   "Modulation index: at any moment",
+   "Deviation ratio: the biggest swing and the highest audio"
+  ]
+ },
+ "widget": {
+  "type": "x-mod-index",
+  "config": {
+   "presets": [
+    {
+     "q": "E8B03",
+     "tab": "fm",
+     "dev": 3,
+     "af": 1
+    },
+    {
+     "q": "E8B04",
+     "tab": "fm",
+     "dev": 6,
+     "af": 2
+    },
+    {
+     "q": "E8B05",
+     "tab": "fm",
+     "dev": 5,
+     "af": 3
+    },
+    {
+     "q": "E8B06",
+     "tab": "fm",
+     "dev": 7.5,
+     "af": 3.5
+    },
+    {
+     "q": "E8B01",
+     "tab": "fm"
+    },
+    {
+     "q": "E8B09",
+     "tab": "fm"
+    },
+    {
+     "q": "E8B02",
+     "tab": "pm",
+     "fc": 144
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E8B03",
+   "wrong": "6",
+   "why": "That doubles the deviation to count both sides. Use one side only."
+  },
+  {
+   "q": "E8B05",
+   "wrong": "0.6",
+   "why": "Upside down: 3 / 5. Deviation goes on top."
+  },
+  {
+   "q": "E8B06",
+   "wrong": "0.47",
+   "why": "Upside down: 3.5 / 7.5."
+  },
+  {
+   "q": "E8B04",
+   "wrong": "0.3",
+   "why": "Upside down, or a slipped decimal. 6 / 2 is 3."
+  },
+  {
+   "q": "E8B02",
+   "wrong": "It increases as the RF carrier frequency increases",
+   "why": "The carrier frequency is not in the formula at all."
+  }
+ ],
+ "questions": [
+  "E8B01",
+  "E8B02",
+  "E8B03",
+  "E8B04",
+  "E8B05",
+  "E8B06",
+  "E8B09"
+ ]
+}

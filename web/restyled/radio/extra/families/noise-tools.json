@@ -1,0 +1,105 @@
+{
+ "id": "noise-tools",
+ "exam": "extra",
+ "title": "Blankers, notch filters and noise reduction",
+ "idea": "A blanker is for pops, noise reduction is for most other noise, and an automatic notch is for whistles. Never use the notch on CW.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Tool",
+    "Good for",
+    "Watch out"
+   ],
+   [
+    "Noise blanker",
+    "Impulse noise",
+    "Distorts strong signals"
+   ],
+   [
+    "Digital noise reduction",
+    "White, ignition and power line noise",
+    ""
+   ],
+   [
+    "Automatic notch",
+    "Interfering carriers",
+    "Removes CW too"
+   ],
+   [
+    "Adaptive filter",
+    "Unwanted noise on SSB",
+    ""
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-noise-tools",
+  "config": {
+   "presets": [
+    {
+     "q": "E4E03",
+     "prob": "imp",
+     "nb": true
+    },
+    {
+     "q": "E4E09",
+     "prob": "imp",
+     "nb": true,
+     "big": true
+    },
+    {
+     "q": "E4E02",
+     "prob": "hiss",
+     "nr": true
+    },
+    {
+     "q": "E7F02",
+     "prob": "hiss",
+     "nr": true,
+     "mode": "ssb"
+    },
+    {
+     "q": "E4E01",
+     "prob": "car",
+     "anf": true,
+     "mode": "cw"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E4E03",
+   "wrong": "All these choices are correct",
+   "why": "That is the noise reduction question. A blanker only handles impulses."
+  },
+  {
+   "q": "E4E02",
+   "wrong": "Broadband white noise",
+   "why": "True, but so are the other two. All the choices are correct."
+  },
+  {
+   "q": "E4E01",
+   "wrong": "Excessive ringing",
+   "why": "Ringing comes from very narrow filters. The notch removes your CW."
+  },
+  {
+   "q": "E4E09",
+   "wrong": "The audio frequency bandwidth of the received signal might be compressed",
+   "why": "The trouble is distortion of strong signals."
+  },
+  {
+   "q": "E7F02",
+   "wrong": "A crystal-lattice filter",
+   "why": "That is a hardware filter. The DSP one that learns the noise is adaptive."
+  }
+ ],
+ "questions": [
+  "E4E01",
+  "E4E02",
+  "E4E03",
+  "E4E09",
+  "E7F02"
+ ]
+}

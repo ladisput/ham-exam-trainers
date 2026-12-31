@@ -1,0 +1,138 @@
+{
+ "id": "sharing-bands",
+ "minutes": 6,
+ "recap": [
+  "Secondary: don't interfere with primary users, and accept their interference.",
+  "No contacts with unlicensed Wi-Fi stations.",
+  "North and South America are ITU Region 2.",
+  "The band plan is voluntary, and good practice."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Guests and hosts",
+   "p": [
+    "Some ham bands belong first to someone else, such as government radar. On those, hams are **secondary** users. You're a guest.",
+    "A guest does two things: doesn't disturb the host, and doesn't complain when the host makes noise."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "The host shows up",
+   "p": [],
+   "scene": "talk",
+   "goal": "Handle it the way a guest should.",
+   "after": "Don't interfere with the primary user, and accept any interference they cause you.",
+   "cfg": {
+    "freq": "A band where hams are secondary",
+    "turns": [
+     {
+      "who": "Friend",
+      "hear": "...so that's how I built the antenna. Over."
+     },
+     {
+      "who": "On the frequency",
+      "hear": "A government radar starts up. Buzz. Buzz. Buzz."
+     },
+     {
+      "pick": [
+       "Ask the radar operator to move",
+       "Turn up your power to get over it",
+       "Move somewhere else, or stop"
+      ],
+      "c": 2,
+      "no": [
+       "They have priority here. You can't ask them to move.",
+       "Now you're interfering with the primary user."
+      ]
+     },
+     {
+      "who": "Friend",
+      "hear": "Still there? That radar wiped me out. Can we report it?"
+     },
+     {
+      "pick": [
+       "Yes, they have to stop",
+       "No, we have to put up with it here"
+      ],
+      "c": 1,
+      "no": [
+       "Secondary users must accept interference from primary users."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G1A06",
+   "why": "Don't cause harmful interference, and accept what you get."
+  },
+  {
+   "t": "say",
+   "h": "When to take extra care",
+   "p": [
+    "Three situations mean you have to take specific steps to avoid harmful interference:",
+    "Within **one mile of an FCC monitoring station**. On any band where hams are **secondary**. Whenever you send **spread spectrum**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1E04",
+   "why": "All three call for care."
+  },
+  {
+   "t": "say",
+   "h": "Wi-Fi is a neighbor, not a contact",
+   "p": [
+    "Part of the 2.4 GHz ham band overlaps Wi-Fi. You may use the band as a ham, but you may not talk to unlicensed Wi-Fi stations. Not on any channel."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1E07",
+   "why": "Hams don't contact unlicensed stations, so no part of the band works for this."
+  },
+  {
+   "t": "say",
+   "h": "The world in three regions",
+   "p": [
+    "Radio frequencies are divided up worldwide by the **ITU**, part of the United Nations. It splits the world into three regions, and the ham bands differ a little between them."
+   ],
+   "table": [
+    [
+     "Region 1",
+     "",
+     "Europe and Africa"
+    ],
+    [
+     "Region 2",
+     "",
+     "North and South America"
+    ],
+    [
+     "Region 3",
+     "",
+     "Asia and the Pacific"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G1E06",
+   "why": "The Americas are Region 2. There is no Region 4."
+  },
+  {
+   "t": "say",
+   "h": "Law, then custom",
+   "p": [
+    "Inside your allowed frequencies, hams have agreed on a **band plan**: Morse here, digital there, voice up there. It isn't law. Following it is how everyone fits into a few narrow bands."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2B07",
+   "why": "Follow the voluntary band plan. The other choices are made-up rules."
+  }
+ ]
+}

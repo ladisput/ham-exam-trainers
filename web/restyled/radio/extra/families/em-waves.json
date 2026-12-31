@@ -1,0 +1,101 @@
+{
+ "id": "em-waves",
+ "exam": "extra",
+ "title": "Electromagnetic waves and polarization",
+ "idea": "A radio wave is two fields at right angles, moving in the third direction. Polarization is simply which way the electric field points, or whether it turns.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "What",
+    "Answer"
+   ],
+   [
+    "Direction of travel",
+    "At a right angle to both fields"
+   ],
+   [
+    "Electric vs. magnetic field",
+    "At right angles to each other"
+   ],
+   [
+    "Speed in a medium",
+    "Set by the index of refraction"
+   ],
+   [
+    "Circular polarization",
+    "Both fields rotate"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-em-waves",
+  "config": {
+   "presets": [
+    {
+     "q": "E3A04",
+     "tab": "wave"
+    },
+    {
+     "q": "E3A05",
+     "tab": "wave"
+    },
+    {
+     "q": "E3A14",
+     "tab": "wave",
+     "p": 100
+    },
+    {
+     "q": "E3A10",
+     "tab": "slow",
+     "n": 1.5
+    },
+    {
+     "q": "E3B04",
+     "tab": "split",
+     "dep": 100
+    },
+    {
+     "q": "E3B13",
+     "tab": "gnd",
+     "pol": "v"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E3A05",
+   "wrong": "They are 90 degrees out of phase",
+   "why": "The 90 degrees is a direction in space, not timing. The two fields rise and fall together."
+  },
+  {
+   "q": "E3A04",
+   "wrong": "It travels parallel to the electric and magnetic fields",
+   "why": "It is across both of them, never along them."
+  },
+  {
+   "q": "E3A14",
+   "wrong": "Waves with an electric field bent into a circular shape",
+   "why": "Nothing bends. The field stays straight and its direction rotates."
+  },
+  {
+   "q": "E3B04",
+   "wrong": "Extraordinary waves exhibit rare long-skip propagation, compared to ordinary waves, which travel shorter distances",
+   "why": "The name is a decoy. Both waves form every time the ionosphere splits a signal."
+  },
+  {
+   "q": "E3B13",
+   "wrong": "Horizontal",
+   "why": "A horizontal field lies along the ground and is shorted out by it."
+  }
+ ],
+ "questions": [
+  "E3A04",
+  "E3A05",
+  "E3A10",
+  "E3A14",
+  "E3B04",
+  "E3B13"
+ ]
+}

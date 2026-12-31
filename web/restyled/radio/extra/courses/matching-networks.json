@@ -1,0 +1,57 @@
+{
+ "id": "matching-networks",
+ "minutes": 7,
+ "recap": [
+  "Pi network, low-pass: capacitor to ground, coil in line, capacitor to ground.",
+  "Pi-L adds one more coil in series, for better harmonic suppression.",
+  "T with series capacitors and a coil to ground: high-pass.",
+  "Matching cancels the reactance and transforms the resistance."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Named after their shape",
+   "p": [
+    "Draw a coil with a capacitor going down at each end, and you get the Greek letter **π**. It sits at the output of many tube amplifiers."
+   ],
+   "scene": "xpi",
+   "goal": "Weaken the second harmonic as much as possible.",
+   "after": "One more coil in series turns it into a **Pi-L** network. More parts, fewer harmonics."
+  },
+  {
+   "t": "pool",
+   "q": "E7C01",
+   "why": "Capacitor, coil, capacitor. The capacitors go to ground."
+  },
+  {
+   "t": "pool",
+   "q": "E7C07",
+   "why": "A Pi network with one more coil in series at the output."
+  },
+  {
+   "t": "pool",
+   "q": "E7C03",
+   "why": "Better harmonic suppression."
+  },
+  {
+   "t": "pool",
+   "q": "E7C02",
+   "why": "High-pass. Capacitors in line let high frequencies through, and the coil shorts low ones to ground."
+  },
+  {
+   "t": "play",
+   "h": "What does matching really do?",
+   "p": [
+    "Your antenna has 25 ohms of resistance and 40 ohms of reactance. Your radio wants plain 50."
+   ],
+   "scene": "xcancel",
+   "goal": "Turn it into 50 ohms with nothing left over.",
+   "after": "Two jobs: **cancel** the reactance, and **transform** the resistance."
+  },
+  {
+   "t": "pool",
+   "q": "E7C04",
+   "why": "It cancels the reactance and changes the resistance to the value you want."
+  }
+ ]
+}

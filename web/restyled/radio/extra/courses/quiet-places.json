@@ -1,0 +1,92 @@
+{
+ "id": "quiet-places",
+ "minutes": 7,
+ "recap": [
+  "The National Radio Quiet Zone protects a radio telescope.",
+  "Protect an FCC monitoring station within 1 mile.",
+  "North of Line A: stay off 420 to 430 MHz.",
+  "70 centimeters: radiolocation comes first. You make the change."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The quietest place in America",
+   "p": [
+    "In the hills of West Virginia, a telescope as tall as a skyscraper listens to signals from space. They’re so weak that a phone on Mars would sound loud. Around it lies the **National Radio Quiet Zone**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1B05",
+   "why": "It surrounds the National Radio Astronomy Observatory."
+  },
+  {
+   "t": "say",
+   "h": "Ears of the FCC",
+   "p": [
+    "The FCC has listening stations of its own. If your station is within **1 mile** of one, you have to protect it from interference."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1B03",
+   "why": "1 mile."
+  },
+  {
+   "t": "play",
+   "h": "A line below Canada",
+   "p": [
+    "Canada uses 420 to 430 MHz for other things. So there’s an imaginary line, a little south of the border, called **Line A**."
+   ],
+   "scene": "xlinea",
+   "goal": "Drive north until 70 centimeters shrinks.",
+   "after": "North of Line A, **420 to 430 MHz** is off limits. The rest of the band is still yours."
+  },
+  {
+   "t": "pool",
+   "q": "E1F04",
+   "why": "Roughly parallel to the Canadian border, and south of it."
+  },
+  {
+   "t": "pool",
+   "q": "E1F05",
+   "why": "420 to 430 MHz, the bottom of the 70 centimeter band."
+  },
+  {
+   "t": "say",
+   "h": "When radar has a problem with you",
+   "p": [
+    "On 70 centimeters, hams are guests. Military radar was there first. The rules call it **radiolocation**."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "An air base says your repeater is bothering its radar. What happens?",
+   "a": [
+    "Both sides share the cost of a filter.",
+    "You fix it or you shut it down.",
+    "You were licensed first, so you may stay."
+   ],
+   "c": 1,
+   "why": "The secondary user always gives way."
+  },
+  {
+   "t": "pool",
+   "q": "E1B04",
+   "why": "Stop, or change something so that it stops hurting them."
+  },
+  {
+   "t": "say",
+   "h": "When the neighbors’ radio suffers",
+   "p": [
+    "Say your signal ruins broadcast reception next door, and their receiver is a good one. The FCC can order **quiet hours**: you stay off the frequencies that cause the trouble at certain times. It doesn’t take you off the air completely."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1B08",
+   "why": "Certain hours, and only the frequencies that cause it."
+  }
+ ]
+}

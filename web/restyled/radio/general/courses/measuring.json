@@ -1,0 +1,62 @@
+{
+ "id": "measuring",
+ "minutes": 5,
+ "recap": [
+  "A directional wattmeter gives you the SWR.",
+  "An analyzer needs only the antenna and feed line.",
+  "Strong nearby signals upset the analyzer.",
+  "It can measure the impedance of coax."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A meter with a sense of direction",
+   "p": [
+    "A **directional wattmeter** goes in the feed line. It measures power going one way at a time."
+   ],
+   "scene": "dirw",
+   "goal": "Measure the power in both directions.",
+   "after": "From forward and reflected power, you can work out the **SWR**."
+  },
+  {
+   "t": "pool",
+   "q": "G4B10",
+   "why": "Forward and reflected power give you the SWR."
+  },
+  {
+   "t": "say",
+   "h": "The antenna analyzer",
+   "p": [
+    "This little box makes its own weak signal, so you don't need a transmitter. Just connect the **antenna and feed line**, and read the SWR on any frequency.",
+    "It can also measure the **impedance of a piece of coax**. But it can't tell you about gain or direction."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4B11",
+   "why": "Only the antenna and its line. The analyzer has its own signal."
+  },
+  {
+   "t": "pool",
+   "q": "G4B13",
+   "why": "It measures impedance, and coax has one."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "You connect your analyzer next to a big AM radio station. The needle jumps around. Why?",
+   "a": [
+    "The antenna picks up the station",
+    "The battery is empty",
+    "Coax doesn't work near AM stations"
+   ],
+   "c": 0,
+   "why": "The analyzer listens for its own faint signal. A strong one from outside confuses it."
+  },
+  {
+   "t": "pool",
+   "q": "G4B12",
+   "why": "Received power from the nearby transmitter spoils the reading."
+  }
+ ]
+}

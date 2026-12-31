@@ -1,0 +1,59 @@
+{
+ "id": "light-as-wire",
+ "minutes": 5,
+ "recap": [
+  "Optoisolator: an LED and a phototransistor.",
+  "It separates the control circuit from the dangerous side.",
+  "Solid-state relay: a relay without moving parts.",
+  "Optical shaft encoder: a patterned wheel interrupts light."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "No connection at all",
+   "p": [
+    "Your computer runs on 5 volts, and it should switch something that runs on 120. You’d rather not have a wire between them."
+   ],
+   "scene": "xopto",
+   "goal": "Switch the lamp on, then send a surge into the 120 volt side.",
+   "after": "Only **light** crosses the gap. Whatever happens on one side stays there."
+  },
+  {
+   "t": "pool",
+   "q": "E6F03",
+   "why": "An LED and a phototransistor."
+  },
+  {
+   "t": "pool",
+   "q": "E6F08",
+   "why": "They keep the two circuits electrically apart."
+  },
+  {
+   "t": "say",
+   "h": "A relay that doesn’t click",
+   "p": [
+    "Add a power semiconductor on the output, and it can switch motors and lamps. It does the job of a relay, but nothing moves."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6F07",
+   "why": "Semiconductors doing a relay’s job."
+  },
+  {
+   "t": "play",
+   "h": "Your tuning knob",
+   "p": [
+    "Modern radios have no variable capacitor behind the knob. There’s a wheel with slots, and light shining through it."
+   ],
+   "scene": "xenc",
+   "goal": "Tune up by at least 12 steps.",
+   "after": "Every slot that passes makes a pulse, and the radio counts. That’s an **optical shaft encoder**."
+  },
+  {
+   "t": "pool",
+   "q": "E6F05",
+   "why": "A patterned wheel interrupts a light, and that shows rotation."
+  }
+ ]
+}

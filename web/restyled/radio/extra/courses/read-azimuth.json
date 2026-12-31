@@ -1,0 +1,71 @@
+{
+ "id": "read-azimuth",
+ "minutes": 7,
+ "recap": [
+  "Beamwidth: between the two points that are 3 dB down.",
+  "Front-to-back: how much weaker behind. Front-to-side: how much weaker at the side."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Walk around the antenna",
+   "p": [
+    "You stand in front of a beam with a signal meter, then you walk around it. The outer circle is the maximum. Every ring farther in is weaker."
+   ],
+   "scene": "xpat",
+   "cfg": {
+    "pts": [
+     [
+      0,
+      0
+     ],
+     [
+      30,
+      -3
+     ],
+     [
+      55,
+      -18
+     ],
+     [
+      70,
+      -30
+     ],
+     [
+      90,
+      -20
+     ],
+     [
+      130,
+      -32
+     ],
+     [
+      180,
+      -24
+     ]
+    ],
+    "goal": 30,
+    "both": 1,
+    "text": "30 degrees left and right. The beam is 60 degrees wide.",
+    "near": "Look for minus 3 dB."
+   },
+   "goal": "Find the edge of the beam, 3 dB down.",
+   "after": "On the other side it’s the same, so the **beamwidth** is 2 × 30 = 60 degrees. Straight back, you read 24 dB: that’s the **front-to-back ratio**."
+  },
+  {
+   "t": "pool",
+   "q": "E9B01",
+   "why": "The curve crosses −3 dB about 25 degrees to each side. Together, 50 degrees."
+  },
+  {
+   "t": "pool",
+   "q": "E9B02",
+   "why": "Straight back, the small lobe reaches −18 dB."
+  },
+  {
+   "t": "pool",
+   "q": "E9B03",
+   "why": "At 90 degrees, the curve is at −14 dB."
+  }
+ ]
+}

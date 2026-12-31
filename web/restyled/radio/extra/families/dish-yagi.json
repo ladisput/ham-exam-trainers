@@ -1,0 +1,109 @@
+{
+ "id": "dish-yagi",
+ "exam": "extra",
+ "title": "Dishes, crossed Yagis and parasitic elements",
+ "idea": "A dish gets its gain from size in wavelengths. A Yagi gets its beam from phase, and phase comes from element length.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Fact",
+    "Answer"
+   ],
+   [
+    "Dish, frequency doubled",
+    "+6 dB"
+   ],
+   [
+    "Circular from two Yagis",
+    "Perpendicular on one boom, fed 90 degrees apart"
+   ],
+   [
+    "Yagi driven element",
+    "About 1/2 wavelength"
+   ],
+   [
+    "Longer or shorter parasitic elements",
+    "Control the phase shift"
+   ],
+   [
+    "Two-element Yagi",
+    "Reflector, for higher gain"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-dish-yagi",
+  "config": {
+   "presets": [
+    {
+     "q": "E9D01",
+     "tab": "dish"
+    },
+    {
+     "q": "E9D02",
+     "tab": "cir"
+    },
+    {
+     "q": "E9D05",
+     "tab": "ygi"
+    },
+    {
+     "q": "E9D12",
+     "tab": "ygi",
+     "pct": -5
+    },
+    {
+     "q": "E9D11",
+     "tab": "ygi",
+     "pct": 1,
+     "sp": 0.2
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Reflector",
+   "how": "Longer than resonance. Sits behind; the beam points away from it."
+  },
+  {
+   "term": "Director",
+   "how": "Shorter than resonance. Sits in front; the beam points toward it."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E9D01",
+   "wrong": "3 dB",
+   "why": "Double is 3 dB for one dimension. A dish grows in two, so 4 times, 6 dB."
+  },
+  {
+   "q": "E9D02",
+   "wrong": "Stack two Yagis to form an array with the respective elements in parallel planes fed 90 degrees out of phase",
+   "why": "Parallel elements stay linear. They have to be perpendicular."
+  },
+  {
+   "q": "E9D05",
+   "wrong": "234 divided by frequency in MHz",
+   "why": "That gives a quarter wave in feet."
+  },
+  {
+   "q": "E9D05",
+   "wrong": "1/4 wavelength",
+   "why": "A quarter wave is a ground-mounted vertical. A Yagi element is a half wave."
+  },
+  {
+   "q": "E9D11",
+   "wrong": "Lower SWR",
+   "why": "The match can be fixed separately. The reflector is chosen for gain."
+  }
+ ],
+ "questions": [
+  "E9D01",
+  "E9D02",
+  "E9D05",
+  "E9D11",
+  "E9D12"
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "id": "gates",
+ "minutes": 7,
+ "recap": [
+  "A truth table lists every input with its output.",
+  "OR: 1 if any input is 1. NAND: 0 only if all inputs are 1.",
+  "Exclusive NOR: 0 if exactly one input is 1.",
+  "Positive logic: high voltage is a 1."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Yes or no",
+   "p": [
+    "A **gate** looks at its inputs and gives one answer, 1 or 0. Write down what it does for every combination, and you have its **truth table**."
+   ],
+   "scene": "xgate",
+   "cfg": {
+    "g": "or"
+   },
+   "goal": "Fill in the whole table.",
+   "after": "An **OR** gate says 1 as soon as **any** input is 1."
+  },
+  {
+   "t": "pool",
+   "q": "E7A10",
+   "why": "A list of inputs with the output for each."
+  },
+  {
+   "t": "pool",
+   "q": "E7A08",
+   "why": "A 1 if any input is 1."
+  },
+  {
+   "t": "play",
+   "h": "N turns it around",
+   "p": [
+    "Put an N in front, and the answer is flipped. AND wants both, so **NAND** is the opposite."
+   ],
+   "scene": "xgate",
+   "cfg": {
+    "g": "nand"
+   },
+   "goal": "Fill in this one too.",
+   "after": "Three times 1, and a single 0, when **all** inputs are 1."
+  },
+  {
+   "t": "pool",
+   "q": "E7A07",
+   "why": "A 0 only if all inputs are 1."
+  },
+  {
+   "t": "say",
+   "h": "Only one, please",
+   "p": [
+    "**Exclusive OR** wants exactly one 1. Not none, not both. Add the N, and it’s flipped again: **exclusive NOR** gives a 0 when exactly one input is 1."
+   ],
+   "table": [
+    [
+     "A",
+     "B",
+     "XOR",
+     "XNOR",
+     ""
+    ],
+    [
+     "0",
+     "0",
+     "0",
+     "1",
+     ""
+    ],
+    [
+     "0",
+     "1",
+     "1",
+     "0",
+     ""
+    ],
+    [
+     "1",
+     "0",
+     "1",
+     "0",
+     ""
+    ],
+    [
+     "1",
+     "1",
+     "0",
+     "1",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7A09",
+   "why": "A 0 if one, and only one, input is 1."
+  },
+  {
+   "t": "say",
+   "h": "High or low",
+   "p": [
+    "In most circuits, a high voltage means 1 and a low one means 0. That’s called **positive logic**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7A11",
+   "why": "High is 1, low is 0."
+  }
+ ]
+}

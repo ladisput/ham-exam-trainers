@@ -1,0 +1,144 @@
+{
+ "id": "strong-signals",
+ "exam": "extra",
+ "title": "Phase noise, roofing filters and preselectors",
+ "idea": "A strong signal can hurt you even off your frequency. Each stage of the receiver has its own weakness, and its own cure.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Problem",
+    "Name or cure"
+   ],
+   [
+    "Out-of-band signal",
+    "Preselector"
+   ],
+   [
+    "Strong signal nearby",
+    "Roofing filter"
+   ],
+   [
+    "Overlapping neighbor",
+    "IF shift"
+   ],
+   [
+    "Noisy oscillator plus strong signal",
+    "Reciprocal mixing"
+   ],
+   [
+    "Image response",
+    "High IF"
+   ],
+   [
+    "SDR overload",
+    "Input above the reference voltage"
+   ],
+   [
+    "Two FM signals",
+    "Capture effect"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-strong-signals",
+  "config": {
+   "presets": [
+    {
+     "q": "E4C13",
+     "tab": "pn",
+     "pn": 8,
+     "off": 4
+    },
+    {
+     "q": "E4C01",
+     "tab": "pn",
+     "pn": 9,
+     "off": 6
+    },
+    {
+     "q": "E4C02",
+     "tab": "filt",
+     "prob": "out",
+     "fix": "pre"
+    },
+    {
+     "q": "E4D09",
+     "tab": "filt",
+     "prob": "out",
+     "fix": "pre"
+    },
+    {
+     "q": "E4C12",
+     "tab": "filt",
+     "prob": "near",
+     "fix": "roof"
+    },
+    {
+     "q": "E4C14",
+     "tab": "filt",
+     "prob": "adj",
+     "fix": "shift"
+    },
+    {
+     "q": "E4C09",
+     "tab": "img",
+     "ifm": 45
+    },
+    {
+     "q": "E4C08",
+     "tab": "adc",
+     "v": 1.5
+    },
+    {
+     "q": "E4C03",
+     "tab": "fm",
+     "d": 10
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E4C02",
+   "wrong": "A narrow IF filter",
+   "why": "Too late. The strong signal has already overloaded the front end."
+  },
+  {
+   "q": "E4C08",
+   "wrong": "The maximum count value of the analog-to-digital converter",
+   "why": "The count is the result. The limit is a voltage: the reference."
+  },
+  {
+   "q": "E4C13",
+   "wrong": "Two out-of-band signals mixing to generate an in-band spurious signal",
+   "why": "That is intermodulation. Reciprocal mixing needs a noisy oscillator."
+  },
+  {
+   "q": "E4C12",
+   "wrong": "It improves sensitivity by reducing front-end noise",
+   "why": "Its job is strong signals, not weak ones."
+  },
+  {
+   "q": "E4C03",
+   "wrong": "Desensitization",
+   "why": "That is a strong signal nearby. Capture is on the same frequency, in FM."
+  },
+  {
+   "q": "E4C14",
+   "wrong": "To permit listening on a different frequency from the transmitting frequency",
+   "why": "That is RIT or split. IF shift only slides the filter."
+  }
+ ],
+ "questions": [
+  "E4C01",
+  "E4C02",
+  "E4C03",
+  "E4C08",
+  "E4C09",
+  "E4C12",
+  "E4C13",
+  "E4C14",
+  "E4D09"
+ ]
+}

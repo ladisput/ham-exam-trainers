@@ -1,0 +1,113 @@
+{
+ "id": "signal-widths",
+ "minutes": 6,
+ "recap": [
+  "Data has to end where voice begins: 14.150 minus 2.8 is 14.1472 MHz.",
+  "Digital voice and slow-scan TV on HF: no wider than a voice signal, 3 kHz.",
+  "60 meters: 2.8 kHz at most, and Morse at the center of the channel."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Data has an edge too",
+   "p": [
+    "On 20 meters, data belongs below 14.150 MHz. A wide USB data signal reaches up from the dial, just like a voice does. This one is 2.8 kHz wide."
+   ],
+   "scene": "xedge",
+   "cfg": {
+    "edge": 14150,
+    "w": 2.8,
+    "side": "U",
+    "at": "hi",
+    "start": -13,
+    "zone": [
+     "data",
+     "voice"
+    ]
+   },
+   "goal": "Get as close to the voice segment as you can.",
+   "after": "The edge minus the width: 14.150 minus 0.0028 gives **14.1472**."
+  },
+  {
+   "t": "pool",
+   "q": "E1A03",
+   "why": "14.150 MHz minus 2.8 kHz is 14.1472 MHz."
+  },
+  {
+   "t": "solve",
+   "h": "Do one yourself",
+   "q": "A USB data signal is {w} kHz wide. The segment ends at {e} kHz. What is the highest dial setting, in kHz?",
+   "sets": [
+    {
+     "w": 2.8,
+     "e": "7,125",
+     "E": 7125,
+     "ans": 7122.2,
+     "up": 7127.8
+    },
+    {
+     "w": 0.5,
+     "e": "21,200",
+     "E": 21200,
+     "ans": 21199.5,
+     "up": 21200.5
+    },
+    {
+     "w": 2.3,
+     "e": "3,600",
+     "E": 3600,
+     "ans": 3597.7,
+     "up": 3602.3
+    }
+   ],
+   "calc": "E-w",
+   "unit": "kHz",
+   "tol": 1e-05,
+   "hints": [
+    "USB reaches up from the dial.",
+    "Take the width away from the edge.||{e} − {w}"
+   ],
+   "after": "Edge minus width. For LSB at a lower edge, you’d add instead.",
+   "slips": []
+  },
+  {
+   "t": "say",
+   "h": "Pictures and digital voice",
+   "p": [
+    "On HF, a slow-scan TV picture or a digital voice signal may be about as wide as ordinary voice. Nobody gets extra room for being fancy."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1B02",
+   "why": "The same 3 kHz a voice signal takes."
+  },
+  {
+   "t": "say",
+   "h": "Sixty meters is the odd one",
+   "p": [
+    "Government stations have priority on 60 meters. Hams get a few narrow channels there, and since February 2026 a small slice of band as well. Nothing may be wider than **2.8 kHz**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1C01",
+   "why": "2.8 kHz. It’s the tightest limit on HF."
+  },
+  {
+   "t": "play",
+   "h": "Morse in a channel",
+   "p": [
+    "A Morse signal is a thin line. In a channel 2.8 kHz wide, there’s one right place for it."
+   ],
+   "scene": "xsixty",
+   "goal": "Put your Morse signal where the rules want it.",
+   "after": "Dead center. Whoever shares the channel knows exactly where to find you."
+  },
+  {
+   "t": "pool",
+   "q": "E1A06",
+   "why": "The center frequency of the channel."
+  }
+ ]
+}

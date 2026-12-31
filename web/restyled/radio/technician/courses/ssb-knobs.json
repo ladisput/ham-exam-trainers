@@ -1,0 +1,97 @@
+{
+ "id": "ssb-knobs",
+ "minutes": 8,
+ "recap": [
+  "RIT, also called the clarifier, fixes a voice that sounds too high or too low, without moving your transmit frequency.",
+  "For SSB, a 2400 Hz filter gives the best signal-to-noise ratio.",
+  "Too much microphone gain distorts SSB audio.",
+  "An RF power amplifier raises output power. Its mode switch must match your mode."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Fix the cartoon voice",
+   "p": [
+    "You called CQ, and someone answers a little off your frequency. RIT stands for receiver incremental tuning. Some radios call it the clarifier."
+   ],
+   "scene": "rit",
+   "goal": "Shift your receiver until the voice sounds natural.",
+   "after": "SSB has no carrier to lock onto, so being off by a tiny bit changes the pitch. **RIT** moves only your receiver. You keep sending where you were."
+  },
+  {
+   "t": "pool",
+   "q": "T4B06",
+   "why": "RIT or clarifier. Turning the main dial would move your transmitter too, and then you'd chase each other."
+  },
+  {
+   "t": "play",
+   "h": "Choose the right window",
+   "p": [
+    "A receiver's **filter** decides how wide a slice of the band you hear."
+   ],
+   "scene": "filt",
+   "goal": "Pick the filter that suits a voice.",
+   "after": "Wide enough for the whole voice and no wider. Extra width only lets in noise."
+  },
+  {
+   "t": "pool",
+   "q": "T4B10",
+   "why": "An SSB voice needs about 2400 Hz."
+  },
+  {
+   "t": "pool",
+   "q": "T4B08",
+   "why": "Match the filter to the mode, and you hear less noise and less of the neighbors."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Which filter would you choose for Morse code?",
+   "a": [
+    "500 Hz",
+    "2400 Hz",
+    "5000 Hz"
+   ],
+   "c": 0,
+   "why": "Morse is only about 150 Hz wide. A narrow filter makes everything around it disappear."
+  },
+  {
+   "t": "say",
+   "h": "Easy on the microphone gain",
+   "p": [
+    "**Mic gain** sets how strongly your voice drives the transmitter. A bit more can help. Too much and the signal is pushed past its limits, so your voice comes out rough.",
+    "It also spreads out and bothers the people beside you."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T4B01",
+   "why": "Distorted audio. It doesn't move your frequency."
+  },
+  {
+   "t": "say",
+   "h": "More power",
+   "p": [
+    "If your radio's 50 watts aren't enough, you can add an **RF power amplifier** between the radio and the antenna."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7A10",
+   "why": "An amplifier goes on the output."
+  },
+  {
+   "t": "say",
+   "h": "One switch to remember",
+   "p": [
+    "Many VHF amplifiers have a switch marked **SSB** and **CW-FM**. SSB needs a faithful copy of every rise and fall. FM and Morse don't, so the amp can run in a more efficient way.",
+    "Set it for the mode you're using. It doesn't change the mode itself."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7A09",
+   "why": "It sets up the amplifier for the mode. Your radio still decides what the mode is."
+  }
+ ]
+}

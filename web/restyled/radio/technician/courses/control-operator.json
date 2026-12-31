@@ -1,0 +1,115 @@
+{
+ "id": "control-operator",
+ "minutes": 8,
+ "recap": [
+  "Every transmission has a control operator. There are no exceptions.",
+  "The station's licensee chooses who that is.",
+  "The control operator's license decides which frequencies are allowed.",
+  "If the licensee and the control operator are different people, both are responsible."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Friends come over",
+   "p": [
+    "You have a Technician license and a radio on your desk. Two people visit.",
+    "**Sam** has an Amateur Extra license, the highest class. **Riley** has no license, but would love to try the radio.",
+    "Who is allowed to run your station, and who gets in trouble if something goes wrong?"
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Who is in charge?",
+   "p": [
+    "Tap a name to put that person in charge of your station."
+   ],
+   "scene": "who",
+   "goal": "Put each person in charge and see what changes.",
+   "after": "The desk, the radio and the antenna never changed. Only the person in charge did, and that person's license decided what the station could do."
+  },
+  {
+   "t": "say",
+   "h": "The control operator",
+   "p": [
+    "The rules have a name for the person in charge: the **control operator**. It is a licensed ham, chosen by the owner of the station's license, who answers for what goes out on the air.",
+    "It isn't always the person talking. Riley can talk into your microphone while **you** are the control operator."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1E11",
+   "why": "Look for two things: chosen by the licensee, and responsible for transmissions. Just being the one who speaks isn't enough."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "A repeater runs by itself on a mountaintop all night with nobody in the building. Does it need a control operator?",
+   "a": [
+    "No, it is automatic",
+    "Yes, always"
+   ],
+   "c": 1,
+   "why": "Automatic only means nobody has to be sitting at the controls. Somebody is still the control operator."
+  },
+  {
+   "t": "pool",
+   "q": "T1E01",
+   "why": "Never. Repeaters, club stations and robots all have one."
+  },
+  {
+   "t": "pool",
+   "q": "T1E03",
+   "why": "It's the licensee's station, so the licensee chooses."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "Sam is the control operator at your station, with your permission. Can Sam use a frequency that is only open to Extra class?",
+   "a": [
+    "Yes, because Sam holds an Extra license",
+    "No, because the station belongs to a Technician"
+   ],
+   "c": 0,
+   "why": "The control operator's license is what counts, not whose name is on the station."
+  },
+  {
+   "t": "pool",
+   "q": "T1E04",
+   "why": "The control operator's class, not the best license in the room."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "Now you visit Sam, who has an Extra station. Sam goes out for groceries and leaves you in charge. Can you use the Extra-only frequencies?",
+   "a": [
+    "Yes, it's an Extra station",
+    "No, you are the control operator now"
+   ],
+   "c": 1,
+   "why": "With Sam gone, you are in charge, so your Technician limits apply."
+  },
+  {
+   "t": "pool",
+   "q": "T1E06",
+   "why": "At no time. It doesn't matter who owns the station or who said it was fine. The one exception is an emergency, and the question sets that aside."
+  },
+  {
+   "t": "pool",
+   "q": "T1E07",
+   "why": "Two names, two people responsible: the one running it and the one whose license it is."
+  },
+  {
+   "t": "say",
+   "h": "Where control happens",
+   "p": [
+    "The place where the control operator does the job is the **control point**. Usually that's the chair in front of the radio.",
+    "If you run your home station from a laptop in a hotel, the control point is the hotel."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1E05",
+   "why": "It follows the person in control, not the antenna or the radio."
+  }
+ ]
+}

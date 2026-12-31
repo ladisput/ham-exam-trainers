@@ -1,0 +1,134 @@
+{
+ "id": "impedance",
+ "minutes": 8,
+ "recap": [
+  "Impedance is voltage ÷ current. Its inverse is admittance.",
+  "Turns ratio = the square root of the impedance ratio.",
+  "600 to 50 ohms takes 3.5 to 1.",
+  "Transformers, pi networks and pieces of line can all match."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "One number for everything",
+   "p": [
+    "A real circuit has resistance and reactance at the same time. **Impedance** rolls them into one number. Its letter is **Z**. It's voltage divided by current, like Ohm's Law, but for AC."
+   ],
+   "formula": "Z = {E|I}"
+  },
+  {
+   "t": "pool",
+   "q": "G5A08",
+   "why": "Voltage ÷ current. The exam also offers it upside down."
+  },
+  {
+   "t": "say",
+   "h": "And upside down",
+   "p": [
+    "Turn it over and you have **admittance**, which says how *easily* current flows. That's all you need to know about it."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5A07",
+   "why": "Admittance is 1 ÷ impedance."
+  },
+  {
+   "t": "say",
+   "h": "Why matching matters",
+   "p": [
+    "Your radio is built for a 50 ohm load. If the load is something else, some power comes back instead of going out. A transformer can fix that, because it changes voltage **and** current, so it also changes the impedance."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Match an antenna",
+   "p": [
+    "This antenna has an impedance of 600 ohms. The coax wants 50."
+   ],
+   "scene": "matchz",
+   "goal": "Choose a turns ratio that makes the antenna look like 50 ohms.",
+   "after": "About **3.5 to 1**. The impedance ratio is 12 to 1, but you don't need 12 to 1 turns, since voltage and current each change by 3.5."
+  },
+  {
+   "t": "work",
+   "h": "Where 3.5 comes from",
+   "p": [
+    "600 ohms to 50 ohms."
+   ],
+   "lines": [
+    [
+     "The impedance ratio.",
+     "{600|50} = 12"
+    ],
+    [
+     "The turns ratio is its square root.",
+     "√{12} = 3.46"
+    ],
+    [
+     "Round it.",
+     "about 3.5 to 1"
+    ]
+   ],
+   "after": "The answer 12 to 1 is on the exam, waiting for people who forget the square root."
+  },
+  {
+   "t": "pool",
+   "q": "G5C07",
+   "why": "600 ÷ 50 is 12, and the square root of 12 is about 3.5."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "What turns ratio matches {Z} ohms to 50 ohms? Answer with the first number: something to 1.",
+   "sets": [
+    {
+     "Z": 450,
+     "ans": 3,
+     "s": 9
+    },
+    {
+     "Z": 200,
+     "ans": 2,
+     "s": 4
+    },
+    {
+     "Z": 800,
+     "ans": 4,
+     "s": 16
+    }
+   ],
+   "calc": "sqrt(Z/50)",
+   "unit": "to 1",
+   "hints": [
+    "Divide the two impedances.",
+    "||{{Z}|50}",
+    "Then take the square root."
+   ],
+   "after": "Divide, then take the square root.",
+   "slips": [
+    [
+     "s",
+     "That's the impedance ratio. The turns ratio is its square root."
+    ]
+   ]
+  },
+  {
+   "t": "say",
+   "h": "Other ways to match",
+   "p": [
+    "A **pi network** is a coil and two capacitors arranged like the Greek letter π. Even the right **length of transmission line** can do it. They all do the same job: each side sees the impedance it wants."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5A10",
+   "why": "All three can match."
+  },
+  {
+   "t": "pool",
+   "q": "G7C03",
+   "why": "It gives the transmitter and the feed line the impedance they want."
+  }
+ ]
+}

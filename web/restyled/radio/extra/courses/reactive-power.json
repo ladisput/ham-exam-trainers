@@ -1,0 +1,106 @@
+{
+ "id": "reactive-power",
+ "minutes": 6,
+ "recap": [
+  "Reactive power goes back and forth. It’s stored and returned, not used up.",
+  "Voltage and current are 90 degrees apart.",
+  "Real power: only the resistance counts."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Borrow it, give it back",
+   "p": [
+    "Power is voltage times current at every moment. When both are positive or both are negative, energy flows in. When they disagree, it flows back out."
+   ],
+   "scene": "xwatt",
+   "goal": "Find the phase angle where no power is used at all.",
+   "after": "At **90 degrees**, everything that goes in comes back out. The field of a coil or capacitor stores it for a moment."
+  },
+  {
+   "t": "pool",
+   "q": "E5D03",
+   "why": "90 degrees out of phase."
+  },
+  {
+   "t": "pool",
+   "q": "E5D09",
+   "why": "Stored in the field, then returned. None of it turns to heat."
+  },
+  {
+   "t": "pool",
+   "q": "E5D12",
+   "why": "Wattless and nonproductive. The current is real, but it does no work."
+  },
+  {
+   "t": "work",
+   "h": "Only the resistor counts",
+   "p": [
+    "A 100 ohm resistor is in series with 100 ohms of inductive reactance. The current is 1 ampere."
+   ],
+   "lines": [
+    [
+     "The coil uses no real power.",
+     "0 watts"
+    ],
+    [
+     "The resistor: current squared times resistance.",
+     "1^{2} × 100 = 100 watts"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E5D11",
+   "why": "100 watts, all of it in the resistor. The coil is there to confuse you."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "A {R} ohm resistor is in series with {X} ohms of reactance. The current is {I} amps. How much real power is used, in watts?",
+   "sets": [
+    {
+     "R": 50,
+     "X": 80,
+     "I": 2,
+     "ans": 200,
+     "s": 520,
+     "n": 100
+    },
+    {
+     "R": 25,
+     "X": 60,
+     "I": 4,
+     "ans": 400,
+     "s": 1360,
+     "n": 100
+    },
+    {
+     "R": 10,
+     "X": 30,
+     "I": 5,
+     "ans": 250,
+     "s": 1000,
+     "n": 50
+    }
+   ],
+   "calc": "I*I*R",
+   "unit": "watts",
+   "hints": [
+    "Leave out the reactance.",
+    "||{I}² × {R}"
+   ],
+   "slips": [
+    [
+     "s",
+     "You counted the reactance too. It uses no real power."
+    ],
+    [
+     "n",
+     "Square the current first."
+    ]
+   ],
+   "after": "Current squared times resistance. The reactance never matters for real power."
+  }
+ ]
+}

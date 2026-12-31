@@ -1,0 +1,101 @@
+{
+ "id": "emission-limits",
+ "exam": "extra",
+ "title": "Spurious emissions and amplifier certification",
+ "idea": "A spurious emission is energy your message does not need. The rules cap how strong it may be, how wide low-band FM may spread, and which amplifiers may be sold.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "What",
+    "Limit"
+   ],
+   [
+    "Spurs below 30 MHz",
+    "43 dB below the fundamental"
+   ],
+   [
+    "FM or PM below 29.0 MHz",
+    "Modulation index 1.0"
+   ],
+   [
+    "Uncertified amplifier for sale",
+    "Only if a ham built or modified it for an amateur station"
+   ],
+   [
+    "Certification test power",
+    "1500 W or full output, whichever is less"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-emission-limits",
+  "config": {
+   "presets": [
+    {
+     "q": "E1B01",
+     "tab": "sp",
+     "wh": "out",
+     "lv": -30
+    },
+    {
+     "q": "E1C10",
+     "tab": "sp",
+     "lv": -43
+    },
+    {
+     "q": "E1C09",
+     "tab": "fm",
+     "dev": 3,
+     "af": 3
+    },
+    {
+     "q": "E1F03",
+     "tab": "am",
+     "part": "sell",
+     "ham": true
+    },
+    {
+     "q": "E1F11",
+     "tab": "am",
+     "part": "test",
+     "full": 2000
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E1B01",
+   "wrong": "Any transmitted signal that unintentionally interferes with another licensed radio station and whose levels exceed 40 dB below the fundamental power level",
+   "why": "Interference is not the test. Spurious means outside the necessary bandwidth and removable."
+  },
+  {
+   "q": "E1C10",
+   "wrong": "- 53 dB",
+   "why": "Cleaner than required. The limit is 43 dB down."
+  },
+  {
+   "q": "E1C09",
+   "wrong": "3.0",
+   "why": "Far too wide for the bands below 29 MHz."
+  },
+  {
+   "q": "E1F03",
+   "wrong": "The equipment dealer assembled it from a kit",
+   "why": "The dealer is not a ham building it for an amateur station."
+  },
+  {
+   "q": "E1F11",
+   "wrong": "It must exhibit a gain of less than 23 dB when driven by 10 watts or less",
+   "why": "Gain is a decoy. The standard named here is spurious emissions."
+  }
+ ],
+ "questions": [
+  "E1B01",
+  "E1C09",
+  "E1C10",
+  "E1F03",
+  "E1F11"
+ ]
+}

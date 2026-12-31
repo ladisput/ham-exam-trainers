@@ -1,0 +1,96 @@
+{
+ "id": "hf-long-haul",
+ "minutes": 8,
+ "recap": [
+  "A lower takeoff angle makes each hop longer.",
+  "When the band dies after dark, go lower in frequency.",
+  "160 meters needs darkness along the whole path.",
+  "Long path: mostly 40 and 20 meters.",
+  "VOACAP predicts. Reporting networks tell you what’s true right now."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Aim low",
+   "p": [],
+   "scene": "xhopa",
+   "goal": "Make the hop as long as it can be.",
+   "after": "The **lower** the angle, the longer the hop. Fewer hops means fewer losses on the way."
+  },
+  {
+   "t": "pool",
+   "q": "E3B07",
+   "why": "Lower angle, longer hop."
+  },
+  {
+   "t": "play",
+   "h": "Sunset is coming",
+   "p": [
+    "You’re talking to a friend in Japan at 4 p.m. on 15 meters. As it gets dark, the highest frequency the sky can bend, the **MUF**, drops."
+   ],
+   "scene": "xmufd",
+   "goal": "Keep the contact going until 9 p.m.",
+   "after": "When the MUF falls below you, move to a **lower** band."
+  },
+  {
+   "t": "pool",
+   "q": "E3A06",
+   "why": "Go down in frequency. A higher angle or a wider beam won’t help."
+  },
+  {
+   "t": "play",
+   "h": "The night band",
+   "p": [
+    "160 meters has the opposite problem. In daylight the D region swallows it."
+   ],
+   "scene": "xdark",
+   "goal": "Find an hour when the whole path from New York to London is dark.",
+   "after": "One stretch of sunlight is enough to kill it. **All** of the path has to be dark."
+  },
+  {
+   "t": "pool",
+   "q": "E3B05",
+   "why": "Entirely in darkness."
+  },
+  {
+   "t": "say",
+   "h": "The other way around",
+   "p": [
+    "Sometimes the signal arrives from behind, the long way around the world. That happens most on two bands. They sit in the middle: low enough to bend well, and high enough to get past the D region."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E3B06",
+   "why": "40 and 20 meters."
+  },
+  {
+   "t": "say",
+   "h": "Ask a computer, or ask the band",
+   "p": [
+    "**VOACAP** is a program that predicts HF paths. It tells you what’s likely. To see what’s really happening, look at the reporting networks. Thousands of receivers listen for Morse and digital signals and post who they hear."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Why does nobody report voice contacts automatically?",
+   "a": [
+    "Voice is too weak.",
+    "A computer can’t easily pick a call sign out of speech."
+   ],
+   "c": 1,
+   "why": "Morse and digital signals are easy for software to read."
+  },
+  {
+   "t": "pool",
+   "q": "E3C11",
+   "why": "HF propagation."
+  },
+  {
+   "t": "pool",
+   "q": "E3C09",
+   "why": "Digital and Morse signals."
+  }
+ ]
+}

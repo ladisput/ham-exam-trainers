@@ -1,0 +1,56 @@
+{
+ "id": "two-verticals",
+ "minutes": 8,
+ "recap": [
+  "¼ wave apart, 90 degrees: cardioid.",
+  "½ wave apart, in phase: figure-eight broadside. Out of phase: figure-eight along the row."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Make a heart",
+   "p": [
+    "Two verticals get the same signal, but one of them a bit later. In some directions, their waves arrive together. In others, they cancel."
+   ],
+   "scene": "xphase",
+   "cfg": {
+    "goal": "c"
+   },
+   "goal": "Make a heart-shaped pattern.",
+   "after": "A heart is called a **cardioid**. Strong in front, silent behind."
+  },
+  {
+   "t": "pool",
+   "q": "E9C02",
+   "why": "A cardioid."
+  },
+  {
+   "t": "pool",
+   "q": "E9E11",
+   "why": "They control the pattern. Swap the phasing, and you turn the beam without a rotator."
+  },
+  {
+   "t": "play",
+   "h": "Across or along?",
+   "p": [
+    "Now half a wavelength apart. In phase, the waves add up **across** the row. Along the row, one wave is half a cycle late, and they cancel."
+   ],
+   "scene": "xphase",
+   "cfg": {
+    "goal": "b"
+   },
+   "goal": "Shine across the row.",
+   "after": "**Broadside**: across the row. **End-fire**: along the row."
+  },
+  {
+   "t": "pool",
+   "q": "E9C03",
+   "why": "In phase: broadside, across the axis."
+  },
+  {
+   "t": "pool",
+   "q": "E9C01",
+   "why": "Out of phase: along the axis. Exactly the opposite."
+  }
+ ]
+}

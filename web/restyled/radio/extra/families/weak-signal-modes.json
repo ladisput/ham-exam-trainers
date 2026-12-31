@@ -1,0 +1,170 @@
+{
+ "id": "weak-signal-modes",
+ "exam": "extra",
+ "title": "WSJT-X modes: pick the right one",
+ "idea": "Each WSJT-X mode is built for one kind of path. They all take turns by the clock, so your computer has to have the right time.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Clue",
+    "Mode"
+   ],
+   [
+    "Meteor scatter",
+    "MSK144"
+   ],
+   [
+    "EME (moonbounce)",
+    "Q65"
+   ],
+   [
+    "Averages several receive cycles",
+    "Q65"
+   ],
+   [
+    "65 audio tones, very low signal-to-noise",
+    "JT65"
+   ],
+   [
+    "15-second cycle",
+    "FT8"
+   ],
+   [
+    "Four-tone, continuous phase",
+    "FT4"
+   ],
+   [
+    "Beacon only, no chat",
+    "WSPR"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-weak-signal-modes",
+  "config": {
+   "presets": [
+    {
+     "q": "E2D01",
+     "tab": "mode",
+     "m": "msk",
+     "snr": -5
+    },
+    {
+     "q": "E2D03",
+     "tab": "mode",
+     "m": "q65",
+     "snr": -26
+    },
+    {
+     "q": "E2E07",
+     "tab": "mode",
+     "m": "q65",
+     "snr": -26
+    },
+    {
+     "q": "E2D05",
+     "tab": "mode",
+     "m": "jt65",
+     "snr": -24
+    },
+    {
+     "q": "E2D09",
+     "tab": "mode",
+     "m": "jt65"
+    },
+    {
+     "q": "E2E03",
+     "tab": "mode",
+     "m": "ft4"
+    },
+    {
+     "q": "E2E04",
+     "tab": "mode",
+     "m": "fst4"
+    },
+    {
+     "q": "E2E05",
+     "tab": "mode",
+     "m": "wspr",
+     "snr": -30
+    },
+    {
+     "q": "E2E06",
+     "tab": "clock"
+    },
+    {
+     "q": "E2E02",
+     "tab": "clock",
+     "off": 6
+    },
+    {
+     "q": "E2D06",
+     "tab": "clock",
+     "job": "eme"
+    },
+    {
+     "q": "E2D02",
+     "tab": "test",
+     "con": true
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "MSK144",
+   "how": "Fast. Catches a short, strong ping off a meteor trail."
+  },
+  {
+   "term": "Q65",
+   "how": "Patient. Averages a faint signal from the Moon."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E2D05",
+   "wrong": "Symbol rate is 65 baud",
+   "why": "The 65 counts tones, not baud and not hertz."
+  },
+  {
+   "q": "E2E06",
+   "wrong": "8 seconds",
+   "why": "The 8 in FT8 is its number of tones. The cycle is 15 seconds."
+  },
+  {
+   "q": "E2E03",
+   "wrong": "Four transmit/receive cycles per minute",
+   "why": "That happens to describe FT8. The 4 in FT4 is the number of tones."
+  },
+  {
+   "q": "E2D03",
+   "wrong": "MSK144",
+   "why": "That one is for meteors: fast bursts, not faint steady echoes."
+  },
+  {
+   "q": "E2D02",
+   "wrong": "Serial number",
+   "why": "Common in other contests, but the VHF exchange is the grid square."
+  },
+  {
+   "q": "E2E02",
+   "wrong": "Sync-pulse timing",
+   "why": "The timing comes from each computer clock, not from the signal."
+  }
+ ],
+ "questions": [
+  "E2D01",
+  "E2D02",
+  "E2D03",
+  "E2D05",
+  "E2D06",
+  "E2D09",
+  "E2E02",
+  "E2E03",
+  "E2E04",
+  "E2E05",
+  "E2E06",
+  "E2E07"
+ ]
+}

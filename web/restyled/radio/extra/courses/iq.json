@@ -1,0 +1,43 @@
+{
+ "id": "iq",
+ "minutes": 7,
+ "recap": [
+  "Quadrature: two copies, 90 degrees apart.",
+  "A Hilbert-transform filter makes the 90 degree shift for SSB.",
+  "An adaptive filter learns the noise and removes it."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Two copies, one shifted",
+   "p": [
+    "Making SSB with a crystal filter means building a sideband and cutting it off. Software has a neater way. It makes two copies of the signal, shifts one, and adds them. One sideband adds up. The other…"
+   ],
+   "scene": "xiq",
+   "goal": "Make the lower sideband disappear.",
+   "after": "90 degrees apart is called **quadrature**. The filter that shifts everything by 90 degrees is the **Hilbert transform**."
+  },
+  {
+   "t": "pool",
+   "q": "E7F04",
+   "why": "In quadrature. That means 90 degrees apart."
+  },
+  {
+   "t": "pool",
+   "q": "E7F03",
+   "why": "A Hilbert-transform filter."
+  },
+  {
+   "t": "say",
+   "h": "A filter that learns",
+   "p": [
+    "Noise is random. Speech repeats itself from one moment to the next. An **adaptive** filter keeps changing itself to keep what repeats, and it drops the rest. That’s the noise reduction button on your radio."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7F02",
+   "why": "An adaptive filter. The Hilbert filter is for making SSB."
+  }
+ ]
+}

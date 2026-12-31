@@ -1,0 +1,52 @@
+{
+ "id": "smith-map",
+ "minutes": 8,
+ "recap": [
+  "Circles: constant resistance. Arcs: constant reactance.",
+  "The only straight line is the resistance axis. The big outer circle is the reactance axis."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Round, but harmless",
+   "p": [
+    "In 1939, the engineer Phillip Smith bent the whole world of impedances into one circle. It looks scary, but it’s only a map. **Circles** tell you the resistance, and **arcs** tell you the reactance."
+   ],
+   "scene": "xsmith",
+   "goal": "Go to 50 + j50 ohms.",
+   "after": "Every impedance has exactly one place. 50 ohms is right in the center."
+  },
+  {
+   "t": "pool",
+   "q": "E9G02",
+   "why": "Resistance circles and reactance arcs."
+  },
+  {
+   "t": "pool",
+   "q": "E9G04",
+   "why": "Resistance and reactance."
+  },
+  {
+   "t": "pool",
+   "q": "E9G10",
+   "why": "Points with the same reactance."
+  },
+  {
+   "t": "say",
+   "h": "The two edges of the map",
+   "p": [
+    "Look at the chart from the exam. There’s only one straight line, from left to right. No reactance there, only **resistance**. All the arcs end at the big outer circle, and that’s where you read the **reactance**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9G07",
+   "why": "The resistance axis."
+  },
+  {
+   "t": "pool",
+   "q": "E9G06",
+   "why": "The reactance axis. All the arcs end there."
+  }
+ ]
+}

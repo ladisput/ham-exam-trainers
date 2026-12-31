@@ -1,0 +1,98 @@
+{
+ "id": "which-sideband",
+ "minutes": 8,
+ "recap": [
+  "SSB sends one sideband. The carrier and the other sideband are suppressed.",
+  "14 MHz and up: USB. 160, 75 and 40 meters: LSB.",
+  "The choice is custom, not law."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The voice of HF",
+   "p": [
+    "Nearly all voice on HF is **single sideband**, or SSB. It takes less room than AM or FM, and it puts all your power into your voice."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "See what gets thrown away",
+   "p": [
+    "An AM voice signal has a steady carrier in the middle and two sidebands. The sidebands are mirror images of each other."
+   ],
+   "scene": "sideband",
+   "goal": "Remove everything you do not need.",
+   "after": "What's left is one sideband. The carrier and the other sideband are **suppressed**, which means removed before the signal goes out."
+  },
+  {
+   "t": "pool",
+   "q": "G2A05",
+   "why": "SSB is the standard for voice on HF."
+  },
+  {
+   "t": "pool",
+   "q": "G2A07",
+   "why": "One sideband goes out. The carrier and the other one are both suppressed."
+  },
+  {
+   "t": "pool",
+   "q": "G2A06",
+   "why": "Half the width, and no power wasted on a carrier."
+  },
+  {
+   "t": "play",
+   "h": "Pick the wrong one and see",
+   "p": [
+    "You can keep the upper sideband (USB) or the lower one (LSB). Both stations have to choose the same."
+   ],
+   "scene": "flipsb",
+   "goal": "Make the other station understandable on all four bands.",
+   "after": "Low bands use the lower sideband. High bands use the upper one."
+  },
+  {
+   "t": "say",
+   "h": "One line to remember",
+   "p": [
+    "**14 MHz and up: upper.** That covers 20, 17, 15, 12 and 10 meters, and SSB on VHF and UHF too.",
+    "**160, 75 and 40 meters: lower.** (75 meters is what people call the voice part of 80.)"
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2A01",
+   "why": "14 MHz and up: upper."
+  },
+  {
+   "t": "pool",
+   "q": "G2A02",
+   "why": "The low bands use the lower one."
+  },
+  {
+   "t": "pool",
+   "q": "G2A03",
+   "why": "VHF and UHF are far above 14 MHz: upper."
+  },
+  {
+   "t": "pool",
+   "q": "G2A04",
+   "why": "17 and 12 meters are 18 and 24.9 MHz. Both are above 14: upper."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Why lower sideband on the low bands?",
+   "a": [
+    "The FCC requires it",
+    "It works better there",
+    "Everyone got used to it"
+   ],
+   "c": 2,
+   "why": "The usual story is that it goes back to how early SSB radios were built. Today it's only a habit, but a useful one, because everybody knows what to expect."
+  },
+  {
+   "t": "pool",
+   "q": "G2A09",
+   "why": "It's custom. Neither sideband is more efficient, and the rules don't choose for you."
+  }
+ ]
+}

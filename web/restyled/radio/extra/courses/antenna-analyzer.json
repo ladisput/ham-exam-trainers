@@ -1,0 +1,49 @@
+{
+ "id": "antenna-analyzer",
+ "minutes": 7,
+ "recap": [
+  "An antenna analyzer computes SWR and impedance by itself.",
+  "It also measures velocity factor, cable length and tuned circuits."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "No more running back and forth",
+   "p": [
+    "An analyzer sends out a few milliwatts, looks at what comes back, and does the math. No transmitter needed, no guessing."
+   ],
+   "scene": "xsweep",
+   "goal": "Find the resonant frequency of this antenna.",
+   "after": "Zero reactance and the lowest SWR. Want it lower? Make the wire a little longer."
+  },
+  {
+   "t": "pool",
+   "q": "E4A07",
+   "why": "It works out SWR and impedance automatically."
+  },
+  {
+   "t": "say",
+   "h": "Not only for antennas",
+   "p": [
+    "Leave the far end of a cable open and sweep the frequency. At certain frequencies the cable looks like a short circuit, and that tells you its electrical length. Compare it with the tape measure, and you have the velocity factor."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4A11",
+   "why": "All of them."
+  },
+  {
+   "t": "say",
+   "h": "Three ways to measure SWR",
+   "p": [
+    "A directional wattmeter compares forward and reflected power. An analyzer and a network analyzer compute it. All get you there."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4A08",
+   "why": "All of them."
+  }
+ ]
+}

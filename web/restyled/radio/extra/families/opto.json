@@ -1,0 +1,143 @@
+{
+ "id": "opto",
+ "exam": "extra",
+ "title": "Light and semiconductors",
+ "idea": "Light can make a voltage, lower a resistance, or carry a signal across a gap with no wire.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Device",
+    "What light does"
+   ],
+   [
+    "Photovoltaic cell",
+    "Frees electrons: about 0.5 V per silicon cell"
+   ],
+   [
+    "Photoconductor",
+    "Lowers its resistance"
+   ],
+   [
+    "Optoisolator",
+    "LED signals a phototransistor, no electrical connection"
+   ],
+   [
+    "Shaft encoder",
+    "A patterned wheel interrupts it"
+   ],
+   [
+    "Solid-state relay",
+    "Semiconductors do a relay's job"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-opto",
+  "config": {
+   "presets": [
+    {
+     "q": "E6F01",
+     "tab": "pv",
+     "li": 60
+    },
+    {
+     "q": "E6F04",
+     "tab": "pv",
+     "li": 80
+    },
+    {
+     "q": "E6F11",
+     "tab": "pv",
+     "li": 100
+    },
+    {
+     "q": "E6F10",
+     "tab": "pv",
+     "li": 100
+    },
+    {
+     "q": "E6F09",
+     "tab": "pv",
+     "look": "eff"
+    },
+    {
+     "q": "E6F02",
+     "tab": "pc",
+     "li": 80
+    },
+    {
+     "q": "E6F06",
+     "tab": "pc",
+     "li": 50
+    },
+    {
+     "q": "E6F03",
+     "tab": "iso",
+     "k": "iso"
+    },
+    {
+     "q": "E6F08",
+     "tab": "iso",
+     "k": "iso",
+     "fault": true
+    },
+    {
+     "q": "E6F07",
+     "tab": "iso",
+     "k": "ssr"
+    },
+    {
+     "q": "E6F05",
+     "tab": "enc",
+     "a": 140
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E6F01",
+   "wrong": "Photons",
+   "why": "Photons are the light. Electrons absorb it."
+  },
+  {
+   "q": "E6F02",
+   "wrong": "Resistance increases",
+   "why": "More light, more carriers, less resistance."
+  },
+  {
+   "q": "E6F04",
+   "wrong": "The conversion of voltage to current when exposed to light",
+   "why": "The energy comes from the light, not from a voltage."
+  },
+  {
+   "q": "E6F07",
+   "wrong": "A relay that uses transistors to drive the relay coil",
+   "why": "A solid-state relay has no coil."
+  },
+  {
+   "q": "E6F08",
+   "wrong": "Optoisolators provide a low-impedance link between a control circuit and a power circuit",
+   "why": "The point is to have no electrical link at all."
+  },
+  {
+   "q": "E6F11",
+   "wrong": "0.7 volts",
+   "why": "That is a silicon diode's forward drop. The cell gives about 0.5 V."
+  }
+ ],
+ "questions": [
+  "E6F01",
+  "E6F02",
+  "E6F03",
+  "E6F04",
+  "E6F05",
+  "E6F06",
+  "E6F07",
+  "E6F08",
+  "E6F09",
+  "E6F10",
+  "E6F11"
+ ]
+}

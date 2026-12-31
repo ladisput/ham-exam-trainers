@@ -1,0 +1,56 @@
+{
+ "id": "lightning",
+ "minutes": 5,
+ "recap": [
+  "Arrestors go where the feed lines enter the building.",
+  "The lightning ground belongs outside.",
+  "Bond all ground rods together with all other grounds.",
+  "Don't use soldered joints. A strike melts them."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Stop it at the door",
+   "p": [
+    "Lightning strikes your antenna. A **lightning arrestor** sends it to ground."
+   ],
+   "scene": "zap",
+   "goal": "Choose the right place for the arrestor.",
+   "after": "**Where the feed lines enter the building**, with the ground system **outside**. The strike should never come in."
+  },
+  {
+   "t": "pool",
+   "q": "G0B13",
+   "why": "At the entrance, before it's inside."
+  },
+  {
+   "t": "pool",
+   "q": "G0B04",
+   "why": "Outside the building."
+  },
+  {
+   "t": "say",
+   "h": "One ground, not several",
+   "p": [
+    "During a strike, two separate ground rods can be thousands of volts apart. So all ground rods must be **bonded together**, including the one for your house's electricity."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G0B11",
+   "why": "Bonded together with all the other grounds. And keep the bends gentle, not square."
+  },
+  {
+   "t": "say",
+   "h": "No solder here",
+   "p": [
+    "A strike is so hot that **solder melts** at once. Use clamps or welded connections."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4C07",
+   "why": "The heat would destroy the joint."
+  }
+ ]
+}

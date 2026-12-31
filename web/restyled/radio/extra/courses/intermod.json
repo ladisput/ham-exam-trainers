@@ -1,0 +1,84 @@
+{
+ "id": "intermod",
+ "minutes": 8,
+ "recap": [
+  "Intermodulation comes from anything nonlinear.",
+  "Third-order products, 2A − B and 2B − A, land right inside the band.",
+  "Third-order intercept: where signal and product would be equally strong."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "One plus one is four",
+   "p": [
+    "Two strong signals meet in an overloaded amplifier. It bends them, and new ones are born. Most land far away. But two of them stay close."
+   ],
+   "scene": "ximd",
+   "goal": "Move signal B until a product lands on your DX station.",
+   "after": "Two times one minus the other: 2 + 1 = 3, so these are **third-order** products. The odd orders are the nasty ones."
+  },
+  {
+   "t": "pool",
+   "q": "E4D08",
+   "why": "Something nonlinear."
+  },
+  {
+   "t": "pool",
+   "q": "E4D11",
+   "why": "Two signals in your band make odd-order products in your band."
+  },
+  {
+   "t": "play",
+   "h": "Where the lines cross",
+   "p": [
+    "Turn both signals up by 1 dB, and the product rises by 3 dB. It catches up quickly."
+   ],
+   "scene": "xip3",
+   "goal": "Find the level where signal and product would be equal.",
+   "after": "No receiver survives +40 dBm. That’s 10 watts! The lines are only extended to where they **would** cross. The higher the number, the better the receiver."
+  },
+  {
+   "t": "pool",
+   "q": "E4D10",
+   "why": "Two signals of 40 dBm would make a product as strong as themselves, in theory."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "Two signals: A is {a} kHz above the band edge, B is {b} kHz above it. Where’s the product 2A − B, in kHz above the edge?",
+   "sets": [
+    {
+     "a": 20,
+     "b": 35,
+     "ans": 5,
+     "s": 50
+    },
+    {
+     "a": 30,
+     "b": 22,
+     "ans": 38,
+     "s": 14
+    },
+    {
+     "a": 50,
+     "b": 80,
+     "ans": 20,
+     "s": 110
+    }
+   ],
+   "calc": "2*a-b",
+   "unit": "kHz",
+   "hints": [
+    "It’s as far below A as B is above it.",
+    "||2 × {a} − {b}"
+   ],
+   "slips": [
+    [
+     "s",
+     "That’s the other one, 2B − A."
+    ]
+   ],
+   "after": "A mirror image: A sits in the middle."
+  }
+ ]
+}

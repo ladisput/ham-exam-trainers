@@ -1,0 +1,96 @@
+{
+ "id": "wave-shapes",
+ "minutes": 8,
+ "recap": [
+  "A square wave is a sine wave plus its odd harmonics. Fourier analysis shows it.",
+  "A true-RMS meter is right for every waveform.",
+  "Unprocessed SSB voice: PEP is about 2.5 times the average. It depends on your speech."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Build it from sines",
+   "p": [
+    "Start with one sine wave. Add another at three times the frequency, but smaller. Then five times, seven times…"
+   ],
+   "scene": "xfour",
+   "goal": "Turn a sine wave into a square wave.",
+   "after": "Only the **odd** harmonics are in there. Taking a wave apart like this is called **Fourier analysis**."
+  },
+  {
+   "t": "pool",
+   "q": "E8A01",
+   "why": "Fourier analysis."
+  },
+  {
+   "t": "play",
+   "h": "The meter that assumes too much",
+   "p": [
+    "A cheap meter measures the average and multiplies by 1.11. That’s right for a sine wave, and for nothing else."
+   ],
+   "scene": "xrms",
+   "goal": "Find the waveform that fools the simple meter the most.",
+   "after": "A **true-RMS** meter really calculates the heating effect, whatever the shape."
+  },
+  {
+   "t": "pool",
+   "q": "E8A05",
+   "why": "It’s right for sine waves and for everything else."
+  },
+  {
+   "t": "play",
+   "h": "A voice is mostly quiet",
+   "p": [
+    "An SSB transmitter only makes power when you speak, and most of the time you speak softly. The peak is one thing, the average is another."
+   ],
+   "scene": "xpep",
+   "goal": "Bring peak and average closer together, below 1.6 to 1.",
+   "after": "Without a processor, it’s about **2.5 to 1**."
+  },
+  {
+   "t": "pool",
+   "q": "E8A06",
+   "why": "About 2.5 to 1."
+  },
+  {
+   "t": "pool",
+   "q": "E8A07",
+   "why": "The way you speak."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "You run {p} watts PEP with an unprocessed voice. About how many watts is the average?",
+   "sets": [
+    {
+     "p": 100,
+     "ans": 40,
+     "s": 250
+    },
+    {
+     "p": 1500,
+     "ans": 600,
+     "s": 3750
+    },
+    {
+     "p": 500,
+     "ans": 200,
+     "s": 1250
+    }
+   ],
+   "calc": "p/2.5",
+   "unit": "watts",
+   "hints": [
+    "The peak is 2.5 times the average.",
+    "||{{p}|2.5}"
+   ],
+   "slips": [
+    [
+     "s",
+     "The average has to be less than the peak."
+    ]
+   ],
+   "after": "This matters for your power supply, and for RF safety."
+  }
+ ]
+}

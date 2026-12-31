@@ -1,0 +1,133 @@
+{
+ "id": "capacitors-inductors",
+ "minutes": 9,
+ "recap": [
+  "A capacitor is two conductors with an insulator between. It stores energy in an electric field. Unit: farad.",
+  "An inductor is a coil of wire. It stores energy in a magnetic field. Unit: henry."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Store some electricity",
+   "p": [
+    "These two metal plates don't touch. There is an insulator between them."
+   ],
+   "scene": "capfill",
+   "goal": "Charge the plates from the battery, then connect the lamp.",
+   "after": "For a moment the lamp ran on stored energy. The part that stored it is a **capacitor**."
+  },
+  {
+   "t": "say",
+   "h": "Where was the energy?",
+   "p": [
+    "It was in the gap. Plus charge on one plate, minus on the other, and an invisible pull between them called an **electric field**.",
+    "The ability to store energy this way is **capacitance**, and it's measured in **farads**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6A05",
+   "why": "Conductor, insulator, conductor. That's a capacitor."
+  },
+  {
+   "t": "pool",
+   "q": "T6A04",
+   "why": "Electric field: capacitor."
+  },
+  {
+   "t": "pool",
+   "q": "T5C01",
+   "why": "**Capacit**or, **capacit**ance."
+  },
+  {
+   "t": "pool",
+   "q": "T5C02",
+   "why": "Farads, after Michael Faraday."
+  },
+  {
+   "t": "play",
+   "h": "Now a coil",
+   "p": [
+    "Nothing but wire, wound round and round."
+   ],
+   "scene": "coil",
+   "goal": "Turn up the current.",
+   "after": "Any wire with current in it has a magnetic field. Wind it into a coil and the fields add up. This part is an **inductor**."
+  },
+  {
+   "t": "say",
+   "h": "The mirror image",
+   "p": [
+    "An inductor stores its energy in that **magnetic field**. The ability is called **inductance**, and it's measured in **henrys**.",
+    "If you ever made an electromagnet with a nail and some wire, you made an inductor."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6A07",
+   "why": "A coil of wire."
+  },
+  {
+   "t": "play",
+   "h": "Sort the two",
+   "p": [],
+   "scene": "sort",
+   "goal": "Put each clue with its part.",
+   "after": "Two short lists. Capacitor: plates, electric, farad. Inductor: coil, magnetic, henry.",
+   "cfg": {
+    "hint": "Plates and electric fields go together. Coils and magnets go together.",
+    "bins": [
+     [
+      "c",
+      "Capacitor"
+     ],
+     [
+      "l",
+      "Inductor"
+     ]
+    ],
+    "items": [
+     [
+      "Magnetic field",
+      "l"
+     ],
+     [
+      "Two plates",
+      "c"
+     ],
+     [
+      "Henry",
+      "l"
+     ],
+     [
+      "Farad",
+      "c"
+     ],
+     [
+      "Coil of wire",
+      "l"
+     ],
+     [
+      "Electric field",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T6A06",
+   "why": "Magnetic field: inductor."
+  },
+  {
+   "t": "pool",
+   "q": "T5C03",
+   "why": "Stores energy in a magnetic field: inductance."
+  },
+  {
+   "t": "pool",
+   "q": "T5C04",
+   "why": "Henrys, after Joseph Henry. The farad is for capacitors."
+  }
+ ]
+}

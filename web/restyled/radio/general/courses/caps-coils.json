@@ -1,0 +1,163 @@
+{
+ "id": "caps-coils",
+ "minutes": 8,
+ "recap": [
+  "Resistors and coils add in series.",
+  "Capacitors add in parallel.",
+  "The other way around, use product over sum.",
+  "Equal parts that shrink: divide by how many."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Which way makes it bigger?",
+   "p": [
+    "Two equal capacitors. Wire them both ways."
+   ],
+   "scene": "comb",
+   "goal": "Make the total capacitance bigger.",
+   "after": "In **parallel**, the plates act like one bigger set of plates. In series, the gaps add up, and you end up with less.",
+   "cfg": {
+    "part": "C"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G5C13",
+   "why": "A second capacitor, in parallel."
+  },
+  {
+   "t": "play",
+   "h": "Now try coils",
+   "p": [],
+   "scene": "comb",
+   "goal": "Make the total inductance bigger.",
+   "after": "In **series**, it's just more turns of wire. Coils behave like resistors. Capacitors are the odd ones out.",
+   "cfg": {
+    "part": "L"
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G5C14",
+   "why": "A second inductor, in series."
+  },
+  {
+   "t": "say",
+   "h": "One table for everything",
+   "p": [
+    "There are only two recipes: plain adding, and the parallel resistor formula."
+   ],
+   "table": [
+    [
+     "Resistors",
+     "",
+     "series adds"
+    ],
+    [
+     "Inductors",
+     "",
+     "series adds"
+    ],
+    [
+     "Capacitors",
+     "",
+     "parallel adds"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5C11",
+   "why": "Coils in series add: 20 + 50 = 70."
+  },
+  {
+   "t": "say",
+   "h": "Several of the same",
+   "p": [
+    "When they shrink and they're all **equal**, just divide by how many there are. Two 10s make 5, and three 10s make 3.3."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5C10",
+   "why": "Coils in parallel shrink: 10 ÷ 3 = 3.3 millihenries. Watch the unit."
+  },
+  {
+   "t": "pool",
+   "q": "G5C09",
+   "why": "Capacitors in series shrink: 100 ÷ 3 = 33.3."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "A {A} microfarad and a {B} microfarad capacitor are in **series**. What is the total?",
+   "sets": [
+    {
+     "A": 30,
+     "B": 60,
+     "ans": 20,
+     "s": 90
+    },
+    {
+     "A": 10,
+     "B": 40,
+     "ans": 8,
+     "s": 50
+    },
+    {
+     "A": 20,
+     "B": 80,
+     "ans": 16,
+     "s": 100
+    }
+   ],
+   "calc": "A*B/(A+B)",
+   "unit": "microfarads",
+   "hints": [
+    "Capacitors in series shrink. Use product over sum.",
+    "||{{A} × {B}|{A} + {B}}"
+   ],
+   "after": "Less than the smaller one.",
+   "slips": [
+    [
+     "s",
+     "Adding is for capacitors in parallel. In series they shrink."
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G5C12",
+   "why": "1,000 ÷ 70 is 14.3."
+  },
+  {
+   "t": "work",
+   "h": "Mixed units",
+   "p": [
+    "Two 5.0 nanofarad capacitors and one 750 picofarad capacitor, in parallel."
+   ],
+   "lines": [
+    [
+     "Parallel capacitors add. First, use one unit.",
+     "750 pF = 0.750 nF"
+    ],
+    [
+     "Add.",
+     "5.0 + 5.0 + 0.750 = 10.750 nF"
+    ]
+   ],
+   "brush": {
+    "h": "Nano, pico, micro?",
+    "p": [
+     "Each step is 1,000. 1 microfarad = 1,000 nanofarads. 1 nanofarad = 1,000 picofarads."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G5C08",
+   "why": "0.750 is the 750 picofarads, changed to nanofarads."
+  }
+ ]
+}

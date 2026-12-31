@@ -1,0 +1,134 @@
+{
+ "id": "noise-hunt",
+ "exam": "extra",
+ "title": "Finding the source of interference",
+ "idea": "Look at the pattern to name the source. Then the cure usually goes on the leads of the thing making the noise.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Clue",
+    "Answer"
+   ],
+   [
+    "Carriers at regular intervals",
+    "Switch-mode power supply"
+   ],
+   [
+    "Unstable signals at specific frequencies",
+    "Computer network equipment"
+   ],
+   [
+    "Roaring or buzzing that comes and goes",
+    "Arcing thermostat, doorbell transformer, lighted sign"
+   ],
+   [
+    "Car charging noise",
+    "Ferrite chokes on the leads"
+   ],
+   [
+    "AC motor",
+    "Brute-force AC-line filter"
+   ],
+   [
+    "AM stations mixing",
+    "Corroded metal joints"
+   ],
+   [
+    "Same current on every wire",
+    "Common mode"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-noise-hunt",
+  "config": {
+   "presets": [
+    {
+     "q": "E4E12",
+     "tab": "look",
+     "src": "smps"
+    },
+    {
+     "q": "E4E06",
+     "tab": "look",
+     "src": "net"
+    },
+    {
+     "q": "E4E10",
+     "tab": "look",
+     "src": "arc"
+    },
+    {
+     "q": "E4E04",
+     "tab": "cure",
+     "what": "car",
+     "fix": "choke"
+    },
+    {
+     "q": "E4E05",
+     "tab": "cure",
+     "what": "motor",
+     "fix": "line"
+    },
+    {
+     "q": "E4E08",
+     "tab": "cable",
+     "cur": "cm"
+    },
+    {
+     "q": "E4E07",
+     "tab": "cable",
+     "cur": "cm",
+     "sh": true
+    },
+    {
+     "q": "E4E11",
+     "tab": "bolt"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E4E04",
+   "wrong": "By installing filter capacitors in series with the alternator leads",
+   "why": "A series capacitor blocks DC, so the battery would never charge."
+  },
+  {
+   "q": "E4E05",
+   "wrong": "A bypass capacitor in series with the motor’s field winding",
+   "why": "A bypass goes across something, never in series with it."
+  },
+  {
+   "q": "E4E08",
+   "wrong": "Differential-mode current",
+   "why": "Differential current goes out on one wire and back on another."
+  },
+  {
+   "q": "E4E12",
+   "wrong": "Electric fences",
+   "why": "A fence makes a pop every second or so, not a comb of carriers."
+  },
+  {
+   "q": "E4E11",
+   "wrong": "Your station receiver IF amplifier stage is overloaded",
+   "why": "The mixing happens outside, at the rusty joint."
+  },
+  {
+   "q": "E4E06",
+   "wrong": "A clicking noise at intervals of a few seconds",
+   "why": "That sounds like an electric fence."
+  }
+ ],
+ "questions": [
+  "E4E04",
+  "E4E05",
+  "E4E06",
+  "E4E07",
+  "E4E08",
+  "E4E10",
+  "E4E11",
+  "E4E12"
+ ]
+}

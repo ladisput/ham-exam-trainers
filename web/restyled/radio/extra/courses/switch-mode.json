@@ -1,0 +1,104 @@
+{
+ "id": "switch-mode",
+ "minutes": 7,
+ "recap": [
+  "A switchmode regulator changes the duty cycle of its pulses.",
+  "High switching frequency means small transformers and filters.",
+  "Inverter: DC to AC.",
+  "Battery time = amp-hours divided by average current."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Open and shut",
+   "p": [
+    "Instead of burning off the extra voltage, a **switchmode** regulator chops it up. On half of the time gives half of the voltage, once a filter has smoothed it."
+   ],
+   "scene": "xbuck",
+   "goal": "Make 5 volts out of 12.",
+   "after": "The **duty cycle** sets the voltage. Hardly anything gets hot."
+  },
+  {
+   "t": "pool",
+   "q": "E7D02",
+   "why": "It varies the duty cycle of pulses that go into a filter."
+  },
+  {
+   "t": "play",
+   "h": "Why your charger got so small",
+   "p": [
+    "A transformer moves a little energy in every cycle. At 60 cycles per second, it has to be big. At 100,000, it can be tiny."
+   ],
+   "scene": "xtrafo",
+   "goal": "Shrink the transformer below 100 grams.",
+   "after": "Same power, but the parts are far **smaller**, so the supply is lighter and cheaper."
+  },
+  {
+   "t": "pool",
+   "q": "E7D10",
+   "why": "High frequency, so smaller transformers and filters."
+  },
+  {
+   "t": "say",
+   "h": "From the roof to the outlet",
+   "p": [
+    "Solar panels and batteries give DC, and your house runs on AC. An **inverter** turns one into the other."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7D11",
+   "why": "DC to AC."
+  },
+  {
+   "t": "solve",
+   "h": "How long will it last?",
+   "q": "Your battery has {A} amp-hours. The station draws {I} amps on average. How many hours does it run?",
+   "sets": [
+    {
+     "A": 100,
+     "I": 5,
+     "ans": 20,
+     "s": 0.05,
+     "n": 500
+    },
+    {
+     "A": 20,
+     "I": 2.5,
+     "ans": 8,
+     "s": 0.125,
+     "n": 50
+    },
+    {
+     "A": 9,
+     "I": 0.6,
+     "ans": 15,
+     "s": 0.067,
+     "n": 5.4
+    }
+   ],
+   "calc": "A/I",
+   "unit": "hours",
+   "hints": [
+    "Amp-hours divided by amps leaves hours.",
+    "||{{A}|{I}}"
+   ],
+   "slips": [
+    [
+     "s",
+     "Upside down."
+    ],
+    [
+     "n",
+     "Divide, don’t multiply."
+    ]
+   ],
+   "after": "Capacity divided by average current."
+  },
+  {
+   "t": "pool",
+   "q": "E7D09",
+   "why": "Amp-hours divided by average current."
+  }
+ ]
+}

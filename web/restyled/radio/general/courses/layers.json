@@ -1,0 +1,74 @@
+{
+ "id": "layers",
+ "minutes": 6,
+ "recap": [
+  "From the ground up: D, E, F1, F2.",
+  "F2 is the highest, so its hops are the longest.",
+  "One hop: about 1,200 miles by E, about 2,500 by F2."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "A mirror made by the sun",
+   "p": [
+    "High above us, sunlight knocks electrons loose from the air. The result is the **ionosphere**, and it bends HF signals back to Earth.",
+    "It has layers, called regions. From the ground up they are **D, E, F1 and F2**. The letters go up as you do."
+   ],
+   "brush": {
+    "h": "Why doesn't VHF do this?",
+    "p": [
+     "The higher the frequency, the less the ionosphere bends it. VHF and UHF usually go straight through into space, which is why they're mostly for local contacts."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G3C01",
+   "why": "D is the lowest. Read the alphabet from the ground up."
+  },
+  {
+   "t": "play",
+   "h": "One bounce, how far?",
+   "p": [
+    "Your friend is 2,200 miles away. Choose the region your signal bends in, and the angle it leaves your antenna."
+   ],
+   "scene": "hop",
+   "goal": "Land the signal on your friend in one hop.",
+   "after": "Only F2 gets there. It's the highest, so the bounce comes down farthest away. A low angle stretches it as far as it goes."
+  },
+  {
+   "t": "pool",
+   "q": "G3C03",
+   "why": "Height is everything. A higher ceiling gives a longer bounce."
+  },
+  {
+   "t": "say",
+   "h": "Two distances to know",
+   "p": [
+    "These are the longest single hops you can normally count on. To go farther, the signal bounces off the ground and goes up again."
+   ],
+   "table": [
+    [
+     "E region",
+     "",
+     "1,200 miles"
+    ],
+    [
+     "F2 region",
+     "",
+     "2,500 miles"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3B09",
+   "why": "2,500 miles is the big one, for the highest region."
+  },
+  {
+   "t": "pool",
+   "q": "G3B10",
+   "why": "E is lower, so its hop is about half: 1,200 miles."
+  }
+ ]
+}

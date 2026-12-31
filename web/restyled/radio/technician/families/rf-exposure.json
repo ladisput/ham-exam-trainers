@@ -1,0 +1,226 @@
+{
+ "id": "rf-exposure",
+ "exam": "technician",
+ "title": "RF exposure",
+ "idea": "RF is non-ionizing: it heats, it doesn't damage DNA. How much you get depends on frequency, power, distance and the antenna pattern, averaged over how much of the time you transmit. The station licensee answers for it.",
+ "core": {
+  "type": "list",
+  "items": [
+   [
+    "What RF is",
+    "Non-ionizing radiation. Not enough energy to cause chemical changes in cells or damage DNA"
+   ],
+   [
+    "Lowest exposure limit (of 3.5, 50, 440, 1296 MHz)",
+    "50 MHz. The body absorbs more RF at some frequencies than others"
+   ],
+   [
+    "What sets exposure",
+    "Frequency and power, distance, and the antenna's radiation pattern"
+   ],
+   [
+    "Duty cycle",
+    "The percentage of time you're transmitting. It affects the average exposure"
+   ],
+   [
+    "Duty cycle from 100% to 50%",
+    "Allowed power density doubles"
+   ],
+   [
+    "Check compliance by",
+    "Calculation (OET Bulletin 65 or computer modeling) or measurement with calibrated equipment"
+   ],
+   [
+    "Stay in compliance",
+    "Re-evaluate whenever the transmitter or antenna system changes"
+   ],
+   [
+    "Reduce exposure",
+    "Relocate antennas"
+   ],
+   [
+    "Touch an antenna while transmitting",
+    "RF burn to skin"
+   ],
+   [
+    "Responsible",
+    "The station licensee"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "rf-dose",
+  "config": {
+   "presets": [
+    {
+     "q": "T0C01",
+     "tab": "kind",
+     "src": "rf",
+     "focus": "ion"
+    },
+    {
+     "q": "T0C02",
+     "tab": "band",
+     "f": 50,
+     "focus": "low"
+    },
+    {
+     "q": "T0C03",
+     "tab": "duty",
+     "dc": 50,
+     "focus": "x2"
+    },
+    {
+     "q": "T0C04",
+     "tab": "near",
+     "pat": "beam",
+     "focus": "fac"
+    },
+    {
+     "q": "T0C05",
+     "tab": "band",
+     "f": 146,
+     "focus": "abs"
+    },
+    {
+     "q": "T0C06",
+     "tab": "near",
+     "focus": "eval"
+    },
+    {
+     "q": "T0C07",
+     "tab": "near",
+     "touch": true,
+     "focus": "burn"
+    },
+    {
+     "q": "T0C08",
+     "tab": "near",
+     "pat": "beam",
+     "move": true,
+     "focus": "move"
+    },
+    {
+     "q": "T0C09",
+     "tab": "near",
+     "focus": "re"
+    },
+    {
+     "q": "T0C10",
+     "tab": "duty",
+     "dc": 50,
+     "focus": "avg"
+    },
+    {
+     "q": "T0C11",
+     "tab": "duty",
+     "dc": 40,
+     "focus": "def"
+    },
+    {
+     "q": "T0C12",
+     "tab": "kind",
+     "src": "gamma",
+     "focus": "dna"
+    },
+    {
+     "q": "T0C13",
+     "tab": "near",
+     "focus": "lic"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Non-ionizing (RF)",
+   "how": "Not enough energy to change cells or damage DNA."
+  },
+  {
+   "term": "Ionizing (radioactivity)",
+   "how": "Gamma and alpha radiation. Not what radio signals are."
+  }
+ ],
+ "traps": [
+  {
+   "q": "T0C01",
+   "wrong": "Ionizing radiation",
+   "why": "Radio signals are non-ionizing radiation."
+  },
+  {
+   "q": "T0C02",
+   "wrong": "1296 MHz",
+   "why": "Higher frequency doesn't mean a stricter limit. Of these, 50 MHz has the lowest."
+  },
+  {
+   "q": "T0C03",
+   "wrong": "It decreases by 50 percent",
+   "why": "Halving the duty cycle doubles the allowable power density. It doesn't cut it."
+  },
+  {
+   "q": "T0C04",
+   "wrong": "Distance from the antenna to a person",
+   "why": "Distance matters, but so do frequency, power and the radiation pattern. It's all of them."
+  },
+  {
+   "q": "T0C05",
+   "wrong": "Lower frequency RF fields have more energy than higher frequency fields",
+   "why": "It's not about energy per frequency. The body absorbs more RF at some frequencies than others."
+  },
+  {
+   "q": "T0C06",
+   "wrong": "By measurement of field strength using calibrated equipment",
+   "why": "Measurement works, but so do both kinds of calculation. Any of them is acceptable."
+  },
+  {
+   "q": "T0C07",
+   "wrong": "Electrocution",
+   "why": "The hazard is an RF burn to the skin."
+  },
+  {
+   "q": "T0C08",
+   "wrong": "Relocate the transmitter",
+   "why": "Moving the transmitter doesn't help. Moving the antennas does."
+  },
+  {
+   "q": "T0C09",
+   "wrong": "By making sure your antennas have low SWR",
+   "why": "Low SWR isn't RF safety. Re-evaluate whenever the transmitter or antenna system changes."
+  },
+  {
+   "q": "T0C10",
+   "wrong": "It affects the peak exposure to radiation",
+   "why": "Duty cycle affects the average exposure, not the peak."
+  },
+  {
+   "q": "T0C11",
+   "wrong": "The percentage of time that a transmitter is not transmitting",
+   "why": "Duty cycle is the time spent transmitting, not the time off."
+  },
+  {
+   "q": "T0C12",
+   "wrong": "RF radiation is perfectly safe",
+   "why": "RF isn't perfectly safe. It just can't change cells or damage DNA the way ionizing radiation can."
+  },
+  {
+   "q": "T0C13",
+   "wrong": "The FCC",
+   "why": "Not the FCC. The station licensee is responsible."
+  }
+ ],
+ "questions": [
+  "T0C01",
+  "T0C02",
+  "T0C03",
+  "T0C04",
+  "T0C05",
+  "T0C06",
+  "T0C07",
+  "T0C08",
+  "T0C09",
+  "T0C10",
+  "T0C11",
+  "T0C12",
+  "T0C13"
+ ]
+}

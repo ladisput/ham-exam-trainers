@@ -1,0 +1,108 @@
+{
+ "id": "satellites-1",
+ "minutes": 7,
+ "recap": [
+  "A Technician can use ham satellites and talk to the Space Station.",
+  "If you may transmit on the uplink frequency, you may use the satellite.",
+  "U/V mode: up on UHF (70 cm), down on VHF (2 m).",
+  "LEO is low Earth orbit, about 100 minutes per lap. A space station is any ham station above 50 km."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "How powerful a radio do you need to reach a satellite?",
+   "a": [
+    "Thousands of watts",
+    "A handheld can do it"
+   ],
+   "c": 1,
+   "why": "Overhead, a satellite may be only a few hundred miles away with nothing in between. People do it from their driveways with 5 watts and a small beam."
+  },
+  {
+   "t": "say",
+   "h": "Hams in space",
+   "p": [
+    "Ham radio operators have been launching satellites since **1961**. Dozens are up there now. Most act like a repeater that happens to be in orbit.",
+    "The International Space Station has a ham radio too, and the crew sometimes picks up the microphone."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1B02",
+   "why": "Technician or higher. NASA doesn't need to approve you."
+  },
+  {
+   "t": "pool",
+   "q": "T1E02",
+   "why": "If you may transmit on the uplink, you may use the bird. No special certificate."
+  },
+  {
+   "t": "play",
+   "h": "Up and down",
+   "p": [
+    "The way up is the **uplink**. The way down is the **downlink**."
+   ],
+   "scene": "path",
+   "goal": "Send your voice through a satellite.",
+   "after": "It went up on 70 centimeters and came down on 2 meters. Two bands, so that you can hear yourself come back while you talk.",
+   "cfg": {
+    "btn": "Talk",
+    "routes": [
+     {
+      "name": "",
+      "nodes": [
+       [
+        "ht",
+        "You|435 MHz"
+       ],
+       [
+        "sat",
+        "Satellite"
+       ],
+       [
+        "ht",
+        "Friend|145 MHz"
+       ]
+      ],
+      "note": "Up on UHF, down on VHF. Hams write that as U/V."
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T8B08",
+   "why": "First letter up, second letter down. U is UHF, 70 cm. V is VHF, 2 meters."
+  },
+  {
+   "t": "say",
+   "h": "Here and gone",
+   "p": [
+    "Most are in **low Earth orbit**, LEO. They circle the planet in around 100 minutes, so each pass gives you ten or fifteen minutes before it sets."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8B10",
+   "why": "Low **Earth** orbit. The L-E-O never stands for energy or elevation."
+  },
+  {
+   "t": "pool",
+   "q": "T8B04",
+   "why": "FM for the easy ones, SSB and CW for the more serious ones, and data as well."
+  },
+  {
+   "t": "say",
+   "h": "Where does space begin?",
+   "p": [
+    "For the FCC's ham rules, it's **50 km** up, about 31 miles. Any amateur station above that is a **space station**, whether or not anybody's in it."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1A07",
+   "why": "It has to be an **amateur** station, more than 50 km up."
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "phased-verticals",
+ "exam": "extra",
+ "title": "Phased verticals",
+ "idea": "Two antennas add in some directions and cancel in others. Spacing and phase decide which.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Spacing",
+    "Phase",
+    "Pattern"
+   ],
+   [
+    "1/2 wavelength",
+    "In phase",
+    "Figure-eight broadside"
+   ],
+   [
+    "1/2 wavelength",
+    "180 degrees",
+    "Figure-eight along the axis"
+   ],
+   [
+    "1/4 wavelength",
+    "90 degrees",
+    "Cardioid"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-phased-verticals",
+  "config": {
+   "presets": [
+    {
+     "q": "E9C03",
+     "sp": 0.5,
+     "ph": 0
+    },
+    {
+     "q": "E9C01",
+     "sp": 0.5,
+     "ph": 180
+    },
+    {
+     "q": "E9C02",
+     "sp": 0.25,
+     "ph": 90
+    },
+    {
+     "q": "E9E11",
+     "sp": 0.375,
+     "ph": 120
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E9C01",
+   "wrong": "A figure-eight broadside to the axis of the array",
+   "why": "Broadside needs them in phase. At 180 degrees the two cancel there."
+  },
+  {
+   "q": "E9C03",
+   "wrong": "A figure-eight end-fire along the axis of the array",
+   "why": "End-fire needs 180 degrees. In phase means broadside."
+  },
+  {
+   "q": "E9C02",
+   "wrong": "A figure-eight broadside to the axis of the array",
+   "why": "The quarter and 90 pair is one-sided: a cardioid."
+  },
+  {
+   "q": "E9E11",
+   "wrong": "To create a low-angle radiation pattern",
+   "why": "Phasing can do many things to a pattern. The general purpose is to control it."
+  }
+ ],
+ "questions": [
+  "E9C01",
+  "E9C02",
+  "E9C03",
+  "E9E11"
+ ]
+}

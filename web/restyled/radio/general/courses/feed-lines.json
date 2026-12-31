@@ -1,0 +1,58 @@
+{
+ "id": "feed-lines",
+ "minutes": 6,
+ "recap": [
+  "Parallel line impedance depends on wire spacing and radius.",
+  "Window line is about 450 ohms.",
+  "Coax loss increases with frequency.",
+  "Loss is given in dB per 100 feet."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Coax and its older cousin",
+   "p": [
+    "**Coax** is one wire inside another. **Parallel** line is two wires, side by side, held apart by spacers. It's clumsier to install, but it loses very little power.",
+    "Every line has a **characteristic impedance**, a number in ohms that comes from its shape."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Design your own line",
+   "p": [],
+   "scene": "zline",
+   "goal": "Make a line of about 450 ohms.",
+   "after": "Only the **distance** between the wires and their **radius** count. The length does nothing, and neither does the frequency."
+  },
+  {
+   "t": "pool",
+   "q": "G9A01",
+   "why": "Spacing and radius. Not length, not frequency."
+  },
+  {
+   "t": "pool",
+   "q": "G9A03",
+   "why": "The common kind, with windows cut in the plastic, is about 450 ohms. Coax is 50 or 75."
+  },
+  {
+   "t": "play",
+   "h": "What does the coax keep for itself?",
+   "p": [
+    "100 watts go into 100 feet of thin coax."
+   ],
+   "scene": "coaxf",
+   "goal": "Raise the frequency until half of your power is gone.",
+   "after": "Loss **increases with frequency**. The same cable that's fine on 40 meters can be a poor choice on 70 cm."
+  },
+  {
+   "t": "pool",
+   "q": "G9A05",
+   "why": "Higher frequency, more loss."
+  },
+  {
+   "t": "pool",
+   "q": "G9A06",
+   "why": "Loss is in decibels, and cable is compared per 100 feet."
+  }
+ ]
+}

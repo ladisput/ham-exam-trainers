@@ -1,0 +1,58 @@
+{
+ "id": "skip-zone",
+ "minutes": 6,
+ "recap": [
+  "The skip zone is past the ground wave and short of the skywave.",
+  "Scatter leaks a small part of the signal into it.",
+  "Scatter sounds weak, fluttery and distorted, because it comes by many paths."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Drive away from your station",
+   "p": [
+    "Close by, your signal travels along the ground. Far away, it comes down from the sky."
+   ],
+   "scene": "skipz",
+   "goal": "Find a place where neither one reaches.",
+   "after": "This gap is the **skip zone**. It's too far for the ground wave and too close for the skywave."
+  },
+  {
+   "t": "say",
+   "h": "Something still leaks in",
+   "p": [
+    "Sometimes you can hear a station when you're in its skip zone. A little of the signal hits rough patches in the ionosphere or on the ground, and sprays in all directions. Some of it lands on you. That's **scatter**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3C09",
+   "why": "Scatter is what fills in the skip zone."
+  },
+  {
+   "t": "pool",
+   "q": "G3C08",
+   "why": "Most of the power goes on its way. Only a small part scatters toward you."
+  },
+  {
+   "t": "play",
+   "h": "Many small paths",
+   "p": [
+    "Scattered signals reach you by several routes, each a slightly different length."
+   ],
+   "scene": "scat",
+   "goal": "Add paths until the voice is ruined.",
+   "after": "The copies arrive a little out of step and trip over each other. The voice **flutters** and sounds distorted."
+  },
+  {
+   "t": "pool",
+   "q": "G3C07",
+   "why": "Several paths at once, all slightly out of step."
+  },
+  {
+   "t": "pool",
+   "q": "G3C06",
+   "why": "Flutter is the giveaway."
+  }
+ ]
+}

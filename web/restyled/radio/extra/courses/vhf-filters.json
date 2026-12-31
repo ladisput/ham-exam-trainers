@@ -1,0 +1,37 @@
+{
+ "id": "vhf-filters",
+ "minutes": 5,
+ "recap": [
+  "Helical filters: band-pass or notch in VHF and UHF radios.",
+  "Cavity filters: the duplexer of a 2 meter repeater."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "A coil in a box",
+   "p": [
+    "At VHF, normal coils aren’t good enough any more. A **helical filter** is a spiral of thick wire in a small metal box, with a very high Q. You’ll find a few in every good VHF radio."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7C08",
+   "why": "A helical filter."
+  },
+  {
+   "t": "play",
+   "h": "Talk and listen at once",
+   "p": [
+    "A repeater transmits and receives at the same time, on the same antenna, only 600 kHz apart. Something has to protect the receiver."
+   ],
+   "scene": "xduplex",
+   "goal": "Put the notch on the transmitter.",
+   "after": "It takes tall metal cans, called **cavity filters**. Nothing smaller has enough Q."
+  },
+  {
+   "t": "pool",
+   "q": "E7C10",
+   "why": "A cavity filter."
+  }
+ ]
+}

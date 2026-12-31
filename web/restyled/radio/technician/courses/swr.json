@@ -1,0 +1,91 @@
+{
+ "id": "swr",
+ "minutes": 7,
+ "recap": [
+  "SWR shows how well the antenna is matched to the feed line. 1:1 is perfect. 4:1 is a bad mismatch.",
+  "Radios lower their power at high SWR to protect the output transistors.",
+  "An antenna tuner matches the antenna system to the radio.",
+  "SWR that jumps around means a loose connection."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Make the match",
+   "p": [
+    "Blue is power going out to the antenna. Red is power bouncing back."
+   ],
+   "scene": "swr",
+   "goal": "Change the antenna until nothing comes back.",
+   "after": "Your radio and cable expect 50 ohms. Any other value makes part of the power bounce back, like a wave off a wall."
+  },
+  {
+   "t": "say",
+   "h": "Standing wave ratio",
+   "p": [
+    "That number is the **SWR**, the standing wave ratio. **1:1** is perfect. Up to about 2:1 is fine for most radios. **4:1** is trouble."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T9B12",
+   "why": "How well matched the load, usually your antenna, is to the line."
+  },
+  {
+   "t": "pool",
+   "q": "T7C04",
+   "why": "1 to 1. The meter's scale starts at 1, so there's no zero."
+  },
+  {
+   "t": "pool",
+   "q": "T7C06",
+   "why": "A mismatch. SWR isn't measured in decibels."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Your 50 watt radio is only putting out 12 watts today. What might it be telling you?",
+   "a": [
+    "The battery is too full",
+    "Something is wrong at the antenna",
+    "Nothing, that's normal"
+   ],
+   "c": 1,
+   "why": "You saw this happen in the picture. The radio backs off when too much power comes back."
+  },
+  {
+   "t": "pool",
+   "q": "T7C05",
+   "why": "Reflected power can kill the output transistors, so the radio looks after itself."
+  },
+  {
+   "t": "pool",
+   "q": "T7B04",
+   "why": "High SWR, so the radio turned itself down."
+  },
+  {
+   "t": "say",
+   "h": "A box that makes the match",
+   "p": [
+    "An **antenna tuner** sits between the radio and the line, and adjusts coils and capacitors until the radio sees 50 ohms.",
+    "It doesn't fix the antenna. It keeps the radio happy."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T9B04",
+   "why": "It matches impedance. The name is a bit misleading, since it doesn't tune in stations."
+  },
+  {
+   "t": "say",
+   "h": "If the needle jumps",
+   "p": [
+    "A steady bad reading is a bad match. A reading that **changes when the wind blows** is a loose connection somewhere up there."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T9B09",
+   "why": "Something is loose."
+  }
+ ]
+}

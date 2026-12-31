@@ -1,0 +1,63 @@
+{
+ "id": "make-fm",
+ "minutes": 8,
+ "recap": [
+  "A reactance modulator varies a capacitance and moves the oscillator.",
+  "Pre-emphasis boosts the high tones. De-emphasis takes them back down.",
+  "A discriminator detects FM."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Shake the oscillator",
+   "p": [
+    "Remember the varactor, the capacitor you control with a voltage? Put your **voice** on it."
+   ],
+   "scene": "xreact",
+   "goal": "Talk, and watch the frequency.",
+   "after": "The capacitance follows your voice, and the oscillator follows the capacitance. That’s a **reactance modulator**."
+  },
+  {
+   "t": "pool",
+   "q": "E7E02",
+   "why": "It varies a capacitance, and out comes PM or FM."
+  },
+  {
+   "t": "pool",
+   "q": "E7E01",
+   "why": "Reactance modulation of the oscillator, not of the final amplifier."
+  },
+  {
+   "t": "play",
+   "h": "Turn up the treble",
+   "p": [
+    "FM receivers hiss more at high tones. So the transmitter makes the high tones louder, and the receiver makes them quieter again, along with the hiss."
+   ],
+   "scene": "xemph",
+   "goal": "Set the receiver so the voice sounds natural again.",
+   "after": "**Pre-emphasis** in the transmitter, **de-emphasis** in the receiver. What goes up must come down."
+  },
+  {
+   "t": "pool",
+   "q": "E7E05",
+   "why": "A pre-emphasis network."
+  },
+  {
+   "t": "pool",
+   "q": "E7E06",
+   "why": "Phase modulation boosts high tones by nature. De-emphasis makes both sides fit."
+  },
+  {
+   "t": "say",
+   "h": "And back to sound",
+   "p": [
+    "In the receiver, a circuit turns changes in frequency back into a voltage. It’s called a **discriminator**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7E03",
+   "why": "It detects FM."
+  }
+ ]
+}

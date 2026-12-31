@@ -1,0 +1,112 @@
+{
+ "id": "codes-errors",
+ "exam": "extra",
+ "title": "Gray code, parity, ARQ, Baudot and ASCII",
+ "idea": "Parity notices an error. ARQ asks for a repeat. Gray code changes one bit at a time.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Clue",
+    "Answer"
+   ],
+   [
+    "Only one bit changes",
+    "Gray code"
+   ],
+   [
+    "Parity bit",
+    "Detects some errors"
+   ],
+   [
+    "ARQ",
+    "Requests a retransmission"
+   ],
+   [
+    "Baudot",
+    "5 bits, 2 shift codes"
+   ],
+   [
+    "ASCII",
+    "7 or 8 bits, upper and lower case"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-codes-errors",
+  "config": {
+   "presets": [
+    {
+     "q": "E8C09",
+     "tab": "gray",
+     "n": 7
+    },
+    {
+     "q": "E8D06",
+     "tab": "par",
+     "bad": 1
+    },
+    {
+     "q": "E8C08",
+     "tab": "par",
+     "bad": 1,
+     "arq": true
+    },
+    {
+     "q": "E8D10",
+     "tab": "code",
+     "word": "mix"
+    },
+    {
+     "q": "E8D11",
+     "tab": "code",
+     "word": "cap"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "ARQ",
+   "how": "Find the error, ask again."
+  },
+  {
+   "term": "Forward error correction",
+   "how": "Send extra data up front so the receiver can repair it alone."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E8C08",
+   "wrong": "Special binary codes provide automatic correction",
+   "why": "That is forward error correction. ARQ asks for the data again."
+  },
+  {
+   "q": "E8D06",
+   "wrong": "Signal-to-noise ratio is improved",
+   "why": "An extra bit does nothing for the signal. It only helps you notice an error."
+  },
+  {
+   "q": "E8D11",
+   "wrong": "It includes built-in error correction features",
+   "why": "Plain ASCII corrects nothing."
+  },
+  {
+   "q": "E8D11",
+   "wrong": "It uses one character as a shift code to send numeric and special characters",
+   "why": "Shift codes belong to Baudot."
+  },
+  {
+   "q": "E8C09",
+   "wrong": "Binary Coded Decimal Code",
+   "why": "BCD still flips several bits at once, for example from 7 to 8."
+  }
+ ],
+ "questions": [
+  "E8C08",
+  "E8C09",
+  "E8D06",
+  "E8D10",
+  "E8D11"
+ ]
+}

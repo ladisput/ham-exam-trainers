@@ -1,0 +1,121 @@
+{
+ "id": "hf-digital",
+ "exam": "extra",
+ "title": "HF digital modes side by side",
+ "idea": "HF digital modes trade width for speed. Know which is narrowest, which is fastest, and which can send a file.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Clue",
+    "Answer"
+   ],
+   [
+    "Narrowest of the choices",
+    "FT8 (about 50 Hz)"
+   ],
+   [
+    "Highest throughput",
+    "PACTOR IV"
+   ],
+   [
+    "Binary files",
+    "PACTOR"
+   ],
+   [
+    "Variable-length characters",
+    "PSK31"
+   ],
+   [
+    "Data below 30 MHz",
+    "FSK"
+   ],
+   [
+    "Direct FSK",
+    "Shifts the transmitter VFO"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-hf-digital",
+  "config": {
+   "presets": [
+    {
+     "q": "E2E10",
+     "tab": "cmp"
+    },
+    {
+     "q": "E2E13",
+     "tab": "cmp",
+     "ch": 2000
+    },
+    {
+     "q": "E2E08",
+     "tab": "cmp",
+     "bin": true
+    },
+    {
+     "q": "E2E09",
+     "tab": "code",
+     "l": "Q"
+    },
+    {
+     "q": "E2E11",
+     "tab": "fsk",
+     "how": "dir"
+    },
+    {
+     "q": "E2E01",
+     "tab": "fsk",
+     "how": "aud"
+    },
+    {
+     "q": "E2E12",
+     "tab": "ale",
+     "t": 8
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E2E11",
+   "wrong": "Direct FSK occupies less bandwidth",
+   "why": "Both make the same signal on the air. Only the method differs."
+  },
+  {
+   "q": "E2E10",
+   "wrong": "PACTOR IV",
+   "why": "The fastest here, and so the widest."
+  },
+  {
+   "q": "E2E08",
+   "wrong": "PSK31",
+   "why": "PSK31 sends typed characters with no error correction."
+  },
+  {
+   "q": "E2E09",
+   "wrong": "RTTY",
+   "why": "RTTY uses five bits for every character."
+  },
+  {
+   "q": "E2E12",
+   "wrong": "ALE radios monitor an internet site for the frequency they are being paged on",
+   "why": "No internet. The radio scans and listens for its call sign."
+  },
+  {
+   "q": "E2E13",
+   "wrong": "FT8",
+   "why": "FT8 is good at being heard, not at moving data."
+  }
+ ],
+ "questions": [
+  "E2E01",
+  "E2E08",
+  "E2E09",
+  "E2E10",
+  "E2E11",
+  "E2E12",
+  "E2E13"
+ ]
+}

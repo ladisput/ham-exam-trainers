@@ -1,0 +1,136 @@
+{
+ "id": "money-news",
+ "minutes": 6,
+ "recap": [
+  "You can mention ham gear for sale to other hams, as long as it isn't a regular thing.",
+  "Teachers may be paid while using ham radio as part of a class.",
+  "You can help news gatherers only when life or property is in immediate danger and nothing else is available.",
+  "An FCC representative may inspect your station and records at any time, on request."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "No business",
+   "p": [
+    "Ham radio isn't for making money. You can't use it to run your shop or call your delivery driver.",
+    "A few narrow exceptions exist, and the exam likes those exceptions."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Is this one allowed?",
+   "p": [],
+   "scene": "sort",
+   "goal": "Sort the requests.",
+   "after": "The allowed ones are all small and personal, or about teaching.",
+   "cfg": {
+    "hint": "Think again: is it a one-time thing between hams, or part of a class?",
+    "bins": [
+     [
+      "y",
+      "Allowed"
+     ],
+     [
+      "n",
+      "Not allowed"
+     ]
+    ],
+    "items": [
+     [
+      "Telling the club you're selling your old radio",
+      "y"
+     ],
+     [
+      "Selling radios on the air every week",
+      "n"
+     ],
+     [
+      "A teacher running a radio contact in science class",
+      "y"
+     ],
+     [
+      "Selling your car on the repeater",
+      "n"
+     ],
+     [
+      "Your boss pays you to talk up a product",
+      "n"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T1D05",
+   "why": "Two conditions: it's ham equipment, and it isn't regular. Making a profit doesn't matter."
+  },
+  {
+   "t": "pool",
+   "q": "T1D08",
+   "why": "Classroom teaching. The teacher is paid to teach, and radio happens to be the lesson."
+  },
+  {
+   "t": "play",
+   "h": "A reporter calls",
+   "p": [
+    "A flood has hit your town. You are running an emergency station."
+   ],
+   "scene": "talk",
+   "goal": "Give the right answer each time.",
+   "after": "The difference was danger to people, with no other way to get the message out. A better story isn't a reason.",
+   "cfg": {
+    "freq": "Your station, day two of the flood",
+    "turns": [
+     {
+      "who": "TV reporter",
+      "hear": "Our phones are slow. Can you send our interview back to the studio by radio?"
+     },
+     {
+      "pick": [
+       "\"Sure, go ahead.\"",
+       "\"Sorry, I can't use ham radio for that.\""
+      ],
+      "c": 1,
+      "no": [
+       "That helps make a TV program. It isn't an emergency.",
+       ""
+      ]
+     },
+     {
+      "who": "TV reporter",
+      "hear": "Wait. There's a family stuck on a roof on Oak Street! No phone works here."
+     },
+     {
+      "pick": [
+       "\"Sending that right now.\"",
+       "\"Sorry, no news on ham radio.\""
+      ],
+      "c": 0,
+      "no": [
+       "",
+       "Lives are in danger and nothing else works. This is exactly what the exception is for."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T1D09",
+   "why": "Immediate safety of life, or protection of property."
+  },
+  {
+   "t": "say",
+   "h": "If the FCC knocks",
+   "p": [
+    "Your license comes with a promise. If an **FCC representative** asks to see your station and its records, you show them. No appointment, no warrant, no ten days' notice.",
+    "It almost never happens. The exam still asks."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1F01",
+   "why": "Any time, on request."
+  }
+ ]
+}

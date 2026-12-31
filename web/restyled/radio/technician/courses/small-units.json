@@ -1,0 +1,146 @@
+{
+ "id": "small-units",
+ "minutes": 7,
+ "recap": [
+  "Milli is a thousandth. Micro is a millionth. Pico is a millionth of a millionth.",
+  "Kilo is a thousand.",
+  "Smaller unit, bigger number. Each step moves the decimal point three places.",
+  "A million picofarads is one microfarad."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The same trick as kilohertz",
+   "p": [
+    "You already moved between hertz, kilohertz and megahertz. Electricity uses the same prefixes, plus some for very small amounts."
+   ],
+   "table": [
+    [
+     "milli (m)",
+     "one thousandth",
+     "0.001"
+    ],
+    [
+     "micro (µ)",
+     "one millionth",
+     "0.000001"
+    ],
+    [
+     "pico (p)",
+     "one millionth of a millionth",
+     "0.000000000001"
+    ]
+   ]
+  },
+  {
+   "t": "play",
+   "h": "1.5 amps, written smaller",
+   "p": [
+    "A thousandth of an amp is a milliamp."
+   ],
+   "scene": "units",
+   "goal": "Show this current in milliamps (mA).",
+   "after": "Three places to the right: 1.5 became 1,500. The current didn't change.",
+   "cfg": {
+    "base": 1.5,
+    "units": [
+     [
+      "µA",
+      -6,
+      "microamperes"
+     ],
+     [
+      "mA",
+      -3,
+      "milliamperes"
+     ],
+     [
+      "A",
+      0,
+      "amperes"
+     ],
+     [
+      "kA",
+      3,
+      "kiloamperes"
+     ]
+    ],
+    "start": 2,
+    "goal": 1
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T5B01",
+   "why": "A thousand milliamps in each amp, so 1.5 becomes 1,500."
+  },
+  {
+   "t": "pool",
+   "q": "T5B06",
+   "why": "The other way: 3,000 thousandths make 3."
+  },
+  {
+   "t": "pool",
+   "q": "T5B05",
+   "why": "500 thousandths of a watt is half a watt. Many small handhelds have a low setting about like that."
+  },
+  {
+   "t": "ask",
+   "kind": "check",
+   "q": "You change to a smaller unit. What happens to the number?",
+   "a": [
+    "It gets bigger",
+    "It gets smaller"
+   ],
+   "c": 0,
+   "why": "Same length of rope: 1 yard, 3 feet, 36 inches. Smaller unit, bigger number."
+  },
+  {
+   "t": "pool",
+   "q": "T5B03",
+   "why": "Kilo always means a thousand, for volts, hertz or grams."
+  },
+  {
+   "t": "pool",
+   "q": "T5B04",
+   "why": "Micro is a millionth. A faint station gives your receiver less than one microvolt, and it can still hear it."
+  },
+  {
+   "t": "play",
+   "h": "A million picofarads",
+   "p": [
+    "Farads measure capacitors, a part you'll meet in the next unit. One farad is huge, so real parts are marked in microfarads and picofarads."
+   ],
+   "scene": "units",
+   "goal": "Show this in microfarads (µF).",
+   "after": "It takes a million of the tiny ones to make one of the others.",
+   "cfg": {
+    "base": 1e-06,
+    "units": [
+     [
+      "pF",
+      -12,
+      "picofarads"
+     ],
+     [
+      "nF",
+      -9,
+      "nanofarads"
+     ],
+     [
+      "µF",
+      -6,
+      "microfarads"
+     ]
+    ],
+    "start": 0,
+    "goal": 2
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T5B08",
+   "why": "A million pico in one micro."
+  }
+ ]
+}

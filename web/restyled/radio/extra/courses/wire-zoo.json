@@ -1,0 +1,90 @@
+{
+ "id": "wire-zoo",
+ "minutes": 8,
+ "recap": [
+  "Folded dipole: about 300 ohms. OCFD: a similar impedance on several bands.",
+  "G5RV: center-fed through open-wire line. Zepp: end-fed half wave. Extended double Zepp: 1.25 wavelengths, center-fed."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Move the feed point",
+   "p": [
+    "A 40 meter dipole on 20 meters: in the middle, the impedance is thousands of ohms. But who says it has to be the middle?"
+   ],
+   "scene": "xocf",
+   "goal": "Find a feed point that works on 40 and on 20 meters.",
+   "after": "That’s the **off-center-fed dipole**, about one third from the end."
+  },
+  {
+   "t": "pool",
+   "q": "E9C05",
+   "why": "A similar impedance on several bands."
+  },
+  {
+   "t": "say",
+   "h": "Two wires instead of one",
+   "p": [
+    "Add a second wire in parallel and connect the ends. The current now splits into two halves. Half the current for the same power means **four times** the impedance: 4 × 73 is almost 300 ohms."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9C08",
+   "why": "A half-wave dipole with a second wire connecting its ends."
+  },
+  {
+   "t": "pool",
+   "q": "E9C07",
+   "why": "300 ohms."
+  },
+  {
+   "t": "play",
+   "h": "Who is who?",
+   "p": [],
+   "scene": "wires",
+   "cfg": {
+    "heads": [
+     "Name",
+     "What it is"
+    ],
+    "pairs": [
+     [
+      "Zepp",
+      "Half wave, fed at the end"
+     ],
+     [
+      "Extended double Zepp",
+      "1.25 waves, fed in the middle"
+     ],
+     [
+      "G5RV",
+      "Open-wire line, balun, then coax"
+     ]
+    ],
+    "shuffle": [
+     2,
+     0,
+     1
+    ]
+   },
+   "goal": "Match the antenna with its description.",
+   "after": "The Zepp was invented for airships. You can’t feed a wire in the middle when it’s hanging from a **Zeppelin**. The G5RV is named after its inventor’s call sign."
+  },
+  {
+   "t": "pool",
+   "q": "E9C10",
+   "why": "An end-fed half wave."
+  },
+  {
+   "t": "pool",
+   "q": "E9C12",
+   "why": "Center-fed and 1.25 wavelengths long."
+  },
+  {
+   "t": "pool",
+   "q": "E9C09",
+   "why": "Center-fed through a certain length of open-wire line, then balun and coax."
+  }
+ ]
+}

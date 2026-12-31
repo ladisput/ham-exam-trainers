@@ -1,0 +1,66 @@
+{
+ "id": "balloons-models",
+ "minutes": 5,
+ "recap": [
+  "A balloon’s telemetry needs a call sign. That’s all.",
+  "Hams track balloons with APRS.",
+  "A station run by telecommand on Earth: post the license, plus the licensee’s and the control operator’s contact details.",
+  "Model craft: 1 watt at most."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Your balloon is at 90,000 feet",
+   "p": [
+    "It carries a small transmitter that reports its position every minute. Other hams watch it move across the map with **APRS**, the same system that shows cars and weather stations."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2D04",
+   "why": "APRS."
+  },
+  {
+   "t": "pool",
+   "q": "E1D04",
+   "why": "Only the call sign. Nobody asks for power or a grid square."
+  },
+  {
+   "t": "say",
+   "h": "A station in a locked shed",
+   "p": [
+    "A station on a mountain is run by telecommand, and nobody is there. A hiker notices smoke. Who should they call?"
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "What has to be posted there?",
+   "a": [
+    "A copy of the license",
+    "Contact details of the licensee",
+    "Contact details of the control operator",
+    "All of it"
+   ],
+   "c": 3,
+   "why": "Everything someone would need to reach a human."
+  },
+  {
+   "t": "pool",
+   "q": "E1D05",
+   "why": "All three."
+  },
+  {
+   "t": "say",
+   "h": "Flying a model plane",
+   "p": [
+    "Radio control of a model is telecommand too. The plane is close by, so it doesn’t take much."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1D06",
+   "why": "1 watt."
+  }
+ ]
+}

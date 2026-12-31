@@ -34,3 +34,6 @@
   Cache-Control: no-cache
 /radio/*/manifest.webmanifest
   Cache-Control: no-cache
+/restyled/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-cache

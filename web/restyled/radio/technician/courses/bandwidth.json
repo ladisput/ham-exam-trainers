@@ -1,0 +1,105 @@
+{
+ "id": "bandwidth",
+ "minutes": 7,
+ "recap": [
+  "CW is the narrowest, about 150 Hz.",
+  "SSB voice is about 3 kHz. FM voice is 10 to 15 kHz.",
+  "Fast-scan TV is about 6 MHz. NTSC is the old analog color TV standard."
+ ],
+ "steps": [
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Which takes up the most room on the air?",
+   "a": [
+    "A person talking",
+    "A live TV picture",
+    "Morse code beeps"
+   ],
+   "c": 1,
+   "why": "More information needs more room. A moving picture holds far more of it than a voice."
+  },
+  {
+   "t": "play",
+   "h": "Drawn to scale",
+   "p": [
+    "The room a signal takes up is its **bandwidth**. Here are four signals at true size."
+   ],
+   "scene": "widths",
+   "goal": "Zoom out until the TV signal fits on the screen.",
+   "after": "You zoomed out more than ten thousand times. One TV signal takes the space of about two thousand SSB conversations."
+  },
+  {
+   "t": "say",
+   "h": "The four numbers",
+   "p": [
+    "The order is easy: beeps, trimmed voice, full voice, picture."
+   ],
+   "table": [
+    [
+     "CW",
+     "Morse",
+     "150 Hz"
+    ],
+    [
+     "SSB",
+     "voice",
+     "3 kHz"
+    ],
+    [
+     "FM",
+     "voice",
+     "10 to 15 kHz"
+    ],
+    [
+     "Fast-scan TV",
+     "picture",
+     "6 MHz"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8A05",
+   "why": "Beeps need almost no room."
+  },
+  {
+   "t": "pool",
+   "q": "T8A11",
+   "why": "150 hertz, not kilohertz."
+  },
+  {
+   "t": "pool",
+   "q": "T8A08",
+   "why": "About 3 kHz. The same 3 kHz you kept clear of the band edge."
+  },
+  {
+   "t": "pool",
+   "q": "T8A09",
+   "why": "About four or five SSB signals wide."
+  },
+  {
+   "t": "pool",
+   "q": "T8A07",
+   "why": "3 kHz against 10 to 15. Easier to tune is a point for FM, not SSB."
+  },
+  {
+   "t": "say",
+   "h": "Television, by hams",
+   "p": [
+    "Hams can send live video too. That is **fast-scan TV**, and many use the old analog color standard called **NTSC**, the one American TV used until 2009.",
+    "If you've ever fiddled with a pair of rabbit ears, that was NTSC."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8D04",
+   "why": "Analog, color, fast-scan."
+  },
+  {
+   "t": "pool",
+   "q": "T8A10",
+   "why": "6 MHz, wider than the whole 2 meter band. It only fits on 70 centimeters and up."
+  }
+ ]
+}

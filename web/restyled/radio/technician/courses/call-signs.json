@@ -1,0 +1,59 @@
+{
+ "id": "call-signs",
+ "minutes": 5,
+ "recap": [
+  "A new Technician call sign has two letters, a number, then three letters, like KF1XXX. That is Group D.",
+  "Any licensed ham can ask for a vanity call sign.",
+  "A club needs at least four members to get a club station license."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Your name on the air",
+   "p": [
+    "Your call sign belongs to you alone, anywhere in the world. American ones start with **A, K, N or W**.",
+    "The number in the middle comes from the part of the country where you lived when you got it. The number of letters around it depends on your license class."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "Build your first call sign",
+   "p": [
+    "Change how many letters come before and after the number."
+   ],
+   "scene": "callsign",
+   "goal": "Make the kind a new Technician is given.",
+   "after": "Two letters, a number, three letters. Hams call that a **2 by 3**. Shorter ones are rarer, so they are saved for higher licenses."
+  },
+  {
+   "t": "pool",
+   "q": "T1C05",
+   "why": "Count the letters: 2, number, 3. The short ones, KA1X and W1XX, are for Amateur Extra."
+  },
+  {
+   "t": "say",
+   "h": "Don't like yours?",
+   "p": [
+    "The FCC gives you the next one in line. If you would rather have your initials, you can apply for a **vanity call sign**.",
+    "There is no waiting period and no class requirement. The only catch is that you must pick from the formats your class allows."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1C02",
+   "why": "Any licensed amateur, including you, the week you're licensed."
+  },
+  {
+   "t": "say",
+   "h": "Clubs get call signs too",
+   "p": [
+    "A radio club can have its own station license, held by a member called the trustee. The FCC asks for one thing to show that it's really a club: at least **four members**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1F11",
+   "why": "Four people. No ARRL membership needed, and the trustee can be a Technician."
+  }
+ ]
+}

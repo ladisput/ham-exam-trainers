@@ -1,0 +1,143 @@
+{
+ "id": "schematic-2",
+ "minutes": 6,
+ "recap": [
+  "In figure T-2: 3 switch, 4 transformer, 6 capacitor, 8 LED, 9 variable resistor.",
+  "In figure T-3: 3 variable inductor, 4 antenna.",
+  "An arrow touching a symbol means you can adjust it. Small arrows flying off a diode mean light."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Two clues to carry with you",
+   "p": [
+    "An arrow that **touches** a part means it's adjustable. A zigzag with an arrow is a variable resistor.",
+    "Little arrows **leaving** a part mean light. A diode with those is an LED."
+   ]
+  },
+  {
+   "t": "play",
+   "h": "A power supply on paper",
+   "p": [
+    "This is figure T-2."
+   ],
+   "scene": "find",
+   "goal": "Find each part.",
+   "after": "You built one of these two lessons ago. There's the transformer, and there's the capacitor that smooths things out.",
+   "cfg": {
+    "fig": "t-2.png",
+    "view": [
+     53.5,
+     48,
+     1.18
+    ],
+    "find": [
+     [
+      39.6,
+      53.3,
+      "transformer",
+      "Two coils facing each other, with straight lines between them.",
+      4
+     ],
+     [
+      60.8,
+      55.4,
+      "capacitor",
+      "Two plates with a gap. One of them is curved.",
+      6
+     ],
+     [
+      27.8,
+      36.7,
+      "switch",
+      "One arm that opens or closes one connection.",
+      3
+     ],
+     [
+      69.7,
+      57.5,
+      "light-emitting diode",
+      "An arrowhead against a bar, with small arrows flying off.",
+      8
+     ],
+     [
+      75.8,
+      38.3,
+      "variable resistor",
+      "A zigzag with an arrow touching it.",
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T6A09",
+   "why": "One arm, one contact, on or off: single pole, single throw."
+  },
+  {
+   "t": "pool",
+   "q": "T6C06",
+   "why": "Two plates, one drawn curved."
+  },
+  {
+   "t": "pool",
+   "q": "T6C07",
+   "why": "A diode with light coming off it."
+  },
+  {
+   "t": "pool",
+   "q": "T6C08",
+   "why": "The zigzag means resistor, and the arrow means variable."
+  },
+  {
+   "t": "pool",
+   "q": "T6C09",
+   "why": "Two coils with a core between them."
+  },
+  {
+   "t": "play",
+   "h": "The last figure",
+   "p": [
+    "This is figure T-3."
+   ],
+   "scene": "find",
+   "goal": "Find both parts.",
+   "after": "A coil you can adjust, feeding an antenna. This circuit helps an antenna work on more than one band.",
+   "cfg": {
+    "fig": "t-3.png",
+    "view": [
+     53,
+     36,
+     1.6
+    ],
+    "find": [
+     [
+      66.7,
+      17.5,
+      "antenna",
+      "A triangle on a stick.",
+      4
+     ],
+     [
+      48.9,
+      50.8,
+      "variable inductor",
+      "A coil with an arrow touching it.",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T6C10",
+   "why": "A coil is an inductor, and the arrow makes it variable."
+  },
+  {
+   "t": "pool",
+   "q": "T6C11",
+   "why": "The triangle on a stick."
+  }
+ ]
+}

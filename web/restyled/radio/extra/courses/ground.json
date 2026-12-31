@@ -1,0 +1,107 @@
+{
+ "id": "ground",
+ "minutes": 8,
+ "recap": [
+  "Efficiency: radiation resistance divided by total resistance.",
+  "A vertical on the ground needs radials. The soil decides how much is lost.",
+  "Ground gain: the reflection helps you. Height changes the impedance."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Warming up the worms",
+   "p": [
+    "A quarter-wave vertical is only half an antenna. The current flows back through the ground, and soil is a bad conductor. Part of your power heats it."
+   ],
+   "scene": "xrad",
+   "goal": "Reach an efficiency of 90 percent.",
+   "after": "**Radials** are wires that carry the current back. They don’t have to be buried deep, just under the grass."
+  },
+  {
+   "t": "pool",
+   "q": "E9A10",
+   "why": "A system of ground radials."
+  },
+  {
+   "t": "pool",
+   "q": "E9A11",
+   "why": "How well the soil conducts."
+  },
+  {
+   "t": "pool",
+   "q": "E9A09",
+   "why": "The part that radiates, divided by everything."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "The radiation resistance is {r} ohms, and {l} ohms are losses. What’s the efficiency, in percent?",
+   "sets": [
+    {
+     "r": 36,
+     "l": 12,
+     "ans": 75,
+     "s": 33.3
+    },
+    {
+     "r": 15,
+     "l": 10,
+     "ans": 60,
+     "s": 66.7
+    },
+    {
+     "r": 2,
+     "l": 18,
+     "ans": 10,
+     "s": 11.1
+    }
+   ],
+   "calc": "100*r/(r+l)",
+   "unit": "%",
+   "tol": 0.02,
+   "hints": [
+    "The total is radiation plus losses.",
+    "||{{r}|{r} + {l}} × 100"
+   ],
+   "slips": [
+    [
+     "s",
+     "Divide by the total, not by the losses alone."
+    ]
+   ],
+   "after": "The last one is a short whip on a car. That’s really how it is."
+  },
+  {
+   "t": "say",
+   "h": "The ground helps too",
+   "p": [
+    "The ground also reflects your signal, and at some angles, direct wave and reflection add up. That’s **ground gain**, up to 6 dB for free. The reflection also comes back to the antenna itself, so its impedance changes with **height**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9A05",
+   "why": "Reflections from the ground make the signal stronger."
+  },
+  {
+   "t": "pool",
+   "q": "E9A04",
+   "why": "How high it hangs. The cable length doesn’t change the antenna."
+  },
+  {
+   "t": "play",
+   "h": "A free line of sight isn’t enough",
+   "p": [
+    "On microwave links, a radio wave needs some room around the straight line. This cigar-shaped room is called the **first Fresnel zone**."
+   ],
+   "scene": "xfres",
+   "goal": "Get the tree out of the zone.",
+   "after": "Higher frequency, thinner cigar."
+  },
+  {
+   "t": "pool",
+   "q": "E9A08",
+   "why": "The highest frequency: 5.8 GHz."
+  }
+ ]
+}

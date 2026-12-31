@@ -1,0 +1,84 @@
+{
+ "id": "coax",
+ "minutes": 8,
+ "recap": [
+  "Coax is popular because it's easy to use and install. Ham coax is 50 ohms.",
+  "Loss goes up with frequency. The lost power becomes heat.",
+  "RG-213 loses less than RG-58. Foam loses less than solid. Air-insulated hardline loses the least.",
+  "Water, high SWR and extra connectors all add loss."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The pipe between radio and antenna",
+   "p": [
+    "The cable that carries your signal is called **feed line**. The most common kind is **coax**: a wire in the center, insulation around it, and a metal shield around that.",
+    "You can run it along a wall, tape it to a mast or bury it. Other kinds of feed line are fussier."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T9B03",
+   "why": "Easy to use. It isn't the cheapest, and it isn't the lowest loss."
+  },
+  {
+   "t": "pool",
+   "q": "T9B02",
+   "why": "50 ohms, to match your radio. TV cable is 75."
+  },
+  {
+   "t": "play",
+   "h": "Where did my power go?",
+   "p": [
+    "50 watts go in at one end. Change the cable and the frequency."
+   ],
+   "scene": "loss",
+   "goal": "At 446 MHz, get at least 40 of your 50 watts to the antenna.",
+   "after": "Thicker cable, less loss. And the higher the frequency, the more it matters. On 10 meters almost anything works."
+  },
+  {
+   "t": "pool",
+   "q": "T9B05",
+   "why": "Higher frequency, higher loss. The impedance stays the same."
+  },
+  {
+   "t": "pool",
+   "q": "T7C07",
+   "why": "Heat. On a high power station, thin coax gets warm to the touch."
+  },
+  {
+   "t": "pool",
+   "q": "T9B10",
+   "why": "The thick one, RG-213, loses less."
+  },
+  {
+   "t": "pool",
+   "q": "T9B11",
+   "why": "Mostly air inside, so there is little to waste power in."
+  },
+  {
+   "t": "say",
+   "h": "The filling matters",
+   "p": [
+    "Signals lose energy in the plastic between the center wire and the shield. Fill that plastic with tiny bubbles and there's less plastic. That's **foam** coax, and it loses less."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7C11",
+   "why": "Less loss per foot. It isn't tougher, and it can take on water more easily."
+  },
+  {
+   "t": "say",
+   "h": "Loss you add yourself",
+   "p": [
+    "Cable loses more as it ages badly or gets installed badly. Water in a connector, a poor match at the antenna (high SWR, coming up next) and every extra connector take their share."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T9B08",
+   "why": "All of them."
+  }
+ ]
+}

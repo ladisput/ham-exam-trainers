@@ -1,0 +1,59 @@
+{
+ "id": "oscilloscope",
+ "minutes": 6,
+ "recap": [
+  "An oscilloscope has horizontal and vertical amplifiers.",
+  "It can show complex waveforms that a meter can't.",
+  "Use it to check a CW keying waveform.",
+  "Connect the attenuated RF output to the vertical input."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Draw a voltage",
+   "p": [
+    "An **oscilloscope** draws voltage against time. One amplifier moves the dot up and down. Another sweeps it from left to right."
+   ],
+   "scene": "scope",
+   "goal": "Adjust both controls until about two waves fill the screen.",
+   "after": "**Vertical** sets the height. **Horizontal** sets the time."
+  },
+  {
+   "t": "pool",
+   "q": "G4B01",
+   "why": "Horizontal and vertical amplifiers belong to an oscilloscope."
+  },
+  {
+   "t": "pool",
+   "q": "G4B02",
+   "why": "A voltmeter gives you a number. A scope shows the shape."
+  },
+  {
+   "t": "play",
+   "h": "Look at your Morse",
+   "p": [
+    "Each dot should start and stop gently. If it starts too sharply, it makes clicks that can be heard far up and down the band."
+   ],
+   "scene": "cwedge",
+   "goal": "Soften the edges until the clicks are gone.",
+   "after": "You'd never see that on a meter. To check a **keying waveform**, use a scope."
+  },
+  {
+   "t": "pool",
+   "q": "G4B03",
+   "why": "You want to see the shape of each dot, so you need a scope."
+  },
+  {
+   "t": "say",
+   "h": "Look at your voice",
+   "p": [
+    "To see the envelope of your SSB signal, connect the transmitter's RF output to the scope's **vertical** input. But never directly. A hundred watts would destroy it. **Attenuate** the signal first."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4B04",
+   "why": "The transmitter's RF output, attenuated."
+  }
+ ]
+}

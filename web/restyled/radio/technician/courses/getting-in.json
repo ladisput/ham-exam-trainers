@@ -1,0 +1,140 @@
+{
+ "id": "getting-in",
+ "minutes": 8,
+ "recap": [
+  "Squelch mutes the hiss when nobody is talking. Open it all the way to hear a weak signal.",
+  "CTCSS is a tone too low to notice that rides along with your voice and opens the repeater.",
+  "If you can hear a repeater but it ignores you, check the offset, the tone and the DCS code.",
+  "DTMF is the two-tone sound of a phone keypad. Reverse lets you listen on the repeater's input."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Stop the hiss",
+   "p": [
+    "An FM radio with nobody talking makes a steady hiss. The blue line is what your radio receives."
+   ],
+   "scene": "squelch",
+   "goal": "Quiet the hiss, but still let the voice through. Hold it there.",
+   "after": "That line is the **squelch**. Anything weaker than the line is muted. Anything stronger opens the speaker."
+  },
+  {
+   "t": "pool",
+   "q": "T2B13",
+   "why": "It mutes the speaker until a signal arrives. Nothing more."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "A hiker with a weak radio is calling for help. You hear only silence, because their signal sits below your squelch line. What do you do?",
+   "a": [
+    "Turn up the volume",
+    "Lower the squelch until you hear hiss"
+   ],
+   "c": 1,
+   "why": "The volume can't help, because the speaker is muted. Drop the line all the way and you get the hiss back, with the weak voice in it."
+  },
+  {
+   "t": "pool",
+   "q": "T4B03",
+   "why": "Squelch wide open means constant noise, and any weak signal in it. There is no such thing as anti-squelch."
+  },
+  {
+   "t": "say",
+   "h": "The repeater's secret knock",
+   "p": [
+    "Repeaters have squelch too, and many only open for people who send the right tone.",
+    "That tone is **CTCSS**. It is a low hum, sent underneath your voice the whole time you talk. It is too low for people to notice, so it is called **sub-audible**. The repeater notices.",
+    "Some repeaters use a digital version, called a **DCS** code."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2B02",
+   "why": "A hum under your voice that opens the squelch: CTCSS. DTMF is the keypad sound, and you can certainly hear that one."
+  },
+  {
+   "t": "play",
+   "h": "Get into this repeater",
+   "p": [
+    "You can hear the repeater fine. It ignores you. Here is its entry in the repeater list."
+   ],
+   "scene": "lock",
+   "goal": "Match the listing, then key up.",
+   "after": "Three settings, all correct. If any one of them is wrong you still hear the repeater perfectly, but it never answers you.",
+   "cfg": {
+    "target": "Repeater",
+    "sheet": [
+     [
+      "Output",
+      "146.940 MHz"
+     ],
+     [
+      "Offset",
+      "minus 600 kHz"
+     ],
+     [
+      "Tone",
+      "100.0 Hz"
+     ]
+    ],
+    "dials": [
+     [
+      "Offset",
+      [
+       "+600",
+       "None",
+       "−600"
+      ],
+      2,
+      1,
+      "You are sending where it isn't listening. Check the offset."
+     ],
+     [
+      "Tone",
+      [
+       "None",
+       "88.5",
+       "100.0"
+      ],
+      2,
+      0,
+      "It hears a signal, but not the right tone, so it stays shut."
+     ]
+    ],
+    "yes": "The repeater opens and carries your voice."
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T2B04",
+   "why": "Hearing it only proves its transmitter works. A wrong offset, tone or code all give the same silence."
+  },
+  {
+   "t": "say",
+   "h": "Listen where the repeater listens",
+   "p": [
+    "Normally you hear the repeater's **output**. Press **reverse** and your radio listens on its **input** instead, where people are sending to it.",
+    "If you can hear your friend there, you are hearing them directly. You two could move to simplex."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2B01",
+   "why": "Reverse swaps you onto the repeater's input. You already hear the output without it."
+  },
+  {
+   "t": "say",
+   "h": "The keypad tones",
+   "p": [
+    "Press a key on a phone and you hear two notes at once. That is **DTMF**, for dual-tone multi-frequency. Radios with a keypad can send it.",
+    "Hams use it to give a repeater commands, such as linking it to another one."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T2B06",
+   "why": "Dual tone means two at the same time. CTCSS is a single low one."
+  }
+ ]
+}

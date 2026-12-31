@@ -1,0 +1,77 @@
+{
+ "id": "power-edges",
+ "minutes": 6,
+ "recap": [
+  "On your HF slices, the limit is 200 watts. Above 30 MHz it is 1500 watts.",
+  "Never set your dial right on a band edge. Your signal has width, dials are a bit off, and radios drift.",
+  "Where hams are secondary, other users come first and you must not interfere."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Close to the edge",
+   "p": [
+    "Your voice section ends at 28.500 MHz. You have set your dial to exactly 28.5000."
+   ],
+   "scene": "edge",
+   "goal": "Get as near to 28.500 as you can without spilling over.",
+   "after": "A voice signal isn't a thin line. On 10 meters it reaches about 3 kHz above the number on your dial."
+  },
+  {
+   "t": "say",
+   "h": "Two more reasons to stay back",
+   "p": [
+    "Your radio's display can be slightly wrong. And a radio can drift a little as it warms up.",
+    "Leave some room and none of this can hurt you."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1B09",
+   "why": "Display error, signal width and drift. All three."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "What does a typical handheld put out?",
+   "a": [
+    "5 watts",
+    "100 watts",
+    "1500 watts"
+   ],
+   "c": 0,
+   "why": "Five. It's plenty for a nearby repeater. The legal limits are far above that."
+  },
+  {
+   "t": "say",
+   "h": "How much power is legal?",
+   "p": [
+    "On the HF slices you just learned: **200 watts**. Above 30 MHz: **1500 watts**, the same as everyone else.",
+    "The rules add another idea: use no more than you need. The limits are measured as **peak envelope power**, or PEP, which is the power on the loudest part of your voice."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1B11",
+   "why": "HF for a Technician: 200 watts."
+  },
+  {
+   "t": "pool",
+   "q": "T1B12",
+   "why": "The full 1500, with a few special exceptions."
+  },
+  {
+   "t": "say",
+   "h": "Sharing with somebody bigger",
+   "p": [
+    "Some ham bands also belong to others, such as military radar. There, hams are **secondary**. They were there first, in the rulebook's eyes.",
+    "You may use the band, but you must not interfere with them. If they interfere with you, that's life."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T1B08",
+   "why": "You may find other services there, and you have to keep out of their way."
+  }
+ ]
+}

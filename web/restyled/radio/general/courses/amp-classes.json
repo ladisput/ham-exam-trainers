@@ -1,0 +1,108 @@
+{
+ "id": "amp-classes",
+ "minutes": 7,
+ "recap": [
+  "Class A conducts 100% of the time. Class C is the most efficient.",
+  "A linear amplifier keeps the shape of the signal.",
+  "Class C is fine for FM, but not for SSB or AM.",
+  "Efficiency = RF power out ÷ DC power in."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "The part-time worker",
+   "p": [
+    "An amplifier's transistor can work all the time, half the time, or just a sliver of each cycle. That choice is called its **class**."
+   ],
+   "scene": "ampclass",
+   "goal": "Find the class that wastes the least power.",
+   "after": "**Class A** works 100% of the time and gets very hot. **Class C** only gives a short kick each cycle. It's the most efficient by far."
+  },
+  {
+   "t": "pool",
+   "q": "G7B04",
+   "why": "All of the time: 100%."
+  },
+  {
+   "t": "pool",
+   "q": "G7B02",
+   "why": "The less it conducts, the less it wastes. Class C."
+  },
+  {
+   "t": "say",
+   "h": "So why not always Class C?",
+   "p": [
+    "Because it ruins the shape. A **linear** amplifier gives you a bigger copy of exactly what went in. Class C doesn't. It turns your voice into mush."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G7B10",
+   "why": "Same shape, only bigger."
+  },
+  {
+   "t": "play",
+   "h": "Which signal survives Class C?",
+   "p": [
+    "Send two kinds of signal through a Class C amplifier."
+   ],
+   "scene": "ampmode",
+   "goal": "Find a signal that comes out unharmed.",
+   "after": "**FM** always has the same strength, so there's no shape to ruin. SSB and AM carry the voice in their strength, so they need a linear amplifier."
+  },
+  {
+   "t": "pool",
+   "q": "G7B11",
+   "why": "FM's strength never changes, so Class C can't hurt it."
+  },
+  {
+   "t": "say",
+   "h": "Efficiency",
+   "p": [
+    "How much of what you pay for reaches the antenna? Divide what comes out by what goes in."
+   ],
+   "formula": "efficiency = {RF power out|DC power in}"
+  },
+  {
+   "t": "pool",
+   "q": "G7B08",
+   "why": "RF out ÷ DC in."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "An amplifier draws {V} volts at {I} amps and puts out {P} watts of RF. What is its efficiency, in percent?",
+   "sets": [
+    {
+     "V": 50,
+     "I": 20,
+     "P": 600,
+     "ans": 60,
+     "s": 167
+    },
+    {
+     "V": 13.8,
+     "I": 20,
+     "P": 100,
+     "ans": 36.2,
+     "s": 276
+    },
+    {
+     "V": 2500,
+     "I": 0.6,
+     "P": 900,
+     "ans": 60,
+     "s": 167
+    }
+   ],
+   "calc": "P/(V*I)*100",
+   "unit": "percent",
+   "hints": [
+    "First find the DC power going in: volts times amps.",
+    "||{P} ÷ ({V} × {I})",
+    "Multiply by 100 to get percent."
+   ],
+   "after": "Out over in, times 100."
+  }
+ ]
+}

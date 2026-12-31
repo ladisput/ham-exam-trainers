@@ -1,0 +1,71 @@
+{
+ "id": "crystals",
+ "minutes": 8,
+ "recap": [
+  "Piezoelectric: bend it and it makes a voltage. Give it a voltage and it bends.",
+  "Equivalent circuit: a series RLC with a capacitor across it.",
+  "A crystal needs the right parallel capacitance to hit its frequency.",
+  "Crystal lattice filters handle low-level signals."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "It works both ways",
+   "p": [
+    "Quartz has a strange talent. Press on it, and a voltage appears. Give it a voltage, and it bends. This is the **piezoelectric** effect. The lighter in your kitchen makes its spark this way."
+   ],
+   "scene": "xpiezo",
+   "goal": "Try both: bend it with a voltage, then press on it.",
+   "after": "An oscillator uses both at once. The voltage bends the crystal, and the bending makes a voltage."
+  },
+  {
+   "t": "pool",
+   "q": "E6D01",
+   "why": "Voltage when stressed, and it flexes when you apply a voltage."
+  },
+  {
+   "t": "pool",
+   "q": "E6D03",
+   "why": "It changes shape when you apply a voltage. Light has nothing to do with it."
+  },
+  {
+   "t": "say",
+   "h": "What the circuit sees",
+   "p": [
+    "From the outside, a vibrating crystal looks just like a coil, a capacitor and a resistor in series. The metal plates on both sides add one more capacitor, right **across** the whole thing."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6D02",
+   "why": "A series RLC, with a capacitor in parallel for the plates and wiring."
+  },
+  {
+   "t": "play",
+   "h": "On frequency",
+   "p": [
+    "The label says 10.000 MHz. But it only does that with the capacitance the maker had in mind."
+   ],
+   "scene": "xload",
+   "goal": "Bring the crystal exactly on frequency.",
+   "after": "Data sheets call it **load capacitance**. 18 or 20 picofarads is typical."
+  },
+  {
+   "t": "pool",
+   "q": "E7H12",
+   "why": "The specified parallel capacitance."
+  },
+  {
+   "t": "say",
+   "h": "Four crystals, one filter",
+   "p": [
+    "Put a few crystals together, each a little apart in frequency, and you get a filter with very steep sides. The **crystal lattice filter** is a classic. It sits in the IF stage, where signals are still small."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7C09",
+   "why": "Quartz crystals, for low-level signals. They don’t interlace anything."
+  }
+ ]
+}

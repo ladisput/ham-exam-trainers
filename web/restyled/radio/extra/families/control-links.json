@@ -1,0 +1,115 @@
+{
+ "id": "control-links",
+ "exam": "extra",
+ "title": "Automatic and remote control",
+ "idea": "You can run a station from far away or let it run itself, but someone always answers for it.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Situation",
+    "Rule"
+   ],
+   [
+    "Control link fails",
+    "Off the air within 3 minutes"
+   ],
+   [
+    "Forwarded message breaks a rule",
+    "The originating station answers first"
+   ],
+   [
+    "Third-party traffic, automatic control",
+    "RTTY or data only"
+   ],
+   [
+    "Auxiliary station operator",
+    "Technician or higher"
+   ],
+   [
+    "Remote rig inside the US",
+    "Your plain call sign"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-control-links",
+  "config": {
+   "presets": [
+    {
+     "q": "E2C12",
+     "tab": "lat",
+     "ms": 400
+    },
+    {
+     "q": "E1C08",
+     "tab": "fail",
+     "min": 3
+    },
+    {
+     "q": "E1A08",
+     "tab": "fwd",
+     "src": "1"
+    },
+    {
+     "q": "E2C01",
+     "tab": "who",
+     "w": "id",
+     "suf": "none"
+    },
+    {
+     "q": "E1C05",
+     "tab": "who",
+     "w": "auto",
+     "m": "data"
+    },
+    {
+     "q": "E1F10",
+     "tab": "who",
+     "w": "aux",
+     "cl": "t"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E1A08",
+   "wrong": "The control operators of all the stations in the system",
+   "why": "Only the station that started it is primarily accountable."
+  },
+  {
+   "q": "E1C05",
+   "wrong": "Never",
+   "why": "It is allowed on RTTY and data."
+  },
+  {
+   "q": "E1C08",
+   "wrong": "10 minutes",
+   "why": "A failed link gets 3 minutes, no more."
+  },
+  {
+   "q": "E1F10",
+   "wrong": "Any licensed amateur operator",
+   "why": "Novice licensees are left out."
+  },
+  {
+   "q": "E2C01",
+   "wrong": "/R# where # is the district of the remote station",
+   "why": "No indicator is needed for a transmitter in the US."
+  },
+  {
+   "q": "E2C12",
+   "wrong": "Jitter",
+   "why": "Jitter is variation in the delay. The delay itself is latency."
+  }
+ ],
+ "questions": [
+  "E1A08",
+  "E1C05",
+  "E1C08",
+  "E1F10",
+  "E2C01",
+  "E2C12"
+ ]
+}

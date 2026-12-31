@@ -1,0 +1,105 @@
+{
+ "id": "test-gear",
+ "minutes": 7,
+ "recap": [
+  "A dummy load lets you test a transmitter without sending a signal. It's a 50 ohm resistor on a heat sink.",
+  "An antenna analyzer shows where an antenna is resonant.",
+  "A directional wattmeter can tell you the SWR.",
+  "Power and SWR meters go in the feed line, between radio and antenna."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Test without bothering anyone",
+   "p": [
+    "You want to check your transmitter. Try the antenna first and see what happens."
+   ],
+   "scene": "dummy",
+   "goal": "Send a test into the dummy load.",
+   "after": "A **dummy load** looks like an antenna to your radio, but turns the power into heat."
+  },
+  {
+   "t": "pool",
+   "q": "T7C01",
+   "why": "Testing without going on the air."
+  },
+  {
+   "t": "say",
+   "h": "What's inside it?",
+   "p": [
+    "A 50 ohm resistor, so the match is perfect, bolted to metal fins that get rid of the heat.",
+    "It has to be **non-inductive**, meaning not a wound coil of wire. A coil would push back differently at each frequency."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7C03",
+   "why": "A resistor and a heat sink. No power supply, no relay."
+  },
+  {
+   "t": "play",
+   "h": "Where does the meter go?",
+   "p": [],
+   "scene": "gap",
+   "goal": "Find the right place for a power meter.",
+   "after": "It has to sit where the signal passes: after the radio, before the antenna.",
+   "cfg": {
+    "nodes": [
+     [
+      "psu",
+      "Power|supply"
+     ],
+     [
+      "rig",
+      "Radio"
+     ],
+     [
+      "ant",
+      "Antenna"
+     ]
+    ],
+    "part": "The meter",
+    "gaps": [
+     "That wire carries only DC from the supply. No radio signal there.",
+     "Right. Everything the radio sends passes through here."
+    ],
+    "right": 1
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T4A05",
+   "why": "In the feed line."
+  },
+  {
+   "t": "say",
+   "h": "From power to SWR",
+   "p": [
+    "A **directional wattmeter** measures power going out, and then power coming back. Compare the two and you have your SWR."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7C08",
+   "why": "Forward and reflected power give you the SWR. The last answer is about Shakespeare."
+  },
+  {
+   "t": "pool",
+   "q": "T4A02",
+   "why": "A meter made for HF may read nonsense on UHF, and too much power can burn it out."
+  },
+  {
+   "t": "say",
+   "h": "The favorite tool",
+   "p": [
+    "An **antenna analyzer** sends a tiny signal of its own and draws you a curve of how the antenna behaves at every frequency. Small ones cost less than a pair of shoes.",
+    "Remember trimming the whip to 146 MHz? This is how you'd see that curve for real."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T7C02",
+   "why": "The analyzer. A frequency counter measures signals, not antennas."
+  }
+ ]
+}

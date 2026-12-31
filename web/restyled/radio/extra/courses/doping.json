@@ -1,0 +1,49 @@
+{
+ "id": "doping",
+ "minutes": 6,
+ "recap": [
+  "N-type has extra electrons. P-type has holes.",
+  "An acceptor impurity adds holes. A donor adds electrons.",
+  "Reverse bias pulls them apart and widens the depletion region."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Pure silicon is boring",
+   "p": [
+    "Pure silicon hardly conducts. Mix in one foreign atom per ten million, and everything changes. Some atoms bring an extra electron along: they’re **donors** and make **N-type**. Others are one short. They leave a **hole**, and they’re called **acceptors**. That’s **P-type**."
+   ],
+   "brush": {
+    "h": "What’s a hole?",
+    "p": [
+     "A place where an electron is missing. Neighbors keep jumping in, so the hole moves along as if it were a positive charge."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "E6A02",
+   "why": "N-type. N for negative, like electrons."
+  },
+  {
+   "t": "pool",
+   "q": "E6A04",
+   "why": "An acceptor. It accepts an electron and leaves a hole."
+  },
+  {
+   "t": "play",
+   "h": "Where the two meet",
+   "p": [
+    "Put P next to N and you have a diode. In the middle, electrons and holes cancel out and leave an empty zone."
+   ],
+   "scene": "xpn",
+   "goal": "Stop the current, and make the empty zone as wide as you can.",
+   "after": "With **reverse** voltage, holes and electrons are pulled away from each other. The empty zone, the **depletion region**, grows, and nothing gets across."
+  },
+  {
+   "t": "pool",
+   "q": "E6A03",
+   "why": "They’re pulled apart, and the depletion region gets wider."
+  }
+ ]
+}

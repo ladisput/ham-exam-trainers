@@ -1,0 +1,104 @@
+{
+ "id": "mixers-2",
+ "minutes": 7,
+ "recap": [
+  "A mixer gives the sum and the difference.",
+  "Mixing is also called heterodyning.",
+  "You tune the local oscillator to bring a station to the IF.",
+  "An image is twice the IF away from the signal you want."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Add and subtract",
+   "p": [
+    "Feed two frequencies into a **mixer** and out come two new ones: the **sum** and the **difference**. Mixing two signals like this is called **heterodyning**."
+   ],
+   "brush": {
+    "h": "Where did I see mixers before?",
+    "p": [
+     "A transverter used one to move a 28 MHz signal to 144 MHz: 28 + 116 = 144."
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G8B11",
+   "why": "Sum and difference."
+  },
+  {
+   "t": "pool",
+   "q": "G8B03",
+   "why": "An old word for mixing. Hams still say superhet, short for superheterodyne."
+  },
+  {
+   "t": "play",
+   "h": "Tune a receiver",
+   "p": [
+    "It's hard to build a sharp filter that moves. So receivers have one very good filter that stays put, at the **intermediate frequency**, or IF. Here it's 9 MHz. You bring each station to the filter."
+   ],
+   "scene": "superhet",
+   "goal": "Bring the station at 14.200 MHz into the filter.",
+   "after": "You didn't touch the filter or the station. You moved the **local oscillator**, and the difference landed on 9 MHz."
+  },
+  {
+   "t": "pool",
+   "q": "G8B01",
+   "why": "The local oscillator is the one that moves when you turn the dial."
+  },
+  {
+   "t": "play",
+   "h": "An uninvited guest",
+   "p": [
+    "The oscillator is at 23.2 MHz and the filter is at 9 MHz. The station at 14.2 gets in. Is it the only one?"
+   ],
+   "scene": "image",
+   "goal": "Find another frequency that also lands on 9 MHz.",
+   "after": "32.2 − 23.2 is 9, too. It's called an **image**, and it sits **twice the IF** away from the one you want: 14.2 + 18 = 32.2."
+  },
+  {
+   "t": "pool",
+   "q": "G8B02",
+   "why": "Twice the IF away: image response."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "Your receiver has an IF of {I} MHz. The local oscillator is above the signal. You're listening on {F} MHz. Where is the image?",
+   "sets": [
+    {
+     "I": 9,
+     "F": 7.2,
+     "ans": 25.2,
+     "s": 16.2
+    },
+    {
+     "I": 10.7,
+     "F": 146,
+     "ans": 167.4,
+     "s": 156.7
+    },
+    {
+     "I": 0.455,
+     "F": 3.9,
+     "ans": 4.81,
+     "s": 4.355
+    }
+   ],
+   "calc": "F+2*I",
+   "unit": "MHz",
+   "hints": [
+    "The image is twice the IF away.",
+    "||{F} + 2 × {I}"
+   ],
+   "after": "Signal plus twice the IF.",
+   "slips": [
+    [
+     "s",
+     "That's where the oscillator is. The image is just as far away on the other side."
+    ]
+   ],
+   "tol": 0.003
+  }
+ ]
+}

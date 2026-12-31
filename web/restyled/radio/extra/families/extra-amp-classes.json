@@ -1,0 +1,111 @@
+{
+ "id": "extra-amp-classes",
+ "exam": "extra",
+ "title": "Amplifier classes: A, AB, C and D",
+ "idea": "The class says how long the transistor conducts in each cycle. More conduction, cleaner signal. Less conduction, less waste.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Class",
+    "Conducts",
+    "Good for"
+   ],
+   [
+    "A",
+    "360 degrees, all of it",
+    "Cleanest, wasteful"
+   ],
+   [
+    "AB",
+    "More than 180, less than 360",
+    "Linear SSB amplifiers"
+   ],
+   [
+    "B",
+    "180 degrees",
+    "Push-pull pairs"
+   ],
+   [
+    "C",
+    "Less than 180",
+    "FM and CW, never SSB"
+   ],
+   [
+    "D",
+    "Switches on and off",
+    "High efficiency"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-extra-amp-classes",
+  "config": {
+   "presets": [
+    {
+     "q": "E7B04",
+     "tab": "bias",
+     "b": 1
+    },
+    {
+     "q": "E7B01",
+     "tab": "bias",
+     "b": 0.3
+    },
+    {
+     "q": "E7B07",
+     "tab": "bias",
+     "b": -0.4
+    },
+    {
+     "q": "E7B02",
+     "tab": "sw"
+    },
+    {
+     "q": "E7B03",
+     "tab": "sw",
+     "filt": true
+    },
+    {
+     "q": "E7B08",
+     "tab": "sw"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7B01",
+   "wrong": "Exactly 180 degrees",
+   "why": "That is class B. The A in AB adds a bit more than half."
+  },
+  {
+   "q": "E7B04",
+   "wrong": "Approximately halfway between the emitter voltage and the base voltage",
+   "why": "Halfway is right, but between saturation and cutoff."
+  },
+  {
+   "q": "E7B08",
+   "wrong": "Switching amplifiers use push-pull circuits",
+   "why": "Linear ones use push-pull too. The saving comes from being fully on or fully off."
+  },
+  {
+   "q": "E7B02",
+   "wrong": "An amplifier that uses drift-mode FETs for high efficiency",
+   "why": "The D does not stand for drift. Class D switches."
+  },
+  {
+   "q": "E7B07",
+   "wrong": "Reduced intermodulation products",
+   "why": "Class C makes far more of them."
+  }
+ ],
+ "questions": [
+  "E7B01",
+  "E7B02",
+  "E7B03",
+  "E7B04",
+  "E7B07",
+  "E7B08"
+ ]
+}

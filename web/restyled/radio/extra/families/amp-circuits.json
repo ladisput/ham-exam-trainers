@@ -1,0 +1,114 @@
+{
+ "id": "amp-circuits",
+ "exam": "extra",
+ "title": "Amplifier circuits part by part",
+ "idea": "Ask where the signal goes in and where it comes out. The terminal left over names the circuit.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Clue",
+    "Answer"
+   ],
+   [
+    "R1 and R2 on the base",
+    "Voltage divider bias"
+   ],
+   [
+    "R3 in the emitter",
+    "Self bias"
+   ],
+   [
+    "Out at the collector",
+    "Common emitter"
+   ],
+   [
+    "Out at the emitter",
+    "Emitter follower, in phase"
+   ],
+   [
+    "Grid at ground",
+    "Low input impedance"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-amp-circuits",
+  "config": {
+   "presets": [
+    {
+     "q": "E7B10",
+     "tab": "fig",
+     "look": "r12"
+    },
+    {
+     "q": "E7B11",
+     "tab": "fig",
+     "look": "r3",
+     "dt": 30
+    },
+    {
+     "q": "E7B12",
+     "tab": "fig",
+     "look": "all"
+    },
+    {
+     "q": "E7B09",
+     "tab": "three",
+     "k": "cf"
+    },
+    {
+     "q": "E7B06",
+     "tab": "three",
+     "k": "gg"
+    },
+    {
+     "q": "E7B05",
+     "tab": "osc",
+     "sup": true,
+     "neut": true
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E7B12",
+   "wrong": "Emitter follower",
+   "why": "There the output comes from the emitter. In Figure E7-1 it comes from the collector."
+  },
+  {
+   "q": "E7B11",
+   "wrong": "Output load resistor",
+   "why": "The load is the unnamed resistor up at the collector. R3 is down at the emitter."
+  },
+  {
+   "q": "E7B10",
+   "wrong": "Load resistors",
+   "why": "They sit on the base, at the input. They only set the bias."
+  },
+  {
+   "q": "E7B09",
+   "wrong": "Low input impedance and phase inversion from input to output",
+   "why": "Wrong twice. A follower has high input impedance and does not invert."
+  },
+  {
+   "q": "E7B06",
+   "wrong": "High power gain",
+   "why": "Much of the drive passes straight through, so the gain is modest."
+  },
+  {
+   "q": "E7B05",
+   "wrong": "Tune the stage for minimum loading",
+   "why": "A lightly loaded stage is more likely to oscillate."
+  }
+ ],
+ "questions": [
+  "E7B05",
+  "E7B06",
+  "E7B09",
+  "E7B10",
+  "E7B11",
+  "E7B12"
+ ]
+}

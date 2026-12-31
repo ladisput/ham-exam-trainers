@@ -1,0 +1,64 @@
+{
+ "id": "yagi-parts",
+ "minutes": 6,
+ "recap": [
+  "The driven element is about 1/2 wavelength.",
+  "The reflector is longer. The director is shorter.",
+  "A longer boom with more directors gives more gain.",
+  "Front-to-back: main lobe compared with the opposite direction."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Three pieces of metal",
+   "p": [
+    "The middle one is the **driven element**, connected to your coax. It's about **half a wavelength**, just like a dipole. The other two aren't connected to anything."
+   ],
+   "scene": "yagil",
+   "goal": "Choose lengths so that the power goes to the right.",
+   "after": "The one behind is a bit **longer** and pushes the signal back: the **reflector**. The one in front is a bit **shorter** and pulls it forward: the **director**."
+  },
+  {
+   "t": "pool",
+   "q": "G9C02",
+   "why": "Half a wavelength, like the dipole it is."
+  },
+  {
+   "t": "pool",
+   "q": "G9C03",
+   "why": "Reflector longer, director shorter."
+  },
+  {
+   "t": "play",
+   "h": "Make it longer",
+   "p": [
+    "Add more directors on a longer boom."
+   ],
+   "scene": "yagin",
+   "goal": "Get at least 11 dBi of gain.",
+   "after": "More **gain**, and the beam gets narrower."
+  },
+  {
+   "t": "pool",
+   "q": "G9C05",
+   "why": "Gain goes up. The beamwidth goes down."
+  },
+  {
+   "t": "say",
+   "h": "Two words for the pattern",
+   "p": [
+    "The big bulge at the front is the **main lobe**, the direction of strongest radiation. **Front-to-back ratio** compares the power in the main lobe with the power going out the back."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G9C08",
+   "why": "The direction where it's strongest."
+  },
+  {
+   "t": "pool",
+   "q": "G9C07",
+   "why": "Front power compared with back power."
+  }
+ ]
+}

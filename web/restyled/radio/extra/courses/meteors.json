@@ -1,0 +1,43 @@
+{
+ "id": "meteors",
+ "minutes": 5,
+ "recap": [
+  "A meteor leaves a trail of ionized gas in the E region.",
+  "Best from 28 to 148 MHz.",
+  "MSK144 is made for it: short messages, over and over."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A mirror for half a second",
+   "p": [
+    "Every day, millions of specks of dust hit our atmosphere and burn up about 60 miles above us. Each one leaves a thin line of charged gas behind. For a moment, that line reflects radio."
+   ],
+   "scene": "xmet",
+   "goal": "Find the band where the trails work best.",
+   "after": "6 meters is the favorite. Anything from **28 to 148 MHz** can work."
+  },
+  {
+   "t": "pool",
+   "q": "E3A08",
+   "why": "The E region, about 60 miles up."
+  },
+  {
+   "t": "pool",
+   "q": "E3A09",
+   "why": "28 to 148 MHz: from 10 meters through 2 meters."
+  },
+  {
+   "t": "say",
+   "h": "Say it fast",
+   "p": [
+    "A trail often lasts less than a second. So **MSK144** sends the same short message again and again, very quickly. One lucky trail is enough to carry a whole copy."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2D01",
+   "why": "MSK144. MS as in meteor scatter."
+  }
+ ]
+}

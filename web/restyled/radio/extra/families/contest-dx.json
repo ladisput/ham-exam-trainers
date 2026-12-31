@@ -1,0 +1,140 @@
+{
+ "id": "contest-dx",
+ "exam": "extra",
+ "title": "Contests, DX and logging",
+ "idea": "Know where contests happen, how to call in a crowd, and which file or person handles the paperwork.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "What",
+    "Answer"
+   ],
+   [
+    "No contests on",
+    "30 m"
+   ],
+   [
+    "VHF/UHF contest action",
+    "Weak signal segment, near the calling frequency"
+   ],
+   [
+    "In a pileup",
+    "Full call sign, once or twice"
+   ],
+   [
+    "Contest log format",
+    "Cabrillo"
+   ],
+   [
+    "Log exchange format",
+    "ADIF"
+   ],
+   [
+    "DX confirmations",
+    "LoTW or the QSL manager"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-contest-dx",
+  "config": {
+   "presets": [
+    {
+     "q": "E2C03",
+     "tab": "band",
+     "b": "30"
+    },
+    {
+     "q": "E2C06",
+     "tab": "vhf",
+     "f": 144.2
+    },
+    {
+     "q": "E2C10",
+     "tab": "pile",
+     "split": true,
+     "call": "full"
+    },
+    {
+     "q": "E2C11",
+     "tab": "pile",
+     "split": true,
+     "call": "full"
+    },
+    {
+     "q": "E2C07",
+     "tab": "log",
+     "to": "spon"
+    },
+    {
+     "q": "E2C02",
+     "tab": "log",
+     "to": "prog"
+    },
+    {
+     "q": "E2C08",
+     "tab": "log",
+     "to": "lotw"
+    },
+    {
+     "q": "E2C05",
+     "tab": "log",
+     "to": "mgr"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Cabrillo",
+   "how": "Contest logs, sent to the sponsor."
+  },
+  {
+   "term": "ADIF",
+   "how": "Log data, passed between programs."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E2C02",
+   "wrong": "ARLD",
+   "why": "Not a log format. The one to know is ADIF."
+  },
+  {
+   "q": "E2C03",
+   "wrong": "6 meters",
+   "why": "A popular contest band. The quiet one is 30 m."
+  },
+  {
+   "q": "E2C05",
+   "wrong": "Run a net to allow many stations to contact a rare DX station",
+   "why": "The manager deals with confirmations, not contacts."
+  },
+  {
+   "q": "E2C06",
+   "wrong": "In the middle of the band, usually 25 kHz above the national calling frequency",
+   "why": "Look in the weak signal segment, close to the calling frequency."
+  },
+  {
+   "q": "E2C07",
+   "wrong": "A method of exchanging information during a contest QSO",
+   "why": "It is for sending in the log afterward."
+  },
+  {
+   "q": "E2C11",
+   "wrong": "Send only the last two letters of your call sign until you make contact",
+   "why": "Always the full call sign."
+  }
+ ],
+ "questions": [
+  "E2C02",
+  "E2C03",
+  "E2C05",
+  "E2C06",
+  "E2C07",
+  "E2C08",
+  "E2C10",
+  "E2C11"
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "id": "erp",
+ "minutes": 8,
+ "recap": [
+  "ERP: all gains and losses together, compared to a dipole.",
+  "EIRP: the same with dBi.",
+  "3 dB: times 2. 1 dB: times 1.26. 10 dB: times 10."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A chain of gains and losses",
+   "p": [
+    "Your transmitter makes 100 watts. Some of it warms the cable. The antenna concentrates the rest. What counts at the other end is the **effective radiated power**."
+   ],
+   "scene": "xerp",
+   "goal": "Get 400 watts ERP, with some loss in the cable.",
+   "after": "Add up all the decibels first. Then turn the sum into a factor, just once."
+  },
+  {
+   "t": "pool",
+   "q": "E9A03",
+   "why": "Effective radiated power."
+  },
+  {
+   "t": "say",
+   "h": "Decibels in your head",
+   "p": [
+    "Exam questions want watts at the end. So you need to turn decibels into a factor."
+   ],
+   "brush": {
+    "h": "Decibels to factors without a calculator",
+    "p": [
+     "3 dB is times 2, and 10 dB is times 10. One single decibel is times 1.26.",
+     "So 2 dB is 1.26 × 1.26, about 1.59. And 6 dB is 2 × 2 = 4."
+    ]
+   }
+  },
+  {
+   "t": "work",
+   "h": "One from the exam",
+   "p": [
+    "A repeater with 200 watts. Cable 4 dB, duplexer 3.2 dB, circulator 0.8 dB. The antenna has 10 dBd."
+   ],
+   "lines": [
+    [
+     "Add up the losses.",
+     "4 + 3.2 + 0.8 = 8 dB"
+    ],
+    [
+     "Gain minus loss.",
+     "10 − 8 = 2 dB"
+    ],
+    [
+     "2 dB as a factor.",
+     "1.26 × 1.26 = 1.59"
+    ],
+    [
+     "Times the power.",
+     "200 × 1.59 = 317 W"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9A06",
+   "why": "10 − 8 is +2 dB. That’s 1.59 times 200 watts, 317 watts."
+  },
+  {
+   "t": "pool",
+   "q": "E9A02",
+   "why": "7 − 4.2 is +2.8 dB, a bit less than double. A bit less than 300 watts: 286."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "The feed line loses {a} dB, the duplexer {b} dB. The antenna has {g} dBd. How many decibels are left over?",
+   "sets": [
+    {
+     "a": 1.5,
+     "b": 2.5,
+     "g": 9,
+     "ans": 5,
+     "s": 13
+    },
+    {
+     "a": 3,
+     "b": 1.8,
+     "g": 6,
+     "ans": 1.2,
+     "s": 10.8
+    },
+    {
+     "a": 2.2,
+     "b": 1.6,
+     "g": 10,
+     "ans": 6.2,
+     "s": 13.8
+    }
+   ],
+   "calc": "g-a-b",
+   "unit": "dB",
+   "tol": 0.01,
+   "hints": [
+    "The antenna adds, everything else takes away.",
+    "||{g} − {a} − {b}"
+   ],
+   "slips": [
+    [
+     "s",
+     "Losses are taken away from the gain."
+    ]
+   ],
+   "after": "Losses down, gain up."
+  },
+  {
+   "t": "pool",
+   "q": "E9A07",
+   "why": "7 − 6 is +1 dB. 200 × 1.26 is 252 watts. It’s EIRP because the gain is in dBi."
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "phase-noise",
+ "minutes": 7,
+ "recap": [
+  "Phase noise of your oscillator or clock mixes with strong neighbors.",
+  "Reciprocal mixing: a clean strong signal sounds noisy because of your oscillator.",
+  "An SDR overloads above the reference voltage of its converter."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "It’s not them, it’s you",
+   "p": [
+    "No oscillator is perfectly pure. Around its frequency there’s always a little noise. In the mixer, a strong neighbor gets wrapped in the noise of **your** oscillator."
+   ],
+   "scene": "xphn",
+   "goal": "Clean up your oscillator until you hear your station.",
+   "after": "This is **reciprocal mixing**. Roles are swapped: the strong signal acts as the oscillator, and your oscillator’s noise is what gets received."
+  },
+  {
+   "t": "pool",
+   "q": "E4C13",
+   "why": "Your oscillator’s phase noise mixes with strong neighbors."
+  },
+  {
+   "t": "pool",
+   "q": "E4C01",
+   "why": "In an SDR it’s the master clock. The effect is the same: interference from strong signals nearby."
+  },
+  {
+   "t": "say",
+   "h": "A hard ceiling",
+   "p": [
+    "An analog receiver gets worse slowly. A converter just stops. Above its **reference voltage**, there are no more numbers, and everything turns into garbage at once."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Your SDR shows “overload” on 40 meters at night. What do you try first?",
+   "a": [
+    "The attenuator",
+    "More volume",
+    "A longer antenna"
+   ],
+   "c": 0,
+   "why": "Or a filter at the input. Less voltage at the converter is what counts."
+  },
+  {
+   "t": "pool",
+   "q": "E4C08",
+   "why": "The reference voltage of the converter."
+  }
+ ]
+}

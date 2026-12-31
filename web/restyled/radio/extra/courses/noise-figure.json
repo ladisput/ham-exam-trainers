@@ -1,0 +1,37 @@
+{
+ "id": "noise-figure",
+ "minutes": 7,
+ "recap": [
+  "Noise figure: how much noise the receiver makes, compared to the theoretical minimum.",
+  "On the low bands, noise from the sky is much louder. You can attenuate without losing anything."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "No receiver is perfect",
+   "p": [
+    "Real receivers add some noise of their own. The **noise figure** says how much more, in dB, than the unavoidable minimum. On 2 meters and up, a low noise figure is worth money."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4C04",
+   "why": "The receiver’s noise compared to the theoretical minimum, in dB."
+  },
+  {
+   "t": "play",
+   "h": "On 40 meters, it doesn’t matter",
+   "p": [
+    "Down there, thunderstorms from half the world make much more noise than any receiver. And in the evening, there are very strong stations too."
+   ],
+   "scene": "xatten",
+   "goal": "Get the big station out of the overload zone without burying your friend.",
+   "after": "The attenuator weakens signal and sky noise **alike**. As long as the sky is louder than the receiver, you lose nothing."
+  },
+  {
+   "t": "pool",
+   "q": "E4C11",
+   "why": "The noise from the sky is still louder than the receiver’s own, even after the attenuator."
+  }
+ ]
+}

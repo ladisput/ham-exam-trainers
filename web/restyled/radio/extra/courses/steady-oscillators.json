@@ -1,0 +1,66 @@
+{
+ "id": "steady-oscillators",
+ "minutes": 6,
+ "recap": [
+  "Microphonic: vibration changes the frequency. Isolate the oscillator from the case.",
+  "NP0 capacitors don’t change with temperature.",
+  "For microwaves: GPS, rubidium, or a dielectric resonator."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "It hears you",
+   "p": [
+    "Knock on an old radio and the tone wobbles. The parts move a hair, and the frequency moves with them. That’s called **microphonic**."
+   ],
+   "scene": "xmicro",
+   "goal": "Knock on the box without the frequency jumping.",
+   "after": "Mount the oscillator on something soft, away from the case."
+  },
+  {
+   "t": "pool",
+   "q": "E7H02",
+   "why": "Vibration changes the frequency."
+  },
+  {
+   "t": "pool",
+   "q": "E7H07",
+   "why": "Isolate it mechanically from the enclosure."
+  },
+  {
+   "t": "say",
+   "h": "Warm-up drift",
+   "p": [
+    "As a radio warms up, its capacitors change a little. **NP0** capacitors don’t. The name says it: negative, positive, zero. No change in either direction."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7H08",
+   "why": "NP0 capacitors."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Your oscillator is off by 1 part per million. How far off are you on 10 GHz?",
+   "a": [
+    "10 hertz",
+    "10,000 hertz"
+   ],
+   "c": 1,
+   "why": "One millionth of 10 billion. For SSB, that’s hopeless."
+  },
+  {
+   "t": "say",
+   "h": "An atom keeps the beat",
+   "p": [
+    "That’s why microwave operators borrow from atomic clocks. Satellites for GPS carry some, and small rubidium standards show up at flea markets. A temperature-controlled dielectric resonator is another way."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E7H13",
+   "why": "All of them work."
+  }
+ ]
+}

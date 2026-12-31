@@ -1,0 +1,46 @@
+{
+ "id": "spread",
+ "minutes": 8,
+ "recap": [
+  "Frequency hopping: jump around in a pseudorandom sequence.",
+  "Direct sequence: a fast bit stream shifts the phase of the carrier.",
+  "The receiver suppresses whatever doesn’t follow the code."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A moving target",
+   "p": [
+    "**Pseudorandom** means it looks random, but both sides know the list."
+   ],
+   "scene": "xhop",
+   "goal": "Get your message past the interference.",
+   "after": "**Frequency hopping**. Sender and receiver jump together, and the interference stays behind."
+  },
+  {
+   "t": "pool",
+   "q": "E8D03",
+   "why": "Quickly changing frequency in a pseudorandom sequence."
+  },
+  {
+   "t": "play",
+   "h": "The secret handshake",
+   "p": [
+    "The other way: multiply every bit by a very fast code of ones and zeros. That smears the signal over a wide range, until it looks like noise. Whoever has the code can pull it back together."
+   ],
+   "scene": "xdsss",
+   "goal": "Slide the code until it fits.",
+   "after": "**Direct sequence**. GPS works like this: its signals arrive weaker than the noise."
+  },
+  {
+   "t": "pool",
+   "q": "E8D02",
+   "why": "Direct sequence."
+  },
+  {
+   "t": "pool",
+   "q": "E8D01",
+   "why": "The receiver suppresses everything that doesn’t use the same code."
+  }
+ ]
+}

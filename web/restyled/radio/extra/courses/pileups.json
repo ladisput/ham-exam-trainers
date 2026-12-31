@@ -1,0 +1,61 @@
+{
+ "id": "pileups",
+ "minutes": 7,
+ "recap": [
+  "DX stations listen on a different frequency: “up 5”.",
+  "Send your full call sign, once or twice.",
+  "A QSL manager takes care of the cards."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Listen first",
+   "p": [
+    "A rare island is on the air. If everyone called on its frequency, nobody would hear it any more. So it transmits here and listens a bit higher. That’s **split** operation."
+   ],
+   "scene": "xup",
+   "goal": "Work out where the DX will listen next, and call there.",
+   "after": "Good operators listen for **who** gets answered and **where**. That beats any amplifier."
+  },
+  {
+   "t": "pool",
+   "q": "E2C10",
+   "why": "All of them."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "The DX says “5 up”. What do you do?",
+   "a": [
+    "Call 5 times",
+    "Transmit 5 kHz higher, and keep listening here"
+   ],
+   "c": 1,
+   "why": "Every modern radio has two VFOs and a split button for that."
+  },
+  {
+   "t": "say",
+   "h": "Your turn to call",
+   "p": [
+    "Not half of your call sign. Not the name of the island. Not your life story."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2C11",
+   "why": "Your full call sign, once or twice."
+  },
+  {
+   "t": "say",
+   "h": "The card",
+   "p": [
+    "DX stations make tens of thousands of contacts in a week. Usually, a friend at home, the **QSL manager**, handles all the confirmations."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2C05",
+   "why": "Handles the confirmations for the DX station."
+  }
+ ]
+}

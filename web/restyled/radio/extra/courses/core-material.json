@@ -1,0 +1,55 @@
+{
+ "id": "core-material",
+ "minutes": 7,
+ "recap": [
+  "Permeability sets how much a core raises the inductance.",
+  "Ferrite: high permeability, fewer turns.",
+  "Powdered iron: more stable with temperature.",
+  "Brass lowers the inductance."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Fill the middle",
+   "p": [
+    "You can put something inside a coil. How much it helps is called its **permeability**."
+   ],
+   "brush": {
+    "h": "Is that like permittivity?",
+    "p": [
+     "That’s the word for capacitors. Permeability is magnetic, for coils."
+    ]
+   },
+   "scene": "xcore",
+   "goal": "Reach 10 microhenries with 12 turns or fewer.",
+   "after": "**Ferrite** wins easily. And brass makes it worse: currents flow in the brass and push back against the field."
+  },
+  {
+   "t": "pool",
+   "q": "E6D06",
+   "why": "Permeability."
+  },
+  {
+   "t": "pool",
+   "q": "E6D05",
+   "why": "Fewer turns with ferrite. It’s powdered iron that’s more stable."
+  },
+  {
+   "t": "pool",
+   "q": "E6D11",
+   "why": "Brass. Turning a brass screw into a coil is an old way to tune it upward."
+  },
+  {
+   "t": "say",
+   "h": "When the radio warms up",
+   "p": [
+    "Ferrite gives you a lot of inductance, but it changes with heat. In an oscillator or a filter, that moves your frequency. Then **powdered iron** is the better choice."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6D08",
+   "why": "Powdered iron. Brass and aluminum aren’t magnetic at all."
+  }
+ ]
+}

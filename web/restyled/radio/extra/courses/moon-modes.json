@@ -1,0 +1,48 @@
+{
+ "id": "moon-modes",
+ "minutes": 6,
+ "recap": [
+  "JT65 decodes signals far below the noise. It uses many tones (multitone AFSK).",
+  "Q65 is made for EME and averages several receive cycles.",
+  "The names of the modes don’t tell you their bandwidth."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Below the noise",
+   "p": [
+    "A signal off the moon is often far too weak to hear. **JT65** was made for this. For almost a minute it sends one tone after another, chosen from 65 tones. The computer knows exactly where to look."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E2D05",
+   "why": "It decodes very weak signals. The 65 is the number of tones, not the bandwidth in hertz."
+  },
+  {
+   "t": "pool",
+   "q": "E2D09",
+   "why": "Many audio tones, so multitone AFSK."
+  },
+  {
+   "t": "play",
+   "h": "Listen again, and add it up",
+   "p": [
+    "Noise is different every time. The signal is always the same."
+   ],
+   "scene": "xavg",
+   "goal": "Keep receiving until the message stands out.",
+   "after": "The noise averages out and the signal grows. **Q65** does this by itself, and that’s its big advantage over JT65."
+  },
+  {
+   "t": "pool",
+   "q": "E2E07",
+   "why": "It averages several receive cycles."
+  },
+  {
+   "t": "pool",
+   "q": "E2D03",
+   "why": "Q65 is made for EME. MSK144 is for meteors."
+  }
+ ]
+}

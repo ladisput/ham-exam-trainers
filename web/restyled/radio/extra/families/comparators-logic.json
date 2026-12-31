@@ -1,0 +1,138 @@
+{
+ "id": "comparators-logic",
+ "exam": "extra",
+ "title": "Comparators and logic families",
+ "idea": "A comparator or a logic input decides between high and low. Hysteresis, thresholds and pull-ups all keep that decision clean.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Term",
+    "Meaning"
+   ],
+   [
+    "Hysteresis",
+    "Two thresholds, so noise cannot cause chatter"
+   ],
+   [
+    "CMOS threshold",
+    "About half the supply voltage"
+   ],
+   [
+    "Pull-up, pull-down",
+    "Sets the voltage of an open input"
+   ],
+   [
+    "Tri-state",
+    "0, 1 or disconnected"
+   ],
+   [
+    "Lowest power",
+    "CMOS"
+   ],
+   [
+    "BiCMOS",
+    "CMOS input, bipolar output"
+   ],
+   [
+    "FPGA",
+    "Designed in HDL"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-comparators-logic",
+  "config": {
+   "presets": [
+    {
+     "q": "E6C01",
+     "tab": "cmp",
+     "nz": 50,
+     "hy": 60
+    },
+    {
+     "q": "E6C02",
+     "tab": "cmp",
+     "nz": 0,
+     "hy": 0
+    },
+    {
+     "q": "E6C06",
+     "tab": "cm"
+    },
+    {
+     "q": "E6C07",
+     "tab": "pull",
+     "rp": "up"
+    },
+    {
+     "q": "E6C03",
+     "tab": "bus",
+     "d1": "1",
+     "d2": "z"
+    },
+    {
+     "q": "E6C05",
+     "tab": "fam",
+     "fm": "cmos"
+    },
+    {
+     "q": "E6C04",
+     "tab": "fam",
+     "fm": "bic"
+    },
+    {
+     "q": "E6C09",
+     "tab": "fpga"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E6C01",
+   "wrong": "To increase the sensitivity",
+   "why": "It lowers sensitivity a little, on purpose."
+  },
+  {
+   "q": "E6C02",
+   "wrong": "The reference level appears at the output",
+   "why": "The output only goes high or low."
+  },
+  {
+   "q": "E6C03",
+   "wrong": "Logic devices that utilize ternary math",
+   "why": "The third state is disconnected, not a third digit."
+  },
+  {
+   "q": "E6C04",
+   "wrong": "It is immune to electrostatic damage",
+   "why": "Static still kills it."
+  },
+  {
+   "q": "E6C05",
+   "wrong": "ECL",
+   "why": "The fastest and the hungriest."
+  },
+  {
+   "q": "E6C06",
+   "wrong": "The input switching threshold is about twice the power supply voltage",
+   "why": "No input could ever reach that. It is half."
+  },
+  {
+   "q": "E6C09",
+   "wrong": "Machine and assembly language",
+   "why": "Those program a processor. An FPGA is described in HDL."
+  }
+ ],
+ "questions": [
+  "E6C01",
+  "E6C02",
+  "E6C03",
+  "E6C04",
+  "E6C05",
+  "E6C06",
+  "E6C07",
+  "E6C09"
+ ]
+}

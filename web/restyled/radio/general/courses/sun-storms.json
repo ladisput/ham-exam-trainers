@@ -1,0 +1,91 @@
+{
+ "id": "sun-storms",
+ "minutes": 9,
+ "recap": [
+  "Flare radiation arrives in 8 minutes and hits the low bands hardest.",
+  "A coronal mass ejection takes 15 hours to several days.",
+  "Geomagnetic storms hurt HF near the poles, and can give VHF an aurora to bounce off.",
+  "Particles from coronal holes disturb HF."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "An eruption, minute by minute",
+   "p": [
+    "The sun just let go of a flare and a huge cloud of particles. Watch both of them come."
+   ],
+   "scene": "flare",
+   "goal": "Move time forward until both have hit Earth.",
+   "after": "The flare's radiation is light. It takes **8 minutes**. The cloud is made of matter, so it's far slower: **15 hours to several days**."
+  },
+  {
+   "t": "pool",
+   "q": "G3A03",
+   "why": "Ultraviolet and X-rays travel at the speed of light. The sun is 8 light minutes away."
+  },
+  {
+   "t": "pool",
+   "q": "G3A11",
+   "why": "A coronal mass ejection is a cloud of particles. It needs hours or days."
+  },
+  {
+   "t": "play",
+   "h": "First hit: the flare",
+   "p": [
+    "The burst of X-rays thickens the D region on the day side of Earth."
+   ],
+   "scene": "sid",
+   "goal": "Turn up the flare until only the highest band gets through.",
+   "after": "The low bands go first and come back last. This is a **sudden ionospheric disturbance**."
+  },
+  {
+   "t": "pool",
+   "q": "G3A02",
+   "why": "The D region absorbs low frequencies most, so the higher bands suffer less."
+  },
+  {
+   "t": "say",
+   "h": "Second hit: the storm",
+   "p": [
+    "When the cloud arrives, it shakes the Earth's magnetic field. A disturbance like that is a **geomagnetic storm**, and it doesn't last."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3A06",
+   "why": "Temporary, and in the Earth's magnetic field. It has nothing to do with thunder."
+  },
+  {
+   "t": "play",
+   "h": "Turn up the storm",
+   "p": [
+    "The Earth's field steers the particles toward the poles."
+   ],
+   "scene": "kidx",
+   "goal": "Make the storm strong enough to break the path over the pole.",
+   "after": "Signals that pass near the poles suffer most. Those are the **high latitude** paths. But the same storm lights up the aurora, and VHF signals can bounce off it."
+  },
+  {
+   "t": "pool",
+   "q": "G3A08",
+   "why": "Paths near the poles get worse. Nothing about HF gets better."
+  },
+  {
+   "t": "pool",
+   "q": "G3A09",
+   "why": "Point a VHF beam at the aurora and you can bounce a signal off it."
+  },
+  {
+   "t": "say",
+   "h": "Holes in the sun",
+   "p": [
+    "There are also **coronal holes**, places where particles stream out steadily. When that stream reaches us, HF is disturbed too."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G3A14",
+   "why": "Charged particles mean trouble for HF."
+  }
+ ]
+}

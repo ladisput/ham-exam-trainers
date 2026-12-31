@@ -1,0 +1,99 @@
+{
+ "id": "crystals",
+ "exam": "extra",
+ "title": "Quartz crystals and piezoelectricity",
+ "idea": "Quartz makes a voltage when squeezed and flexes when you apply one. In a circuit it acts like a very sharp tuned circuit.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "What",
+    "Remember"
+   ],
+   [
+    "Piezoelectric",
+    "Stress gives voltage, voltage gives movement"
+   ],
+   [
+    "Equivalent circuit",
+    "Series RLC, with a shunt C across it"
+   ],
+   [
+    "On the marked frequency",
+    "Needs the specified parallel capacitance"
+   ],
+   [
+    "Crystal lattice filter",
+    "For low-level signals"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-crystals",
+  "config": {
+   "presets": [
+    {
+     "q": "E6D01",
+     "tab": "pz",
+     "way": "sq",
+     "x": 70
+    },
+    {
+     "q": "E6D03",
+     "tab": "pz",
+     "way": "v",
+     "x": 70
+    },
+    {
+     "q": "E6D02",
+     "tab": "eqc",
+     "f": 20
+    },
+    {
+     "q": "E7H12",
+     "tab": "ld",
+     "cl": 20
+    },
+    {
+     "q": "E7C09",
+     "tab": "fl",
+     "n": 4
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E6D01",
+   "wrong": "The ability of materials to generate electromagnetic waves of a certain frequency when voltage is applied",
+   "why": "The crystal moves. It does not radiate."
+  },
+  {
+   "q": "E6D02",
+   "wrong": "Parallel RLC, where C is the parallel combination of resonance capacitance of the crystal and electrode and stray capacitance",
+   "why": "The RLC is in series. Only the shunt C is in parallel."
+  },
+  {
+   "q": "E6D03",
+   "wrong": "Mechanical deformation of material due to the application of a magnetic field",
+   "why": "Piezo is about voltage."
+  },
+  {
+   "q": "E7C09",
+   "wrong": "A filter using lattice-shaped quartz crystals for high-Q performance",
+   "why": "Lattice describes the wiring, not the crystals."
+  },
+  {
+   "q": "E7H12",
+   "wrong": "Provide the crystal with a specified parallel inductance",
+   "why": "It is a capacitance."
+  }
+ ],
+ "questions": [
+  "E6D01",
+  "E6D02",
+  "E6D03",
+  "E7C09",
+  "E7H12"
+ ]
+}

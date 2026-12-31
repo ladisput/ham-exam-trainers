@@ -1,0 +1,92 @@
+{
+ "id": "deviation-ratio",
+ "minutes": 6,
+ "recap": [
+  "Deviation ratio: maximum deviation divided by the highest audio frequency."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The extreme case",
+   "p": [
+    "The **modulation index** changes with every word. The **deviation ratio** takes the two maximums: the biggest swing the system allows, and the highest audio it lets through."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E8B09",
+   "why": "Maximum deviation divided by the highest audio frequency."
+  },
+  {
+   "t": "work",
+   "h": "One from the exam",
+   "p": [
+    "FM with a swing of plus or minus 5 kHz. The highest audio is 3 kHz."
+   ],
+   "lines": [
+    [
+     "Big swing on top.",
+     "{5|3}"
+    ],
+    [
+     "Divide.",
+     "1.67"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E8B05",
+   "why": "5 ÷ 3 is 1.67. Upside down, it would be 0.6, and that’s among the wrong answers."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "The maximum deviation is plus or minus {d} kHz. The highest audio is {a} kHz. What’s the deviation ratio?",
+   "sets": [
+    {
+     "d": 5,
+     "a": 2.5,
+     "ans": 2,
+     "s": 0.5,
+     "n": 4
+    },
+    {
+     "d": 75,
+     "a": 15,
+     "ans": 5,
+     "s": 0.2,
+     "n": 10
+    },
+    {
+     "d": 4.5,
+     "a": 3,
+     "ans": 1.5,
+     "s": 0.667,
+     "n": 3
+    }
+   ],
+   "calc": "d/a",
+   "hints": [
+    "Deviation on top.",
+    "||{{d}|{a}}"
+   ],
+   "slips": [
+    [
+     "s",
+     "Upside down. The deviation goes on top."
+    ],
+    [
+     "n",
+     "Count only one side of the swing."
+    ]
+   ],
+   "after": "Swing over sound."
+  },
+  {
+   "t": "pool",
+   "q": "E8B06",
+   "why": "7.5 ÷ 3.5 is 2.14."
+  }
+ ]
+}

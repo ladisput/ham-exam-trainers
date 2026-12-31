@@ -1,0 +1,65 @@
+{
+ "id": "converters",
+ "minutes": 8,
+ "recap": [
+  "Successive approximation: halve the range with every question.",
+  "Dither: a little noise on purpose, for less quantization noise.",
+  "After a DAC comes a low-pass filter. Total harmonic distortion tells you how good a converter is."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Is it more than half?",
+   "p": [
+    "You know this game: “I’m thinking of a number.” Ask for the middle, and every answer cuts the rest in half. Many converters play exactly that."
+   ],
+   "scene": "xsar",
+   "goal": "Find the voltage in four questions.",
+   "after": "This is **successive approximation**. Four questions, four bits."
+  },
+  {
+   "t": "pool",
+   "q": "E8A02",
+   "why": "Successive approximation."
+  },
+  {
+   "t": "play",
+   "h": "Noise that helps",
+   "p": [
+    "Now something odd. What if the signal is smaller than one step? Then the converter always says the same thing, and the signal is lost."
+   ],
+   "scene": "xdith",
+   "goal": "Bring the lost signal back.",
+   "after": "Adding a little noise on purpose is called **dither**. It turns ugly steps into gentle hiss."
+  },
+  {
+   "t": "pool",
+   "q": "E8A04",
+   "why": "A little noise added to the input, to reduce quantization noise."
+  },
+  {
+   "t": "say",
+   "h": "And back out again",
+   "p": [
+    "A digital-to-analog converter puts out little stairs. The edges of the stairs are high frequencies that were never in your signal. A **low-pass filter** rounds them off."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E8A10",
+   "why": "It removes what the sampling left behind."
+  },
+  {
+   "t": "say",
+   "h": "Is it a good one?",
+   "p": [
+    "Feed a converter a perfectly pure tone and look at what comes out. Every harmonic you find was made by the converter. All of them together: **total harmonic distortion**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E8A11",
+   "why": "Total harmonic distortion."
+  }
+ ]
+}

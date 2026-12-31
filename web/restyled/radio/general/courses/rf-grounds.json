@@ -1,0 +1,74 @@
+{
+ "id": "rf-grounds",
+ "minutes": 7,
+ "recap": [
+  "A resonant ground wire has high impedance and causes RF burns.",
+  "Bond all enclosures together: no hot spots, and no ground loops.",
+  "A ground loop sounds like hum on your signal.",
+  "Ground every metal case, so it can never be live."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A ground wire can be an antenna",
+   "p": [
+    "You're on 10 meters. Your station is on the second floor, and a wire goes down to a ground rod."
+   ],
+   "scene": "gndw",
+   "goal": "Find a length that keeps the radio quiet.",
+   "after": "Near a quarter wavelength, the wire is **resonant**. Its impedance is **high**, so high RF voltage appears on your radio's case, and it can burn you. Keep ground wires **short**."
+  },
+  {
+   "t": "pool",
+   "q": "G4C05",
+   "why": "High impedance in the ground wire means high voltage at your end."
+  },
+  {
+   "t": "pool",
+   "q": "G4C06",
+   "why": "High RF voltage on the equipment cases."
+  },
+  {
+   "t": "play",
+   "h": "Three boxes, three voltages",
+   "p": [],
+   "scene": "bondb",
+   "goal": "Get rid of the differences.",
+   "after": "**Bond all the enclosures together**, each with its own short wire to one bar."
+  },
+  {
+   "t": "pool",
+   "q": "G4C11",
+   "why": "Bonding keeps everything at the same RF voltage."
+  },
+  {
+   "t": "say",
+   "h": "Hum on your signal",
+   "p": [
+    "When two boxes are grounded in two different places, the wires between them form a loop. Power line current sneaks in through the **ground loop**, and people tell you that there's a **hum** on your signal."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4C10",
+   "why": "Hum on your transmitted audio."
+  },
+  {
+   "t": "pool",
+   "q": "G4C09",
+   "why": "Same answer again: bond the enclosures together."
+  },
+  {
+   "t": "say",
+   "h": "And the most important reason",
+   "p": [
+    "If a wire comes loose inside a box and touches the metal, the case could be live. With a grounded case, the current goes to ground instead of through you, and the breaker trips."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G4C12",
+   "why": "So that dangerous voltage can't appear on the case."
+  }
+ ]
+}

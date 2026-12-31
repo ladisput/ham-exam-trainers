@@ -1,0 +1,135 @@
+{
+ "id": "noise-floor",
+ "minutes": 8,
+ "recap": [
+  "−174 dBm: the noise in 1 hertz at the input of a perfect receiver at room temperature.",
+  "Ten times the bandwidth: 10 dB more noise. Twice: 3 dB more.",
+  "MDS: the minimum discernible signal."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Even a perfect receiver hisses",
+   "p": [
+    "Warm electrons wiggle, and wiggling electrons make noise. You can’t switch that off. At room temperature it’s **−174 dBm** in every hertz of bandwidth."
+   ],
+   "scene": "xfloor",
+   "goal": "Make a signal of −150 dBm stick out of the noise.",
+   "after": "A narrower filter lets less noise in. The signal stays. That’s why CW filters work so well."
+  },
+  {
+   "t": "pool",
+   "q": "E4C05",
+   "why": "The noise in 1 hertz of a perfect receiver at room temperature."
+  },
+  {
+   "t": "say",
+   "h": "How much more noise?",
+   "p": [
+    "Widen the filter, and the noise grows with it. Ten times as wide, ten times as much noise."
+   ],
+   "brush": {
+    "h": "Decibels without a calculator",
+    "p": [
+     "Times 10 is 10 dB. Times 2 is 3 dB. Multiply the factors, add the decibels.",
+     "So times 20 is 10 times 2, which is 13 dB."
+    ]
+   }
+  },
+  {
+   "t": "work",
+   "h": "One from the exam",
+   "p": [
+    "The bandwidth goes from 50 hertz to 1,000 hertz."
+   ],
+   "lines": [
+    [
+     "How many times wider?",
+     "{1,000|50} = 20"
+    ],
+    [
+     "Split 20 into easy factors.",
+     "20 = 10 × 2"
+    ],
+    [
+     "Add the decibels.",
+     "10 + 3 = 13 dB"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4C06",
+   "why": "20 times wider. 10 dB for the 10, 3 dB for the 2."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "You widen the filter from {a} Hz to {b} Hz. By how many decibels does the noise floor rise?",
+   "sets": [
+    {
+     "a": 250,
+     "t": 1,
+     "w": 0,
+     "b": 2500,
+     "ans": 10,
+     "s": 2250
+    },
+    {
+     "a": 500,
+     "t": 0,
+     "w": 2,
+     "b": 2000,
+     "ans": 6,
+     "s": 4
+    },
+    {
+     "a": 50,
+     "b": 2000,
+     "t": 1,
+     "w": 2,
+     "ans": 16,
+     "s": 40
+    },
+    {
+     "a": 100,
+     "t": 1,
+     "w": 1,
+     "b": 2000,
+     "ans": 13,
+     "s": 20
+    }
+   ],
+   "calc": "10*t+3*w",
+   "unit": "dB",
+   "hints": [
+    "How many times wider is it? Split that into tens and twos.",
+    "10 dB for each 10, 3 dB for each 2. Add them."
+   ],
+   "slips": [
+    [
+     "s",
+     "That’s not decibels yet. Split the ratio into tens and twos."
+    ]
+   ],
+   "after": "Split into tens and twos, then add."
+  },
+  {
+   "t": "say",
+   "h": "The weakest signal you can find",
+   "p": [
+    "The **MDS** is the weakest signal that you can just tell from the noise. Good receivers are around −130 dBm."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4C07",
+   "why": "Minimum discernible signal."
+  },
+  {
+   "t": "pool",
+   "q": "E4D14",
+   "why": "0 dBm is 1 milliwatt. 100 dB less is a ten-billionth of it: 0.1 picowatts."
+  }
+ ]
+}

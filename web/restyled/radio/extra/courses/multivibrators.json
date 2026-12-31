@@ -1,0 +1,31 @@
+{
+ "id": "multivibrators",
+ "minutes": 5,
+ "recap": [
+  "Astable: keeps switching by itself.",
+  "Monostable: switches for a set time, then goes back.",
+  "Bistable: stays wherever you put it."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "How many states are stable?",
+   "p": [
+    "The names tell you. **Bi**: two states are stable. **Mono**: one. **A**: none at all."
+   ],
+   "scene": "xmulti",
+   "goal": "Find the one that returns by itself, and trigger it.",
+   "after": "Like the light in a stairwell: you press, it stays on for a while and goes off. That’s **monostable**."
+  },
+  {
+   "t": "pool",
+   "q": "E7A06",
+   "why": "It switches for a set time, then returns."
+  },
+  {
+   "t": "pool",
+   "q": "E7A05",
+   "why": "Astable. No state is stable, so it never stops."
+  }
+ ]
+}

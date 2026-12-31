@@ -1,0 +1,74 @@
+{
+ "id": "plot-points",
+ "minutes": 7,
+ "recap": [
+  "Resistor value: how far right. Coil: up. Capacitor: down.",
+  "You can find the point without computing the reactance."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The figure on the exam",
+   "p": [
+    "**Figure E5-1** is this same map, with eight points on it. The question gives you a resistor, a coil or capacitor, and a frequency. It looks like a lot of math."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "A 400 ohm resistor and a capacitor in series. What do you know without any math?",
+   "a": [
+    "Nothing yet",
+    "It’s somewhere on the left",
+    "It’s at 400 to the right, and below the line"
+   ],
+   "c": 2,
+   "why": "The resistor tells you how far right. The part tells you up or down. On the exam figure that leaves one point."
+  },
+  {
+   "t": "play",
+   "h": "Try it",
+   "p": [],
+   "scene": "xpoint",
+   "goal": "Find the point for all three circuits.",
+   "after": "Resistor, then up or down. **Points on the left** would need negative resistance, so they’re never right."
+  },
+  {
+   "t": "pool",
+   "q": "E5C10",
+   "why": "400 to the right, and a capacitor, so down: Point 4."
+  },
+  {
+   "t": "pool",
+   "q": "E5C11",
+   "why": "300 to the right, and a coil, so up: Point 3. Point 8 is far too close to the line."
+  },
+  {
+   "t": "pool",
+   "q": "E5C12",
+   "why": "300 to the right and down: Point 1."
+  },
+  {
+   "t": "work",
+   "h": "Want to check it?",
+   "p": [
+    "The capacitor in the first question is 38 picofarads at 14 MHz. There’s a shortcut: 159,000 divided by MHz and picofarads."
+   ],
+   "lines": [
+    [
+     "Multiply frequency and capacitance.",
+     "14 × 38 = 532"
+    ],
+    [
+     "Divide.",
+     "{159,000|532} = 299 ohms"
+    ],
+    [
+     "It’s a capacitor, so it goes down.",
+     "400 − j300"
+    ]
+   ],
+   "after": "And that’s exactly where Point 4 is."
+  }
+ ]
+}

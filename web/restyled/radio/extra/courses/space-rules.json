@@ -1,0 +1,102 @@
+{
+ "id": "space-rules",
+ "minutes": 6,
+ "recap": [
+  "Telemetry: one-way measurements from a distance.",
+  "Telecommand station: starts, changes or stops something on a spacecraft.",
+  "The satellite’s licensee picks the telecommand stations.",
+  "Any ham may be an Earth station."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Numbers from far away",
+   "p": [
+    "A satellite reports its battery voltage and temperature. You’re reading an instrument that’s nowhere near you. That’s **telemetry**. It goes one way."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1D01",
+   "why": "One-way measurements. If it changes something out there, it’s telecommand."
+  },
+  {
+   "t": "play",
+   "h": "Three kinds of station",
+   "p": [],
+   "scene": "sort",
+   "cfg": {
+    "unit": "What kind of station is it?",
+    "hint": "Is it in space, giving orders, or just talking?",
+    "bins": [
+     [
+      "s",
+      "Space",
+      "up there"
+     ],
+     [
+      "c",
+      "Command",
+      "gives orders"
+     ],
+     [
+      "e",
+      "Earth",
+      "just talks"
+     ]
+    ],
+    "items": [
+     [
+      "Satellite sends its temperature",
+      "s"
+     ],
+     [
+      "Turns the beacon off",
+      "c"
+     ],
+     [
+      "You talk through the satellite",
+      "e"
+     ],
+     [
+      "Switches to the spare battery",
+      "c"
+     ],
+     [
+      "You listen to the space station",
+      "e"
+     ]
+    ]
+   },
+   "goal": "Sort the stations.",
+   "after": "A **space telecommand** station starts, changes or shuts down something on a spacecraft. An **Earth station** simply uses it."
+  },
+  {
+   "t": "pool",
+   "q": "E1D03",
+   "why": "Start, change or stop functions of a space station."
+  },
+  {
+   "t": "pool",
+   "q": "E1D10",
+   "why": "Whoever the licensee of the space station picks. No other group has a say."
+  },
+  {
+   "t": "pool",
+   "q": "E1D11",
+   "why": "Any ham, on the bands their license allows."
+  },
+  {
+   "t": "say",
+   "h": "Talking to nobody in particular",
+   "p": [
+    "Normally a ham transmission is meant for another ham to answer. A few stations may transmit **one way**: a satellite that sends its data, a beacon, and a telecommand station."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1D12",
+   "why": "Space, beacon and telecommand stations. A repeater isn’t on the list."
+  }
+ ]
+}

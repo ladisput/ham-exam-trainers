@@ -1,0 +1,130 @@
+{
+ "id": "electrical-safety",
+ "minutes": 9,
+ "recap": [
+  "In a 120 volt cable, black is hot. The fuse or breaker goes in the hot wire only.",
+  "A fuse cuts the power in an overload. Never fit a bigger one: the wires can catch fire.",
+  "Current through the body burns tissue, disrupts cells and tightens muscles.",
+  "Capacitors in a power supply can hold a charge after it's switched off. Unprotected batteries can burn or explode if shorted."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Why not a bigger fuse?",
+   "p": [
+    "This wire is safe up to 8 amps. Try both fuses."
+   ],
+   "scene": "fuse",
+   "goal": "Cause a short with each fuse.",
+   "after": "The fuse is the weak link, on purpose. It should fail **before** the wire does."
+  },
+  {
+   "t": "pool",
+   "q": "T0A04",
+   "why": "It cuts the power when too much current flows. It isn't there to prevent shocks."
+  },
+  {
+   "t": "pool",
+   "q": "T0A05",
+   "why": "The wire overheats while the fuse sits there content."
+  },
+  {
+   "t": "say",
+   "h": "Three wires in the wall",
+   "p": [
+    "In a U.S. house cable, **black is hot**: it carries the voltage. **White** is neutral, the way back. **Green or bare** is the safety ground."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T0A03",
+   "why": "Black, hot. Treat it with respect."
+  },
+  {
+   "t": "play",
+   "h": "Where does the breaker go?",
+   "p": [],
+   "scene": "gap",
+   "goal": "Find the right place for the breaker.",
+   "after": "When it opens, nothing beyond it is live. Put it in the neutral and the radio would go off, but its insides would still be hot.",
+   "cfg": {
+    "nodes": [
+     [
+      "house",
+      "Hot side|(black)"
+     ],
+     [
+      "psu",
+      "Your|supply"
+     ],
+     [
+      "house",
+      "Neutral|(white)"
+     ]
+    ],
+    "part": "The breaker",
+    "gaps": [
+     "Right. Break the hot wire and everything after it is dead.",
+     "The current stops, but the supply is still connected to the hot wire. Touch it and you become the way back."
+    ],
+    "right": 0
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T0A08",
+   "why": "In series, and only in the hot wire."
+  },
+  {
+   "t": "say",
+   "h": "What a shock does",
+   "p": [
+    "It doesn't take much. Current through the body **heats tissue**, **disrupts cells** (your heart included) and **clenches muscles**, so you may not be able to let go."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T0A02",
+   "why": "All three."
+  },
+  {
+   "t": "say",
+   "h": "Simple habits",
+   "p": [
+    "Use three-prong cords. Connect all your equipment to one common safety ground. And before opening a supply, wait and make sure its big capacitors are empty.",
+    "You saw why in unit 6. A capacitor keeps its charge after the power is gone."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T0A06",
+   "why": "All three are good habits."
+  },
+  {
+   "t": "pool",
+   "q": "T0A11",
+   "why": "Off doesn't mean empty."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "Can a 12 volt battery hurt you?",
+   "a": [
+    "No, 12 volts is too low",
+    "Yes, but not by shock"
+   ],
+   "c": 1,
+   "why": "Your skin stops 12 volts. A wrench across the terminals doesn't. Hundreds of amps flow and the wrench turns red hot."
+  },
+  {
+   "t": "pool",
+   "q": "T0A01",
+   "why": "A short circuit is the danger: burns, fire, explosion."
+  },
+  {
+   "t": "pool",
+   "q": "T0A10",
+   "why": "Too fast in or out makes it overheat or vent gas."
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "id": "contests-hunts",
+ "minutes": 7,
+ "recap": [
+  "Radio direction finding locates noise, jammers and hidden transmitters. You need a directional antenna.",
+  "Contesting means contacting as many stations as you can in a set time. Keep the exchange short.",
+  "A grid locator is a letter-number code for a place on Earth."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Find the hidden transmitter",
+   "p": [
+    "Someone has hidden a small transmitter in town. You have a small beam antenna."
+   ],
+   "scene": "hunt",
+   "goal": "Get a bearing from both spots.",
+   "after": "One direction gives you a line. Two lines give you a place. Hams do this on foot for fun, and call it a fox hunt."
+  },
+  {
+   "t": "pool",
+   "q": "T8C02",
+   "why": "It has to be **directional**. A wattmeter can't tell you where anything is."
+  },
+  {
+   "t": "say",
+   "h": "It isn't only a game",
+   "p": [
+    "The same skill finds a faulty power line that's making noise, or someone jamming a repeater on purpose. Its proper name is **radio direction finding**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8C01",
+   "why": "Direction finding."
+  },
+  {
+   "t": "say",
+   "h": "Radio as a sport",
+   "p": [
+    "On contest weekends the bands fill up. The goal is to contact as many stations as possible before time runs out, and it's a fine way to learn what your station can do."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8C03",
+   "why": "Many stations, limited time: contesting."
+  },
+  {
+   "t": "play",
+   "h": "A contest contact",
+   "p": [],
+   "scene": "talk",
+   "goal": "Make a contact in ten seconds.",
+   "after": "Call signs, the exchange, gone. Everybody is racing the clock, so short is polite.",
+   "cfg": {
+    "freq": "50.140 MHz, contest weekend",
+    "turns": [
+     {
+      "who": "W9ZZZ",
+      "hear": "CQ contest, W9ZZZ."
+     },
+     {
+      "pick": [
+       "\"Alfa Bravo Charlie\"",
+       "\"KF1ABC.\"",
+       "\"W9ZZZ, good morning! This is KF1ABC, my name is Alex…\""
+      ],
+      "c": 1,
+      "no": [
+       "Give your full call sign, not only the last letters.",
+       "",
+       "Friendly, but there are ten people behind you."
+      ]
+     },
+     {
+      "who": "W9ZZZ",
+      "hear": "KF1ABC, Echo November six one."
+     },
+     {
+      "pick": [
+       "\"Foxtrot November four two.\"",
+       "\"Please copy: my grid is Foxtrot November four two, over.\""
+      ],
+      "c": 0,
+      "no": [
+       "",
+       "The extra words only take time."
+      ]
+     },
+     {
+      "who": "W9ZZZ",
+      "hear": "Thanks. CQ contest, W9ZZZ."
+     }
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T8C04",
+   "why": "Only what's needed: your full call sign and the exchange."
+  },
+  {
+   "t": "say",
+   "h": "What was \"FN42\"?",
+   "p": [
+    "It's a **grid locator**. The whole world is divided into numbered squares, each about 70 by 100 miles in most of the U.S. FN42 covers the Boston area. EN61 is Chicago.",
+    "Four characters say where you are. That is all a contest on VHF asks for."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T8C05",
+   "why": "A place on the map, in letters and numbers."
+  },
+  {
+   "t": "say",
+   "h": "That was the last lesson",
+   "p": [
+    "You started with a button on a radio. Now you know how a signal is made, how it travels, what the rules are, and how to stay safe.",
+    "Next stop: the practice exams. When you pass those every time, go and take the real one."
+   ]
+  }
+ ]
+}

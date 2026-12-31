@@ -1,0 +1,37 @@
+{
+ "id": "right-width",
+ "minutes": 6,
+ "recap": [
+  "Match the bandwidth to the signal: best signal-to-noise ratio, least interference.",
+  "IF shift moves the window away from a neighbor."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Not too wide, not too narrow",
+   "p": [
+    "A Morse signal needs maybe 100 hertz, and a voice needs 2,400. Whatever else you let in is only noise and neighbors."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E4C10",
+   "why": "Match the filter to the signal: best signal-to-noise ratio, least interference."
+  },
+  {
+   "t": "play",
+   "h": "Slide it over",
+   "p": [
+    "Sometimes the filter fits, but someone sits right at the edge."
+   ],
+   "scene": "xifs",
+   "goal": "Get rid of the neighbor without losing your station.",
+   "after": "You lose a few high tones of the voice. You can still understand it, and the neighbor is gone."
+  },
+  {
+   "t": "pool",
+   "q": "E4C14",
+   "why": "To reduce interference from stations close by."
+  }
+ ]
+}

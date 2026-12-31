@@ -1,0 +1,147 @@
+{
+ "id": "space-weather",
+ "exam": "extra",
+ "title": "Reading space weather",
+ "idea": "Flares arrive in minutes and black out HF. Storms arrive in the solar wind, and a southward field lets them in.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Term",
+    "What it means"
+   ],
+   [
+    "A, B, C, M, X",
+    "Flare class; X is the strongest"
+   ],
+   [
+    "G1 to G5",
+    "Geomagnetic storm; G5 is extreme"
+   ],
+   [
+    "A and K index",
+    "Rising = more disturbed"
+   ],
+   [
+    "Bz",
+    "North-south strength of the interplanetary field; south = trouble"
+   ],
+   [
+    "304A",
+    "UV at 304 angstroms, tracks solar flux"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-space-weather",
+  "config": {
+   "presets": [
+    {
+     "q": "E3C07",
+     "tab": "fl",
+     "x": 4.5
+    },
+    {
+     "q": "E3C01",
+     "tab": "fl",
+     "x": 4.3
+    },
+    {
+     "q": "E3C12",
+     "tab": "fl",
+     "x": 4.3
+    },
+    {
+     "q": "E3C04",
+     "tab": "bz",
+     "bz": -10
+    },
+    {
+     "q": "E3C05",
+     "tab": "bz",
+     "bz": -20,
+     "v": 600
+    },
+    {
+     "q": "E3C02",
+     "tab": "bz",
+     "bz": -15,
+     "v": 600
+    },
+    {
+     "q": "E3C08",
+     "tab": "bz",
+     "bz": -30,
+     "v": 800
+    },
+    {
+     "q": "E3C10",
+     "tab": "uv"
+    },
+    {
+     "q": "E3C09",
+     "tab": "net",
+     "m": "ft8"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Flare",
+   "how": "X-rays, here in minutes, HF blackout on the sunlit side. Classes A to X."
+  },
+  {
+   "term": "Geomagnetic storm",
+   "how": "Particles in the solar wind, K rises, polar paths suffer. Levels G1 to G5."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E3C01",
+   "wrong": "Coronal mass ejections",
+   "why": "A CME takes a day or more and brings a geomagnetic storm. The quick blackout is a flare."
+  },
+  {
+   "q": "E3C08",
+   "wrong": "X5",
+   "why": "A big flare. Geomagnetic storms use G."
+  },
+  {
+   "q": "E3C07",
+   "wrong": "Class Z",
+   "why": "There is no Z. The scale stops at X."
+  },
+  {
+   "q": "E3C05",
+   "wrong": "Northward",
+   "why": "Northward closes the door. Southward opens it."
+  },
+  {
+   "q": "E3C04",
+   "wrong": "Geomagnetic field stability",
+   "why": "That is what the A and K indices show. Bz is a field arriving from the Sun."
+  },
+  {
+   "q": "E3C10",
+   "wrong": "The solar emission at 304 GHz, correlated to X-ray flare levels",
+   "why": "The A means angstroms, so it is ultraviolet light."
+  },
+  {
+   "q": "E3C09",
+   "wrong": "Solar flux",
+   "why": "Observatories measure that. Ham networks report signals they decoded."
+  }
+ ],
+ "questions": [
+  "E3C01",
+  "E3C02",
+  "E3C04",
+  "E3C05",
+  "E3C07",
+  "E3C08",
+  "E3C09",
+  "E3C10",
+  "E3C12"
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "id": "mesh",
+ "exam": "extra",
+ "title": "Mesh networks",
+ "idea": "A mesh network is a computer network built from modified Wi-Fi routers that find each other and pass traffic along.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Question asks about",
+    "Answer"
+   ],
+   [
+    "Equipment",
+    "Wireless router with custom firmware"
+   ],
+   [
+    "Frequencies",
+    "Shared with unlicensed wireless data (Wi-Fi)"
+   ],
+   [
+    "Addresses",
+    "Internet Protocol (IP)"
+   ],
+   [
+    "How nodes form it",
+    "Discovery and link establishment protocols"
+   ],
+   [
+    "Not allowed",
+    "Messages encoded to hide their meaning"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-mesh",
+  "config": {
+   "presets": [
+    {
+     "q": "E8C15",
+     "tab": "net",
+     "C": false
+    },
+    {
+     "q": "E8C14",
+     "tab": "net"
+    },
+    {
+     "q": "E2C09",
+     "tab": "gear"
+    },
+    {
+     "q": "E2C04",
+     "tab": "gear"
+    },
+    {
+     "q": "E1F09",
+     "tab": "msg",
+     "msg": "hide"
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E1F09",
+   "wrong": "All these choices are correct",
+   "why": "Email and third party traffic are allowed. Only hidden meaning is banned."
+  },
+  {
+   "q": "E2C09",
+   "wrong": "A 2-meter VHF transceiver with a 1,200-baud modem",
+   "why": "That is packet radio, far too slow for a network."
+  },
+  {
+   "q": "E2C04",
+   "wrong": "Cable TV channels 41-43",
+   "why": "Those exist inside a cable. Mesh shares the Wi-Fi frequencies."
+  },
+  {
+   "q": "E8C15",
+   "wrong": "Acting as store-and-forward digipeaters",
+   "why": "That is packet radio. Mesh nodes discover each other and set up links."
+  },
+  {
+   "q": "E8C14",
+   "wrong": "Talk group",
+   "why": "Talk groups belong to digital voice repeaters."
+  }
+ ],
+ "questions": [
+  "E1F09",
+  "E2C04",
+  "E2C09",
+  "E8C14",
+  "E8C15"
+ ]
+}

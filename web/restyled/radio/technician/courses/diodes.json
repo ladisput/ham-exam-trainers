@@ -1,0 +1,79 @@
+{
+ "id": "diodes",
+ "minutes": 7,
+ "recap": [
+  "A diode lets current through in one direction only.",
+  "Its two ends are the anode and the cathode. The stripe marks the cathode.",
+  "An LED lights up when forward current flows.",
+  "The forward voltage drop depends on the type of diode."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A one-way street",
+   "p": [
+    "There is a small black part in this wire, marked with a stripe. Everything looks connected, but the lamp is dark. The dots show current, from plus to minus."
+   ],
+   "scene": "diode",
+   "goal": "Light the lamp.",
+   "after": "The arrowhead in the symbol points the way current is allowed to go. This part is a **diode**.",
+   "cfg": {}
+  },
+  {
+   "t": "pool",
+   "q": "T6B02",
+   "why": "One direction only: diode."
+  },
+  {
+   "t": "say",
+   "h": "Which end is which?",
+   "p": [
+    "The two ends have names. Current goes in at the **anode** and out at the **cathode**.",
+    "On the real part you can't see the symbol, so the maker paints a **stripe** on the cathode end."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6B09",
+   "why": "Anode and cathode. Gates and drains belong to transistors."
+  },
+  {
+   "t": "pool",
+   "q": "T6B06",
+   "why": "A stripe. It matches the bar in the symbol."
+  },
+  {
+   "t": "play",
+   "h": "A diode that glows",
+   "p": [],
+   "scene": "diode",
+   "goal": "Make it light up.",
+   "after": "Same rule, prettier result. Current in the forward direction makes it shine. That is a **light-emitting diode**, an LED.",
+   "cfg": {
+    "led": 1
+   }
+  },
+  {
+   "t": "pool",
+   "q": "T6B07",
+   "why": "Forward current. In reverse it stays dark."
+  },
+  {
+   "t": "pool",
+   "q": "T6D07",
+   "why": "Every little power light you own."
+  },
+  {
+   "t": "say",
+   "h": "The toll",
+   "p": [
+    "Going through a diode costs a bit of voltage, called the **forward voltage drop**. An ordinary silicon diode takes about 0.7 volts. A Schottky diode takes about 0.3."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "T6B01",
+   "why": "It depends on the type. A drop is normal, and it does cost you some voltage."
+  }
+ ]
+}

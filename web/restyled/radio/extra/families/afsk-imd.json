@@ -1,0 +1,76 @@
+{
+ "id": "afsk-imd",
+ "exam": "extra",
+ "title": "Overdriven AFSK and IMD",
+ "idea": "Too much audio into the transmitter makes extra tones beside your signal. IMD measures them, and it should be -30 dB or lower.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Question asks for",
+    "Answer"
+   ],
+   [
+    "Cause of overmodulated AFSK",
+    "Too much transmit audio"
+   ],
+   [
+    "What measures the distortion",
+    "Intermodulation distortion (IMD)"
+   ],
+   [
+    "Acceptable maximum, idling PSK",
+    "-30 dB"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-afsk-imd",
+  "config": {
+   "presets": [
+    {
+     "q": "E8D07",
+     "vol": 90,
+     "gain": 80
+    },
+    {
+     "q": "E8D08",
+     "vol": 70,
+     "gain": 65
+    },
+    {
+     "q": "E8D09",
+     "vol": 50,
+     "gain": 50
+    }
+   ]
+  }
+ },
+ "traps": [
+  {
+   "q": "E8D09",
+   "wrong": "+10 dB",
+   "why": "Positive would mean the distortion is stronger than the signal."
+  },
+  {
+   "q": "E8D07",
+   "wrong": "Excessive frequency deviation",
+   "why": "That is an FM problem. AFSK into an SSB radio is about audio level."
+  },
+  {
+   "q": "E8D08",
+   "wrong": "Signal-to-noise ratio",
+   "why": "Noise is separate. Distortion makes new tones out of your own."
+  },
+  {
+   "q": "E8D08",
+   "wrong": "Baud error rate",
+   "why": "Errors can have many causes. IMD measures this one directly."
+  }
+ ],
+ "questions": [
+  "E8D07",
+  "E8D08",
+  "E8D09"
+ ]
+}

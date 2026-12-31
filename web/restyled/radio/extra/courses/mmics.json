@@ -1,0 +1,68 @@
+{
+ "id": "mmics",
+ "minutes": 6,
+ "recap": [
+  "MMIC: a complete microwave amplifier on one chip.",
+  "50 ohms in, 50 ohms out, known gain, low noise.",
+  "Connect it with microstrip.",
+  "Power goes in through the output lead."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "50 ohms on both sides",
+   "p": [
+    "Building a microwave amplifier used to be an art. Now you buy an **MMIC**, a monolithic microwave integrated circuit. Its gain is known and its input and output are matched, over a huge range."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6E06",
+   "why": "Known gain, low noise, and constant impedance over the range. Nearly infinite gain would be an op-amp."
+  },
+  {
+   "t": "pool",
+   "q": "E6E04",
+   "why": "50 ohms, like your coax."
+  },
+  {
+   "t": "play",
+   "h": "Where’s the power pin?",
+   "p": [
+    "Most have only an input, an output and ground. So where does the power go in?"
+   ],
+   "scene": "xmmic",
+   "goal": "Feed it with DC without losing your signal.",
+   "after": "The DC goes into the **output** lead. A choke lets the DC in and keeps the RF from getting out that way."
+  },
+  {
+   "t": "pool",
+   "q": "E6E08",
+   "why": "Through a resistor, a choke or both, into the output lead."
+  },
+  {
+   "t": "say",
+   "h": "How to get to it",
+   "p": [
+    "At these frequencies, the trace on the board is part of the circuit. A strip with exactly the right width above a ground plane has an impedance of 50 ohms. It’s called **microstrip**."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6E07",
+   "why": "Microstrip."
+  },
+  {
+   "t": "say",
+   "h": "How quiet is quiet?",
+   "p": [
+    "A good preamplifier for UHF adds very little noise of its own. The number for that is the noise figure, in dB, and lower is better. It can’t be negative: no amplifier removes noise."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6E05",
+   "why": "0.5 dB. The dBm answer is a power level, not a noise figure."
+  }
+ ]
+}

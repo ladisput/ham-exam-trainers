@@ -1,0 +1,134 @@
+{
+ "id": "rf-parts",
+ "exam": "extra",
+ "title": "What parts really do at RF",
+ "idea": "At RF every wire is a small coil, every coil hides a capacitor, and every capacitor hides a coil. Current also crowds to the outside of the wire.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Part",
+    "What sneaks in at RF"
+   ],
+   [
+    "Wire",
+    "Skin effect: more resistance"
+   ],
+   [
+    "Lead",
+    "Inductance and phase shift"
+   ],
+   [
+    "Coil",
+    "Capacitance between turns"
+   ],
+   [
+    "Electrolytic capacitor",
+    "Inductance"
+   ],
+   [
+    "Film capacitor",
+    "Skin effect loss"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "x-rf-parts",
+  "config": {
+   "presets": [
+    {
+     "q": "E5D01",
+     "tab": "skin",
+     "f": 1
+    },
+    {
+     "q": "E5D08",
+     "tab": "skin",
+     "f": 1
+    },
+    {
+     "q": "E5D02",
+     "tab": "lead",
+     "f": 144,
+     "len": 20
+    },
+    {
+     "q": "E5D04",
+     "tab": "lead",
+     "f": 10000,
+     "len": 5
+    },
+    {
+     "q": "E5D06",
+     "tab": "part",
+     "part": "coil",
+     "f": 36
+    },
+    {
+     "q": "E5D07",
+     "tab": "part",
+     "part": "film",
+     "f": 18
+    },
+    {
+     "q": "E5D05",
+     "tab": "part",
+     "part": "ele",
+     "f": 14
+    },
+    {
+     "q": "E5D10",
+     "tab": "thick",
+     "d": 50
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "VHF and up: short leads",
+   "how": "To minimize inductive reactance."
+  },
+  {
+   "term": "Microwave: short connections",
+   "how": "To reduce phase shift."
+  }
+ ],
+ "traps": [
+  {
+   "q": "E5D06",
+   "wrong": "Skin effect",
+   "why": "Skin effect adds resistance. Resonance needs a capacitance: the one between the turns."
+  },
+  {
+   "q": "E5D05",
+   "wrong": "Shunt capacitance",
+   "why": "More capacitance would not hurt a capacitor. Its inductance does."
+  },
+  {
+   "q": "E5D07",
+   "wrong": "The component’s inductance and capacitance",
+   "why": "Close, but the exam wants the wider term: nominal and parasitic reactance."
+  },
+  {
+   "q": "E5D08",
+   "wrong": "Dielectric loss",
+   "why": "Film dielectrics are good. The loss is skin effect in the thin metal."
+  },
+  {
+   "q": "E5D10",
+   "wrong": "It decreases",
+   "why": "Thicker acts longer. That is why fat elements are cut shorter."
+  }
+ ],
+ "questions": [
+  "E5D01",
+  "E5D02",
+  "E5D04",
+  "E5D05",
+  "E5D06",
+  "E5D07",
+  "E5D08",
+  "E5D10"
+ ]
+}

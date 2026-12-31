@@ -1,0 +1,197 @@
+{
+ "id": "rf-exposure",
+ "exam": "general",
+ "title": "RF exposure",
+ "idea": "RF heats tissue. What counts is power density, frequency and duty cycle, averaged over time. Every station averaging over 1 mW is covered: evaluate (OET Bulletin 65) and keep people out of anything too strong.",
+ "core": {
+  "type": "rule-table",
+  "rows": [
+   [
+    "Question",
+    "Answer"
+   ],
+   [
+    "RF's effect on tissue",
+    "Heating"
+   ],
+   [
+    "What sets exposure",
+    "Power density, frequency, duty cycle"
+   ],
+   [
+    "Time averaging",
+    "Total exposure averaged over a period"
+   ],
+   [
+    "Lower duty cycle",
+    "Permits more power"
+   ],
+   [
+    "Fails the exemption",
+    "Evaluate per FCC OET Bulletin 65"
+   ],
+   [
+    "Over the limit",
+    "Prevent human exposure"
+   ],
+   [
+    "Who is covered",
+    "Every station over 1 mW averaged"
+   ]
+  ]
+ },
+ "widget": {
+  "type": "rf-exposure",
+  "config": {
+   "presets": [
+    {
+     "q": "G0A01",
+     "tab": "avg",
+     "focus": "heat"
+    },
+    {
+     "q": "G0A02",
+     "tab": "avg",
+     "focus": "what"
+    },
+    {
+     "q": "G0A04",
+     "tab": "avg",
+     "m": "ssb",
+     "on": 50,
+     "focus": "avg"
+    },
+    {
+     "q": "G0A07",
+     "tab": "avg",
+     "m": "ssb",
+     "w": 500,
+     "on": 50,
+     "focus": "duty"
+    },
+    {
+     "q": "G0A12",
+     "tab": "avg",
+     "w": 0.1,
+     "on": 1,
+     "m": "ssb",
+     "focus": "mw"
+    },
+    {
+     "q": "G0A06",
+     "tab": "eval",
+     "step": "ex",
+     "focus": "ex"
+    },
+    {
+     "q": "G0A03",
+     "tab": "eval",
+     "step": "eval",
+     "focus": "eval"
+    },
+    {
+     "q": "G0A09",
+     "tab": "eval",
+     "step": "eval",
+     "focus": "meter"
+    },
+    {
+     "q": "G0A05",
+     "tab": "eval",
+     "step": "over",
+     "focus": "over"
+    },
+    {
+     "q": "G0A08",
+     "tab": "eval",
+     "step": "over",
+     "focus": "over"
+    },
+    {
+     "q": "G0A10",
+     "tab": "case",
+     "cs": "beam",
+     "away": true,
+     "focus": "beam"
+    },
+    {
+     "q": "G0A11",
+     "tab": "case",
+     "cs": "indoor",
+     "focus": "indoor"
+    }
+   ]
+  }
+ },
+ "compare": [
+  {
+   "term": "Duty cycle",
+   "how": "Share of the time the transmitter is at full power."
+  },
+  {
+   "term": "Time averaging",
+   "how": "Exposure averaged over a set period."
+  }
+ ],
+ "traps": [
+  {
+   "q": "G0A01",
+   "wrong": "It causes radiation poisoning",
+   "why": "RF is non-ionizing; it heats."
+  },
+  {
+   "q": "G0A07",
+   "wrong": "A higher duty cycle permits greater power levels to be transmitted",
+   "why": "Backwards: lower duty cycle allows more power."
+  },
+  {
+   "q": "G0A07",
+   "wrong": "Low duty cycle transmitters are exempt from RF exposure evaluation requirements",
+   "why": "Nobody is exempt for duty cycle alone."
+  },
+  {
+   "q": "G0A06",
+   "wrong": "Contact the FCC for permission to transmit",
+   "why": "You evaluate per OET Bulletin 65 yourself."
+  },
+  {
+   "q": "G0A09",
+   "wrong": "An SWR meter with a peak-reading function",
+   "why": "Field strength needs a calibrated field strength meter and antenna."
+  },
+  {
+   "q": "G0A10",
+   "wrong": "Use an antenna with a higher front-to-back ratio",
+   "why": "The problem is the main lobe, in front."
+  },
+  {
+   "q": "G0A11",
+   "wrong": "Make sure the antenna is properly shielded",
+   "why": "Check that occupied areas stay under the MPE limits."
+  },
+  {
+   "q": "G0A12",
+   "wrong": "Only stations transmitting more than 500 watts PEP",
+   "why": "Any station over 1 mW time-averaged is covered."
+  },
+  {
+   "q": "G0A04",
+   "wrong": "The total time of the exposure",
+   "why": "It's the exposure averaged over a period, not just the time."
+  }
+ ],
+ "questions": [
+  "G0A01",
+  "G0A02",
+  "G0A03",
+  "G0A04",
+  "G0A05",
+  "G0A06",
+  "G0A07",
+  "G0A08",
+  "G0A09",
+  "G0A10",
+  "G0A11",
+  "G0A12"
+ ]
+}

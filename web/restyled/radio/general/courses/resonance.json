@@ -1,0 +1,59 @@
+{
+ "id": "resonance",
+ "minutes": 6,
+ "recap": [
+  "At resonance, the reactances are equal and cancel.",
+  "Series LC at resonance: very low impedance.",
+  "The coil and capacitor set the frequency of an LC oscillator.",
+  "Above its self-resonant frequency, a coil acts like a capacitor."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Put them together",
+   "p": [
+    "A coil and a capacitor in series, both in the way of your signal. Their reactances push in **opposite** directions."
+   ],
+   "scene": "lcres",
+   "goal": "Turn the capacitor until the signal gets through.",
+   "after": "When the two are equal, they **cancel**. That's **resonance**. All that's left is a little resistance."
+  },
+  {
+   "t": "pool",
+   "q": "G5A12",
+   "why": "Equal and opposite, so they cancel out."
+  },
+  {
+   "t": "pool",
+   "q": "G5A01",
+   "why": "In series, nothing is left to block the current, so the impedance is very low."
+  },
+  {
+   "t": "say",
+   "h": "This is how a radio picks a frequency",
+   "p": [
+    "Resonance happens at just one frequency, and the coil and the capacitor decide which. The pair is called a **tank circuit**. Put it in an oscillator, and it sets the frequency the oscillator makes."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G7B09",
+   "why": "Change the coil or the capacitor and the frequency moves."
+  },
+  {
+   "t": "play",
+   "h": "A coil with a secret",
+   "p": [
+    "There's a tiny gap between each turn of a coil. Each gap is a tiny capacitor."
+   ],
+   "scene": "selfres",
+   "goal": "Raise the frequency until the coil stops acting like a coil.",
+   "after": "Above its **self-resonant frequency**, the hidden capacitors win, and the coil acts like a **capacitor**."
+  },
+  {
+   "t": "pool",
+   "q": "G6A11",
+   "why": "Past that point the stray capacitance takes over."
+  }
+ ]
+}

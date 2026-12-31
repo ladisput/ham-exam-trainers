@@ -1,0 +1,90 @@
+{
+ "id": "time-constant",
+ "minutes": 7,
+ "recap": [
+  "One time constant: R times C. The capacitor is 63.2 percent full.",
+  "Megohms times microfarads gives seconds.",
+  "Parallel capacitors add. Two equal resistors in parallel: half."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "It fills quickly, then slowly",
+   "p": [
+    "Charge a capacitor through a resistor. It fills fast at first, then slower and slower. After a time of **R times C**, it’s 63.2 percent full. That’s one **time constant**."
+   ],
+   "scene": "xtau",
+   "goal": "Build a time constant of exactly 3 seconds, then start charging.",
+   "after": "Megohms times microfarads makes **seconds**. When it empties, one time constant leaves 36.8 percent."
+  },
+  {
+   "t": "pool",
+   "q": "E5B01",
+   "why": "One time constant."
+  },
+  {
+   "t": "work",
+   "h": "One from the exam",
+   "p": [
+    "Two 220 microfarad capacitors and two 1 megohm resistors, all in parallel."
+   ],
+   "lines": [
+    [
+     "Parallel capacitors add.",
+     "220 + 220 = 440 µF"
+    ],
+    [
+     "Two equal resistors in parallel make half.",
+     "{1|2} = 0.5 MΩ"
+    ],
+    [
+     "Multiply.",
+     "440 × 0.5 = 220 seconds"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E5B04",
+   "why": "440 × 0.5 is 220 seconds. Doubling one and halving the other cancels out."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "A {C} microfarad capacitor and a {R} megohm resistor. What’s the time constant, in seconds?",
+   "sets": [
+    {
+     "C": 100,
+     "R": 0.5,
+     "ans": 50,
+     "s": 200
+    },
+    {
+     "C": 47,
+     "R": 2,
+     "ans": 94,
+     "s": 23.5
+    },
+    {
+     "C": 330,
+     "R": 0.1,
+     "ans": 33,
+     "s": 3300
+    }
+   ],
+   "calc": "R*C",
+   "unit": "seconds",
+   "hints": [
+    "Megohms times microfarads.",
+    "||{R} × {C}"
+   ],
+   "slips": [
+    [
+     "s",
+     "Multiply, don’t divide."
+    ]
+   ],
+   "after": "R times C. The powers of ten cancel."
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "arq-fec",
+ "minutes": 7,
+ "recap": [
+  "The header has the routing information.",
+  "ARQ: a NAK asks for the packet again. Too many failures drop the connection.",
+  "FEC: extra data lets the receiver fix errors.",
+  "A PACTOR link is for two stations only."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "Address first",
+   "p": [
+    "In **packet** radio, data travels in bundles. The front of each one, the **header**, says where it's going and how to handle it, like the address on an envelope."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G8C03",
+   "why": "The header carries the routing and handling information."
+  },
+  {
+   "t": "play",
+   "h": "Way one: ask again",
+   "p": [
+    "The receiver checks every packet. If one is damaged, it answers **NAK**, for not acknowledged."
+   ],
+   "scene": "arq",
+   "goal": "Send a message over a noisy path.",
+   "after": "That's **ARQ**, automatic repeat request. If it fails too many times, the stations give up and the **connection is dropped**."
+  },
+  {
+   "t": "pool",
+   "q": "G8C05",
+   "why": "NAK means: send that one again."
+  },
+  {
+   "t": "pool",
+   "q": "G8C06",
+   "why": "After too many tries, it disconnects."
+  },
+  {
+   "t": "play",
+   "h": "Way two: send extra",
+   "p": [
+    "What if there's no way to ask? Then send **extra information** along with the data."
+   ],
+   "scene": "fecx",
+   "goal": "Get the message through the noise.",
+   "after": "The receiver uses the extra copies to repair the damage by itself. This is **forward error correction**, or FEC."
+  },
+  {
+   "t": "pool",
+   "q": "G8C10",
+   "why": "Redundant means extra. That's what makes repairs possible."
+  },
+  {
+   "t": "say",
+   "h": "Private conversations",
+   "p": [
+    "**PACTOR** and **VARA** use ARQ on HF. Two stations link up and answer each other's packets, so there's no room for a third.",
+    "How do you know someone is interfering? Lots of retries, long pauses, timeouts, or no connection at all."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G2E09",
+   "why": "Exactly two stations. You can't join."
+  },
+  {
+   "t": "pool",
+   "q": "G2E03",
+   "why": "All of those are signs of interference."
+  }
+ ]
+}

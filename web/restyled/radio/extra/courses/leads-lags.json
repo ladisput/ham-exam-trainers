@@ -1,0 +1,52 @@
+{
+ "id": "leads-lags",
+ "minutes": 6,
+ "recap": [
+  "Capacitor: the current leads the voltage by 90 degrees.",
+  "Inductor: the voltage leads the current by 90 degrees.",
+  "ELI the ICE man."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A quarter turn apart",
+   "p": [
+    "In a resistor, voltage and current rise and fall together. Coils and capacitors won’t have that. One of the two always gets there first, by a quarter of a cycle: **90 degrees**."
+   ],
+   "scene": "xeli",
+   "goal": "Find the part where the current comes first.",
+   "after": "A **capacitor** has to fill up before it shows any voltage, so the current goes first. A **coil** fights every change in current, so the current comes late."
+  },
+  {
+   "t": "say",
+   "h": "ELI the ICE man",
+   "p": [
+    "Here’s the oldest memory trick in electronics. **E** is voltage, **I** is current, **L** is a coil and **C** a capacitor."
+   ],
+   "table": [
+    [
+     "ELI",
+     "E before I in L",
+     "coil: voltage leads",
+     ""
+    ],
+    [
+     "ICE",
+     "I before E in C",
+     "capacitor: current leads",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E5B09",
+   "why": "ICE: I comes before E in a C."
+  },
+  {
+   "t": "pool",
+   "q": "E5B10",
+   "why": "ELI: E comes before I in an L."
+  }
+ ]
+}

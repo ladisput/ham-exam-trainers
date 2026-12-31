@@ -1,0 +1,68 @@
+{
+ "id": "pll",
+ "minutes": 7,
+ "recap": [
+  "PLL: phase detector, low-pass filter, VCO and a stable reference.",
+  "It makes frequencies, and it can demodulate FM."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Keep up with the walker",
+   "p": [
+    "Two people walk side by side. One keeps a perfect rhythm, the other keeps looking over and adjusts. That’s a **phase-locked loop**. The follower is an oscillator you can steer with a voltage: a **VCO**."
+   ],
+   "scene": "order",
+   "cfg": {
+    "items": [
+     [
+      "Phase detector",
+      "compares the two"
+     ],
+     [
+      "Low-pass filter",
+      "smooths the result"
+     ],
+     [
+      "VCO",
+      "moves its frequency"
+     ],
+     [
+      "Back to the detector",
+      "and around again"
+     ]
+    ],
+    "shuffle": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "start": "The reference arrives. What sees it first?",
+    "hint": "First compare, then smooth, then steer."
+   },
+   "goal": "Follow the signal around the loop.",
+   "after": "The loop never stops correcting, so the VCO is as stable as the reference."
+  },
+  {
+   "t": "pool",
+   "q": "E7H03",
+   "why": "Phase detector, low-pass filter, VCO, reference."
+  },
+  {
+   "t": "play",
+   "h": "Any frequency you like",
+   "p": [
+    "Divide the output by a number before you compare it. Now the VCO has to run that many times faster to match."
+   ],
+   "scene": "xpll",
+   "goal": "Put the output on 146.52 MHz.",
+   "after": "That’s **frequency synthesis**. And if the input is an FM signal, the steering voltage is the voice: FM **demodulation**."
+  },
+  {
+   "t": "pool",
+   "q": "E7H06",
+   "why": "Frequency synthesis and FM demodulation."
+  }
+ ]
+}

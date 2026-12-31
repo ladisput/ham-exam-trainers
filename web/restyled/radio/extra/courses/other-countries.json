@@ -1,0 +1,117 @@
+{
+ "id": "other-countries",
+ "minutes": 6,
+ "recap": [
+  "CEPT covers much of Europe. IARP covers countries in the Americas.",
+  "For CEPT, carry FCC Public Notice DA 16-1048.",
+  "Canadian hams in the US keep their own terms, but never more than Extra.",
+  "Talking abroad: ham radio business and personal remarks only."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Two sets of initials",
+   "p": [
+    "Many countries have agreed to honor each other’s licenses. Two agreements matter to a US ham."
+   ],
+   "scene": "sort",
+   "cfg": {
+    "unit": "Where are you going?",
+    "hint": "One of them starts in Europe. The A in the other one stands for Amateur, but Americas is the way to remember it.",
+    "bins": [
+     [
+      "c",
+      "CEPT",
+      "Europe"
+     ],
+     [
+      "i",
+      "IARP",
+      "the Americas"
+     ]
+    ],
+    "items": [
+     [
+      "Germany",
+      "c"
+     ],
+     [
+      "Brazil",
+      "i"
+     ],
+     [
+      "Spain",
+      "c"
+     ],
+     [
+      "Peru",
+      "i"
+     ],
+     [
+      "Norway",
+      "c"
+     ]
+    ]
+   },
+   "goal": "Send each trip to the right agreement.",
+   "after": "**CEPT** for much of Europe, and it works both ways: their hams can operate here. An **IARP** is a permit for certain countries in the Americas."
+  },
+  {
+   "t": "pool",
+   "q": "E1C11",
+   "why": "CEPT. European hams get to use it here too."
+  },
+  {
+   "t": "pool",
+   "q": "E1C04",
+   "why": "A permit for certain countries of the Americas."
+  },
+  {
+   "t": "say",
+   "h": "What goes in the suitcase",
+   "p": [
+    "With CEPT there’s nothing to apply for, but you do need paperwork: your license, proof that you’re a US citizen, and a copy of an FCC notice that explains the deal, **DA 16-1048**. It’s written in several languages, so you can hand it to a police officer."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1C06",
+   "why": "You carry the public notice. You don’t need the embassy, and you don’t add /CEPT to your call."
+  },
+  {
+   "t": "say",
+   "h": "And when Canadians visit us",
+   "p": [
+    "Canada’s license classes don’t line up with ours. So the rule is simple: they may do here whatever they may do at home, up to what a US Extra may do."
+   ]
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "A Canadian ham’s license allows 2,250 watts at home. How much may they use in the US?",
+   "a": [
+    "2,250 watts",
+    "1,500 watts"
+   ],
+   "c": 1,
+   "why": "Our Extra limit is the ceiling."
+  },
+  {
+   "t": "pool",
+   "q": "E1F02",
+   "why": "Their own terms, capped at US Extra."
+  },
+  {
+   "t": "say",
+   "h": "What you may talk about",
+   "p": [
+    "When you talk with hams in other countries, keep it to ham radio, plus personal remarks. No business, and nothing that belongs in an official channel. You don’t have to speak English."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E1C02",
+   "why": "Ham radio matters and personal remarks."
+  }
+ ]
+}

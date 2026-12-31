@@ -1,0 +1,46 @@
+{
+ "id": "lightning",
+ "minutes": 7,
+ "recap": [
+  "Ground rod: leads the lightning charge into the earth.",
+  "Single point ground panel: all protectors fire together. The AC surge protector goes there too."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Two grounds are worse than one",
+   "p": [
+    "A lightning strike raises the ground around a rod to thousands of volts. If a second ground is somewhere else, there’s a huge voltage between the two. And what connects them? Your radio."
+   ],
+   "scene": "xspgp",
+   "goal": "Protect the radio, then send a lightning bolt.",
+   "after": "With a **single point ground panel**, everything goes up and down together, like a boat on a wave."
+  },
+  {
+   "t": "pool",
+   "q": "E4E14",
+   "why": "All protectors activate at the same time."
+  },
+  {
+   "t": "pool",
+   "q": "E4E13",
+   "why": "On that same panel."
+  },
+  {
+   "t": "pool",
+   "q": "E0A01",
+   "why": "To lead lightning charge into the ground."
+  },
+  {
+   "t": "ask",
+   "kind": "guess",
+   "q": "A thunderstorm is an hour away. What’s the best protection for your radio?",
+   "a": [
+    "Pull the cables out and lay them outside",
+    "Switch the radio off"
+   ],
+   "c": 0,
+   "why": "A switch is a quarter of an inch wide. The lightning has just jumped several miles."
+  }
+ ]
+}

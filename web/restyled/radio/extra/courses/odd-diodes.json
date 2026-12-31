@@ -1,0 +1,71 @@
+{
+ "id": "odd-diodes",
+ "minutes": 7,
+ "recap": [
+  "Varactor: capacitance controlled by voltage.",
+  "PIN: an RF switch or attenuator, controlled by forward DC current.",
+  "Point-contact: an RF detector.",
+  "Too much current overheats the junction."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "A capacitor you can turn with a voltage",
+   "p": [
+    "Remember the empty zone in a reverse-biased diode? It works like the gap in a capacitor. More voltage, wider gap, less capacitance. A **varactor** is made for exactly that."
+   ],
+   "scene": "xvar",
+   "goal": "Tune the receiver to the station with the voltage.",
+   "after": "That’s how radios tune without a big rotating capacitor."
+  },
+  {
+   "t": "pool",
+   "q": "E6B04",
+   "why": "A varactor."
+  },
+  {
+   "t": "play",
+   "h": "A faucet for RF",
+   "p": [
+    "A **PIN diode** has a layer in the middle that conducts better the more DC flows through it."
+   ],
+   "scene": "xpin",
+   "goal": "Let 1 watt out of 10 through.",
+   "after": "The **forward DC current** sets how much RF gets through. With the DC off, almost nothing leaks past, because the **capacitance** is so low."
+  },
+  {
+   "t": "pool",
+   "q": "E6B11",
+   "why": "Forward DC bias current."
+  },
+  {
+   "t": "pool",
+   "q": "E6B05",
+   "why": "Low junction capacitance. Otherwise RF would sneak through while it’s off."
+  },
+  {
+   "t": "say",
+   "h": "The cat’s whisker",
+   "p": [
+    "A hundred years ago, people listened to the radio with a crystal and a thin wire touching it. Today’s **point-contact** diode is the same idea in a glass tube. The contact is tiny, so it’s good for weak RF."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6B09",
+   "why": "As an RF detector."
+  },
+  {
+   "t": "say",
+   "h": "How they die",
+   "p": [
+    "Too much voltage in reverse is one way to kill a diode. Too much **current** is another. It gets hot in the junction, and that’s the end."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E6B07",
+   "why": "The junction got too hot."
+  }
+ ]
+}

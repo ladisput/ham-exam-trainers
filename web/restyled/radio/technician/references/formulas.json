@@ -1,0 +1,309 @@
+{
+ "id": "formulas",
+ "exam": "technician",
+ "kind": "formulas",
+ "title": "Formulas",
+ "idea": "The formulas on the Technician exam, each with a real question worked out.",
+ "groups": [
+  {
+   "title": "Ohm's law",
+   "items": [
+    {
+     "name": "Voltage",
+     "f": "E = I × R",
+     "say": "E equals I times R",
+     "vars": [
+      [
+       "E",
+       "volts"
+      ],
+      [
+       "I",
+       "amperes"
+      ],
+      [
+       "R",
+       "ohms"
+      ]
+     ],
+     "ex": {
+      "q": "T5D12",
+      "work": "2 × 10 = 20 volts",
+      "calc": "2*10"
+     },
+     "fam": "ohms-law"
+    },
+    {
+     "name": "Current",
+     "f": "I = {E|R}",
+     "say": "I equals E divided by R",
+     "vars": [
+      [
+       "E",
+       "volts"
+      ],
+      [
+       "I",
+       "amperes"
+      ],
+      [
+       "R",
+       "ohms"
+      ]
+     ],
+     "ex": {
+      "q": "T5D07",
+      "work": "120 ÷ 80 = 1.5 amperes",
+      "calc": "120/80"
+     },
+     "fam": "ohms-law"
+    },
+    {
+     "name": "Resistance",
+     "f": "R = {E|I}",
+     "say": "R equals E divided by I",
+     "vars": [
+      [
+       "E",
+       "volts"
+      ],
+      [
+       "I",
+       "amperes"
+      ],
+      [
+       "R",
+       "ohms"
+      ]
+     ],
+     "ex": {
+      "q": "T5D04",
+      "work": "90 ÷ 3 = 30 ohms",
+      "calc": "90/3"
+     },
+     "fam": "ohms-law"
+    }
+   ]
+  },
+  {
+   "title": "Power",
+   "items": [
+    {
+     "name": "Power",
+     "f": "P = I × E",
+     "say": "P equals I times E",
+     "vars": [
+      [
+       "P",
+       "watts"
+      ],
+      [
+       "I",
+       "amperes"
+      ],
+      [
+       "E",
+       "volts"
+      ]
+     ],
+     "note": "Memory hook: PIE.",
+     "ex": {
+      "q": "T5C09",
+      "work": "10 × 13.8 = 138 watts",
+      "calc": "10*13.8"
+     },
+     "fam": "power-and-batteries"
+    },
+    {
+     "name": "Current from power",
+     "f": "I = {P|E}",
+     "say": "I equals P divided by E",
+     "vars": [
+      [
+       "I",
+       "amperes"
+      ],
+      [
+       "P",
+       "watts"
+      ],
+      [
+       "E",
+       "volts"
+      ]
+     ],
+     "ex": {
+      "q": "T5C11",
+      "work": "120 ÷ 12 = 10 amperes",
+      "calc": "120/12"
+     },
+     "fam": "power-and-batteries"
+    }
+   ]
+  },
+  {
+   "title": "Decibels",
+   "items": [
+    {
+     "name": "Double or half",
+     "f": "±3 dB = 2 × or {1|2}",
+     "say": "plus 3 decibels is twice the power, minus 3 decibels is half the power",
+     "note": "Half of a half is a quarter: 12 watts down to 3 watts is -6 dB.",
+     "ex": {
+      "q": "T5B09",
+      "work": "10 ÷ 5 = 2 times the power, so +3 dB",
+      "calc": "10*log10(10/5)"
+     },
+     "fam": "decibels"
+    },
+    {
+     "name": "Ten times or a tenth",
+     "f": "±10 dB = 10 × or {1|10}",
+     "say": "plus 10 decibels is ten times the power, minus 10 decibels is one tenth",
+     "ex": {
+      "q": "T5B11",
+      "work": "200 ÷ 20 = 10 times the power, so +10 dB",
+      "calc": "10*log10(200/20)"
+     },
+     "fam": "decibels"
+    }
+   ]
+  },
+  {
+   "title": "Wavelength and antennas",
+   "items": [
+    {
+     "name": "Wavelength",
+     "f": "λ = {300|f}",
+     "say": "wavelength equals 300 divided by frequency",
+     "vars": [
+      [
+       "λ",
+       "wavelength in meters"
+      ],
+      [
+       "f",
+       "frequency in MHz"
+      ]
+     ],
+     "note": "Higher frequency, shorter wave.",
+     "ex": {
+      "q": "T3B06",
+      "work": "At 146 MHz: 300 ÷ 146 = about 2 meters",
+      "nocalc": "the question asks for the formula itself"
+     },
+     "fam": "wavelength-frequency"
+    },
+    {
+     "name": "Quarter-wave antenna",
+     "f": "L = {2808|f}",
+     "say": "length equals 2808 divided by frequency",
+     "vars": [
+      [
+       "L",
+       "length in inches"
+      ],
+      [
+       "f",
+       "frequency in MHz"
+      ]
+     ],
+     "ex": {
+      "q": "T9A08",
+      "work": "2808 ÷ 146 = about 19 inches",
+      "calc": "2808/146",
+      "ans": "19"
+     },
+     "fam": "antenna-length"
+    }
+   ]
+  },
+  {
+   "title": "Metric steps",
+   "items": [
+    {
+     "name": "Whole unit to milli",
+     "f": "milli = whole × 1,000",
+     "say": "milli units equal whole units times one thousand",
+     "ex": {
+      "q": "T5B01",
+      "work": "1.5 A × 1,000 = 1,500 mA",
+      "calc": "1.5*1000"
+     },
+     "fam": "metric-prefixes"
+    },
+    {
+     "name": "Milli to whole unit",
+     "f": "whole = {milli|1,000}",
+     "say": "whole units equal milli units divided by one thousand",
+     "ex": {
+      "q": "T5B05",
+      "work": "500 mW ÷ 1,000 = 0.5 W",
+      "calc": "500/1000"
+     },
+     "fam": "metric-prefixes"
+    },
+    {
+     "name": "Down one step",
+     "f": "Hz → kHz → MHz → GHz: ÷ 1,000",
+     "say": "each step from hertz to kilohertz to megahertz to gigahertz divides by one thousand",
+     "ex": {
+      "q": "T5B13",
+      "work": "2425 MHz ÷ 1,000 = 2.425 GHz",
+      "calc": "2425/1000"
+     },
+     "fam": "metric-prefixes"
+    },
+    {
+     "name": "Up one step",
+     "f": "GHz → MHz → kHz → Hz: × 1,000",
+     "say": "each step from gigahertz to megahertz to kilohertz to hertz multiplies by one thousand",
+     "ex": {
+      "q": "T5B07",
+      "work": "3.525 MHz × 1,000 = 3525 kHz",
+      "calc": "3.525*1000"
+     },
+     "fam": "metric-prefixes"
+    },
+    {
+     "name": "Pico to micro",
+     "f": "micro = {pico|1,000,000}",
+     "say": "micro units equal pico units divided by one million",
+     "ex": {
+      "q": "T5B08",
+      "work": "1,000,000 pF ÷ 1,000,000 = 1 µF",
+      "calc": "1e6/1e6"
+     },
+     "fam": "metric-prefixes"
+    }
+   ]
+  },
+  {
+   "title": "Series and parallel",
+   "items": [
+    {
+     "name": "Current in series",
+     "f": "I_{1} = I_{2} = I_{3}",
+     "say": "the current is the same through every part",
+     "ex": {
+      "q": "T5D13",
+      "work": "One path, so the same current everywhere",
+      "nocalc": "no numbers in this one"
+     },
+     "fam": "series-vs-parallel"
+    },
+    {
+     "name": "Voltage in parallel",
+     "f": "E_{1} = E_{2} = E_{3}",
+     "say": "the voltage is the same across every part",
+     "ex": {
+      "q": "T5D14",
+      "work": "Every branch connects to the same two points",
+      "nocalc": "no numbers in this one"
+     },
+     "fam": "series-vs-parallel"
+    }
+   ]
+  }
+ ]
+}

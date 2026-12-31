@@ -1,0 +1,41 @@
+{
+ "id": "velocity",
+ "minutes": 7,
+ "recap": [
+  "Velocity factor: speed in the line divided by the speed of light in a vacuum.",
+  "The insulation decides.",
+  "So a cable is electrically longer than it looks."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Start the race",
+   "p": [],
+   "scene": "xvf",
+   "goal": "Find the line that’s nearly as fast as light.",
+   "after": "**Velocity factor**: your line’s speed divided by the speed of light. What slows it down is the plastic, not the copper."
+  },
+  {
+   "t": "pool",
+   "q": "E9F01",
+   "why": "Speed in the line divided by the speed of light in a vacuum."
+  },
+  {
+   "t": "pool",
+   "q": "E9F02",
+   "why": "The insulation, called the dielectric."
+  },
+  {
+   "t": "say",
+   "h": "Longer than the tape measure says",
+   "p": [
+    "If a wave moves more slowly, it needs less room for one full cycle. So one yard of coax holds more of a wave than one yard of air. **Electrically**, the cable is longer."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9F03",
+   "why": "Waves move more slowly in the cable than in air."
+  }
+ ]
+}

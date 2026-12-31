@@ -1,0 +1,80 @@
+{
+ "id": "smith-scale",
+ "minutes": 6,
+ "recap": [
+  "Normalize: divide by the impedance in the center, usually 50 ohms.",
+  "The scale around the edge counts wavelengths of line."
+ ],
+ "steps": [
+  {
+   "t": "say",
+   "h": "The center is 1",
+   "p": [
+    "Printed charts have a 1 in the middle, so they fit every cable. With 50 ohm coax, you divide everything by 50 first. That’s called **normalizing**."
+   ]
+  },
+  {
+   "t": "work",
+   "h": "Put 100 + j25 on the chart",
+   "p": [
+    "The cable has 50 ohms."
+   ],
+   "lines": [
+    [
+     "Divide the resistance.",
+     "{100|50} = 2"
+    ],
+    [
+     "Divide the reactance.",
+     "{25|50} = 0.5"
+    ],
+    [
+     "So the point is",
+     "2 + j0.5"
+    ]
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "E9G08",
+   "why": "You give the center another value."
+  },
+  {
+   "t": "solve",
+   "h": "Your turn",
+   "q": "The line has {z} ohms. The load has a resistance of {r} ohms. Which resistance circle is it on?",
+   "sets": [
+    {
+     "z": 50,
+     "r": 150,
+     "ans": 3,
+     "s": 7500
+    },
+    {
+     "z": 75,
+     "r": 30,
+     "ans": 0.4,
+     "s": 2.5
+    },
+    {
+     "z": 300,
+     "r": 450,
+     "ans": 1.5,
+     "s": 0.667
+    }
+   ],
+   "calc": "r/z",
+   "hints": [
+    "The load compared to the line.",
+    "||{{r}|{z}}"
+   ],
+   "slips": [
+    [
+     "s",
+     "Divide the load by the line, not the other way around."
+    ]
+   ],
+   "after": "Load over line."
+  }
+ ]
+}

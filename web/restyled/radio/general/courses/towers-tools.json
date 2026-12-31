@@ -1,0 +1,87 @@
+{
+ "id": "towers-tools",
+ "minutes": 5,
+ "recap": [
+  "Check that the harness is rated for your weight and not expired.",
+  "Lock out and tag every circuit on the tower.",
+  "Run a generator only where there's plenty of air.",
+  "Wash your hands after using lead solder."
+ ],
+ "steps": [
+  {
+   "t": "play",
+   "h": "Before you climb",
+   "p": [
+    "There's a motor at the top that turns the beam."
+   ],
+   "scene": "order",
+   "goal": "Put the steps in order.",
+   "after": "**Lock out** means you put a real lock on the switch. The **tag** says who is up there. Nobody can turn it on by accident.",
+   "cfg": {
+    "start": "What comes first?",
+    "hint": "Check your gear, then make the power safe, then go up.",
+    "shuffle": [
+     2,
+     0,
+     3,
+     1
+    ],
+    "items": [
+     [
+      "Check the harness",
+      "rated for your weight, not too old"
+     ],
+     [
+      "Switch off the power",
+      "every circuit on the tower"
+     ],
+     [
+      "Lock it and tag it",
+      "nobody can switch it on"
+     ],
+     [
+      "Climb",
+      "clipped on all the way"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "pool",
+   "q": "G0B07",
+   "why": "Harnesses have a weight limit and a service life. Heavy tools go up by rope, not on your belt."
+  },
+  {
+   "t": "pool",
+   "q": "G0B08",
+   "why": "Every circuit locked out and tagged."
+  },
+  {
+   "t": "play",
+   "h": "Where do you put the generator?",
+   "p": [
+    "The power is out. Your generator makes **carbon monoxide**, which kills people every winter."
+   ],
+   "scene": "genp",
+   "goal": "Move it to a safe place.",
+   "after": "Outside, in a **well-ventilated** place, away from windows. And keep the fuel somewhere else."
+  },
+  {
+   "t": "pool",
+   "q": "G0B09",
+   "why": "Well-ventilated, always. Fuel stays away from the generator."
+  },
+  {
+   "t": "say",
+   "h": "Wash your hands",
+   "p": [
+    "Most older solder contains **lead**. It doesn't jump out at you, but it stays on your fingers, and then it gets onto your sandwich."
+   ]
+  },
+  {
+   "t": "pool",
+   "q": "G0B10",
+   "why": "Lead gets into food if you don't wash your hands."
+  }
+ ]
+}
