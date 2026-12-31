@@ -12,8 +12,8 @@ course, under `/radio/`. The public website (https://ham-trainers.pages.dev/) is
 | `tools/test_acp.py` | Runs the built app as the platform does and opens every page |
 
 Why a server at all: the platform refuses inline scripts and styles unless the app itself allows them, page by page, and
-wants page errors sent to its error tracker. It also signs members in. Everything under `/radio/` is the website, unchanged except for
-a few words on its front page (`PARTY` in `tools/acp.py`).
+wants page errors sent to its error tracker. It also signs members in. Everything under `/radio/` is the website with Red Loom's look and navigation, and
+a few words of its own on the front page (`PARTY` in `tools/acp.py`).
 
 ## Releasing a change
 
