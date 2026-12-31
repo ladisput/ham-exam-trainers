@@ -223,10 +223,20 @@ existing mock exams. An exam has a course when `courses/<exam>/_course.json` exi
 - `courses/<exam>/<lesson>.json` is a written lesson: `minutes`, `recap`, and `steps`, one idea per screen:
   `say` (`h`, `p`, optional `formula` or `table`), `play` (a hands-on `scene` with a `goal` and an `after`), `ask` (`kind` guess or
   check: our own question, labelled as not on the exam) and `pool` (a real exam question, `why` shown after answering).
-  For the math there are two more: `work` (a worked example, one line at a time) and `solve` (practice with a calculator built in:
-  `sets` of numbers, a new set each try, `calc` which `site.py check` uses to verify every answer, `hints` and `slips`, the wrong answers
-  worth a specific reply). Any step can carry a `brush`, a refresher from the earlier license that stays folded until opened.
+  For the math there are two more: `work` (a worked example, one line at a time) and `solve` (practice with a calculator built in,
+  new numbers on every try; next bullet). An `ask` can name a practice problem to offer with `more`.
+  Any step can carry a `brush`, a refresher from the earlier license that stays folded until opened.
   A lesson must ask exactly its own map questions. `**bold**` is the only markup.
+- **Practice with new numbers** (Brooke, 2026-12-31: math is the hardest part, so let people try it many ways). A `solve` step lists the values
+  each number can take (`vary`; `"A,B"` for pairs that belong together), how to work out the others (`make`), and the answer (`calc`).
+  `site.py build` turns that into up to 14 sets of numbers; the page shuffles them. `first` fixes the first set, `need` is a condition,
+  `sig` the digits kept in the answer, `tol` how close is close enough (default 2%; frequencies need far less).
+  `steps` are halfway values ("Good so far. That's the peak. Now..."), `slips` the usual mistakes ("Not yet. ..."). Never file a correct
+  first step under `slips`. The build drops every set where the answer, a halfway value and a slip can't be told apart (100 volts
+  peak-to-peak across 50 ohms: the peak and the usual wrong answer are both 50), and `check` wants at least 6 sets left.
+- `courses/<exam>/_practice.json` holds the problems offered under the real exam questions ("Try this with different numbers"), wherever the
+  course shows one: `for` lists the questions. An entry can reuse a lesson's own problem (`lesson`, `n`). Every new math question in a pool
+  should get one, unless the answer is just a number to remember or needs a key the calculator doesn't have (it has + − × ÷ √ x² and parentheses).
 - Scenes: `SCENES.name(el, done, step)` in `app/course/`, calling `done()` when the goal is met. `scenes-kit.js` has the shared
   ones, set up from the step's `cfg` (the comment above each says what goes in it): `sort`, `talk`, `lock`, `path`, `gap`, `order`,
   `wires`, `find` (parts of an exam figure), `cards`, `units`, `tri`. Try these first. `scenes-units.js` has the one-offs in unit

@@ -82,49 +82,60 @@
    "t": "solve",
    "h": "Your turn: the ratio",
    "q": "R is {R} ohms, XL is {L} ohms and XC is {C} ohms. What’s the net reactance divided by the resistance? Keep the minus sign if there is one.",
-   "sets": [
-    {
-     "R": 200,
-     "L": 300,
-     "C": 100,
-     "ans": 1,
-     "s": -1,
-     "n": 200
-    },
-    {
-     "R": 400,
-     "L": 150,
-     "C": 350,
-     "ans": -0.5,
-     "s": 0.5,
-     "n": -200
-    },
-    {
-     "R": 50,
-     "L": 160,
-     "C": 60,
-     "ans": 2,
-     "s": -2,
-     "n": 100
-    }
-   ],
-   "calc": "(L-C)/R",
    "unit": "",
+   "vary": {
+    "R": [
+     50,
+     100,
+     200,
+     300,
+     400,
+     1000
+    ],
+    "g": [
+     0.25,
+     0.5,
+     1,
+     2,
+     -0.25,
+     -0.5,
+     -1,
+     -2
+    ],
+    "b": [
+     50,
+     60,
+     100,
+     150,
+     250
+    ]
+   },
+   "make": {
+    "L": "b+(g*R if g>0 else 0)",
+    "C": "b-(g*R if g<0 else 0)",
+    "s": "(C-L)/R",
+    "n": "L-C",
+    "d": "{0.25:14,0.5:27,1:45,2:63}[max(g,-g)]",
+    "y": "'leads' if g>0 else 'lags'"
+   },
+   "calc": "(L-C)/R",
    "hints": [
     "XL minus XC first.",
     "||{{L} − {C}|{R}}"
    ],
-   "slips": [
-    [
-     "s",
-     "The other way around: XL minus XC."
-    ],
+   "steps": [
     [
      "n",
      "That’s the net reactance. Now divide it by R."
     ]
    ],
-   "after": "Positive means the voltage leads. Negative means it lags."
+   "slips": [
+    [
+     "s",
+     "The other way around: XL minus XC."
+    ]
+   ],
+   "after": "The table turns that into {d} degrees. The sign says the voltage {y}."
   },
   {
    "t": "pool",

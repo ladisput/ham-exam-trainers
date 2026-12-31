@@ -45,46 +45,56 @@
    "t": "solve",
    "h": "Your turn",
    "q": "A shift of {s0} Hz at {b} baud. What’s the bandwidth, in hertz?",
-   "sets": [
-    {
-     "s0": 170,
-     "b": 45,
-     "ans": 249,
-     "s": 204,
-     "n": 215
-    },
-    {
-     "s0": 1000,
-     "b": 1200,
-     "ans": 2400,
-     "s": 1200,
-     "n": 2200
-    },
-    {
-     "s0": 850,
-     "b": 75,
-     "ans": 1095,
-     "s": 1020,
-     "n": 925
-    }
-   ],
-   "calc": "1.2*s0+b",
    "unit": "Hz",
+   "vary": {
+    "s0": [
+     170,
+     200,
+     425,
+     500,
+     850,
+     1000,
+     2400,
+     4800
+    ],
+    "b": [
+     45,
+     75,
+     100,
+     300,
+     600,
+     1200,
+     4800,
+     9600
+    ]
+   },
+   "make": {
+    "s": "1.2*s0",
+    "n": "s0+b"
+   },
+   "calc": "1.2*s0+b",
+   "sig": 6,
    "hints": [
     "First 1.2 times the shift, then add the baud rate.",
     "||1.2 × {s0} + {b}"
    ],
-   "slips": [
+   "steps": [
     [
      "s",
-     "Now add the baud rate."
-    ],
+     "That’s the shift, counted 1.2 times. Now add the baud rate."
+    ]
+   ],
+   "slips": [
     [
      "n",
      "The shift counts 1.2 times."
     ]
    ],
-   "after": "The first of these is ordinary RTTY, by the way: 249 hertz."
+   "after": "The first of these is ordinary RTTY, by the way: 249 hertz.",
+   "first": [
+    170,
+    45
+   ]
   },
   {
    "t": "say",

@@ -26,32 +26,41 @@
    "t": "solve",
    "h": "Your turn",
    "q": "You want to match a {a} ohm antenna to {b} ohm coax with a quarter wave of cable. What impedance should it have?",
-   "sets": [
-    {
-     "a": 200,
-     "b": 50,
-     "ans": 100,
-     "s": 125
-    },
-    {
-     "a": 112,
-     "b": 50,
-     "ans": 74.8,
-     "s": 81
-    },
-    {
-     "a": 32,
-     "b": 50,
-     "ans": 40,
-     "s": 41
-    }
-   ],
-   "calc": "sqrt(a*b)",
    "unit": "ohms",
    "tol": 0.01,
+   "vary": {
+    "a": [
+     25,
+     32,
+     72,
+     75,
+     100,
+     112,
+     120,
+     150,
+     200,
+     300,
+     450
+    ],
+    "b": [
+     50,
+     75
+    ]
+   },
+   "make": {
+    "s": "(a+b)/2",
+    "t": "a*b"
+   },
+   "calc": "sqrt(a*b)",
    "hints": [
     "Multiply them, then take the square root.",
     "||√{{a} × {b}}"
+   ],
+   "steps": [
+    [
+     "t",
+     "Now take the square root of that."
+    ]
    ],
    "slips": [
     [
@@ -59,7 +68,11 @@
      "That’s the average. Multiply, then take the square root."
     ]
    ],
-   "after": "Multiply, square root."
+   "after": "Multiply, square root.",
+   "first": [
+    200,
+    50
+   ]
   },
   {
    "t": "say",

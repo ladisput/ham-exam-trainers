@@ -53,42 +53,87 @@
    "t": "solve",
    "h": "Your turn",
    "q": "An oscillator at {F} MHz is multiplied up to {O} MHz. You want {D} kHz deviation on the air. What deviation does the oscillator need, in **hertz**?",
-   "sets": [
-    {
-     "F": 18.25,
-     "O": 146,
-     "D": 5,
-     "ans": 625,
-     "s": 40000
-    },
-    {
-     "F": 9.125,
-     "O": 146,
-     "D": 5,
-     "ans": 312.5,
-     "s": 80000
-    },
-    {
-     "F": 37,
-     "O": 444,
-     "D": 3,
-     "ans": 250,
-     "s": 36000
-    }
-   ],
-   "calc": "D*1000/(O/F)",
    "unit": "hertz",
+   "vary": {
+    "F,O": [
+     [
+      18.25,
+      146
+     ],
+     [
+      12.2,
+      146.4
+     ],
+     [
+      9.125,
+      146
+     ],
+     [
+      37,
+      444
+     ],
+     [
+      24.5,
+      147
+     ],
+     [
+      18.55,
+      445.2
+     ],
+     [
+      6.125,
+      147
+     ],
+     [
+      18.5,
+      222
+     ],
+     [
+      12.5,
+      50
+     ]
+    ],
+    "D": [
+     2.5,
+     3,
+     4,
+     5
+    ]
+   },
+   "make": {
+    "s": "D*1000*O/F",
+    "m": "O/F",
+    "k": "D*F/O"
+   },
+   "calc": "D*1000/(O/F)",
    "hints": [
     "How many times is it multiplied?",
     "||{{O}|{F}}",
     "Divide the deviation by that. {D} kHz is {D} × 1,000 hertz."
    ],
-   "after": "Divide by the multiplication.",
+   "steps": [
+    [
+     "m",
+     "That's how many times it is multiplied. Now divide the deviation by it."
+    ],
+    [
+     "k",
+     "That's in kilohertz, and it's right. Times 1,000 for hertz."
+    ]
+   ],
    "slips": [
     [
      "s",
      "You multiplied. The oscillator comes first, so its swing is smaller. Divide."
     ]
+   ],
+   "after": "Divide by the multiplication.",
+   "first": [
+    [
+     18.25,
+     146
+    ],
+    5
    ]
   }
  ]

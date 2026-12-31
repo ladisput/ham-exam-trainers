@@ -97,7 +97,8 @@
     "24,000 MHz"
    ],
    "c": 1,
-   "why": "GHz to MHz is a smaller unit, so the number grows by 1,000: 2,400 MHz."
+   "why": "GHz to MHz is a smaller unit, so the number grows by 1,000: 2,400 MHz.",
+   "more": "ghz-mhz"
   },
   {
    "t": "pool",

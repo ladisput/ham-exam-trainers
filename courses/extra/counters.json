@@ -25,28 +25,35 @@
    "t": "solve",
    "h": "Your turn",
    "q": "The time base may be off by {p} parts per million. By how many hertz can a reading of {f} MHz be off?",
-   "sets": [
-    {
-     "p": 1,
-     "f": 146.52,
-     "ans": 146.52,
-     "s": 146520
-    },
-    {
-     "p": 0.1,
-     "f": 10000,
-     "ans": 1000,
-     "s": 100000
-    },
-    {
-     "p": 2,
-     "f": 28.4,
-     "ans": 56.8,
-     "s": 14.2
-    }
-   ],
-   "calc": "p*f",
    "unit": "Hz",
+   "vary": {
+    "p": [
+     0.1,
+     0.2,
+     0.5,
+     1,
+     2,
+     2.5,
+     5,
+     10
+    ],
+    "f": [
+     7.1,
+     14.2,
+     28.4,
+     50.1,
+     146.52,
+     446,
+     1296,
+     10000
+    ]
+   },
+   "make": {
+    "s": "p*f*1000",
+    "d": "f/p"
+   },
+   "calc": "p*f",
+   "sig": 6,
    "hints": [
     "One part per million of 1 MHz is 1 hertz.",
     "||{p} × {f}"
@@ -54,7 +61,11 @@
    "slips": [
     [
      "s",
-     "1 ppm of 1 MHz is 1 hertz. So just multiply."
+     "That’s 1,000 times too much. 1 ppm of 1 MHz is 1 hertz, so just multiply."
+    ],
+    [
+     "d",
+     "Multiply, don’t divide."
     ]
    ],
    "after": "Parts per million times megahertz gives hertz. Very handy."

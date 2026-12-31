@@ -75,35 +75,44 @@
    "t": "solve",
    "h": "Your turn",
    "q": "The feed line loses {a} dB, the duplexer {b} dB. The antenna has {g} dBd. How many decibels are left over?",
-   "sets": [
-    {
-     "a": 1.5,
-     "b": 2.5,
-     "g": 9,
-     "ans": 5,
-     "s": 13
-    },
-    {
-     "a": 3,
-     "b": 1.8,
-     "g": 6,
-     "ans": 1.2,
-     "s": 10.8
-    },
-    {
-     "a": 2.2,
-     "b": 1.6,
-     "g": 10,
-     "ans": 6.2,
-     "s": 13.8
-    }
-   ],
-   "calc": "g-a-b",
    "unit": "dB",
    "tol": 0.01,
+   "vary": {
+    "a": [
+     1,
+     1.5,
+     2,
+     2.2,
+     3
+    ],
+    "b": [
+     0.8,
+     1.6,
+     1.8,
+     2.5
+    ],
+    "g": [
+     6,
+     7,
+     9,
+     10,
+     12
+    ]
+   },
+   "make": {
+    "s": "g+a+b",
+    "l": "a+b"
+   },
+   "calc": "g-a-b",
    "hints": [
     "The antenna adds, everything else takes away.",
     "||{g} − {a} − {b}"
+   ],
+   "steps": [
+    [
+     "l",
+     "Those are the losses. Now take them away from {g}."
+    ]
    ],
    "slips": [
     [
@@ -111,7 +120,12 @@
      "Losses are taken away from the gain."
     ]
    ],
-   "after": "Losses down, gain up."
+   "after": "Losses down, gain up.",
+   "first": [
+    1.5,
+    2.5,
+    9
+   ]
   },
   {
    "t": "pool",

@@ -58,37 +58,48 @@
    "t": "solve",
    "h": "Your turn",
    "q": "A {R} ohm resistor is in series with {X} ohms of reactance. The current is {I} amps. How much real power is used, in watts?",
-   "sets": [
-    {
-     "R": 50,
-     "X": 80,
-     "I": 2,
-     "ans": 200,
-     "s": 520,
-     "n": 100
-    },
-    {
-     "R": 25,
-     "X": 60,
-     "I": 4,
-     "ans": 400,
-     "s": 1360,
-     "n": 100
-    },
-    {
-     "R": 10,
-     "X": 30,
-     "I": 5,
-     "ans": 250,
-     "s": 1000,
-     "n": 50
-    }
-   ],
-   "calc": "I*I*R",
    "unit": "watts",
+   "vary": {
+    "R": [
+     10,
+     20,
+     25,
+     40,
+     50,
+     75,
+     100
+    ],
+    "X": [
+     30,
+     60,
+     80,
+     100,
+     150
+    ],
+    "I": [
+     0.5,
+     1.5,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "make": {
+    "s": "I*I*(R+X)",
+    "n": "I*R",
+    "q2": "I*I"
+   },
+   "calc": "I*I*R",
    "hints": [
     "Leave out the reactance.",
     "||{I}² × {R}"
+   ],
+   "steps": [
+    [
+     "q2",
+     "That’s the current squared. Now times {R}."
+    ]
    ],
    "slips": [
     [
@@ -100,7 +111,12 @@
      "Square the current first."
     ]
    ],
-   "after": "Current squared times resistance. The reactance never matters for real power."
+   "after": "Current squared times resistance. The reactance never matters for real power.",
+   "first": [
+    50,
+    80,
+    2
+   ]
   }
  ]
 }

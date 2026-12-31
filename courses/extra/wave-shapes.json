@@ -61,25 +61,29 @@
    "t": "solve",
    "h": "Your turn",
    "q": "You run {p} watts PEP with an unprocessed voice. About how many watts is the average?",
-   "sets": [
-    {
-     "p": 100,
-     "ans": 40,
-     "s": 250
-    },
-    {
-     "p": 1500,
-     "ans": 600,
-     "s": 3750
-    },
-    {
-     "p": 500,
-     "ans": 200,
-     "s": 1250
-    }
-   ],
-   "calc": "p/2.5",
    "unit": "watts",
+   "vary": {
+    "p": [
+     5,
+     10,
+     20,
+     25,
+     50,
+     75,
+     100,
+     150,
+     200,
+     300,
+     400,
+     500,
+     1000,
+     1500
+    ]
+   },
+   "make": {
+    "s": "p*2.5"
+   },
+   "calc": "p/2.5",
    "hints": [
     "The peak is 2.5 times the average.",
     "||{{p}|2.5}"
@@ -90,7 +94,10 @@
      "The average has to be less than the peak."
     ]
    ],
-   "after": "This matters for your power supply, and for RF safety."
+   "after": "This matters for your power supply, and for RF safety.",
+   "first": [
+    100
+   ]
   }
  ]
 }

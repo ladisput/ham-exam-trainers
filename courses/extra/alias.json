@@ -37,28 +37,30 @@
    "t": "solve",
    "h": "Your turn",
    "q": "A signal contains frequencies up to {f} kHz. What’s the lowest sample rate, in kHz?",
-   "sets": [
-    {
-     "f": 4,
-     "ans": 8,
-     "s": 4,
-     "n": 2
-    },
-    {
-     "f": 15,
-     "ans": 30,
-     "s": 15,
-     "n": 7.5
-    },
-    {
-     "f": 96,
-     "ans": 192,
-     "s": 96,
-     "n": 48
-    }
-   ],
-   "calc": "2*f",
    "unit": "kHz",
+   "vary": {
+    "f": [
+     3,
+     4,
+     5,
+     8,
+     10,
+     12,
+     15,
+     16,
+     20,
+     22,
+     24,
+     50,
+     96,
+     100
+    ]
+   },
+   "make": {
+    "s": "f",
+    "n": "f/2"
+   },
+   "calc": "2*f",
    "hints": [
     "Two samples per wave, at least.",
     "||2 × {f}"
@@ -73,7 +75,10 @@
      "Times two, not divided."
     ]
    ],
-   "after": "Twice the highest frequency."
+   "after": "Twice the highest frequency.",
+   "first": [
+    4
+   ]
   }
  ]
 }

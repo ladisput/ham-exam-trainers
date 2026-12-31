@@ -52,28 +52,34 @@
    "t": "solve",
    "h": "Your turn",
    "q": "A {C} microfarad capacitor and a {R} megohm resistor. What’s the time constant, in seconds?",
-   "sets": [
-    {
-     "C": 100,
-     "R": 0.5,
-     "ans": 50,
-     "s": 200
-    },
-    {
-     "C": 47,
-     "R": 2,
-     "ans": 94,
-     "s": 23.5
-    },
-    {
-     "C": 330,
-     "R": 0.1,
-     "ans": 33,
-     "s": 3300
-    }
-   ],
-   "calc": "R*C",
    "unit": "seconds",
+   "vary": {
+    "C": [
+     10,
+     22,
+     33,
+     47,
+     68,
+     100,
+     220,
+     330,
+     470
+    ],
+    "R": [
+     0.1,
+     0.22,
+     0.47,
+     0.5,
+     1.5,
+     2,
+     2.2,
+     4.7
+    ]
+   },
+   "make": {
+    "s": "C/R"
+   },
+   "calc": "R*C",
    "hints": [
     "Megohms times microfarads.",
     "||{R} × {C}"
@@ -84,7 +90,11 @@
      "Multiply, don’t divide."
     ]
    ],
-   "after": "R times C. The powers of ten cancel."
+   "after": "R times C. The powers of ten cancel.",
+   "first": [
+    100,
+    0.5
+   ]
   }
  ]
 }

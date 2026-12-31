@@ -96,31 +96,46 @@
    "t": "solve",
    "h": "Your turn",
    "q": "Two strong stations are on {A} and {B} kHz. Where is the product 2F₁ − F₂?",
-   "sets": [
-    {
-     "A": 7200,
-     "B": 7210,
-     "ans": 7190
-    },
-    {
-     "A": 14250,
-     "B": 14230,
-     "ans": 14270
-    },
-    {
-     "A": 146520,
-     "B": 146550,
-     "ans": 146490
-    }
-   ],
-   "calc": "2*A-B",
    "unit": "kHz",
+   "tol": 0.0003,
+   "vary": {
+    "A": [
+     7200,
+     14250,
+     21300,
+     28400,
+     3850,
+     146520
+    ],
+    "d": [
+     -30,
+     -20,
+     -15,
+     -10,
+     10,
+     15,
+     20,
+     25,
+     30
+    ]
+   },
+   "make": {
+    "B": "A+d",
+    "s": "2*B-A"
+   },
+   "calc": "2*A-B",
+   "sig": 9,
    "hints": [
     "F₁ is {A} and F₂ is {B}.",
     "||2 × {A} − {B}"
    ],
-   "after": "Right next to the first one.",
-   "tol": 0.0003
+   "slips": [
+    [
+     "s",
+     "That's 2F₂ − F₁, the product on the other side."
+    ]
+   ],
+   "after": "Right next to the first one."
   },
   {
    "t": "say",

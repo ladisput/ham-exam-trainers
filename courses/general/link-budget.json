@@ -43,39 +43,46 @@
    "t": "solve",
    "h": "Your turn",
    "q": "A signal arrives at −{R} dBm. The receiver needs at least −{M} dBm. What is the link margin?",
-   "sets": [
-    {
-     "R": 95,
-     "M": 110,
-     "ans": 15,
-     "s": 205
-    },
-    {
-     "R": 80,
-     "M": 121,
-     "ans": 41,
-     "s": 201
-    },
-    {
-     "R": 102,
-     "M": 108,
-     "ans": 6,
-     "s": 210
-    }
-   ],
-   "calc": "M-R",
    "unit": "dB",
+   "vary": {
+    "R": [
+     60,
+     72,
+     80,
+     88,
+     95,
+     99,
+     102,
+     104
+    ],
+    "M": [
+     108,
+     110,
+     115,
+     118,
+     121,
+     127
+    ]
+   },
+   "make": {
+    "s": "R+M"
+   },
+   "calc": "M-R",
    "hints": [
     "These are negative numbers. −95 is stronger than −110.",
     "How far apart are they?",
     "||{M} − {R}"
    ],
-   "after": "That's your cushion.",
    "slips": [
     [
      "s",
      "You added them. The margin is the distance between the two."
     ]
+   ],
+   "after": "That's your cushion.",
+   "first": [
+    95,
+    110
    ]
   }
  ]
