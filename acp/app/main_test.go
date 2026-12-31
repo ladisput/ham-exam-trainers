@@ -39,10 +39,11 @@ func get(h http.Handler, target string, headers ...string) *httptest.ResponseRec
 
 func TestEveryFileInTheOfflineCopiesIsServed(t *testing.T) {
 	h, site := handler(t, nil)
-	workers, err := fs.Glob(site, "*/sw.js")
+	workers, err := fs.Glob(site, "radio/*/sw.js")
 	if err != nil || len(workers) != 3 {
 		t.Fatalf("want 3 trainers, got %v (%v)", workers, err)
 	}
+	workers = append(workers, "sw.js")
 	for _, worker := range workers {
 		source, _ := fs.ReadFile(site, worker)
 		list := regexp.MustCompile(`(?s)const FILES = (\[.*?\]);`).FindSubmatch(source)
@@ -52,7 +53,7 @@ func TestEveryFileInTheOfflineCopiesIsServed(t *testing.T) {
 		}
 		for _, name := range files {
 			target := path.Join("/", path.Dir(worker), name)
-			if strings.HasSuffix(name, "/") {
+			if strings.HasSuffix(name, "/") && target != "/" {
 				target += "/"
 			}
 			if w := get(h, target); w.Code != http.StatusOK {
@@ -66,7 +67,7 @@ func TestEveryFileInTheOfflineCopiesIsServed(t *testing.T) {
 func TestPagePolicyFitsTheRegistry(t *testing.T) {
 	h, _ := handler(t, nil)
 	allowed := regexp.MustCompile(`^script-src 'self'( 'sha256-[A-Za-z0-9+/=]+')+; style-src 'self' 'unsafe-inline'$`)
-	for _, page := range []string{"/", "/technician/", "/general/", "/extra/"} {
+	for _, page := range []string{"/", "/radio/", "/radio/technician/", "/radio/general/", "/radio/extra/"} {
 		w := get(h, page)
 		if policy := w.Header().Get("Content-Security-Policy"); !allowed.MatchString(policy) {
 			t.Errorf("%s: %q", page, policy)
@@ -82,8 +83,8 @@ func TestPagePolicyFitsTheRegistry(t *testing.T) {
 
 func TestCompressionAndCaching(t *testing.T) {
 	h, _ := handler(t, nil)
-	plain := get(h, "/extra/")
-	zipped := get(h, "/extra/", "Accept-Encoding", "gzip, br")
+	plain := get(h, "/radio/extra/")
+	zipped := get(h, "/radio/extra/", "Accept-Encoding", "gzip, br")
 	reader, err := gzip.NewReader(zipped.Body)
 	if err != nil {
 		t.Fatal(err)
@@ -92,15 +93,15 @@ func TestCompressionAndCaching(t *testing.T) {
 	if err != nil || string(body) != plain.Body.String() {
 		t.Error("the compressed page differs from the plain one")
 	}
-	if w := get(h, "/extra/", "Accept-Encoding", "gzip", "If-None-Match", zipped.Header().Get("ETag")); w.Code != http.StatusNotModified {
+	if w := get(h, "/radio/extra/", "Accept-Encoding", "gzip", "If-None-Match", zipped.Header().Get("ETag")); w.Code != http.StatusNotModified {
 		t.Errorf("unchanged page: %d", w.Code)
 	}
 }
 
 func TestRedirectAndNotFound(t *testing.T) {
 	h, _ := handler(t, nil)
-	if w := get(h, "/general"); w.Code != http.StatusMovedPermanently || w.Header().Get("Location") != "/general/" {
-		t.Errorf("/general: %d %s", w.Code, w.Header().Get("Location"))
+	if w := get(h, "/radio/general"); w.Code != http.StatusMovedPermanently || w.Header().Get("Location") != "/radio/general/" {
+		t.Errorf("/radio/general: %d %s", w.Code, w.Header().Get("Location"))
 	}
 	if w := get(h, "/nope"); w.Code != http.StatusNotFound {
 		t.Errorf("/nope: %d", w.Code)
@@ -117,7 +118,7 @@ func TestErrorReports(t *testing.T) {
 		h.ServeHTTP(w, r)
 		return w.Code
 	}
-	if code := post(`{"message":"boom","page":"/extra/"}`, "same-origin"); code != http.StatusNoContent || len(got) != 1 || got[0].Message != "boom" {
+	if code := post(`{"message":"boom","page":"/radio/extra/"}`, "same-origin"); code != http.StatusNoContent || len(got) != 1 || got[0].Message != "boom" {
 		t.Errorf("report: %d %v", code, got)
 	}
 	if code := post(`{"message":"boom"}`, "cross-site"); code != http.StatusForbidden {

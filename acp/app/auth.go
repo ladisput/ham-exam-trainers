@@ -198,7 +198,7 @@ func (a *auth) callback(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		// verify returns fixed texts: provider errors can echo the code or tokens
 		log.Printf("sign-in failed: %v", err)
-		notice(w, http.StatusBadRequest, "That didn’t sign you in", "Ham Trainers is for party members. Sign in with your ACP account.", f.ReturnTo)
+		notice(w, http.StatusBadRequest, "That didn’t sign you in", "Red Loom is for party members. Sign in with your ACP account.", f.ReturnTo)
 		return
 	}
 	a.write(w, sessionCookie, session{Expires: time.Now().Add(sessionLifetime)}, sessionLifetime)
@@ -306,14 +306,14 @@ func notice(w http.ResponseWriter, status int, title, text, returnTo string) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%[1]s</title>
 <style>
-body{margin:0;min-height:100svh;display:grid;align-content:center;justify-items:start;gap:20px;padding:24px;box-sizing:border-box;background:#ff9e45;color:#2a0f1e;font:18px/1.5 system-ui,sans-serif}
+body{margin:0;min-height:100svh;display:grid;align-content:center;justify-items:start;gap:20px;padding:24px;box-sizing:border-box;background:#c3161c;color:#ffeeda;font:18px/1.5 system-ui,sans-serif}
 h1{margin:0;font-size:34px;line-height:1.1;text-wrap:balance}
 p{margin:0;max-width:34ch}
-a{padding:14px 24px;border-radius:20px;background:#2a0f1e;color:#ff9e45;font-weight:600;text-decoration:none}
+a{padding:14px 24px;border-radius:20px;background:#ffeeda;color:#7c0b12;font-weight:600;text-decoration:none}
 </style>
 <h1>%[1]s</h1>
 <p>%[2]s</p>
-<a href="%[3]s">Open Ham Trainers</a>
+<a href="%[3]s">Open Red Loom</a>
 </html>
 `, title, text, html.EscapeString(returnTo))
 }

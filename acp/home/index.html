@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Red Loom</title>
+<meta name="description" content="The Party’s skills school: courses and practice exams, at your own pace.">
+<meta name="theme-color" content="#c3161c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Red Loom">
+<link rel="preload" href="fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141012);--ink:light-dark(#1f1113,#f6eeea);--mute:light-dark(#66595a,#b3a5a3);--red:#c3161c;--cream:#ffeeda;--disp:Anybody,"Barlow Condensed",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--g:max(5vw,20px,env(safe-area-inset-left),calc(50vw - 590px))}
+@view-transition{navigation:auto}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.in{max-width:1180px;margin:0 auto}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 26px;border-radius:18px;font:600 18px/1.15 Barlow,sans-serif;text-decoration:none;text-align:center;background:var(--cream);color:#7c0b12;transition:transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+
+/* The loom: loose threads above, cloth below */
+.loom{position:relative;isolation:isolate;height:100svh;min-height:600px;max-height:960px;overflow:hidden;background:var(--red);color:var(--cream);touch-action:pan-y}
+.loom canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.nav{padding:max(14px,env(safe-area-inset-top)) var(--g) 0;font:800 19px/44px var(--disp);letter-spacing:-.01em}
+.lead{padding:clamp(14px,4vh,56px) var(--g) 0}
+.lead h1{font-size:clamp(42px,12.6vw,100px);line-height:1.06}.lead h1 span{display:block;max-width:9em}
+.lead p{font-size:clamp(18px,4.7vw,22px);font-weight:500;line-height:1.4;margin:16px 0 24px;max-width:25em}
+
+.sec{padding:clamp(52px,9vw,104px) var(--g)}
+.sec h2{font-size:clamp(33px,8.6vw,60px)}.sec .sub{color:var(--mute);margin-top:12px;max-width:32em;font-size:18px}
+.course{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;margin-top:30px;min-height:560px;border-radius:28px;overflow:hidden;color:#2a0f1f;background:#ffc24a;text-decoration:none;transition:transform .3s var(--ease)}
+.course .art{position:absolute;left:0;right:0;bottom:96px;width:100%;height:340px;z-index:-1;overflow:visible}
+.course .t{padding:26px 24px 0}.course h3{font-size:clamp(40px,11vw,68px)}
+.course .t p{margin-top:10px;font-size:18px;font-weight:500;line-height:1.4;max-width:23em}
+.course .b{background:#ffb45c;min-height:96px;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.course .b b{display:block;font:750 20px/1.2 var(--disp)}.course .b span{display:block;font-size:16px;line-height:1.35;margin-top:4px}
+.course .b i{flex:none;width:52px;height:52px;border-radius:50%;background:#2a0f1f;position:relative}.course .b i::after{content:"";position:absolute;left:16px;top:19px;width:14px;height:14px;border:solid #ffb45c;border-width:3px 3px 0 0;transform:rotate(45deg)}
+@media(min-width:900px){#courses .in{display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:auto auto 1fr;column-gap:56px}.course{grid-column:2;grid-row:1/4;margin:0}.sec .sub{align-self:start}}
+@media(hover:hover){.course:hover{transform:translateY(-6px)}}
+.facts{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.facts div{border-top:3px solid var(--red);padding:16px 0 26px}.facts h3{font-size:22px;font-weight:750;line-height:1.12}.facts p{color:var(--mute);margin-top:7px}
+#work{padding-top:0}
+@media(prefers-reduced-motion:no-preference){.rg{animation:rg 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.28s)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes rg{0%,60%,100%{stroke-opacity:1}30%{stroke-opacity:.25}}
+</style>
+</head>
+<body>
+<header class="loom" id="loom">
+  <canvas aria-hidden="true"></canvas>
+  <div class="nav">Red Loom</div>
+  <div class="lead"><h1><span>Train together.</span> <span>Hold together.</span></h1>
+  <p id="ld">The Party’s skills school. Learn by doing, at your own pace, and earn the real license.</p>
+  <a class="btn" id="go" href="radio/">Start with ham radio</a></div>
+</header>
+
+<main>
+<section class="sec" id="courses"><div class="in">
+  <h2>Courses</h2>
+  <p class="sub">Each course is a skill your chapter can count on. Ham radio is the first.</p>
+  <a class="course" href="radio/">{{art}}<div class="t"><h3>Ham radio</h3><p>Reach people when the phones and the internet are down. Study for all three US licenses, from zero.</p></div>
+  <div class="b"><div><b>{{licenses}} licenses</b><span>{{lessons}} lessons and every official exam question</span></div><i></i></div></a>
+</div></section>
+<section class="sec" id="work"><div class="in facts">
+  <div><h3>You learn by doing</h3><p>Tune, wire, drag and listen. Ideas you can play with are easier to remember.</p></div>
+  <div><h3>Works with no signal</h3><p>Open a course once and it stays on your phone, ready for anywhere.</p></div>
+  <div><h3>Your progress is yours</h3><p>It stays on your device. Nobody else sees what you got wrong.</p></div>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)');
+/* ---- The loom. Warp threads hang loose and swing when you brush them; at the fell line the weft crosses them and they become cloth. */
+const hdr=$('#loom'),cv=hdr.querySelector('canvas'),c=cv.getContext('2d');
+const RED='#c3161c',WARP='#ffeeda',WEFT=['#8e0d15','#8e0d15','#ff8a5c','#8e0d15'];
+let W,H,D,S,T,top,fell,n,off,vel,raf=0,seen=true;
+function size(){const r=hdr.getBoundingClientRect(),b=$('#go').getBoundingClientRect().bottom-r.top;W=r.width;H=r.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
+  S=W>800?30:22;T=S*.62;const m=Math.ceil(W/S)+1;fell=Math.max(b+70,H*.72);top=b+18;
+  if(m!==n){n=m;off=new Float32Array(n);vel=new Float32Array(n);if(!still.matches)for(let i=0;i<n;i++)vel[i]=Math.sin(i*1.7)*1.6}draw();go()}
+const X=i=>i*S+(W-(n-1)*S)/2;
+function draw(){
+  c.setTransform(D,0,0,D,0,0);c.fillStyle=RED;c.fillRect(0,0,W,H);c.lineCap='butt';
+  /* loose threads: they fade out behind the words */
+  const g=c.createLinearGradient(0,top-10,0,top+60);g.addColorStop(0,'rgb(255 238 218 / 0)');g.addColorStop(1,WARP);
+  c.strokeStyle=g;c.lineWidth=T*.42;const m=(top+fell)/2;
+  for(let i=0;i<n;i++){const x=X(i);c.beginPath();c.moveTo(x,top-10);c.quadraticCurveTo(x+off[i]*2,m,x,fell+4);c.stroke()}
+  /* cloth: rows of weft, over one warp and under the next */
+  const rows=Math.ceil((H-fell)/S)+1,L=S*1.09-T/2; /* L: half of what shows of a thread between the two it dives under */
+  c.fillStyle=RED;c.fillRect(0,fell,W,H);
+  for(let j=0;j<rows;j++){const y=fell+j*S+S/2,w=WEFT[j%WEFT.length];
+    for(let i=0;i<n;i++){const x=X(i),over=(i+j)%2;
+      const weft=()=>{c.fillStyle=w;c.beginPath();c.roundRect(x-L,y-T/2,L*2,T,T*.42);c.fill()},warp=()=>{c.fillStyle=WARP;c.beginPath();c.roundRect(x-T/2,y-L,T,L*2,T*.42);c.fill()};
+      if(over)weft();else warp()}}
+}
+function step(){raf=0;let live=0;for(let i=0;i<n;i++){vel[i]+=-off[i]*.055;vel[i]*=.965;off[i]+=vel[i];live=Math.max(live,Math.abs(vel[i])+Math.abs(off[i]))}
+  draw();if(live>.05&&seen&&!document.hidden)raf=requestAnimationFrame(step)}
+const go=()=>{if(!raf&&!still.matches)raf=requestAnimationFrame(step)};
+let px=null;
+const brush=e=>{const r=hdr.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(px!==null&&y>top-20&&y<fell+S*3){const d=x-px,a=Math.min(px,x),b=Math.max(px,x);for(let i=0;i<n;i++)if(X(i)>=a-3&&X(i)<=b+3)vel[i]+=Math.max(-6,Math.min(6,d*.45))||0;go()}px=x};
+hdr.addEventListener('pointermove',brush);hdr.addEventListener('pointerdown',e=>{px=null;brush(e)});hdr.addEventListener('pointerleave',()=>px=null);
+new ResizeObserver(size).observe(hdr);document.fonts.ready.then(size);
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)go()}).observe(hdr);
+
+/* ---- Pick up where you left off. Read from this device, never written here. */
+let best=null;for(const e of {{exams}}){let P=null;try{P=JSON.parse(localStorage.getItem(e.ls))}catch(x){}
+  if(P&&(Object.keys(P.h||{}).length||P.course&&Object.keys(P.course.done||{}).length)&&(!best||(P.ts||0)>best.ts))best={ts:P.ts||0,e,call:P.call}}
+if(best){$('#ld').textContent=`Welcome back${best.call?', '+best.call:''}. Your progress is right where you left it.`;$('#go').textContent='Continue '+best.e.name;$('#go').href='radio/'+best.e.id+'/'}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

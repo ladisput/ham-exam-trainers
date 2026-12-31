@@ -6,7 +6,7 @@ page errors, and sideways scrolling. Then it checks signing in, the offline copy
 
 Usage: CHROME=/path python3 tools/test_acp.py <package> <exam> [part/parts]
        ... serve [port]    only runs the app, to look at it or to point another test at it
-<package> is what `nix build .#ham-trainers` makes in the exported repository."""
+<package> is what `nix build .#redloom` makes in the exported repository."""
 import asyncio, base64, http.client, http.server, json, os, socket, subprocess, sys, tempfile, threading, time, urllib.parse
 
 BINARY, WHAT = sys.argv[1:3]
@@ -82,7 +82,7 @@ def serve(handler, port=0):
 def start(port=0):
     subprocess.run(["openssl", "genrsa", "-out", KEY, "2048"], capture_output=True, check=True)
     web, provider = serve(Nginx, port), serve(Provider)
-    app = subprocess.Popen([os.path.join(BINARY, "bin", "ham-trainers")], stderr=subprocess.DEVNULL, env={
+    app = subprocess.Popen([os.path.join(BINARY, "bin", "redloom")], stderr=subprocess.DEVNULL, env={
         "SOCKET_PATH": SOCKET, "SESSION_KEY": "k" * 64, "ACP_OIDC_ISSUER": f"http://localhost:{provider.server_address[1]}", "ACP_OIDC_CLIENT_ID": "ham",
         "ACP_OIDC_CLIENT_SECRET": "secret", "ACP_OIDC_SCOPES": "openid", "ACP_OIDC_REDIRECT_URI": f"http://localhost:{web.server_address[1]}/auth/oidc/callback"})
     while not os.path.exists(SOCKET): time.sleep(.05)
@@ -91,11 +91,11 @@ def start(port=0):
 
 async def walk(exam, part, parts):
     from playwright.async_api import async_playwright
-    app, port = start(); url = f"http://localhost:{port}/{exam}/"; bad = []
+    app, port = start(); url = f"http://localhost:{port}/radio/{exam}/"; bad = []
     load = lambda f: json.load(open(os.path.join(ROOT, "web", exam, f)))
     ls = json.load(open(os.path.join(ROOT, "exams", exam, "exam.json")))["ls"]
     pages = [f"#family-{f['id']}" for f in load("families/_index.json")["families"]] + [f"#ref-{r['id']}" for r in load("references/_index.json")["references"]]
-    pages += [f"#lesson-{l['id']}" for u in load("courses/_course.json")["units"] for l in u["lessons"]] + ["", "../"]
+    pages += [f"#lesson-{l['id']}" for u in load("courses/_course.json")["units"] for l in u["lessons"]] + ["", "../", "../../"]
     pages = pages[part - 1::parts]
     try:
         async with async_playwright() as p:
@@ -126,6 +126,12 @@ async def walk(exam, part, parts):
                 try: await g.wait_for_function("navigator.serviceWorker.controller&&document.body.innerText.length>100", timeout=10000)
                 except Exception: bad.append("doesn't open offline")
                 await c.set_offline(False)
+                for front in (url + "../../", url + "../"):  # the front pages have an offline copy of their own
+                    await g.goto(front); await g.evaluate("navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready)")
+                    await c.set_offline(True); await g.goto(front)
+                    if len(await g.inner_text("body")) < 100: bad.append(f"{front} doesn't open offline")
+                    await c.set_offline(False)
+                await g.goto(url)
                 # The sign-in runs out: the saved page opens, sends the person to sign in, and comes back with their progress
                 await g.evaluate("localStorage.setItem('test-progress','kept')"); await c.clear_cookies(); before = len(signins)
                 await g.goto(url + "#ref-abbreviations"); await g.reload(); await g.wait_for_timeout(1500); await g.wait_for_load_state("networkidle")

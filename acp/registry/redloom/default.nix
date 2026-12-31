@@ -2,15 +2,15 @@
 {
   id = "75220ee8-48ae-4976-947d-46a1ae2b4ebe";
 
-  name = "Ham Trainers";
-  description = "Ham radio courses and practice exams";
+  name = "Red Loom";
+  description = "Skills courses and practice exams";
   icon = ./icon.svg;
   language = "go";
   license = "LicenseRef-ACP-Internal-Platform-1.0";
   maintainers = [ "bionicredneck316" ];
 
-  source.repository = "ham-trainers";
-  package = "ham-trainers";
+  source.repository = "redloom";
+  package = "redloom";
 
   # Progress stays on each person's device, so there's nothing to store
   database.engine = "none";
@@ -30,7 +30,7 @@
   };
 
   service = {
-    command = [ "bin/ham-trainers" ];
+    command = [ "bin/redloom" ];
 
     environment = {
       ACP_OIDC_CLIENT_ID = app.oidc.clientId;

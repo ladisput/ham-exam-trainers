@@ -1,5 +1,5 @@
 {
-  description = "Ham Trainers: courses and practice exams for the US amateur radio licenses";
+  description = "Red Loom: skills courses and practice exams";
 
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
@@ -17,10 +17,10 @@
     in
     {
       packages = eachSystem (pkgs: rec {
-        default = ham-trainers;
+        default = redloom;
 
-        ham-trainers = pkgs.buildGoModule {
-          pname = "ham-trainers";
+        redloom = pkgs.buildGoModule {
+          pname = "redloom";
           version = self.shortRev or "dirty";
           src = ./.;
           vendorHash = "sha256-p34bz5CJ9r7XZ1yByiLCCa7XrpGIuCMFOB773+w4Rzc=";
@@ -29,7 +29,7 @@
             "-s"
             "-w"
           ];
-          meta.mainProgram = "ham-trainers";
+          meta.mainProgram = "redloom";
         };
       });
 

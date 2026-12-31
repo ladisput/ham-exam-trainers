@@ -1,4 +1,4 @@
-module forgejo.acp.us/acp-devs/ham-trainers
+module forgejo.acp.us/acp-devs/redloom
 
 go 1.26.0
 

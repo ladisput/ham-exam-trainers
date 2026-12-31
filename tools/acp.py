@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Export the website as the ACP.us party app's repository (acp-devs/ham-trainers on forgejo.acp.us).
+"""Export the ACP.us party app, Red Loom: its front page plus the website as its first course, as the app's repository (acp-devs/redloom on forgejo.acp.us).
 
 Usage:
   python3 tools/acp.py export <folder>                after `tools/web.py build`; <folder> is a clone of the app's repository
   python3 tools/acp.py register <registry> <folder>   after committing in <folder>; <registry> is a clone of acp-devs/app-registry
 
-export copies acp/app/ (the Go server, flake and docs) and web/ (as site/) into <folder>. It replaces those files and
+export copies acp/app/ (the Go server, flake and docs) acp/home/ (site/) and web/ (site/radio/) into <folder>. It replaces those files and
 leaves the rest, .git included. Each page gets acp/app/report.html, which sends page errors to the party's error
 tracker, so each trainer's version changes too: otherwise phones would keep a copy without it.
 register adds the app to the registry, or moves it to <folder>'s latest commit. It needs Nix, but no access to the
@@ -13,8 +13,11 @@ party's Forgejo. How it all fits together: acp/README.md.
 """
 import hashlib, json, os, re, shutil, subprocess, sys
 
+from PIL import Image, ImageDraw
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP, WEB = os.path.join(ROOT, "acp", "app"), os.path.join(ROOT, "web")
+APP, HOME, WEB = os.path.join(ROOT, "acp", "app"), os.path.join(ROOT, "acp", "home"), os.path.join(ROOT, "web")
+ENTRY = os.path.join(ROOT, "acp", "registry", "redloom")
 
 
 def read(path):
@@ -39,14 +42,65 @@ def without_claude(html):
     return html
 
 
+# The radio course's front page, where the party's version says something else than the website
+PARTY = {
+    "<b>Ham exam trainers</b>": '<a href="../" style="font:800 18px/1 var(--disp);letter-spacing:-.01em">Red Loom</a>',
+    "<title>Ham exam trainers</title>": "<title>Ham radio | Red Loom</title>",
+    "<h3>No account</h3><p>No sign-up and no tracking. Your progress stays on your device.</p>":
+        "<h3>Your progress is yours</h3><p>It stays on your device. Nobody else sees what you got wrong.</p>",
+}
+
+
+def home(site, hub):
+    """Red Loom's own front page, icons and manifest. Numbers come from the courses themselves."""
+    exams = json.loads(re.search(r"const E=(\[.*?\]);", hub).group(1))
+    page = read(os.path.join(HOME, "index.html"))
+    for key, value in {"art": read(os.path.join(ROOT, "app", "art", "technician.svg")).strip(), "licenses": ["", "One", "Two", "Three"][len(exams)],
+                       "lessons": str(sum(e["les"] for e in exams)), "exams": json.dumps([{k: e[k] for k in ("id", "name", "ls")} for e in exams])}.items():
+        page = page.replace("{{" + key + "}}", value)
+    write(os.path.join(site, "index.html"), page)
+    os.makedirs(os.path.join(site, "fonts"))
+    for font in ["fonts.css", "OFL.txt"] + re.findall(r"url\((.*?)\)", read(os.path.join(WEB, "fonts", "fonts.css"))):
+        shutil.copy(os.path.join(WEB, "fonts", font), os.path.join(site, "fonts", font))
+    threads = [tuple(map(int, t)) for t in re.findall(r"M(\d+) (\d+)h(\d+)v(\d+)", read(os.path.join(ENTRY, "icon.svg")))]
+    for name, size in (("icon-192", 192), ("icon-512", 512), ("apple-touch-icon", 180)):
+        big, unit = Image.new("RGB", (size * 4, size * 4), "#c3161c"), size * 4 / 40  # drawn at 4x; the mark fills 24 of 40, inside every mask
+        draw = ImageDraw.Draw(big)
+        for x, y, w, h in threads:
+            draw.rectangle([(8 + x) * unit, (8 + y) * unit, (8 + x + w) * unit - 1, (8 + y + h) * unit - 1], fill="#ffeeda")
+        big.resize((size, size), Image.LANCZOS).save(os.path.join(site, name + ".png"), optimize=True)
+    write(os.path.join(site, "manifest.webmanifest"), json.dumps({
+        "name": "Red Loom", "short_name": "Red Loom", "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
+        "background_color": "#c3161c", "theme_color": "#c3161c", "description": "Skills courses and practice exams. Works offline.",
+        "icons": [{"src": f"icon-{s}.png", "sizes": f"{s}x{s}", "type": "image/png", "purpose": p} for s, p in ((192, "any"), (512, "any"), (512, "maskable"))]}, indent=1) + "\n")
+
+
+def offline(site):
+    """The front pages' offline copy. Runs last, because its version covers the finished pages."""
+    files = ["./", "radio/", "manifest.webmanifest", "icon-192.png", "apple-touch-icon.png"]
+    files += [f"{d}fonts/{f}" for d in ("", "radio/") for f in sorted(os.listdir(os.path.join(site, "fonts"))) if f != "OFL.txt"]
+    digest = hashlib.sha256()
+    for f in files:
+        with open(os.path.join(site, f, "index.html") if f.endswith("/") else os.path.join(site, f), "rb") as source:
+            digest.update(source.read())
+    write(os.path.join(site, "sw.js"), read(os.path.join(HOME, "sw.js")).replace("__VERSION__", digest.hexdigest()[:12]).replace("__FILES__", json.dumps(files, indent=0)))
+
+
 def export(out):
     site = os.path.join(out, "site")
     if os.path.isdir(site):
         shutil.rmtree(site)
     shutil.copytree(APP, out, dirs_exist_ok=True)
-    shutil.copytree(WEB, site, ignore=shutil.ignore_patterns("_headers"))  # Cloudflare's settings
+    radio = os.path.join(site, "radio")
+    shutil.copytree(WEB, radio, ignore=shutil.ignore_patterns("_headers"))  # Cloudflare's settings
+    hub = read(os.path.join(radio, "index.html"))
+    for old, new in PARTY.items():
+        assert hub.count(old) == 1, old
+        hub = hub.replace(old, new)
+    write(os.path.join(radio, "index.html"), hub)
+    home(site, hub)
     for exam in ("general", "extra"):  # the pages use "web" here; "url" is for the copy on claude.ai
-        path = os.path.join(site, exam, "courses", "_course.json")
+        path = os.path.join(radio, exam, "courses", "_course.json")
         text, n = re.subn(r'\n *"url": "https://claude\.ai/[^"]*",', "", read(path))
         assert n == 1, path
         write(path, text)
@@ -59,7 +113,7 @@ def export(out):
         assert "<script>" in html, page
         html = without_claude(html)
         html = html.replace("<script>", report + "<script>", 1)
-        if "sw.js" in files:
+        if "sw.js" in files and d != site:
             worker = read(os.path.join(d, "sw.js"))
             old, exam = re.search(r'const VERSION = "([0-9a-f]{12})@(\w+)"', worker).groups()
             new = hashlib.sha256((old + html).encode()).hexdigest()[:12]
@@ -67,11 +121,12 @@ def export(out):
             html = html.replace(f"{old}@{exam}", f"{new}@{exam}")
             write(os.path.join(d, "sw.js"), worker.replace(f"{old}@{exam}", f"{new}@{exam}").replace(" Generated by tools/web.py;", ""))
         write(page, html)
+    offline(site)
     print(f"Exported to {out}. Run `nix flake check` there, then commit.")
 
 
 def register(registry, app):
-    name, repo = "app-ham-trainers", "https://forgejo.acp.us/acp-devs/ham-trainers"
+    name, repo = "app-redloom", "https://forgejo.acp.us/acp-devs/redloom"
     git = lambda *a: subprocess.run(["git", "-C", app, *a], check=True, capture_output=True, text=True).stdout.strip()
     assert not git("status", "--porcelain"), f"commit the changes in {app} first"
     rev = git("rev-parse", "HEAD")
@@ -98,12 +153,12 @@ def register(registry, app):
 
     # .forgejo/CODEOWNERS lists apps in order, each owned by its maintainers
     path = os.path.join(registry, ".forgejo", "CODEOWNERS")
-    maintainers = re.search(r"maintainers = \[ (.*?) \];", read(os.path.join(registry, "apps", "ham-trainers", "default.nix"))).group(1)
-    line = "apps/ham-trainers/.* " + " ".join("@" + m.strip('"') for m in maintainers.split())
-    lines = [l for l in read(path).rstrip("\n").split("\n") if not l.startswith("apps/ham-trainers/")]
+    maintainers = re.search(r"maintainers = \[ (.*?) \];", read(os.path.join(registry, "apps", "redloom", "default.nix"))).group(1)
+    line = "apps/redloom/.* " + " ".join("@" + m.strip('"') for m in maintainers.split())
+    lines = [l for l in read(path).rstrip("\n").split("\n") if not l.startswith("apps/redloom/")]
     first = next(i for i, l in enumerate(lines) if l.startswith("apps/"))
     write(path, "\n".join(lines[:first] + sorted(lines[first:] + [line])) + "\n")
-    print(f"Registered ham-trainers at {rev[:10]} in {registry}. Commit there and open a pull request.")
+    print(f"Registered redloom at {rev[:10]} in {registry}. Commit there and open a pull request.")
 
 
 if __name__ == "__main__":

@@ -2,14 +2,18 @@
 
 `tools/acp.py register` makes most of it. One more edit is needed once: in `policy/developers.nix`, add the maintainer's Forgejo
 username, in alphabetical order. The list of SSH keys can be empty (`[ ]`): keys only decrypt secrets kept in the registry, and this
-app has none. The same username goes in `maintainers` in `registry/ham-trainers/default.nix`.
+app has none. The same username goes in `maintainers` in `registry/redloom/default.nix`.
 
 ## Text for the pull request
 
-**Add Ham Trainers**
+**Add Red Loom**
 
-Courses, practice runs and mock exams for the Technician, General and Extra amateur radio licenses, for all members, at
-`ham-trainers.acp.us`. Source: https://forgejo.acp.us/acp-devs/ham-trainers (`site/` is generated; its README says from what).
+One app for skills courses and practice exams, for all members, at `redloom.acp.us`. The first course is ham radio: lessons,
+practice runs and mock exams for the Technician, General and Extra licenses. I plan to add more courses to this same app over
+time, as normal version bumps, instead of asking for a new entry for each one.
+Source: https://forgejo.acp.us/acp-devs/redloom (`site/` is generated; its README says from what).
+
+This request was called "Add Ham Trainers" before. The app ID is the same.
 
 - A Go service with OIDC sign-in, open to every member (`cadreOnly = false`). It only requests `openid` and stores nothing about
   people: the session is an encrypted cookie with an expiry, and progress stays on each person's device. No database, egress or grants.

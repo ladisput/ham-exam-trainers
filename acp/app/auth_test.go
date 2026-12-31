@@ -65,7 +65,7 @@ func members(t *testing.T, issuer string) http.Handler {
 	t.Helper()
 	env := map[string]string{
 		"ACP_OIDC_ISSUER": issuer, "ACP_OIDC_CLIENT_ID": "ham", "ACP_OIDC_CLIENT_SECRET": "secret", "ACP_OIDC_SCOPES": "openid",
-		"ACP_OIDC_REDIRECT_URI": "https://ham-trainers.acp.us/auth/oidc/callback", "SESSION_KEY": strings.Repeat("k", 64),
+		"ACP_OIDC_REDIRECT_URI": "https://redloom.acp.us/auth/oidc/callback", "SESSION_KEY": strings.Repeat("k", 64),
 	}
 	signIn, err := newAuth(func(name string) string { return env[name] })
 	if err != nil {
@@ -111,9 +111,9 @@ func sessionFrom(w *httptest.ResponseRecorder) string {
 func TestSignIn(t *testing.T) {
 	p := newProvider(t)
 	h := members(t, p.URL)
-	flow, state := p.begin(t, h, "/general/#lesson-gain")
+	flow, state := p.begin(t, h, "/radio/general/#lesson-gain")
 	w := get(h, "/auth/oidc/callback?code=good&state="+state, "Cookie", flow)
-	if w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/general/#lesson-gain" {
+	if w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/radio/general/#lesson-gain" {
 		t.Fatalf("callback: %d %s", w.Code, w.Header().Get("Location"))
 	}
 	for _, c := range w.Result().Cookies() {
@@ -122,7 +122,7 @@ func TestSignIn(t *testing.T) {
 		}
 	}
 	cookie := sessionFrom(w)
-	for _, target := range []string{"/", "/general/", "/general/pool.json", "/general/sw.js"} {
+	for _, target := range []string{"/", "/radio/general/", "/radio/general/pool.json", "/radio/general/sw.js"} {
 		if w := get(h, target, "Cookie", cookie); w.Code != http.StatusOK {
 			t.Errorf("%s when signed in: %d", target, w.Code)
 		}
@@ -165,13 +165,13 @@ func TestSignedOutPeopleGetNothing(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if public != 12 { // a manifest and three icons for each trainer
+		if public != 16 { // a manifest and three icons, for the front page and each trainer
 			t.Errorf("%s: %d public files", who, public)
 		}
-		if w := get(h, "/extra/", "Cookie", cookie, "Sec-Fetch-Mode", "navigate"); w.Header().Get("Location") != "/auth/oidc?return_to=%2Fextra%2F" {
+		if w := get(h, "/radio/extra/", "Cookie", cookie, "Sec-Fetch-Mode", "navigate"); w.Header().Get("Location") != "/auth/oidc?return_to=%2Fradio%2Fextra%2F" {
 			t.Errorf("%s, opening a page: %d %s", who, w.Code, w.Header().Get("Location"))
 		}
-		if w := get(h, "/extra/", "Cookie", cookie, "Sec-Fetch-Mode", "cors"); w.Code != http.StatusUnauthorized {
+		if w := get(h, "/radio/extra/", "Cookie", cookie, "Sec-Fetch-Mode", "cors"); w.Code != http.StatusUnauthorized {
 			t.Errorf("%s, saving the offline copy: %d", who, w.Code)
 		}
 	}
@@ -196,13 +196,13 @@ func TestRefusedSignIns(t *testing.T) {
 		"another issuer":  func(url.Values) bool { p.claims["iss"] = "https://example.org"; return true },
 		"expired token":   func(url.Values) bool { p.claims["exp"] = 1; return true },
 	} {
-		flow, state := p.begin(t, h, "/extra/")
+		flow, state := p.begin(t, h, "/radio/extra/")
 		q := url.Values{"code": {"good"}, "state": {state}}
 		if !change(q) {
 			flow = ""
 		}
 		w := get(h, "/auth/oidc/callback?"+q.Encode(), "Cookie", flow)
-		if want := `<a href="/extra/">`; flow != "" && !strings.Contains(w.Body.String(), want) {
+		if want := `<a href="/radio/extra/">`; flow != "" && !strings.Contains(w.Body.String(), want) {
 			t.Errorf("%s: no way back to the offline copy", name)
 		}
 		if w.Code != http.StatusBadRequest || sessionFrom(w) != "" {
@@ -219,15 +219,15 @@ func TestRefusedSignIns(t *testing.T) {
 }
 
 func TestNoticeWhenTheProviderIsDown(t *testing.T) {
-	w := get(members(t, "http://127.0.0.1:1"), "/auth/oidc?return_to=/general/%22%3E")
-	if w.Code != http.StatusBadGateway || !strings.Contains(w.Body.String(), `<a href="/general/&#34;&gt;">`) {
+	w := get(members(t, "http://127.0.0.1:1"), "/auth/oidc?return_to=/radio/general/%22%3E")
+	if w.Code != http.StatusBadGateway || !strings.Contains(w.Body.String(), `<a href="/radio/general/&#34;&gt;">`) {
 		t.Errorf("%d %s", w.Code, w.Body)
 	}
 }
 
 func TestReturnToStaysOnThisSite(t *testing.T) {
 	for path, want := range map[string]string{
-		"/general/": "/general/", "": "/", "//example.org": "/", `/\example.org`: "/", "https://example.org": "/", "/a\nb": "/",
+		"/radio/general/": "/radio/general/", "": "/", "//example.org": "/", `/\example.org`: "/", "https://example.org": "/", "/a\nb": "/",
 	} {
 		if got := localPath(path); got != want {
 			t.Errorf("%q: %q", path, got)

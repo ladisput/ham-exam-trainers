@@ -1,31 +1,38 @@
 # The ACP.us party app
 
-The trainers as an app on the party's own platform, at `ham-trainers.acp.us`. The public website
-(https://ham-trainers.pages.dev/) is separate and stays as it is.
+Red Loom: all of Brooke's courses as one app on the party's own platform, at `redloom.acp.us`. The trainers are its first
+course, under `/radio/`. The public website (https://ham-trainers.pages.dev/) is separate and stays as it is.
 
 | Where | What |
 |---|---|
-| `app/` | The app's repository on the party's Forgejo (`acp-devs/ham-trainers`), minus the pages: a small Go server, its Nix build, license and docs |
-| `registry/ham-trainers/` | The app's entry in the party's app registry (`acp-devs/app-registry`): address, name, icon, sign-in |
+| `app/` | The app's repository on the party's Forgejo (`acp-devs/redloom`), minus the pages: a small Go server, its Nix build, license and docs |
+| `home/` | Red Loom's own front page, only in the party's version. `icon.svg` in `registry/redloom/` is the logo; the home screen icons are drawn from it |
+| `registry/redloom/` | The app's entry in the party's app registry (`acp-devs/app-registry`): address, name, icon, sign-in |
 | `tools/acp.py` | `export` puts `app/` and the website together; `register` adds that commit to the registry |
 | `tools/test_acp.py` | Runs the built app as the platform does and opens every page |
 
 Why a server at all: the platform refuses inline scripts and styles unless the app itself allows them, page by page, and
-wants page errors sent to its error tracker. It also signs members in. Everything else is the website, unchanged.
+wants page errors sent to its error tracker. It also signs members in. Everything under `/radio/` is the website, unchanged except for
+a few words on its front page (`PARTY` in `tools/acp.py`).
 
 ## Releasing a change
 
-1. `python3 tools/web.py build`, then `python3 tools/acp.py export <clone of ham-trainers>`.
+1. `python3 tools/web.py build`, then `python3 tools/acp.py export <clone of redloom>`.
 2. In that clone: `nix flake check`, build the package, run `tools/test_acp.py` for each exam, commit, push.
-3. `python3 tools/acp.py register <clone of app-registry> <clone of ham-trainers>`, commit on a branch, open a pull request.
+3. `python3 tools/acp.py register <clone of app-registry> <clone of redloom>`, commit on a branch, open a pull request.
    The app's maintainers can merge their own version bumps once CI passes.
 
 If `go.mod` changes, `nix flake check` prints the new `vendorHash` for `app/flake.nix`.
 
+## Adding a course
+
+Give it a folder of its own next to `radio/` in the export (`tools/acp.py`), a card in `home/index.html`, and, if it keeps progress, its
+own localStorage key and its own service worker. It needs no new registry entry: it is one more version of this app.
+
 ## Facts that are easy to get wrong
 
 - The registry's rules live in its `GUIDELINES.md` and `lib/app/spec.nix`; read those again before changing the entry.
-- The app's ID in `registry/ham-trainers/default.nix` may never change.
+- The app's ID in `registry/redloom/default.nix` may never change.
 - Only party members can open it: the platform's sign-in only lets active members in (the registry's README, "OIDC claims").
 - Don't give the registry entry an `assets` package. The platform's web server would hand those files to anyone, signed in or not.
 - A sign-in lasts 7 days (`auth.go`). The offline copy keeps opening after that; with a connection it asks for a new sign-in once per visit.

@@ -1,4 +1,4 @@
-// Ham Trainers: serves the exam trainers in site/ as an ACP.us app.
+// Red Loom: serves the courses in site/ as an ACP.us app.
 //
 // The trainers run entirely in the browser and keep progress on each person's device, so the server
 // has no database. It signs members in, sends the pages with a Content Security Policy that allows
