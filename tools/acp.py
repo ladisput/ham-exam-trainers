@@ -51,34 +51,41 @@ PARTY = {
 }
 
 
+LICENSES = {"technician": "Talk across town and your whole region.", "general": "Reach other continents by bouncing off the sky.",
+            "extra": "Every frequency hams are allowed to use."}
+
+
 def home(site, hub):
     """Red Loom's own front page, icons and manifest. Numbers come from the courses themselves."""
     exams = json.loads(re.search(r"const E=(\[.*?\]);", hub).group(1))
     page = read(os.path.join(HOME, "index.html"))
-    for key, value in {"art": read(os.path.join(ROOT, "app", "art", "technician.svg")).strip(), "licenses": ["", "One", "Two", "Three"][len(exams)],
-                       "lessons": str(sum(e["les"] for e in exams)), "exams": json.dumps([{k: e[k] for k in ("id", "name", "ls")} for e in exams])}.items():
+    cards = "".join(f'<a class="l" id="l-{e["id"]}" href="radio/{e["id"]}/"><h3>{e["name"]}</h3><span>{LICENSES[e["id"]]}</span>'
+                    f'<span class="n">{e["les"]} lessons, {e["n"]} questions</span></a>' for e in exams)
+    for key, value in {"licenses": cards, "exams": json.dumps([{k: e[k] for k in ("id", "name", "ls", "les")} for e in exams])}.items():
         page = page.replace("{{" + key + "}}", value)
     write(os.path.join(site, "index.html"), page)
     os.makedirs(os.path.join(site, "fonts"))
     for font in ["fonts.css", "OFL.txt"] + re.findall(r"url\((.*?)\)", read(os.path.join(WEB, "fonts", "fonts.css"))):
         shutil.copy(os.path.join(WEB, "fonts", font), os.path.join(site, "fonts", font))
+    shutil.copy(os.path.join(HOME, "inter.woff2"), os.path.join(site, "fonts", "inter.woff2"))
+    write(os.path.join(site, "fonts", "OFL.txt"), "Inter: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)\n" + read(os.path.join(site, "fonts", "OFL.txt")))
     threads = [tuple(map(int, t)) for t in re.findall(r"M(\d+) (\d+)h(\d+)v(\d+)", read(os.path.join(ENTRY, "icon.svg")))]
     for name, size in (("icon-192", 192), ("icon-512", 512), ("apple-touch-icon", 180)):
-        big, unit = Image.new("RGB", (size * 4, size * 4), "#c3161c"), size * 4 / 40  # drawn at 4x; the mark fills 24 of 40, inside every mask
+        big, unit = Image.new("RGB", (size * 4, size * 4), "#c11616"), size * 4 / 40  # drawn at 4x; the mark fills 24 of 40, inside every mask
         draw = ImageDraw.Draw(big)
         for x, y, w, h in threads:
             draw.rectangle([(8 + x) * unit, (8 + y) * unit, (8 + x + w) * unit - 1, (8 + y + h) * unit - 1], fill="#ffeeda")
         big.resize((size, size), Image.LANCZOS).save(os.path.join(site, name + ".png"), optimize=True)
     write(os.path.join(site, "manifest.webmanifest"), json.dumps({
         "name": "Red Loom", "short_name": "Red Loom", "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
-        "background_color": "#c3161c", "theme_color": "#c3161c", "description": "Skills courses and practice exams. Works offline.",
+        "background_color": "#ffffff", "theme_color": "#ffffff", "description": "Skills courses and practice exams. Works offline.",
         "icons": [{"src": f"icon-{s}.png", "sizes": f"{s}x{s}", "type": "image/png", "purpose": p} for s, p in ((192, "any"), (512, "any"), (512, "maskable"))]}, indent=1) + "\n")
 
 
 def offline(site):
     """The front pages' offline copy. Runs last, because its version covers the finished pages."""
     files = ["./", "radio/", "manifest.webmanifest", "icon-192.png", "apple-touch-icon.png"]
-    files += [f"{d}fonts/{f}" for d in ("", "radio/") for f in sorted(os.listdir(os.path.join(site, "fonts"))) if f != "OFL.txt"]
+    files += [f"{d}fonts/{f}" for d in ("", "radio/") for f in sorted(os.listdir(os.path.join(site, "fonts"))) if f != "OFL.txt" and os.path.exists(os.path.join(site, d + "fonts", f))]
     digest = hashlib.sha256()
     for f in files:
         with open(os.path.join(site, f, "index.html") if f.endswith("/") else os.path.join(site, f), "rb") as source:

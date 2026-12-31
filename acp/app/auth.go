@@ -306,7 +306,7 @@ func notice(w http.ResponseWriter, status int, title, text, returnTo string) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%[1]s</title>
 <style>
-body{margin:0;min-height:100svh;display:grid;align-content:center;justify-items:start;gap:20px;padding:24px;box-sizing:border-box;background:#c3161c;color:#ffeeda;font:18px/1.5 system-ui,sans-serif}
+body{margin:0;min-height:100svh;display:grid;align-content:center;justify-items:start;gap:20px;padding:24px;box-sizing:border-box;background:#c11616;color:#ffeeda;font:18px/1.5 system-ui,sans-serif}
 h1{margin:0;font-size:34px;line-height:1.1;text-wrap:balance}
 p{margin:0;max-width:34ch}
 a{padding:14px 24px;border-radius:20px;background:#ffeeda;color:#7c0b12;font-weight:600;text-decoration:none}
