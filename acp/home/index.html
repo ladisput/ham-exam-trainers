@@ -33,20 +33,20 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .glow{position:absolute;inset:-20%}
 .glow::before,.glow::after{content:"";position:absolute;width:85vmax;height:85vmax;border-radius:50%;background:radial-gradient(closest-side,var(--glow),var(--glow2) 45%,transparent);left:-18%;top:-8%}
 .glow::after{left:auto;top:auto;right:-22%;bottom:-14%;width:70vmax;height:70vmax}
-/* The strip of weaving: something to play with, like the tuning dial on the ham radio page */
-.bar{flex:none;align-self:stretch;margin:0 -20px;height:190px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.bar:active{cursor:grabbing}.bar:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
-.bar canvas{display:block;width:100%;height:100%;-webkit-mask:linear-gradient(#0000,#000 34%,#000 74%,#0000);mask:linear-gradient(#0000,#000 34%,#000 74%,#0000)}
-.hint{font-size:15px;color:var(--mute);margin-top:-14px;transition:opacity .4s}.hint.off{opacity:0}
-.wd{position:relative;margin:auto 0;display:flex;flex-direction:column;align-items:center}
+/* The strip of weaving. "top" on the header puts it along the top edge, otherwise it runs between the words and the buttons. */
+.bar{flex:none;width:100vw;height:172px;margin:8px 0 6px;pointer-events:none}
+.bar canvas{display:block;width:100%;height:100%;-webkit-mask:linear-gradient(#0000,#000 40%,#000 76%,#0000);mask:linear-gradient(#0000,#000 40%,#000 76%,#0000)}
+.top{padding-top:clamp(190px,32svh,270px)}.top .bar{position:absolute;left:0;top:0;width:100%;height:clamp(180px,30svh,250px);margin:0}
+.top canvas{-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
+.wd{margin:auto 0;display:flex;flex-direction:column;align-items:center}
 /* The lines fade out behind words */
-.wd::after,main::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 88%,#0000) 55%,#0000)}
-.wd::after{left:50%;top:-40px;bottom:-40px;width:max(130%,560px);transform:translateX(-50%)}
+.wd::before,main::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 88%,#0000) 55%,#0000)}
+.wd{position:relative}.top .wd{position:static}.wd::before{left:50%;top:-60px;height:270px;width:max(110vw,0px);max-width:900px;transform:translateX(-50%)}.top .wd::before{top:auto;bottom:0;height:62%}
 main{position:relative;overflow-x:clip}main::before{left:max(-90px,calc(var(--g) - 110px));top:30px;width:min(660px,100% + 60px);height:190px}
 h1{font:900 clamp(32px,11vw,88px)/1 Anybody,Inter,sans-serif;font-stretch:150%;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
 .hero h2{font-size:clamp(22px,6vw,30px);font-weight:600;line-height:1.2;letter-spacing:-.035em;margin-top:14px}
-.hero p{margin:10px 0 28px;max-width:24em;color:var(--mute)}
-.two{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero p{margin:10px 0 0;max-width:24em;color:var(--mute)}
+.top p{margin-bottom:28px}.two{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:500;background:var(--ink);color:var(--bg);box-shadow:0 1px 3px #0004;transition:transform .12s}
 .btn.w{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0004,inset 0 0 0 1px var(--line)}.btn:active{transform:translateY(1px)}
 
@@ -68,13 +68,12 @@ main>p{color:var(--mute);margin:12px 0 28px;max-width:33em}
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="glow"></div><svg><defs><pattern id="w" width="112" height="112" patternUnits="userSpaceOnUse" x="50%"><path d="M12-12v80M44-12v80M68-68v80M100-68v80M68 44v80M100 44v80M12 100v80M44 100v80M44 12h80M44 44h80M-68 12h80M-68 44h80M-12 68h80M-12 100h80M100 68h80M100 100h80"/></pattern></defs><rect width="100%" height="100%" fill="url(#w)"/></svg></div>
-<header class="hero" id="hero">
+<header class="hero top" id="hero">
   <div class="wd"><h1>Red Loom</h1>
   <h2 id="hi">Train together. Hold together.</h2>
   <p id="ld">Learn a skill by doing it, then earn the license.</p>
+  <div class="bar" id="bar" aria-hidden="true"><canvas></canvas></div>
   <div class="two"><a class="btn" id="go" href="radio/">Start with ham radio</a><a class="btn w" href="#courses">See the courses</a></div></div>
-  <div class="bar" id="bar" tabindex="0" role="slider" aria-label="Slide the shuttle to weave" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><canvas aria-hidden="true"></canvas></div>
-  <div class="hint" id="hint" aria-hidden="true">Slide the shuttle to weave</div>
 </header>
 <main id="courses">
   <h2>Ham radio</h2>
@@ -93,34 +92,35 @@ let best=null;for(const e of {{exams}}){let P=null;try{P=JSON.parse(localStorage
   if(P&&(done||Object.keys(P.h||{}).length)&&(!best||(P.ts||0)>best.ts))best={ts:P.ts||0,e,call:P.call}}
 if(best){$('#hi').textContent=`Welcome back${best.call?', '+best.call:''}`;$('#ld').textContent='Your progress is right where you left it.';$('#go').textContent='Continue '+best.e.name;$('#go').href='radio/'+best.e.id+'/'}
 
-/* ---- The strip of weaving. Still until someone plays with it: slide the shuttle and it lays a red thread, reach the side and the row joins
-   the cloth, and row by row the pattern grows. Each thread it brushes past gives a little. */
-const bar=$('#bar'),cv=bar.firstElementChild,cx=cv.getContext('2d'),X=12,Y=8,AT=126,GAP=17,HALF=44;
+/* ---- The strip of weaving. It works by itself, slowly: the shuttle drifts across laying a red thread, and the row joins the cloth. Scrolling
+   carries it along a little faster, and the threads bend away from the cursor or a finger. There is nothing to do and nothing to learn. */
+const bar=$('#bar'),cv=bar.firstElementChild,cx=cv.getContext('2d'),X=12,Y=8,GAP=17,HALF=44,R=62;
 const over=(i,k)=>{const t=n=>Math.abs(((n%16)+16)%16-8);return(t(i)+t(k))%4<2};          /* true: the red thread is on top here */
-let W=0,D=1,n=0,row=40,dir=1,x=0,v=0,to=null,slid=1,held=null,t=0,last=0,raf=0,seen=true,bend=[],vel=[];
-const lo=()=>HALF+8,hi=()=>W-HALF-8,wx=i=>W/2+(i-(n-1)/2)*X,quiet=()=>still.matches;
-const size=()=>{const w=bar.clientWidth,f=W?x/W:.64;if(!w)return;W=w;D=Math.min(3,devicePixelRatio||1);cv.width=W*D;cv.height=190*D;n=Math.ceil(W/X)+1;n+=1-n%2;bend=Array(n).fill(0);vel=Array(n).fill(0);x=Math.max(lo(),Math.min(hi(),f*W));to=null;draw()};
-const draw=()=>{const dk=night.matches,red=dk?'#f03030':'#c11616',ink=dk?'#fff':'#0a0a0a',s=1-Math.pow(1-slid,3),fell=AT-GAP;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,190);cx.lineCap='butt';
+let W=0,H=0,AT=0,D=1,n=0,row=40,dir=1,x=0,slid=1,t=0,last=0,raf=0,seen=true,sy=scrollY,push=0;
+const at={x:0,y:0,tx:0,ty:0,on:0,a:0,v:0};                                                  /* where the threads are being bent, and how much */
+const wx=i=>W/2+(i-(n-1)/2)*X;
+const size=()=>{const w=bar.clientWidth,f=W?x/W:.64;if(!w)return;W=w;H=bar.clientHeight;AT=H-64;D=Math.min(3,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;n=Math.ceil(W/X)+3;n+=1-n%2;x=f*W;draw()};
+const bend=(px,py)=>{if(Math.abs(at.a)<.004)return[px,py];const dx=px-at.x,dy=py-at.y,g=at.a*.55*Math.exp(-(dx*dx+dy*dy)/(R*R));return[px+dx*g,py+dy*g*.6]};
+const seg=(a,b,y)=>{const p=bend(a,y),q=bend(b,y);cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1])};
+const draw=()=>{const dk=night.matches,red=dk?'#f03030':'#c11616',ink=dk?'#fff':'#0a0a0a',s=slid*slid*(3-2*slid),fell=AT-GAP,m=(n-1)/2;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
   cx.lineWidth=1.25;cx.strokeStyle=dk?'#ffffff47':'#0a0a0a42';cx.beginPath();
-  for(let i=0;i<n;i++){const a=wx(i),b=bend[i]+(quiet()?0:Math.sin(t*.7+i*.21)*.8);cx.moveTo(a,0);cx.lineTo(a,fell);cx.quadraticCurveTo(a+b*2,AT,a,190)}cx.stroke();
-  const lay=(k,y,a,b)=>{cx.strokeStyle=red;cx.lineWidth=4;cx.beginPath();for(let i=0;i<n;i++){if(!over(i-(n-1)/2,k))continue;let l=wx(i)-X*.5-2,r=wx(i)+X*.5+2;l=Math.max(l,a);r=Math.min(r,b);if(r>l){cx.moveTo(l,y);cx.lineTo(r,y)}}cx.stroke();
-    cx.globalAlpha=.42;cx.lineWidth=2;cx.beginPath();for(let i=0;i<n;i++){if(over(i-(n-1)/2,k))continue;for(const[l0,r0]of[[wx(i)-X/2,wx(i)-2.5],[wx(i)+2.5,wx(i)+X/2]]){const l=Math.max(l0,a),r=Math.min(r0,b);if(r>l){cx.moveTo(l,y);cx.lineTo(r,y)}}}cx.stroke();cx.globalAlpha=1};
-  for(let j=0;j<15;j++){const y=j?fell-(j-1+s)*Y:AT-(AT-fell)*s;lay(row-1-j,y,0,W)}
+  for(let i=0;i<n;i++){const a=wx(i),b=Math.sin(t*.7+i*.21)*1.6,near=Math.abs(at.a)>.004&&Math.abs(a-at.x)<R*2.4;
+    for(let y=0;;y=Math.min(H,y+(near?8:y<fell?fell:12))){const g=y>fell?Math.sin((y-fell)/(H-fell)*3.14)*b:0,p=bend(a+g,y);y?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);if(y>=H)break}}cx.stroke();
+  const lay=(k,y,a,b)=>{for(const top of[1,0]){cx.strokeStyle=red;cx.lineWidth=top?4:2;cx.globalAlpha=top?1:.42;cx.beginPath();for(let i=0;i<n;i++){if(over(i-m,k)!=top)continue;const c=wx(i);
+      for(const[l0,r0]of top?[[c-X/2-2,c],[c,c+X/2+2]]:[[c-X/2,c-2.5],[c+2.5,c+X/2]]){const l=Math.max(l0,a),r=Math.min(r0,b);if(r>l)seg(l,r,y)}}cx.stroke()}cx.globalAlpha=1};
+  for(let j=0;fell-(j-2)*Y>0;j++)lay(row-1-j,j?fell-(j-1+s)*Y:AT-GAP*s,0,W);
   lay(row,AT,dir>0?0:x,dir>0?x:W);
-  cx.fillStyle=ink;cx.beginPath();cx.moveTo(x-HALF,AT);for(const k of[1,-1]){cx.quadraticCurveTo(x-k*(HALF-14),AT-k*8,x-k*(HALF-26),AT-k*8);cx.lineTo(x+k*(HALF-26),AT-k*8);cx.quadraticCurveTo(x+k*(HALF-14),AT-k*8,x+k*HALF,AT)}cx.fill();
-  cx.fillStyle=red;cx.fillRect(x-17,AT-3,34,6);cx.fillStyle=ink;for(let i=-13;i<15;i+=5)cx.fillRect(x+i,AT-3,1,6)};
-const move=p=>{const o=x;x=Math.max(lo(),Math.min(hi(),p));if(x!==o&&!quiet())for(let i=0;i<n;i++){const a=wx(i),e=x>o?HALF:-HALF;if((a-o-e)*(a-x-e)<=0)vel[i]+=Math.sign(x-o)*Math.min(70,18+Math.abs(x-o)*5)}
-  if(dir>0?x>=hi():x<=lo()){row++;dir=-dir;slid=quiet()?1:0}bar.setAttribute('aria-valuenow',Math.round((x-lo())/(hi()-lo())*100))};
-const step=now=>{raf=0;const d=Math.min(.034,(now-last)/1000||0);last=now;t+=d;slid=Math.min(1,slid+d*4.5);
-  if(to!==null){const g=to-x;Math.abs(g)<.5?(move(to),to=null):move(x+g*Math.min(1,d*9))}else if(!held&&Math.abs(v)>8){move(x+v*d);v*=Math.exp(-d*3.4)}
-  for(let i=0;i<n;i++){vel[i]+=(-420*bend[i]-9*vel[i])*d;bend[i]=Math.max(-5,Math.min(5,bend[i]+vel[i]*d))}draw();go()};
-const go=()=>{if(quiet()){if(to!==null){move(to);to=null}v=0;slid=1;draw()}else if(!raf&&seen&&!document.hidden){raf=requestAnimationFrame(step)}};
-const used=()=>$('#hint').classList.add('off');
-bar.onpointerdown=e=>{if(e.button)return;held={x:e.clientX,at:x,lx:e.clientX,lt:e.timeStamp,far:0};v=0;to=null;bar.setPointerCapture(e.pointerId)};
-bar.onpointermove=e=>{if(!held)return;const g=e.timeStamp-held.lt,m=e.clientX-held.lx;held.far=Math.max(held.far,Math.abs(e.clientX-held.x));if(held.far<4)return;used();move(x+m);if(g>0)v=.6*v+400*m/g;held.lx=e.clientX;held.lt=e.timeStamp;go()};
-bar.onpointerup=e=>{if(!held)return;if(held.far<4){to=Math.max(lo(),Math.min(hi(),e.clientX-bar.getBoundingClientRect().left));used()}else if(e.timeStamp-held.lt>80)v=0;held=null;go()};
-bar.onpointercancel=()=>{held=null;v=0};
-bar.onkeydown=e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key],g=e.key==='Home'?lo():e.key==='End'?hi():k?(to??x)+k*W/8:null;if(g===null)return;e.preventDefault();v=0;to=Math.max(lo(),Math.min(hi(),g));used();go()};
+  const[u,w]=bend(x,AT);cx.fillStyle=ink;cx.beginPath();cx.moveTo(u-HALF,w);for(const k of[1,-1]){cx.quadraticCurveTo(u-k*(HALF-14),w-k*8,u-k*(HALF-26),w-k*8);cx.lineTo(u+k*(HALF-26),w-k*8);cx.quadraticCurveTo(u+k*(HALF-14),w-k*8,u+k*HALF,w)}cx.fill();
+  cx.fillStyle=red;cx.fillRect(u-17,w-3,34,6);cx.fillStyle=ink;for(let i=-13;i<15;i+=5)cx.fillRect(u+i,w-3,1,6)};
+const step=now=>{raf=0;const d=Math.min(.034,(now-last)/1000||0);last=now;t+=d;slid=Math.min(1,slid+d*1.5);
+  const g=push*Math.min(1,d*5);push-=g;x+=dir*((26+W*.045)*d+g);
+  if(dir>0?x>W+HALF+4:x<-HALF-4){x=dir>0?W+HALF+4:-HALF-4;row++;dir=-dir;slid=0}
+  const e=1-Math.exp(-d*11);at.x+=(at.tx-at.x)*e;at.y+=(at.ty-at.y)*e;at.v+=(150*(at.on-at.a)-13*at.v)*d;at.a+=at.v*d;draw();go()};
+const go=()=>{if(still.matches){slid=1;at.a=0;draw()}else if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(step)};
+const point=(px,py)=>{const r=bar.getBoundingClientRect(),y=py-r.top;at.tx=px-r.left;at.ty=y;const on=y>-R&&y<r.height+R?1:0;if(on&&Math.abs(at.a)<.05){at.x=at.tx;at.y=at.ty}at.on=on},off=()=>{at.on=0};
+addEventListener('pointermove',e=>{if(e.pointerType!=='touch')point(e.clientX,e.clientY)},{passive:true});document.documentElement.addEventListener('pointerleave',off);
+for(const k of['touchstart','touchmove'])addEventListener(k,e=>point(e.touches[0].clientX,e.touches[0].clientY),{passive:true});for(const k of['touchend','touchcancel'])addEventListener(k,off,{passive:true});
+addEventListener('scroll',()=>{push=Math.min(260,push+Math.abs(scrollY-sy)*.45);sy=scrollY},{passive:true});
 new ResizeObserver(()=>{size();go()}).observe(bar);night.addEventListener('change',draw);still.addEventListener('change',go);
 new IntersectionObserver(([e])=>{seen=e.isIntersecting;last=performance.now();go()}).observe(bar);document.addEventListener('visibilitychange',()=>{last=performance.now();go()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
