@@ -26,40 +26,35 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-u
 h1,h2,h3,p{margin:0}p{text-wrap:pretty}a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
-.hero{position:relative;isolation:isolate;height:100svh;min-height:600px;max-height:1000px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(24px,env(safe-area-inset-top)) 20px max(clamp(16px,3svh,32px),env(safe-area-inset-bottom));overflow:hidden}
-/* Behind everything: the weave in thin lines, over red light that drifts */
-.bg{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-2;overflow:hidden}.bg svg{position:absolute;inset:0;width:100%;height:100%}
-.bg path{fill:none;stroke:light-dark(#00000024,#ffffff1f)}
+.hero{height:100svh;min-height:600px;max-height:1000px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 var(--g) max(40px,7svh,env(safe-area-inset-bottom))}
+/* Behind everything: threads, over red light that drifts */
+.bg{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-2;overflow:hidden}body{position:relative}#bg{position:absolute;left:0;top:0;width:100%;z-index:-1}
 .glow{position:absolute;inset:-20%}
 .glow::before,.glow::after{content:"";position:absolute;width:85vmax;height:85vmax;border-radius:50%;background:radial-gradient(closest-side,var(--glow),var(--glow2) 45%,transparent);left:-18%;top:-8%}
 .glow::after{left:auto;top:auto;right:-22%;bottom:-14%;width:70vmax;height:70vmax}
-/* The strip of weaving. "top" on the header puts it along the top edge, otherwise it runs between the words and the buttons. */
-.bar{flex:none;width:100vw;height:172px;margin:8px 0 6px;pointer-events:none}
-.bar canvas{display:block;width:100%;height:100%;-webkit-mask:linear-gradient(#0000,#000 40%,#000 76%,#0000);mask:linear-gradient(#0000,#000 40%,#000 76%,#0000)}
-.top{padding-top:clamp(190px,32svh,270px)}.top .bar{position:absolute;left:0;top:0;width:100%;height:clamp(180px,30svh,250px);margin:0}
-.top canvas{-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
-.wd{margin:auto 0;display:flex;flex-direction:column;align-items:center}
-/* The lines fade out behind words */
-.wd::before,main::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 88%,#0000) 55%,#0000)}
-.wd{position:relative}.top .wd{position:static}.wd::before{left:50%;top:-60px;height:270px;width:max(110vw,0px);max-width:900px;transform:translateX(-50%)}.top .wd::before{top:auto;bottom:0;height:62%}
-main{position:relative;overflow-x:clip}main::before{left:max(-90px,calc(var(--g) - 110px));top:30px;width:min(660px,100% + 60px);height:190px}
-h1{font:900 clamp(32px,11vw,88px)/1 Anybody,Inter,sans-serif;font-stretch:150%;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
-.hero h2{font-size:clamp(22px,6vw,30px);font-weight:600;line-height:1.2;letter-spacing:-.035em;margin-top:14px}
-.hero p{margin:10px 0 0;max-width:24em;color:var(--mute)}
-.top p{margin-bottom:28px}.two{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+h1{font:900 clamp(54px,18.6vw,164px)/.92 Anybody,Inter,sans-serif;font-stretch:150%;text-transform:uppercase;letter-spacing:-.01em}h1 span{display:block}
+.hero h2{font-size:clamp(22px,6vw,34px);font-weight:600;line-height:1.2;letter-spacing:-.035em;margin-top:20px}
+.hero p{margin:8px 0 26px;max-width:24em;color:var(--mute)}
+.two{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:500;background:var(--ink);color:var(--bg);box-shadow:0 1px 3px #0004;transition:transform .12s}
 .btn.w{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0004,inset 0 0 0 1px var(--line)}.btn:active{transform:translateY(1px)}
 
-main{padding:72px var(--g) 96px}
+main{padding:64px 0 72px}main>:not(.cl){margin-left:var(--g);margin-right:var(--g)}
 main h2{font-size:clamp(30px,8vw,46px);font-weight:700;line-height:1.1;letter-spacing:-.04em}
-main>p{color:var(--mute);margin:12px 0 28px;max-width:33em}
-.ls{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
-.l{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-content:start;padding:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 3px #0001;transition:border-color .12s}
-.l h3{font-size:23px;font-weight:600;line-height:1.2;letter-spacing:-.03em}.l>*{grid-column:1}.l .n{color:var(--mute);font-size:15px;margin-top:8px}
-.l::after{content:"";grid-column:2;grid-row:1;align-self:center;width:10px;height:10px;border:solid var(--red);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .15s}
-.th{grid-column:1/-1!important;display:flex;gap:2px;margin-top:12px;height:14px}.th s{flex:1;background:var(--line)}.th s:nth-child(even){margin:3px 0}.th s.on{background:var(--red)}
-@media(hover:hover){.l:hover{border-color:var(--ink)}.l:hover::after{transform:translateX(4px) rotate(45deg)}}
-.say{max-width:none;color:var(--mute);font-size:15px;margin-top:28px}
+main>p{color:var(--mute);margin-top:12px;margin-bottom:28px;max-width:33em}
+/* Courses are lengths of cloth, edge to edge. A subject with several licenses opens to show them. Every one has its own weave. */
+.cl{border-block:1px solid var(--line)}.cl>[hidden]{display:none}
+.b{position:relative;display:block;min-height:112px;overflow:hidden;color:var(--f);background:var(--b);cursor:pointer;list-style:none}.b::-webkit-details-marker{display:none}.b canvas{position:absolute;inset:0;width:100%;height:100%}
+.c0{--b:light-dark(#fff,#251a1b);--f:light-dark(#0a0a0a,#fff)}.c1{--b:#c11616;--f:#fff}.c2{--b:light-dark(#0a0a0a,#000);--f:#fff}.c0+.c0,.lv .b{border-top:1px solid color-mix(in srgb,var(--f) 22%,#0000)}
+.tx{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:inherit;margin-left:var(--g);width:min(50vw,330px);padding:16px 0}
+.tx b{font-size:25px;font-weight:700;line-height:1.1;letter-spacing:-.04em}.tx i{font-style:normal;font-size:15px;line-height:1.35;margin-top:5px}.tx .n{font-size:13px;line-height:1.3;opacity:.85;margin-top:7px}
+.one .b{min-height:158px}.one .tx b{font-size:27px}
+summary .tx b::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 4px 10px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}[open]>summary .tx b::after{transform:translateY(5px) rotate(225deg)}
+.lv .tx{padding-left:18px;border-left:3px solid}.lv .tx b{font-size:20px}.lv .b{min-height:96px}
+.b:focus-visible{outline:3px solid;outline-offset:-6px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;margin-bottom:24px}.fl button{font:500 15px/1 Inter,sans-serif;letter-spacing:-.01em;min-height:44px;padding:0 15px;color:var(--ink);background:var(--card);border:1px solid var(--line);cursor:pointer}.fl [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fl button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(min-width:900px){.hero{justify-content:center;padding-bottom:0}.hero p{font-size:19px}.tx b,.one .tx b{font-size:32px}.tx i{font-size:17px}.tx{width:min(44vw,460px)}.lv .tx b{font-size:24px}}
+main>.say{max-width:none;font-size:15px;margin-top:28px;margin-bottom:0}
 @media(prefers-reduced-motion:no-preference){
 .glow::before{animation:d 26s ease-in-out infinite alternate}.glow::after{animation:e 34s ease-in-out infinite alternate}
 @keyframes d{to{transform:translate(34vw,24vh)}}@keyframes e{to{transform:translate(-30vw,-34vh)}}}
@@ -67,18 +62,15 @@ main>p{color:var(--mute);margin:12px 0 28px;max-width:33em}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="glow"></div><svg><defs><pattern id="w" width="112" height="112" patternUnits="userSpaceOnUse" x="50%"><path d="M12-12v80M44-12v80M68-68v80M100-68v80M68 44v80M100 44v80M12 100v80M44 100v80M44 12h80M44 44h80M-68 12h80M-68 44h80M-12 68h80M-12 100h80M100 68h80M100 100h80"/></pattern></defs><rect width="100%" height="100%" fill="url(#w)"/></svg></div>
-<header class="hero top" id="hero">
-  <div class="wd"><h1>Red Loom</h1>
-  <h2 id="hi">Train together. Hold together.</h2>
-  <p id="ld">Learn a skill by doing it, then earn the license.</p>
-  <div class="bar" id="bar" aria-hidden="true"><canvas></canvas></div>
-  <div class="two"><a class="btn" id="go" href="radio/">Start with ham radio</a><a class="btn w" href="#courses">See the courses</a></div></div>
+<div class="bg" aria-hidden="true"><div class="glow"></div></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="hero"><h1><span>Red</span> <span>Loom</span></h1><h2 id="hi">Train together. Hold together.</h2><p id="ld">Learn a skill by doing it, then earn the license.</p>
+  <div class="two"><a class="btn" id="go" href="radio/">Start with ham radio</a><a class="btn w" href="#courses">See the courses</a></div>
 </header>
 <main id="courses">
   <h2>Ham radio</h2>
-  <p>Reach people when the phones and the internet are down. Three licenses, starting from zero.</p>
-  <div class="ls"><a class="l" id="l-technician" href="radio/technician/"><h3>Technician</h3><span>Talk across town and your whole region.</span><span class="n">69 lessons, 409 questions</span></a><a class="l" id="l-general" href="radio/general/"><h3>General</h3><span>Reach other continents by bouncing off the sky.</span><span class="n">91 lessons, 423 questions</span></a><a class="l" id="l-extra" href="radio/extra/"><h3>Extra</h3><span>Every frequency hams are allowed to use.</span><span class="n">160 lessons, 599 questions</span></a></div>
+  <p>Reach people when the phones and the internet are down.</p>
+  <div class="cl one"><a class="b c0" data-p="0" id="l-technician" href="radio/technician/"><canvas aria-hidden="true"></canvas><span class="tx"><b>Technician</b><i>Talk across town and your whole region.</i><span class="n">69 lessons, 409 questions</span></span></a><a class="b c1" data-p="1" id="l-general" href="radio/general/"><canvas aria-hidden="true"></canvas><span class="tx"><b>General</b><i>Reach other continents by bouncing off the sky.</i><span class="n">91 lessons, 423 questions</span></span></a><a class="b c2" data-p="2" id="l-extra" href="radio/extra/"><canvas aria-hidden="true"></canvas><span class="tx"><b>Extra</b><i>Every frequency hams are allowed to use.</i><span class="n">160 lessons, 599 questions</span></span></a></div>
   <p class="say">Your progress stays on this device. A license you’ve opened once keeps working with no signal.</p>
 </main>
 <script>
@@ -99,41 +91,55 @@ const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:r
 /* ---- Pick up where you left off. Read from this device, never written here. */
 let best=null;for(const e of [{"id": "technician", "name": "Technician", "ls": "tech-trainer-v1", "les": 69}, {"id": "general", "name": "General", "ls": "general-trainer-v1", "les": 91}, {"id": "extra", "name": "Extra", "ls": "extra-trainer-v1", "les": 160}]){let P=null;try{P=JSON.parse(localStorage.getItem(e.ls))}catch(x){}
   const done=Math.min(e.les,Object.keys(P&&P.course&&P.course.done||{}).length);
-  if(done){const a=$('#l-'+e.id),t=document.createElement('span');t.className='th';for(let i=0;i<24;i++){const s=document.createElement('s');if(i<Math.ceil(done/e.les*24))s.className='on';t.append(s)}a.append(t);a.querySelector('.n').textContent=`${done} of ${e.les} lessons done`}
+  if(done)$('#l-'+e.id+' .n').textContent=`${done} of ${e.les} lessons done`;
   if(P&&(done||Object.keys(P.h||{}).length)&&(!best||(P.ts||0)>best.ts))best={ts:P.ts||0,e,call:P.call}}
 if(best){$('#hi').textContent=`Welcome back${best.call?', '+best.call:''}`;$('#ld').textContent='Your progress is right where you left it.';$('#go').textContent='Continue '+best.e.name;$('#go').href='radio/'+best.e.id+'/'}
 
-/* ---- The strip of weaving. It works by itself, slowly: the shuttle drifts across laying a red thread, and the row joins the cloth. Scrolling
-   carries it along a little faster, and the threads bend away from the cursor or a finger. There is nothing to do and nothing to learn. */
-const bar=$('#bar'),cv=bar.firstElementChild,cx=cv.getContext('2d'),X=12,Y=8,GAP=17,HALF=44,R=62;
-const over=(i,k)=>{const t=n=>Math.abs(((n%16)+16)%16-8);return(t(i)+t(k))%4<2};          /* true: the red thread is on top here */
-let W=0,H=0,AT=0,D=1,n=0,row=40,dir=1,x=0,slid=1,t=0,last=0,raf=0,seen=true,sy=scrollY,push=0;
-const at={x:0,y:0,tx:0,ty:0,on:0,a:0,v:0};                                                  /* where the threads are being bent, and how much */
-const wx=i=>W/2+(i-(n-1)/2)*X;
-const size=()=>{const w=bar.clientWidth,f=W?x/W:.64;if(!w)return;W=w;H=bar.clientHeight;AT=H-64;D=Math.min(3,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;n=Math.ceil(W/X)+3;n+=1-n%2;x=f*W;draw()};
-const bend=(px,py)=>{if(Math.abs(at.a)<.004)return[px,py];const dx=px-at.x,dy=py-at.y,g=at.a*.55*Math.exp(-(dx*dx+dy*dy)/(R*R));return[px+dx*g,py+dy*g*.6]};
-const seg=(a,b,y)=>{const p=bend(a,y),q=bend(b,y);cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1])};
-const draw=()=>{const dk=night.matches,red=dk?'#f03030':'#c11616',ink=dk?'#fff':'#0a0a0a',s=slid*slid*(3-2*slid),fell=AT-GAP,m=(n-1)/2;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
-  cx.lineWidth=1.25;cx.strokeStyle=dk?'#ffffff47':'#0a0a0a42';cx.beginPath();
-  for(let i=0;i<n;i++){const a=wx(i),b=Math.sin(t*.7+i*.21)*1.6,near=Math.abs(at.a)>.004&&Math.abs(a-at.x)<R*2.4;
-    for(let y=0;;y=Math.min(H,y+(near?8:y<fell?fell:12))){const g=y>fell?Math.sin((y-fell)/(H-fell)*3.14)*b:0,p=bend(a+g,y);y?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);if(y>=H)break}}cx.stroke();
-  const lay=(k,y,a,b)=>{for(const top of[1,0]){cx.strokeStyle=red;cx.lineWidth=top?4:2;cx.globalAlpha=top?1:.42;cx.beginPath();for(let i=0;i<n;i++){if(over(i-m,k)!=top)continue;const c=wx(i);
-      for(const[l0,r0]of top?[[c-X/2-2,c],[c,c+X/2+2]]:[[c-X/2,c-2.5],[c+2.5,c+X/2]]){const l=Math.max(l0,a),r=Math.min(r0,b);if(r>l)seg(l,r,y)}}cx.stroke()}cx.globalAlpha=1};
-  for(let j=0;fell-(j-2)*Y>0;j++)lay(row-1-j,j?fell-(j-1+s)*Y:AT-GAP*s,0,W);
-  lay(row,AT,dir>0?0:x,dir>0?x:W);
-  const[u,w]=bend(x,AT);cx.fillStyle=ink;cx.beginPath();cx.moveTo(u-HALF,w);for(const k of[1,-1]){cx.quadraticCurveTo(u-k*(HALF-14),w-k*8,u-k*(HALF-26),w-k*8);cx.lineTo(u+k*(HALF-26),w-k*8);cx.quadraticCurveTo(u+k*(HALF-14),w-k*8,u+k*HALF,w)}cx.fill();
-  cx.fillStyle=red;cx.fillRect(u-17,w-3,34,6);cx.fillStyle=ink;for(let i=-13;i<15;i+=5)cx.fillRect(u+i,w-3,1,6)};
-const step=now=>{raf=0;const d=Math.min(.034,(now-last)/1000||0);last=now;t+=d;slid=Math.min(1,slid+d*1.5);
-  const g=push*Math.min(1,d*5);push-=g;x+=dir*((26+W*.045)*d+g);
-  if(dir>0?x>W+HALF+4:x<-HALF-4){x=dir>0?W+HALF+4:-HALF-4;row++;dir=-dir;slid=0}
-  const e=1-Math.exp(-d*11);at.x+=(at.tx-at.x)*e;at.y+=(at.ty-at.y)*e;at.v+=(150*(at.on-at.a)-13*at.v)*d;at.a+=at.v*d;draw();go()};
-const go=()=>{if(still.matches){slid=1;at.a=0;draw()}else if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(step)};
-const point=(px,py)=>{const r=bar.getBoundingClientRect(),y=py-r.top;at.tx=px-r.left;at.ty=y;const on=y>-R&&y<r.height+R?1:0;if(on&&Math.abs(at.a)<.05){at.x=at.tx;at.y=at.ty}at.on=on},off=()=>{at.on=0};
-addEventListener('pointermove',e=>{if(e.pointerType!=='touch')point(e.clientX,e.clientY)},{passive:true});document.documentElement.addEventListener('pointerleave',off);
-for(const k of['touchstart','touchmove'])addEventListener(k,e=>point(e.touches[0].clientX,e.touches[0].clientY),{passive:true});for(const k of['touchend','touchcancel'])addEventListener(k,off,{passive:true});
-addEventListener('scroll',()=>{push=Math.min(260,push+Math.abs(scrollY-sy)*.45);sy=scrollY},{passive:true});
-new ResizeObserver(()=>{size();go()}).observe(bar);night.addEventListener('change',draw);still.addEventListener('change',go);
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;last=performance.now();go()}).observe(bar);document.addEventListener('visibilitychange',()=>{last=performance.now();go()});
+/* Where the threads give way to the cursor or a finger, and how much. Eases in, springs back. */
+const at={x:0,y:0,tx:0,ty:0,on:0,a:0,v:0},off=()=>{at.on=0},P=(x,y)=>{at.tx=x;at.ty=y;if(!at.on&&Math.abs(at.a)<.05){at.x=x;at.y=y}at.on=1};
+addEventListener('pointermove',e=>{if(e.pointerType!=='touch')P(e.clientX,e.clientY)},{passive:true});document.documentElement.addEventListener('pointerleave',off);
+for(const k of['touchstart','touchmove'])addEventListener(k,e=>P(e.touches[0].clientX,e.touches[0].clientY),{passive:true});for(const k of['touchend','touchcancel'])addEventListener(k,off,{passive:true});
+let t=0,last=0,raf=0;const ease=d=>{const e=1-Math.exp(-d*10);at.x+=(at.tx-at.x)*e;at.y+=(at.ty-at.y)*e;at.v+=(150*(at.on-at.a)-13*at.v)*d;at.a+=at.v*d};
+const step=now=>{raf=0;const d=Math.min(.034,(now-last)/1000||0);last=now;t+=d;ease(d);draw();go()},go=()=>{if(still.matches)draw();else if(!raf&&!document.hidden)raf=requestAnimationFrame(step)};
+document.addEventListener('visibilitychange',()=>{last=performance.now();go()});night.addEventListener('change',()=>draw());still.addEventListener('change',go);
+const fit=(cv,w,h)=>{const D=Math.min(2,devicePixelRatio||1);cv.width=w*D;cv.height=h*D;const c=cv.getContext('2d');c.setTransform(D,0,0,D,0,0);return c};
+/* ---- The loom lines behind the page are real threads, over and under. Red ones reach in from the corner, further and less far, and the ones near the cursor warm up. */
+const cv=document.querySelector('#bg'),U=56,S=32,L=80;let W=0,H=0,T=0,cx,heat=new Map();
+const rnd=n=>{const v=Math.sin(n*127.1+31.7)*43758.5453;return v-Math.floor(v)};
+const sizeBack=()=>{W=document.documentElement.clientWidth;H=$('.cl').getBoundingClientRect().top+scrollY;cv.style.height=H+'px';T=$('h1').getBoundingClientRect().top+scrollY;cx=fit(cv,W,H)};
+const back=()=>{if(!cx||scrollY>H)return;const dk=night.matches,big=W>=900,C=Math.ceil(W/U)+1,x0=W-C*U+10,j0=-1,R=Math.ceil(H/U)+2;cx.clearRect(0,0,W,H);
+  const line=dk?'rgb(255 255 255/.12)':'rgb(0 0 0/.13)';cx.lineWidth=1;
+  for(let j=j0;j<j0+R;j++)for(let i=0;i<C;i++){const vert=((i+j)%2+2)%2===0,x=x0+i*U+U/2,y=j*U+U/2,fromR=C-1-i;
+    /* how far this thread reaches in: across from the right edge, or down from the top. On a phone it stops above the words. */
+    const rows=(T-18)/U,wob=Math.sin(t*.3+(vert?i*1.7:j*2.1))*.7;let reach;
+    if(big)reach=vert?9.5-fromR*.78+rnd(i+9)*2.6+wob:C*.5-j*.95+rnd(j+40)*2.4+wob;
+    else reach=vert?Math.min(rows-.35,rows-fromR*.42+rnd(i+9)*.9-.6+wob*.5):(y+S/2>T-18?0:C*1.02-j*(C*.62/rows)+rnd(j+40)*1.6-1+wob);
+    const g0=Math.max(0,Math.min(1,reach-(vert?j:fromR)));const a=g0>0?1:0;
+    const d=Math.hypot(x-at.x,y-at.y-scrollY),k=i+','+j;let h=heat.get(k)||0;const w=at.on&&!still.matches?Math.max(0,1-d/110):0;h=Math.max(h*.975,h+(w-h)*.12);if(h>.01)heat.set(k,h);else heat.delete(k);
+    
+    const ww=vert?S:L,hh=vert?L:S,l=x-ww/2,tp=y-hh/2;
+    const fill=(l,tp,ww,hh,a)=>{const g=vert?cx.createLinearGradient(0,tp,0,tp+hh):cx.createLinearGradient(l,0,l+ww,0),e=dk?'160 14 16':'158 12 14',m=dk?'226 34 34':'204 24 24';g.addColorStop(0,`rgb(${e}/${a})`);g.addColorStop(.28,`rgb(${m}/${a})`);g.addColorStop(.72,`rgb(${m}/${a})`);g.addColorStop(1,`rgb(${e}/${a})`);cx.fillStyle=g;cx.fillRect(l,tp,ww,hh)};if(h>.01&&g0<1)fill(l,tp,ww,hh,h*.75);if(a>.01){if(vert)fill(l,tp,ww,hh*g0,a);else fill(l+ww*(1-g0),tp,ww*g0,hh,a)}
+    cx.strokeStyle=line;cx.beginPath();if(vert){cx.moveTo(l,tp);cx.lineTo(l,tp+hh);cx.moveTo(l+ww,tp);cx.lineTo(l+ww,tp+hh)}else{cx.moveTo(l,tp);cx.lineTo(l+ww,tp);cx.moveTo(l,tp+hh);cx.lineTo(l+ww,tp+hh)}cx.stroke()}};
+/* ---- The courses. Each band draws itself only while it is on screen, and reaches a little further when it is pointed at or open. */
+const mod=(n,m)=>((n%m)+m)%m,tri=(n,m)=>Math.abs(mod(n,m*2)-m),X=13,Y=9;
+const PT=[(i,k)=>mod(i+k,2)<1,(i,k)=>mod(i+k,4)<2,(i,k)=>(tri(i,6)+tri(k,6))%4<2,(i,k)=>mod(i+tri(k,5),4)<2,(i,k)=>mod((i>>1)+(k>>1),2)<1,(i,k)=>mod(i+2*k,5)<3,(i,k)=>(tri(i,4)+tri(k,8))%4<2,(i,k)=>mod(tri(i,7)+k,4)<2];
+const bs=[...document.querySelectorAll('.b')].map(e=>({e,cv:e.firstElementChild,p:PT[e.dataset.p%8],q:e.dataset.p*1.9,k:+e.classList.contains('c1')+2*e.classList.contains('c2'),hot:0,over:0,w:0,h:0,on:false,c:null}));
+const eye=new IntersectionObserver(L=>{for(const l of L){const b=bs.find(b=>b.e===l.target);b.on=l.isIntersecting}},{rootMargin:'80px'}),fitB=b=>{const w=b.e.clientWidth,h=b.e.clientHeight;if(w&&(w!==b.w||h!==b.h)){b.w=w;b.h=h;b.c=fit(b.cv,w,h)}};
+const ro=new ResizeObserver(L=>{for(const l of L)fitB(bs.find(b=>b.e===l.target));if(still.matches)draw()});
+for(const b of bs){eye.observe(b.e);ro.observe(b.e);b.e.addEventListener('pointerenter',()=>b.over=1);b.e.addEventListener('pointerleave',()=>b.over=0)}
+const bend=(x,y,o)=>{if(Math.abs(at.a)<.004)return[x,y];const dx=x-(at.x-o.left),dy=y-(at.y-o.top),R=74,g=at.a*.5*Math.exp(-(dx*dx+dy*dy)/(R*R));return[x+dx*g,y+dy*g*.7]};
+const cloth=b=>{const{c,w:W,h}=b,o=b.e.getBoundingClientRect(),CO=[night.matches?['#ffffff3a','#f23030']:['#0a0a0a3a','#c11616'],['#ffffff70','#fff'],['#ffffff40','#f23030']][b.k],calm=still.matches;c.clearRect(0,0,W,h);
+  const up=b.over||b.e.parentElement.open&&b.e.tagName==='SUMMARY'?1:0;b.hot=calm?up:b.hot+(up-b.hot)*.07;
+  const n=Math.floor(W*(W<700?.45:.52)/X)+1,R=Math.round(h/Y);c.lineWidth=1.25;c.strokeStyle=CO[0];c.beginPath();
+  for(let i=0;i<n;i++){const a=W-X/2-i*X,near=Math.abs(at.a)>.004&&Math.abs(a+o.left-at.x)<200;for(let y=0;y<=h+16;y+=near?8:16){const p=bend(a+(calm?0:Math.sin(t*.6+i*.2+y*.012)*1),y,o);y?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}}c.stroke();
+  for(const top of[1,0]){c.strokeStyle=CO[1];c.globalAlpha=top?1:.4;c.lineWidth=top?4.6:2;c.beginPath();
+    for(let k=0;k<R;k++){const y=(k+.5)*h/R,lim=W-(n-4.6+Math.sin(k*.9+b.q+t*.45)*1.5+Math.sin(k*2.3+b.q+t*.31)*1.1+b.hot*2)*X;
+      for(let i=0;i<n;i++){if(b.p(i,k)!=top)continue;const m=W-X/2-i*X,a=Math.max(m-X/2-2,lim),r=m+X/2+2;if(a>=r)continue;const p=bend(a,y,o),e=bend(r,y,o);c.moveTo(p[0],p[1]);c.lineTo(e[0],e[1])}}c.stroke()}c.globalAlpha=1};
+const draw=()=>{back();for(const b of bs)if(b.on&&b.c)cloth(b)};
+/* Show one kind of course at a time, once there are enough of them to need it */
+for(const f of document.querySelectorAll('.fl button'))f.onclick=()=>{for(const g of document.querySelectorAll('.fl button'))g.setAttribute('aria-pressed',g===f);for(const c of document.querySelectorAll('.cl>*'))c.hidden=!!f.value&&c.dataset.g!==f.value};
+let ww=0;const size=()=>{if(innerWidth===ww&&Math.abs($('.cl').getBoundingClientRect().top+scrollY-H)<2)return;ww=innerWidth;sizeBack();draw()};
+addEventListener('resize',size);document.fonts.ready.then(()=>{ww=0;size()});size();go();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>

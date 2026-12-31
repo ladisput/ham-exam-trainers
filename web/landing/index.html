@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Red Loom</title>
+<meta name="description" content="Courses and practice exams, at your own pace.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b0708" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Red Loom">
+<link rel="preload" href="fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}
+/* ACP.us's own style: white, near-black, one red, Inter, square corners, thin lines. Dark is the same page at night. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0708);--ink:light-dark(#0a0a0a,#fff);--mute:light-dark(#5c5c5c,#b3a6a6);--line:light-dark(#dcdcdc,#ffffff2b);--red:light-dark(#c11616,#ff3b3b);--card:light-dark(#fff,#150e0f);
+--glow:light-dark(#ff8f8fb3,#a5111180);--glow2:light-dark(#ffb0b066,#7a0c0c4d);--g:max(20px,env(safe-area-inset-left),calc(50vw - 560px))}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}p{text-wrap:pretty}a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+.hero{height:100svh;min-height:600px;max-height:1000px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 var(--g) max(40px,7svh,env(safe-area-inset-bottom))}
+/* Behind everything: threads, over red light that drifts */
+.bg{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:-2;overflow:hidden}body{position:relative}#bg{position:absolute;left:0;top:0;width:100%;z-index:-1}
+.glow{position:absolute;inset:-20%}
+.glow::before,.glow::after{content:"";position:absolute;width:85vmax;height:85vmax;border-radius:50%;background:radial-gradient(closest-side,var(--glow),var(--glow2) 45%,transparent);left:-18%;top:-8%}
+.glow::after{left:auto;top:auto;right:-22%;bottom:-14%;width:70vmax;height:70vmax}
+h1{font:900 clamp(54px,18.6vw,164px)/.92 Anybody,Inter,sans-serif;font-stretch:150%;text-transform:uppercase;letter-spacing:-.01em}h1 span{display:block}
+.hero h2{font-size:clamp(22px,6vw,34px);font-weight:600;line-height:1.2;letter-spacing:-.035em;margin-top:20px}
+.hero p{margin:8px 0 26px;max-width:24em;color:var(--mute)}
+.two{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:500;background:var(--ink);color:var(--bg);box-shadow:0 1px 3px #0004;transition:transform .12s}
+.btn.w{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0004,inset 0 0 0 1px var(--line)}.btn:active{transform:translateY(1px)}
+
+main{padding:64px 0 72px}main>:not(.cl){margin-left:var(--g);margin-right:var(--g)}
+main h2{font-size:clamp(30px,8vw,46px);font-weight:700;line-height:1.1;letter-spacing:-.04em}
+main>p{color:var(--mute);margin-top:12px;margin-bottom:28px;max-width:33em}
+/* Courses are lengths of cloth, edge to edge. A subject with several licenses opens to show them. Every one has its own weave. */
+.cl{border-block:1px solid var(--line)}.cl>[hidden]{display:none}
+.b{position:relative;display:block;min-height:112px;overflow:hidden;color:var(--f);background:var(--b);cursor:pointer;list-style:none}.b::-webkit-details-marker{display:none}.b canvas{position:absolute;inset:0;width:100%;height:100%}
+.c0{--b:light-dark(#fff,#251a1b);--f:light-dark(#0a0a0a,#fff)}.c1{--b:#c11616;--f:#fff}.c2{--b:light-dark(#0a0a0a,#000);--f:#fff}.c0+.c0,.lv .b{border-top:1px solid color-mix(in srgb,var(--f) 22%,#0000)}
+.tx{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:inherit;margin-left:var(--g);width:min(50vw,330px);padding:16px 0}
+.tx b{font-size:25px;font-weight:700;line-height:1.1;letter-spacing:-.04em}.tx i{font-style:normal;font-size:15px;line-height:1.35;margin-top:5px}.tx .n{font-size:13px;line-height:1.3;opacity:.85;margin-top:7px}
+.one .b{min-height:158px}.one .tx b{font-size:27px}
+summary .tx b::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 4px 10px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}[open]>summary .tx b::after{transform:translateY(5px) rotate(225deg)}
+.lv .tx{padding-left:18px;border-left:3px solid}.lv .tx b{font-size:20px}.lv .b{min-height:96px}
+.b:focus-visible{outline:3px solid;outline-offset:-6px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;margin-bottom:24px}.fl button{font:500 15px/1 Inter,sans-serif;letter-spacing:-.01em;min-height:44px;padding:0 15px;color:var(--ink);background:var(--card);border:1px solid var(--line);cursor:pointer}.fl [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fl button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(min-width:900px){.hero{justify-content:center;padding-bottom:0}.hero p{font-size:19px}.tx b,.one .tx b{font-size:32px}.tx i{font-size:17px}.tx{width:min(44vw,460px)}.lv .tx b{font-size:24px}}
+main>.say{max-width:none;font-size:15px;margin-top:28px;margin-bottom:0}
+@media(prefers-reduced-motion:no-preference){
+.glow::before{animation:d 26s ease-in-out infinite alternate}.glow::after{animation:e 34s ease-in-out infinite alternate}
+@keyframes d{to{transform:translate(34vw,24vh)}}@keyframes e{to{transform:translate(-30vw,-34vh)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="glow"></div></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="hero"><h1><span>Red</span> <span>Loom</span></h1><h2 id="hi">Train together. Hold together.</h2><p id="ld">Learn a skill by doing it, then earn the license.</p>
+  <div class="two"><a class="btn" id="go" href="radio/">Start with ham radio</a><a class="btn w" href="/landing/#courses">See the courses</a></div>
+</header>
+<main id="courses">
+  <h2>Ham radio</h2>
+  <p>Reach people when the phones and the internet are down.</p>
+  <div class="cl one"><a class="b c0" data-p="0" id="l-technician" href="radio/technician/"><canvas aria-hidden="true"></canvas><span class="tx"><b>Technician</b><i>Talk across town and your whole region.</i><span class="n">69 lessons, 409 questions</span></span></a><a class="b c1" data-p="1" id="l-general" href="radio/general/"><canvas aria-hidden="true"></canvas><span class="tx"><b>General</b><i>Reach other continents by bouncing off the sky.</i><span class="n">91 lessons, 423 questions</span></span></a><a class="b c2" data-p="2" id="l-extra" href="radio/extra/"><canvas aria-hidden="true"></canvas><span class="tx"><b>Extra</b><i>Every frequency hams are allowed to use.</i><span class="n">160 lessons, 599 questions</span></span></a></div>
+  <p class="say">Your progress stays on this device. A license you’ve opened once keeps working with no signal.</p>
+</main>
+<script>
+/* ACP.us app only: a page from the offline copy opens without asking the server, so ask here whether the sign-in still holds.
+   Once until it works, so the offline copy stays usable if signing in doesn't. A slow answer is ignored: the lesson has started. */
+fetch('/auth/session',{signal:AbortSignal.timeout(3000)}).then(r=>{if(r.status===204)sessionStorage.removeItem('signin');
+if(r.status!==401||sessionStorage.getItem('signin'))return;sessionStorage.setItem('signin','1');
+location.replace('/auth/oidc?return_to='+encodeURIComponent(location.pathname+location.hash))}).catch(()=>{});
+/* ACP.us app only: tell the server about errors on this page (errors.go), at most five per visit. */
+{let left=5;const send=(message,stack)=>{if(left-->0)navigator.sendBeacon('/errors',JSON.stringify({message:String(message).slice(0,500),stack:String(stack||'').slice(0,4000),page:location.pathname}))};
+addEventListener('error',e=>{if(e.message)send(e.message,e.error&&e.error.stack)});
+addEventListener('unhandledrejection',e=>send(e.reason&&e.reason.message||e.reason,e.reason&&e.reason.stack))}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)'),night=matchMedia('(prefers-color-scheme:dark)');
+
+/* ---- Pick up where you left off. Read from this device, never written here. */
+let best=null;for(const e of [{"id": "technician", "name": "Technician", "ls": "tech-trainer-v1", "les": 69}, {"id": "general", "name": "General", "ls": "general-trainer-v1", "les": 91}, {"id": "extra", "name": "Extra", "ls": "extra-trainer-v1", "les": 160}]){let P=null;try{P=JSON.parse(localStorage.getItem(e.ls))}catch(x){}
+  const done=Math.min(e.les,Object.keys(P&&P.course&&P.course.done||{}).length);
+  if(done)$('#l-'+e.id+' .n').textContent=`${done} of ${e.les} lessons done`;
+  if(P&&(done||Object.keys(P.h||{}).length)&&(!best||(P.ts||0)>best.ts))best={ts:P.ts||0,e,call:P.call}}
+if(best){$('#hi').textContent=`Welcome back${best.call?', '+best.call:''}`;$('#ld').textContent='Your progress is right where you left it.';$('#go').textContent='Continue '+best.e.name;$('#go').href='radio/'+best.e.id+'/'}
+
+/* Where the threads give way to the cursor or a finger, and how much. Eases in, springs back. */
+const at={x:0,y:0,tx:0,ty:0,on:0,a:0,v:0},off=()=>{at.on=0},P=(x,y)=>{at.tx=x;at.ty=y;if(!at.on&&Math.abs(at.a)<.05){at.x=x;at.y=y}at.on=1};
+addEventListener('pointermove',e=>{if(e.pointerType!=='touch')P(e.clientX,e.clientY)},{passive:true});document.documentElement.addEventListener('pointerleave',off);
+for(const k of['touchstart','touchmove'])addEventListener(k,e=>P(e.touches[0].clientX,e.touches[0].clientY),{passive:true});for(const k of['touchend','touchcancel'])addEventListener(k,off,{passive:true});
+let t=0,last=0,raf=0;const ease=d=>{const e=1-Math.exp(-d*10);at.x+=(at.tx-at.x)*e;at.y+=(at.ty-at.y)*e;at.v+=(150*(at.on-at.a)-13*at.v)*d;at.a+=at.v*d};
+const step=now=>{raf=0;const d=Math.min(.034,(now-last)/1000||0);last=now;t+=d;ease(d);draw();go()},go=()=>{if(still.matches)draw();else if(!raf&&!document.hidden)raf=requestAnimationFrame(step)};
+document.addEventListener('visibilitychange',()=>{last=performance.now();go()});night.addEventListener('change',()=>draw());still.addEventListener('change',go);
+const fit=(cv,w,h)=>{const D=Math.min(2,devicePixelRatio||1);cv.width=w*D;cv.height=h*D;const c=cv.getContext('2d');c.setTransform(D,0,0,D,0,0);return c};
+/* ---- The loom lines behind the page are real threads, over and under. Red ones reach in from the corner, further and less far, and the ones near the cursor warm up. */
+const cv=document.querySelector('#bg'),U=56,S=32,L=80;let W=0,H=0,T=0,cx,heat=new Map();
+const rnd=n=>{const v=Math.sin(n*127.1+31.7)*43758.5453;return v-Math.floor(v)};
+const sizeBack=()=>{W=document.documentElement.clientWidth;H=$('.cl').getBoundingClientRect().top+scrollY;cv.style.height=H+'px';T=$('h1').getBoundingClientRect().top+scrollY;cx=fit(cv,W,H)};
+const back=()=>{if(!cx||scrollY>H)return;const dk=night.matches,big=W>=900,C=Math.ceil(W/U)+1,x0=W-C*U+10,j0=-1,R=Math.ceil(H/U)+2;cx.clearRect(0,0,W,H);
+  const line=dk?'rgb(255 255 255/.12)':'rgb(0 0 0/.13)';cx.lineWidth=1;
+  for(let j=j0;j<j0+R;j++)for(let i=0;i<C;i++){const vert=((i+j)%2+2)%2===0,x=x0+i*U+U/2,y=j*U+U/2,fromR=C-1-i;
+    /* how far this thread reaches in: across from the right edge, or down from the top. On a phone it stops above the words. */
+    const rows=(T-18)/U,wob=Math.sin(t*.3+(vert?i*1.7:j*2.1))*.7;let reach;
+    if(big)reach=vert?9.5-fromR*.78+rnd(i+9)*2.6+wob:C*.5-j*.95+rnd(j+40)*2.4+wob;
+    else reach=vert?Math.min(rows-.35,rows-fromR*.42+rnd(i+9)*.9-.6+wob*.5):(y+S/2>T-18?0:C*1.02-j*(C*.62/rows)+rnd(j+40)*1.6-1+wob);
+    const g0=Math.max(0,Math.min(1,reach-(vert?j:fromR)));const a=g0>0?1:0;
+    const d=Math.hypot(x-at.x,y-at.y-scrollY),k=i+','+j;let h=heat.get(k)||0;const w=at.on&&!still.matches?Math.max(0,1-d/110):0;h=Math.max(h*.975,h+(w-h)*.12);if(h>.01)heat.set(k,h);else heat.delete(k);
+    
+    const ww=vert?S:L,hh=vert?L:S,l=x-ww/2,tp=y-hh/2;
+    const fill=(l,tp,ww,hh,a)=>{const g=vert?cx.createLinearGradient(0,tp,0,tp+hh):cx.createLinearGradient(l,0,l+ww,0),e=dk?'160 14 16':'158 12 14',m=dk?'226 34 34':'204 24 24';g.addColorStop(0,`rgb(${e}/${a})`);g.addColorStop(.28,`rgb(${m}/${a})`);g.addColorStop(.72,`rgb(${m}/${a})`);g.addColorStop(1,`rgb(${e}/${a})`);cx.fillStyle=g;cx.fillRect(l,tp,ww,hh)};if(h>.01&&g0<1)fill(l,tp,ww,hh,h*.75);if(a>.01){if(vert)fill(l,tp,ww,hh*g0,a);else fill(l+ww*(1-g0),tp,ww*g0,hh,a)}
+    cx.strokeStyle=line;cx.beginPath();if(vert){cx.moveTo(l,tp);cx.lineTo(l,tp+hh);cx.moveTo(l+ww,tp);cx.lineTo(l+ww,tp+hh)}else{cx.moveTo(l,tp);cx.lineTo(l+ww,tp);cx.moveTo(l,tp+hh);cx.lineTo(l+ww,tp+hh)}cx.stroke()}};
+/* ---- The courses. Each band draws itself only while it is on screen, and reaches a little further when it is pointed at or open. */
+const mod=(n,m)=>((n%m)+m)%m,tri=(n,m)=>Math.abs(mod(n,m*2)-m),X=13,Y=9;
+const PT=[(i,k)=>mod(i+k,2)<1,(i,k)=>mod(i+k,4)<2,(i,k)=>(tri(i,6)+tri(k,6))%4<2,(i,k)=>mod(i+tri(k,5),4)<2,(i,k)=>mod((i>>1)+(k>>1),2)<1,(i,k)=>mod(i+2*k,5)<3,(i,k)=>(tri(i,4)+tri(k,8))%4<2,(i,k)=>mod(tri(i,7)+k,4)<2];
+const bs=[...document.querySelectorAll('.b')].map(e=>({e,cv:e.firstElementChild,p:PT[e.dataset.p%8],q:e.dataset.p*1.9,k:+e.classList.contains('c1')+2*e.classList.contains('c2'),hot:0,over:0,w:0,h:0,on:false,c:null}));
+const eye=new IntersectionObserver(L=>{for(const l of L){const b=bs.find(b=>b.e===l.target);b.on=l.isIntersecting}},{rootMargin:'80px'}),fitB=b=>{const w=b.e.clientWidth,h=b.e.clientHeight;if(w&&(w!==b.w||h!==b.h)){b.w=w;b.h=h;b.c=fit(b.cv,w,h)}};
+const ro=new ResizeObserver(L=>{for(const l of L)fitB(bs.find(b=>b.e===l.target));if(still.matches)draw()});
+for(const b of bs){eye.observe(b.e);ro.observe(b.e);b.e.addEventListener('pointerenter',()=>b.over=1);b.e.addEventListener('pointerleave',()=>b.over=0)}
+const bend=(x,y,o)=>{if(Math.abs(at.a)<.004)return[x,y];const dx=x-(at.x-o.left),dy=y-(at.y-o.top),R=74,g=at.a*.5*Math.exp(-(dx*dx+dy*dy)/(R*R));return[x+dx*g,y+dy*g*.7]};
+const cloth=b=>{const{c,w:W,h}=b,o=b.e.getBoundingClientRect(),CO=[night.matches?['#ffffff3a','#f23030']:['#0a0a0a3a','#c11616'],['#ffffff70','#fff'],['#ffffff40','#f23030']][b.k],calm=still.matches;c.clearRect(0,0,W,h);
+  const up=b.over||b.e.parentElement.open&&b.e.tagName==='SUMMARY'?1:0;b.hot=calm?up:b.hot+(up-b.hot)*.07;
+  const n=Math.floor(W*(W<700?.45:.52)/X)+1,R=Math.round(h/Y);c.lineWidth=1.25;c.strokeStyle=CO[0];c.beginPath();
+  for(let i=0;i<n;i++){const a=W-X/2-i*X,near=Math.abs(at.a)>.004&&Math.abs(a+o.left-at.x)<200;for(let y=0;y<=h+16;y+=near?8:16){const p=bend(a+(calm?0:Math.sin(t*.6+i*.2+y*.012)*1),y,o);y?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}}c.stroke();
+  for(const top of[1,0]){c.strokeStyle=CO[1];c.globalAlpha=top?1:.4;c.lineWidth=top?4.6:2;c.beginPath();
+    for(let k=0;k<R;k++){const y=(k+.5)*h/R,lim=W-(n-4.6+Math.sin(k*.9+b.q+t*.45)*1.5+Math.sin(k*2.3+b.q+t*.31)*1.1+b.hot*2)*X;
+      for(let i=0;i<n;i++){if(b.p(i,k)!=top)continue;const m=W-X/2-i*X,a=Math.max(m-X/2-2,lim),r=m+X/2+2;if(a>=r)continue;const p=bend(a,y,o),e=bend(r,y,o);c.moveTo(p[0],p[1]);c.lineTo(e[0],e[1])}}c.stroke()}c.globalAlpha=1};
+const draw=()=>{back();for(const b of bs)if(b.on&&b.c)cloth(b)};
+/* Show one kind of course at a time, once there are enough of them to need it */
+for(const f of document.querySelectorAll('.fl button'))f.onclick=()=>{for(const g of document.querySelectorAll('.fl button'))g.setAttribute('aria-pressed',g===f);for(const c of document.querySelectorAll('.cl>*'))c.hidden=!!f.value&&c.dataset.g!==f.value};
+let ww=0;const size=()=>{if(innerWidth===ww&&Math.abs($('.cl').getBoundingClientRect().top+scrollY-H)<2)return;ww=innerWidth;sizeBack();draw()};
+addEventListener('resize',size);document.fonts.ready.then(()=>{ww=0;size()});size();go();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
