@@ -1,5 +1,5 @@
 /* Offline copy of the front pages. VERSION changes whenever any of them does. Each course keeps its own copy (its sw.js). */
-const VERSION = "6794b52c990a";
+const VERSION = "4c11d02714c9";
 const CACHE = 'home-' + VERSION;
 const FILES = [
 "./",
@@ -15,6 +15,7 @@ const FILES = [
 "fonts/barlow-latin-500-normal.woff2",
 "fonts/barlow-latin-600-normal.woff2",
 "fonts/fonts.css",
+"fonts/inter.woff2",
 "radio/fonts/anybody-latin-wdth-normal.woff2",
 "radio/fonts/barlow-condensed-latin-500-normal.woff2",
 "radio/fonts/barlow-condensed-latin-600-normal.woff2",

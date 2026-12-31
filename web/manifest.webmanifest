@@ -5,8 +5,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#c3161c",
- "theme_color": "#c3161c",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "description": "Skills courses and practice exams. Works offline.",
  "icons": [
   {

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Red Loom</title>
-<meta name="description" content="The Party’s skills school: courses and practice exams, at your own pace.">
-<meta name="theme-color" content="#c3161c">
+<meta name="description" content="Courses and practice exams, at your own pace.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b0708" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,68 +16,58 @@
 <link rel="preload" href="fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141012);--ink:light-dark(#1f1113,#f6eeea);--mute:light-dark(#66595a,#b3a5a3);--red:#c3161c;--cream:#ffeeda;--disp:Anybody,"Barlow Condensed",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--g:max(5vw,20px,env(safe-area-inset-left),calc(50vw - 590px))}
-@view-transition{navigation:auto}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}
+/* ACP.us's own style: white, near-black, one red, Inter, square corners, thin lines. Dark is the same page at night. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0708);--ink:light-dark(#0a0a0a,#fff);--mute:light-dark(#5c5c5c,#b3a6a6);--line:light-dark(#dcdcdc,#ffffff2b);--red:light-dark(#c11616,#ff3b3b);--card:light-dark(#fff,#150e0f);
+--glow:light-dark(#ff9a9a99,#a5111166);--glow2:light-dark(#ffb4b455,#7a0c0c40);--g:max(20px,env(safe-area-inset-left),calc(50vw - 560px))}
 *,::before,::after{box-sizing:border-box}*{min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
-p{margin:0;text-wrap:pretty}
-.in{max-width:1180px;margin:0 auto}
-a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 26px;border-radius:18px;font:600 18px/1.15 Barlow,sans-serif;text-decoration:none;text-align:center;background:var(--cream);color:#7c0b12;transition:transform .16s var(--ease)}
-.btn:active{transform:scale(.97)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}p{text-wrap:pretty}a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
-/* The loom: loose threads above, cloth below */
-.loom{position:relative;isolation:isolate;height:100svh;min-height:600px;max-height:960px;overflow:hidden;background:var(--red);color:var(--cream);touch-action:pan-y}
-.loom canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.nav{padding:max(14px,env(safe-area-inset-top)) var(--g) 0;font:800 19px/44px var(--disp);letter-spacing:-.01em}
-.lead{padding:clamp(14px,4vh,56px) var(--g) 0}
-.lead h1{font-size:clamp(42px,12.6vw,100px);line-height:1.06}.lead h1 span{display:block;max-width:9em}
-.lead p{font-size:clamp(18px,4.7vw,22px);font-weight:500;line-height:1.4;margin:16px 0 24px;max-width:25em}
+.hero{position:relative;isolation:isolate;height:100svh;min-height:600px;max-height:1000px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px max(clamp(28px,6.5svh,64px),env(safe-area-inset-bottom));overflow:hidden;touch-action:pan-y}
+.glow{position:absolute;inset:-20%;z-index:-2}
+.glow::before,.glow::after{content:"";position:absolute;width:85vmax;height:85vmax;border-radius:50%;background:radial-gradient(closest-side,var(--glow),var(--glow2) 45%,transparent);left:-18%;top:-8%}
+.glow::after{left:auto;top:auto;right:-22%;bottom:-14%;width:70vmax;height:70vmax}
+#cloth{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+h1{font:900 clamp(32px,11vw,88px)/1 Anybody,Inter,sans-serif;font-stretch:150%;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.hero h2{font-size:clamp(22px,6vw,30px);font-weight:600;line-height:1.2;letter-spacing:-.035em;margin-top:14px}
+.hero p{margin:10px 0 26px;max-width:24em;color:var(--mute)}
+.two{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:500;background:var(--ink);color:var(--bg);box-shadow:0 1px 3px #0004;transition:transform .12s}
+.btn.w{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0004,inset 0 0 0 1px var(--line)}.btn:active{transform:translateY(1px)}
 
-.sec{padding:clamp(52px,9vw,104px) var(--g)}
-.sec h2{font-size:clamp(33px,8.6vw,60px)}.sec .sub{color:var(--mute);margin-top:12px;max-width:32em;font-size:18px}
-.course{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;margin-top:30px;min-height:560px;border-radius:28px;overflow:hidden;color:#2a0f1f;background:#ffc24a;text-decoration:none;transition:transform .3s var(--ease)}
-.course .art{position:absolute;left:0;right:0;bottom:96px;width:100%;height:340px;z-index:-1;overflow:visible}
-.course .t{padding:26px 24px 0}.course h3{font-size:clamp(40px,11vw,68px)}
-.course .t p{margin-top:10px;font-size:18px;font-weight:500;line-height:1.4;max-width:23em}
-.course .b{background:#ffb45c;min-height:96px;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.course .b b{display:block;font:750 20px/1.2 var(--disp)}.course .b span{display:block;font-size:16px;line-height:1.35;margin-top:4px}
-.course .b i{flex:none;width:52px;height:52px;border-radius:50%;background:#2a0f1f;position:relative}.course .b i::after{content:"";position:absolute;left:16px;top:19px;width:14px;height:14px;border:solid #ffb45c;border-width:3px 3px 0 0;transform:rotate(45deg)}
-@media(min-width:900px){#courses .in{display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:auto auto 1fr;column-gap:56px}.course{grid-column:2;grid-row:1/4;margin:0}.sec .sub{align-self:start}}
-@media(hover:hover){.course:hover{transform:translateY(-6px)}}
-.facts{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.facts div{border-top:3px solid var(--red);padding:16px 0 26px}.facts h3{font-size:22px;font-weight:750;line-height:1.12}.facts p{color:var(--mute);margin-top:7px}
-#work{padding-top:0}
-@media(prefers-reduced-motion:no-preference){.rg{animation:rg 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.28s)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@keyframes rg{0%,60%,100%{stroke-opacity:1}30%{stroke-opacity:.25}}
+main{padding:72px var(--g) 96px;border-top:1px solid var(--line);position:relative;background:var(--bg)}
+main h2{font-size:clamp(30px,8vw,46px);font-weight:700;line-height:1.1;letter-spacing:-.04em}
+main>p{color:var(--mute);margin:12px 0 28px;max-width:33em}
+.ls{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.l{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-content:start;padding:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 3px #0001;transition:border-color .12s}
+.l h3{font-size:23px;font-weight:600;line-height:1.2;letter-spacing:-.03em}.l>*{grid-column:1}.l .n{color:var(--mute);font-size:15px;margin-top:8px}
+.l::after{content:"";grid-column:2;grid-row:1;align-self:center;width:10px;height:10px;border:solid var(--red);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .15s}
+.th{grid-column:1/-1!important;display:flex;gap:2px;margin-top:12px;height:14px}.th s{flex:1;background:var(--line)}.th s:nth-child(even){margin:3px 0}.th s.on{background:var(--red)}
+@media(hover:hover){.l:hover{border-color:var(--ink)}.l:hover::after{transform:translateX(4px) rotate(45deg)}}
+.say{max-width:none;color:var(--mute);font-size:15px;margin-top:28px}
+@media(prefers-reduced-motion:no-preference){
+.glow::before{animation:d 26s ease-in-out infinite alternate}.glow::after{animation:e 34s ease-in-out infinite alternate}
+@keyframes d{to{transform:translate(34vw,24vh)}}@keyframes e{to{transform:translate(-30vw,-34vh)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="loom" id="loom">
-  <canvas aria-hidden="true"></canvas>
-  <div class="nav">Red Loom</div>
-  <div class="lead"><h1><span>Train together.</span> <span>Hold together.</span></h1>
-  <p id="ld">The Party’s skills school. Learn by doing, at your own pace, and earn the real license.</p>
-  <a class="btn" id="go" href="radio/">Start with ham radio</a></div>
+<header class="hero" id="hero">
+  <div class="glow"></div><canvas id="cloth" aria-hidden="true"></canvas>
+  <h1>Red Loom</h1>
+  <h2 id="hi">Train together. Hold together.</h2>
+  <p id="ld">Learn a skill by doing it, then earn the license.</p>
+  <div class="two"><a class="btn" id="go" href="radio/">Start with ham radio</a><a class="btn w" href="#courses">See the courses</a></div>
 </header>
-
-<main>
-<section class="sec" id="courses"><div class="in">
-  <h2>Courses</h2>
-  <p class="sub">Each course is a skill your chapter can count on. Ham radio is the first.</p>
-  <a class="course" href="radio/"><svg class="art" viewBox="0 0 800 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><linearGradient id="ts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc24a"/><stop offset=".5" stop-color="#ff9c45"/><stop offset=".85" stop-color="#ff7747"/></linearGradient><linearGradient id="tn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#ffd98a"/></linearGradient><linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f26a4b"/><stop offset="1" stop-color="#d94f4a"/></linearGradient><linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b53a50"/><stop offset="1" stop-color="#8d2c4e"/></linearGradient><linearGradient id="t3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d2449"/><stop offset="1" stop-color="#4a1b40"/></linearGradient></defs><path fill="url(#ts)" d="M-1600 -400H2400V540H-1600Z"/><circle cx="250" cy="318" r="104" fill="url(#tn)"/><path fill="#ffe3a3" opacity=".55" d="M70 214h150a9 9 0 0 1 0 18H40a9 9 0 0 1 0-18ZM330 262h120a7 7 0 0 1 0 14H300a7 7 0 0 1 0-14ZM30 296h90a7 7 0 0 1 0 14H10a7 7 0 0 1 0-14Z"/><path fill="url(#t1)" d="M-800 540L-800 336C-777 330 -703 301 -660 300C-617 299 -580 320 -540 330C-500 340 -460 361 -420 362C-380 363 -338 339 -300 338C-262 337 -225 357 -190 356C-155 355 -122 331 -90 330C-58 329 -30 352 0 352C30 352 58 329 90 330C122 331 155 355 190 356C225 357 262 337 300 338C338 339 380 363 420 362C460 361 500 340 540 330C580 320 617 299 660 300C703 301 753 336 800 336C847 336 897 301 940 300C983 299 1020 320 1060 330C1100 340 1140 361 1180 362C1220 363 1262 339 1300 338C1338 337 1375 357 1410 356C1445 355 1478 331 1510 330C1542 329 1585 348 1600 352L1600 540Z"/><circle class="rg" style="--i:0" cx="560" cy="160" r="34" fill="none" stroke="#fff3cf" stroke-width="3.2" opacity="0.85"/><circle class="rg" style="--i:1" cx="560" cy="160" r="72" fill="none" stroke="#fff3cf" stroke-width="2.9" opacity="0.70"/><circle class="rg" style="--i:2" cx="560" cy="160" r="114" fill="none" stroke="#fff3cf" stroke-width="2.6" opacity="0.55"/><circle class="rg" style="--i:3" cx="560" cy="160" r="160" fill="none" stroke="#fff3cf" stroke-width="2.3" opacity="0.40"/><circle class="rg" style="--i:4" cx="560" cy="160" r="210" fill="none" stroke="#fff3cf" stroke-width="2.0" opacity="0.25"/><path d="M545.0 318.0L558.0 206.0M575.0 318.0L546.4 305.6M546.4 305.6H573.6M546.4 305.6L572.1 293.1M547.9 293.1H572.1M572.1 293.1L549.3 280.7M549.3 280.7H570.7M549.3 280.7L569.2 268.2M550.8 268.2H569.2M569.2 268.2L552.2 255.8M552.2 255.8H567.8M552.2 255.8L566.3 243.3M553.7 243.3H566.3M566.3 243.3L555.1 230.9M555.1 230.9H564.9M555.1 230.9L563.4 218.4M556.6 218.4H563.4M563.4 218.4L558.0 206.0M558.0 206.0H562.0" fill="none" stroke="#4a1b40" stroke-width="3"/><path d="M575.0 318.0L562.0 206.0" stroke="#ffd98a" stroke-width="3" fill="none"/><path d="M560 206v-46" stroke="#4a1b40" stroke-width="4" stroke-linecap="round"/><path fill="url(#t2)" d="M-800 540L-800 384C-790 382 -763 381 -740 372C-717 363 -690 341 -660 330C-630 319 -593 305 -560 304C-527 303 -495 315 -460 326C-425 337 -388 359 -350 372C-312 385 -270 402 -230 404C-190 406 -148 383 -110 384C-72 385 -37 408 0 408C37 408 72 385 110 384C148 383 190 406 230 404C270 402 312 385 350 372C388 359 425 337 460 326C495 315 527 303 560 304C593 305 630 319 660 330C690 341 717 363 740 372C763 381 780 384 800 384C820 384 837 381 860 372C883 363 910 341 940 330C970 319 1007 305 1040 304C1073 303 1105 315 1140 326C1175 337 1212 359 1250 372C1288 385 1330 402 1370 404C1410 406 1452 383 1490 384C1528 385 1582 404 1600 408L1600 540Z"/><path d="M534 312h22v-15h-22z" fill="#4a1b40"/><path d="M556 312v-15l5 3v12z" fill="#ffb25e"/><path fill="#7a2649" d="M412.9 352.0L420 335.7L427.1 352.0ZM414.4 342.5L420 326.2L425.6 342.5ZM416.1 333.6L420 317.3L423.9 333.6ZM431.6 344.0L440 324.8L448.4 344.0ZM433.4 332.8L440 313.6L446.6 332.8ZM435.5 322.4L440 303.2L444.5 322.4ZM455.7 334.0L462 319.6L468.3 334.0ZM457.1 325.6L462 311.2L466.9 325.6ZM458.6 317.8L462 303.4L465.4 317.8ZM632.9 330.0L640 313.7L647.1 330.0ZM634.4 320.5L640 304.2L645.6 320.5ZM636.1 311.6L640 295.3L643.9 311.6ZM652.8 340.0L662 318.9L671.2 340.0ZM654.8 327.7L662 306.6L669.2 327.7ZM657.0 316.2L662 295.1L667.0 316.2ZM676.4 350.0L684 332.7L691.6 350.0ZM678.1 339.9L684 322.6L689.9 339.9ZM679.9 330.6L684 313.3L688.1 330.6ZM697.6 362.0L706 342.8L714.4 362.0ZM699.4 350.8L706 331.6L712.6 350.8ZM701.5 340.4L706 321.2L710.5 340.4ZM293.7 392.0L300 377.6L306.3 392.0ZM295.1 383.6L300 369.2L304.9 383.6ZM296.6 375.8L300 361.4L303.4 375.8ZM310.0 386.0L318 367.8L326.0 386.0ZM311.8 375.4L318 357.1L324.2 375.4ZM313.7 365.5L318 347.2L322.3 365.5Z"/><path fill="url(#t3)" d="M-800 540L-800 424C-783 427 -737 440 -700 440C-663 440 -625 425 -580 426C-535 427 -478 445 -430 446C-382 447 -338 429 -290 430C-242 431 -188 450 -140 452C-92 454 -47 440 0 440C47 440 92 454 140 452C188 450 242 431 290 430C338 429 382 447 430 446C478 445 535 427 580 426C625 425 663 440 700 440C737 440 767 424 800 424C833 424 863 440 900 440C937 440 975 425 1020 426C1065 427 1122 445 1170 446C1218 447 1262 429 1310 430C1358 431 1412 450 1460 452C1508 454 1577 442 1600 440L1600 540Z"/><path fill="#32142f" d="M70 452V418H132V452Z"/><path fill="#26102a" d="M64 418L101 396L138 418Z"/><rect x="80" y="428" width="11" height="13" rx="1.5" fill="#ffd166"/><rect x="110" y="428" width="11" height="13" rx="1.5" fill="#ffd166"/><path fill="#32142f" d="M158 460V432H210V460Z"/><path fill="#26102a" d="M152 432L184 413L216 432Z"/><rect x="178" y="440" width="11" height="13" rx="1.5" fill="#ffd166"/><path fill="#32142f" d="M452 452V414H522V452Z"/><path fill="#26102a" d="M446 414L487 389L528 414Z"/><rect x="464" y="426" width="11" height="13" rx="1.5" fill="#ffd166"/><rect x="498" y="426" width="11" height="13" rx="1.5" fill="#ffd166"/><path fill="#32142f" d="M548 446V418H598V446Z"/><path fill="#26102a" d="M542 418L573 400L604 418Z"/><rect x="556" y="426" width="11" height="13" rx="1.5" fill="#ffd166"/><path fill="#32142f" d="M640 452V418H700V452Z"/><path fill="#26102a" d="M634 418L670 396L706 418Z"/><rect x="650" y="428" width="11" height="13" rx="1.5" fill="#ffd166"/><rect x="676" y="428" width="11" height="13" rx="1.5" fill="#ffd166"/><path d="M487 390v-58M458 344h62M464 335v18M478 333v22M494 335v18M508 336v16" stroke="#26102a" stroke-width="3.4" stroke-linecap="round" fill="none"/><path class="hop" d="M489 342L556 176" stroke="#fff3cf" stroke-width="3" stroke-dasharray="1 11" stroke-linecap="round" fill="none"/><path fill="#1f0d25" d="M-800 540L-800 480C-783 478 -740 469 -700 470C-660 471 -607 485 -560 486C-513 487 -470 474 -420 474C-370 474 -310 489 -260 488C-210 487 -163 471 -120 470C-77 469 -40 482 0 482C40 482 77 469 120 470C163 471 210 487 260 488C310 489 370 474 420 474C470 474 513 487 560 486C607 485 660 471 700 470C740 469 767 480 800 480C833 480 860 469 900 470C940 471 993 485 1040 486C1087 487 1130 474 1180 474C1230 474 1290 489 1340 488C1390 487 1437 471 1480 470C1523 469 1580 480 1600 482L1600 540Z"/><path fill="#1f0d25" d="M6.6 488.0L20 457.3L33.4 488.0ZM9.5 470.1L20 439.4L30.5 470.1ZM12.7 453.4L20 422.7L27.3 453.4ZM37.9 484.0L48 461.0L58.1 484.0ZM40.1 470.6L48 447.5L55.9 470.6ZM42.6 458.1L48 435.0L53.4 458.1ZM240.8 494.0L250 472.9L259.2 494.0ZM242.8 481.7L250 460.6L257.2 481.7ZM245.0 470.2L250 449.1L255.0 470.2ZM261.8 492.0L274 464.2L286.2 492.0ZM264.5 475.8L274 447.9L283.5 475.8ZM267.4 460.7L274 432.8L280.6 460.7ZM716.1 480.0L730 448.3L743.9 480.0ZM719.2 461.5L730 429.8L740.8 461.5ZM722.5 444.4L730 412.7L737.5 444.4ZM751.5 482.0L762 458.0L772.5 482.0ZM753.8 468.0L762 444.0L770.2 468.0ZM756.3 455.0L762 431.0L767.7 455.0ZM772.9 486.0L788 451.4L803.1 486.0ZM776.2 465.8L788 431.3L799.8 465.8ZM779.8 447.1L788 412.6L796.2 447.1Z"/></svg><div class="t"><h3>Ham radio</h3><p>Reach people when the phones and the internet are down. Study for all three US licenses, from zero.</p></div>
-  <div class="b"><div><b>Three licenses</b><span>320 lessons and every official exam question</span></div><i></i></div></a>
-</div></section>
-<section class="sec" id="work"><div class="in facts">
-  <div><h3>You learn by doing</h3><p>Tune, wire, drag and listen. Ideas you can play with are easier to remember.</p></div>
-  <div><h3>Works with no signal</h3><p>Open the license you’re studying once and it stays on your phone.</p></div>
-  <div><h3>Your progress is yours</h3><p>It stays on your device. Nobody else sees what you got wrong.</p></div>
-</div></section>
+<main id="courses">
+  <h2>Ham radio</h2>
+  <p>Reach people when the phones and the internet are down. Three licenses, starting from zero.</p>
+  <div class="ls"><a class="l" id="l-technician" href="radio/technician/"><h3>Technician</h3><span>Talk across town and your whole region.</span><span class="n">69 lessons, 409 questions</span></a><a class="l" id="l-general" href="radio/general/"><h3>General</h3><span>Reach other continents by bouncing off the sky.</span><span class="n">91 lessons, 423 questions</span></a><a class="l" id="l-extra" href="radio/extra/"><h3>Extra</h3><span>Every frequency hams are allowed to use.</span><span class="n">160 lessons, 599 questions</span></a></div>
+  <p class="say">Your progress stays on this device. A license you’ve opened once keeps working with no signal.</p>
 </main>
-
 <script>
 /* ACP.us app only: a page from the offline copy opens without asking the server, so ask here whether the sign-in still holds.
    Once until it works, so the offline copy stays usable if signing in doesn't. A slow answer is ignored: the lesson has started. */
@@ -90,43 +81,73 @@ addEventListener('unhandledrejection',e=>send(e.reason&&e.reason.message||e.reas
 </script>
 <script>
 {
-const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)');
-/* ---- The loom. Warp threads hang loose and swing when you brush them; at the fell line the weft crosses them and they become cloth. */
-const hdr=$('#loom'),cv=hdr.querySelector('canvas'),c=cv.getContext('2d');
-const RED='#c3161c',WARP='#ffeeda',WEFT=['#8e0d15','#8e0d15','#ff8a5c','#8e0d15'];
-let W,H,D,S,T,top,fell,n,off,vel,raf=0,seen=true;
-function size(){const r=hdr.getBoundingClientRect(),b=$('#go').getBoundingClientRect().bottom-r.top;W=r.width;H=r.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
-  S=W>800?30:22;T=S*.62;const m=Math.ceil(W/S)+1;fell=Math.max(b+70,H*.72);top=b+18;
-  if(m!==n){n=m;off=new Float32Array(n);vel=new Float32Array(n);if(!still.matches)for(let i=0;i<n;i++)vel[i]=Math.sin(i*1.7)*1.6}draw();go()}
-const X=i=>i*S+(W-(n-1)*S)/2;
-function draw(){
-  c.setTransform(D,0,0,D,0,0);c.fillStyle=RED;c.fillRect(0,0,W,H);c.lineCap='butt';
-  /* loose threads: they fade out behind the words */
-  const g=c.createLinearGradient(0,top-10,0,top+60);g.addColorStop(0,'rgb(255 238 218 / 0)');g.addColorStop(1,WARP);
-  c.strokeStyle=g;c.lineWidth=T*.42;const m=(top+fell)/2;
-  for(let i=0;i<n;i++){const x=X(i);c.beginPath();c.moveTo(x,top-10);c.quadraticCurveTo(x+off[i]*2,m,x,fell+4);c.stroke()}
-  /* cloth: rows of weft, over one warp and under the next */
-  const rows=Math.ceil((H-fell)/S)+1,L=S*1.09-T/2; /* L: half of what shows of a thread between the two it dives under */
-  c.fillStyle=RED;c.fillRect(0,fell,W,H);
-  for(let j=0;j<rows;j++){const y=fell+j*S+S/2,w=WEFT[j%WEFT.length];
-    for(let i=0;i<n;i++){const x=X(i),over=(i+j)%2;
-      const weft=()=>{c.fillStyle=w;c.beginPath();c.roundRect(x-L,y-T/2,L*2,T,T*.42);c.fill()},warp=()=>{c.fillStyle=WARP;c.beginPath();c.roundRect(x-T/2,y-L,T,L*2,T*.42);c.fill()};
-      if(over)weft();else warp()}}
-}
-function step(){raf=0;let live=0;for(let i=0;i<n;i++){vel[i]+=-off[i]*.055;vel[i]*=.965;off[i]+=vel[i];live=Math.max(live,Math.abs(vel[i])+Math.abs(off[i]))}
-  draw();if(live>.05&&seen&&!document.hidden)raf=requestAnimationFrame(step)}
-const go=()=>{if(!raf&&!still.matches)raf=requestAnimationFrame(step)};
-let px=null;
-const brush=e=>{const r=hdr.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  if(px!==null&&y>top-20&&y<fell+S*3){const d=x-px,a=Math.min(px,x),b=Math.max(px,x);for(let i=0;i<n;i++)if(X(i)>=a-3&&X(i)<=b+3)vel[i]+=Math.max(-6,Math.min(6,d*.45))||0;go()}px=x};
-hdr.addEventListener('pointermove',brush);hdr.addEventListener('pointerdown',e=>{px=null;brush(e)});hdr.addEventListener('pointerleave',()=>px=null);
-new ResizeObserver(size).observe(hdr);document.fonts.ready.then(size);
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)go()}).observe(hdr);
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)'),night=matchMedia('(prefers-color-scheme:dark)');
 
 /* ---- Pick up where you left off. Read from this device, never written here. */
-let best=null;for(const e of [{"id": "technician", "name": "Technician", "ls": "tech-trainer-v1"}, {"id": "general", "name": "General", "ls": "general-trainer-v1"}, {"id": "extra", "name": "Extra", "ls": "extra-trainer-v1"}]){let P=null;try{P=JSON.parse(localStorage.getItem(e.ls))}catch(x){}
-  if(P&&(Object.keys(P.h||{}).length||P.course&&Object.keys(P.course.done||{}).length)&&(!best||(P.ts||0)>best.ts))best={ts:P.ts||0,e,call:P.call}}
-if(best){$('#ld').textContent=`Welcome back${best.call?', '+best.call:''}. Your progress is right where you left it.`;$('#go').textContent='Continue '+best.e.name;$('#go').href='radio/'+best.e.id+'/'}
+let best=null;for(const e of [{"id": "technician", "name": "Technician", "ls": "tech-trainer-v1", "les": 69}, {"id": "general", "name": "General", "ls": "general-trainer-v1", "les": 91}, {"id": "extra", "name": "Extra", "ls": "extra-trainer-v1", "les": 160}]){let P=null;try{P=JSON.parse(localStorage.getItem(e.ls))}catch(x){}
+  const done=Math.min(e.les,Object.keys(P&&P.course&&P.course.done||{}).length);
+  if(done){const a=$('#l-'+e.id),t=document.createElement('span');t.className='th';for(let i=0;i<24;i++){const s=document.createElement('s');if(i<Math.ceil(done/e.les*24))s.className='on';t.append(s)}a.append(t);a.querySelector('.n').textContent=`${done} of ${e.les} lessons done`}
+  if(P&&(done||Object.keys(P.h||{}).length)&&(!best||(P.ts||0)>best.ts))best={ts:P.ts||0,e,call:P.call}}
+if(best){$('#hi').textContent=`Welcome back${best.call?', '+best.call:''}`;$('#ld').textContent='Your progress is right where you left it.';$('#go').textContent='Continue '+best.e.name;$('#go').href='radio/'+best.e.id+'/'}
+
+/* ---- The cloth. A sheet in the wind; the shader draws every thread, over one and under the next.
+   It weaves itself when the page opens, and ripples where you touch it. Without WebGL the page is the same, minus the cloth. */
+const hero=$('#hero'),cv=$('#cloth'),gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});
+if(gl){
+const NX=96,NY=72,VS=`#version 300 es
+precision highp float;in vec2 a;uniform float t,wide,shade,tall,roll;uniform vec2 lean,box,mid;uniform vec3 rip[4];out vec2 uv;out vec3 T,B,N;out float dz;
+float h(vec2 p){float z=.17*sin(p.x*3.1+t*.95+p.y*1.1)+.10*sin(p.x*5.7-t*1.3+p.y*2.6)+.055*sin(p.y*6.3+t*1.7+p.x*1.4)+.02*sin(p.x*13.+p.y*4.-t*2.3);
+ for(int i=0;i<4;i++){float d=length((p-rip[i].xy)*vec2(1,tall)),g=rip[i].z;z-=.15*exp(-g*1.5)*exp(-pow((d-g*.85)*4.5,2.))*step(g,5.);}return z;}
+vec3 at(vec2 p){return vec3(p.x,p.y*tall+.06*sin(p.x*2.2+t*.6),h(p));}
+void main(){uv=a;vec2 p=a*2.-1.;float e=.01;vec3 c=at(p);T=normalize(at(p+vec2(e,0))-c);B=normalize(at(p+vec2(0,e))-c);N=normalize(cross(T,B));
+ float y=.34+lean.x*.22,x=-.42+lean.y*.12;mat3 m=mat3(1,0,0,0,cos(x),sin(x),0,-sin(x),cos(x))*mat3(cos(y),0,-sin(y),0,1,0,sin(y),0,cos(y))*mat3(cos(roll),-sin(roll),0,sin(roll),cos(roll),0,0,0,1);
+ c=m*c;T=m*T;B=m*B;N=m*N;if(shade>.5)c.xy+=vec2(.05,-.13);float w=2.7-c.z;dz=c.z;gl_Position=vec4((c.xy*wide*2.7+mid*w)/box,-c.z*.4*w,w);}`,
+FS=`#version 300 es
+precision highp float;in vec2 uv;in vec3 T,B,N;in float dz;uniform float shade,dark,wove;uniform vec2 count;out vec4 o;
+float edge(float d,float w){return clamp(d/max(w,1e-4)+.5,0.,1.);}
+void main(){
+ if(shade>.5){vec2 e=smoothstep(vec2(0),vec2(.16),uv)*smoothstep(vec2(0),vec2(.16),1.-uv);o=vec4(0,0,0,.2*e.x*e.y*smoothstep(0.,.5,wove));return;}
+ vec2 g=uv*count,id=floor(g),f=fract(g)-.5,w=fwidth(g);const float R=.41;
+ float row=id.y/count.y,run=clamp(wove*1.9-(1.-row)*.9,0.,1.),along=mod(id.y,2.)<.5?uv.x:1.-uv.x;
+ float fringe=step(.045,uv.y)*step(uv.y,.955);
+ float weft=edge(R-abs(f.y),w.y)*step(along,run*1.02)*fringe*step(.012,uv.x)*step(uv.x,.988),warp=edge(R-abs(f.x),w.x)*smoothstep(0.,.25,wove);
+ bool up=mod(id.x+id.y,2.)<.5;                                   /* true: the warp (up and down) is on top here */
+ float on=step(.001,weft),top=up?warp:max(weft,0.),low=up?weft:warp;if(!up&&on<.5){top=warp;low=0.;up=true;}
+ float inTop=top;vec2 q=up?vec2(f.x,f.y):vec2(f.y,f.x);if(top<.5&&low>0.){q=q.yx;up=!up;}
+ bool under=top<.5;float r=clamp(q.x/R,-1.,1.);
+ vec3 side=up?T:B,run3=up?B:T,n=normalize(N*sqrt(max(.08,1.-r*r*.86))+side*r*.8+run3*(under?0.:q.y*(on>.5?.95:0.)));
+ vec3 L=normalize(vec3(-.45,.75,.75));float d=max(dot(n,L),0.),s=pow(max(dot(n,normalize(L+vec3(0,0,1))),0.),22.);
+ float ply=.5+.5*sin((q.y*26.+q.x*15.));float ao=under?.42:mix(1.,.72,smoothstep(.25,.5,abs(q.y))*on);
+ float broad=max(dot(normalize(N),L),0.);
+ vec3 red=mix(vec3(.80,.075,.075),vec3(.90,.07,.07),dark),deep=mix(vec3(.40,.0,.02),vec3(.09,.0,.008),dark);
+ vec3 c=mix(deep,red,clamp((.18+.95*d)*(.35+.85*broad),0.,1.15))*ao*(.9+.1*ply)+vec3(1.,.42,.36)*s*(under?.0:.34)*broad;
+ float al=max(inTop,low);if(al<.02)discard;o=vec4(c*al,al);}`;
+const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);return x},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+gl.useProgram(pr);const U=n=>gl.getUniformLocation(pr,n),u={};for(const n of['t','tall','roll','wide','shade','lean','box','mid','rip','dark','wove','count'])u[n]=U(n);
+const pts=[],ix=[];for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++)pts.push(i/NX,j/NY);
+for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*(NX+1)+i;ix.push(k,k+1,k+NX+1,k+1,k+NX+2,k+NX+1)}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LEQUAL);
+let W=0,H=0,cy=0,half=1,tall=1,roll=0,raf=0,seen=true,clock=4,last=0,wove=still.matches?1:0,lx=0,ly=0,tx=0,ty=0,next=0;const rip=[0,0,0,0].map(()=>[0,0,9]);
+const size=()=>{const r=hero.getBoundingClientRect(),D=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;gl.viewport(0,0,cv.width,cv.height);
+  const text=$('h1').getBoundingClientRect().top-r.top;half=Math.max(W*.6,Math.min(text*.72,W));roll=W<600?.13:.05;cy=text*.27;tall=Math.max(.2,(text-cy-24-half*(W<600?.13:.12))/(half*1.05));if(!raf)paint()};
+const paint=()=>{const dark=night.matches?1:0;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(u.t,clock);gl.uniform1f(u.wide,half);gl.uniform1f(u.tall,tall);gl.uniform1f(u.roll,roll);gl.uniform2f(u.box,W/2,H/2);gl.uniform2f(u.mid,0,H/2-cy);gl.uniform2f(u.lean,lx,ly);gl.uniform1f(u.dark,dark);gl.uniform1f(u.wove,wove);
+  const n=Math.round(Math.max(40,Math.min(74,half/6.2)));gl.uniform2f(u.count,n,Math.max(12,Math.round(n*tall)));gl.uniform3fv(u.rip,rip.flat());
+  if(!dark){gl.disable(gl.DEPTH_TEST);gl.uniform1f(u.shade,1);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)}
+  gl.enable(gl.DEPTH_TEST);gl.uniform1f(u.shade,0);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)};
+const step=now=>{raf=0;const d=Math.min(.05,(now-last)/1000||0);last=now;clock+=d;wove=Math.min(1,wove+d/2.4);for(const r of rip)r[2]+=d;lx+=(tx-lx)*Math.min(1,d*3);ly+=(ty-ly)*Math.min(1,d*3);paint();go()};
+const go=()=>{if(!raf&&!still.matches&&seen&&!document.hidden)raf=requestAnimationFrame(step)};
+let was=0;const touch=e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;tx=x/W*2-1;ty=y/H*2-1;
+  if(e.type==='pointerdown'||performance.now()-was>260){was=performance.now();rip[next=(next+1)%4]=[(x-W/2)/half,(cy-y)/half/tall,0]}};
+hero.addEventListener('pointerdown',touch);hero.addEventListener('pointermove',touch);
+new ResizeObserver(size).observe(hero);document.fonts.ready.then(size);night.addEventListener('change',()=>paint());still.addEventListener('change',()=>{wove=1;paint();go()});
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;last=performance.now();go()}).observe(hero);document.addEventListener('visibilitychange',()=>{last=performance.now();go()});
+cv.addEventListener('webglcontextlost',()=>cv.remove());
+}}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>

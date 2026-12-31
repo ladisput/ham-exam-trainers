@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Red Loom</title>
+<meta name="description" content="Courses and practice exams, at your own pace.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0b0708" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Red Loom">
+<link rel="preload" href="fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}
+/* ACP.us's own style: white, near-black, one red, Inter, square corners, thin lines. Dark is the same page at night. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0708);--ink:light-dark(#0a0a0a,#fff);--mute:light-dark(#5c5c5c,#b3a6a6);--line:light-dark(#dcdcdc,#ffffff2b);--red:light-dark(#c11616,#ff3b3b);--card:light-dark(#fff,#150e0f);
+--glow:light-dark(#ff9a9a99,#a5111166);--glow2:light-dark(#ffb4b455,#7a0c0c40);--g:max(20px,env(safe-area-inset-left),calc(50vw - 560px))}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}p{text-wrap:pretty}a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+.hero{position:relative;isolation:isolate;height:100svh;min-height:600px;max-height:1000px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px max(clamp(28px,6.5svh,64px),env(safe-area-inset-bottom));overflow:hidden;touch-action:pan-y}
+.glow{position:absolute;inset:-20%;z-index:-2}
+.glow::before,.glow::after{content:"";position:absolute;width:85vmax;height:85vmax;border-radius:50%;background:radial-gradient(closest-side,var(--glow),var(--glow2) 45%,transparent);left:-18%;top:-8%}
+.glow::after{left:auto;top:auto;right:-22%;bottom:-14%;width:70vmax;height:70vmax}
+#cloth{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+h1{font:900 clamp(32px,11vw,88px)/1 Anybody,Inter,sans-serif;font-stretch:150%;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.hero h2{font-size:clamp(22px,6vw,30px);font-weight:600;line-height:1.2;letter-spacing:-.035em;margin-top:14px}
+.hero p{margin:10px 0 26px;max-width:24em;color:var(--mute)}
+.two{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:500;background:var(--ink);color:var(--bg);box-shadow:0 1px 3px #0004;transition:transform .12s}
+.btn.w{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0004,inset 0 0 0 1px var(--line)}.btn:active{transform:translateY(1px)}
+
+main{padding:72px var(--g) 96px;border-top:1px solid var(--line);position:relative;background:var(--bg)}
+main h2{font-size:clamp(30px,8vw,46px);font-weight:700;line-height:1.1;letter-spacing:-.04em}
+main>p{color:var(--mute);margin:12px 0 28px;max-width:33em}
+.ls{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.l{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-content:start;padding:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 3px #0001;transition:border-color .12s}
+.l h3{font-size:23px;font-weight:600;line-height:1.2;letter-spacing:-.03em}.l>*{grid-column:1}.l .n{color:var(--mute);font-size:15px;margin-top:8px}
+.l::after{content:"";grid-column:2;grid-row:1;align-self:center;width:10px;height:10px;border:solid var(--red);border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .15s}
+.th{grid-column:1/-1!important;display:flex;gap:2px;margin-top:12px;height:14px}.th s{flex:1;background:var(--line)}.th s:nth-child(even){margin:3px 0}.th s.on{background:var(--red)}
+@media(hover:hover){.l:hover{border-color:var(--ink)}.l:hover::after{transform:translateX(4px) rotate(45deg)}}
+.say{max-width:none;color:var(--mute);font-size:15px;margin-top:28px}
+@media(prefers-reduced-motion:no-preference){
+.glow::before{animation:d 26s ease-in-out infinite alternate}.glow::after{animation:e 34s ease-in-out infinite alternate}
+@keyframes d{to{transform:translate(34vw,24vh)}}@keyframes e{to{transform:translate(-30vw,-34vh)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="glow"></div><canvas id="cloth" aria-hidden="true"></canvas>
+  <h1>Red Loom</h1>
+  <h2 id="hi">Train together. Hold together.</h2>
+  <p id="ld">Learn a skill by doing it, then earn the license.</p>
+  <div class="two"><a class="btn" id="go" href="radio/">Start with ham radio</a><a class="btn w" href="/landing/#courses">See the courses</a></div>
+</header>
+<main id="courses">
+  <h2>Ham radio</h2>
+  <p>Reach people when the phones and the internet are down. Three licenses, starting from zero.</p>
+  <div class="ls"><a class="l" id="l-technician" href="radio/technician/"><h3>Technician</h3><span>Talk across town and your whole region.</span><span class="n">69 lessons, 409 questions</span></a><a class="l" id="l-general" href="radio/general/"><h3>General</h3><span>Reach other continents by bouncing off the sky.</span><span class="n">91 lessons, 423 questions</span></a><a class="l" id="l-extra" href="radio/extra/"><h3>Extra</h3><span>Every frequency hams are allowed to use.</span><span class="n">160 lessons, 599 questions</span></a></div>
+  <p class="say">Your progress stays on this device. A license you’ve opened once keeps working with no signal.</p>
+</main>
+<script>
+/* ACP.us app only: a page from the offline copy opens without asking the server, so ask here whether the sign-in still holds.
+   Once until it works, so the offline copy stays usable if signing in doesn't. A slow answer is ignored: the lesson has started. */
+fetch('/auth/session',{signal:AbortSignal.timeout(3000)}).then(r=>{if(r.status===204)sessionStorage.removeItem('signin');
+if(r.status!==401||sessionStorage.getItem('signin'))return;sessionStorage.setItem('signin','1');
+location.replace('/auth/oidc?return_to='+encodeURIComponent(location.pathname+location.hash))}).catch(()=>{});
+/* ACP.us app only: tell the server about errors on this page (errors.go), at most five per visit. */
+{let left=5;const send=(message,stack)=>{if(left-->0)navigator.sendBeacon('/errors',JSON.stringify({message:String(message).slice(0,500),stack:String(stack||'').slice(0,4000),page:location.pathname}))};
+addEventListener('error',e=>{if(e.message)send(e.message,e.error&&e.error.stack)});
+addEventListener('unhandledrejection',e=>send(e.reason&&e.reason.message||e.reason,e.reason&&e.reason.stack))}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)'),night=matchMedia('(prefers-color-scheme:dark)');
+
+/* ---- Pick up where you left off. Read from this device, never written here. */
+let best=null;for(const e of [{"id": "technician", "name": "Technician", "ls": "tech-trainer-v1", "les": 69}, {"id": "general", "name": "General", "ls": "general-trainer-v1", "les": 91}, {"id": "extra", "name": "Extra", "ls": "extra-trainer-v1", "les": 160}]){let P=null;try{P=JSON.parse(localStorage.getItem(e.ls))}catch(x){}
+  const done=Math.min(e.les,Object.keys(P&&P.course&&P.course.done||{}).length);
+  if(done){const a=$('#l-'+e.id),t=document.createElement('span');t.className='th';for(let i=0;i<24;i++){const s=document.createElement('s');if(i<Math.ceil(done/e.les*24))s.className='on';t.append(s)}a.append(t);a.querySelector('.n').textContent=`${done} of ${e.les} lessons done`}
+  if(P&&(done||Object.keys(P.h||{}).length)&&(!best||(P.ts||0)>best.ts))best={ts:P.ts||0,e,call:P.call}}
+if(best){$('#hi').textContent=`Welcome back${best.call?', '+best.call:''}`;$('#ld').textContent='Your progress is right where you left it.';$('#go').textContent='Continue '+best.e.name;$('#go').href='radio/'+best.e.id+'/'}
+
+/* ---- The cloth. A sheet in the wind; the shader draws every thread, over one and under the next.
+   It weaves itself when the page opens, and ripples where you touch it. Without WebGL the page is the same, minus the cloth. */
+const hero=$('#hero'),cv=$('#cloth'),gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true});
+if(gl){
+const NX=96,NY=72,VS=`#version 300 es
+precision highp float;in vec2 a;uniform float t,wide,shade,tall,roll;uniform vec2 lean,box,mid;uniform vec3 rip[4];out vec2 uv;out vec3 T,B,N;out float dz;
+float h(vec2 p){float z=.17*sin(p.x*3.1+t*.95+p.y*1.1)+.10*sin(p.x*5.7-t*1.3+p.y*2.6)+.055*sin(p.y*6.3+t*1.7+p.x*1.4)+.02*sin(p.x*13.+p.y*4.-t*2.3);
+ for(int i=0;i<4;i++){float d=length((p-rip[i].xy)*vec2(1,tall)),g=rip[i].z;z-=.15*exp(-g*1.5)*exp(-pow((d-g*.85)*4.5,2.))*step(g,5.);}return z;}
+vec3 at(vec2 p){return vec3(p.x,p.y*tall+.06*sin(p.x*2.2+t*.6),h(p));}
+void main(){uv=a;vec2 p=a*2.-1.;float e=.01;vec3 c=at(p);T=normalize(at(p+vec2(e,0))-c);B=normalize(at(p+vec2(0,e))-c);N=normalize(cross(T,B));
+ float y=.34+lean.x*.22,x=-.42+lean.y*.12;mat3 m=mat3(1,0,0,0,cos(x),sin(x),0,-sin(x),cos(x))*mat3(cos(y),0,-sin(y),0,1,0,sin(y),0,cos(y))*mat3(cos(roll),-sin(roll),0,sin(roll),cos(roll),0,0,0,1);
+ c=m*c;T=m*T;B=m*B;N=m*N;if(shade>.5)c.xy+=vec2(.05,-.13);float w=2.7-c.z;dz=c.z;gl_Position=vec4((c.xy*wide*2.7+mid*w)/box,-c.z*.4*w,w);}`,
+FS=`#version 300 es
+precision highp float;in vec2 uv;in vec3 T,B,N;in float dz;uniform float shade,dark,wove;uniform vec2 count;out vec4 o;
+float edge(float d,float w){return clamp(d/max(w,1e-4)+.5,0.,1.);}
+void main(){
+ if(shade>.5){vec2 e=smoothstep(vec2(0),vec2(.16),uv)*smoothstep(vec2(0),vec2(.16),1.-uv);o=vec4(0,0,0,.2*e.x*e.y*smoothstep(0.,.5,wove));return;}
+ vec2 g=uv*count,id=floor(g),f=fract(g)-.5,w=fwidth(g);const float R=.41;
+ float row=id.y/count.y,run=clamp(wove*1.9-(1.-row)*.9,0.,1.),along=mod(id.y,2.)<.5?uv.x:1.-uv.x;
+ float fringe=step(.045,uv.y)*step(uv.y,.955);
+ float weft=edge(R-abs(f.y),w.y)*step(along,run*1.02)*fringe*step(.012,uv.x)*step(uv.x,.988),warp=edge(R-abs(f.x),w.x)*smoothstep(0.,.25,wove);
+ bool up=mod(id.x+id.y,2.)<.5;                                   /* true: the warp (up and down) is on top here */
+ float on=step(.001,weft),top=up?warp:max(weft,0.),low=up?weft:warp;if(!up&&on<.5){top=warp;low=0.;up=true;}
+ float inTop=top;vec2 q=up?vec2(f.x,f.y):vec2(f.y,f.x);if(top<.5&&low>0.){q=q.yx;up=!up;}
+ bool under=top<.5;float r=clamp(q.x/R,-1.,1.);
+ vec3 side=up?T:B,run3=up?B:T,n=normalize(N*sqrt(max(.08,1.-r*r*.86))+side*r*.8+run3*(under?0.:q.y*(on>.5?.95:0.)));
+ vec3 L=normalize(vec3(-.45,.75,.75));float d=max(dot(n,L),0.),s=pow(max(dot(n,normalize(L+vec3(0,0,1))),0.),22.);
+ float ply=.5+.5*sin((q.y*26.+q.x*15.));float ao=under?.42:mix(1.,.72,smoothstep(.25,.5,abs(q.y))*on);
+ float broad=max(dot(normalize(N),L),0.);
+ vec3 red=mix(vec3(.80,.075,.075),vec3(.90,.07,.07),dark),deep=mix(vec3(.40,.0,.02),vec3(.09,.0,.008),dark);
+ vec3 c=mix(deep,red,clamp((.18+.95*d)*(.35+.85*broad),0.,1.15))*ao*(.9+.1*ply)+vec3(1.,.42,.36)*s*(under?.0:.34)*broad;
+ float al=max(inTop,low);if(al<.02)discard;o=vec4(c*al,al);}`;
+const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);return x},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+gl.useProgram(pr);const U=n=>gl.getUniformLocation(pr,n),u={};for(const n of['t','tall','roll','wide','shade','lean','box','mid','rip','dark','wove','count'])u[n]=U(n);
+const pts=[],ix=[];for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++)pts.push(i/NX,j/NY);
+for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const k=j*(NX+1)+i;ix.push(k,k+1,k+NX+1,k+1,k+NX+2,k+NX+1)}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LEQUAL);
+let W=0,H=0,cy=0,half=1,tall=1,roll=0,raf=0,seen=true,clock=4,last=0,wove=still.matches?1:0,lx=0,ly=0,tx=0,ty=0,next=0;const rip=[0,0,0,0].map(()=>[0,0,9]);
+const size=()=>{const r=hero.getBoundingClientRect(),D=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;gl.viewport(0,0,cv.width,cv.height);
+  const text=$('h1').getBoundingClientRect().top-r.top;half=Math.max(W*.6,Math.min(text*.72,W));roll=W<600?.13:.05;cy=text*.27;tall=Math.max(.2,(text-cy-24-half*(W<600?.13:.12))/(half*1.05));if(!raf)paint()};
+const paint=()=>{const dark=night.matches?1:0;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(u.t,clock);gl.uniform1f(u.wide,half);gl.uniform1f(u.tall,tall);gl.uniform1f(u.roll,roll);gl.uniform2f(u.box,W/2,H/2);gl.uniform2f(u.mid,0,H/2-cy);gl.uniform2f(u.lean,lx,ly);gl.uniform1f(u.dark,dark);gl.uniform1f(u.wove,wove);
+  const n=Math.round(Math.max(40,Math.min(74,half/6.2)));gl.uniform2f(u.count,n,Math.max(12,Math.round(n*tall)));gl.uniform3fv(u.rip,rip.flat());
+  if(!dark){gl.disable(gl.DEPTH_TEST);gl.uniform1f(u.shade,1);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)}
+  gl.enable(gl.DEPTH_TEST);gl.uniform1f(u.shade,0);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)};
+const step=now=>{raf=0;const d=Math.min(.05,(now-last)/1000||0);last=now;clock+=d;wove=Math.min(1,wove+d/2.4);for(const r of rip)r[2]+=d;lx+=(tx-lx)*Math.min(1,d*3);ly+=(ty-ly)*Math.min(1,d*3);paint();go()};
+const go=()=>{if(!raf&&!still.matches&&seen&&!document.hidden)raf=requestAnimationFrame(step)};
+let was=0;const touch=e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;tx=x/W*2-1;ty=y/H*2-1;
+  if(e.type==='pointerdown'||performance.now()-was>260){was=performance.now();rip[next=(next+1)%4]=[(x-W/2)/half,(cy-y)/half/tall,0]}};
+hero.addEventListener('pointerdown',touch);hero.addEventListener('pointermove',touch);
+new ResizeObserver(size).observe(hero);document.fonts.ready.then(size);night.addEventListener('change',()=>paint());still.addEventListener('change',()=>{wove=1;paint();go()});
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;last=performance.now();go()}).observe(hero);document.addEventListener('visibilitychange',()=>{last=performance.now();go()});
+cv.addEventListener('webglcontextlost',()=>cv.remove());
+}}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
