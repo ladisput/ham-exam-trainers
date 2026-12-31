@@ -39,3 +39,16 @@ own localStorage key and its own service worker. It needs no new registry entry:
 - Nothing that goes to the party's Forgejo mentions Claude or links to a session (Brooke's choice): no such lines in commits, pull requests or files.
 - Progress is per address: people coming from the website move theirs with the backup code (More tab).
 - The forge repository can't contain Python (the registry refuses it without a grant), so it gets the built pages, not the tools.
+
+## How courses are told apart
+
+The front page will hold many courses, so each must be easy to find. `check()` in `tools/acp.py` stops the export when a rule is broken.
+
+1. The name comes first: large, on a plain part of the band, at least 4.5:1 against it.
+2. Every subject has a weave and an icon of its own, for good. No other subject ever gets them. A 13th subject needs a new weave in `WEAVES`.
+3. Weaves differ in shape, not in detail: laid over each other any way, two weaves differ in at least a fifth of their threads.
+4. Bands are white, red or black, the same in light and dark mode. The three differ in lightness by at least 3:1, so they work without color vision.
+5. Neighbors never share a color: not in the full list, not with one group showing, not with a subject open. Subjects of a group stay together.
+6. The licenses inside a subject share its weave, and the cloth gets longer from the first license to the last. A bar in the subject's color runs beside them.
+
+For a new subject: put it at the end of its group, pick the color neither neighbor has, give it a free weave and a new icon in `ICONS`, and look at it at 375px.

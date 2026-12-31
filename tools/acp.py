@@ -55,35 +55,104 @@ LICENSES = {"technician": "Talk across town and your whole region.", "general": 
             "extra": "Every frequency hams are allowed to use."}
 
 
-def band(tag, look, weave, name, line, note, attributes=""):
-    return (f'<{tag} class="b c{look % 3}" data-p="{weave}"{attributes}><canvas aria-hidden="true"></canvas>'
-            f'<span class="tx"><b>{name}</b><i>{line}</i><span class="n">{note}</span></span></{tag}>')
+# How courses are told apart on the front page. The rules, and why, are in acp/README.md; courses() stops the export if one is broken.
+COLORS = ("white", "red", "black")
+
+
+def wave(n, m):
+    return abs(n % (2 * m) - m)
+
+
+# Each weave is a 24 by 24 repeat: true where the colored thread is on top. They differ in shape, not only in detail, so they still read on a phone.
+WEAVES = {
+    "plain": lambda x, y: (x // 2 + y // 2) % 2 == 0,
+    "diagonal": lambda x, y: (x + y) % 8 < 4,
+    "diamonds": lambda x, y: 3 <= wave(x, 6) + wave(y, 6) < 6,
+    "zigzag": lambda x, y: (y + wave(x, 4)) % 6 < 3,
+    "blocks": lambda x, y: (x // 6 + y // 6) % 2 == 0,
+    "rows": lambda x, y: y % 6 < 3,
+    "columns": lambda x, y: x % 6 < 3,
+    "windows": lambda x, y: x % 8 < 2 or y % 8 < 2,
+    "rings": lambda x, y: int(max(abs(x % 12 - 5.5), abs(y % 12 - 5.5))) in (0, 1, 4),
+    "arrows": lambda x, y: (x + wave(y, 6)) % 12 < 5,
+    "dots": lambda x, y: (x % 8 < 3 and y % 8 < 3) or ((x + 4) % 8 < 3 and (y + 4) % 8 < 3),
+    "triangles": lambda x, y: wave(x, 6) <= y % 12 // 2,
+}
+
+
+# One plain drawing per subject, 24 by 24, in the color of the words
+ICONS = {
+    "radio": '<path d="M12 10v12M7 22h10M8.5 13.5a5 5 0 1 1 7 0M5.5 16.5a9.2 9.2 0 1 1 13 0"/>',
+}
+
+
+def tiles():
+    """The weaves as the page reads them: 24 rows of 24 bits."""
+    return {name: [sum(1 << x for x in range(24) if on(x, y)) for y in range(24)] for name, on in WEAVES.items()}
+
+
+def alike(a, b):
+    """The least two weaves differ, however they are laid over each other: 0 is the same cloth, 1 the exact opposite."""
+    turned = [[(r << d | r >> 24 - d) & 0xFFFFFF for r in b] for d in range(24)]
+    return min(sum(bin(a[y] ^ t[(y + d) % 24]).count("1") for y in range(24)) for t in turned for d in range(24)) / 576
+
+
+def band(tag, color, weave, name, line, note, attributes="", part=1.0, icon=""):
+    drawing = f'<svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>' if icon else ""
+    return (f'<{tag} class="b c{COLORS.index(color)}" data-w="{list(WEAVES).index(weave)}" data-part="{part:.2f}"{attributes}><canvas aria-hidden="true"></canvas>'
+            f'<span class="tx">{drawing}<b>{name}</b><i>{line}</i><span class="n">{note}</span></span></{tag}>')
+
+
+def check(subjects):
+    """Stop the export when two courses could be mistaken for each other."""
+    cloth = tiles()
+    names = list(cloth)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            if alike(cloth[a], cloth[b]) < 0.2:
+                sys.exit(f"Courses: the weaves {a} and {b} look too much alike")
+    for key in ("weave", "icon", "name"):
+        used = [s[key] for s in subjects]
+        for value in used:
+            if used.count(value) > 1:
+                sys.exit(f"Courses: two subjects have the same {key}: {value}")
+    groups = [s["group"] for s in subjects]
+    if any(g in groups[:i] and groups[i - 1] != g for i, g in enumerate(groups)):
+        sys.exit("Courses: keep the subjects of a group together. Then showing one group can never put two bands of the same color side by side")
+    for s, following in zip(subjects, subjects[1:] + [None]):
+        run = [(s["name"], s["color"])] + [(l[2], l[5]) for l in s["levels"] if len(s["levels"]) > 1]
+        after = [(following["name"], following["color"])] if following else []
+        for (a, x), (b, y) in list(zip(run, run[1:] + after)) + [(p, q) for p in run[:1] for q in after]:
+            if x == y:
+                sys.exit(f"Courses: {a} and {b} can be neighbors and are both {x}")
 
 
 def courses(subjects):
     """The courses on the front page. One subject shows its licenses straight away. More than one, and each subject is a band that opens.
-    A subject is {name, line, group, levels: [(id, address, name, line, note)]}. Past six subjects, buttons show one group at a time."""
+    A subject is {name, line, group, color, weave, icon, levels: [(id, address, name, line, note, color)]}. Past six, buttons show one group at a time."""
+    check(subjects)
+    def level(s, k):
+        id, href, name, line, note, color = s["levels"][k]
+        return band("a", color, s["weave"], name, line, note, f' id="l-{id}" href="{href}"', (k + 1) / len(s["levels"]))
     if len(subjects) == 1:
         s = subjects[0]
-        return (f'  <h2>{s["name"]}</h2>\n  <p>{s["line"]}</p>\n  <div class="cl one">' + "".join(
-            band("a", i, i, name, line, note, f' id="l-{id}" href="{href}"') for i, (id, href, name, line, note) in enumerate(s["levels"])) + "</div>")
-    groups = list(dict.fromkeys(s["group"] for s in subjects))
+        return (f'  <h2><svg viewBox="0 0 24 24" aria-hidden="true">{s["icon"]}</svg>{s["name"]}</h2>\n  <p>{s["line"]}</p>\n  <div class="cl one">'
+                + "".join(level(s, k) for k in range(len(s["levels"]))) + "</div>")
     out = "  <h2>Courses</h2>\n"
     if len(subjects) > 6:
         out += '  <div class="fl" role="group" aria-label="Show">' + "".join(
-            f'<button value="{g}" aria-pressed="{"false" if g else "true"}">{g or "All"}</button>' for g in [""] + groups) + "</div>\n"
+            f'<button value="{g}" aria-pressed="{"false" if g else "true"}">{g or "All"}</button>' for g in dict.fromkeys([""] + [s["group"] for s in subjects])) + "</div>\n"
     else:
         out += '  <p>Pick a subject to see what’s in it.</p>\n'
     out += '  <div class="cl">'
-    for i, s in enumerate(subjects):
-        levels = s["levels"]
-        if len(levels) == 1:
-            id, href, name, line, note = levels[0]
-            out += band("a", i, i, s["name"], s["line"], note, f' id="l-{id}" href="{href}" data-g="{s["group"]}"')
+    for s in subjects:
+        look, group = (s["color"], s["weave"], s["name"], s["line"]), f' data-g="{s["group"]}"'
+        if len(s["levels"]) == 1:
+            id, href, _, _, note, _ = s["levels"][0]
+            out += band("a", *look, note, f' id="l-{id}" href="{href}"{group}', icon=s["icon"])
         else:
-            names = [l[2] for l in levels]
-            out += (f'<details data-g="{s["group"]}">' + band("summary", i, i, s["name"], s["line"], ", ".join(names)) + '<div class="lv">' + "".join(
-                band("a", i, i + k + 1, name, line, note, f' id="l-{id}" href="{href}"') for k, (id, href, name, line, note) in enumerate(levels)) + "</div></details>")
+            out += (f"<details{group}>" + band("summary", *look, ", ".join(l[2] for l in s["levels"]), icon=s["icon"])
+                    + f'<div class="lv c{COLORS.index(s["color"])}">' + "".join(level(s, k) for k in range(len(s["levels"]))) + "</div></details>")
     return out + "</div>"
 
 
@@ -91,9 +160,9 @@ def home(site, hub):
     """Red Loom's own front page, icons and manifest. Numbers come from the courses themselves."""
     exams = json.loads(re.search(r"const E=(\[.*?\]);", hub).group(1))
     page = read(os.path.join(HOME, "index.html"))
-    radio = {"name": "Ham radio", "line": "Reach people when the phones and the internet are down.", "group": "Communication", "levels": [
-        (e["id"], f'radio/{e["id"]}/', e["name"], LICENSES[e["id"]], f'{e["les"]} lessons, {e["n"]} questions') for e in exams]}
-    for key, value in {"courses": courses([radio]), "exams": json.dumps([{k: e[k] for k in ("id", "name", "ls", "les")} for e in exams])}.items():
+    radio = {"name": "Ham radio", "line": "Reach people when the phones and the internet are down.", "group": "Communication", "color": "black", "weave": "plain", "icon": ICONS["radio"], "levels": [
+        (e["id"], f'radio/{e["id"]}/', e["name"], LICENSES[e["id"]], f'{e["les"]} lessons, {e["n"]} questions', COLORS[i % 3]) for i, e in enumerate(exams)]}
+    for key, value in {"courses": courses([radio]), "weaves": json.dumps(list(tiles().values())), "exams": json.dumps([{k: e[k] for k in ("id", "name", "ls", "les")} for e in exams])}.items():
         page = page.replace("{{" + key + "}}", value)
     write(os.path.join(site, "index.html"), page)
     os.makedirs(os.path.join(site, "fonts"))
