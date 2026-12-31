@@ -1,5 +1,5 @@
 /* Offline copy of this trainer. VERSION changes whenever any file changes. */
-const VERSION = "923739f167bc@technician";
+const VERSION = "32b7b062ad02@technician";
 const CACHE = 'trainer-' + VERSION;
 const FILES = [
 "./",
@@ -11,6 +11,7 @@ const FILES = [
 "manifest.webmanifest",
 "pool.json",
 "courses/_course.json",
+"courses/_practice.json",
 "courses/bandwidth.json",
 "courses/big-numbers.json",
 "courses/blocks.json",
