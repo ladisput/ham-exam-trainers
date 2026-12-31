@@ -14,6 +14,17 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tech Trainer">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+/* ACP.us app only: a page from the offline copy opens without asking the server, so ask here whether the sign-in still holds.
+   Once until it works, so the offline copy stays usable if signing in doesn't. A slow answer is ignored: the lesson has started. */
+fetch('/auth/session',{signal:AbortSignal.timeout(3000)}).then(r=>{if(r.status===204)sessionStorage.removeItem('signin');
+if(r.status!==401||sessionStorage.getItem('signin'))return;sessionStorage.setItem('signin','1');
+location.replace('/auth/oidc?return_to='+encodeURIComponent(location.pathname+location.hash))}).catch(()=>{});
+/* ACP.us app only: tell the server about errors on this page (errors.go), at most five per visit. */
+{let left=5;const send=(message,stack)=>{if(left-->0)navigator.sendBeacon('/errors',JSON.stringify({message:String(message).slice(0,500),stack:String(stack||'').slice(0,4000),page:location.pathname}))};
+addEventListener('error',e=>{if(e.message)send(e.message,e.error&&e.error.stack)});
+addEventListener('unhandledrejection',e=>send(e.reason&&e.reason.message||e.reason,e.reason&&e.reason.stack))}
+</script>
 <script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;dispatchEvent(new Event('bip'))});addEventListener('appinstalled',()=>{window.__bip=null;dispatchEvent(new Event('bip'))});</script>
 <style>
 /* VOICE: a good teacher with a radio: encouraging but exact.
@@ -200,7 +211,6 @@ input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;ba
 input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:var(--tint)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--blue);border:5px solid var(--card);box-shadow:0 0 0 1px var(--line),0 3px 8px #0004}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--blue);border:5px solid var(--card);box-shadow:0 0 0 1px var(--line),0 3px 8px #0004}
-/* Widgets (S3): shared pieces */
 .wg h3{margin-bottom:4px}.wg .lead{margin:0 0 12px}
 .wg input,.wg select{font:500 18px/1 Barlow,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;width:100%}
 .wg label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
@@ -378,7 +388,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .circ .cabody{fill:var(--tint);stroke:var(--line);stroke-width:2}.circ .cawh{fill:var(--ink)}.circ .caalt{fill:var(--card);stroke:var(--ink);stroke-width:2}.circ .caecu{fill:var(--mute)}.circ .caradio{fill:var(--blue)}
 .circ .vtok{fill:var(--okbg);stroke:var(--ok);stroke-width:1.5}.circ .vtneed{fill:var(--badbg);stroke:var(--red);stroke-width:1.5}.circ .vtme{fill:var(--blue)}
 .circ .vtcall{font:700 22px "Barlow Condensed",sans-serif;fill:#fff;text-anchor:middle}
-/*TWC-BEGIN*/
 .circ .twe{fill:none;stroke:var(--blue);stroke-width:1.8}.circ .twm{fill:none;stroke:var(--red);stroke-width:1.4;stroke-dasharray:5 4;opacity:.75}
 .circ .twins{fill:#f2e6b8;opacity:.6}.circ .twbe{fill:var(--blue)}.circ .twbm{fill:var(--red)}.circ .twdi{fill:var(--ink)}
 .circ .twchip{fill:light-dark(#2b2f2d,#3a3f3c);stroke:var(--line)}.circ .twic{fill:none;stroke:#c99a2e;stroke-width:1.2}
@@ -394,7 +403,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .circ .twrain{stroke:#4f9fe0;stroke-width:1.5}.circ .twfog{fill:var(--mute);opacity:.25}.circ .twtree{fill:#3f8f4f;opacity:.85}
 .circ .twppl{fill:none;stroke:var(--ink);stroke-width:2}.circ .twppl.off{stroke:var(--mute);opacity:.35;stroke-dasharray:3 3}.circ .twppl.hot{stroke:var(--blue);stroke-width:2.5}
 .circ .twcp{fill:var(--blue);opacity:.12;stroke:var(--blue);stroke-dasharray:4 3}.circ .twsky{fill:var(--blue);opacity:.08}
-/*TWC-END*/
 /* Course */
 .chint{margin:4px 0 18px}.chint p{margin:0 0 12px}.chint .row{gap:18px}
 .cgo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;width:100%;min-height:92px;padding:16px 74px 16px 20px;text-align:left;position:relative;border-radius:22px;box-shadow:var(--sh)}
@@ -582,7 +590,6 @@ let P={v:1,call:'',h:{},runs:{},exams:[],ts:0};
 let R=null,view='home';
 let FAM={},FAMDOC={},QFAM={},famOpen=null,famPushed=false,famPrev='',famScroll=0;
 let REF={},REFDOC={};
-/* Exam settings: filled in from exams/<exam>/exam.json by tools/site.py build. */
 const CFG={"title": "Technician Class Trainer", "name": "Technician", "tagline": "Your town, and the sky above it.", "heading": "Technician class trainer", "element": "Element 2 · 2026–2030 pool", "source": "NCVEC 2026–2030 Element 2 pool, public domain, Feb 19, 2026 revision (in effect July 1, 2026 through June 30, 2030).", "letter": "T", "ex": 35, "pass": 26, "ls": "tech-trainer-v1", "callSize": "20px", "short": "Tech Trainer", "callWidth": "8.2em", "web": true, "course": true, "exam": "technician"};
 const LS=CFG.ls,EX=CFG.ex,PASS=CFG.pass;
 let db=null,docRef=null,saving=false,dirty=false,saveT=null,syncNote='';
@@ -793,21 +800,15 @@ function debrief(d){
 }
 
 
-/* ---- Family pages ("Still confused?") ----
-   families/_index.json lists the published families; each page is families/<id>.json (format in SPEC.md).
-   The page is shown over the current view (#fam), so closing it returns to the exact run or debrief state. */
 const famQs=id=>(FAM[id]?FAM[id].questions:[]).filter(q=>BY[q]);
 function famBtns(id,skip){return(QFAM[id]||[]).filter(f=>f!==skip).map(f=>`<button class="fambtn" data-fam="${f}"><span>Still confused?</span><b>${esc(FAM[f].title)}</b></button>`).join('')}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-fam]');if(el&&!el.closest('#fam'))openFam(el.dataset.fam);const rf=e.target.closest('[data-ref]');if(rf&&!rf.closest('#fam'))openRef(rf.dataset.ref)});
 function openFam(id){if(!FAM[id])return;famScroll=scrollY;famPrev=location.hash;famPushed=true;location.hash='family-'+id}
 function closeFam(){const box=$('#fam');box.hidden=true;box.innerHTML='';app.hidden=false;famOpen=null;if(view==='home')home();scrollTo(0,famScroll)}
 function famBack(){if(famPushed)history.back();else{history.replaceState(null,'',location.pathname+location.search);closeFam()}}
-/* Widgets: WIDGETS[type](el, config, family) fills el. Built in S3 as each type is first needed (types in SPEC.md). */
 const WIDGETS={};
 const fmt=(x,s=6)=>isFinite(x)?x.toLocaleString('en-US',{maximumSignificantDigits:s,useGrouping:Math.abs(x)>=1e4}):'?';
 const num=v=>{const x=parseFloat(String(v).replace(/,/g,''));return isFinite(x)?x:NaN};
-/* Preset chips: one per pool question the widget can work. pick(p) loads preset p; the question text shows under the chips.
-   Every widget type takes presets (see SPEC.md). before: put the chips above that node instead of at the end. */
 function chips(el,presets,pick,before){
   if(!presets||!presets.length)return;
   const box=document.createElement('div');box.innerHTML=`<p class="small mute" style="margin:14px 0 0">Try a question from the pool:</p><div class="chips">${presets.map((p,i)=>`<button class="chip" data-i="${i}">${esc(p.q)}</button>`).join('')}</div><p class="wq" hidden></p>`;
@@ -6265,12 +6266,6 @@ SCENES.hunt=(el,done)=>{const T=[232,54],S={a:[56,150],b:[288,156]},F={};return 
   ctl:[{k:'s',type:'seg',label:'Stand at',opts:[['a','Spot A'],['b','Spot B']],val:'a'},{k:'h',type:'range',label:'Turn your antenna',min:0,max:360,step:2,val:180}],
   draw:s=>{const p=S[s.s],b=Math.atan2(p[1]-T[1],T[0]-p[0]),h=s.h*Math.PI/180,k=Math.pow(Math.max(0,Math.cos(h-b)),3),hit=k>.985;if(hit)F[s.s]=1;const both=F.a&&F.b,L=q=>cD(`M${S[q][0]} ${S[q][1]}L${S[q][0]+(T[0]-S[q][0])*1.35} ${S[q][1]+(T[1]-S[q][1])*1.35}`,'cok cdash');
     return{g:cD('M0 100Q90 80 150 120T340 96M96 0Q120 90 84 200','cgrid')+cD('M180 20h30v24h-30zM20 40h36v26h-36zM240 120h26v22h-26z','cgrid')+(F.a?L('a'):'')+(F.b?L('b'):'')+['a','b'].map(q=>`<circle cx="${S[q][0]}" cy="${S[q][1]}" r="9" class="${q===s.s?'cdot':'cf6'}"/>`+cT(S[q][0],S[q][1]+26,'Spot '+q.toUpperCase())).join('')+cD(`M${p[0]} ${p[1]}L${p[0]+58*Math.cos(h)} ${p[1]-58*Math.sin(h)}`,'cndl')+(both?`<circle cx="${T[0]}" cy="${T[1]}" r="12" class="cgp ok"/>`+cT(T[0]+18,T[1]+5,'Found it','tok l'):'')+cBar(112,184,116,10,k,hit?'g':''),say:both?'The two lines cross at one place.':hit?'Strongest here. The line is on the map. Now try the other spot.':F[s.s]?'You have this line. Go to the other spot.':'Turn until the signal is strongest.',ok:both}}})};
-/* ---- The course ----
-   courses/_course.json = the map (units, lessons, each lesson's exam questions); courses/<lesson>.json = one lesson's steps (format in SPEC.md).
-   Screens: the welcome (#start, and in place of home until hi is set; format in SPEC.md), the course home (no hash), a lesson (#lesson-<id>) and a unit checkpoint (#checkpoint-<unit>).
-   Progress is P.course = {done:{lesson:{t,s,n}}, at:{id,q,i,first}, cp:{unit:{t,s,n}}, tab, hi, from}
-   (hi: has chosen where to start; from: the unit the starting check suggested); answers to exam questions also go into P.h, so the
-   practice side's S-meter moves as you learn. */
 const COURSE=(()=>{
   let C=null,T=null,LES={},ORDER=[],S=null,stop=null,tab=null,DOC={};
   const pc=()=>{const c=P.course=P.course||{};c.done=c.done||{};c.cp=c.cp||{};c.at=c.at||null;return c}; // the same object every time: callers write to it
@@ -6506,8 +6501,6 @@ const COURSE=(()=>{
       if(l&&built(l[1])){lesson(l[1]);return true}if(k&&C.units.some(u=>u.id===k[1]&&u.lessons.every(x=>x.built))){checkpoint(k[1]);return true}return false}};
 })();
 const REFS={};
-/* Words in a question and its answers, as the glossary check in tools/site.py sees them: whole tokens and their
-   -/ parts, leading digits and trailing periods dropped (120V -> V, U.S. -> U.S). */
 let QWORDS=null;
 function qWords(){
   if(QWORDS)return QWORDS;QWORDS={};
@@ -6620,21 +6613,6 @@ Promise.all([fetch('pool.json').then(r=>r.json()),fetch('hooks.json').then(r=>r.
   route();
 }).catch(()=>{app.innerHTML='<p>The question pool failed to load. Reload the page to try again.</p>'});
 
-(async()=>{
-  try{
-    if(!window.claude||!claude.use)return;
-    const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;
-    const id=await u.id();if(!id)return;
-    db=d;docRef=db.doc('data/users/'+id+'/progress');
-    const tm=new Promise(r=>setTimeout(()=>r(null),10000));
-    const snap=await Promise.race([docRef.get(),tm]);
-    if(snap&&snap.exists){const o=snap.data();if((o.ts||0)>(P.ts||0)){P=Object.assign({v:1,call:'',h:{},runs:{},exams:[]},JSON.parse(JSON.stringify(o)));try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}if(POOL&&view!=='run'&&view!=='lesson'&&!famOpen)route()}}
-    else if(snap&&P.ts)dirty=true;
-    syncNote=snap?'Progress syncs to your Claude account, so it follows you across devices.':'';
-    if(dirty)flush();
-    if(POOL&&view==='home'&&!famOpen)home();
-  }catch(e){}
-})();
 }
 </script>
 <style>
@@ -6649,10 +6627,8 @@ Promise.all([fetch('pool.json').then(r=>r.json()),fetch('hooks.json').then(r=>r.
 </style>
 <div id="upd" role="status"></div>
 <script>
-/* Offline copy and updates. A new version downloads in the background and waits (see SW in tools/web.py); the message shows
-   only when the waiting or running copy differs from the version this page was built as, so a current page never sees it. */
 if('serviceWorker' in navigator)addEventListener('load',async()=>{
-  const PAGE='67dfa91f9a2c@technician',sw=navigator.serviceWorker,box=document.getElementById('upd');let reg,going=false,later=false;
+  const PAGE='425e00a39aa0@technician',sw=navigator.serviceWorker,box=document.getElementById('upd');let reg,going=false,later=false;
   const ask=w=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=e=>r(e.data);w.postMessage('version',[c.port2])});
   const check=async()=>{const w=reg&&reg.waiting||sw.controller;if(!w||going)return;const v=await ask(w);if(going)return;
     const on=v!==PAGE&&!later;if(on===box.classList.contains('on'))return;box.classList.toggle('on',on);
