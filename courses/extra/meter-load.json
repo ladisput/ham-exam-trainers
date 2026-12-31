@@ -25,46 +25,52 @@
    "t": "solve",
    "h": "Your turn",
    "q": "A meter has {s0} ohms per volt. You set the {v} volt range. What’s its resistance, in kilohms?",
-   "sets": [
-    {
-     "s0": 20000,
-     "v": 10,
-     "ans": 200,
-     "s": 2,
-     "n": 200000
-    },
-    {
-     "s0": 1000,
-     "v": 50,
-     "ans": 50,
-     "s": 0.02,
-     "n": 50000
-    },
-    {
-     "s0": 20000,
-     "v": 2.5,
-     "ans": 50,
-     "s": 8,
-     "n": 50000
-    }
-   ],
-   "calc": "s0*v/1000",
    "unit": "kΩ",
+   "vary": {
+    "s0": [
+     1000,
+     5000,
+     10000,
+     20000,
+     50000,
+     100000
+    ],
+    "v": [
+     2.5,
+     5,
+     10,
+     15,
+     25,
+     30,
+     50
+    ]
+   },
+   "make": {
+    "s": "s0/v/1000",
+    "n": "s0*v"
+   },
+   "calc": "s0*v/1000",
    "hints": [
     "Multiply the rating by the range. Then turn ohms into kilohms.",
     "||{{s0} × {v}|1,000}"
    ],
-   "slips": [
-    [
-     "s",
-     "Multiply them, don’t divide."
-    ],
+   "steps": [
     [
      "n",
      "That’s in ohms. Divide by 1,000."
     ]
    ],
-   "after": "Rating times range."
+   "slips": [
+    [
+     "s",
+     "Multiply them, don’t divide."
+    ]
+   ],
+   "after": "Rating times range.",
+   "first": [
+    20000,
+    10
+   ]
   }
  ]
 }

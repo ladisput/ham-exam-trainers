@@ -48,7 +48,8 @@
     "10,000 hertz"
    ],
    "c": 1,
-   "why": "One millionth of 10 billion. For SSB, that’s hopeless."
+   "why": "One millionth of 10 billion. For SSB, that’s hopeless.",
+   "more": "counter-error"
   },
   {
    "t": "say",

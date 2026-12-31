@@ -66,46 +66,58 @@
    "t": "solve",
    "h": "Your turn",
    "q": "L is {L} microhenries and C is {C} picofarads. What’s the resonant frequency, in MHz?",
-   "sets": [
-    {
-     "L": 20,
-     "C": 20,
-     "ans": 7.96,
-     "s": 20
-    },
-    {
-     "L": 10,
-     "C": 40,
-     "ans": 7.96,
-     "s": 20
-    },
-    {
-     "L": 4,
-     "C": 25,
-     "ans": 15.92,
-     "s": 10
-    },
-    {
-     "L": 25,
-     "C": 64,
-     "ans": 3.98,
-     "s": 40
-    }
-   ],
-   "calc": "159.155/sqrt(L*C)",
    "unit": "MHz",
    "tol": 0.01,
+   "vary": {
+    "L": [
+     2,
+     4,
+     5,
+     8,
+     10,
+     16,
+     20,
+     25,
+     40,
+     50
+    ],
+    "C": [
+     10,
+     15,
+     20,
+     25,
+     40,
+     50,
+     64,
+     80,
+     100
+    ]
+   },
+   "make": {
+    "s": "sqrt(L*C)",
+    "t": "L*C"
+   },
+   "calc": "159.155/sqrt(L*C)",
+   "need": "1.8<159.155/sqrt(L*C)<30",
    "hints": [
     "Multiply L and C, then take the square root.",
     "||{159|√{{L} × {C}}}"
    ],
-   "slips": [
+   "steps": [
     [
      "s",
      "That’s the square root. Now divide 159 by it."
+    ],
+    [
+     "t",
+     "That’s L times C. Take the square root, then divide 159 by it."
     ]
    ],
-   "after": "Multiply, square root, divide."
+   "after": "Multiply, square root, divide.",
+   "first": [
+    20,
+    20
+   ]
   },
   {
    "t": "pool",

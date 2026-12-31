@@ -51,7 +51,8 @@
     "1440 amps"
    ],
    "c": 0,
-   "why": "120 ÷ 12 = 10 amps. A radio on the same outlet would draw far less."
+   "why": "120 ÷ 12 = 10 amps. A radio on the same outlet would draw far less.",
+   "more": "ohms-i"
   },
   {
    "t": "say",

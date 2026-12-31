@@ -65,40 +65,48 @@
    "t": "solve",
    "h": "Your turn",
    "q": "Your receiver has an IF of {I} MHz. The local oscillator is above the signal. You're listening on {F} MHz. Where is the image?",
-   "sets": [
-    {
-     "I": 9,
-     "F": 7.2,
-     "ans": 25.2,
-     "s": 16.2
-    },
-    {
-     "I": 10.7,
-     "F": 146,
-     "ans": 167.4,
-     "s": 156.7
-    },
-    {
-     "I": 0.455,
-     "F": 3.9,
-     "ans": 4.81,
-     "s": 4.355
-    }
-   ],
-   "calc": "F+2*I",
    "unit": "MHz",
+   "tol": 0.003,
+   "vary": {
+    "I": [
+     0.455,
+     9,
+     10.7,
+     8.83,
+     5,
+     21.4
+    ],
+    "F": [
+     3.9,
+     7.2,
+     14.25,
+     21.3,
+     28.4,
+     50.125,
+     146,
+     146.52
+    ]
+   },
+   "make": {
+    "s": "F+I"
+   },
+   "calc": "F+2*I",
+   "sig": 7,
    "hints": [
     "The image is twice the IF away.",
     "||{F} + 2 × {I}"
    ],
-   "after": "Signal plus twice the IF.",
    "slips": [
     [
      "s",
      "That's where the oscillator is. The image is just as far away on the other side."
     ]
    ],
-   "tol": 0.003
+   "after": "Signal plus twice the IF.",
+   "first": [
+    9,
+    7.2
+   ]
   }
  ]
 }

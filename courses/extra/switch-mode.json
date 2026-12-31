@@ -54,31 +54,38 @@
    "t": "solve",
    "h": "How long will it last?",
    "q": "Your battery has {A} amp-hours. The station draws {I} amps on average. How many hours does it run?",
-   "sets": [
-    {
-     "A": 100,
-     "I": 5,
-     "ans": 20,
-     "s": 0.05,
-     "n": 500
-    },
-    {
-     "A": 20,
-     "I": 2.5,
-     "ans": 8,
-     "s": 0.125,
-     "n": 50
-    },
-    {
-     "A": 9,
-     "I": 0.6,
-     "ans": 15,
-     "s": 0.067,
-     "n": 5.4
-    }
-   ],
-   "calc": "A/I",
    "unit": "hours",
+   "vary": {
+    "A": [
+     7,
+     9,
+     12,
+     18,
+     20,
+     35,
+     50,
+     75,
+     100,
+     200
+    ],
+    "I": [
+     0.4,
+     0.5,
+     0.6,
+     1.5,
+     2,
+     2.5,
+     4,
+     5,
+     8
+    ]
+   },
+   "make": {
+    "s": "I/A",
+    "n": "A*I"
+   },
+   "calc": "A/I",
+   "need": "2<=A/I<=60",
    "hints": [
     "Amp-hours divided by amps leaves hours.",
     "||{{A}|{I}}"
@@ -93,7 +100,11 @@
      "Divide, don’t multiply."
     ]
    ],
-   "after": "Capacity divided by average current."
+   "after": "Capacity divided by average current.",
+   "first": [
+    100,
+    5
+   ]
   },
   {
    "t": "pool",

@@ -74,39 +74,53 @@
    "t": "solve",
    "h": "Your turn",
    "q": "{E} volts are connected to a {R} ohm load. How many watts?",
-   "sets": [
-    {
-     "E": 100,
-     "R": 50,
-     "ans": 200,
-     "s": 2
-    },
-    {
-     "E": 300,
-     "R": 600,
-     "ans": 150,
-     "s": 0.5
-    },
-    {
-     "E": 24,
-     "R": 8,
-     "ans": 72,
-     "s": 3
-    }
-   ],
-   "calc": "E**2/R",
    "unit": "watts",
+   "vary": {
+    "E": [
+     12,
+     24,
+     48,
+     100,
+     120,
+     240,
+     300,
+     400
+    ],
+    "R": [
+     8,
+     16,
+     50,
+     100,
+     200,
+     600,
+     1000
+    ]
+   },
+   "make": {
+    "s": "E/R",
+    "q2": "E*E"
+   },
+   "calc": "E**2/R",
+   "need": "E*E/R>=1",
    "hints": [
     "You have E and R. Use the formula with those two letters.",
     "||P = {E^{2}|R}",
     "||{E} × {E} ÷ {R}"
    ],
-   "after": "The voltage counts twice.",
-   "slips": [
+   "steps": [
     [
      "s",
      "That's the current in amps. Multiply it by the voltage to get power."
+    ],
+    [
+     "q2",
+     "That's the voltage squared. Now divide by {R}."
     ]
+   ],
+   "after": "The voltage counts twice.",
+   "first": [
+    100,
+    50
    ]
   },
   {
@@ -151,39 +165,54 @@
    "t": "solve",
    "h": "Your turn",
    "q": "{I} milliamps flow through {R} ohms. How many **milliwatts**?",
-   "sets": [
-    {
-     "I": 20,
-     "R": 500,
-     "ans": 200,
-     "s": 0.2
-    },
-    {
-     "I": 5,
-     "R": 2000,
-     "ans": 50,
-     "s": 0.05
-    },
-    {
-     "I": 10,
-     "R": 330,
-     "ans": 33,
-     "s": 0.033
-    }
-   ],
-   "calc": "(I/1000)**2*R*1000",
    "unit": "milliwatts",
+   "vary": {
+    "I": [
+     2,
+     3,
+     5,
+     8,
+     10,
+     12,
+     20,
+     25,
+     40
+    ],
+    "R": [
+     330,
+     470,
+     500,
+     1000,
+     1500,
+     2000,
+     2200
+    ]
+   },
+   "make": {
+    "s": "(I/1000)**2*R",
+    "a": "I/1000"
+   },
+   "calc": "(I/1000)**2*R*1000",
+   "need": "(I/1000)**2*R*1000<5000",
    "hints": [
     "Change milliamps to amps first: divide by 1,000.",
     "||P = I^{2} × R",
     "Your answer is in watts. Multiply by 1,000 to get milliwatts."
    ],
-   "after": "Amps in, watts out. Then change the unit.",
-   "slips": [
+   "steps": [
     [
      "s",
      "That's in watts, and it's right. Now turn it into milliwatts."
+    ],
+    [
+     "a",
+     "That's the current in amps. Now square it and multiply by {R}."
     ]
+   ],
+   "after": "Amps in, watts out. Then change the unit.",
+   "first": [
+    20,
+    500
    ]
   }
  ]

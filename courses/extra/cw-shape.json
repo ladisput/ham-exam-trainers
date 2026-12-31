@@ -48,28 +48,29 @@
    "t": "solve",
    "h": "Your turn",
    "q": "You send {w} words per minute. About how wide is your signal, in hertz?",
-   "sets": [
-    {
-     "w": 20,
-     "ans": 80,
-     "s": 5,
-     "n": 20
-    },
-    {
-     "w": 25,
-     "ans": 100,
-     "s": 6.25,
-     "n": 25
-    },
-    {
-     "w": 35,
-     "ans": 140,
-     "s": 8.75,
-     "n": 35
-    }
-   ],
-   "calc": "4*w",
    "unit": "Hz",
+   "vary": {
+    "w": [
+     5,
+     8,
+     10,
+     12,
+     15,
+     18,
+     20,
+     22,
+     25,
+     28,
+     30,
+     35,
+     40
+    ]
+   },
+   "make": {
+    "s": "w/4",
+    "n": "w"
+   },
+   "calc": "4*w",
    "hints": [
     "Times 4.",
     "||{w} × 4"
@@ -84,7 +85,10 @@
      "That’s the speed. Now times 4."
     ]
    ],
-   "after": "And that’s why so many CW stations fit into the band."
+   "after": "And that’s why so many CW stations fit into the band.",
+   "first": [
+    20
+   ]
   }
  ]
 }

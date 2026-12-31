@@ -36,28 +36,30 @@
    "t": "solve",
    "h": "Your turn",
    "q": "The noise floor is −{n} dBm. A signal of −{p} dBm causes 1 dB of compression. What’s the blocking dynamic range, in dB?",
-   "sets": [
-    {
-     "n": 130,
-     "p": 20,
-     "ans": 110,
-     "s": 150
-    },
-    {
-     "n": 128,
-     "p": 35,
-     "ans": 93,
-     "s": 163
-    },
-    {
-     "n": 135,
-     "p": 10,
-     "ans": 125,
-     "s": 145
-    }
-   ],
-   "calc": "n-p",
    "unit": "dB",
+   "vary": {
+    "n": [
+     125,
+     128,
+     130,
+     133,
+     135,
+     138
+    ],
+    "p": [
+     8,
+     10,
+     15,
+     20,
+     25,
+     30,
+     35
+    ]
+   },
+   "make": {
+    "s": "n+p"
+   },
+   "calc": "n-p",
    "hints": [
     "How far is it from the lower level up to the higher one?",
     "||{n} − {p}"
@@ -68,7 +70,11 @@
      "Both are below zero. You want the distance between them."
     ]
    ],
-   "after": "The distance between the two levels."
+   "after": "The distance between the two levels.",
+   "first": [
+    130,
+    20
+   ]
   },
   {
    "t": "say",

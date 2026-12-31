@@ -69,7 +69,8 @@
     "15,000 meters"
    ],
    "c": 0,
-   "why": "300 / 50 = 6 meters."
+   "why": "300 / 50 = 6 meters.",
+   "more": "wavelength"
   },
   {
    "t": "ask",
@@ -81,7 +82,8 @@
     "About 27 meters"
    ],
    "c": 1,
-   "why": "300 / 27 is about 11. You will hear people call CB the 11 meter band. It isn't a ham band, but the math works everywhere."
+   "why": "300 / 27 is about 11. You will hear people call CB the 11 meter band. It isn't a ham band, but the math works everywhere.",
+   "more": "wavelength"
   },
   {
    "t": "pool",

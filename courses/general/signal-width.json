@@ -46,38 +46,44 @@
    "t": "solve",
    "h": "Your turn",
    "q": "An FM signal has {D} kHz deviation and {A} kHz audio. How wide is it?",
-   "sets": [
-    {
-     "D": 2.5,
-     "A": 3,
-     "ans": 11,
-     "s": 5.5
-    },
-    {
-     "D": 5,
-     "A": 2.5,
-     "ans": 15,
-     "s": 7.5
-    },
-    {
-     "D": 75,
-     "A": 15,
-     "ans": 180,
-     "s": 90
-    }
-   ],
-   "calc": "2*(D+A)",
    "unit": "kHz",
+   "vary": {
+    "D": [
+     1.5,
+     2,
+     2.5,
+     3,
+     4,
+     5,
+     75
+    ],
+    "A": [
+     2,
+     2.5,
+     3,
+     3.5,
+     15
+    ]
+   },
+   "make": {
+    "s": "D+A"
+   },
+   "calc": "2*(D+A)",
+   "need": "(D==75)==(A==15)",
    "hints": [
     "Add the two numbers.",
     "||2 × ({D} + {A})"
    ],
-   "after": "Add, then double.",
-   "slips": [
+   "steps": [
     [
      "s",
      "You added them. Now double it: the signal swings both ways."
     ]
+   ],
+   "after": "Add, then double.",
+   "first": [
+    2.5,
+    3
    ]
   },
   {

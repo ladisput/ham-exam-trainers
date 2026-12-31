@@ -36,32 +36,50 @@
    "t": "solve",
    "h": "Your turn",
    "q": "The radiation resistance is {r} ohms, and {l} ohms are losses. What’s the efficiency, in percent?",
-   "sets": [
-    {
-     "r": 36,
-     "l": 12,
-     "ans": 75,
-     "s": 33.3
-    },
-    {
-     "r": 15,
-     "l": 10,
-     "ans": 60,
-     "s": 66.7
-    },
-    {
-     "r": 2,
-     "l": 18,
-     "ans": 10,
-     "s": 11.1
-    }
-   ],
-   "calc": "100*r/(r+l)",
    "unit": "%",
    "tol": 0.02,
+   "vary": {
+    "r": [
+     2,
+     5,
+     8,
+     12,
+     15,
+     20,
+     25,
+     30,
+     36
+    ],
+    "l": [
+     3,
+     5,
+     10,
+     12,
+     15,
+     18,
+     20,
+     30
+    ]
+   },
+   "make": {
+    "s": "100*r/l",
+    "t": "r+l",
+    "f": "r/(r+l)"
+   },
+   "calc": "100*r/(r+l)",
    "hints": [
     "The total is radiation plus losses.",
     "||{{r}|{r} + {l}} × 100"
+   ],
+   "steps": [
+    [
+     "t",
+     "That’s the total. Now divide {r} by it, and times 100."
+    ],
+    [
+     "f",
+     "Right, as a fraction. Times 100 for percent."
+    ]
    ],
    "slips": [
     [
@@ -69,7 +87,11 @@
      "Divide by the total, not by the losses alone."
     ]
    ],
-   "after": "The last one is a short whip on a car. That’s really how it is."
+   "after": "A short whip on a car has very little radiation resistance. That’s why so much of its power only warms the ground.",
+   "first": [
+    36,
+    12
+   ]
   },
   {
    "t": "say",

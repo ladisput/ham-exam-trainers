@@ -25,35 +25,41 @@
    "t": "solve",
    "h": "Your turn",
    "q": "An ad says {D} dBd. What is that in dBi?",
-   "sets": [
-    {
-     "D": 6,
-     "ans": 8.15,
-     "s": 3.85
-    },
-    {
-     "D": 10,
-     "ans": 12.15,
-     "s": 7.85
-    },
-    {
-     "D": 3.5,
-     "ans": 5.65,
-     "s": 1.35
-    }
-   ],
-   "calc": "D+2.15",
    "unit": "dBi",
+   "vary": {
+    "D": [
+     3.5,
+     4,
+     5,
+     6,
+     7.5,
+     8,
+     9,
+     10,
+     11.5,
+     12,
+     13,
+     14.5,
+     16
+    ]
+   },
+   "make": {
+    "s": "D-2.15"
+   },
+   "calc": "D+2.15",
    "hints": [
     "dBi is always the bigger number.",
     "||{D} + 2.15"
    ],
-   "after": "dBi is 2.15 higher.",
    "slips": [
     [
      "s",
      "You subtracted. dBi is the bigger number."
     ]
+   ],
+   "after": "dBi is 2.15 higher.",
+   "first": [
+    6
    ]
   },
   {
