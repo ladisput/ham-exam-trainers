@@ -1,9 +1,17 @@
 /
-  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-7Sx7hfEM1bYzf2VEV2Lq7ipv6FacGGop1RB7vNuU7M4='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-DGEpmboj+7z82R7J2g8bNCPD5Z7BOC286KW9t//Naqg='; style-src 'self' 'unsafe-inline'
   Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
   X-Robots-Tag: noindex
 /landing/
-  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-7Sx7hfEM1bYzf2VEV2Lq7ipv6FacGGop1RB7vNuU7M4='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-DGEpmboj+7z82R7J2g8bNCPD5Z7BOC286KW9t//Naqg='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
+  X-Robots-Tag: noindex
+/landing/top/
+  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-DGEpmboj+7z82R7J2g8bNCPD5Z7BOC286KW9t//Naqg='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
+  X-Robots-Tag: noindex
+/landing/middle/
+  Content-Security-Policy: script-src 'self' 'sha256-LiAwMuZaYKerwu2zx4lErsWf+blWaV0nBMfrTai7B/A=' 'sha256-DGEpmboj+7z82R7J2g8bNCPD5Z7BOC286KW9t//Naqg='; style-src 'self' 'unsafe-inline'
   Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
   X-Robots-Tag: noindex
 /radio/
