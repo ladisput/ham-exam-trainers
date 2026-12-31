@@ -1,0 +1,27 @@
+name: Check
+on:
+  pull_request:
+  push:
+  # Advisories are published after code ships, so check the default branch every week
+  schedule:
+    - cron: "43 6 * * 1"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: nix
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+
+      # Builds the app and its static files, which runs the Go tests
+      - name: Check flake
+        run: nix flake check --print-build-logs
+
+      # Reads the Go vulnerability database, so it can't run in the Nix sandbox
+      - name: Run govulncheck
+        run: nix develop --command govulncheck ./...

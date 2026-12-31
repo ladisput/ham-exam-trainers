@@ -1,0 +1,11 @@
+<script>
+/* ACP.us app only: a page from the offline copy opens without asking the server, so ask here whether the sign-in still holds.
+   Once until it works, so the offline copy stays usable if signing in doesn't. A slow answer is ignored: the lesson has started. */
+fetch('/auth/session',{signal:AbortSignal.timeout(3000)}).then(r=>{if(r.status===204)sessionStorage.removeItem('signin');
+if(r.status!==401||sessionStorage.getItem('signin'))return;sessionStorage.setItem('signin','1');
+location.replace('/auth/oidc?return_to='+encodeURIComponent(location.pathname+location.hash))}).catch(()=>{});
+/* ACP.us app only: tell the server about errors on this page (errors.go), at most five per visit. */
+{let left=5;const send=(message,stack)=>{if(left-->0)navigator.sendBeacon('/errors',JSON.stringify({message:String(message).slice(0,500),stack:String(stack||'').slice(0,4000),page:location.pathname}))};
+addEventListener('error',e=>{if(e.message)send(e.message,e.error&&e.error.stack)});
+addEventListener('unhandledrejection',e=>send(e.reason&&e.reason.message||e.reason,e.reason&&e.reason.stack))}
+</script>
