@@ -95,7 +95,7 @@ async def walk(exam, part, parts):
     load = lambda f: json.load(open(os.path.join(ROOT, "web", exam, f)))
     ls = json.load(open(os.path.join(ROOT, "exams", exam, "exam.json")))["ls"]
     pages = [f"#family-{f['id']}" for f in load("families/_index.json")["families"]] + [f"#ref-{r['id']}" for r in load("references/_index.json")["references"]]
-    pages += [f"#lesson-{l['id']}" for u in load("courses/_course.json")["units"] for l in u["lessons"]] + ["", "../", "../../"]
+    pages += [f"#lesson-{l['id']}" for u in load("courses/_course.json")["units"] for l in u["lessons"]] + ["", "../", "../../", "#practice", "#topics", "#more"]
     pages = pages[part - 1::parts]
     try:
         async with async_playwright() as p:
@@ -113,6 +113,9 @@ async def walk(exam, part, parts):
                 if state["csp"]: bad.append(f"{h or 'home'}: blocked {state['csp'][:3]}")
                 if state["wide"] > 375: bad.append(f"{h or 'home'}: {state['wide']}px wide")
                 if len(state["text"]) < 40: bad.append(f"{h or 'home'}: nothing on it but {state['text']!r}")
+                if h in ("#practice", "#topics", "#more"):  # where the bar on the front page leads
+                    on = await g.evaluate("[...document.querySelectorAll('.tabbar [aria-pressed=true]')].map(e=>e.dataset.ct).join()")
+                    if on != h[1:]: bad.append(f"{h}: opened {on or 'something else'}")
                 opened.append((h, state["seen"])); await g.close()
             opened, c, gate = [], await context(service_workers="block"), asyncio.Semaphore(6)
             g = await c.new_page(); await g.goto(url); await g.close()  # signs in, for every page after it

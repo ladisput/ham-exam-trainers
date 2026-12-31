@@ -171,7 +171,8 @@ def home(site, hub):
     for font in ["fonts.css", "OFL.txt"] + re.findall(r"url\((.*?)\)", read(os.path.join(WEB, "fonts", "fonts.css"))):
         shutil.copy(os.path.join(WEB, "fonts", font), os.path.join(site, "fonts", font))
     shutil.copy(os.path.join(HOME, "inter.woff2"), os.path.join(site, "fonts", "inter.woff2"))
-    write(os.path.join(site, "fonts", "OFL.txt"), "Inter: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)\n" + read(os.path.join(site, "fonts", "OFL.txt")))
+    for folder in (os.path.join(site, "fonts"), os.path.join(site, "radio", "fonts")):
+        write(os.path.join(folder, "OFL.txt"), "Inter: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)\n" + read(os.path.join(folder, "OFL.txt")))
     threads = [tuple(map(int, t)) for t in re.findall(r"M(\d+) (\d+)h(\d+)v(\d+)", read(os.path.join(ENTRY, "icon.svg")))]
     for name, size in (("icon-192", 192), ("icon-512", 512), ("apple-touch-icon", 180)):
         big, unit = Image.new("RGB", (size * 4, size * 4), "#c11616"), size * 4 / 40  # drawn at 4x; the mark fills 24 of 40, inside every mask
@@ -209,7 +210,7 @@ def export(out):
         hub = hub.replace(old, new)
     hub = acp_look.hub(hub)
     # saves both front pages for offline use, also for people who come straight here
-    hub = hub.replace("</body>", "<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}))</script>\n</body>")
+    hub = hub.replace("</body>", "<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').then(r=>r.update()).catch(()=>{}))</script>\n</body>")
     write(os.path.join(radio, "index.html"), hub)
     home(site, hub)
     shutil.copy(os.path.join(HOME, "inter.woff2"), os.path.join(radio, "fonts", "inter.woff2"))

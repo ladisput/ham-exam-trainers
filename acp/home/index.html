@@ -128,7 +128,7 @@ const draw=()=>{back();for(const b of bs)if(b.on&&b.c)cloth(b)};
 for(const f of document.querySelectorAll('.fl button'))f.onclick=()=>{for(const g of document.querySelectorAll('.fl button'))g.setAttribute('aria-pressed',g===f);for(const c of document.querySelectorAll('.cl>*'))c.hidden=!!f.value&&c.dataset.g!==f.value};
 let ww=0;const size=()=>{T=$('h1').getBoundingClientRect().top+scrollY;if(innerWidth===ww&&Math.abs($('.cl').getBoundingClientRect().top+scrollY-H)<2)return;ww=innerWidth;sizeBack();draw()};
 addEventListener('resize',size);document.fonts.ready.then(()=>{ww=0;size()});size();go();
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}));
 }
 </script>
 </body>
