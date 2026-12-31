@@ -56,28 +56,35 @@
    "t": "solve",
    "h": "Your turn",
    "q": "The short path to a station is {S} degrees. What heading do you use for the long path?",
-   "sets": [
-    {
-     "S": 45,
-     "ans": 225
-    },
-    {
-     "S": 30,
-     "ans": 210
-    },
-    {
-     "S": 160,
-     "ans": 340
-    }
-   ],
-   "calc": "S+180",
    "unit": "degrees",
+   "vary": {
+    "S": [
+     10,
+     30,
+     45,
+     60,
+     75,
+     95,
+     110,
+     125,
+     140,
+     155,
+     160,
+     170,
+     20,
+     85
+    ]
+   },
+   "calc": "S+180",
    "hints": [
     "Long path is the opposite direction.",
     "Half of a full circle is 180 degrees.",
     "||{S} + 180"
    ],
-   "after": "If adding 180 takes you past 360, subtract 180 instead."
+   "after": "If adding 180 takes you past 360, subtract 180 instead.",
+   "first": [
+    45
+   ]
   },
   {
    "t": "say",

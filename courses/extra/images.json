@@ -26,28 +26,30 @@
    "t": "solve",
    "h": "Your turn",
    "q": "You receive {f} MHz. The IF is {i} MHz, and the oscillator runs above your signal. Where’s the image, in MHz?",
-   "sets": [
-    {
-     "f": 14.2,
-     "i": 9,
-     "ans": 32.2,
-     "s": 23.2
-    },
-    {
-     "f": 7.1,
-     "i": 8,
-     "ans": 23.1,
-     "s": 15.1
-    },
-    {
-     "f": 146,
-     "i": 10.7,
-     "ans": 167.4,
-     "s": 156.7
-    }
-   ],
-   "calc": "f+2*i",
    "unit": "MHz",
+   "vary": {
+    "f": [
+     3.8,
+     7.1,
+     14.2,
+     21.3,
+     28.4,
+     50.1,
+     146
+    ],
+    "i": [
+     8,
+     8.83,
+     9,
+     10.7,
+     21.4
+    ]
+   },
+   "make": {
+    "s": "f+i"
+   },
+   "calc": "f+2*i",
+   "sig": 7,
    "hints": [
     "Up one IF is the oscillator. The image is one more IF above it.",
     "||{f} + 2 × {i}"
@@ -58,7 +60,11 @@
      "That’s the oscillator. The image is on its other side."
     ]
    ],
-   "after": "Signal plus two times the IF."
+   "after": "Signal plus two times the IF.",
+   "first": [
+    14.2,
+    9
+   ]
   },
   {
    "t": "say",

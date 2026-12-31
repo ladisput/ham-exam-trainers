@@ -60,42 +60,50 @@
    "t": "solve",
    "h": "Your turn",
    "q": "How long is a **{N}** for {F} MHz, in feet?",
-   "sets": [
-    {
-     "N": "half-wave dipole",
-     "F": 7.2,
-     "K": 468,
-     "ans": 65,
-     "s": 32.5
-    },
-    {
-     "N": "quarter-wave vertical",
-     "F": 14.2,
-     "K": 234,
-     "ans": 16.48,
-     "s": 32.96
-    },
-    {
-     "N": "half-wave dipole",
-     "F": 21.3,
-     "K": 468,
-     "ans": 21.97,
-     "s": 10.99
-    }
-   ],
-   "calc": "K/F",
    "unit": "feet",
+   "vary": {
+    "N,K,O": [
+     [
+      "half-wave dipole",
+      468,
+      234
+     ],
+     [
+      "quarter-wave vertical",
+      234,
+      468
+     ]
+    ],
+    "F": [
+     1.9,
+     3.6,
+     3.9,
+     7.1,
+     7.2,
+     10.12,
+     14.2,
+     18.1,
+     21.3,
+     24.9,
+     28.4,
+     50.1
+    ]
+   },
+   "make": {
+    "s": "O/F"
+   },
+   "calc": "K/F",
    "hints": [
     "468 for a half wave. 234 for a quarter wave.",
     "||{{K}|{F}}"
    ],
-   "after": "Pick the right number, then divide.",
    "slips": [
     [
      "s",
      "You used the number for the other antenna."
     ]
-   ]
+   ],
+   "after": "Pick the right number, then divide."
   }
  ]
 }

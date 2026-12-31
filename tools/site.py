@@ -11,7 +11,7 @@ Usage (run from the repo root):
 Never hand-edit exams/<exam>/site/index.html: edit app/template.html (shared) or exam.json (per exam), then build.
 Never change an exam's "ls" key once it is live, or saved progress is lost.
 """
-import glob, json, math, os, re, shutil, sys
+import glob, itertools, json, math, os, random, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REQUIRED = ["title", "name", "tagline", "heading", "element", "source", "letter", "ex", "pass", "ls", "callSize", "callWidth"]
@@ -422,18 +422,98 @@ def course_scenes(exam):
     return ["scenes.js", "scenes-kit.js", "scenes-units.js"] + ([own] if os.path.exists(os.path.join(ROOT, "app", "course", own)) else [])
 
 
+SETS = 14  # how many sets of numbers a practice problem gets; the page shuffles them
+
+
+def value(expr, v):
+    return eval(expr, {"__builtins__": {}}, {**CALC, **v})  # our own committed files, numbers and CALC only
+
+
+def neat(x, sig=10):
+    """No float dust: 0.30000000000000004 -> 0.3. Whole numbers stay whole, whatever their length."""
+    if not isinstance(x, (int, float)):
+        return x
+    if abs(x - round(x)) < 1e-9 * max(1, abs(x)):
+        return round(x)
+    return float(f"{x:.{sig}g}")
+
+
+def clash(s, v):
+    """The first two numbers the page could mix up: the right answer, a halfway value and a usual slip must all be told apart,
+    or somebody who did the first step right is told they made a mistake (or the other way around)."""
+    tol = s.get("tol", 0.02)
+    marks = [("ans", tol)] + [(k, min(tol, 0.02)) for k, _ in s.get("steps", []) + s.get("slips", [])]
+    for i, (a, ta) in enumerate(marks):
+        for b, tb in marks[i + 1:]:
+            if abs(v[a] - v[b]) <= abs(v[a]) * ta + abs(v[b]) * tb:
+                return a, b
+    return None
+
+
+def expand(s):
+    """A practice problem with its sets of numbers worked out. `vary` lists the values each number can take ("A,B" for pairs that
+    belong together), `make` works out the others (givens, halfway values, slips), `calc` the answer. Sets where two of those
+    can't be told apart, or the answer is one of the numbers in the question, are left out. `first` is always the first set."""
+    if "vary" not in s:
+        return s
+    keys = list(s["vary"])
+    shown = [k for k in re.findall(r"\{(\w+)\}", s["q"])]
+
+    def one(picked):
+        v = {}
+        for k, x in zip(keys, picked):
+            v.update(zip(k.split(","), x) if "," in k else [(k, x)])
+        for k, e in s.get("make", {}).items():
+            v[k] = neat(value(e, v))
+        v["ans"] = neat(value(s["calc"], v), s.get("sig", 4))
+        return v
+
+    combos = list(itertools.product(*s["vary"].values()))
+    random.Random(s["q"]).shuffle(combos)
+    good = []
+    for c in combos:
+        v = one(c)
+        if ("need" not in s or value(s["need"], v)) and not clash(s, v) and not any(
+                isinstance(v[k], (int, float)) and abs(v[k] - v["ans"]) <= abs(v["ans"]) * s.get("tol", 0.02) for k in shown):
+            good.append(v)
+    out, seen = [], set()
+    if "first" in s:
+        out.append(one(s["first"]))
+        seen.add(out[0]["ans"])
+    for v in good:  # different answers first, then whatever is left
+        if v["ans"] not in seen:
+            seen.add(v["ans"])
+            out.append(v)
+    out += [v for v in good if v not in out]
+    return {k: x for k, x in s.items() if k not in ("vary", "make", "need", "first", "sig", "for", "calc")} | {"sets": out[:SETS]}
+
+
+def practice(exam):
+    """courses/<exam>/_practice.json with its sets worked out: {problem id: problem}. One entry can point at a lesson's own problem."""
+    path = os.path.join(ROOT, "courses", exam, "_practice.json")
+    out = {}
+    for pid, s in (load(path) if os.path.exists(path) else {}).items():
+        if "lesson" in s:
+            own = [x for x in load(os.path.join(ROOT, "courses", exam, s["lesson"] + ".json"))["steps"] if x["t"] == "solve"][s.get("n", 0)]
+            s = {**own, "for": s["for"]}
+        out[pid] = s
+    return out
+
+
 def check_solve(at, s):
-    """A practice problem's answers (`calc` run on each set's numbers), its slips, and every {name} it prints."""
+    """A practice problem's sets: every answer, no two numbers that could be mixed up, and every {name} it prints."""
     bad = []
-    for v in s["sets"]:
-        got = eval(s["calc"], {"__builtins__": {}}, {**CALC, **v})  # our own committed files, numbers and CALC only
-        if abs(got - v["ans"]) > abs(got) * 0.006:
+    full = expand(s)
+    if len(full["sets"]) < 6:
+        bad.append(f"{at}: only {len(full['sets'])} sets of numbers; give 'vary' more to pick from")
+    for v in full["sets"]:
+        got = value(s["calc"], v)
+        if abs(got - v["ans"]) > abs(got) * min(0.006, s.get("tol", 1)):
             bad.append(f"{at}: {s['calc']} = {got:g}, but the answer says {v['ans']}")
-        for t in [s["q"], s["after"], *s["hints"], *[x[1] for x in s.get("slips", [])]]:
+        for t in [s["q"], s["after"], *s["hints"], *[x[1] for x in s.get("slips", []) + s.get("steps", [])]]:
             bad += [f"{at}: no number for {{{k}}}" for k in re.findall(r"(?<![\^_√])\{(\w+)\}", t) if k not in v]
-        for k, _ in s.get("slips", []):
-            if k not in v or abs(v[k] - v["ans"]) <= abs(v["ans"]) * s.get("tol", 0.02):
-                bad.append(f"{at}: slip '{k}' is missing or as good as right")
+        if clash(s, v):
+            bad.append(f"{at}: '{clash(s, v)[0]}' and '{clash(s, v)[1]}' are too close to tell apart in {v}")
     return bad
 
 
@@ -464,6 +544,13 @@ def check_course(exam, BY):
     names = re.findall(r"^SCENES\.([a-z0-9]+)=", code, re.M)
     scenes = set(names)
     bad += [f"course: scene '{n}' is defined twice" for n in sorted(scenes) if names.count(n) > 1]
+    drills, taken = practice(exam), {}
+    for pid, s in drills.items():
+        bad += check_solve(f"practice {pid}", s)
+        for q in s["for"]:
+            if q not in BY or q in taken:
+                bad.append(f"practice {pid}: {q} is not in the pool, or {taken.get(q)} has it too")
+            taken[q] = pid
     for p in sorted(glob.glob(os.path.join(d, "*.json"))):
         lid = os.path.basename(p)[:-5]
         if lid.startswith("_"):
@@ -482,6 +569,8 @@ def check_course(exam, BY):
                 bad.append(f"course {lid}: '{s['q'][:40]}' has no right answer")
             if s["t"] == "solve":
                 bad += check_solve(f"course {lid}, {s['h']}", s)
+            if s.get("more") and s["more"] not in drills:
+                bad.append(f"course {lid}: no practice problem '{s['more']}'")
             if s["t"] not in ("say", "play", "ask", "pool", "work", "solve"):
                 bad.append(f"course {lid}: no step type '{s['t']}'")
     return bad
@@ -535,10 +624,17 @@ def build(exam):
         for l in (l for u in cmap["units"] for l in u["lessons"]):
             p = os.path.join(csrc, l["id"] + ".json")
             if os.path.exists(p):
-                shutil.copy(p, os.path.join(cout, l["id"] + ".json"))
+                doc = load(p)
+                doc["steps"] = [expand(x) if x["t"] == "solve" else x for x in doc["steps"]]
+                with open(os.path.join(cout, l["id"] + ".json"), "w", encoding="utf-8") as f:
+                    json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
                 l.update(built=True, minutes=load(p)["minutes"])
         with open(os.path.join(cout, "_course.json"), "w", encoding="utf-8") as f:
             json.dump(cmap, f, ensure_ascii=False, indent=1)
+        drills = practice(exam)  # practice with new numbers, offered after the exam questions it belongs to
+        with open(os.path.join(cout, "_practice.json"), "w", encoding="utf-8") as f:
+            json.dump({"by": {q: pid for pid, x in drills.items() for q in x["for"]}, "sets": {pid: expand(x) for pid, x in drills.items()}},
+                      f, ensure_ascii=False, separators=(",", ":"))
     print(f"Built exams/{exam}/site/index.html; {len(fams)} family page(s), {len(refs)} reference page(s) published.")
     return not problems
 

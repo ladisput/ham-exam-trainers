@@ -92,38 +92,50 @@
    "t": "solve",
    "h": "Your turn",
    "q": "A {A} microfarad and a {B} microfarad capacitor are in **series**. What is the total?",
-   "sets": [
-    {
-     "A": 30,
-     "B": 60,
-     "ans": 20,
-     "s": 90
-    },
-    {
-     "A": 10,
-     "B": 40,
-     "ans": 8,
-     "s": 50
-    },
-    {
-     "A": 20,
-     "B": 80,
-     "ans": 16,
-     "s": 100
-    }
-   ],
-   "calc": "A*B/(A+B)",
    "unit": "microfarads",
+   "vary": {
+    "A": [
+     5,
+     10,
+     15,
+     20,
+     30,
+     47
+    ],
+    "B": [
+     22,
+     40,
+     60,
+     80,
+     100,
+     220
+    ]
+   },
+   "make": {
+    "s": "A+B",
+    "t": "A*B"
+   },
+   "calc": "A*B/(A+B)",
    "hints": [
     "Capacitors in series shrink. Use product over sum.",
     "||{{A} × {B}|{A} + {B}}"
    ],
-   "after": "Less than the smaller one.",
+   "steps": [
+    [
+     "t",
+     "That's the top. Now divide by {A} + {B}."
+    ]
+   ],
    "slips": [
     [
      "s",
      "Adding is for capacitors in parallel. In series they shrink."
     ]
+   ],
+   "after": "Less than the smaller one.",
+   "first": [
+    30,
+    60
    ]
   },
   {

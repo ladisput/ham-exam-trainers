@@ -67,39 +67,54 @@
    "t": "solve",
    "h": "Your turn",
    "q": "What is {A} ohms in parallel with {B} ohms?",
-   "sets": [
-    {
-     "A": 30,
-     "B": 60,
-     "ans": 20,
-     "s": 90
-    },
-    {
-     "A": 100,
-     "B": 100,
-     "ans": 50,
-     "s": 200
-    },
-    {
-     "A": 75,
-     "B": 150,
-     "ans": 50,
-     "s": 225
-    }
-   ],
-   "calc": "A*B/(A+B)",
    "unit": "ohms",
+   "vary": {
+    "A": [
+     10,
+     20,
+     30,
+     47,
+     75,
+     100,
+     150,
+     220
+    ],
+    "B": [
+     60,
+     100,
+     150,
+     200,
+     300,
+     330,
+     470
+    ]
+   },
+   "make": {
+    "s": "A+B",
+    "t": "A*B"
+   },
+   "calc": "A*B/(A+B)",
    "hints": [
     "Multiply on top, add on the bottom.",
     "||{{A} × {B}|{A} + {B}}",
     "On the calculator, put parentheses around the sum."
    ],
-   "after": "Smaller than the smaller one, as it should be.",
+   "steps": [
+    [
+     "t",
+     "That's the top. Now divide by {A} + {B}."
+    ]
+   ],
    "slips": [
     [
      "s",
      "That's the total in series. Side by side, it has to be smaller than either one."
     ]
+   ],
+   "after": "Smaller than the smaller one, as it should be.",
+   "first": [
+    30,
+    60
    ]
   },
   {

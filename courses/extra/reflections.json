@@ -30,28 +30,38 @@
    "t": "solve",
    "h": "Your turn",
    "q": "The wattmeter reads {f} watts forward and {r} watts reflected. How much goes into the load?",
-   "sets": [
-    {
-     "f": 100,
-     "r": 10,
-     "ans": 90,
-     "s": 110
-    },
-    {
-     "f": 1200,
-     "r": 150,
-     "ans": 1050,
-     "s": 1350
-    },
-    {
-     "f": 50,
-     "r": 4,
-     "ans": 46,
-     "s": 54
-    }
-   ],
-   "calc": "f-r",
    "unit": "watts",
+   "vary": {
+    "f": [
+     25,
+     40,
+     50,
+     80,
+     100,
+     150,
+     200,
+     400,
+     750,
+     1200,
+     1500
+    ],
+    "r": [
+     2,
+     4,
+     5,
+     10,
+     15,
+     20,
+     30,
+     60,
+     150
+    ]
+   },
+   "make": {
+    "s": "f+r"
+   },
+   "calc": "f-r",
+   "need": "r<=f*0.3 and r>=f*0.03",
    "hints": [
     "What came back can’t be in the load.",
     "||{f} − {r}"
@@ -62,7 +72,11 @@
      "The reflected part came back. Take it away."
     ]
    ],
-   "after": "Forward minus reflected."
+   "after": "Forward minus reflected.",
+   "first": [
+    100,
+    10
+   ]
   }
  ]
 }

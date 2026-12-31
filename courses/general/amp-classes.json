@@ -72,37 +72,72 @@
    "t": "solve",
    "h": "Your turn",
    "q": "An amplifier draws {V} volts at {I} amps and puts out {P} watts of RF. What is its efficiency, in percent?",
-   "sets": [
-    {
-     "V": 50,
-     "I": 20,
-     "P": 600,
-     "ans": 60,
-     "s": 167
-    },
-    {
-     "V": 13.8,
-     "I": 20,
-     "P": 100,
-     "ans": 36.2,
-     "s": 276
-    },
-    {
-     "V": 2500,
-     "I": 0.6,
-     "P": 900,
-     "ans": 60,
-     "s": 167
-    }
-   ],
-   "calc": "P/(V*I)*100",
    "unit": "percent",
+   "vary": {
+    "V": [
+     13.8,
+     28,
+     48,
+     50,
+     2000,
+     2500,
+     3000
+    ],
+    "I": [
+     0.5,
+     0.6,
+     0.8,
+     5,
+     10,
+     20,
+     25
+    ],
+    "P": [
+     50,
+     100,
+     150,
+     300,
+     500,
+     600,
+     900,
+     1000,
+     1200
+    ]
+   },
+   "make": {
+    "w": "V*I",
+    "f": "P/(V*I)",
+    "u": "V*I/P*100"
+   },
+   "calc": "P/(V*I)*100",
+   "need": "0.3<=P/(V*I)<=0.8",
    "hints": [
     "First find the DC power going in: volts times amps.",
     "||{P} ÷ ({V} × {I})",
     "Multiply by 100 to get percent."
    ],
-   "after": "Out over in, times 100."
+   "steps": [
+    [
+     "w",
+     "That's the DC power going in. Now divide {P} by it."
+    ],
+    [
+     "f",
+     "Right, as a fraction. Times 100 for percent."
+    ]
+   ],
+   "slips": [
+    [
+     "u",
+     "Upside down. An amplifier can't put out more than it takes in."
+    ]
+   ],
+   "after": "Out over in, times 100.",
+   "first": [
+    50,
+    20,
+    600
+   ]
   }
  ]
 }

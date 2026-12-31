@@ -43,27 +43,31 @@
    "t": "solve",
    "h": "Your turn",
    "q": "The line has {z} ohms. The load has a resistance of {r} ohms. Which resistance circle is it on?",
-   "sets": [
-    {
-     "z": 50,
-     "r": 150,
-     "ans": 3,
-     "s": 7500
-    },
-    {
-     "z": 75,
-     "r": 30,
-     "ans": 0.4,
-     "s": 2.5
-    },
-    {
-     "z": 300,
-     "r": 450,
-     "ans": 1.5,
-     "s": 0.667
-    }
-   ],
+   "vary": {
+    "z": [
+     50,
+     75,
+     300,
+     450
+    ],
+    "r": [
+     10,
+     15,
+     25,
+     30,
+     60,
+     100,
+     150,
+     200,
+     225,
+     600
+    ]
+   },
+   "make": {
+    "s": "z/r"
+   },
    "calc": "r/z",
+   "need": "0.1<=r/z<=10",
    "hints": [
     "The load compared to the line.",
     "||{{r}|{z}}"
@@ -74,7 +78,11 @@
      "Divide the load by the line, not the other way around."
     ]
    ],
-   "after": "Load over line."
+   "after": "Load over line.",
+   "first": [
+    50,
+    150
+   ]
   }
  ]
 }

@@ -49,37 +49,48 @@
    "t": "solve",
    "h": "How hot will it get?",
    "q": "{A} volts go in, {B} volts come out, and the load draws {I} amps. How much power turns to heat, in watts?",
-   "sets": [
-    {
-     "A": 18,
-     "B": 12,
-     "I": 3,
-     "ans": 18,
-     "s": 54,
-     "n": 36
-    },
-    {
-     "A": 13.8,
-     "B": 5,
-     "I": 2,
-     "ans": 17.6,
-     "s": 27.6,
-     "n": 10
-    },
-    {
-     "A": 25,
-     "B": 12,
-     "I": 1.5,
-     "ans": 19.5,
-     "s": 37.5,
-     "n": 18
-    }
-   ],
-   "calc": "(A-B)*I",
    "unit": "watts",
+   "vary": {
+    "A": [
+     13.8,
+     15,
+     16,
+     18,
+     20,
+     24,
+     25,
+     28
+    ],
+    "B": [
+     5,
+     8,
+     9,
+     12
+    ],
+    "I": [
+     0.5,
+     1.5,
+     2,
+     2.5,
+     3,
+     4
+    ]
+   },
+   "make": {
+    "s": "A*I",
+    "n": "B*I",
+    "d": "A-B"
+   },
+   "calc": "(A-B)*I",
    "hints": [
     "How many volts get lost on the way?",
     "||({A} − {B}) × {I}"
+   ],
+   "steps": [
+    [
+     "d",
+     "That’s how many volts get lost. Now times {I} amps."
+    ]
    ],
    "slips": [
     [
@@ -91,7 +102,12 @@
      "That’s the power the load gets."
     ]
    ],
-   "after": "Difference times current."
+   "after": "Difference times current.",
+   "first": [
+    18,
+    12,
+    3
+   ]
   },
   {
    "t": "pool",

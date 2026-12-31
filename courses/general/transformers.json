@@ -39,41 +39,59 @@
    "t": "solve",
    "h": "Your turn",
    "q": "A transformer has {P} turns on the primary and {S} on the secondary. You put in {V} volts AC. What comes out?",
-   "sets": [
-    {
-     "P": 400,
-     "S": 100,
-     "V": 120,
-     "ans": 30,
-     "s": 480
-    },
-    {
-     "P": 200,
-     "S": 1000,
-     "V": 24,
-     "ans": 120,
-     "s": 4.8
-    },
-    {
-     "P": 600,
-     "S": 60,
-     "V": 120,
-     "ans": 12,
-     "s": 1200
-    }
-   ],
-   "calc": "V*S/P",
    "unit": "volts",
+   "vary": {
+    "P": [
+     100,
+     200,
+     300,
+     400,
+     500,
+     600,
+     1200
+    ],
+    "S": [
+     50,
+     60,
+     100,
+     150,
+     1000,
+     1500
+    ],
+    "V": [
+     12,
+     24,
+     120,
+     240
+    ]
+   },
+   "make": {
+    "s": "V*P/S",
+    "r": "S/P"
+   },
+   "calc": "V*S/P",
+   "need": "1<=V*S/P<=3000",
    "hints": [
     "Find the ratio of the turns first.",
     "||{{S}|{P}} × {V}"
    ],
-   "after": "More turns, more volts. Fewer turns, fewer volts.",
+   "steps": [
+    [
+     "r",
+     "That's the ratio of the turns. Now multiply by {V}."
+    ]
+   ],
    "slips": [
     [
      "s",
      "You turned the ratio around. Divide the secondary turns by the primary turns."
     ]
+   ],
+   "after": "More turns, more volts. Fewer turns, fewer volts.",
+   "first": [
+    400,
+    100,
+    120
    ]
   },
   {

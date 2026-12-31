@@ -39,32 +39,37 @@
    "t": "solve",
    "h": "Your turn",
    "q": "R1 is {A} ohms and RF is {B} kilohms. What’s the absolute voltage gain?",
-   "sets": [
-    {
-     "A": 2000,
-     "B": 50,
-     "ans": 25,
-     "s": 0.025,
-     "n": 0.04
-    },
-    {
-     "A": 1500,
-     "B": 33,
-     "ans": 22,
-     "s": 0.022,
-     "n": 0.045
-    },
-    {
-     "A": 4700,
-     "B": 47,
-     "ans": 10,
-     "s": 0.01,
-     "n": 0.1
-    }
-   ],
-   "calc": "B*1000/A",
    "unit": "",
    "tol": 0.01,
+   "vary": {
+    "A": [
+     220,
+     470,
+     1000,
+     1500,
+     1800,
+     2000,
+     2200,
+     3300,
+     4700,
+     10000
+    ],
+    "B": [
+     10,
+     22,
+     33,
+     47,
+     50,
+     68,
+     100
+    ]
+   },
+   "make": {
+    "s": "B/A",
+    "n": "A/(B*1000)"
+   },
+   "calc": "B*1000/A",
+   "need": "2<=B*1000/A<=150",
    "hints": [
     "Put both in ohms first. 1 kilohm is 1,000 ohms.",
     "||{{B} × 1,000|{A}}"
@@ -79,7 +84,11 @@
      "Upside down. RF goes on top."
     ]
    ],
-   "after": "RF over R1. “Absolute” just means: leave out the minus sign."
+   "after": "RF over R1. “Absolute” just means: leave out the minus sign.",
+   "first": [
+    2000,
+    50
+   ]
   },
   {
    "t": "pool",

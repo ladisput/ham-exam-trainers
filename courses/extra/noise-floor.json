@@ -66,50 +66,73 @@
    "t": "solve",
    "h": "Your turn",
    "q": "You widen the filter from {a} Hz to {b} Hz. By how many decibels does the noise floor rise?",
-   "sets": [
-    {
-     "a": 250,
-     "t": 1,
-     "w": 0,
-     "b": 2500,
-     "ans": 10,
-     "s": 2250
-    },
-    {
-     "a": 500,
-     "t": 0,
-     "w": 2,
-     "b": 2000,
-     "ans": 6,
-     "s": 4
-    },
-    {
-     "a": 50,
-     "b": 2000,
-     "t": 1,
-     "w": 2,
-     "ans": 16,
-     "s": 40
-    },
-    {
-     "a": 100,
-     "t": 1,
-     "w": 1,
-     "b": 2000,
-     "ans": 13,
-     "s": 20
-    }
-   ],
-   "calc": "10*t+3*w",
    "unit": "dB",
+   "vary": {
+    "a": [
+     25,
+     50,
+     100,
+     200,
+     250,
+     300,
+     500
+    ],
+    "t,w": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ]
+   },
+   "make": {
+    "b": "a*10**t*2**w",
+    "r": "10**t*2**w",
+    "s": "b-a"
+   },
+   "calc": "10*t+3*w",
+   "need": "b<=6000",
    "hints": [
     "How many times wider is it? Split that into tens and twos.",
     "10 dB for each 10, 3 dB for each 2. Add them."
    ],
+   "steps": [
+    [
+     "r",
+     "That’s how many times wider. Now split it into tens and twos."
+    ]
+   ],
    "slips": [
     [
      "s",
-     "That’s not decibels yet. Split the ratio into tens and twos."
+     "That’s how many hertz you added. Divide instead: how many times wider is it?"
     ]
    ],
    "after": "Split into tens and twos, then add."

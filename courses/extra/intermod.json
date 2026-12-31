@@ -46,28 +46,33 @@
    "t": "solve",
    "h": "Your turn",
    "q": "Two signals: A is {a} kHz above the band edge, B is {b} kHz above it. Where’s the product 2A − B, in kHz above the edge?",
-   "sets": [
-    {
-     "a": 20,
-     "b": 35,
-     "ans": 5,
-     "s": 50
-    },
-    {
-     "a": 30,
-     "b": 22,
-     "ans": 38,
-     "s": 14
-    },
-    {
-     "a": 50,
-     "b": 80,
-     "ans": 20,
-     "s": 110
-    }
-   ],
-   "calc": "2*a-b",
    "unit": "kHz",
+   "vary": {
+    "a": [
+     15,
+     20,
+     25,
+     30,
+     40,
+     50,
+     60,
+     90
+    ],
+    "b": [
+     22,
+     35,
+     45,
+     55,
+     70,
+     80,
+     110
+    ]
+   },
+   "make": {
+    "s": "2*b-a"
+   },
+   "calc": "2*a-b",
+   "need": "2*a-b>0 and a!=b",
    "hints": [
     "It’s as far below A as B is above it.",
     "||2 × {a} − {b}"
@@ -78,7 +83,11 @@
      "That’s the other one, 2B − A."
     ]
    ],
-   "after": "A mirror image: A sits in the middle."
+   "after": "A mirror image: A sits in the middle.",
+   "first": [
+    20,
+    35
+   ]
   }
  ]
 }

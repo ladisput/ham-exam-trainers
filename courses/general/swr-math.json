@@ -59,35 +59,43 @@
    "t": "solve",
    "h": "Your turn",
    "q": "A 50 ohm line feeds an antenna of {Z} ohms. The SWR is how much to 1?",
-   "sets": [
-    {
-     "Z": 150,
-     "ans": 3,
-     "s": 0.333
-    },
-    {
-     "Z": 25,
-     "ans": 2,
-     "s": 0.5
-    },
-    {
-     "Z": 300,
-     "ans": 6,
-     "s": 0.167
-    }
-   ],
-   "calc": "max(Z,50)/min(Z,50)",
    "unit": "to 1",
+   "vary": {
+    "Z": [
+     5,
+     10,
+     12.5,
+     20,
+     25,
+     75,
+     100,
+     125,
+     150,
+     175,
+     200,
+     250,
+     300,
+     400,
+     500
+    ]
+   },
+   "make": {
+    "s": "min(Z,50)/max(Z,50)"
+   },
+   "calc": "max(Z,50)/min(Z,50)",
    "hints": [
     "Which is bigger, {Z} or 50?",
     "Divide the bigger one by the smaller one."
    ],
-   "after": "Bigger divided by smaller.",
    "slips": [
     [
      "s",
      "Upside down. SWR is always 1 or more."
     ]
+   ],
+   "after": "Bigger divided by smaller.",
+   "first": [
+    150
    ]
   }
  ]

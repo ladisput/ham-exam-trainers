@@ -14,7 +14,8 @@ with socket.socket() as k: k.bind(('',0));PORT=k.getsockname()[1]  # its own por
 U=f'http://localhost:{PORT}/{EXAM}/'
 MOVES=json.load(open(ROOT+'/tools/course_moves.json'))
 MAP=json.load(open(f'{ROOT}/courses/{EXAM}/_course.json'))
-load=lambda l:json.load(open(f'{ROOT}/courses/{EXAM}/{l}.json'))
+load=lambda l:json.load(open(f'{ROOT}/web/{EXAM}/courses/{l}.json'))  # as built: the practice problems have their sets of numbers
+PRAC=load('_practice');tried=set()
 built=lambda l:os.path.exists(f'{ROOT}/courses/{EXAM}/{l}.json')
 O=f'{ROOT}/shots/course/{EXAM}';os.makedirs(O,exist_ok=True)
 RESUME={'technician':'radio-wave','general':'day-night','extra':'other-countries'}[EXAM]  # this lesson is left and resumed
@@ -78,23 +79,42 @@ async def solve(g,st,l,d):
         bx=await (await g.query_selector('.ptt')).bounding_box();await g.mouse.move(bx['x']+70,bx['y']+70);await g.mouse.down();await g.wait_for_timeout(900);await g.mouse.up()
       elif ':' in m: k,v=m.split(':');await setr(g,k,v)
       else: k,v=m.split('=');await tap(f'[data-k={k}][data-v="{v}"]')
-async def practice(g,st):  # a slip, every hint, then the right answer, for every set of numbers
+async def practice(g,st,at='.cstep',rounds=3):  # every halfway value, slip and hint, then the right answer; a few sets of numbers
   async def enter(v,tap=False):  # Enter key for the tries, the button for the right answer once the page has stopped scrolling
     await g.keyboard.press('Escape')
-    for c in f'{v:.8f}'.rstrip('0').rstrip('.'): await g.keyboard.press(c)
-    if tap: await g.wait_for_timeout(450);await g.click('.cgive')
+    for c in f'{v:.10f}'.rstrip('0').rstrip('.'): await g.keyboard.press(c)
+    if tap: await g.wait_for_timeout(450);await g.click(at+' .cgive')
     else: await g.keyboard.press('Enter')
-  for i,q in enumerate(st['sets']):
-    for k,m in st.get('slips',[]):
-      await enter(q[k])
-      if m[:12] not in await g.inner_text('.cafter'): note('slip not caught',st['h'],k,q,await g.inner_text('.cx1'),await g.inner_text('.cafter'))
-    await enter(q['ans']*1.5)
-    if 'Not yet' not in await g.inner_text('.cafter'): note('wrong answer accepted',st['h'])
-    for _ in st['hints']: await g.click('.chint1')
-    if '{' in await g.inner_text('.cstep'): note('unfilled number',st['h'],await g.inner_text('.cstep'))
+  said=lambda:g.inner_text(at+' .ccalc ~ .cafter');now=lambda:g.get_attribute(at+' [data-set]','data-set');seen=set()
+  before=await now();await g.click(at+' .cnew')
+  if await now()==before: note('Different numbers changed nothing',st['q'])
+  for i in range(rounds):
+    n=await now();q=st['sets'][int(n)]
+    if n in seen: note('same numbers twice',st['q'])
+    seen.add(n)
+    for kind,start in (('steps','Good so far.'),('slips','Not yet.')):
+      for k,m in st.get(kind,[]):
+        if abs(q[k])<1e-6 or abs(q[k])>1e11: continue
+        await enter(q[k]);t=await said();m=re.sub(r'\*\*','',m).split('{')[0][:25]
+        if not t.startswith(start) or m not in t: note(kind,'not caught',st['q'],k,q,await g.inner_text(at+' .cx1'),t)
+    await enter(q['ans']*1.7)
+    if 'Not yet' not in await said() and 'Good so far' not in await said(): note('wrong answer accepted',st['q'],q)
+    for _ in st['hints']: await g.click(at+' .chint1')
+    if '{' in await g.inner_text('.cstep'): note('unfilled number',st['q'],await g.inner_text('.cstep'))
     await enter(q['ans'],True)
-    if 'Not yet' in await g.inner_text('.cafter'): note('right answer refused',st['h'],q)
-    if len(st['sets'])>1 and i<len(st['sets'])-1: await g.wait_for_timeout(450);await g.click('.cmore')
+    if not await g.query_selector(at+' .ccalc ~ .cafter .cmore'): note('right answer refused',st['q'],q)
+    elif i<rounds-1: await g.wait_for_timeout(450);await g.click(at+' .ccalc ~ .cafter .cmore')
+async def extra(g,l,n):  # the offer under an answered question; each problem is played once per run
+  b=await g.query_selector('.ctry')
+  if not b: return
+  who=await g.query_selector('.ctag.ex span');asked=await g.inner_text('.q')
+  pid=PRAC['by'].get(await who.inner_text()) if who else next(s['more'] for s in load(l)['steps'] if s.get('more') and s['q']==asked)
+  if pid in tried: return
+  tried.add(pid);await g.wait_for_timeout(450);await b.click();await g.wait_for_selector('.cextra .ccalc');await g.wait_for_timeout(200)
+  if (y:=await g.evaluate("document.querySelector('.cextra h2').getBoundingClientRect().top"))<50 or y>SIZE[1]*.6: note('practice opened out of sight',l,pid,y)
+  await g.screenshot(path=f'{O}/{l}-extra-{pid}-0.png')
+  await practice(g,PRAC['sets'][pid],'.cextra',2);await ov(g,f'{l} {pid}');await g.wait_for_timeout(300);await g.screenshot(path=f'{O}/{l}-extra-{pid}-1.png',full_page=True)
+  if await g.inner_text('.cnext')!='Continue': note('Continue is gone after extra practice',l,pid)
 async def ov(g,tag):
   w=await g.evaluate('document.documentElement.scrollWidth')
   if w>SIZE[0]: note('page is too wide',tag,w,await g.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&!e.closest('svg')).slice(0,4).map(e=>e.tagName+'.'+e.className+' '+e.textContent.slice(0,40)).join(' | ')"))
@@ -127,6 +147,7 @@ async def lesson(g,l,pool):
           if (await g.get_attribute('.cprog','aria-valuenow'))=='0': note('did not resume where it left off')
           continue
       else: await g.click('.opt')
+      await extra(g,l,n)
     await ov(g,f'{l} {n}');await g.click('.cnext')
   await g.screenshot(path=f'{O}/{l}-end.png');print(l,n,'screens',flush=True)
 async def unit(b,u,L,check,pool,dark,first):
@@ -173,5 +194,6 @@ async def main():
         async with gate: await unit(b,u,L,check,pool,dark,k==0 and not only)
       await asyncio.gather(*[go(k,*j) for k,j in enumerate(jobs)])
   finally: srv.kill()
+  if not sys.argv[2:] and (left:=set(PRAC['by'].values())-tried): note('never offered',*sorted(left))
   print('PASS' if not bad else f'{len(bad)} problem(s)');sys.exit(1 if bad else 0)
 asyncio.run(main())

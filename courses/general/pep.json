@@ -86,37 +86,49 @@
    "t": "solve",
    "h": "Your turn",
    "q": "You see {V} volts **peak-to-peak** across 50 ohms. What is the PEP?",
-   "sets": [
-    {
-     "V": 100,
-     "ans": 25,
-     "a": 50,
-     "b": 200,
-     "c": 100
-    },
-    {
-     "V": 300,
-     "ans": 225,
-     "a": 450,
-     "b": 1800,
-     "c": 900
-    },
-    {
-     "V": 400,
-     "ans": 400,
-     "a": 800,
-     "b": 3200,
-     "c": 1600
-    }
-   ],
-   "calc": "(V/2)**2/2/50",
    "unit": "watts",
+   "vary": {
+    "V": [
+     60,
+     80,
+     120,
+     150,
+     180,
+     200,
+     240,
+     250,
+     300,
+     350,
+     400,
+     450,
+     500,
+     600,
+     632
+    ]
+   },
+   "make": {
+    "h": "V/2",
+    "r": "V/2*0.70711",
+    "a": "(V/2)**2/50",
+    "b": "V**2/50",
+    "c": "(V*0.70711)**2/50"
+   },
+   "calc": "(V/2)**2/2/50",
    "hints": [
     "Half of peak-to-peak is the peak.",
     "Multiply the peak by 0.707 to get RMS.",
     "Square the RMS voltage, then divide by 50."
    ],
-   "after": "Half, then 0.707, then square and divide.",
+   "steps": [
+    [
+     "h",
+     "Half of {V} is the peak. Now multiply by 0.707 to get RMS."
+    ],
+    [
+     "r",
+     "That's the RMS voltage. Now square it and divide by 50."
+    ]
+   ],
    "slips": [
     [
      "a",
@@ -130,6 +142,10 @@
      "c",
      "You turned peak-to-peak into RMS without taking half first."
     ]
+   ],
+   "after": "Half, then 0.707, then square and divide.",
+   "first": [
+    300
    ]
   },
   {
@@ -155,39 +171,47 @@
    "t": "solve",
    "h": "Your turn",
    "q": "A {R} ohm load is using {P} watts. What is the RMS voltage?",
-   "sets": [
-    {
-     "R": 50,
-     "P": 200,
-     "ans": 100,
-     "s": 10000
-    },
-    {
-     "R": 50,
-     "P": 800,
-     "ans": 200,
-     "s": 40000
-    },
-    {
-     "R": 50,
-     "P": 1000,
-     "ans": 223.6,
-     "s": 50000
-    }
-   ],
-   "calc": "sqrt(P*R)",
    "unit": "volts",
+   "vary": {
+    "R": [
+     50
+    ],
+    "P": [
+     2,
+     5,
+     10,
+     25,
+     50,
+     100,
+     200,
+     300,
+     400,
+     500,
+     800,
+     1000,
+     1200,
+     1500
+    ]
+   },
+   "make": {
+    "s": "P*R"
+   },
+   "calc": "sqrt(P*R)",
    "hints": [
     "||E = √{P × R}",
     "Multiply first: {P} × {R}.",
     "Then press √ in front of it. Use parentheses."
    ],
-   "after": "Multiply, then take the square root.",
-   "slips": [
+   "steps": [
     [
      "s",
      "You're almost there. Now take the square root of that."
     ]
+   ],
+   "after": "Multiply, then take the square root.",
+   "first": [
+    50,
+    200
    ]
   },
   {

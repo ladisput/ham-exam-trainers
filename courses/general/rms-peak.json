@@ -91,36 +91,43 @@
    "t": "solve",
    "h": "Your turn",
    "q": "A sine wave measures {V} volts RMS. What is it **peak-to-peak**?",
-   "sets": [
-    {
-     "V": 10,
-     "ans": 28.28,
-     "s": 14.14
-    },
-    {
-     "V": 50,
-     "ans": 141.4,
-     "s": 70.7
-    },
-    {
-     "V": 240,
-     "ans": 678.8,
-     "s": 339.4
-    }
-   ],
-   "calc": "V*sqrt(2)*2",
    "unit": "volts",
+   "vary": {
+    "V": [
+     10,
+     12,
+     24,
+     50,
+     60,
+     100,
+     110,
+     120,
+     208,
+     220,
+     240,
+     400,
+     5,
+     30
+    ]
+   },
+   "make": {
+    "s": "V*sqrt(2)"
+   },
+   "calc": "V*sqrt(2)*2",
    "hints": [
     "Go to the peak first.",
     "||peak = {V} × 1.414",
     "Then double it, to cover the bottom half too."
    ],
-   "after": "First 1.414, then 2.",
-   "slips": [
+   "steps": [
     [
      "s",
      "That's the peak. Peak-to-peak is twice as much."
     ]
+   ],
+   "after": "First 1.414, then 2.",
+   "first": [
+    10
    ]
   }
  ]

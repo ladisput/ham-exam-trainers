@@ -81,36 +81,42 @@
    "t": "solve",
    "h": "Your turn",
    "q": "What turns ratio matches {Z} ohms to 50 ohms? Answer with the first number: something to 1.",
-   "sets": [
-    {
-     "Z": 450,
-     "ans": 3,
-     "s": 9
-    },
-    {
-     "Z": 200,
-     "ans": 2,
-     "s": 4
-    },
-    {
-     "Z": 800,
-     "ans": 4,
-     "s": 16
-    }
-   ],
-   "calc": "sqrt(Z/50)",
    "unit": "to 1",
+   "vary": {
+    "Z": [
+     112.5,
+     200,
+     300,
+     450,
+     600,
+     800,
+     1250,
+     1800,
+     2450,
+     3200,
+     5000,
+     100,
+     150
+    ]
+   },
+   "make": {
+    "s": "Z/50"
+   },
+   "calc": "sqrt(Z/50)",
    "hints": [
     "Divide the two impedances.",
     "||{{Z}|50}",
     "Then take the square root."
    ],
-   "after": "Divide, then take the square root.",
-   "slips": [
+   "steps": [
     [
      "s",
      "That's the impedance ratio. The turns ratio is its square root."
     ]
+   ],
+   "after": "Divide, then take the square root.",
+   "first": [
+    450
    ]
   },
   {
