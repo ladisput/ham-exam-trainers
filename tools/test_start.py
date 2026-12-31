@@ -16,7 +16,7 @@ async def main():
   try:
     async with async_playwright() as p:
       b=await p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'))
-      pool={q['id']:q for q in json.load(open(f'{ROOT}/web/{EXAM}/pool.json'))['qs']};byq={q['q']:q for q in pool.values()};A,B=list(pool)[:2]
+      pool={q['id']:q for q in json.load(open(f'{ROOT}/web/{EXAM}/pool.json'))['qs']};byq={' '.join(q['q'].split()):q for q in pool.values()};A,B=list(pool)[:2]
       async def page(state=None,size=(390,760)):
         c=await b.new_context(viewport={'width':size[0],'height':size[1]},has_touch=True,is_mobile=True,service_workers='block',color_scheme='dark' if dark else 'light')
         if state is not None: await c.add_init_script(f"if(!localStorage.getItem('{LS}'))localStorage.setItem('{LS}',{json.dumps(json.dumps(state))})")

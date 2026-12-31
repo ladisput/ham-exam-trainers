@@ -10638,7 +10638,7 @@ Promise.all([fetch('pool.json').then(r=>r.json()),fetch('hooks.json').then(r=>r.
 /* Offline copy and updates. A new version downloads in the background and waits (see SW in tools/web.py); the message shows
    only when the waiting or running copy differs from the version this page was built as, so a current page never sees it. */
 if('serviceWorker' in navigator)addEventListener('load',async()=>{
-  const PAGE='1a96bec0541d@extra',sw=navigator.serviceWorker,box=document.getElementById('upd');let reg,going=false,later=false;
+  const PAGE='d97266f08f9d@extra',sw=navigator.serviceWorker,box=document.getElementById('upd');let reg,going=false,later=false;
   const ask=w=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=e=>r(e.data);w.postMessage('version',[c.port2])});
   const check=async()=>{const w=reg&&reg.waiting||sw.controller;if(!w||going)return;const v=await ask(w);if(going)return;
     const on=v!==PAGE&&!later;if(on===box.classList.contains('on'))return;box.classList.toggle('on',on);

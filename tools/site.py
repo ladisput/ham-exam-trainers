@@ -450,10 +450,11 @@ def clash(s, v):
     return None
 
 
-def expand(s):
+def expand(s, asked=()):
     """A practice problem with its sets of numbers worked out. `vary` lists the values each number can take ("A,B" for pairs that
     belong together), `make` works out the others (givens, halfway values, slips), `calc` the answer. Sets where two of those
-    can't be told apart, or the answer is one of the numbers in the question, are left out. `first` is always the first set."""
+    can't be told apart, or the answer is one of the numbers in the question, are left out, and so are the numbers of the exam
+    questions in `asked` (the page says "different numbers"). `first` is always the first set."""
     if "vary" not in s:
         return s
     keys = list(s["vary"])
@@ -468,16 +469,20 @@ def expand(s):
         v["ans"] = neat(value(s["calc"], v), s.get("sig", 4))
         return v
 
+    exam = [{float(n.replace(",", "")) for n in re.findall(r"\d[\d,]*\.?\d*", q)} for q in asked]
+    nums = lambda v: {float(v[k]) for k in shown if isinstance(v[k], (int, float))}
     combos = list(itertools.product(*s["vary"].values()))
     random.Random(s["q"]).shuffle(combos)
     good = []
     for c in combos:
         v = one(c)
+        if any(nums(v) <= e for e in exam):
+            continue
         if ("need" not in s or value(s["need"], v)) and not clash(s, v) and not any(
                 isinstance(v[k], (int, float)) and abs(v[k] - v["ans"]) <= abs(v["ans"]) * s.get("tol", 0.02) for k in shown):
             good.append(v)
     out, seen = [], set()
-    if "first" in s:
+    if "first" in s and not any(nums(one(s["first"])) <= e for e in exam):
         out.append(one(s["first"]))
         seen.add(out[0]["ans"])
     for v in good:  # different answers first, then whatever is left
@@ -500,10 +505,10 @@ def practice(exam):
     return out
 
 
-def check_solve(at, s):
+def check_solve(at, s, asked=()):
     """A practice problem's sets: every answer, no two numbers that could be mixed up, and every {name} it prints."""
     bad = []
-    full = expand(s)
+    full = expand(s, asked)
     if len(full["sets"]) < 6:
         bad.append(f"{at}: only {len(full['sets'])} sets of numbers; give 'vary' more to pick from")
     for v in full["sets"]:
@@ -546,7 +551,7 @@ def check_course(exam, BY):
     bad += [f"course: scene '{n}' is defined twice" for n in sorted(scenes) if names.count(n) > 1]
     drills, taken = practice(exam), {}
     for pid, s in drills.items():
-        bad += check_solve(f"practice {pid}", s)
+        bad += check_solve(f"practice {pid}", s, [BY[q]["q"] for q in s["for"] if q in BY])
         for q in s["for"]:
             if q not in BY or q in taken:
                 bad.append(f"practice {pid}: {q} is not in the pool, or {taken.get(q)} has it too")
@@ -631,9 +636,10 @@ def build(exam):
                 l.update(built=True, minutes=load(p)["minutes"])
         with open(os.path.join(cout, "_course.json"), "w", encoding="utf-8") as f:
             json.dump(cmap, f, ensure_ascii=False, indent=1)
+        text = {q["id"]: q["q"] for q in load(os.path.join(site, "pool.json"))["qs"]}
         drills = practice(exam)  # practice with new numbers, offered after the exam questions it belongs to
         with open(os.path.join(cout, "_practice.json"), "w", encoding="utf-8") as f:
-            json.dump({"by": {q: pid for pid, x in drills.items() for q in x["for"]}, "sets": {pid: expand(x) for pid, x in drills.items()}},
+            json.dump({"by": {q: pid for pid, x in drills.items() for q in x["for"]}, "sets": {pid: expand(x, [text[q] for q in x["for"]]) for pid, x in drills.items()}},
                       f, ensure_ascii=False, separators=(",", ":"))
     print(f"Built exams/{exam}/site/index.html; {len(fams)} family page(s), {len(refs)} reference page(s) published.")
     return not problems
