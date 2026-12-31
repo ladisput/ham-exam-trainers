@@ -34,20 +34,11 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .glow{position:absolute;inset:-20%}
 .glow::before,.glow::after{content:"";position:absolute;width:85vmax;height:85vmax;border-radius:50%;background:radial-gradient(closest-side,var(--glow),var(--glow2) 45%,transparent);left:-18%;top:-8%}
 .glow::after{left:auto;top:auto;right:-22%;bottom:-14%;width:70vmax;height:70vmax}
-/* The strip of weaving. "top" on the header puts it along the top edge, otherwise it runs between the words and the buttons. */
-.bar{flex:none;width:100vw;height:172px;margin:8px 0 6px;pointer-events:none}
-.bar canvas{display:block;width:100%;height:100%;-webkit-mask:linear-gradient(#0000,#000 40%,#000 76%,#0000);mask:linear-gradient(#0000,#000 40%,#000 76%,#0000)}
-.top{padding-top:clamp(190px,32svh,270px)}.top .bar{position:absolute;left:0;top:0;width:100%;height:clamp(180px,30svh,250px);margin:0}
-.top canvas{-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
-.wd{margin:auto 0;display:flex;flex-direction:column;align-items:center}
 /* The lines fade out behind words */
-.wd::before,main::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 88%,#0000) 55%,#0000)}
-.wd{position:relative}.top .wd{position:static}.wd::before{left:50%;top:-60px;height:270px;width:max(110vw,0px);max-width:900px;transform:translateX(-50%)}.top .wd::before{top:auto;bottom:0;height:62%}
-main{position:relative;overflow-x:clip}main::before{left:max(-90px,calc(var(--g) - 110px));top:30px;width:min(660px,100% + 60px);height:190px}
 h1{font:900 clamp(32px,11vw,88px)/1 Anybody,Inter,sans-serif;font-stretch:150%;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
 .hero h2{font-size:clamp(22px,6vw,30px);font-weight:600;line-height:1.2;letter-spacing:-.035em;margin-top:14px}
 .hero p{margin:10px 0 0;max-width:24em;color:var(--mute)}
-.top p{margin-bottom:28px}.two{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.two{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:500;background:var(--ink);color:var(--bg);box-shadow:0 1px 3px #0004;transition:transform .12s}
 .btn.w{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0004,inset 0 0 0 1px var(--line)}.btn:active{transform:translateY(1px)}
 
@@ -65,17 +56,15 @@ main>p{color:var(--mute);margin:12px 0 28px;max-width:33em}
 .glow::before{animation:d 26s ease-in-out infinite alternate}.glow::after{animation:e 34s ease-in-out infinite alternate}
 @keyframes d{to{transform:translate(34vw,24vh)}}@keyframes e{to{transform:translate(-30vw,-34vh)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.bg path{stroke:none}.hero{align-items:flex-start;text-align:left;justify-content:flex-end;padding:0 var(--g) max(40px,7svh,env(safe-area-inset-bottom))}
+#nm{position:absolute;inset:0;width:100%;height:100%;z-index:-1}h1{color:transparent;font-size:clamp(56px,20.6vw,400px);line-height:1.02;letter-spacing:0}h1 span{display:block}
+.two{justify-content:flex-start}.hero h2{margin-top:26px}.hero p{margin:8px 0 26px}
+@media(min-width:900px){h1{font-size:min(10.9vw,142px)}h1 span{display:inline}.hero{justify-content:center;padding-bottom:0}.hero h2{font-size:34px;margin-top:34px}.hero p{font-size:19px}}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="glow"></div><svg><defs><pattern id="w" width="112" height="112" patternUnits="userSpaceOnUse" x="50%"><path d="M12-12v80M44-12v80M68-68v80M100-68v80M68 44v80M100 44v80M12 100v80M44 100v80M44 12h80M44 44h80M-68 12h80M-68 44h80M-12 68h80M-12 100h80M100 68h80M100 100h80"/></pattern></defs><rect width="100%" height="100%" fill="url(#w)"/></svg></div>
-<header class="hero" id="hero">
-  <div class="wd"><h1>Red Loom</h1>
-  <h2 id="hi">Train together. Hold together.</h2>
-  <p id="ld">Learn a skill by doing it, then earn the license.</p>
-  <div class="bar" id="bar" aria-hidden="true"><canvas></canvas></div>
-  <div class="two"><a class="btn" id="go" href="radio/">Start with ham radio</a><a class="btn w" href="/landing/middle/#courses">See the courses</a></div></div>
-</header>
+<header class="hero" id="hero"><canvas id="nm" aria-hidden="true"></canvas><h1><span>Red</span> <span>Loom</span></h1><h2 id="hi">Train together. Hold together.</h2><p id="ld">Learn a skill by doing it, then earn the license.</p><div class="two"><a class="btn" id="go" href="radio/">Start with ham radio</a><a class="btn w" href="/landing/2/#courses">See the courses</a></div></header>
 <main id="courses">
   <h2>Ham radio</h2>
   <p>Reach people when the phones and the internet are down. Three licenses, starting from zero.</p>
@@ -104,37 +93,35 @@ let best=null;for(const e of [{"id": "technician", "name": "Technician", "ls": "
   if(P&&(done||Object.keys(P.h||{}).length)&&(!best||(P.ts||0)>best.ts))best={ts:P.ts||0,e,call:P.call}}
 if(best){$('#hi').textContent=`Welcome back${best.call?', '+best.call:''}`;$('#ld').textContent='Your progress is right where you left it.';$('#go').textContent='Continue '+best.e.name;$('#go').href='radio/'+best.e.id+'/'}
 
-/* ---- The strip of weaving. It works by itself, slowly: the shuttle drifts across laying a red thread, and the row joins the cloth. Scrolling
-   carries it along a little faster, and the threads bend away from the cursor or a finger. There is nothing to do and nothing to learn. */
-const bar=$('#bar'),cv=bar.firstElementChild,cx=cv.getContext('2d'),X=12,Y=8,GAP=17,HALF=44,R=62;
-const over=(i,k)=>{const t=n=>Math.abs(((n%16)+16)%16-8);return(t(i)+t(k))%4<2};          /* true: the red thread is on top here */
-let W=0,H=0,AT=0,D=1,n=0,row=40,dir=1,x=0,slid=1,t=0,last=0,raf=0,seen=true,sy=scrollY,push=0;
-const at={x:0,y:0,tx:0,ty:0,on:0,a:0,v:0};                                                  /* where the threads are being bent, and how much */
-const wx=i=>W/2+(i-(n-1)/2)*X;
-const size=()=>{const w=bar.clientWidth,f=W?x/W:.64;if(!w)return;W=w;H=bar.clientHeight;AT=H-64;D=Math.min(3,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;n=Math.ceil(W/X)+3;n+=1-n%2;x=f*W;draw()};
-const bend=(px,py)=>{if(Math.abs(at.a)<.004)return[px,py];const dx=px-at.x,dy=py-at.y,g=at.a*.55*Math.exp(-(dx*dx+dy*dy)/(R*R));return[px+dx*g,py+dy*g*.6]};
-const seg=(a,b,y)=>{const p=bend(a,y),q=bend(b,y);cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1])};
-const draw=()=>{const dk=night.matches,red=dk?'#f03030':'#c11616',ink=dk?'#fff':'#0a0a0a',s=slid*slid*(3-2*slid),fell=AT-GAP,m=(n-1)/2;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
-  cx.lineWidth=1.25;cx.strokeStyle=dk?'#ffffff47':'#0a0a0a42';cx.beginPath();
-  for(let i=0;i<n;i++){const a=wx(i),b=Math.sin(t*.7+i*.21)*1.6,near=Math.abs(at.a)>.004&&Math.abs(a-at.x)<R*2.4;
-    for(let y=0;;y=Math.min(H,y+(near?8:y<fell?fell:12))){const g=y>fell?Math.sin((y-fell)/(H-fell)*3.14)*b:0,p=bend(a+g,y);y?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);if(y>=H)break}}cx.stroke();
-  const lay=(k,y,a,b)=>{for(const top of[1,0]){cx.strokeStyle=red;cx.lineWidth=top?4:2;cx.globalAlpha=top?1:.42;cx.beginPath();for(let i=0;i<n;i++){if(over(i-m,k)!=top)continue;const c=wx(i);
-      for(const[l0,r0]of top?[[c-X/2-2,c],[c,c+X/2+2]]:[[c-X/2,c-2.5],[c+2.5,c+X/2]]){const l=Math.max(l0,a),r=Math.min(r0,b);if(r>l)seg(l,r,y)}}cx.stroke()}cx.globalAlpha=1};
-  for(let j=0;fell-(j-2)*Y>0;j++)lay(row-1-j,j?fell-(j-1+s)*Y:AT-GAP*s,0,W);
-  lay(row,AT,dir>0?0:x,dir>0?x:W);
-  const[u,w]=bend(x,AT);cx.fillStyle=ink;cx.beginPath();cx.moveTo(u-HALF,w);for(const k of[1,-1]){cx.quadraticCurveTo(u-k*(HALF-14),w-k*8,u-k*(HALF-26),w-k*8);cx.lineTo(u+k*(HALF-26),w-k*8);cx.quadraticCurveTo(u+k*(HALF-14),w-k*8,u+k*HALF,w)}cx.fill();
-  cx.fillStyle=red;cx.fillRect(u-17,w-3,34,6);cx.fillStyle=ink;for(let i=-13;i<15;i+=5)cx.fillRect(u+i,w-3,1,6)};
-const step=now=>{raf=0;const d=Math.min(.034,(now-last)/1000||0);last=now;t+=d;slid=Math.min(1,slid+d*1.5);
-  const g=push*Math.min(1,d*5);push-=g;x+=dir*((26+W*.045)*d+g);
-  if(dir>0?x>W+HALF+4:x<-HALF-4){x=dir>0?W+HALF+4:-HALF-4;row++;dir=-dir;slid=0}
-  const e=1-Math.exp(-d*11);at.x+=(at.tx-at.x)*e;at.y+=(at.ty-at.y)*e;at.v+=(150*(at.on-at.a)-13*at.v)*d;at.a+=at.v*d;draw();go()};
-const go=()=>{if(still.matches){slid=1;at.a=0;draw()}else if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(step)};
-const point=(px,py)=>{const r=bar.getBoundingClientRect(),y=py-r.top;at.tx=px-r.left;at.ty=y;const on=y>-R&&y<r.height+R?1:0;if(on&&Math.abs(at.a)<.05){at.x=at.tx;at.y=at.ty}at.on=on},off=()=>{at.on=0};
-addEventListener('pointermove',e=>{if(e.pointerType!=='touch')point(e.clientX,e.clientY)},{passive:true});document.documentElement.addEventListener('pointerleave',off);
-for(const k of['touchstart','touchmove'])addEventListener(k,e=>point(e.touches[0].clientX,e.touches[0].clientY),{passive:true});for(const k of['touchend','touchcancel'])addEventListener(k,off,{passive:true});
-addEventListener('scroll',()=>{push=Math.min(260,push+Math.abs(scrollY-sy)*.45);sy=scrollY},{passive:true});
-new ResizeObserver(()=>{size();go()}).observe(bar);night.addEventListener('change',draw);still.addEventListener('change',go);
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;last=performance.now();go()}).observe(bar);document.addEventListener('visibilitychange',()=>{last=performance.now();go()});
+
+/* Where the threads give way to the cursor or a finger, and how much. Eases in, springs back. */
+const at={x:0,y:0,tx:0,ty:0,on:0,a:0,v:0},off=()=>{at.on=0},P=(x,y)=>{at.tx=x;at.ty=y;if(!at.on&&Math.abs(at.a)<.05){at.x=x;at.y=y}at.on=1};
+addEventListener('pointermove',e=>{if(e.pointerType!=='touch')P(e.clientX,e.clientY)},{passive:true});document.documentElement.addEventListener('pointerleave',off);
+for(const k of['touchstart','touchmove'])addEventListener(k,e=>P(e.touches[0].clientX,e.touches[0].clientY),{passive:true});for(const k of['touchend','touchcancel'])addEventListener(k,off,{passive:true});
+let t=0,last=0,raf=0;const ease=d=>{const e=1-Math.exp(-d*10);at.x+=(at.tx-at.x)*e;at.y+=(at.ty-at.y)*e;at.v+=(150*(at.on-at.a)-13*at.v)*d;at.a+=at.v*d};
+const step=now=>{raf=0;const d=Math.min(.034,(now-last)/1000||0);last=now;t+=d;ease(d);draw();go()},go=()=>{if(still.matches)draw();else if(!raf&&!document.hidden)raf=requestAnimationFrame(step)};
+document.addEventListener('visibilitychange',()=>{last=performance.now();go()});night.addEventListener('change',()=>draw());still.addEventListener('change',go);
+const fit=(cv,w,h)=>{const D=Math.min(2,devicePixelRatio||1);cv.width=w*D;cv.height=h*D;const c=cv.getContext('2d');c.setTransform(D,0,0,D,0,0);return c};
+
+/* ---- The name is woven. Fine threads hang down the page, and a red one goes back and forth through them wherever there is a letter. */
+const cv=$('#nm'),hero=$('#hero');let W=0,H=0,cx,runs=[],X=9,Y=6,top0=0,bot=0;
+const size=()=>{const r=hero.getBoundingClientRect(),h=$('h1'),f=getComputedStyle(h);W=r.width;H=r.height;cx=fit(cv,W,H);
+  const m=document.createElement('canvas'),fs=parseFloat(f.fontSize);m.width=W;m.height=H;const c=m.getContext('2d',{willReadFrequently:true});c.textBaseline='alphabetic';runs=[];
+  X=Math.max(6,fs/15);Y=Math.max(2.9,fs/36);const B=[];
+  for(const e of h.children){const b=e.getBoundingClientRect();c.font=`900 ${fs}px Anybody`;c.fontStretch='ultra-expanded';if('letterSpacing'in c)c.letterSpacing='0px';const T=e.textContent.toUpperCase(),M=c.measureText(T),sx=b.width/M.width;c.save();c.translate(b.left-r.left,b.top-r.top+b.height/2+M.actualBoundingBoxAscent/2);c.scale(sx,1);c.fillText(T,0,0);c.restore();const mid=b.top-r.top+b.height/2,ha=M.actualBoundingBoxAscent/2;B.push([mid-ha,mid+ha])}
+  const seen=[];for(const[a,b]of B){if(seen.some(v=>Math.abs(v-a)<4))continue;seen.push(a);const n=Math.round((b-a)/Y),q=(b-a)/n;for(let k=0;k<n;k++){const y=a+(k+.5)*q,d=c.getImageData(0,Math.round(y),W,1).data;let s=-1;for(let x=0;x<=W;x++){const on=x<W&&d[x*4+3]>127;if(on&&s<0)s=x;if(!on&&s>=0){runs.push([k,y,s,x]);s=-1}}}Y=q}
+  top0=Math.min(...B.map(b=>b[0]));bot=Math.max(...B.map(b=>b[1]));draw()};
+const bend=(x,y,o)=>{const dx=x-at.x,dy=y-(at.y-o),R=80,g=at.a*.3*Math.exp(-(dx*dx+dy*dy)/(R*R));return[x+dx*g,y+dy*g*.7]};
+const draw=()=>{if(!cx)return;const dk=night.matches,o=hero.getBoundingClientRect().top;if(o<-H)return;cx.clearRect(0,0,W,H);
+  const n=Math.ceil(W/X)+1,g=cx.createLinearGradient(0,0,0,H),k=dk?'255 255 255':'10 10 10';g.addColorStop(0,`rgb(${k}/.2)`);g.addColorStop(Math.min(.98,bot/H),`rgb(${k}/.24)`);g.addColorStop(Math.min(.99,(bot+34)/H),`rgb(${k}/.07)`);cx.strokeStyle=g;cx.lineWidth=1;cx.beginPath();
+  for(let i=0;i<n;i++){const a=i*X+X/2;for(let y=0;y<H+7;y+=y<top0-60&&Math.abs(a-at.x)>200?40:7){const w=still.matches?0:Math.sin(t*.6+i*.16+y*.004)*1.2,p=bend(a+w,y,o);y?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])}}cx.stroke();
+  /* red over three threads and under one, stepping along each row, and the step drifts so the cloth has a slow sheen */
+  const F=X*4,sh=still.matches?0:t*5;cx.lineCap='butt';
+  for(const top of[0,1]){cx.strokeStyle=top?(dk?'#f23030':'#c91a1a'):(dk?'#8a1214':'#8f0c0e');cx.lineWidth=Y*(top?.78:1.04);cx.beginPath();
+    for(const[k,y,a,b]of runs){if(!top){const n=Math.ceil((b-a)/14);for(let q=0;q<n;q++){const p=bend(a+(b-a)*q/n,y,o),r=bend(a+(b-a)*(q+1)/n,y,o);cx.moveTo(p[0],p[1]);cx.lineTo(r[0],r[1])}continue}
+      const s0=((k*X+sh)%F+F)%F;for(let x=Math.floor((a-s0)/F)*F+s0;x<b;x+=F){const l=Math.max(a,x),e=Math.min(b,x+F-X*.42);if(e-l<1.5)continue;const m=(l+e)/2,p=bend(l,y,o),q=bend(m,y,o),r=bend(e,y,o);cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.lineTo(r[0],r[1])}}cx.stroke()}};
+document.fonts.load('900 60px Anybody').then(()=>document.fonts.ready).then(()=>{new ResizeObserver(size).observe(hero);size();go()});
+
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>

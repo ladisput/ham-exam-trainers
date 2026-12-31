@@ -34,20 +34,11 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .glow{position:absolute;inset:-20%}
 .glow::before,.glow::after{content:"";position:absolute;width:85vmax;height:85vmax;border-radius:50%;background:radial-gradient(closest-side,var(--glow),var(--glow2) 45%,transparent);left:-18%;top:-8%}
 .glow::after{left:auto;top:auto;right:-22%;bottom:-14%;width:70vmax;height:70vmax}
-/* The strip of weaving. "top" on the header puts it along the top edge, otherwise it runs between the words and the buttons. */
-.bar{flex:none;width:100vw;height:172px;margin:8px 0 6px;pointer-events:none}
-.bar canvas{display:block;width:100%;height:100%;-webkit-mask:linear-gradient(#0000,#000 40%,#000 76%,#0000);mask:linear-gradient(#0000,#000 40%,#000 76%,#0000)}
-.top{padding-top:clamp(190px,32svh,270px)}.top .bar{position:absolute;left:0;top:0;width:100%;height:clamp(180px,30svh,250px);margin:0}
-.top canvas{-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
-.wd{margin:auto 0;display:flex;flex-direction:column;align-items:center}
 /* The lines fade out behind words */
-.wd::before,main::before{content:"";position:absolute;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 88%,#0000) 55%,#0000)}
-.wd{position:relative}.top .wd{position:static}.wd::before{left:50%;top:-60px;height:270px;width:max(110vw,0px);max-width:900px;transform:translateX(-50%)}.top .wd::before{top:auto;bottom:0;height:62%}
-main{position:relative;overflow-x:clip}main::before{left:max(-90px,calc(var(--g) - 110px));top:30px;width:min(660px,100% + 60px);height:190px}
 h1{font:900 clamp(32px,11vw,88px)/1 Anybody,Inter,sans-serif;font-stretch:150%;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
 .hero h2{font-size:clamp(22px,6vw,30px);font-weight:600;line-height:1.2;letter-spacing:-.035em;margin-top:14px}
 .hero p{margin:10px 0 0;max-width:24em;color:var(--mute)}
-.top p{margin-bottom:28px}.two{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.two{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:500;background:var(--ink);color:var(--bg);box-shadow:0 1px 3px #0004;transition:transform .12s}
 .btn.w{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0004,inset 0 0 0 1px var(--line)}.btn:active{transform:translateY(1px)}
 
@@ -65,23 +56,19 @@ main>p{color:var(--mute);margin:12px 0 28px;max-width:33em}
 .glow::before{animation:d 26s ease-in-out infinite alternate}.glow::after{animation:e 34s ease-in-out infinite alternate}
 @keyframes d{to{transform:translate(34vw,24vh)}}@keyframes e{to{transform:translate(-30vw,-34vh)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.hero{height:auto;max-height:none;min-height:0;display:block;text-align:left;padding:0}.tp{padding:max(22px,env(safe-area-inset-top)) var(--g) 34px}
+h1{font-size:19px;letter-spacing:0}.hero h2{font-size:clamp(40px,12.6vw,86px);line-height:1;letter-spacing:-.05em;font-weight:700;margin:34px 0 0}.hero h2.q{font-size:clamp(34px,10vw,70px)}.hero p{margin:16px 0 24px;font-size:18px}.two{justify-content:flex-start}.two .w{display:none}
+.bs{display:grid;scroll-margin:0}.b{position:relative;display:block;height:158px;overflow:hidden;color:var(--f);background:var(--b)}.b canvas{position:absolute;inset:0;width:100%;height:100%}
+.b1{--b:light-dark(#fff,#1a1213);--f:light-dark(#0a0a0a,#fff)}.b2{--b:#c11616;--f:#fff}.b3{--b:#0a0a0a;--f:#fff}.b1{border-top:1px solid var(--line)}
+.tx{position:absolute;left:var(--g);top:0;bottom:0;width:min(52%,250px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.tx *{font-style:normal;text-decoration:none}.tx b{font-size:27px;line-height:1.1;letter-spacing:-.04em}.tx i{font-size:15px;line-height:1.35;margin-top:6px}.tx u{font-size:13px;line-height:1.3;opacity:.72;margin-top:8px}
+.b:focus-visible{outline-offset:-5px;outline-color:currentColor}main{padding-top:30px;padding-bottom:60px}.say{margin:0}
+@media(min-width:900px){.hero{display:grid;align-items:stretch;grid-template-columns:1fr 1fr;height:min(100svh,860px);min-height:600px}.tp{padding:0 40px 0 var(--g);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.bs{grid-template-rows:repeat(3,1fr)}.b{height:auto}.tx{left:44px;width:230px}.tx b{font-size:34px}.tx i{font-size:17px}.b1{border:0;border-left:1px solid var(--line)}}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="glow"></div><svg><defs><pattern id="w" width="112" height="112" patternUnits="userSpaceOnUse" x="50%"><path d="M12-12v80M44-12v80M68-68v80M100-68v80M68 44v80M100 44v80M12 100v80M44 100v80M44 12h80M44 44h80M-68 12h80M-68 44h80M-12 68h80M-12 100h80M100 68h80M100 100h80"/></pattern></defs><rect width="100%" height="100%" fill="url(#w)"/></svg></div>
-<header class="hero top" id="hero">
-  <div class="wd"><h1>Red Loom</h1>
-  <h2 id="hi">Train together. Hold together.</h2>
-  <p id="ld">Learn a skill by doing it, then earn the license.</p>
-  <div class="bar" id="bar" aria-hidden="true"><canvas></canvas></div>
-  <div class="two"><a class="btn" id="go" href="radio/">Start with ham radio</a><a class="btn w" href="/landing/top/#courses">See the courses</a></div></div>
-</header>
-<main id="courses">
-  <h2>Ham radio</h2>
-  <p>Reach people when the phones and the internet are down. Three licenses, starting from zero.</p>
-  <div class="ls"><a class="l" id="l-technician" href="radio/technician/"><h3>Technician</h3><span>Talk across town and your whole region.</span><span class="n">69 lessons, 409 questions</span></a><a class="l" id="l-general" href="radio/general/"><h3>General</h3><span>Reach other continents by bouncing off the sky.</span><span class="n">91 lessons, 423 questions</span></a><a class="l" id="l-extra" href="radio/extra/"><h3>Extra</h3><span>Every frequency hams are allowed to use.</span><span class="n">160 lessons, 599 questions</span></a></div>
-  <p class="say">Your progress stays on this device. A license you’ve opened once keeps working with no signal.</p>
-</main>
+<header class="hero" id="hero"><div class="tp"><h1>Red Loom</h1><h2 id="hi">Train together. Hold together.</h2><p id="ld">Learn a skill by doing it, then earn the license.</p><div class="two"><a class="btn" id="go" href="radio/">Start with ham radio</a><a class="btn w" href="/landing/3/#courses">See the courses</a></div></div><nav class="bs" id="courses" aria-label="Ham radio courses"><a class="b b1" id="l-technician" href="radio/technician/"><canvas aria-hidden="true"></canvas><span class="tx"><b>Technician</b><i>Talk across town and your whole region.</i><u>69 lessons, 409 questions</u></span></a><a class="b b2" id="l-general" href="radio/general/"><canvas aria-hidden="true"></canvas><span class="tx"><b>General</b><i>Reach other continents by bouncing off the sky.</i><u>91 lessons, 423 questions</u></span></a><a class="b b3" id="l-extra" href="radio/extra/"><canvas aria-hidden="true"></canvas><span class="tx"><b>Extra</b><i>Every frequency hams are allowed to use.</i><u>160 lessons, 599 questions</u></span></a></nav></header>
+<main><p class="say">Your progress stays on this device. A license you’ve opened once keeps working with no signal.</p></main>
 <script>
 /* ACP.us app only: a page from the offline copy opens without asking the server, so ask here whether the sign-in still holds.
    Once until it works, so the offline copy stays usable if signing in doesn't. A slow answer is ignored: the lesson has started. */
@@ -104,37 +91,31 @@ let best=null;for(const e of [{"id": "technician", "name": "Technician", "ls": "
   if(P&&(done||Object.keys(P.h||{}).length)&&(!best||(P.ts||0)>best.ts))best={ts:P.ts||0,e,call:P.call}}
 if(best){$('#hi').textContent=`Welcome back${best.call?', '+best.call:''}`;$('#ld').textContent='Your progress is right where you left it.';$('#go').textContent='Continue '+best.e.name;$('#go').href='radio/'+best.e.id+'/'}
 
-/* ---- The strip of weaving. It works by itself, slowly: the shuttle drifts across laying a red thread, and the row joins the cloth. Scrolling
-   carries it along a little faster, and the threads bend away from the cursor or a finger. There is nothing to do and nothing to learn. */
-const bar=$('#bar'),cv=bar.firstElementChild,cx=cv.getContext('2d'),X=12,Y=8,GAP=17,HALF=44,R=62;
-const over=(i,k)=>{const t=n=>Math.abs(((n%16)+16)%16-8);return(t(i)+t(k))%4<2};          /* true: the red thread is on top here */
-let W=0,H=0,AT=0,D=1,n=0,row=40,dir=1,x=0,slid=1,t=0,last=0,raf=0,seen=true,sy=scrollY,push=0;
-const at={x:0,y:0,tx:0,ty:0,on:0,a:0,v:0};                                                  /* where the threads are being bent, and how much */
-const wx=i=>W/2+(i-(n-1)/2)*X;
-const size=()=>{const w=bar.clientWidth,f=W?x/W:.64;if(!w)return;W=w;H=bar.clientHeight;AT=H-64;D=Math.min(3,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;n=Math.ceil(W/X)+3;n+=1-n%2;x=f*W;draw()};
-const bend=(px,py)=>{if(Math.abs(at.a)<.004)return[px,py];const dx=px-at.x,dy=py-at.y,g=at.a*.55*Math.exp(-(dx*dx+dy*dy)/(R*R));return[px+dx*g,py+dy*g*.6]};
-const seg=(a,b,y)=>{const p=bend(a,y),q=bend(b,y);cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1])};
-const draw=()=>{const dk=night.matches,red=dk?'#f03030':'#c11616',ink=dk?'#fff':'#0a0a0a',s=slid*slid*(3-2*slid),fell=AT-GAP,m=(n-1)/2;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
-  cx.lineWidth=1.25;cx.strokeStyle=dk?'#ffffff47':'#0a0a0a42';cx.beginPath();
-  for(let i=0;i<n;i++){const a=wx(i),b=Math.sin(t*.7+i*.21)*1.6,near=Math.abs(at.a)>.004&&Math.abs(a-at.x)<R*2.4;
-    for(let y=0;;y=Math.min(H,y+(near?8:y<fell?fell:12))){const g=y>fell?Math.sin((y-fell)/(H-fell)*3.14)*b:0,p=bend(a+g,y);y?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);if(y>=H)break}}cx.stroke();
-  const lay=(k,y,a,b)=>{for(const top of[1,0]){cx.strokeStyle=red;cx.lineWidth=top?4:2;cx.globalAlpha=top?1:.42;cx.beginPath();for(let i=0;i<n;i++){if(over(i-m,k)!=top)continue;const c=wx(i);
-      for(const[l0,r0]of top?[[c-X/2-2,c],[c,c+X/2+2]]:[[c-X/2,c-2.5],[c+2.5,c+X/2]]){const l=Math.max(l0,a),r=Math.min(r0,b);if(r>l)seg(l,r,y)}}cx.stroke()}cx.globalAlpha=1};
-  for(let j=0;fell-(j-2)*Y>0;j++)lay(row-1-j,j?fell-(j-1+s)*Y:AT-GAP*s,0,W);
-  lay(row,AT,dir>0?0:x,dir>0?x:W);
-  const[u,w]=bend(x,AT);cx.fillStyle=ink;cx.beginPath();cx.moveTo(u-HALF,w);for(const k of[1,-1]){cx.quadraticCurveTo(u-k*(HALF-14),w-k*8,u-k*(HALF-26),w-k*8);cx.lineTo(u+k*(HALF-26),w-k*8);cx.quadraticCurveTo(u+k*(HALF-14),w-k*8,u+k*HALF,w)}cx.fill();
-  cx.fillStyle=red;cx.fillRect(u-17,w-3,34,6);cx.fillStyle=ink;for(let i=-13;i<15;i+=5)cx.fillRect(u+i,w-3,1,6)};
-const step=now=>{raf=0;const d=Math.min(.034,(now-last)/1000||0);last=now;t+=d;slid=Math.min(1,slid+d*1.5);
-  const g=push*Math.min(1,d*5);push-=g;x+=dir*((26+W*.045)*d+g);
-  if(dir>0?x>W+HALF+4:x<-HALF-4){x=dir>0?W+HALF+4:-HALF-4;row++;dir=-dir;slid=0}
-  const e=1-Math.exp(-d*11);at.x+=(at.tx-at.x)*e;at.y+=(at.ty-at.y)*e;at.v+=(150*(at.on-at.a)-13*at.v)*d;at.a+=at.v*d;draw();go()};
-const go=()=>{if(still.matches){slid=1;at.a=0;draw()}else if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(step)};
-const point=(px,py)=>{const r=bar.getBoundingClientRect(),y=py-r.top;at.tx=px-r.left;at.ty=y;const on=y>-R&&y<r.height+R?1:0;if(on&&Math.abs(at.a)<.05){at.x=at.tx;at.y=at.ty}at.on=on},off=()=>{at.on=0};
-addEventListener('pointermove',e=>{if(e.pointerType!=='touch')point(e.clientX,e.clientY)},{passive:true});document.documentElement.addEventListener('pointerleave',off);
-for(const k of['touchstart','touchmove'])addEventListener(k,e=>point(e.touches[0].clientX,e.touches[0].clientY),{passive:true});for(const k of['touchend','touchcancel'])addEventListener(k,off,{passive:true});
-addEventListener('scroll',()=>{push=Math.min(260,push+Math.abs(scrollY-sy)*.45);sy=scrollY},{passive:true});
-new ResizeObserver(()=>{size();go()}).observe(bar);night.addEventListener('change',draw);still.addEventListener('change',go);
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;last=performance.now();go()}).observe(bar);document.addEventListener('visibilitychange',()=>{last=performance.now();go()});
+
+/* Where the threads give way to the cursor or a finger, and how much. Eases in, springs back. */
+const at={x:0,y:0,tx:0,ty:0,on:0,a:0,v:0},off=()=>{at.on=0},P=(x,y)=>{at.tx=x;at.ty=y;if(!at.on&&Math.abs(at.a)<.05){at.x=x;at.y=y}at.on=1};
+addEventListener('pointermove',e=>{if(e.pointerType!=='touch')P(e.clientX,e.clientY)},{passive:true});document.documentElement.addEventListener('pointerleave',off);
+for(const k of['touchstart','touchmove'])addEventListener(k,e=>P(e.touches[0].clientX,e.touches[0].clientY),{passive:true});for(const k of['touchend','touchcancel'])addEventListener(k,off,{passive:true});
+let t=0,last=0,raf=0;const ease=d=>{const e=1-Math.exp(-d*10);at.x+=(at.tx-at.x)*e;at.y+=(at.ty-at.y)*e;at.v+=(150*(at.on-at.a)-13*at.v)*d;at.a+=at.v*d};
+const step=now=>{raf=0;const d=Math.min(.034,(now-last)/1000||0);last=now;t+=d;ease(d);draw();go()},go=()=>{if(still.matches)draw();else if(!raf&&!document.hidden)raf=requestAnimationFrame(step)};
+document.addEventListener('visibilitychange',()=>{last=performance.now();go()});night.addEventListener('change',()=>draw());still.addEventListener('change',go);
+const fit=(cv,w,h)=>{const D=Math.min(2,devicePixelRatio||1);cv.width=w*D;cv.height=h*D;const c=cv.getContext('2d');c.setTransform(D,0,0,D,0,0);return c};
+
+/* ---- Each course is a length of cloth with its own weave: plain, twill, diamond. One set of threads runs down through all three. */
+const bs=[...document.querySelectorAll('.b')],wrap=$('#courses'),X=13,Y=9;let W=0,box=[],hot=[0,0,0],over=-1;
+const tri=n=>Math.abs(((n%12)+12)%12-6),PT=[(i,k)=>(i+k)%2===0,(i,k)=>(((i+k)%4)+4)%4<2,(i,k)=>(tri(i)+tri(k))%4<2];
+bs.forEach((b,i)=>{b.addEventListener('pointerenter',()=>over=i);b.addEventListener('pointerleave',()=>over=-1)});
+const size=()=>{W=wrap.clientWidth;box=bs.map(b=>({h:b.clientHeight,c:fit(b.firstElementChild,W,b.clientHeight)}));draw()};
+const bend=(x,y,o)=>{const dx=x-(at.x-o.left),dy=y-(at.y-o.top),R=74,g=at.a*.5*Math.exp(-(dx*dx+dy*dy)/(R*R));return[x+dx*g,y+dy*g*.7]};
+const draw=()=>{if(!box.length)return;const dk=night.matches,CO=[dk?['#ffffff3a','#f23030']:['#0a0a0a3a','#c11616'],['#ffffff70','#fff'],['#ffffff40','#f23030']];
+  bs.forEach((b,q)=>{const{h,c}=box[q],o=b.getBoundingClientRect();if(o.bottom<0||o.top>innerHeight)return;c.clearRect(0,0,W,h);hot[q]+=((over===q?1:0)-hot[q])*.07;
+    const edge=Math.max(W*.56,W<560?0:300),i0=Math.floor((W-edge)/X)*-1;c.lineWidth=1.25;c.strokeStyle=CO[q][0];c.beginPath();
+    const n=Math.floor((W-edge)/X)+1;for(let i=0;i<n;i++){const a=W-X/2-i*X;for(let y=0;y<=h+8;y+=8){const p=bend(a+(still.matches?0:Math.sin(t*.6+i*.2+(y+q*h)*.012)*1),y,o);y?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}}c.stroke();
+    const R=Math.ceil(h/Y);for(const top of[1,0]){c.strokeStyle=CO[q][1];c.globalAlpha=top?1:.4;c.lineWidth=top?4.6:2;c.beginPath();
+      for(let k=0;k<R;k++){const y=(k+.5)*h/R,reach=(n-4.6+Math.sin(k*.9+q*2+t*.45)*1.5+Math.sin(k*2.3+t*.31)*1.1+hot[q]*2)*X,lim=W-reach;
+        for(let i=0;i<n;i++){const m=W-X/2-i*X,r=m+X/2+2,l=m-X/2-2;if(PT[q](i,k)!=top)continue;const a=Math.max(l,lim);if(a>=r)continue;const p=bend(a,y,o),e=bend(r,y,o);c.moveTo(p[0],p[1]);c.lineTo(e[0],e[1])}}c.stroke()}c.globalAlpha=1})};
+new ResizeObserver(size).observe(wrap);go();
+
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
