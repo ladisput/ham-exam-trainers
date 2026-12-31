@@ -26,3 +26,19 @@
   Cache-Control: no-cache
 /radio/*/manifest.webmanifest
   Cache-Control: no-cache
+/looks/1/
+  Content-Security-Policy: script-src 'self' 'sha256-3yuieHuQN+lCe5BTmqegXxYnCsE+P3EP+MTf2czcLrs='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
+  X-Robots-Tag: noindex
+/looks/2/
+  Content-Security-Policy: script-src 'self' 'sha256-j/3SzR0eZjVIolg3ckRdCj9ICmH6JrJEvkgjoo1+u4g='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
+  X-Robots-Tag: noindex
+/looks/3/
+  Content-Security-Policy: script-src 'self' 'sha256-3yuieHuQN+lCe5BTmqegXxYnCsE+P3EP+MTf2czcLrs='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
+  X-Robots-Tag: noindex
+/looks/4/
+  Content-Security-Policy: script-src 'self' 'sha256-iL8dwfu/jaOULnAKM0riesiKufckiFYnTmbToAt+WcI='; style-src 'self' 'unsafe-inline'
+  Content-Security-Policy: base-uri 'self'; child-src 'self'; connect-src 'self'; font-src 'self' https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'self'
+  X-Robots-Tag: noindex
