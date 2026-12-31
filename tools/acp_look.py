@@ -69,6 +69,23 @@ def wider(art):
     return re.sub(r'<linearGradient id="t([123])"[^>]*>', r'<linearGradient id="t\1" x1="0" y1="0" x2="0" y2="1">', art)
 
 
+def layers(art):
+    """A moving part makes the browser draw everything it overlaps again, every frame. So the picture is one still layer,
+    with the small moving parts (the dots, the inner rings) together in a second one. The wide rings stand still."""
+    moving = []
+
+    def lift(m):
+        r = re.search(r' r="(\d+)"', m[0])
+        if m[1] == "rg" and int(r[1]) > 80:
+            return m[0].replace('class="rg" ', "")
+        moving.append(m[0])
+        return ""
+    still = re.sub(r'<(?:path|circle) class="(rg|hop)"[^>]*/>', lift, art)
+    assert moving and 'class="hop"' not in still
+    svg = re.match(r"<svg[^>]*>", art)[0].replace(' class="art"', "")
+    return '<div class="art" aria-hidden="true">' + still.replace(' class="art"', "", 1) + svg.replace("<svg", '<svg class="mv"', 1) + "".join(moving) + "</svg></div>"
+
+
 ART = {"technician": technician, "general": general, "extra": extra}
 ICON = {  # 24 by 24, drawn with a line, like the ones the pages already have
     "home": '<path d="M3.5 11L12 4l8.5 7M5.5 9.5V20h13V9.500M10 20v-5.500h4V20"/>',
@@ -107,7 +124,7 @@ def common(html, style):
 
 
 def trainer(html, exam):
-    html, n = re.subn(r'<svg class="art".*?</svg>', lambda m: ART[exam](m[0] if exam == "general" else wider(m[0])), html, flags=re.S)
+    html, n = re.subn(r'<svg class="art".*?</svg>', lambda m: layers(ART[exam](m[0] if exam == "general" else wider(m[0]))), html, flags=re.S)
     assert n == 1, exam
     html = drawings(html)
     html, n = re.subn(r"function tabbar\(on\)\{.*\n", lambda m: (
@@ -139,7 +156,7 @@ def hub(html):
     exams = iter(ART)
 
     def picture(m):
-        return ART[next(exams)](m[0])
+        return layers(ART[next(exams)](m[0]))
     html, n = re.subn(r'<svg class="art".*?</svg>', picture, html, flags=re.S)
     assert n == 3
     for exam in ART:  # each card opens its course or its practice exams, instead of being one big link
@@ -157,8 +174,18 @@ def hub(html):
            + "".join(f'<a href="technician/#{k}" data-to="{k}">{icon(k)}{l}</a>' for k, l in TABS) + "</nav>")
     return common(change(
         html,
-        # the loom lines, behind the wave
-        (sky, sky + "cx.strokeStyle=getComputedStyle(hdr).color;cx.globalAlpha=.09;cx.lineWidth=1;cx.beginPath();for(let i=W/2%18;i<W;i+=18){cx.moveTo(Math.round(i)+.5,0);cx.lineTo(Math.round(i)+.5,H)}cx.stroke();cx.globalAlpha=1;"),
+        # the canvas draws the wave alone. The color and the loom lines are behind it, and change only when they have to
+        (sky, "cx.clearRect(0,0,W,H);"),
+        ("hdr.style.setProperty('--a',sky);hdr.style.setProperty('--k',t<.5?A.k:B.k);", "if(sky!==was){was=sky;hdr.style.setProperty('--a',sky);hdr.style.setProperty('--k',t<.5?A.k:B.k)}"),
+        ("$('#sc').setAttribute('transform',`translate(${W/2-x*step} 0)`);", "const at=W/2-x*step;if(at!==slid)$('#sc').setAttribute('transform',`translate(${slid=at} 0)`);"),
+        ("let W=0,H=0,D=1,step=118;", "let W=0,H=0,D=1,step=118,was,slid,lo=0,hi=0;"),
+        ("t.append(e)});paint(0)}", "t.append(e)});slid=null;place();paint(0)}\nfunction place(){const r=hdr.getBoundingClientRect().top;lo=$('#cta').getBoundingClientRect().bottom-r;hi=$('.rx').getBoundingClientRect().top-r}"),
+        ("const c=read(),lo=$('#cta').getBoundingClientRect().bottom-hdr.getBoundingClientRect().top,hi=$('.rx').getBoundingClientRect().top-hdr.getBoundingClientRect().top,off", "const c=read(),off"),
+        ("$('#fq').textContent=(p*Math.pow(q/p,fr)).toFixed(3)+' MHz';", "const mhz=(p*Math.pow(q/p,fr)).toFixed(3)+' MHz';if($('#fq').textContent!==mhz)$('#fq').textContent=mhz;"),
+        # it starts on the dark 20 meter stop
+        ("home=ST.findIndex(s=>s.n==='2 meters')", "home=ST.findIndex(s=>s.f==='14.160')"),
+        # pictures off the screen stand still
+        ("/* ---- Try one */", "const eye=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));document.querySelectorAll('.lic .art').forEach(a=>eye.observe(a));\n/* ---- Try one */"),
         ("document.querySelector(`a[href=\"${e.id}/\"].lic .b div`)", "document.querySelector(`.lic.${e.id} .b div`)"),
         # the bar goes to the license they were last in
         ("let best=null;", "let best=null,lately=null;"),

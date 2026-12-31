@@ -22,3 +22,9 @@ body{letter-spacing:-.01em}h1,.lic h3{font-weight:900}h2,h3,.lic .b b{font-famil
 .go2 a{flex:1;display:grid;place-items:center;min-height:50px;padding:0 8px;text-decoration:none;text-align:center;font-weight:600;font-size:16px;line-height:1.1;box-shadow:inset 0 0 0 1.5px var(--pk);color:var(--pk)}.go2 a:first-child{background:var(--pk);color:var(--p)}
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.lead p{max-width:23em}.tune{height:min(100svh,860px)}.nav{padding-top:22px}footer{padding-bottom:44px}}
+
+/* A picture is one still layer with its small moving parts in a second one, so only those are drawn again, 22 times a second */
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.art .hop{animation-timing-function:steps(24)}.art .rg{animation-timing-function:steps(16)}
+.art.off :is(.rg,.hop){animation-play-state:paused}
+/* The loom lines behind the wave */
+.tune{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--k) 9%,#0000) 0 1px,#0000 1px 18px) var(--a)}

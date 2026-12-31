@@ -38,3 +38,6 @@ input[type=range]::-webkit-slider-thumb{background:var(--ink)}input[type=range]:
 /* Words printed on a colored bar */
 .circ .ccin{paint-order:stroke;stroke:#0a0a0acc;stroke-width:2.5px;stroke-linejoin:round}.circ .vtcall{fill:light-dark(#fff,#0a0a0a)}
 .cfl.m{fill:light-dark(#b9b2b0,#4a3f40)}
+
+/* A picture is one still layer with its small moving parts in a second one, so only those are drawn again, 22 times a second */
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.art .hop{animation-timing-function:steps(24)}.art .rg{animation-timing-function:steps(16)}
