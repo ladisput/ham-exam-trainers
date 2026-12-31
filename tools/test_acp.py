@@ -127,11 +127,12 @@ async def walk(exam, part, parts):
                 except Exception: bad.append("doesn't open offline")
                 await c.set_offline(False)
                 for front in (url + "../../", url + "../"):  # the front pages have an offline copy of their own
-                    await g.goto(front); await g.evaluate("navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready)")
-                    await c.set_offline(True); await g.goto(front)
-                    if len(await g.inner_text("body")) < 100: bad.append(f"{front} doesn't open offline")
-                    await c.set_offline(False)
-                await g.goto(url)
+                    f = await context(); k = await f.new_page(); await k.goto(front)
+                    try:
+                        await k.evaluate("Promise.race([navigator.serviceWorker.ready,new Promise((_,no)=>setTimeout(no,5000,'no offline copy'))])")
+                        await f.set_offline(True); await k.goto(front); assert len(await k.inner_text("body")) > 100
+                    except Exception as e: bad.append(f"{front} doesn't open offline: {e}")
+                    await f.close()
                 # The sign-in runs out: the saved page opens, sends the person to sign in, and comes back with their progress
                 await g.evaluate("localStorage.setItem('test-progress','kept')"); await c.clear_cookies(); before = len(signins)
                 await g.goto(url + "#ref-abbreviations"); await g.reload(); await g.wait_for_timeout(1500); await g.wait_for_load_state("networkidle")

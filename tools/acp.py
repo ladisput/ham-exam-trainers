@@ -97,6 +97,8 @@ def export(out):
     for old, new in PARTY.items():
         assert hub.count(old) == 1, old
         hub = hub.replace(old, new)
+    # saves both front pages for offline use, also for people who come straight here
+    hub = hub.replace("</body>", "<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}))</script>\n</body>")
     write(os.path.join(radio, "index.html"), hub)
     home(site, hub)
     for exam in ("general", "extra"):  # the pages use "web" here; "url" is for the copy on claude.ai
