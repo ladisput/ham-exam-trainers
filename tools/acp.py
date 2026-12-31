@@ -55,13 +55,45 @@ LICENSES = {"technician": "Talk across town and your whole region.", "general": 
             "extra": "Every frequency hams are allowed to use."}
 
 
+def band(tag, look, weave, name, line, note, attributes=""):
+    return (f'<{tag} class="b c{look % 3}" data-p="{weave}"{attributes}><canvas aria-hidden="true"></canvas>'
+            f'<span class="tx"><b>{name}</b><i>{line}</i><span class="n">{note}</span></span></{tag}>')
+
+
+def courses(subjects):
+    """The courses on the front page. One subject shows its licenses straight away. More than one, and each subject is a band that opens.
+    A subject is {name, line, group, levels: [(id, address, name, line, note)]}. Past six subjects, buttons show one group at a time."""
+    if len(subjects) == 1:
+        s = subjects[0]
+        return (f'  <h2>{s["name"]}</h2>\n  <p>{s["line"]}</p>\n  <div class="cl one">' + "".join(
+            band("a", i, i, name, line, note, f' id="l-{id}" href="{href}"') for i, (id, href, name, line, note) in enumerate(s["levels"])) + "</div>")
+    groups = list(dict.fromkeys(s["group"] for s in subjects))
+    out = "  <h2>Courses</h2>\n"
+    if len(subjects) > 6:
+        out += '  <div class="fl" role="group" aria-label="Show">' + "".join(
+            f'<button value="{g}" aria-pressed="{"false" if g else "true"}">{g or "All"}</button>' for g in [""] + groups) + "</div>\n"
+    else:
+        out += '  <p>Pick a subject to see what’s in it.</p>\n'
+    out += '  <div class="cl">'
+    for i, s in enumerate(subjects):
+        levels = s["levels"]
+        if len(levels) == 1:
+            id, href, name, line, note = levels[0]
+            out += band("a", i, i, s["name"], s["line"], note, f' id="l-{id}" href="{href}" data-g="{s["group"]}"')
+        else:
+            names = [l[2] for l in levels]
+            out += (f'<details data-g="{s["group"]}">' + band("summary", i, i, s["name"], s["line"], ", ".join(names)) + '<div class="lv">' + "".join(
+                band("a", i, i + k + 1, name, line, note, f' id="l-{id}" href="{href}"') for k, (id, href, name, line, note) in enumerate(levels)) + "</div></details>")
+    return out + "</div>"
+
+
 def home(site, hub):
     """Red Loom's own front page, icons and manifest. Numbers come from the courses themselves."""
     exams = json.loads(re.search(r"const E=(\[.*?\]);", hub).group(1))
     page = read(os.path.join(HOME, "index.html"))
-    cards = "".join(f'<a class="l" id="l-{e["id"]}" href="radio/{e["id"]}/"><h3>{e["name"]}</h3><span>{LICENSES[e["id"]]}</span>'
-                    f'<span class="n">{e["les"]} lessons, {e["n"]} questions</span></a>' for e in exams)
-    for key, value in {"licenses": cards, "exams": json.dumps([{k: e[k] for k in ("id", "name", "ls", "les")} for e in exams])}.items():
+    radio = {"name": "Ham radio", "line": "Reach people when the phones and the internet are down.", "group": "Communication", "levels": [
+        (e["id"], f'radio/{e["id"]}/', e["name"], LICENSES[e["id"]], f'{e["les"]} lessons, {e["n"]} questions') for e in exams]}
+    for key, value in {"courses": courses([radio]), "exams": json.dumps([{k: e[k] for k in ("id", "name", "ls", "les")} for e in exams])}.items():
         page = page.replace("{{" + key + "}}", value)
     write(os.path.join(site, "index.html"), page)
     os.makedirs(os.path.join(site, "fonts"))
