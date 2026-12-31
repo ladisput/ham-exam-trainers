@@ -52,3 +52,11 @@ The front page will hold many courses, so each must be easy to find. `check()` i
 6. The licenses inside a subject share its weave, and the cloth gets longer from the first license to the last. A bar in the subject's color runs beside them.
 
 For a new subject: put it at the end of its group, pick the color neither neighbor has, give it a free weave and a new icon in `ICONS`, and look at it at 375px.
+
+## The ham radio pages' look
+
+The public website's pages are the source. `tools/acp.py export` passes each one through `tools/acp_look.py`, which gives it Red Loom's look and adds `acp/look/trainer.css` (or `hub.css` for the ham radio front page). The public website is not affected. In that look:
+
+- Black is for buttons, sliders and whatever is selected. Red is the brand, a wrong answer or the pass line. Green is right. Blue appears only inside drawings, where a lesson says "the blue line".
+- The bar has Home, Courses, Practice, Topics and More. It sits at the bottom on phones and at the top on wide screens.
+- Nobody is stopped by a welcome screen. "Help me choose" opens it.
