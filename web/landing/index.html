@@ -139,7 +139,7 @@ const cloth=b=>{const{c,w:W,h}=b,o=b.e.getBoundingClientRect(),CO=[night.matches
 const draw=()=>{back();for(const b of bs)if(b.on&&b.c)cloth(b)};
 /* Show one kind of course at a time, once there are enough of them to need it */
 for(const f of document.querySelectorAll('.fl button'))f.onclick=()=>{for(const g of document.querySelectorAll('.fl button'))g.setAttribute('aria-pressed',g===f);for(const c of document.querySelectorAll('.cl>*'))c.hidden=!!f.value&&c.dataset.g!==f.value};
-let ww=0;const size=()=>{if(innerWidth===ww&&Math.abs($('.cl').getBoundingClientRect().top+scrollY-H)<2)return;ww=innerWidth;sizeBack();draw()};
+let ww=0;const size=()=>{T=$('h1').getBoundingClientRect().top+scrollY;if(innerWidth===ww&&Math.abs($('.cl').getBoundingClientRect().top+scrollY-H)<2)return;ww=innerWidth;sizeBack();draw()};
 addEventListener('resize',size);document.fonts.ready.then(()=>{ww=0;size()});size();go();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
